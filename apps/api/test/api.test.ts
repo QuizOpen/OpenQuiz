@@ -341,7 +341,7 @@ describe('Rollen über die API', () => {
 
   it('nimmt Meldungen von gesehenen Fragen an und sperrt bei genug Gewicht', async () => {
     const { rows } = await env.deps.db.query("SELECT id FROM questions WHERE status = 'approved' LIMIT 1");
-    const qid = rows[0].id as string;
+    const qid = rows[0]!.id as string;
     const a = await userWithRole('player');
     const b = await userWithRole('player');
     expect((await call('POST', `/api/questions/${qid}/report`, { token: a.token, body: { reason: 'unclear' } })).body.error.code).toBe('not_seen');

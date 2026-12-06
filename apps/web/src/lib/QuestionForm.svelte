@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
   import type { Category, QuestionContent } from './api';
 
   interface Props {
@@ -13,13 +14,13 @@
   let { categories = [], fixedCategory = false, initial = {}, submitLabel, busy = false, onsubmit }: Props = $props();
 
   // Startwerte werden bewusst nur einmal übernommen; der Elternteil erzeugt das Formular bei Bedarf neu (`{#key}`).
-  /* svelte-ignore state_referenced_locally */
-  let categoryId = $state(initial.categoryId ?? categories[0]?.id ?? '');
-  let text = $state(initial.text ?? '');
-  let answers = $state<string[]>([...(initial.answers ?? ['', '', '', ''])]);
-  let correctIndex = $state(initial.correctIndex ?? 0);
-  let difficulty = $state<QuestionContent['difficulty']>(initial.difficulty ?? 'medium');
-  let source = $state(initial.source ?? '');
+  const start = untrack(() => ({ initial, categories }));
+  let categoryId = $state(start.initial.categoryId ?? start.categories[0]?.id ?? '');
+  let text = $state(start.initial.text ?? '');
+  let answers = $state<string[]>([...(start.initial.answers ?? ['', '', '', ''])]);
+  let correctIndex = $state(start.initial.correctIndex ?? 0);
+  let difficulty = $state<QuestionContent['difficulty']>(start.initial.difficulty ?? 'medium');
+  let source = $state(start.initial.source ?? '');
 
   function submit(e: Event) {
     e.preventDefault();
