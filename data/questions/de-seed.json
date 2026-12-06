@@ -1,0 +1,1327 @@
+{
+ "language": "de",
+ "source": "OpenQuiz-Projekt (eigene Fragen)",
+ "license": "CC BY-SA 4.0",
+ "questions": [
+  {
+   "category": "geografie",
+   "text": "Was ist die Hauptstadt von Australien?",
+   "correct": "Canberra",
+   "wrong": [
+    "Sydney",
+    "Melbourne",
+    "Perth"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher ist der längste Fluss Europas?",
+   "correct": "Wolga",
+   "wrong": [
+    "Donau",
+    "Rhein",
+    "Dnepr"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem Land liegt die Stadt Timbuktu?",
+   "correct": "Mali",
+   "wrong": [
+    "Niger",
+    "Marokko",
+    "Ägypten"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher Ozean ist der größte der Erde?",
+   "correct": "Pazifik",
+   "wrong": [
+    "Atlantik",
+    "Indischer Ozean",
+    "Arktischer Ozean"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "geografie",
+   "text": "Wie heißt die Hauptstadt der Schweiz?",
+   "correct": "Bern",
+   "wrong": [
+    "Zürich",
+    "Genf",
+    "Basel"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher Berg ist der höchste der Erde über dem Meeresspiegel?",
+   "correct": "Mount Everest",
+   "wrong": [
+    "K2",
+    "Kangchendzönga",
+    "Mont Blanc"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "geografie",
+   "text": "Welches Land hat die meisten Einwohner?",
+   "correct": "Indien",
+   "wrong": [
+    "China",
+    "USA",
+    "Indonesien"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "geografie",
+   "text": "An welchem Meer liegt die Stadt Odessa?",
+   "correct": "Schwarzes Meer",
+   "wrong": [
+    "Kaspisches Meer",
+    "Mittelmeer",
+    "Ostsee"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "geografie",
+   "text": "Welche Insel ist die größte der Erde (ohne Kontinente)?",
+   "correct": "Grönland",
+   "wrong": [
+    "Neuguinea",
+    "Borneo",
+    "Madagaskar"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "geografie",
+   "text": "Durch welche Stadt fließt die Seine?",
+   "correct": "Paris",
+   "wrong": [
+    "London",
+    "Lyon",
+    "Brüssel"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "geschichte",
+   "text": "In welchem Jahr fiel die Berliner Mauer?",
+   "correct": "1989",
+   "wrong": [
+    "1961",
+    "1987",
+    "1991"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "geschichte",
+   "text": "Wer war der erste Bundeskanzler der Bundesrepublik Deutschland?",
+   "correct": "Konrad Adenauer",
+   "wrong": [
+    "Willy Brandt",
+    "Ludwig Erhard",
+    "Helmut Schmidt"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "geschichte",
+   "text": "In welchem Jahr begann der Erste Weltkrieg?",
+   "correct": "1914",
+   "wrong": [
+    "1912",
+    "1916",
+    "1939"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "geschichte",
+   "text": "Welches Volk baute die Pyramiden von Gizeh?",
+   "correct": "Die alten Ägypter",
+   "wrong": [
+    "Die Römer",
+    "Die Babylonier",
+    "Die Maya"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "geschichte",
+   "text": "Wer entdeckte 1492 im Auftrag Spaniens Amerika?",
+   "correct": "Christoph Kolumbus",
+   "wrong": [
+    "Vasco da Gama",
+    "Fernando Magellan",
+    "James Cook"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "geschichte",
+   "text": "Wie hieß der erste Mensch im Weltall?",
+   "correct": "Juri Gagarin",
+   "wrong": [
+    "Neil Armstrong",
+    "Alexei Leonow",
+    "John Glenn"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "geschichte",
+   "text": "In welchem Jahr landeten die ersten Menschen auf dem Mond?",
+   "correct": "1969",
+   "wrong": [
+    "1965",
+    "1972",
+    "1957"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "geschichte",
+   "text": "Welche Stadt wurde im Jahr 79 n. Chr. vom Vesuv verschüttet?",
+   "correct": "Pompeji",
+   "wrong": [
+    "Rom",
+    "Athen",
+    "Karthago"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "geschichte",
+   "text": "Wer war der erste Kaiser des Römischen Reiches?",
+   "correct": "Augustus",
+   "wrong": [
+    "Julius Caesar",
+    "Nero",
+    "Konstantin"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "geschichte",
+   "text": "In welchem Jahr wurde das Grundgesetz der Bundesrepublik verkündet?",
+   "correct": "1949",
+   "wrong": [
+    "1945",
+    "1955",
+    "1961"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie lautet das chemische Symbol für Gold?",
+   "correct": "Au",
+   "wrong": [
+    "Ag",
+    "Go",
+    "Gd"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welcher Planet ist der Sonne am nächsten?",
+   "correct": "Merkur",
+   "wrong": [
+    "Venus",
+    "Mars",
+    "Erde"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie viele Knochen hat ein erwachsener Mensch ungefähr?",
+   "correct": "206",
+   "wrong": [
+    "106",
+    "306",
+    "412"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Gas atmen Pflanzen bei der Fotosynthese hauptsächlich auf?",
+   "correct": "Kohlenstoffdioxid",
+   "wrong": [
+    "Sauerstoff",
+    "Stickstoff",
+    "Wasserstoff"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wer formulierte die allgemeine Relativitätstheorie?",
+   "correct": "Albert Einstein",
+   "wrong": [
+    "Isaac Newton",
+    "Niels Bohr",
+    "Max Planck"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Bei wie viel Grad Celsius gefriert Wasser unter normalem Druck?",
+   "correct": "0 Grad",
+   "wrong": [
+    "4 Grad",
+    "−10 Grad",
+    "32 Grad"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches ist das häufigste Element im Universum?",
+   "correct": "Wasserstoff",
+   "wrong": [
+    "Helium",
+    "Sauerstoff",
+    "Kohlenstoff"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie heißt die Einheit der elektrischen Spannung?",
+   "correct": "Volt",
+   "wrong": [
+    "Ampere",
+    "Watt",
+    "Ohm"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Organ pumpt das Blut durch den Körper?",
+   "correct": "Das Herz",
+   "wrong": [
+    "Die Leber",
+    "Die Lunge",
+    "Die Niere"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie viele Planeten hat unser Sonnensystem?",
+   "correct": "Acht",
+   "wrong": [
+    "Sieben",
+    "Neun",
+    "Zehn"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "natur",
+   "text": "Welches ist das größte lebende Landtier?",
+   "correct": "Afrikanischer Elefant",
+   "wrong": [
+    "Nashorn",
+    "Giraffe",
+    "Flusspferd"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "natur",
+   "text": "Wie viele Beine hat eine Spinne?",
+   "correct": "Acht",
+   "wrong": [
+    "Sechs",
+    "Zehn",
+    "Zwölf"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "natur",
+   "text": "Welches Tier ist das schnellste an Land?",
+   "correct": "Gepard",
+   "wrong": [
+    "Löwe",
+    "Antilope",
+    "Pferd"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "natur",
+   "text": "Welcher Vogel kann nicht fliegen und lebt in der Antarktis?",
+   "correct": "Pinguin",
+   "wrong": [
+    "Albatros",
+    "Kormoran",
+    "Möwe"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "natur",
+   "text": "Wie nennt man das Larvenstadium eines Frosches?",
+   "correct": "Kaulquappe",
+   "wrong": [
+    "Raupe",
+    "Made",
+    "Puppe"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "natur",
+   "text": "Welches Säugetier legt Eier?",
+   "correct": "Schnabeltier",
+   "wrong": [
+    "Igel",
+    "Känguru",
+    "Fledermaus"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "natur",
+   "text": "Wie nennt man ein junges Pferd?",
+   "correct": "Fohlen",
+   "wrong": [
+    "Kalb",
+    "Ferkel",
+    "Lamm"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "natur",
+   "text": "Welcher Baum trägt Eicheln als Früchte?",
+   "correct": "Eiche",
+   "wrong": [
+    "Buche",
+    "Kastanie",
+    "Birke"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "natur",
+   "text": "Welches Tier ist das größte der Welt?",
+   "correct": "Blauwal",
+   "wrong": [
+    "Pottwal",
+    "Walhai",
+    "Elefant"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "natur",
+   "text": "Wie viele Herzen hat ein Tintenfisch (Oktopus)?",
+   "correct": "Drei",
+   "wrong": [
+    "Eins",
+    "Zwei",
+    "Acht"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "sport",
+   "text": "Wie viele Spieler stehen pro Mannschaft beim Fußball auf dem Feld?",
+   "correct": "Elf",
+   "wrong": [
+    "Zehn",
+    "Zwölf",
+    "Neun"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "sport",
+   "text": "In welchem Land fanden die ersten modernen Olympischen Spiele 1896 statt?",
+   "correct": "Griechenland",
+   "wrong": [
+    "Frankreich",
+    "England",
+    "Italien"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "sport",
+   "text": "Wie lang ist ein Marathonlauf ungefähr?",
+   "correct": "42,195 km",
+   "wrong": [
+    "21,1 km",
+    "10 km",
+    "50 km"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "sport",
+   "text": "Welche Sportart wird im Wimbledon-Turnier gespielt?",
+   "correct": "Tennis",
+   "wrong": [
+    "Golf",
+    "Cricket",
+    "Badminton"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "sport",
+   "text": "Wie viele Ringe hat das olympische Symbol?",
+   "correct": "Fünf",
+   "wrong": [
+    "Vier",
+    "Sechs",
+    "Sieben"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "sport",
+   "text": "Welches Land gewann die Fußball-Weltmeisterschaft 2014?",
+   "correct": "Deutschland",
+   "wrong": [
+    "Argentinien",
+    "Brasilien",
+    "Spanien"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "sport",
+   "text": "Wie viele Punkte zählt ein Touchdown im American Football?",
+   "correct": "Sechs",
+   "wrong": [
+    "Drei",
+    "Sieben",
+    "Zwei"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Hole in One“?",
+   "correct": "Golf",
+   "wrong": [
+    "Basketball",
+    "Bowling",
+    "Billard"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "sport",
+   "text": "Wie viele Spieler hat eine Volleyballmannschaft gleichzeitig auf dem Feld?",
+   "correct": "Sechs",
+   "wrong": [
+    "Fünf",
+    "Sieben",
+    "Acht"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "sport",
+   "text": "Welche Farbe hat das Trikot des Gesamtführenden bei der Tour de France?",
+   "correct": "Gelb",
+   "wrong": [
+    "Grün",
+    "Rot",
+    "Weiß"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "kunst",
+   "text": "Wer malte die Mona Lisa?",
+   "correct": "Leonardo da Vinci",
+   "wrong": [
+    "Michelangelo",
+    "Raffael",
+    "Rembrandt"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "kunst",
+   "text": "Welcher Maler schnitt sich der Legende nach ein Stück seines Ohrs ab?",
+   "correct": "Vincent van Gogh",
+   "wrong": [
+    "Paul Gauguin",
+    "Claude Monet",
+    "Edvard Munch"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "kunst",
+   "text": "In welcher Stadt steht der Kölner Dom?",
+   "correct": "Köln",
+   "wrong": [
+    "Bonn",
+    "Düsseldorf",
+    "Aachen"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "kunst",
+   "text": "Welcher Architekt entwarf die Sagrada Família in Barcelona?",
+   "correct": "Antoni Gaudí",
+   "wrong": [
+    "Le Corbusier",
+    "Frank Gehry",
+    "Walter Gropius"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "kunst",
+   "text": "Wie heißt das berühmte Gemälde von Edvard Munch aus dem Jahr 1893?",
+   "correct": "Der Schrei",
+   "wrong": [
+    "Der Kuss",
+    "Die Sterne",
+    "Das Mädchen"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "kunst",
+   "text": "Welches Kunstmuseum in Paris beherbergt die Mona Lisa?",
+   "correct": "Louvre",
+   "wrong": [
+    "Orsay",
+    "Centre Pompidou",
+    "Rodin"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "kunst",
+   "text": "Welcher Künstler ist bekannt für seine Siebdrucke von Campbell-Suppendosen?",
+   "correct": "Andy Warhol",
+   "wrong": [
+    "Roy Lichtenstein",
+    "Jackson Pollock",
+    "Keith Haring"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "kunst",
+   "text": "Welche Farbe entsteht beim Mischen von Blau und Gelb?",
+   "correct": "Grün",
+   "wrong": [
+    "Orange",
+    "Violett",
+    "Braun"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "kunst",
+   "text": "Welcher Künstler schuf die Skulptur „David“ in Florenz?",
+   "correct": "Michelangelo",
+   "wrong": [
+    "Donatello",
+    "Bernini",
+    "Rodin"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "kunst",
+   "text": "In welchem Land steht das Taj Mahal?",
+   "correct": "Indien",
+   "wrong": [
+    "Pakistan",
+    "Iran",
+    "Nepal"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "musik",
+   "text": "Wie viele Saiten hat eine klassische Gitarre?",
+   "correct": "Sechs",
+   "wrong": [
+    "Vier",
+    "Fünf",
+    "Acht"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "musik",
+   "text": "Wer komponierte die „Neunte Sinfonie“ mit der „Ode an die Freude“?",
+   "correct": "Ludwig van Beethoven",
+   "wrong": [
+    "Wolfgang Amadeus Mozart",
+    "Johann Sebastian Bach",
+    "Johannes Brahms"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "musik",
+   "text": "Aus welcher Stadt stammten die Beatles?",
+   "correct": "Liverpool",
+   "wrong": [
+    "London",
+    "Manchester",
+    "Birmingham"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "musik",
+   "text": "Welches Instrument hat Tasten und Pedale und steht oft in Kirchen?",
+   "correct": "Orgel",
+   "wrong": [
+    "Harfe",
+    "Cembalo",
+    "Akkordeon"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "musik",
+   "text": "Wie nennt man eine Stimmlage zwischen Alt und Bass bei Männern?",
+   "correct": "Tenor",
+   "wrong": [
+    "Sopran",
+    "Mezzosopran",
+    "Falsett"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Welche Band veröffentlichte das Album „The Dark Side of the Moon“?",
+   "correct": "Pink Floyd",
+   "wrong": [
+    "Led Zeppelin",
+    "The Who",
+    "Queen"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Land wurde Mozart geboren?",
+   "correct": "Österreich",
+   "wrong": [
+    "Deutschland",
+    "Ungarn",
+    "Italien"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Wie viele Tasten hat ein Standardklavier?",
+   "correct": "88",
+   "wrong": [
+    "76",
+    "92",
+    "100"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "musik",
+   "text": "Welcher Komponist schrieb „Die vier Jahreszeiten“?",
+   "correct": "Antonio Vivaldi",
+   "wrong": [
+    "Georg Friedrich Händel",
+    "Joseph Haydn",
+    "Frédéric Chopin"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Wie heißt der Sänger der Band Queen?",
+   "correct": "Freddie Mercury",
+   "wrong": [
+    "David Bowie",
+    "Elton John",
+    "Mick Jagger"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "film",
+   "text": "Wer führte bei „Titanic“ (1997) Regie?",
+   "correct": "James Cameron",
+   "wrong": [
+    "Steven Spielberg",
+    "Ridley Scott",
+    "Christopher Nolan"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "film",
+   "text": "Wie heißt der Zauberlehrling in den Büchern von J. K. Rowling?",
+   "correct": "Harry Potter",
+   "wrong": [
+    "Percy Jackson",
+    "Tim Struppi",
+    "Bastian Balthasar Bux"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "film",
+   "text": "In welchem Film heißt es: „Das Leben ist wie eine Schachtel Pralinen“?",
+   "correct": "Forrest Gump",
+   "wrong": [
+    "Rain Man",
+    "Der Pate",
+    "Das Schweigen der Lämmer"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "film",
+   "text": "Wie heißt der Hund von Micky Maus?",
+   "correct": "Pluto",
+   "wrong": [
+    "Goofy",
+    "Idefix",
+    "Odie"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "film",
+   "text": "In welcher Stadt wird die Verleihung der Oscars üblicherweise abgehalten?",
+   "correct": "Los Angeles",
+   "wrong": [
+    "New York",
+    "Las Vegas",
+    "San Francisco"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "film",
+   "text": "Wie heißt der grüne Oger in der gleichnamigen Animationsfilmreihe?",
+   "correct": "Shrek",
+   "wrong": [
+    "Fiona",
+    "Esel",
+    "Fred"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "film",
+   "text": "Welcher Schauspieler spielte Jack Dawson in „Titanic“?",
+   "correct": "Leonardo DiCaprio",
+   "wrong": [
+    "Brad Pitt",
+    "Johnny Depp",
+    "Tom Cruise"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "film",
+   "text": "Wie heißt die Hauptfigur der Serie „Breaking Bad“?",
+   "correct": "Walter White",
+   "wrong": [
+    "Jesse Pinkman",
+    "Saul Goodman",
+    "Hank Schrader"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "film",
+   "text": "Welches Fantasy-Epos von Peter Jackson basiert auf Büchern von J. R. R. Tolkien?",
+   "correct": "Der Herr der Ringe",
+   "wrong": [
+    "Die Chroniken von Narnia",
+    "Eragon",
+    "Der Goldene Kompass"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "film",
+   "text": "Wie heißt der Kinderstar mit dem roten Zopf, das „stärkste Mädchen der Welt“?",
+   "correct": "Pippi Langstrumpf",
+   "wrong": [
+    "Heidi",
+    "Momo",
+    "Ronja"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Faust“?",
+   "correct": "Johann Wolfgang von Goethe",
+   "wrong": [
+    "Friedrich Schiller",
+    "Thomas Mann",
+    "Heinrich Heine"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "literatur",
+   "text": "Wer ist der Autor von „Die Verwandlung“, in der sich Gregor Samsa in einen Käfer verwandelt?",
+   "correct": "Franz Kafka",
+   "wrong": [
+    "Hermann Hesse",
+    "Bertolt Brecht",
+    "Robert Musil"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "literatur",
+   "text": "Wie heißt der Detektiv in Romanen von Arthur Conan Doyle?",
+   "correct": "Sherlock Holmes",
+   "wrong": [
+    "Hercule Poirot",
+    "Miss Marple",
+    "Philip Marlowe"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "literatur",
+   "text": "Welche Brüder sammelten deutsche Märchen?",
+   "correct": "Die Brüder Grimm",
+   "wrong": [
+    "Die Brüder Humboldt",
+    "Die Brüder Mann",
+    "Die Brüder Schlegel"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "literatur",
+   "text": "Von wem stammt das Drama „Romeo und Julia“?",
+   "correct": "William Shakespeare",
+   "wrong": [
+    "Christopher Marlowe",
+    "Molière",
+    "Oscar Wilde"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "literatur",
+   "text": "Wie heißt das Hauptwerk von Karl Marx?",
+   "correct": "Das Kapital",
+   "wrong": [
+    "Der Staat",
+    "Vom Kriege",
+    "Der Prozess"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "literatur",
+   "text": "Welcher Schriftsteller schrieb „Die Blechtrommel“?",
+   "correct": "Günter Grass",
+   "wrong": [
+    "Heinrich Böll",
+    "Max Frisch",
+    "Siegfried Lenz"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "literatur",
+   "text": "Wie heißt der kleine Held in Antoine de Saint-Exupérys berühmtem Buch?",
+   "correct": "Der kleine Prinz",
+   "wrong": [
+    "Der kleine Däumling",
+    "Der kleine Hobbit",
+    "Der kleine Vampir"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb das Drama „Die Räuber“?",
+   "correct": "Friedrich Schiller",
+   "wrong": [
+    "Johann Wolfgang von Goethe",
+    "Gotthold Ephraim Lessing",
+    "Georg Büchner"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb den Roman „1984“?",
+   "correct": "George Orwell",
+   "wrong": [
+    "Aldous Huxley",
+    "Ray Bradbury",
+    "Franz Kafka"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land stammt die Pizza ursprünglich?",
+   "correct": "Italien",
+   "wrong": [
+    "Frankreich",
+    "Griechenland",
+    "Spanien"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Getreide wird traditionell Bier gebraut?",
+   "correct": "Gerste",
+   "wrong": [
+    "Mais",
+    "Reis",
+    "Hafer"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "essen",
+   "text": "Welches Gewürz gilt als das teuerste der Welt?",
+   "correct": "Safran",
+   "wrong": [
+    "Vanille",
+    "Pfeffer",
+    "Zimt"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "essen",
+   "text": "Wie nennt man ein japanisches Gericht aus Reis und rohem Fisch?",
+   "correct": "Sushi",
+   "wrong": [
+    "Ramen",
+    "Tempura",
+    "Miso"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "essen",
+   "text": "Welche Frucht ist die Hauptzutat von Guacamole?",
+   "correct": "Avocado",
+   "wrong": [
+    "Tomate",
+    "Mango",
+    "Gurke"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "essen",
+   "text": "Aus welcher Pflanze wird Zucker in Europa überwiegend gewonnen?",
+   "correct": "Zuckerrübe",
+   "wrong": [
+    "Zuckerrohr",
+    "Mais",
+    "Ahorn"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "essen",
+   "text": "Wie nennt man italienische Nudeln in Form kleiner Muscheln?",
+   "correct": "Conchiglie",
+   "wrong": [
+    "Farfalle",
+    "Penne",
+    "Fusilli"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "essen",
+   "text": "Welches Getränk wird aus Trauben hergestellt?",
+   "correct": "Wein",
+   "wrong": [
+    "Whisky",
+    "Sake",
+    "Cidre"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "essen",
+   "text": "Aus welcher Milchsorte wird echter Mozzarella di Bufala hergestellt?",
+   "correct": "Büffelmilch",
+   "wrong": [
+    "Kuhmilch",
+    "Ziegenmilch",
+    "Schafsmilch"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "essen",
+   "text": "Welches Land ist bekannt für das Gericht Paella?",
+   "correct": "Spanien",
+   "wrong": [
+    "Portugal",
+    "Mexiko",
+    "Italien"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "technik",
+   "text": "Wofür steht die Abkürzung „USB“?",
+   "correct": "Universal Serial Bus",
+   "wrong": [
+    "Unified System Bridge",
+    "Ultra Speed Board",
+    "Universal Storage Block"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "technik",
+   "text": "Wer gilt als Erfinder des World Wide Web?",
+   "correct": "Tim Berners-Lee",
+   "wrong": [
+    "Bill Gates",
+    "Steve Jobs",
+    "Vint Cerf"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "technik",
+   "text": "Wie nennt man die Recheneinheit eines Computers?",
+   "correct": "Prozessor (CPU)",
+   "wrong": [
+    "Grafikkarte",
+    "Arbeitsspeicher",
+    "Netzteil"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "technik",
+   "text": "Welches Betriebssystem basiert auf dem Linux-Kernel und wird von Google für Smartphones entwickelt?",
+   "correct": "Android",
+   "wrong": [
+    "iOS",
+    "Windows Phone",
+    "Symbian"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "technik",
+   "text": "Wie viele Bit hat ein Byte?",
+   "correct": "Acht",
+   "wrong": [
+    "Vier",
+    "Sechzehn",
+    "Zehn"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "technik",
+   "text": "Wofür steht die Abkürzung „WLAN“?",
+   "correct": "Wireless Local Area Network",
+   "wrong": [
+    "Wide Line Access Node",
+    "Wireless Long Antenna Net",
+    "World Link Area Network"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "technik",
+   "text": "Welches Unternehmen stellte 2007 das erste iPhone vor?",
+   "correct": "Apple",
+   "wrong": [
+    "Samsung",
+    "Nokia",
+    "Microsoft"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "technik",
+   "text": "Wie heißt die Programmiersprache, die nach einer Schlange benannt ist?",
+   "correct": "Python",
+   "wrong": [
+    "Ruby",
+    "Java",
+    "Swift"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "technik",
+   "text": "Was bezeichnet die Abkürzung „KI“ in der Informatik?",
+   "correct": "Künstliche Intelligenz",
+   "wrong": [
+    "Kernel-Interface",
+    "Kabellose Internetverbindung",
+    "Kompakte Installation"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "technik",
+   "text": "Wie heißt die Erdumlaufbahn, in der ein Satellit stets über demselben Punkt der Erde steht?",
+   "correct": "Geostationäre Bahn",
+   "wrong": [
+    "Polare Bahn",
+    "Mondbahn",
+    "Sonnensynchrone Bahn"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "politik",
+   "text": "Wie viele Mitgliedstaaten hat die Europäische Union seit dem Austritt des Vereinigten Königreichs?",
+   "correct": "27",
+   "wrong": [
+    "25",
+    "28",
+    "30"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "politik",
+   "text": "Wie heißt das deutsche Parlament auf Bundesebene?",
+   "correct": "Bundestag",
+   "wrong": [
+    "Bundesrat",
+    "Landtag",
+    "Reichstag"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "politik",
+   "text": "Wo hat die UNO ihren Hauptsitz?",
+   "correct": "New York",
+   "wrong": [
+    "Genf",
+    "Brüssel",
+    "Washington"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "politik",
+   "text": "Wie lange dauert eine reguläre Wahlperiode des Deutschen Bundestages?",
+   "correct": "Vier Jahre",
+   "wrong": [
+    "Drei Jahre",
+    "Fünf Jahre",
+    "Sechs Jahre"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "politik",
+   "text": "Welche Stadt ist Sitz des Europäischen Gerichtshofs?",
+   "correct": "Luxemburg",
+   "wrong": [
+    "Straßburg",
+    "Brüssel",
+    "Den Haag"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "politik",
+   "text": "Wie heißt die gemeinsame Währung vieler EU-Staaten?",
+   "correct": "Euro",
+   "wrong": [
+    "Dollar",
+    "Franken",
+    "Krone"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "politik",
+   "text": "Wer wird in Deutschland alle fünf Jahre von der Bundesversammlung gewählt?",
+   "correct": "Der Bundespräsident",
+   "wrong": [
+    "Der Bundeskanzler",
+    "Der Bundestagspräsident",
+    "Der Bundesratspräsident"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "politik",
+   "text": "In welcher Stadt befindet sich der Sitz des Bundesverfassungsgerichts?",
+   "correct": "Karlsruhe",
+   "wrong": [
+    "Berlin",
+    "Leipzig",
+    "Frankfurt"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "politik",
+   "text": "Wie viele Bundesländer hat Deutschland?",
+   "correct": "16",
+   "wrong": [
+    "14",
+    "15",
+    "17"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "politik",
+   "text": "Wie heißt der Hauptsitz der NATO?",
+   "correct": "Brüssel",
+   "wrong": [
+    "Paris",
+    "London",
+    "Washington"
+   ],
+   "difficulty": "medium"
+  }
+ ]
+}
