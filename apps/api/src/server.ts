@@ -7,7 +7,14 @@ import {
   authConfig,
   cleanupInactiveGuests,
   createPgDb,
+  createFcmSender,
+  createNotifier,
   createSmtpMailer,
+  createUnifiedPushSender,
+  createWebPushSender,
+  parseServiceAccount,
+  purgeNotifications,
+  vapidFromEnv,
   migrate,
   processInactivity,
   purgeRateLimitEvents,
@@ -34,8 +41,20 @@ async function main() {
   const mailer: Mailer = createSmtpMailer(smtpConfigFromEnv(process.env));
   const auth = { db, mailer, config: authConfig({ baseUrl, secret: required('AUTH_SECRET') }) };
 
-  // Benachrichtigungen werden in Schritt 7 ergänzt; solange gibt es keinen Notifier.
-  const games = { db };
+  // Benachrichtigungen: Postfach immer, Push-Kanäle nur wenn konfiguriert.
+  const allowPrivate = process.env.PUSH_ALLOW_PRIVATE_ENDPOINTS === 'true';
+  const vapid = vapidFromEnv(process.env);
+  const fcmJson = process.env.FCM_SERVICE_ACCOUNT;
+  const notifier = createNotifier({
+    db,
+    senders: {
+      unifiedpush: createUnifiedPushSender({ allowPrivate }),
+      ...(vapid ? { webpush: createWebPushSender(vapid) } : {}),
+      ...(fcmJson ? { fcm: createFcmSender({ serviceAccount: parseServiceAccount(fcmJson) }) } : {}),
+    },
+    onError: (err) => console.error('Push fehlgeschlagen:', err),
+  });
+  const games = { db, notifier };
   const questions = { db };
 
   const corsOrigins = [
@@ -54,6 +73,7 @@ async function main() {
     corsOrigins,
     trustProxy: process.env.TRUST_PROXY === 'true',
     cookieSecure: baseUrl.startsWith('https://'),
+    push: { vapidPublicKey: vapid?.publicKey ?? null, fcmEnabled: Boolean(fcmJson), allowPrivateEndpoints: allowPrivate },
   });
 
   // Gebauten Web-Client ausliefern (Single-Page-App mit Fallback auf index.html).
@@ -77,6 +97,7 @@ async function main() {
   });
   every(60_000, 'Warteschlange', () => purgeStaleQueue(games));
   every(60 * 60_000, 'Rate-Limits', () => purgeRateLimitEvents(db, new Date(Date.now() - 2 * 86_400_000)));
+  every(6 * 60 * 60_000, 'Postfach', () => purgeNotifications(db, new Date(Date.now() - 14 * 86_400_000)));
   every(24 * 60 * 60_000, 'Gäste', () => cleanupInactiveGuests(auth));
 
   const port = Number(process.env.PORT ?? 3000);

@@ -1,0 +1,324 @@
+import { generateKeyPairSync } from 'node:crypto';
+import http from 'node:http';
+import type { AddressInfo } from 'node:net';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import {
+  PushError,
+  addSubscription,
+  createFcmSender,
+  createNotifier,
+  createUnifiedPushSender,
+  createWebPushSender,
+  generateVapidKeys,
+  isPrivateAddress,
+  listNotifications,
+  listSubscriptions,
+  parseServiceAccount,
+  postSafe,
+  purgeNotifications,
+  removeSubscription,
+  signServiceAccountJwt,
+  validateEndpointUrl,
+  type ChannelSender,
+  type PushPayload,
+  type Subscription,
+} from '../src/push';
+import { createFriendGame, joinFriendGame, type GameDeps } from '../src/games';
+import { createTestEnv, makeAccount, seedQuestions, type TestEnv } from './helpers';
+
+let env: TestEnv;
+beforeEach(async () => {
+  env = await createTestEnv();
+});
+
+const payload: PushPayload = { kind: 'your_turn', gameId: 'g1', url: '/game/g1', title: 'Du bist dran', body: 'Alice hat gespielt.' };
+const sub = (over: Partial<Subscription> = {}): Subscription => ({ id: 's1', accountId: 'a', channel: 'unifiedpush', endpoint: 'https://push.example/up/abc', keys: null, ...over });
+
+describe('Netzwerk-Schutz', () => {
+  it.each([
+    '127.0.0.1', '10.1.2.3', '172.16.0.1', '172.31.255.1', '192.168.1.1', '169.254.169.254', '100.64.0.1', '0.0.0.0', '224.0.0.1',
+    '::1', '::', 'fe80::1', 'fd12:3456::1', '::ffff:127.0.0.1', '::ffff:10.0.0.1',
+  ])('erkennt %s als privat', (addr) => expect(isPrivateAddress(addr)).toBe(true));
+
+  it.each(['8.8.8.8', '93.184.216.34', '172.32.0.1', '2606:4700:4700::1111', '::ffff:8.8.8.8'])('lässt %s zu', (addr) =>
+    expect(isPrivateAddress(addr)).toBe(false));
+
+  it('prüft Endpunkt-Adressen', () => {
+    expect(validateEndpointUrl('https://ntfy.example/abc').hostname).toBe('ntfy.example');
+    for (const bad of ['http://ntfy.example/x', 'ftp://x.example', 'nicht-url', 'https://user:pw@x.example/', 'https://127.0.0.1/x', 'https://[::1]/x', `https://x.example/${'a'.repeat(1100)}`]) {
+      expect(() => validateEndpointUrl(bad), bad).toThrow();
+    }
+    // Im eigenen Netz (Selbsthosting) können private Ziele erlaubt werden.
+    expect(validateEndpointUrl('http://192.168.1.5:8080/x', { allowPrivate: true }).port).toBe('8080');
+    expect(() => validateEndpointUrl('http://ntfy.example/x')).toThrow();
+  });
+
+  describe('Verbindungsaufbau', () => {
+    let server: http.Server;
+    let received: { body: string; headers: http.IncomingHttpHeaders }[];
+    let status = 200;
+    let url: URL;
+
+    beforeEach(async () => {
+      received = [];
+      status = 200;
+      server = http.createServer((req, res) => {
+        let body = '';
+        req.on('data', (c) => (body += c));
+        req.on('end', () => {
+          received.push({ body, headers: req.headers });
+          res.statusCode = status;
+          res.end('ok');
+        });
+      });
+      await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
+      url = new URL(`http://127.0.0.1:${(server.address() as AddressInfo).port}/hook`);
+    });
+    afterEach(() => new Promise<void>((r) => server.close(() => r())));
+
+    it('verweigert Ziele im lokalen Netz, ohne die Anfrage zu senden', async () => {
+      await expect(postSafe(url, '{}', {}, { allowPrivate: false })).rejects.toThrow();
+      expect(received).toHaveLength(0);
+      // localhost löst auf Loopback auf: ebenfalls gesperrt.
+      const viaName = new URL(url.href.replace('127.0.0.1', 'localhost'));
+      await expect(postSafe(viaName, '{}', {})).rejects.toMatchObject({ code: 'EBLOCKED' });
+      expect(received).toHaveLength(0);
+    });
+
+    it('sendet an private Ziele nur, wenn der Betreiber es erlaubt', async () => {
+      const res = await postSafe(url, '{"a":1}', { 'content-type': 'application/json' }, { allowPrivate: true });
+      expect(res.status).toBe(200);
+      expect(received[0]!.body).toBe('{"a":1}');
+    });
+
+    it('UnifiedPush-Sender schickt nur Art und Partie, keinen Namen', async () => {
+      const send = createUnifiedPushSender({ allowPrivate: true });
+      expect(await send(sub({ endpoint: url.href }), payload)).toBe('ok');
+      const body = JSON.parse(received[0]!.body);
+      expect(body).toEqual({ k: 'your_turn', g: 'g1', t: 'OpenQuiz', b: 'Du bist dran' });
+      expect(received[0]!.body).not.toContain('Alice');
+    });
+
+    it('UnifiedPush meldet ungültige Abos und Fehler unterschiedlich', async () => {
+      const send = createUnifiedPushSender({ allowPrivate: true });
+      status = 410;
+      expect(await send(sub({ endpoint: url.href }), payload)).toBe('gone');
+      status = 404;
+      expect(await send(sub({ endpoint: url.href }), payload)).toBe('gone');
+      status = 500;
+      expect(await send(sub({ endpoint: url.href }), payload)).toBe('error');
+      expect(await createUnifiedPushSender()(sub({ endpoint: url.href }), payload)).toBe('error'); // privat ohne Erlaubnis
+    });
+  });
+});
+
+describe('Web-Push', () => {
+  const vapid = { ...generateVapidKeys(), subject: 'mailto:test@example.org' };
+  it('liefert gültige Schlüssel und lehnt unbrauchbare Abos ab', async () => {
+    expect(vapid.publicKey.length).toBeGreaterThan(60);
+    const send = createWebPushSender(vapid);
+    expect(await send(sub({ channel: 'webpush', keys: null }), payload)).toBe('gone');
+    expect(await send(sub({ channel: 'webpush', endpoint: 'https://127.0.0.1/x', keys: { p256dh: 'a', auth: 'b' } }), payload)).toBe('error');
+  });
+});
+
+describe('FCM', () => {
+  const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048, privateKeyEncoding: { type: 'pkcs8', format: 'pem' }, publicKeyEncoding: { type: 'spki', format: 'pem' } });
+  const sa = { project_id: 'proj', client_email: 'svc@proj.iam.gserviceaccount.com', private_key: privateKey };
+
+  it('liest das Dienstkonto und prüft Pflichtfelder', () => {
+    expect(parseServiceAccount(JSON.stringify(sa)).project_id).toBe('proj');
+    expect(() => parseServiceAccount('{"project_id":"x"}')).toThrow('unvollständig');
+  });
+
+  it('signiert ein JWT mit den erwarteten Angaben', () => {
+    const jwt = signServiceAccountJwt(sa, 1_000);
+    const [h, c, s] = jwt.split('.');
+    expect(JSON.parse(Buffer.from(h!, 'base64url').toString())).toEqual({ alg: 'RS256', typ: 'JWT' });
+    expect(JSON.parse(Buffer.from(c!, 'base64url').toString())).toMatchObject({ iss: sa.client_email, iat: 1000, exp: 4600, aud: 'https://oauth2.googleapis.com/token' });
+    expect(s!.length).toBeGreaterThan(100);
+  });
+
+  function fakeFetch(handler: (url: string, init: RequestInit) => { status: number; body: unknown }) {
+    const calls: { url: string; init: RequestInit }[] = [];
+    const fn = (async (url: string, init: RequestInit) => {
+      calls.push({ url, init });
+      const r = handler(url, init);
+      return new Response(typeof r.body === 'string' ? r.body : JSON.stringify(r.body), { status: r.status });
+    }) as unknown as typeof fetch;
+    return { fn, calls };
+  }
+
+  it('holt ein Zugriffstoken einmal und sendet nur Datennachrichten', async () => {
+    const { fn, calls } = fakeFetch((url) =>
+      url.includes('oauth2') ? { status: 200, body: { access_token: 'tok', expires_in: 3600 } } : { status: 200, body: { name: 'm1' } },
+    );
+    const send = createFcmSender({ serviceAccount: sa, fetch: fn, now: () => 1_000_000 });
+    expect(await send(sub({ channel: 'fcm', endpoint: 'device-token' }), payload)).toBe('ok');
+    expect(await send(sub({ channel: 'fcm', endpoint: 'device-token' }), payload)).toBe('ok');
+    expect(calls.filter((c) => c.url.includes('oauth2'))).toHaveLength(1); // Token wiederverwendet
+    const msg = calls.find((c) => c.url.includes('messages:send'))!;
+    expect(msg.url).toBe('https://fcm.googleapis.com/v1/projects/proj/messages:send');
+    expect((msg.init.headers as Record<string, string>).authorization).toBe('Bearer tok');
+    const body = JSON.parse(msg.init.body as string);
+    expect(body.message).toMatchObject({ token: 'device-token', data: { k: 'your_turn', g: 'g1' } });
+    expect(body.message.notification).toBeUndefined(); // kein Klartext bei Google
+    expect(JSON.stringify(body)).not.toContain('Alice');
+  });
+
+  it('erkennt ungültige Tokens und Fehler', async () => {
+    let result = { status: 404, body: '{"error":{"status":"NOT_FOUND","details":[{"errorCode":"UNREGISTERED"}]}}' } as { status: number; body: unknown };
+    const { fn } = fakeFetch((url) => (url.includes('oauth2') ? { status: 200, body: { access_token: 't', expires_in: 3600 } } : result));
+    const send = createFcmSender({ serviceAccount: sa, fetch: fn });
+    expect(await send(sub({ channel: 'fcm' }), payload)).toBe('gone');
+    result = { status: 500, body: 'boom' };
+    expect(await send(sub({ channel: 'fcm' }), payload)).toBe('error');
+  });
+
+  it('gibt bei fehlgeschlagener Anmeldung "error" zurück', async () => {
+    const { fn } = fakeFetch(() => ({ status: 401, body: 'nope' }));
+    expect(await createFcmSender({ serviceAccount: sa, fetch: fn })(sub({ channel: 'fcm' }), payload)).toBe('error');
+  });
+});
+
+describe('Abos', () => {
+  const now = () => env.clock.now;
+  const up = (n: number) => ({ channel: 'unifiedpush' as const, endpoint: `https://push.example/up/${n}` });
+
+  it('speichert Abos je Kanal und prüft die Eingabe', async () => {
+    const a = await makeAccount(env.deps.db);
+    await addSubscription(env.deps.db, a, up(1), now());
+    await addSubscription(env.deps.db, a, { channel: 'fcm', endpoint: 'token-123' }, now());
+    await addSubscription(env.deps.db, a, { channel: 'webpush', endpoint: 'https://fcm.googleapis.com/wp/abc', keys: { p256dh: 'k', auth: 'a' } }, now());
+    expect((await listSubscriptions(env.deps.db, a)).map((s) => s.channel).sort()).toEqual(['fcm', 'unifiedpush', 'webpush']);
+
+    await expect(addSubscription(env.deps.db, a, { channel: 'webpush', endpoint: 'https://x.example/y' }, now())).rejects.toBeInstanceOf(PushError);
+    await expect(addSubscription(env.deps.db, a, { channel: 'unifiedpush', endpoint: 'http://127.0.0.1/x' }, now())).rejects.toBeInstanceOf(PushError);
+    await expect(addSubscription(env.deps.db, a, { channel: 'bogus' as never, endpoint: 'x' }, now())).rejects.toBeInstanceOf(PushError);
+    await expect(addSubscription(env.deps.db, a, { channel: 'fcm', endpoint: '' }, now())).rejects.toBeInstanceOf(PushError);
+  });
+
+  it('lässt private UnifiedPush-Ziele nur mit Erlaubnis des Betreibers zu', async () => {
+    const a = await makeAccount(env.deps.db);
+    const lan = { channel: 'unifiedpush' as const, endpoint: 'http://192.168.1.5/up' };
+    await expect(addSubscription(env.deps.db, a, lan, now())).rejects.toBeInstanceOf(PushError);
+    await addSubscription(env.deps.db, a, lan, now(), { allowPrivate: true });
+  });
+
+  it('ordnet ein Gerät beim erneuten Anmelden dem neuen Konto zu und ist idempotent', async () => {
+    const a = await makeAccount(env.deps.db);
+    const b = await makeAccount(env.deps.db);
+    await addSubscription(env.deps.db, a, up(1), now());
+    await addSubscription(env.deps.db, a, up(1), now());
+    expect(await listSubscriptions(env.deps.db, a)).toHaveLength(1);
+    await addSubscription(env.deps.db, b, up(1), now());
+    expect(await listSubscriptions(env.deps.db, a)).toHaveLength(0);
+    expect(await listSubscriptions(env.deps.db, b)).toHaveLength(1);
+  });
+
+  it('begrenzt die Zahl der Geräte und entfernt Abos', async () => {
+    const a = await makeAccount(env.deps.db);
+    for (let i = 0; i < 10; i++) await addSubscription(env.deps.db, a, up(i), now());
+    await expect(addSubscription(env.deps.db, a, up(99), now())).rejects.toMatchObject({ code: 'limit_reached' });
+    await addSubscription(env.deps.db, a, up(3), now()); // bestehendes Gerät aktualisieren geht weiter
+    await removeSubscription(env.deps.db, a, 'unifiedpush', up(3).endpoint);
+    expect(await listSubscriptions(env.deps.db, a)).toHaveLength(9);
+  });
+});
+
+describe('Benachrichtigungsdienst', () => {
+  async function setup() {
+    const a = await makeAccount(env.deps.db, { nickname: 'Alice' });
+    const b = await makeAccount(env.deps.db, { nickname: 'Bob' });
+    await seedQuestions(env.deps.db);
+    const sent: { channel: string; endpoint: string; payload: PushPayload }[] = [];
+    const sender = (channel: string, result: 'ok' | 'gone' | 'error' = 'ok'): ChannelSender => async (s, p) => {
+      sent.push({ channel, endpoint: s.endpoint, payload: p });
+      return result;
+    };
+    return { a, b, sent, sender };
+  }
+
+  it('legt zuerst ein Postfach-Eintrag an und stellt dann an alle Geräte zu', async () => {
+    const { a, b, sent, sender } = await setup();
+    const { gameId } = await (async () => {
+      const g: GameDeps = { db: env.deps.db, now: env.deps.now, rng: env.deps.rng };
+      const { inviteCode } = await createFriendGame(g, a);
+      return joinFriendGame(g, inviteCode, b);
+    })();
+    await addSubscription(env.deps.db, a, { channel: 'unifiedpush', endpoint: 'https://push.example/up/1' }, env.clock.now);
+    await addSubscription(env.deps.db, a, { channel: 'fcm', endpoint: 'tok' }, env.clock.now);
+    const notifier = createNotifier({ db: env.deps.db, now: env.deps.now, senders: { unifiedpush: sender('up'), fcm: sender('fcm') } });
+
+    await notifier.notify({ accountId: a, gameId, kind: 'your_turn' });
+    expect(sent.map((s) => s.channel).sort()).toEqual(['fcm', 'up']);
+    expect(sent[0]!.payload).toMatchObject({ kind: 'your_turn', url: `/game/${gameId}`, title: 'Du bist dran', body: 'Bob hat gespielt.' });
+    const inbox = await listNotifications(env.deps.db, a, 0);
+    expect(inbox.items).toEqual([expect.objectContaining({ kind: 'your_turn', gameId })]);
+    expect(inbox.latestId).toBe(inbox.items[0]!.id);
+  });
+
+  it('stellt ohne Abo nur ins Postfach, auch bei nicht eingerichtetem Kanal', async () => {
+    const { a, sent } = await setup();
+    const notifier = createNotifier({ db: env.deps.db, senders: {} });
+    await notifier.notify({ accountId: a, gameId: '00000000-0000-0000-0000-000000000000', kind: 'reminder' }).catch(() => {});
+    expect(sent).toHaveLength(0);
+  });
+
+  it('löscht ungültige Abos und übersteht Fehler einzelner Kanäle', async () => {
+    const { a, b, sender } = await setup();
+    const g: GameDeps = { db: env.deps.db, now: env.deps.now, rng: env.deps.rng };
+    const { inviteCode } = await createFriendGame(g, a);
+    const { gameId } = await joinFriendGame(g, inviteCode, b);
+    await addSubscription(env.deps.db, a, { channel: 'unifiedpush', endpoint: 'https://push.example/up/dead' }, env.clock.now);
+    await addSubscription(env.deps.db, a, { channel: 'fcm', endpoint: 'tok' }, env.clock.now);
+    const errors: unknown[] = [];
+    const notifier = createNotifier({
+      db: env.deps.db,
+      senders: { unifiedpush: sender('up', 'gone'), fcm: async () => { throw new Error('kaputt'); } },
+      onError: (e) => errors.push(e),
+    });
+    await expect(notifier.notify({ accountId: a, gameId, kind: 'your_turn' })).resolves.toBeUndefined();
+    const left = await listSubscriptions(env.deps.db, a);
+    expect(left.map((s) => s.channel)).toEqual(['fcm']); // tot entfernt, fehlerhafter bleibt
+    expect(errors).toHaveLength(1);
+  });
+
+  it('wird vom Spiel genutzt: Beitritt, Zug und Ende landen im Postfach', async () => {
+    const { a, b, sent, sender } = await setup();
+    await addSubscription(env.deps.db, a, { channel: 'unifiedpush', endpoint: 'https://push.example/up/1' }, env.clock.now);
+    const notifier = createNotifier({ db: env.deps.db, now: env.deps.now, senders: { unifiedpush: sender('up') } });
+    const g: GameDeps = { db: env.deps.db, now: env.deps.now, rng: env.deps.rng, notifier };
+    const { inviteCode } = await createFriendGame(g, a);
+    const { gameId } = await joinFriendGame(g, inviteCode, b);
+    const { forfeitGame } = await import('../src/games');
+    await forfeitGame(g, gameId, b);
+    const kinds = (await listNotifications(env.deps.db, a, 0)).items.map((i) => i.kind);
+    expect(kinds).toEqual(['game_started', 'game_finished']);
+    expect(sent.map((s) => s.payload.kind)).toEqual(['game_started', 'game_finished']);
+    expect(sent[0]!.payload.body).toContain('Bob');
+  });
+});
+
+describe('Postfach', () => {
+  it('liefert nur Neues seit der letzten ID und räumt Altes auf', async () => {
+    const a = await makeAccount(env.deps.db);
+    const other = await makeAccount(env.deps.db);
+    const notifier = createNotifier({ db: env.deps.db, now: env.deps.now, senders: {} });
+    const { rows } = await env.deps.db.query("INSERT INTO games (mode, status, player0_id, player1_id, state) VALUES ('friend','active',$1,$2,'{}'::jsonb) RETURNING id", [a, other]);
+    const gameId = rows[0]!.id as string;
+    await notifier.notify({ accountId: a, gameId, kind: 'your_turn' });
+    env.clock.advance(60_000);
+    await notifier.notify({ accountId: a, gameId, kind: 'reminder' });
+    await notifier.notify({ accountId: other, gameId, kind: 'your_turn' });
+
+    const all = await listNotifications(env.deps.db, a, 0);
+    expect(all.items.map((i) => i.kind)).toEqual(['your_turn', 'reminder']);
+    const fresh = await listNotifications(env.deps.db, a, all.items[0]!.id);
+    expect(fresh.items.map((i) => i.kind)).toEqual(['reminder']);
+    expect((await listNotifications(env.deps.db, a, all.latestId)).items).toEqual([]);
+
+    env.clock.advance(15 * 86_400_000);
+    expect(await purgeNotifications(env.deps.db, new Date(env.clock.now.getTime() - 14 * 86_400_000))).toBe(3);
+  });
+});

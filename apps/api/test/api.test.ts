@@ -419,3 +419,33 @@ describe('Ranglisten und Fortschritt über die API', () => {
     expect((await call('GET', '/api/leaderboards/unbekannt')).status).toBe(400);
   });
 });
+
+describe('Benachrichtigungen über die API', () => {
+  it('verlangt Anmeldung und nennt die Konfiguration', async () => {
+    expect((await call('GET', '/api/notifications')).status).toBe(401);
+    expect((await call('POST', '/api/push/subscriptions', { body: { channel: 'fcm', endpoint: 't' } })).status).toBe(401);
+    expect((await call('GET', '/api/push/config')).body).toEqual({ webpush: null, fcm: false });
+  });
+
+  it('meldet Geräte an und ab und prüft Eingaben', async () => {
+    const { token } = await newGuest();
+    const sub = { channel: 'unifiedpush', endpoint: 'https://ntfy.example/up123' };
+    expect((await call('POST', '/api/push/subscriptions', { token, body: sub })).status).toBe(201);
+    expect((await call('POST', '/api/push/subscriptions', { token, body: { channel: 'unifiedpush', endpoint: 'https://127.0.0.1/x' } })).status).toBe(400);
+    expect((await call('POST', '/api/push/subscriptions', { token, body: { channel: 'webpush', endpoint: 'https://x.example/y' } })).status).toBe(400);
+    expect((await call('DELETE', '/api/push/subscriptions', { token, body: sub })).status).toBe(200);
+  });
+
+  it('liefert das Postfach seit der letzten ID', async () => {
+    const a = await newGuest('Alice');
+    const b = await newGuest('Bob');
+    const created = await call('POST', '/api/games', { token: a.token, body: {} });
+    expect(created.status).toBe(201);
+    const join = await call('POST', `/api/invites/${created.body.inviteCode}/join`, { token: b.token });
+    expect(join.status).toBeLessThan(300);
+    // Ohne Notifier in den Test-Abhängigkeiten bleibt das Postfach leer, die Abfrage selbst funktioniert.
+    const inbox = await call('GET', '/api/notifications?after=0', { token: a.token });
+    expect(inbox.status).toBe(200);
+    expect(inbox.body).toEqual({ items: [], latestId: 0 });
+  });
+});

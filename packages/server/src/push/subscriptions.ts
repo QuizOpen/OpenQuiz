@@ -1,0 +1,76 @@
+import type { Queryable } from '../db/types';
+import { validateEndpointUrl, type SafeNetOptions } from './net';
+import type { PushChannel, Subscription } from './types';
+
+export class PushError extends Error {
+  constructor(
+    public readonly code: 'invalid_input' | 'limit_reached',
+    message: string,
+  ) {
+    super(message);
+    this.name = 'PushError';
+  }
+}
+
+const MAX_PER_ACCOUNT = 10;
+const CHANNELS: PushChannel[] = ['webpush', 'unifiedpush', 'fcm'];
+
+export interface SubscribeInput {
+  channel: PushChannel;
+  endpoint: string;
+  keys?: { p256dh: string; auth: string } | null;
+}
+
+/** Meldet ein Gerät für Benachrichtigungen an (oder aktualisiert die Zuordnung). */
+export async function addSubscription(
+  db: Queryable,
+  accountId: string,
+  input: SubscribeInput,
+  now: Date,
+  net: SafeNetOptions = {},
+): Promise<void> {
+  if (!CHANNELS.includes(input.channel)) throw new PushError('invalid_input', 'Unbekannter Kanal');
+  if (input.channel === 'fcm') {
+    if (!input.endpoint || input.endpoint.length > 4096) throw new PushError('invalid_input', 'Ungültiges Token');
+  } else {
+    try {
+      validateEndpointUrl(input.endpoint, input.channel === 'unifiedpush' ? net : {});
+    } catch (err) {
+      throw new PushError('invalid_input', err instanceof Error ? err.message : 'Ungültige Adresse');
+    }
+  }
+  if (input.channel === 'webpush' && (!input.keys?.p256dh || !input.keys?.auth)) {
+    throw new PushError('invalid_input', 'Schlüssel für Web-Push fehlen');
+  }
+
+  const count = await db.query<{ n: number }>(
+    'SELECT count(*)::int AS n FROM push_subscriptions WHERE account_id = $1 AND NOT (channel = $2 AND endpoint = $3)',
+    [accountId, input.channel, input.endpoint],
+  );
+  if ((count.rows[0]?.n ?? 0) >= MAX_PER_ACCOUNT) {
+    throw new PushError('limit_reached', `Höchstens ${MAX_PER_ACCOUNT} Geräte pro Konto`);
+  }
+  // Ein Gerät kann nur zu einem Konto gehören: bei neuem Login wechselt die Zuordnung.
+  await db.query(
+    `INSERT INTO push_subscriptions (account_id, channel, endpoint, keys, created_at)
+     VALUES ($1, $2, $3, $4::jsonb, $5)
+     ON CONFLICT (channel, endpoint) DO UPDATE SET account_id = EXCLUDED.account_id, keys = EXCLUDED.keys`,
+    [accountId, input.channel, input.endpoint, input.keys ? JSON.stringify(input.keys) : null, now],
+  );
+}
+
+export async function removeSubscription(db: Queryable, accountId: string, channel: PushChannel, endpoint: string): Promise<void> {
+  await db.query('DELETE FROM push_subscriptions WHERE account_id = $1 AND channel = $2 AND endpoint = $3', [
+    accountId,
+    channel,
+    endpoint,
+  ]);
+}
+
+export async function listSubscriptions(db: Queryable, accountId: string): Promise<Subscription[]> {
+  const { rows } = await db.query<Record<string, any>>(
+    'SELECT id, account_id, channel, endpoint, keys FROM push_subscriptions WHERE account_id = $1',
+    [accountId],
+  );
+  return rows.map((r) => ({ id: r.id, accountId: r.account_id, channel: r.channel, endpoint: r.endpoint, keys: r.keys ?? null }));
+}

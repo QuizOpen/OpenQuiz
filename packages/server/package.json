@@ -13,11 +13,13 @@
     "@electric-sql/pglite": "^0.6.1",
     "@types/node": "^26.6.11",
     "@types/nodemailer": "^8.0.2",
-    "@types/pg": "^8.23.1"
+    "@types/pg": "^8.23.1",
+    "@types/web-push": "^3.6.4"
   },
   "dependencies": {
     "@openquiz/core": "*",
     "nodemailer": "^10.6.4",
-    "pg": "^8.23.1"
+    "pg": "^8.23.1",
+    "web-push": "^4.0.0"
   }
 }

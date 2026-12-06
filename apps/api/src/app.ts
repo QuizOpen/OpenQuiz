@@ -31,6 +31,10 @@ import {
   type GameDeps,
   type QuestionDeps,
   QuestionError,
+  PushError,
+  addSubscription,
+  removeSubscription,
+  listNotifications,
   getLeaderboard,
   adminEditQuestion,
   adminListQuestions,
@@ -56,6 +60,8 @@ export interface ApiContext {
   /** Hinter einem Reverse-Proxy: Client-IP aus X-Forwarded-For lesen. */
   trustProxy: boolean;
   cookieSecure: boolean;
+  /** Push-Einstellungen des Betreibers; ohne Angabe sind nur Postfach-Abfragen (Polling) möglich. */
+  push?: { vapidPublicKey?: string | null; fcmEnabled?: boolean; allowPrivateEndpoints?: boolean };
 }
 
 export const SESSION_COOKIE = 'oq_session';
@@ -165,7 +171,7 @@ export function createApp(ctx: ApiContext): Hono<Env> {
     if (err instanceof ZodError) {
       return c.json({ error: { code: 'invalid_request', message: 'Ungültige Eingabe', details: err.flatten() } }, 400);
     }
-    if (err instanceof AuthError || err instanceof GameError || err instanceof QuestionError) {
+    if (err instanceof AuthError || err instanceof GameError || err instanceof QuestionError || err instanceof PushError) {
       return c.json({ error: { code: err.code, message: err.message } }, (STATUS[err.code] ?? 400) as 400);
     }
     console.error(err);
@@ -238,6 +244,39 @@ export function createApp(ctx: ApiContext): Hono<Env> {
     const { nickname } = await json(c, z.object({ nickname: z.string().max(60) }));
     const updated = await changeNickname(ctx.auth.db, account.id, nickname, { allowReserved: account.isAdmin });
     return c.json({ account: publicAccount(updated, now()) });
+  });
+
+  // --- Benachrichtigungen -----------------------------------------------------
+
+  app.get('/api/push/config', (c) =>
+    c.json({ webpush: ctx.push?.vapidPublicKey ? { publicKey: ctx.push.vapidPublicKey } : null, fcm: ctx.push?.fcmEnabled ?? false }),
+  );
+
+  const subscribeSchema = z.object({
+    channel: z.enum(['webpush', 'unifiedpush', 'fcm']),
+    endpoint: z.string().max(4096),
+    keys: z.object({ p256dh: z.string().max(200), auth: z.string().max(100) }).nullish(),
+  });
+
+  app.post('/api/push/subscriptions', async (c) => {
+    const account = requireAccount(c);
+    const input = await json(c, subscribeSchema);
+    await addSubscription(ctx.auth.db, account.id, input, now(), { allowPrivate: ctx.push?.allowPrivateEndpoints });
+    return c.json({ ok: true }, 201);
+  });
+
+  app.delete('/api/push/subscriptions', async (c) => {
+    const account = requireAccount(c);
+    const input = await json(c, subscribeSchema.pick({ channel: true, endpoint: true }));
+    await removeSubscription(ctx.auth.db, account.id, input.channel, input.endpoint);
+    return c.json({ ok: true });
+  });
+
+  // Postfach zum Abfragen (F-Droid-App ohne Google-Dienste): nur Neues seit der letzten ID.
+  app.get('/api/notifications', async (c) => {
+    const account = requireAccount(c);
+    const after = Math.max(0, Number(c.req.query('after') ?? 0) || 0);
+    return c.json(await listNotifications(ctx.auth.db, account.id, after));
   });
 
   // --- Blockieren -------------------------------------------------------------

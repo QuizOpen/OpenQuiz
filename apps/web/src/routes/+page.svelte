@@ -3,6 +3,7 @@
   import { onMount } from 'svelte';
   import { ApiError, api, APP_MODE, serverUrl, setServerUrl, type GameSummary } from '$lib/api';
   import { session } from '$lib/session.svelte';
+  import NotifyButton from '$lib/NotifyButton.svelte';
 
   let games = $state<GameSummary[]>([]);
   let loading = $state(true);
@@ -222,6 +223,7 @@
           {/if}
         </div>
       {/if}
+      {#if !APP_MODE}<div class="row wrap"><NotifyButton /></div>{/if}
       {#if APP_MODE}
         <label for="server2">Server</label>
         <div class="row"><input id="server2" bind:value={serverInput} /><button class="secondary" onclick={saveServer}>Ändern</button></div>
