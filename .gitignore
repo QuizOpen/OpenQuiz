@@ -13,3 +13,5 @@ local.properties
 # Lokal installierte Agent-Skills
 .claude/skills/
 skills-lock.json
+build-app/
+.svelte-kit/

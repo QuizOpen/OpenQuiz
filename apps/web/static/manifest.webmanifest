@@ -1,0 +1,11 @@
+{
+  "name": "OpenQuiz",
+  "short_name": "OpenQuiz",
+  "description": "Rundenbasiertes Quizduell als Open-Source-Projekt",
+  "lang": "de",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f5fb",
+  "theme_color": "#4338ca",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
