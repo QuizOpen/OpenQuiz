@@ -1,0 +1,23 @@
+{
+  "name": "@openquiz/api",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "main": "src/app.ts",
+  "scripts": {
+    "start": "node --import tsx src/server.ts",
+    "dev": "node --import tsx --watch src/server.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "@openquiz/core": "*",
+    "@openquiz/server": "*",
+    "hono": "^4.13.23",
+    "zod": "^4.6.7"
+  }
+}

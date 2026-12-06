@@ -1,0 +1,87 @@
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { serve } from '@hono/node-server';
+import { serveStatic } from '@hono/node-server/serve-static';
+import {
+  authConfig,
+  cleanupInactiveGuests,
+  createPgDb,
+  createSmtpMailer,
+  migrate,
+  processInactivity,
+  purgeRateLimitEvents,
+  purgeStaleQueue,
+  smtpConfigFromEnv,
+  type Mailer,
+} from '@openquiz/server';
+import { createApp } from './app';
+
+function required(name: string): string {
+  const value = process.env[name];
+  if (!value) throw new Error(`Umgebungsvariable ${name} fehlt (siehe .env.example)`);
+  return value;
+}
+
+const MIGRATIONS_DIR = process.env.MIGRATIONS_DIR ?? fileURLToPath(new URL('../../../packages/db/migrations', import.meta.url));
+
+async function main() {
+  const db = createPgDb(required('DATABASE_URL'));
+  const applied = await migrate(db, MIGRATIONS_DIR);
+  if (applied.length) console.log(`Migrationen angewendet: ${applied.join(', ')}`);
+
+  const baseUrl = required('PUBLIC_BASE_URL');
+  const mailer: Mailer = createSmtpMailer(smtpConfigFromEnv(process.env));
+  const auth = { db, mailer, config: authConfig({ baseUrl, secret: required('AUTH_SECRET') }) };
+
+  // Benachrichtigungen werden in Schritt 7 ergänzt; solange gibt es keinen Notifier.
+  const games = { db };
+
+  const corsOrigins = [
+    new URL(baseUrl).origin,
+    // Ursprünge der Android-App (Capacitor).
+    'https://localhost',
+    'http://localhost',
+    'capacitor://localhost',
+    ...(process.env.CORS_ORIGINS?.split(',').map((s) => s.trim()).filter(Boolean) ?? []),
+  ];
+
+  const app = createApp({
+    auth,
+    games,
+    corsOrigins,
+    trustProxy: process.env.TRUST_PROXY === 'true',
+    cookieSecure: baseUrl.startsWith('https://'),
+  });
+
+  // Gebauten Web-Client ausliefern (Single-Page-App mit Fallback auf index.html).
+  const webDist = resolve(process.env.WEB_DIST ?? fileURLToPath(new URL('../../web/build', import.meta.url)));
+  if (existsSync(webDist)) {
+    app.use('/*', serveStatic({ root: webDist }));
+    app.get('/*', serveStatic({ path: resolve(webDist, 'index.html') }));
+  } else {
+    console.warn(`Kein Web-Build unter ${webDist}; es wird nur die API ausgeliefert.`);
+  }
+
+  const run = (name: string, fn: () => Promise<unknown>) =>
+    fn().catch((err) => console.error(`Hintergrundjob ${name} fehlgeschlagen:`, err));
+  const every = (ms: number, name: string, fn: () => Promise<unknown>) => {
+    void run(name, fn);
+    setInterval(() => void run(name, fn), ms).unref();
+  };
+  every(10 * 60_000, 'Inaktivität', async () => {
+    const r = await processInactivity(games);
+    if (r.reminded || r.expired) console.log('Inaktivität:', r);
+  });
+  every(60_000, 'Warteschlange', () => purgeStaleQueue(games));
+  every(60 * 60_000, 'Rate-Limits', () => purgeRateLimitEvents(db, new Date(Date.now() - 2 * 86_400_000)));
+  every(24 * 60 * 60_000, 'Gäste', () => cleanupInactiveGuests(auth));
+
+  const port = Number(process.env.PORT ?? 3000);
+  serve({ fetch: app.fetch, port }, () => console.log(`OpenQuiz läuft auf Port ${port}`));
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
