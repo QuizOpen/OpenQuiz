@@ -35,8 +35,8 @@ import {
 
 const DAY = 86_400_000;
 
-const cfg = (deps: GameDeps): GamesConfig => ({ ...DEFAULT_GAMES_CONFIG, ...deps.config });
-const nowOf = (deps: GameDeps): Date => (deps.now ?? (() => new Date()))();
+export const cfg = (deps: GameDeps): GamesConfig => ({ ...DEFAULT_GAMES_CONFIG, ...deps.config });
+export const nowOf = (deps: GameDeps): Date => (deps.now ?? (() => new Date()))();
 const rngOf = (deps: GameDeps) => deps.rng ?? Math.random;
 
 export interface GameRow {
@@ -90,7 +90,7 @@ async function saveState(tx: Queryable, game: GameRow, state: GameState, now: Da
   );
 }
 
-async function notify(deps: GameDeps, accountId: string | null | undefined, gameId: string, kind: NotificationKind) {
+export async function notify(deps: GameDeps, accountId: string | null | undefined, gameId: string, kind: NotificationKind) {
   if (!accountId || !deps.notifier) return;
   try {
     await deps.notifier.notify({ accountId, gameId, kind });
@@ -103,7 +103,7 @@ async function notify(deps: GameDeps, accountId: string | null | undefined, game
 // Einladungen und Beitritt
 // ---------------------------------------------------------------------------
 
-async function assertBelowGameLimit(deps: GameDeps, tx: Queryable, accountId: string): Promise<void> {
+export async function assertBelowGameLimit(deps: GameDeps, tx: Queryable, accountId: string): Promise<void> {
   const { rows } = await tx.query<{ is_guest: boolean }>('SELECT is_guest FROM accounts WHERE id = $1', [accountId]);
   if (!rows[0]) throw new GameError('forbidden', 'Konto nicht gefunden');
   const limit = rows[0].is_guest ? cfg(deps).maxActiveGamesGuest : cfg(deps).maxActiveGamesRegistered;
@@ -122,7 +122,7 @@ async function assertBelowGameLimit(deps: GameDeps, tx: Queryable, accountId: st
   }
 }
 
-async function isBlocked(tx: Queryable, a: string, b: string): Promise<boolean> {
+export async function isBlocked(tx: Queryable, a: string, b: string): Promise<boolean> {
   const { rowCount } = await tx.query(
     `SELECT 1 FROM blocks WHERE (blocker_id = $1 AND blocked_id = $2) OR (blocker_id = $2 AND blocked_id = $1)`,
     [a, b],
