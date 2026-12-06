@@ -190,9 +190,15 @@
       <p class="muted">Noch keine Partien. Starte eine gegen einen Freund oder einen Zufallsgegner.</p>
     {/if}
 
+    <div class="card row wrap">
+      <a class="button secondary" href="/contribute">Fragen beisteuern</a>
+      {#if session.role === 'reviewer' || session.role === 'admin'}<a class="button secondary" href="/review">Review</a>{/if}
+      {#if session.role === 'admin'}<a class="button secondary" href="/admin">Administration</a>{/if}
+    </div>
+
     <div class="card stack">
       <h2>Profil</h2>
-      <p class="muted">Elo {session.account.elo} · {session.account.gamesPlayed} Partien · Serie {session.account.streakDays} Tage</p>
+      <p class="muted">Rolle: {{ player: 'Spieler', author: 'Autor', reviewer: 'Reviewer', admin: 'Admin' }[session.role]} · Elo {session.account.elo} · {session.account.gamesPlayed} Partien · Serie {session.account.streakDays} Tage</p>
       {#if editingName}
         <label for="nick">Spitzname</label>
         <input id="nick" bind:value={nicknameInput} maxlength="24" />

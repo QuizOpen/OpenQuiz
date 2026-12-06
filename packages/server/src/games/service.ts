@@ -416,6 +416,7 @@ export async function getCurrentQuestion(deps: GameDeps, gameId: string, account
     const limit = GAME_CONFIG.secondsPerQuestion;
     const elapsed = (now.getTime() - startedAt.getTime()) / 1000;
     return {
+      questionId: question.id,
       roundIndex: actor.roundIndex,
       questionIndex: actor.questionIndex,
       totalQuestions: GAME_CONFIG.questionsPerRound,

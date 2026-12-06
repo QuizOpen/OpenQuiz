@@ -144,6 +144,7 @@ export interface GameSummary {
 }
 
 export interface Question {
+  questionId: string;
   roundIndex: number;
   questionIndex: number;
   totalQuestions: number;
@@ -160,3 +161,32 @@ export interface AnswerOutcome {
   correctIndex: number;
   game: GameDetail;
 }
+
+export type Role = 'player' | 'author' | 'reviewer' | 'admin';
+
+export interface RoleProgress {
+  gamesPlayed: number;
+  accountAgeDays: number;
+  acceptedContributions: number;
+  acceptanceRate: number;
+}
+
+export interface Category {
+  id: string;
+  name: string;
+}
+
+export interface QuestionContent {
+  text: string;
+  answers: [string, string, string, string];
+  correctIndex: number;
+  difficulty: 'easy' | 'medium' | 'hard';
+  source: string | null;
+}
+
+export const REPORT_REASONS: Record<string, string> = {
+  wrong_answer: 'Antwort ist falsch',
+  outdated: 'Veraltet',
+  unclear: 'Unklar formuliert',
+  offensive: 'Anstößig',
+};

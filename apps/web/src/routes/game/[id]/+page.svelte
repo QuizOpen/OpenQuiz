@@ -2,7 +2,7 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { onMount } from 'svelte';
-  import { api, serverUrl, type AnswerOutcome, type GameDetail, type Question } from '$lib/api';
+  import { REPORT_REASONS, api, serverUrl, type AnswerOutcome, type GameDetail, type Question } from '$lib/api';
   import { session } from '$lib/session.svelte';
 
   const id = $derived(page.params.id ?? '');
@@ -14,6 +14,11 @@
   let error = $state('');
   let busy = $state(false);
   let copied = $state(false);
+
+  /** Zuletzt beantwortete Frage: kann gemeldet oder (als Autor) korrigiert werden. */
+  let last = $state<{ question: Question; correctIndex: number } | null>(null);
+  let reportReason = $state('wrong_answer');
+  let reportState = $state<'idle' | 'sent' | 'locked'>('idle');
 
   let countdown: ReturnType<typeof setInterval> | undefined;
   let pollTimer: ReturnType<typeof setInterval> | undefined;
@@ -82,6 +87,8 @@
     try {
       const out = await api<AnswerOutcome>('POST', `/games/${id}/answer`, { choice });
       feedback = { choice, correct: out.correct, correctIndex: out.correctIndex, timedOut: out.timedOut };
+      last = { question, correctIndex: out.correctIndex };
+      reportState = 'idle';
       detail = out.game;
       setTimeout(async () => {
         feedback = null;
@@ -138,6 +145,30 @@
     await navigator.clipboard?.writeText(inviteLink);
     copied = true;
     setTimeout(() => (copied = false), 2000);
+  }
+
+  async function report() {
+    if (!last) return;
+    try {
+      const res = await api<{ locked: boolean }>('POST', `/questions/${last.question.questionId}/report`, { reason: reportReason });
+      reportState = res.locked ? 'locked' : 'sent';
+    } catch (e) {
+      fail(e);
+    }
+  }
+
+  function suggestCorrection() {
+    if (!last) return;
+    const q = last.question;
+    sessionStorage.setItem(
+      'oq_correction',
+      JSON.stringify({
+        questionId: q.questionId,
+        categoryId: q.categoryId,
+        content: { text: q.text, answers: q.answers, correctIndex: last.correctIndex, difficulty: 'medium', source: null },
+      }),
+    );
+    void goto('/contribute');
   }
 
   async function rematch() {
@@ -261,6 +292,26 @@
       </div>
     {/if}
 
+    {#if last}
+      <details class="card">
+        <summary>Letzte Frage melden oder korrigieren</summary>
+        <div class="stack" style="margin-top: .75rem">
+          <p class="muted">„{last.question.text}"</p>
+          {#if reportState === 'idle'}
+            <div class="row wrap">
+              <select bind:value={reportReason} aria-label="Grund">
+                {#each Object.entries(REPORT_REASONS) as [k, v] (k)}<option value={k}>{v}</option>{/each}
+              </select>
+              <button class="secondary" onclick={report}>Melden</button>
+            </div>
+          {:else}
+            <p class="pill-ok">Danke für den Hinweis!{reportState === 'locked' ? ' Die Frage wird geprüft.' : ''}</p>
+          {/if}
+          {#if session.role !== 'player'}<button class="secondary" onclick={suggestCorrection}>Korrektur vorschlagen</button>{/if}
+        </div>
+      </details>
+    {/if}
+
     <div class="card stack">
       <h2>Runden</h2>
       <div class="rounds">
@@ -284,6 +335,8 @@
 {/if}
 
 <style>
+  select { font: inherit; padding: 0.7rem; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); flex: 1; min-width: 0; }
+  summary { cursor: pointer; font-weight: 600; }
   .big { font-size: 2rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
   .cat, .answer { text-align: left; }
   .answer { background: var(--card); color: var(--text); border-color: var(--border); }

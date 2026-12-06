@@ -1,0 +1,420 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import {
+  QuestionError,
+  adminEditQuestion,
+  adminListQuestions,
+  adminSetQuestionStatus,
+  decideContribution,
+  getReviewQueue,
+  getRoleInfo,
+  listMyContributions,
+  proposeCorrection,
+  releaseLockedQuestion,
+  reportQuestion,
+  setAdminFlag,
+  submitQuestion,
+  type QuestionDeps,
+} from '../src/questions';
+import { createFriendGame, joinFriendGame, chooseCategory, type GameDeps } from '../src/games';
+import { createTestEnv, makeAccount, makeUser, seedQuestions, type TestEnv } from './helpers';
+
+const DAY = 86_400_000;
+let env: TestEnv;
+let deps: QuestionDeps;
+
+beforeEach(async () => {
+  env = await createTestEnv();
+  deps = { db: env.deps.db, now: env.deps.now };
+  await seedQuestions(deps.db, 8, ['geografie', 'geschichte', 'sport']);
+});
+
+const expectQErr = async (p: Promise<unknown>, code: string) =>
+  expect(p).rejects.toMatchObject({ name: 'QuestionError', code });
+
+const good = (n = 1) => ({
+  text: `Wie heißt die Hauptstadt von Land Nummer ${n}?`,
+  answers: ['Alpha', 'Beta', 'Gamma', 'Delta'],
+  correctIndex: 2,
+});
+
+const statusOf = async (id: string) =>
+  (await deps.db.query('SELECT status FROM questions WHERE id = $1', [id])).rows[0]!.status as string;
+
+async function oneApprovedQuestion(): Promise<string> {
+  return (await deps.db.query("SELECT id FROM questions WHERE status = 'approved' ORDER BY id LIMIT 1")).rows[0]!.id;
+}
+
+/** Spieler hat die Frage im Spiel gesehen. */
+async function markSeen(accountId: string, questionId: string) {
+  await deps.db.query('INSERT INTO seen_questions (account_id, question_id) VALUES ($1, $2) ON CONFLICT DO NOTHING', [accountId, questionId]);
+}
+
+describe('Rollen und Fortschritt', () => {
+  it('berechnet die Rolle aus dem Konto', async () => {
+    expect((await getRoleInfo(deps, await makeUser(deps.db, 'player'))).role).toBe('player');
+    expect((await getRoleInfo(deps, await makeUser(deps.db, 'author'))).role).toBe('author');
+    expect((await getRoleInfo(deps, await makeUser(deps.db, 'reviewer'))).role).toBe('reviewer');
+    expect((await getRoleInfo(deps, await makeUser(deps.db, 'admin'))).role).toBe('admin');
+    const guest = await makeAccount(deps.db, { guest: true });
+    await deps.db.query('UPDATE accounts SET games_played = 99, created_at = $2 WHERE id = $1', [guest, new Date(0)]);
+    expect((await getRoleInfo(deps, guest)).role).toBe('player');
+  });
+
+  it('liest Schwellen aus den Einstellungen', async () => {
+    const u = await makeUser(deps.db, 'player');
+    await deps.db.query('UPDATE accounts SET games_played = 3 WHERE id = $1', [u]);
+    expect((await getRoleInfo(deps, u)).role).toBe('player');
+    await deps.db.query(`INSERT INTO settings (key, value) VALUES ('role_thresholds', '{"author": {"minGames": 3}}')`);
+    expect((await getRoleInfo(deps, u)).role).toBe('author');
+  });
+
+  it('meldet den Fortschritt fürs Profil', async () => {
+    const u = await makeUser(deps.db, 'reviewer');
+    await deps.db.query('UPDATE accounts SET rejected_contributions = 5 WHERE id = $1', [u]);
+    expect((await getRoleInfo(deps, u)).progress).toMatchObject({ gamesPlayed: 20, accountAgeDays: 30, acceptedContributions: 25, acceptanceRate: 0.83 });
+  });
+});
+
+describe('Einreichen', () => {
+  it('verlangt die Rolle Autor', async () => {
+    const player = await makeUser(deps.db, 'player');
+    await expectQErr(submitQuestion(deps, player, 'sport', good()), 'forbidden');
+    const guest = await makeAccount(deps.db, { guest: true });
+    await expectQErr(submitQuestion(deps, guest, 'sport', good()), 'forbidden');
+  });
+
+  it('legt Frage und Beitrag an, die Frage ist noch nicht im Spiel', async () => {
+    const author = await makeUser(deps.db, 'author');
+    const { questionId, contributionId } = await submitQuestion(deps, author, 'sport', good());
+    expect(await statusOf(questionId)).toBe('pending');
+    const mine = await listMyContributions(deps, author);
+    expect(mine).toEqual([expect.objectContaining({ id: contributionId, kind: 'new_question', status: 'pending' })]);
+  });
+
+  it('prüft den Inhalt', async () => {
+    const author = await makeUser(deps.db, 'author');
+    const bad = [
+      { ...good(), text: 'Kurz?' },
+      { ...good(), answers: ['A', 'B', 'C'] },
+      { ...good(), answers: ['A', 'a', 'C', 'D'] },
+      { ...good(), answers: ['A', 'B', 'C', ''] },
+      { ...good(), correctIndex: 4 },
+      { ...good(), difficulty: 'extrem' as never },
+    ];
+    for (const input of bad) await expectQErr(submitQuestion(deps, author, 'sport', input), 'invalid_input');
+    await expectQErr(submitQuestion(deps, author, 'gibtsnicht', good()), 'invalid_input');
+  });
+
+  it('begrenzt offene Beiträge', async () => {
+    const author = await makeUser(deps.db, 'author');
+    const limited = { ...deps, maxPendingPerAuthor: 2 };
+    await submitQuestion(limited, author, 'sport', good(1));
+    await submitQuestion(limited, author, 'sport', good(2));
+    await expectQErr(submitQuestion(limited, author, 'sport', good(3)), 'limit_reached');
+  });
+});
+
+describe('Review', () => {
+  it('zeigt Reviewern die Warteschlange ohne eigene Beiträge', async () => {
+    const author = await makeUser(deps.db, 'author', 'Autor');
+    const reviewer = await makeUser(deps.db, 'reviewer');
+    await submitQuestion(deps, author, 'sport', good(1));
+    await submitQuestion(deps, reviewer, 'sport', good(2));
+    const queue = await getReviewQueue(deps, reviewer);
+    expect(queue.contributions).toHaveLength(1);
+    expect(queue.contributions[0]).toMatchObject({ kind: 'new_question', author: { nickname: 'Autor' }, current: null });
+    expect(queue.contributions[0]!.proposed.text).toContain('Nummer 1');
+    await expectQErr(getReviewQueue(deps, author), 'forbidden');
+  });
+
+  it('gibt eine neue Frage frei: sie kommt ins Spiel und zählt für den Autor', async () => {
+    const author = await makeUser(deps.db, 'author');
+    const reviewer = await makeUser(deps.db, 'reviewer');
+    const { contributionId, questionId } = await submitQuestion(deps, author, 'sport', good());
+    await decideContribution(deps, reviewer, contributionId, 'accept', 'Passt');
+    expect(await statusOf(questionId)).toBe('approved');
+    const acc = await deps.db.query('SELECT accepted_contributions AS a FROM accounts WHERE id = $1', [author]);
+    expect(acc.rows[0]!.a).toBe(1);
+    expect((await listMyContributions(deps, author))[0]).toMatchObject({ status: 'accepted', reviewNote: 'Passt' });
+    // Doppelte Entscheidung verhindern.
+    await expectQErr(decideContribution(deps, reviewer, contributionId, 'reject'), 'invalid_state');
+  });
+
+  it('lehnt ab: Frage wird entfernt, die Ablehnung zählt', async () => {
+    const author = await makeUser(deps.db, 'author');
+    const reviewer = await makeUser(deps.db, 'reviewer');
+    const { contributionId, questionId } = await submitQuestion(deps, author, 'sport', good());
+    await decideContribution(deps, reviewer, contributionId, 'reject', 'Doppelt');
+    expect(await statusOf(questionId)).toBe('removed');
+    const acc = await deps.db.query('SELECT rejected_contributions AS r FROM accounts WHERE id = $1', [author]);
+    expect(acc.rows[0]!.r).toBe(1);
+  });
+
+  it('verbietet das Freigeben eigener und fremder Rechte', async () => {
+    const reviewer = await makeUser(deps.db, 'reviewer');
+    const author = await makeUser(deps.db, 'author');
+    const mine = await submitQuestion(deps, reviewer, 'sport', good());
+    await expectQErr(decideContribution(deps, reviewer, mine.contributionId, 'accept'), 'forbidden');
+    const theirs = await submitQuestion(deps, author, 'sport', good(2));
+    await expectQErr(decideContribution(deps, author, theirs.contributionId, 'accept'), 'forbidden');
+    const admin = await makeUser(deps.db, 'admin');
+    const adminOwn = await submitQuestion(deps, admin, 'sport', good(3));
+    await expectQErr(decideContribution(deps, admin, adminOwn.contributionId, 'accept'), 'forbidden');
+    await decideContribution(deps, admin, theirs.contributionId, 'accept'); // fremde darf ein Admin
+  });
+
+  it('übernimmt eine Korrektur als neue Version und behält den Verlauf', async () => {
+    const author = await makeUser(deps.db, 'author');
+    const reviewer = await makeUser(deps.db, 'reviewer');
+    const qid = await oneApprovedQuestion();
+    const { contributionId } = await proposeCorrection(deps, author, qid, { ...good(), correctIndex: 1 });
+
+    const queue = await getReviewQueue(deps, reviewer);
+    const item = queue.contributions.find((c) => c.id === contributionId)!;
+    expect(item.kind).toBe('correction');
+    expect(item.current?.text).toContain('Frage '); // alte Fassung zum Vergleichen
+    expect(item.proposed.correctIndex).toBe(1);
+
+    // Bis zur Freigabe gilt die alte Fassung weiter.
+    const before = await deps.db.query('SELECT current_version FROM questions WHERE id = $1', [qid]);
+    expect(before.rows[0]!.current_version).toBe(1);
+    await decideContribution(deps, reviewer, contributionId, 'accept');
+    const after = await deps.db.query('SELECT current_version FROM questions WHERE id = $1', [qid]);
+    expect(after.rows[0]!.current_version).toBe(2);
+    expect((await deps.db.query('SELECT count(*)::int AS n FROM question_versions WHERE question_id = $1', [qid])).rows[0]!.n).toBe(2);
+  });
+
+  it('ersetzt konkurrierende Korrekturen, ohne die Autoren zu belasten', async () => {
+    const a1 = await makeUser(deps.db, 'author');
+    const a2 = await makeUser(deps.db, 'author');
+    const reviewer = await makeUser(deps.db, 'reviewer');
+    const qid = await oneApprovedQuestion();
+    const c1 = await proposeCorrection(deps, a1, qid, { ...good(1) });
+    const c2 = await proposeCorrection(deps, a2, qid, { ...good(2) });
+    await decideContribution(deps, reviewer, c1.contributionId, 'accept');
+    const second = await deps.db.query('SELECT status, review_note FROM contributions WHERE id = $1', [c2.contributionId]);
+    expect(second.rows[0]).toMatchObject({ status: 'rejected', review_note: expect.stringContaining('ersetzt') });
+    const acc = await deps.db.query('SELECT rejected_contributions AS r FROM accounts WHERE id = $1', [a2]);
+    expect(acc.rows[0]!.r).toBe(0);
+  });
+
+  it('verhindert wirkungslose und doppelte Korrekturen', async () => {
+    const author = await makeUser(deps.db, 'author');
+    const qid = await oneApprovedQuestion();
+    const current = await deps.db.query('SELECT text, answers, correct_index FROM question_versions WHERE question_id = $1', [qid]);
+    const same = { text: current.rows[0]!.text, answers: current.rows[0]!.answers, correctIndex: current.rows[0]!.correct_index };
+    await expectQErr(proposeCorrection(deps, author, qid, same), 'invalid_input');
+    await proposeCorrection(deps, author, qid, good(1));
+    await expectQErr(proposeCorrection(deps, author, qid, good(2)), 'invalid_state');
+    const pendingQ = (await submitQuestion(deps, author, 'sport', good(9))).questionId;
+    await expectQErr(proposeCorrection(deps, author, pendingQ, good(3)), 'not_found');
+  });
+
+  it('schaltet Autoren nach genug angenommenen Beiträgen zum Reviewer frei', async () => {
+    const author = await makeUser(deps.db, 'author');
+    const reviewer = await makeUser(deps.db, 'reviewer');
+    await deps.db.query('UPDATE accounts SET accepted_contributions = 19 WHERE id = $1', [author]);
+    expect((await getRoleInfo(deps, author)).role).toBe('author');
+    const { contributionId } = await submitQuestion(deps, author, 'sport', good());
+    await decideContribution(deps, reviewer, contributionId, 'accept');
+    expect((await getRoleInfo(deps, author)).role).toBe('reviewer');
+  });
+});
+
+describe('Meldungen und Sperre', () => {
+  async function reporters(n: number, kind: 'registered' | 'guest', qid: string) {
+    const ids: string[] = [];
+    for (let i = 0; i < n; i++) {
+      const id = kind === 'registered' ? await makeUser(deps.db, 'player') : await makeAccount(deps.db, { guest: true });
+      if (kind === 'guest') await deps.db.query('UPDATE accounts SET games_played = 6 WHERE id = $1', [id]);
+      await markSeen(id, qid);
+      ids.push(id);
+    }
+    return ids;
+  }
+
+  it('verlangt, dass der Melder die Frage gesehen hat', async () => {
+    const qid = await oneApprovedQuestion();
+    const p = await makeUser(deps.db, 'player');
+    await expectQErr(reportQuestion(deps, p, qid, 'unclear'), 'not_seen');
+    await markSeen(p, qid);
+    expect(await reportQuestion(deps, p, qid, 'unclear')).toEqual({ locked: false });
+    await expectQErr(reportQuestion(deps, p, qid, 'bogus' as never), 'invalid_input');
+  });
+
+  it('sperrt bei zwei gesicherten Konten (Gewicht 4) und nimmt die Frage aus dem Pool', async () => {
+    const qid = await oneApprovedQuestion();
+    const [a, b] = await reporters(2, 'registered', qid);
+    expect((await reportQuestion(deps, a!, qid, 'wrong_answer')).locked).toBe(false);
+    expect((await reportQuestion(deps, b!, qid, 'wrong_answer')).locked).toBe(true);
+    expect(await statusOf(qid)).toBe('locked');
+  });
+
+  it('sperrt bei vier Gästen mit genug Partien, aber nicht bei Gästen ohne Erfahrung oder doppelten Meldungen', async () => {
+    const qid = await oneApprovedQuestion();
+    const rookies: string[] = [];
+    for (let i = 0; i < 6; i++) {
+      const id = await makeAccount(deps.db, { guest: true });
+      await markSeen(id, qid);
+      rookies.push(id);
+    }
+    for (const id of rookies) await reportQuestion(deps, id, qid, 'wrong_answer');
+    expect(await statusOf(qid)).toBe('approved'); // Gewicht 0
+
+    const guests = await reporters(4, 'guest', qid);
+    await reportQuestion(deps, guests[0]!, qid, 'wrong_answer');
+    await reportQuestion(deps, guests[0]!, qid, 'outdated'); // zählt nicht doppelt
+    await reportQuestion(deps, guests[1]!, qid, 'wrong_answer');
+    await reportQuestion(deps, guests[2]!, qid, 'wrong_answer');
+    expect(await statusOf(qid)).toBe('approved');
+    await reportQuestion(deps, guests[3]!, qid, 'wrong_answer');
+    expect(await statusOf(qid)).toBe('locked');
+  });
+
+  it('gesperrte Fragen erscheinen im Review mit Meldegründen, nicht aber im Spiel', async () => {
+    const qid = await oneApprovedQuestion();
+    const [a, b] = await reporters(2, 'registered', qid);
+    await reportQuestion(deps, a!, qid, 'wrong_answer');
+    await reportQuestion(deps, b!, qid, 'outdated');
+    const reviewer = await makeUser(deps.db, 'reviewer');
+    const { lockedQuestions } = await getReviewQueue(deps, reviewer);
+    expect(lockedQuestions).toHaveLength(1);
+    expect(lockedQuestions[0]).toMatchObject({ questionId: qid, weight: 4 });
+    expect(lockedQuestions[0]!.reports).toHaveLength(2);
+
+    // Im Pool für neue Partien ist sie nicht mehr: alle anderen Kategorien-Fragen bleiben.
+    const pool = await deps.db.query("SELECT count(*)::int AS n FROM questions WHERE status = 'approved'");
+    expect(pool.rows[0]!.n).toBe(23);
+  });
+
+  it('hebt die Sperre auf, setzt Meldungen zurück und schützt 30 Tage', async () => {
+    const qid = await oneApprovedQuestion();
+    const [a, b, c] = await reporters(3, 'registered', qid);
+    await reportQuestion(deps, a!, qid, 'unclear');
+    await reportQuestion(deps, b!, qid, 'unclear');
+    const reviewer = await makeUser(deps.db, 'reviewer');
+    await releaseLockedQuestion(deps, reviewer, qid);
+    expect(await statusOf(qid)).toBe('approved');
+    await expectQErr(releaseLockedQuestion(deps, reviewer, qid), 'invalid_state');
+
+    // Während der Schutzfrist bleibt die Frage trotz neuer Meldungen offen.
+    expect((await reportQuestion(deps, c!, qid, 'unclear')).locked).toBe(false);
+    const extra = await reporters(3, 'registered', qid);
+    for (const id of extra) await reportQuestion(deps, id, qid, 'unclear');
+    expect(await statusOf(qid)).toBe('approved');
+
+    // Nach 31 Tagen zählen nur Meldungen seit der Freigabe, und das reicht dann für eine neue Sperre.
+    env.clock.advance(31 * DAY);
+    const again = await reporters(2, 'registered', qid);
+    await reportQuestion(deps, again[0]!, qid, 'unclear');
+    expect((await reportQuestion(deps, again[1]!, qid, 'unclear')).locked).toBe(true);
+  });
+
+  it('gibt eine gesperrte Frage frei, wenn eine Korrektur angenommen wird', async () => {
+    const qid = await oneApprovedQuestion();
+    const [a, b] = await reporters(2, 'registered', qid);
+    await reportQuestion(deps, a!, qid, 'wrong_answer');
+    await reportQuestion(deps, b!, qid, 'wrong_answer');
+    const author = await makeUser(deps.db, 'author');
+    const reviewer = await makeUser(deps.db, 'reviewer');
+    const { contributionId } = await proposeCorrection(deps, author, qid, good());
+    await decideContribution(deps, reviewer, contributionId, 'accept');
+    expect(await statusOf(qid)).toBe('approved');
+    const q = await deps.db.query('SELECT protected_until FROM questions WHERE id = $1', [qid]);
+    expect(q.rows[0]!.protected_until).not.toBeNull();
+  });
+
+  it('meldet nur freigegebene Fragen', async () => {
+    const author = await makeUser(deps.db, 'author');
+    const { questionId } = await submitQuestion(deps, author, 'sport', good());
+    const p = await makeUser(deps.db, 'player');
+    await markSeen(p, questionId);
+    await expectQErr(reportQuestion(deps, p, questionId, 'unclear'), 'not_found');
+  });
+});
+
+describe('Administration', () => {
+  it('ist Admins vorbehalten', async () => {
+    const reviewer = await makeUser(deps.db, 'reviewer');
+    await expectQErr(adminListQuestions(deps, reviewer), 'forbidden');
+    await expectQErr(adminSetQuestionStatus(deps, reviewer, await oneApprovedQuestion(), 'removed'), 'forbidden');
+  });
+
+  it('listet, filtert und durchsucht Fragen', async () => {
+    const admin = await makeUser(deps.db, 'admin');
+    const all = await adminListQuestions(deps, admin, { limit: 5 });
+    expect(all.total).toBe(24);
+    expect(all.questions).toHaveLength(5);
+    const sport = await adminListQuestions(deps, admin, { categoryId: 'sport' });
+    expect(sport.total).toBe(8);
+    const search = await adminListQuestions(deps, admin, { search: 'Frage sport 3' });
+    expect(search.total).toBe(1);
+    expect((await adminListQuestions(deps, admin, { status: 'removed' })).total).toBe(0);
+    // Sonderzeichen in der Suche werden nicht als Muster gedeutet.
+    expect((await adminListQuestions(deps, admin, { search: '%' })).total).toBe(0);
+  });
+
+  it('entfernt Fragen (mit Verlauf) und stellt sie wieder her', async () => {
+    const admin = await makeUser(deps.db, 'admin');
+    const qid = await oneApprovedQuestion();
+    await adminSetQuestionStatus(deps, admin, qid, 'removed');
+    expect(await statusOf(qid)).toBe('removed');
+    expect((await adminListQuestions(deps, admin, { status: 'removed' })).total).toBe(1);
+    expect((await deps.db.query('SELECT count(*)::int AS n FROM question_versions WHERE question_id = $1', [qid])).rows[0]!.n).toBe(1);
+    await adminSetQuestionStatus(deps, admin, qid, 'approved');
+    expect(await statusOf(qid)).toBe('approved');
+    await expectQErr(adminSetQuestionStatus(deps, admin, '00000000-0000-0000-0000-000000000000', 'removed'), 'not_found');
+  });
+
+  it('bearbeitet Fragen direkt mit neuer Version', async () => {
+    const admin = await makeUser(deps.db, 'admin');
+    const qid = await oneApprovedQuestion();
+    await adminEditQuestion(deps, admin, qid, good(7));
+    const row = (await deps.db.query(
+      'SELECT q.current_version, v.text FROM questions q JOIN question_versions v ON v.question_id = q.id AND v.version = q.current_version WHERE q.id = $1',
+      [qid],
+    )).rows[0]!;
+    expect(row.current_version).toBe(2);
+    expect(row.text).toContain('Nummer 7');
+  });
+
+  it('vergibt Admin-Rechte, aber nie an Gäste und lässt den letzten Admin bestehen', async () => {
+    const admin = await makeUser(deps.db, 'admin');
+    const other = await makeUser(deps.db, 'player');
+    const guest = await makeAccount(deps.db, { guest: true });
+    await expectQErr(setAdminFlag(deps, admin, guest, true), 'invalid_input');
+    await expectQErr(setAdminFlag(deps, admin, admin, false), 'invalid_state');
+    await setAdminFlag(deps, admin, other, true);
+    expect((await getRoleInfo(deps, other)).role).toBe('admin');
+    await setAdminFlag(deps, other, admin, false);
+    expect((await getRoleInfo(deps, admin)).role).not.toBe('admin');
+    await expectQErr(setAdminFlag(deps, other, other, false), 'invalid_state');
+  });
+});
+
+describe('Zusammenspiel mit dem Spiel', () => {
+  it('nimmt freigegebene Einreichungen in neue Partien auf', async () => {
+    const gdeps: GameDeps = { db: deps.db, now: env.deps.now, rng: env.deps.rng };
+    const author = await makeUser(deps.db, 'author');
+    const reviewer = await makeUser(deps.db, 'reviewer');
+    // Kategorie 'kunst' hat nur die Einreichungen und erreicht das Minimum von 6 Fragen.
+    await deps.db.query("INSERT INTO categories (id, name) VALUES ('kunst', 'Kunst')");
+    for (let i = 0; i < 6; i++) {
+      const { contributionId } = await submitQuestion(deps, author, 'kunst', good(i));
+      await decideContribution(deps, reviewer, contributionId, 'accept');
+    }
+    const a = await makeUser(deps.db, 'player');
+    const b = await makeUser(deps.db, 'player');
+    const { inviteCode } = await createFriendGame(gdeps, a);
+    const { gameId } = await joinFriendGame(gdeps, inviteCode, b);
+    const state = (await deps.db.query('SELECT state FROM games WHERE id = $1', [gameId])).rows[0]!.state;
+    const offered = new Set<string>(state.rounds.flatMap((r: { categoryChoices: string[] }) => r.categoryChoices));
+    expect(offered.has('kunst')).toBe(true);
+    const round = state.rounds.findIndex((r: { categoryChoices: string[] }) => r.categoryChoices.includes('kunst'));
+    if (round === 0) await expect(chooseCategory(gdeps, gameId, a, 'kunst')).resolves.toBeTruthy();
+  });
+
+  it('QuestionError ist von anderen Fehlern unterscheidbar', () => {
+    expect(new QuestionError('forbidden', 'x')).toBeInstanceOf(Error);
+  });
+});

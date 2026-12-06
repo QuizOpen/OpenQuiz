@@ -36,6 +36,7 @@ async function main() {
 
   // Benachrichtigungen werden in Schritt 7 ergänzt; solange gibt es keinen Notifier.
   const games = { db };
+  const questions = { db };
 
   const corsOrigins = [
     new URL(baseUrl).origin,
@@ -49,6 +50,7 @@ async function main() {
   const app = createApp({
     auth,
     games,
+    questions,
     corsOrigins,
     trustProxy: process.env.TRUST_PROXY === 'true',
     cookieSecure: baseUrl.startsWith('https://'),

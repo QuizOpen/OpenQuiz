@@ -12,6 +12,7 @@ beforeEach(async () => {
   app = createApp({
     auth: env.deps,
     games: { db: env.deps.db, now: env.deps.now, rng: env.deps.rng },
+    questions: { db: env.deps.db, now: env.deps.now },
     corsOrigins: ['https://app.example'],
     trustProxy: true,
     cookieSecure: false,
@@ -269,5 +270,129 @@ describe('Zufallsgegner über die API', () => {
     await call('POST', '/api/matchmaking', { token: alice.token });
     await call('DELETE', '/api/matchmaking', { token: alice.token });
     expect((await call('GET', '/api/matchmaking', { token: alice.token })).body).toMatchObject({ waiting: false });
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Rollen, Beiträge, Review, Administration
+// ---------------------------------------------------------------------------
+
+import { createSession } from '../../../packages/server/src/auth/sessions';
+import { makeUser, type TestRole } from '../../../packages/server/test/helpers';
+
+async function userWithRole(role: TestRole) {
+  const id = await makeUser(env.deps.db, role);
+  const token = await createSession(env.deps.db, id, env.clock.now, 30);
+  return { id, token };
+}
+
+const newQuestion = (n = 1) => ({
+  categoryId: 'sport',
+  text: `Wie viele Spieler stehen bei Mannschaft ${n} auf dem Feld?`,
+  answers: ['9', '10', '11', '12'],
+  correctIndex: 2,
+});
+
+describe('Rollen über die API', () => {
+  it('liefert Rolle und Fortschritt mit dem Konto', async () => {
+    const author = await userWithRole('author');
+    const me = await call('GET', '/api/me', { token: author.token });
+    expect(me.body.role).toBe('author');
+    expect(me.body.progress).toMatchObject({ gamesPlayed: 20 });
+    const guest = await newGuest();
+    expect((await call('GET', '/api/me', { token: guest.token })).body.role).toBe('player');
+  });
+
+  it('liefert die Kategorien öffentlich', async () => {
+    const res = await call('GET', '/api/categories');
+    expect(res.status).toBe(200);
+    expect(res.body.categories.map((c: { id: string }) => c.id)).toContain('sport');
+  });
+
+  it('spielt den Beitrags-Workflow durch: einreichen, prüfen, freigeben', async () => {
+    const author = await userWithRole('author');
+    const reviewer = await userWithRole('reviewer');
+    const player = await userWithRole('player');
+
+    expect((await call('POST', '/api/contributions', { token: player.token, body: newQuestion() })).status).toBe(403);
+    expect((await call('POST', '/api/contributions', { body: newQuestion() })).status).toBe(401);
+    const bad = await call('POST', '/api/contributions', { token: author.token, body: { ...newQuestion(), answers: ['a', 'b'] } });
+    expect(bad.status).toBe(400);
+
+    const created = await call('POST', '/api/contributions', { token: author.token, body: newQuestion() });
+    expect(created.status).toBe(201);
+    const mine = await call('GET', '/api/contributions', { token: author.token });
+    expect(mine.body.contributions[0]).toMatchObject({ status: 'pending', kind: 'new_question' });
+
+    expect((await call('GET', '/api/review/queue', { token: author.token })).status).toBe(403);
+    const queue = await call('GET', '/api/review/queue', { token: reviewer.token });
+    expect(queue.body.contributions).toHaveLength(1);
+    const contributionId = queue.body.contributions[0].id;
+
+    const decided = await call('POST', `/api/review/contributions/${contributionId}`, {
+      token: reviewer.token,
+      body: { decision: 'accept', note: 'Gut' },
+    });
+    expect(decided.status).toBe(200);
+    expect((await call('GET', '/api/contributions', { token: author.token })).body.contributions[0].status).toBe('accepted');
+    const again = await call('POST', `/api/review/contributions/${contributionId}`, { token: reviewer.token, body: { decision: 'reject' } });
+    expect(again.status).toBe(409);
+  });
+
+  it('nimmt Meldungen von gesehenen Fragen an und sperrt bei genug Gewicht', async () => {
+    const { rows } = await env.deps.db.query("SELECT id FROM questions WHERE status = 'approved' LIMIT 1");
+    const qid = rows[0].id as string;
+    const a = await userWithRole('player');
+    const b = await userWithRole('player');
+    expect((await call('POST', `/api/questions/${qid}/report`, { token: a.token, body: { reason: 'unclear' } })).body.error.code).toBe('not_seen');
+    for (const u of [a, b]) await env.deps.db.query('INSERT INTO seen_questions (account_id, question_id) VALUES ($1, $2)', [u.id, qid]);
+    expect((await call('POST', `/api/questions/${qid}/report`, { token: a.token, body: { reason: 'unclear' } })).body).toEqual({ locked: false });
+    expect((await call('POST', `/api/questions/${qid}/report`, { token: b.token, body: { reason: 'nonsense' } })).status).toBe(400);
+    expect((await call('POST', `/api/questions/${qid}/report`, { token: b.token, body: { reason: 'wrong_answer' } })).body).toEqual({ locked: true });
+
+    const reviewer = await userWithRole('reviewer');
+    const queue = await call('GET', '/api/review/queue', { token: reviewer.token });
+    expect(queue.body.lockedQuestions).toHaveLength(1);
+    expect((await call('POST', `/api/review/questions/${qid}/release`, { token: reviewer.token })).status).toBe(200);
+  });
+
+  it('beschränkt die Administration auf Admins', async () => {
+    const reviewer = await userWithRole('reviewer');
+    const admin = await userWithRole('admin');
+    expect((await call('GET', '/api/admin/questions', { token: reviewer.token })).status).toBe(403);
+
+    const list = await call('GET', '/api/admin/questions?categoryId=sport&limit=3', { token: admin.token });
+    expect(list.status).toBe(200);
+    expect(list.body.total).toBe(8);
+    expect(list.body.questions).toHaveLength(3);
+    const qid = list.body.questions[0].id;
+
+    expect((await call('GET', '/api/admin/questions?status=kaputt', { token: admin.token })).status).toBe(400);
+    expect((await call('POST', `/api/admin/questions/${qid}/status`, { token: reviewer.token, body: { status: 'removed' } })).status).toBe(403);
+    expect((await call('POST', `/api/admin/questions/${qid}/status`, { token: admin.token, body: { status: 'removed' } })).status).toBe(200);
+    expect((await call('GET', '/api/admin/questions?status=removed', { token: admin.token })).body.total).toBe(1);
+
+    const edited = await call('PUT', `/api/admin/questions/${qid}`, { token: admin.token, body: newQuestion(5) });
+    expect(edited.status).toBe(200);
+
+    const found = await call('GET', `/api/admin/accounts?search=spieler`, { token: admin.token });
+    expect(found.body.accounts.length).toBeGreaterThan(0);
+    const target = found.body.accounts.find((a: { id: string }) => a.id === reviewer.id);
+    expect((await call('POST', `/api/admin/accounts/${target.id}/admin`, { token: admin.token, body: { isAdmin: true } })).status).toBe(200);
+    expect((await call('GET', '/api/me', { token: reviewer.token })).body.role).toBe('admin');
+  });
+
+  it('gibt die Frage-ID im Spiel heraus, damit Spieler sie melden können', async () => {
+    const alice = await newGuest();
+    const bob = await newGuest();
+    const { inviteCode, gameId } = (await call('POST', '/api/games', { token: alice.token })).body;
+    await call('POST', `/api/invites/${inviteCode}/join`, { token: bob.token });
+    const detail = await call('GET', `/api/games/${gameId}`, { token: alice.token });
+    await call('POST', `/api/games/${gameId}/category`, { token: alice.token, body: { categoryId: detail.body.view.rounds[0].categoryChoices[0] } });
+    const q = await call('GET', `/api/games/${gameId}/question`, { token: alice.token });
+    expect(q.body.questionId).toMatch(/^[0-9a-f-]{36}$/);
+    await call('POST', `/api/games/${gameId}/answer`, { token: alice.token, body: { choice: 0 } });
+    const report = await call('POST', `/api/questions/${q.body.questionId}/report`, { token: alice.token, body: { reason: 'unclear' } });
+    expect(report.status).toBe(200);
   });
 });

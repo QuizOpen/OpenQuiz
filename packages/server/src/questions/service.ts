@@ -1,0 +1,447 @@
+import {
+  DEFAULT_REPORT_CONFIG,
+  canReviewSubmission,
+  protectionEnd,
+  shouldLockQuestion,
+  totalReportWeight,
+  type Report,
+  type ReportReason,
+} from '@openquiz/core';
+import type { Queryable } from '../db/types';
+import { categoryExists, insertVersion, loadVersion, mapContent, sameContent, validateContent } from './content';
+import { getRoleInfo, nowOf, requirePermission } from './roles';
+import {
+  QuestionError,
+  type AdminQuestion,
+  type ContributionItem,
+  type LockedQuestionItem,
+  type MyContribution,
+  type QuestionDeps,
+  type QuestionInput,
+  type QuestionStatus,
+  type ReviewQueue,
+} from './types';
+
+const REASONS: ReportReason[] = ['wrong_answer', 'outdated', 'unclear', 'offensive'];
+
+// ---------------------------------------------------------------------------
+// Fragen melden (alle Spieler, auch Gäste)
+// ---------------------------------------------------------------------------
+
+/**
+ * Meldet eine Frage. Nur Fragen, die der Spieler im Spiel gesehen hat, können gemeldet werden.
+ * Ab Gewicht 4 (siehe `DEFAULT_REPORT_CONFIG`) wird die Frage vorläufig gesperrt.
+ */
+export async function reportQuestion(
+  deps: QuestionDeps,
+  accountId: string,
+  questionId: string,
+  reason: ReportReason,
+): Promise<{ locked: boolean }> {
+  if (!REASONS.includes(reason)) throw new QuestionError('invalid_input', 'Ungültiger Meldegrund');
+  const now = nowOf(deps);
+  return deps.db.transaction(async (tx) => {
+    const q = await tx.query<{ status: QuestionStatus; protected_until: Date | null; reports_reset_at: Date | null }>(
+      'SELECT status, protected_until, reports_reset_at FROM questions WHERE id = $1 FOR UPDATE',
+      [questionId],
+    );
+    const question = q.rows[0];
+    if (!question || (question.status !== 'approved' && question.status !== 'locked')) {
+      throw new QuestionError('not_found', 'Diese Frage kann nicht gemeldet werden');
+    }
+    const seen = await tx.query('SELECT 1 FROM seen_questions WHERE account_id = $1 AND question_id = $2', [accountId, questionId]);
+    if (!seen.rowCount) throw new QuestionError('not_seen', 'Du kannst nur Fragen melden, die du im Spiel gesehen hast');
+
+    await tx.query(
+      `INSERT INTO question_reports (question_id, reporter_id, reason, created_at)
+       VALUES ($1, $2, $3, $4) ON CONFLICT (question_id, reporter_id) DO NOTHING`,
+      [questionId, accountId, reason, now],
+    );
+
+    const reports = await loadReports(tx, questionId, question.reports_reset_at);
+    const protectedUntil = question.protected_until ? new Date(question.protected_until).getTime() : null;
+    const lock = shouldLockQuestion(reports, protectedUntil, now.getTime());
+    if (lock && question.status === 'approved') {
+      await tx.query("UPDATE questions SET status = 'locked' WHERE id = $1", [questionId]);
+    }
+    return { locked: lock || question.status === 'locked' };
+  });
+}
+
+async function loadReports(tx: Queryable, questionId: string, since: Date | null): Promise<Report[]> {
+  const { rows } = await tx.query<Record<string, any>>(
+    `SELECT r.reporter_id, r.reason, a.is_guest, a.games_played
+       FROM question_reports r JOIN accounts a ON a.id = r.reporter_id
+      WHERE r.question_id = $1 AND ($2::timestamptz IS NULL OR r.created_at > $2)`,
+    [questionId, since],
+  );
+  return rows.map((r) => ({
+    reporterId: r.reporter_id,
+    reporterIsGuest: r.is_guest,
+    reporterGamesPlayed: r.games_played,
+    reason: r.reason,
+  }));
+}
+
+// ---------------------------------------------------------------------------
+// Beiträge einreichen (Autoren)
+// ---------------------------------------------------------------------------
+
+async function assertPendingLimit(deps: QuestionDeps, tx: Queryable, authorId: string): Promise<void> {
+  const limit = deps.maxPendingPerAuthor ?? 10;
+  const { rows } = await tx.query<{ n: number }>(
+    "SELECT count(*)::int AS n FROM contributions WHERE author_id = $1 AND status = 'pending'",
+    [authorId],
+  );
+  if ((rows[0]?.n ?? 0) >= limit) {
+    throw new QuestionError('limit_reached', `Du hast schon ${limit} Beiträge in Prüfung. Bitte warte, bis einige bearbeitet sind.`);
+  }
+}
+
+/** Reicht eine neue Frage zur Prüfung ein. */
+export async function submitQuestion(
+  deps: QuestionDeps,
+  authorId: string,
+  categoryId: string,
+  input: QuestionInput,
+): Promise<{ contributionId: string; questionId: string }> {
+  await requirePermission(deps, authorId, 'submit_question');
+  const content = validateContent(input);
+  const now = nowOf(deps);
+  return deps.db.transaction(async (tx) => {
+    if (!(await categoryExists(tx, categoryId))) throw new QuestionError('invalid_input', 'Unbekannte Kategorie');
+    await assertPendingLimit(deps, tx, authorId);
+    const q = await tx.query<{ id: string }>(
+      `INSERT INTO questions (category_id, status, origin, created_by, created_at)
+       VALUES ($1, 'pending', 'user', $2, $3) RETURNING id`,
+      [categoryId, authorId, now],
+    );
+    const questionId = q.rows[0]!.id;
+    await insertVersion(tx, questionId, 1, content, authorId, now);
+    const c = await tx.query<{ id: string }>(
+      `INSERT INTO contributions (kind, question_id, version, author_id, created_at)
+       VALUES ('new_question', $1, 1, $2, $3) RETURNING id`,
+      [questionId, authorId, now],
+    );
+    return { contributionId: c.rows[0]!.id, questionId };
+  });
+}
+
+/** Schlägt eine Korrektur für eine bestehende Frage vor. */
+export async function proposeCorrection(
+  deps: QuestionDeps,
+  authorId: string,
+  questionId: string,
+  input: QuestionInput,
+): Promise<{ contributionId: string }> {
+  await requirePermission(deps, authorId, 'propose_correction');
+  const content = validateContent(input);
+  const now = nowOf(deps);
+  return deps.db.transaction(async (tx) => {
+    const q = await tx.query<{ status: QuestionStatus; current_version: number }>(
+      'SELECT status, current_version FROM questions WHERE id = $1 FOR UPDATE',
+      [questionId],
+    );
+    const question = q.rows[0];
+    if (!question || (question.status !== 'approved' && question.status !== 'locked')) {
+      throw new QuestionError('not_found', 'Diese Frage kann nicht korrigiert werden');
+    }
+    await assertPendingLimit(deps, tx, authorId);
+    const mine = await tx.query(
+      "SELECT 1 FROM contributions WHERE question_id = $1 AND author_id = $2 AND status = 'pending' AND kind = 'correction'",
+      [questionId, authorId],
+    );
+    if (mine.rowCount) throw new QuestionError('invalid_state', 'Du hast für diese Frage schon eine Korrektur eingereicht');
+
+    const current = await loadVersion(tx, questionId, question.current_version);
+    if (sameContent(current, content)) {
+      throw new QuestionError('invalid_input', 'Die Korrektur ändert nichts');
+    }
+    const next = await tx.query<{ v: number }>(
+      'SELECT max(version) + 1 AS v FROM question_versions WHERE question_id = $1',
+      [questionId],
+    );
+    const version = Number(next.rows[0]!.v);
+    await insertVersion(tx, questionId, version, content, authorId, now);
+    const c = await tx.query<{ id: string }>(
+      `INSERT INTO contributions (kind, question_id, version, author_id, created_at)
+       VALUES ('correction', $1, $2, $3, $4) RETURNING id`,
+      [questionId, version, authorId, now],
+    );
+    return { contributionId: c.rows[0]!.id };
+  });
+}
+
+export async function listMyContributions(deps: QuestionDeps, accountId: string): Promise<MyContribution[]> {
+  const { rows } = await deps.db.query<Record<string, any>>(
+    `SELECT c.id, c.kind, c.status, c.question_id, c.review_note, c.created_at, v.text
+       FROM contributions c JOIN question_versions v ON v.question_id = c.question_id AND v.version = c.version
+      WHERE c.author_id = $1 ORDER BY c.created_at DESC LIMIT 100`,
+    [accountId],
+  );
+  return rows.map((r) => ({
+    id: r.id,
+    kind: r.kind,
+    status: r.status,
+    questionId: r.question_id,
+    text: r.text,
+    reviewNote: r.review_note ?? null,
+    createdAt: new Date(r.created_at),
+  }));
+}
+
+// ---------------------------------------------------------------------------
+// Review (Reviewer und Admins)
+// ---------------------------------------------------------------------------
+
+export async function getReviewQueue(deps: QuestionDeps, reviewerId: string): Promise<ReviewQueue> {
+  await requirePermission(deps, reviewerId, 'review_submission');
+  const { rows } = await deps.db.query<Record<string, any>>(
+    `SELECT c.id, c.kind, c.question_id, c.version, c.created_at, q.category_id, q.current_version,
+            a.id AS author_id, a.nickname
+       FROM contributions c
+       JOIN questions q ON q.id = c.question_id
+       JOIN accounts a ON a.id = c.author_id
+      WHERE c.status = 'pending' AND c.author_id <> $1
+      ORDER BY c.created_at LIMIT 100`,
+    [reviewerId],
+  );
+  const contributions: ContributionItem[] = [];
+  for (const r of rows) {
+    contributions.push({
+      id: r.id,
+      kind: r.kind,
+      questionId: r.question_id,
+      categoryId: r.category_id,
+      author: { id: r.author_id, nickname: r.nickname },
+      createdAt: new Date(r.created_at),
+      proposed: await loadVersion(deps.db, r.question_id, r.version),
+      current: r.kind === 'correction' ? await loadVersion(deps.db, r.question_id, r.current_version) : null,
+    });
+  }
+
+  const locked = await deps.db.query<Record<string, any>>(
+    "SELECT id, category_id, current_version, reports_reset_at FROM questions WHERE status = 'locked' ORDER BY created_at LIMIT 100",
+  );
+  const lockedQuestions: LockedQuestionItem[] = [];
+  for (const q of locked.rows) {
+    const reports = await loadReports(deps.db, q.id, q.reports_reset_at);
+    const counts = new Map<ReportReason, number>();
+    for (const rep of reports) counts.set(rep.reason, (counts.get(rep.reason) ?? 0) + 1);
+    lockedQuestions.push({
+      questionId: q.id,
+      categoryId: q.category_id,
+      content: await loadVersion(deps.db, q.id, q.current_version),
+      reports: [...counts.entries()].map(([reason, count]) => ({ reason, count })),
+      weight: totalReportWeight(reports),
+    });
+  }
+  return { contributions, lockedQuestions };
+}
+
+/** Gibt einen Beitrag frei oder lehnt ihn ab. */
+export async function decideContribution(
+  deps: QuestionDeps,
+  reviewerId: string,
+  contributionId: string,
+  decision: 'accept' | 'reject',
+  note?: string,
+): Promise<void> {
+  const role = await requirePermission(deps, reviewerId, 'review_submission');
+  const now = nowOf(deps);
+  await deps.db.transaction(async (tx) => {
+    const res = await tx.query<Record<string, any>>(
+      'SELECT id, kind, question_id, version, author_id, status FROM contributions WHERE id = $1 FOR UPDATE',
+      [contributionId],
+    );
+    const c = res.rows[0];
+    if (!c) throw new QuestionError('not_found', 'Beitrag nicht gefunden');
+    if (c.status !== 'pending') throw new QuestionError('invalid_state', 'Dieser Beitrag wurde schon entschieden');
+    if (!canReviewSubmission(role, reviewerId, c.author_id)) {
+      throw new QuestionError('forbidden', 'Eigene Beiträge darfst du nicht selbst freigeben');
+    }
+    const cleanNote = note?.trim().slice(0, 500) || null;
+    const accepted = decision === 'accept';
+
+    await tx.query(
+      `UPDATE contributions SET status = $2, reviewer_id = $3, review_note = $4, decided_at = $5 WHERE id = $1`,
+      [contributionId, accepted ? 'accepted' : 'rejected', reviewerId, cleanNote, now],
+    );
+    await tx.query(
+      `UPDATE accounts SET ${accepted ? 'accepted_contributions = accepted_contributions + 1' : 'rejected_contributions = rejected_contributions + 1'} WHERE id = $1`,
+      [c.author_id],
+    );
+
+    if (c.kind === 'new_question') {
+      await tx.query('UPDATE questions SET status = $2 WHERE id = $1', [c.question_id, accepted ? 'approved' : 'removed']);
+    } else if (accepted) {
+      await applyVersion(tx, c.question_id, c.version, now);
+      // Offene Korrekturen auf der alten Fassung sind überholt (zählen nicht gegen die Autoren).
+      await tx.query(
+        `UPDATE contributions SET status = 'rejected', review_note = 'Durch eine neuere Fassung ersetzt', decided_at = $3
+          WHERE question_id = $1 AND status = 'pending' AND kind = 'correction' AND id <> $2`,
+        [c.question_id, contributionId, now],
+      );
+    }
+  });
+}
+
+/** Setzt eine Version als aktuelle Fassung; eine gesperrte Frage wird dadurch wieder freigegeben. */
+async function applyVersion(tx: Queryable, questionId: string, version: number, now: Date): Promise<void> {
+  await tx.query(
+    `UPDATE questions SET current_version = $2,
+            status = CASE WHEN status = 'locked' THEN 'approved' ELSE status END,
+            protected_until = CASE WHEN status = 'locked' THEN $3::timestamptz ELSE protected_until END,
+            reports_reset_at = CASE WHEN status = 'locked' THEN $4::timestamptz ELSE reports_reset_at END
+      WHERE id = $1`,
+    [questionId, version, new Date(protectionEnd(now.getTime(), DEFAULT_REPORT_CONFIG)), now],
+  );
+}
+
+/** Ein Reviewer hält die gemeldete Frage für in Ordnung: Sperre aufheben, 30 Tage Schutzfrist. */
+export async function releaseLockedQuestion(deps: QuestionDeps, reviewerId: string, questionId: string): Promise<void> {
+  await requirePermission(deps, reviewerId, 'review_submission');
+  const now = nowOf(deps);
+  await deps.db.transaction(async (tx) => {
+    const q = await tx.query<{ status: QuestionStatus }>('SELECT status FROM questions WHERE id = $1 FOR UPDATE', [questionId]);
+    if (!q.rows[0]) throw new QuestionError('not_found', 'Frage nicht gefunden');
+    if (q.rows[0].status !== 'locked') throw new QuestionError('invalid_state', 'Die Frage ist nicht gesperrt');
+    await tx.query(
+      "UPDATE questions SET status = 'approved', protected_until = $2, reports_reset_at = $3 WHERE id = $1",
+      [questionId, new Date(protectionEnd(now.getTime(), DEFAULT_REPORT_CONFIG)), now],
+    );
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Administration (nur Admins)
+// ---------------------------------------------------------------------------
+
+export interface AdminQuestionFilter {
+  status?: QuestionStatus;
+  categoryId?: string;
+  search?: string;
+  limit?: number;
+  offset?: number;
+}
+
+export async function adminListQuestions(
+  deps: QuestionDeps,
+  adminId: string,
+  filter: AdminQuestionFilter = {},
+): Promise<{ questions: AdminQuestion[]; total: number }> {
+  await requirePermission(deps, adminId, 'manage_questions');
+  const where: string[] = [];
+  const params: unknown[] = [];
+  const add = (sql: string, value: unknown) => {
+    params.push(value);
+    where.push(sql.replace('?', `$${params.length}`));
+  };
+  if (filter.status) add('q.status = ?', filter.status);
+  if (filter.categoryId) add('q.category_id = ?', filter.categoryId);
+  if (filter.search) add("v.text ILIKE ? ESCAPE '\\'", `%${filter.search.replace(/[\\%_]/g, (m) => `\\${m}`)}%`);
+  const clause = where.length ? `WHERE ${where.join(' AND ')}` : '';
+  const from = `FROM questions q JOIN question_versions v ON v.question_id = q.id AND v.version = q.current_version ${clause}`;
+
+  const total = await deps.db.query<{ n: number }>(`SELECT count(*)::int AS n ${from}`, params);
+  const limit = Math.min(Math.max(filter.limit ?? 50, 1), 200);
+  const offset = Math.max(filter.offset ?? 0, 0);
+  const { rows } = await deps.db.query<Record<string, any>>(
+    `SELECT q.id, q.category_id, q.status, q.origin, q.created_at, v.text, v.answers, v.correct_index, v.difficulty, v.source,
+            (SELECT count(*)::int FROM question_reports r WHERE r.question_id = q.id) AS report_count
+       ${from} ORDER BY q.created_at DESC, q.id LIMIT ${limit} OFFSET ${offset}`,
+    params,
+  );
+  return {
+    total: total.rows[0]!.n,
+    questions: rows.map((r) => ({
+      id: r.id,
+      categoryId: r.category_id,
+      status: r.status,
+      origin: r.origin,
+      content: mapContent(r),
+      reportCount: r.report_count,
+      createdAt: new Date(r.created_at),
+    })),
+  };
+}
+
+/** Admins bearbeiten Fragen direkt; es entsteht eine neue Version, die sofort gilt. */
+export async function adminEditQuestion(
+  deps: QuestionDeps,
+  adminId: string,
+  questionId: string,
+  input: QuestionInput,
+): Promise<void> {
+  await requirePermission(deps, adminId, 'manage_questions');
+  const content = validateContent(input);
+  const now = nowOf(deps);
+  await deps.db.transaction(async (tx) => {
+    const q = await tx.query('SELECT id FROM questions WHERE id = $1 FOR UPDATE', [questionId]);
+    if (!q.rowCount) throw new QuestionError('not_found', 'Frage nicht gefunden');
+    const next = await tx.query<{ v: number }>('SELECT max(version) + 1 AS v FROM question_versions WHERE question_id = $1', [questionId]);
+    const version = Number(next.rows[0]!.v);
+    await insertVersion(tx, questionId, version, content, adminId, now);
+    await applyVersion(tx, questionId, version, now);
+  });
+}
+
+/** Entfernt eine Frage aus dem Spiel (bleibt mit Verlauf gespeichert) oder gibt sie wieder frei. */
+export async function adminSetQuestionStatus(
+  deps: QuestionDeps,
+  adminId: string,
+  questionId: string,
+  status: 'approved' | 'removed',
+): Promise<void> {
+  await requirePermission(deps, adminId, status === 'removed' ? 'delete_question' : 'manage_questions');
+  const res = await deps.db.query('UPDATE questions SET status = $2 WHERE id = $1', [questionId, status]);
+  if (!res.rowCount) throw new QuestionError('not_found', 'Frage nicht gefunden');
+}
+
+/** Admin-Rechte vergeben oder entziehen. Der letzte Admin kann sich nicht selbst entmachten. */
+export async function setAdminFlag(deps: QuestionDeps, adminId: string, targetId: string, isAdmin: boolean): Promise<void> {
+  await requirePermission(deps, adminId, 'manage_users');
+  await deps.db.transaction(async (tx) => {
+    const target = await tx.query<{ is_guest: boolean }>('SELECT is_guest FROM accounts WHERE id = $1 AND deleted_at IS NULL FOR UPDATE', [targetId]);
+    if (!target.rows[0]) throw new QuestionError('not_found', 'Konto nicht gefunden');
+    if (isAdmin && target.rows[0].is_guest) throw new QuestionError('invalid_input', 'Gäste können keine Admins sein');
+    if (!isAdmin) {
+      const others = await tx.query<{ n: number }>('SELECT count(*)::int AS n FROM accounts WHERE is_admin AND id <> $1', [targetId]);
+      if (others.rows[0]!.n === 0) throw new QuestionError('invalid_state', 'Es muss mindestens ein Admin bleiben');
+    }
+    await tx.query('UPDATE accounts SET is_admin = $2 WHERE id = $1', [targetId, isAdmin]);
+  });
+}
+
+export interface AdminAccount {
+  id: string;
+  nickname: string;
+  email: string | null;
+  isGuest: boolean;
+  isAdmin: boolean;
+  gamesPlayed: number;
+  createdAt: Date;
+}
+
+/** Sucht Konten nach Spitzname oder E-Mail (nur Admins). */
+export async function adminSearchAccounts(deps: QuestionDeps, adminId: string, search: string): Promise<AdminAccount[]> {
+  await requirePermission(deps, adminId, 'manage_users');
+  const pattern = `%${search.trim().replace(/[\\%_]/g, (m) => `\\${m}`)}%`;
+  const { rows } = await deps.db.query<Record<string, any>>(
+    `SELECT id, nickname, email::text AS email, is_guest, is_admin, games_played, created_at FROM accounts
+      WHERE deleted_at IS NULL AND (nickname ILIKE $1 ESCAPE '\\' OR email::text ILIKE $1 ESCAPE '\\')
+      ORDER BY created_at DESC LIMIT 50`,
+    [pattern],
+  );
+  return rows.map((r) => ({
+    id: r.id,
+    nickname: r.nickname,
+    email: r.email ?? null,
+    isGuest: r.is_guest,
+    isAdmin: r.is_admin,
+    gamesPlayed: r.games_played,
+    createdAt: new Date(r.created_at),
+  }));
+}
+
+export { getRoleInfo };

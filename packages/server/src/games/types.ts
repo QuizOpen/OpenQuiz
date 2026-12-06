@@ -90,6 +90,7 @@ export interface GameSummary {
 }
 
 export interface QuestionForPlayer {
+  questionId: string;
   roundIndex: number;
   questionIndex: number;
   totalQuestions: number;

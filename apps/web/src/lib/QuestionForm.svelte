@@ -1,0 +1,82 @@
+<script lang="ts">
+  import type { Category, QuestionContent } from './api';
+
+  interface Props {
+    categories?: Category[];
+    /** Kategorie ist fix (Korrekturen, Admin-Bearbeitung): kein Auswahlfeld. */
+    fixedCategory?: boolean;
+    initial?: Partial<QuestionContent> & { categoryId?: string };
+    submitLabel: string;
+    busy?: boolean;
+    onsubmit: (value: QuestionContent & { categoryId: string }) => void;
+  }
+  let { categories = [], fixedCategory = false, initial = {}, submitLabel, busy = false, onsubmit }: Props = $props();
+
+  // Startwerte werden bewusst nur einmal übernommen; der Elternteil erzeugt das Formular bei Bedarf neu (`{#key}`).
+  /* svelte-ignore state_referenced_locally */
+  let categoryId = $state(initial.categoryId ?? categories[0]?.id ?? '');
+  let text = $state(initial.text ?? '');
+  let answers = $state<string[]>([...(initial.answers ?? ['', '', '', ''])]);
+  let correctIndex = $state(initial.correctIndex ?? 0);
+  let difficulty = $state<QuestionContent['difficulty']>(initial.difficulty ?? 'medium');
+  let source = $state(initial.source ?? '');
+
+  function submit(e: Event) {
+    e.preventDefault();
+    onsubmit({
+      categoryId,
+      text,
+      answers: answers as QuestionContent['answers'],
+      correctIndex,
+      difficulty,
+      source: source.trim() || null,
+    });
+  }
+</script>
+
+<form class="stack" onsubmit={submit}>
+  {#if !fixedCategory}
+    <div>
+      <label for="qf-cat">Kategorie</label>
+      <select id="qf-cat" bind:value={categoryId} required>
+        {#each categories as c (c.id)}<option value={c.id}>{c.name}</option>{/each}
+      </select>
+    </div>
+  {/if}
+  <div>
+    <label for="qf-text">Frage</label>
+    <input id="qf-text" bind:value={text} maxlength="300" required placeholder="Wie heißt die Hauptstadt von Frankreich?" />
+  </div>
+  <fieldset>
+    <legend>Antworten (die richtige markieren)</legend>
+    {#each answers as _, i (i)}
+      <div class="row ans">
+        <input type="radio" name="correct" aria-label={`Antwort ${i + 1} ist richtig`} checked={correctIndex === i} onchange={() => (correctIndex = i)} />
+        <input bind:value={answers[i]} maxlength="100" required aria-label={`Antwort ${i + 1}`} />
+      </div>
+    {/each}
+  </fieldset>
+  <div class="row wrap">
+    <div>
+      <label for="qf-diff">Schwierigkeit</label>
+      <select id="qf-diff" bind:value={difficulty}>
+        <option value="easy">leicht</option>
+        <option value="medium">mittel</option>
+        <option value="hard">schwer</option>
+      </select>
+    </div>
+    <div style="flex: 1">
+      <label for="qf-src">Quelle (optional)</label>
+      <input id="qf-src" bind:value={source} maxlength="300" placeholder="z. B. Link oder Buch" />
+    </div>
+  </div>
+  <button disabled={busy}>{submitLabel}</button>
+</form>
+
+<style>
+  select { font: inherit; padding: 0.7rem; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); width: 100%; }
+  fieldset { border: 1px solid var(--border); border-radius: 12px; padding: 0.75rem; }
+  legend { font-weight: 600; padding: 0 0.4rem; }
+  .ans { margin-bottom: 0.5rem; }
+  .ans input[type='radio'] { width: 1.25rem; height: 1.25rem; flex: none; }
+</style>

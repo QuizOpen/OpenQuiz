@@ -1,7 +1,9 @@
-import { ApiError, api, clearToken, storeToken, type Account } from './api';
+import { ApiError, api, clearToken, storeToken, type Account, type Role, type RoleProgress } from './api';
 
 class Session {
   account = $state<Account | null>(null);
+  role = $state<Role>('player');
+  progress = $state<RoleProgress | null>(null);
   ready = $state(false);
   error = $state<string | null>(null);
 
@@ -9,8 +11,10 @@ class Session {
   async ensure(): Promise<Account> {
     if (this.account) return this.account;
     try {
-      const me = await api<{ account: Account }>('GET', '/me');
+      const me = await api<{ account: Account; role: Role; progress: RoleProgress }>('GET', '/me');
       this.account = me.account;
+      this.role = me.role;
+      this.progress = me.progress;
     } catch (err) {
       if (!(err instanceof ApiError) || err.status !== 401) {
         this.error = err instanceof Error ? err.message : 'Fehler';
@@ -30,10 +34,14 @@ class Session {
     storeToken(token);
     this.account = account;
     this.ready = true;
+    void this.refresh().catch(() => {});
   }
 
   async refresh() {
-    this.account = (await api<{ account: Account }>('GET', '/me')).account;
+    const me = await api<{ account: Account; role: Role; progress: RoleProgress }>('GET', '/me');
+    this.account = me.account;
+    this.role = me.role;
+    this.progress = me.progress;
   }
 
   async logout() {
@@ -42,6 +50,8 @@ class Session {
     } finally {
       clearToken();
       this.account = null;
+      this.role = 'player';
+      this.progress = null;
       this.ready = false;
     }
   }

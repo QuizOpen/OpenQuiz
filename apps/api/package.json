@@ -7,7 +7,8 @@
   "main": "src/app.ts",
   "scripts": {
     "start": "node --import tsx src/server.ts",
-    "dev": "node --import tsx --watch src/server.ts"
+    "dev": "node --import tsx --watch src/server.ts",
+    "make-admin": "node --import tsx src/cli/make-admin.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

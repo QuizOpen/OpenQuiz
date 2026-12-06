@@ -108,3 +108,18 @@ export async function makeAccount(db: Queryable, opts: { guest?: boolean; nickna
   );
   return rows[0]!.id;
 }
+
+export type TestRole = 'player' | 'author' | 'reviewer' | 'admin';
+
+/** Konto mit den Voraussetzungen für die gewünschte Rolle (registriert, 30 Tage alt). */
+export async function makeUser(db: Queryable, role: TestRole = 'player', nickname?: string): Promise<string> {
+  const id = await makeAccount(db, { nickname });
+  const old = new Date(T0.getTime() - 30 * 86_400_000);
+  const games = role === 'player' ? 2 : 20;
+  const accepted = role === 'reviewer' ? 25 : 0;
+  await db.query(
+    'UPDATE accounts SET created_at = $2, games_played = $3, accepted_contributions = $4, is_admin = $5 WHERE id = $1',
+    [id, old, games, accepted, role === 'admin'],
+  );
+  return id;
+}

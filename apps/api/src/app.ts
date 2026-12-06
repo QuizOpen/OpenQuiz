@@ -28,11 +28,27 @@ import {
   type Account,
   type AuthDeps,
   type GameDeps,
+  type QuestionDeps,
+  QuestionError,
+  adminEditQuestion,
+  adminListQuestions,
+  adminSearchAccounts,
+  adminSetQuestionStatus,
+  decideContribution,
+  getReviewQueue,
+  getRoleInfo,
+  listMyContributions,
+  proposeCorrection,
+  releaseLockedQuestion,
+  reportQuestion,
+  setAdminFlag,
+  submitQuestion,
 } from '@openquiz/server';
 
 export interface ApiContext {
   auth: AuthDeps;
   games: GameDeps;
+  questions: QuestionDeps;
   /** Erlaubte Ursprünge für CORS (Web-Client und App). */
   corsOrigins: string[];
   /** Hinter einem Reverse-Proxy: Client-IP aus X-Forwarded-For lesen. */
@@ -61,6 +77,8 @@ const STATUS: Record<string, number> = {
   not_enough_questions: 409,
   self_join: 400,
   rule_violation: 400,
+  invalid_input: 400,
+  not_seen: 403,
 };
 
 /** Öffentliche Sicht auf das eigene Konto. */
@@ -142,7 +160,7 @@ export function createApp(ctx: ApiContext): Hono<Env> {
     if (err instanceof ZodError) {
       return c.json({ error: { code: 'invalid_request', message: 'Ungültige Eingabe', details: err.flatten() } }, 400);
     }
-    if (err instanceof AuthError || err instanceof GameError) {
+    if (err instanceof AuthError || err instanceof GameError || err instanceof QuestionError) {
       return c.json({ error: { code: err.code, message: err.message } }, (STATUS[err.code] ?? 400) as 400);
     }
     console.error(err);
@@ -204,7 +222,11 @@ export function createApp(ctx: ApiContext): Hono<Env> {
     return c.json({ ok: true });
   });
 
-  app.get('/api/me', (c) => c.json({ account: publicAccount(requireAccount(c)) }));
+  app.get('/api/me', async (c) => {
+    const account = requireAccount(c);
+    const { role, progress } = await getRoleInfo(ctx.questions, account.id);
+    return c.json({ account: publicAccount(account), role, progress });
+  });
 
   app.patch('/api/me', async (c) => {
     const account = requireAccount(c);
@@ -284,6 +306,97 @@ export function createApp(ctx: ApiContext): Hono<Env> {
   app.get('/api/matchmaking', async (c) => c.json(await pollMatch(ctx.games, requireAccount(c).id)));
   app.delete('/api/matchmaking', async (c) => {
     await leaveQueue(ctx.games, requireAccount(c).id);
+    return c.json({ ok: true });
+  });
+
+
+  // --- Kategorien, Meldungen, Beiträge -----------------------------------------
+
+  app.get('/api/categories', async (c) => {
+    const { rows } = await ctx.auth.db.query('SELECT id, name FROM categories ORDER BY position, name');
+    return c.json({ categories: rows });
+  });
+
+  const reasons = z.enum(['wrong_answer', 'outdated', 'unclear', 'offensive']);
+  const questionInput = z.object({
+    text: z.string().max(400),
+    answers: z.array(z.string().max(200)).length(4),
+    correctIndex: z.number().int().min(0).max(3),
+    difficulty: z.enum(['easy', 'medium', 'hard']).optional(),
+    source: z.string().max(300).nullish().transform((v) => v ?? null),
+  });
+  const uuid = (c: Context, name: string) => z.string().uuid().parse(c.req.param(name));
+
+  app.post('/api/questions/:id/report', async (c) => {
+    const { reason } = await json(c, z.object({ reason: reasons }));
+    return c.json(await reportQuestion(ctx.questions, requireAccount(c).id, uuid(c, 'id'), reason));
+  });
+
+  app.get('/api/contributions', async (c) =>
+    c.json({ contributions: await listMyContributions(ctx.questions, requireAccount(c).id) }),
+  );
+
+  app.post('/api/contributions', async (c) => {
+    const body = await json(c, questionInput.extend({ categoryId: z.string().max(60) }));
+    const { categoryId, ...input } = body;
+    return c.json(await submitQuestion(ctx.questions, requireAccount(c).id, categoryId, input), 201);
+  });
+
+  app.post('/api/questions/:id/corrections', async (c) => {
+    const input = await json(c, questionInput);
+    return c.json(await proposeCorrection(ctx.questions, requireAccount(c).id, uuid(c, 'id'), input), 201);
+  });
+
+  // --- Review ---------------------------------------------------------------------
+
+  app.get('/api/review/queue', async (c) => c.json(await getReviewQueue(ctx.questions, requireAccount(c).id)));
+
+  app.post('/api/review/contributions/:id', async (c) => {
+    const { decision, note } = await json(c, z.object({ decision: z.enum(['accept', 'reject']), note: z.string().max(500).optional() }));
+    await decideContribution(ctx.questions, requireAccount(c).id, uuid(c, 'id'), decision, note);
+    return c.json({ ok: true });
+  });
+
+  app.post('/api/review/questions/:id/release', async (c) => {
+    await releaseLockedQuestion(ctx.questions, requireAccount(c).id, uuid(c, 'id'));
+    return c.json({ ok: true });
+  });
+
+  // --- Administration -------------------------------------------------------------
+
+  app.get('/api/admin/questions', async (c) => {
+    const q = c.req.query();
+    const status = q.status ? z.enum(['unverified', 'pending', 'approved', 'locked', 'removed']).parse(q.status) : undefined;
+    return c.json(
+      await adminListQuestions(ctx.questions, requireAccount(c).id, {
+        status,
+        categoryId: q.categoryId || undefined,
+        search: q.search || undefined,
+        limit: q.limit ? Number(q.limit) : undefined,
+        offset: q.offset ? Number(q.offset) : undefined,
+      }),
+    );
+  });
+
+  app.put('/api/admin/questions/:id', async (c) => {
+    const input = await json(c, questionInput);
+    await adminEditQuestion(ctx.questions, requireAccount(c).id, uuid(c, 'id'), input);
+    return c.json({ ok: true });
+  });
+
+  app.post('/api/admin/questions/:id/status', async (c) => {
+    const { status } = await json(c, z.object({ status: z.enum(['approved', 'removed']) }));
+    await adminSetQuestionStatus(ctx.questions, requireAccount(c).id, uuid(c, 'id'), status);
+    return c.json({ ok: true });
+  });
+
+  app.get('/api/admin/accounts', async (c) =>
+    c.json({ accounts: await adminSearchAccounts(ctx.questions, requireAccount(c).id, c.req.query('search') ?? '') }),
+  );
+
+  app.post('/api/admin/accounts/:id/admin', async (c) => {
+    const { isAdmin } = await json(c, z.object({ isAdmin: z.boolean() }));
+    await setAdminFlag(ctx.questions, requireAccount(c).id, uuid(c, 'id'), isAdmin);
     return c.json({ ok: true });
   });
 
