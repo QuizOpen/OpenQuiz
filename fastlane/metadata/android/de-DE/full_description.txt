@@ -1,0 +1,12 @@
+OpenQuiz ist ein freies, rundenbasiertes Quizspiel. Tritt gegen Freunde per Einladungslink oder gegen Zufallsgegner an, wähle in jeder Runde eine von drei Kategorien und beantworte drei Fragen mit jeweils vier Antwortmöglichkeiten.
+
+• Sechs Runden pro Partie, asynchron – du spielst, wann es dir passt
+• Ohne Anmeldung starten (Gastzugang), später per E-Mail-Link absichern
+• XP, Level, tägliche Serien sowie Wochen- und Gesamtranglisten
+• Fragenkatalog der Community: Fehler melden, Fragen einreichen und korrigieren, prüfen und freigeben
+• Keine Werbung, keine Tracker, keine Google-Dienste in dieser Version
+• Du kannst den Server wechseln und eigene Instanzen betreiben
+
+Benachrichtigungen werden bei dieser Version im Hintergrund abgefragt (etwa alle 15 Minuten).
+
+Quellcode: AGPL-3.0-or-later, Fragen: CC BY-SA 4.0.

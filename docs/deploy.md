@@ -1,0 +1,32 @@
+# Betrieb einer eigenen Instanz
+
+1. `cp .env.example .env` und ausfüllen: `POSTGRES_PASSWORD`, `PUBLIC_BASE_URL` (öffentliche https-Adresse),
+   `AUTH_SECRET` (`openssl rand -hex 32`), SMTP-Zugang (`SMTP_*`) für die Login-E-Mails.
+2. `docker compose up -d` baut das Image und startet Datenbank, App (Port 3000, nur lokal erreichbar) und die tägliche Sicherung.
+   Die Migrationen laufen beim Start automatisch.
+3. Davor einen Reverse-Proxy mit HTTPS setzen (z. B. Caddy: `quiz.example.org { reverse_proxy 127.0.0.1:3000 }`).
+4. Startfragen laden (sofort freigegeben, weil von Hand geprüft):
+   ```bash
+   docker compose run --rm --no-deps app sh -c 'cd apps/api && node --import tsx src/cli/import-questions.ts ../../data/questions/de-seed.json --approve'
+   ```
+5. Dich selbst zum Admin machen (vorher einmal per E-Mail anmelden):
+   ```bash
+   docker compose run --rm --no-deps app sh -c 'cd apps/api && node --import tsx src/cli/make-admin.ts name@example.org'
+   ```
+
+## Benachrichtigungen (optional)
+
+- **Web-Push:** `docker compose run --rm --no-deps app npm run vapid -w @openquiz/api` und die Ausgabe in `.env` eintragen.
+- **FCM** (nur Play-Variante der App): Dienstkonto-JSON in einer Zeile als `FCM_SERVICE_ACCOUNT`.
+- **UnifiedPush/ntfy im eigenen Netz:** `PUSH_ALLOW_PRIVATE_ENDPOINTS=true`.
+- Die F-Droid-App braucht nichts davon, sie fragt `GET /api/notifications` ab.
+
+## Sicherung
+
+Der Dienst `backup` schreibt täglich einen Dump nach `./backups` und behält 14 Tage. Wiederherstellen:
+
+```bash
+gunzip -c backups/openquiz-DATUM.sql.gz | docker compose exec -T postgres psql -U openquiz openquiz
+```
+
+Kopiere `./backups` zusätzlich an einen anderen Ort; ein Dump auf demselben Rechner schützt nicht vor dessen Ausfall.

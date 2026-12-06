@@ -3,25 +3,31 @@
 Open-Source-Variante eines rundenbasierten Quizduells: Kategorien, Duelle gegen Freunde oder
 Zufallsgegner, Ranglisten, und ein Fragenkatalog, den die Community pflegt.
 
-> Status: Im Aufbau. Fertig ist das Fundament (Spielregeln, Elo, Rollen, Meldungen, Datenbankschema).
-> Oberfläche, Server und die Android-App folgen.
+> Status: funktionsfähig, noch nicht in der Praxis erprobt. Die Android-App ist geschrieben, aber noch nicht
+> kompiliert (siehe [docs/android.md](docs/android.md)).
 
-## Geplanter Umfang
+## Umfang
 
 - **Spiel:** 6 Runden à 3 Fragen, Kategorie aus 3 Angeboten, 20 s pro Frage, abwechselnd und asynchron.
 - **Gegner:** Einladungslink für Freunde oder Zufallsgegner nach Elo. Gastzugang ohne E-Mail, Sicherung per Magic Link.
 - **Community:** Spieler melden falsche Fragen, Autoren reichen Fragen ein und korrigieren, Reviewer geben frei, Admins verwalten alles.
 - **Motivation:** XP, Level, Wochen- und Gesamtrangliste, Autoren-Rangliste, tägliche Serien.
 - **Plattformen:** PWA (Web-Push) und Android-APK (Capacitor) mit zwei Varianten:
-  `fdroid` (ohne Google-Bibliotheken, Polling/UnifiedPush) und `play` (mit FCM).
+  `fdroid` (ohne Google-Bibliotheken, Abruf im Hintergrund) und `play` (mit FCM).
 
 ## Aufbau
 
 ```
-packages/core   Reine Spiellogik in TypeScript, ohne I/O: Partie, Elo, Rollen, Meldungen, Fragenauswahl
-packages/db     PostgreSQL-Migrationen
-packages/server Konten, Gäste, Magic Link/Code-Login, Sitzungen, Rate-Limits (ohne Web-Framework)
+packages/core    Reine Spiellogik in TypeScript, ohne I/O: Partie, Elo, Rollen, Meldungen, XP
+packages/db      PostgreSQL-Migrationen
+packages/server  Konten, Partien, Fragen, Review, Ranglisten, Benachrichtigungen (ohne Web-Framework)
+apps/api         HTTP-API (Hono) und Auslieferung der Web-Oberfläche
+apps/web         Oberfläche (SvelteKit, Single-Page-App/PWA)
+apps/android     Android-Hülle (Capacitor) mit den Varianten fdroid und play
+data/questions   Startfragen und Importformat
 ```
+
+Weiterführend: [Betrieb](docs/deploy.md), [Android-App und Signieren](docs/android.md).
 
 ## Entwicklung
 
@@ -47,3 +53,7 @@ Nimm dafür eine Wegwerf-Datenbank.
 
 - Code: [AGPL-3.0-or-later](LICENSE)
 - Fragen: CC BY-SA 4.0 (kompatibel zur Open Trivia DB)
+
+## Lizenz
+
+Code: AGPL-3.0-or-later (siehe `LICENSE`). Fragen unter `data/questions`: CC BY-SA 4.0.

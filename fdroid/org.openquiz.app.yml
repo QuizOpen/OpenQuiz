@@ -1,0 +1,33 @@
+# Vorlage für den F-Droid-Metadateneintrag (eigenes Repository oder Merge Request an fdroiddata).
+# `Repo` und `commit` vor der Veröffentlichung anpassen.
+Categories:
+  - Games
+License: AGPL-3.0-or-later
+SourceCode: https://example.org/openquiz/openquiz   # anpassen
+IssueTracker: https://example.org/openquiz/openquiz/issues   # anpassen
+
+AutoName: OpenQuiz
+
+RepoType: git
+Repo: https://example.org/openquiz/openquiz.git   # anpassen
+
+Builds:
+  - versionName: 0.1.0
+    versionCode: 1
+    commit: v0.1.0
+    subdir: apps/android/android/app
+    sudo:
+      - apt-get update
+      - apt-get install -y nodejs npm
+    init: cd ../../.. && npm ci
+    prebuild:
+      - cd ../../.. && VITE_API_BASE=https://quiz.example.org npm run sync -w @openquiz/android   # Standardserver anpassen
+    gradle:
+      - fdroid
+    scanignore:
+      - apps/android/android/app/src/play
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 0.1.0
+CurrentVersionCode: 1
