@@ -14,7 +14,7 @@ UnifiedPush ist serverseitig vorbereitet (`channel: "unifiedpush"`), die App nut
 
 ## Bauen
 
-Voraussetzungen: JDK 17, Android SDK (API 35), Node 20.
+Voraussetzungen: JDK 21, Android SDK (API 35), Node 20.
 
 ```bash
 npm install
@@ -45,5 +45,5 @@ Beim Bauen per Umgebungsvariablen übergeben: `OQ_KEYSTORE`, `OQ_KEYSTORE_PASSWO
 
 ## Stand
 
-Der native Teil (Java/Gradle) wurde auf der Entwicklungsmaschine **nicht kompiliert**, weil dort weder JDK noch
-Android SDK installiert sind. Er sollte beim ersten echten Build geprüft werden.
+Beide Varianten (`assembleFdroidDebug`, `assemblePlayDebug`) bauen mit JDK 21 und Android SDK 35 erfolgreich.
+Die F-Droid-APK enthält keine Firebase-Klassen, die Play-APK schon. Auf einem Gerät oder Emulator wurde die App noch nicht ausprobiert.
