@@ -15,10 +15,15 @@
   let busy = $state(false);
   let copied = $state(false);
 
-  /** Zuletzt beantwortete Frage: kann gemeldet oder (als Autor) korrigiert werden. */
-  let last = $state<{ question: Question; correctIndex: number } | null>(null);
-  let reportReason = $state('wrong_answer');
-  let reportState = $state<'idle' | 'sent' | 'locked'>('idle');
+  /** Fragen abgeschlossener Runden, ohne Zeitdruck meldbar/korrigierbar. */
+  interface ReviewQ { questionId: string; categoryId: string; text: string; answers: string[]; correctIndex: number; myChoice: number | null; correct: boolean }
+  let reviews = $state<Record<number, ReviewQ[]>>({});
+  let openRound = $state<number | null>(null);
+  let reportReason = $state<Record<string, string>>({});
+  let reportState = $state<Record<string, 'sent' | 'locked'>>({});
+
+  /** Kurze Einblendung der Kategorie vor der ersten Frage einer Runde. */
+  let intro = $state<string | null>(null);
 
   let countdown: ReturnType<typeof setInterval> | undefined;
   let pollTimer: ReturnType<typeof setInterval> | undefined;
@@ -31,6 +36,8 @@
   const inviteLink = $derived(
     detail?.inviteCode ? `${serverUrl() || location.origin}/join/${detail.inviteCode}` : '',
   );
+
+  const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
   const fail = (e: unknown) => (error = e instanceof Error ? e.message : 'Fehler');
 
@@ -53,8 +60,15 @@
       stopCountdown();
       return;
     }
-    if (question || feedback) return;
+    if (question || feedback || intro) return;
     try {
+      const round = detail!.view!.rounds[t.roundIndex];
+      // Vor der ersten Frage der Runde: Kategorie ankündigen. Der Zeitgeber startet erst danach auf dem Server.
+      if (round && round.myAnswers.length === 0 && round.categoryId) {
+        intro = round.categoryId;
+        await new Promise((r) => setTimeout(r, reducedMotion() ? 600 : 1900));
+        intro = null;
+      }
       question = await api<Question>('GET', `/games/${id}/question`);
       startCountdown(question.secondsLeft);
     } catch (e) {
@@ -87,8 +101,6 @@
     try {
       const out = await api<AnswerOutcome>('POST', `/games/${id}/answer`, { choice });
       feedback = { choice, correct: out.correct, correctIndex: out.correctIndex, timedOut: out.timedOut };
-      last = { question, correctIndex: out.correctIndex };
-      reportState = 'idle';
       detail = out.game;
       setTimeout(async () => {
         feedback = null;
@@ -147,25 +159,38 @@
     setTimeout(() => (copied = false), 2000);
   }
 
-  async function report() {
-    if (!last) return;
+  async function toggleRound(i: number) {
+    if (openRound === i) {
+      openRound = null;
+      return;
+    }
+    openRound = i;
+    if (reviews[i]) return;
     try {
-      const res = await api<{ locked: boolean }>('POST', `/questions/${last.question.questionId}/report`, { reason: reportReason });
-      reportState = res.locked ? 'locked' : 'sent';
+      const res = await api<{ questions: ReviewQ[] }>('GET', `/games/${id}/rounds/${i}/review`);
+      reviews = { ...reviews, [i]: res.questions };
+    } catch (e) {
+      fail(e);
+      openRound = null;
+    }
+  }
+
+  async function report(q: ReviewQ) {
+    try {
+      const res = await api<{ locked: boolean }>('POST', `/questions/${q.questionId}/report`, { reason: reportReason[q.questionId] ?? 'wrong_answer' });
+      reportState = { ...reportState, [q.questionId]: res.locked ? 'locked' : 'sent' };
     } catch (e) {
       fail(e);
     }
   }
 
-  function suggestCorrection() {
-    if (!last) return;
-    const q = last.question;
+  function suggestCorrection(q: ReviewQ) {
     sessionStorage.setItem(
       'oq_correction',
       JSON.stringify({
         questionId: q.questionId,
         categoryId: q.categoryId,
-        content: { text: q.text, answers: q.answers, correctIndex: last.correctIndex, difficulty: 'medium', source: null },
+        content: { text: q.text, answers: q.answers, correctIndex: q.correctIndex, difficulty: 'medium', source: null },
       }),
     );
     void goto('/contribute');
@@ -282,6 +307,12 @@
           {/if}
         </div>
       </div>
+    {:else if myTurn && intro}
+      <div class="intro card" role="status" aria-live="polite">
+        <div class="intro-ring"></div>
+        <div class="intro-label">Runde {(turn?.roundIndex ?? 0) + 1}</div>
+        <div class="intro-name">{catName(intro)}</div>
+      </div>
     {:else if myTurn}
       <p class="muted">Lade Frage …</p>
     {:else}
@@ -290,26 +321,6 @@
         <p class="muted">Wir sagen dir Bescheid, sobald du wieder spielen kannst. Du kannst die App schließen.</p>
         <a class="button secondary" href="/">Zur Startseite</a>
       </div>
-    {/if}
-
-    {#if last}
-      <details class="card">
-        <summary>Letzte Frage melden oder korrigieren</summary>
-        <div class="stack" style="margin-top: .75rem">
-          <p class="muted">„{last.question.text}"</p>
-          {#if reportState === 'idle'}
-            <div class="row wrap">
-              <select bind:value={reportReason} aria-label="Grund">
-                {#each Object.entries(REPORT_REASONS) as [k, v] (k)}<option value={k}>{v}</option>{/each}
-              </select>
-              <button class="secondary" onclick={report}>Melden</button>
-            </div>
-          {:else}
-            <p class="pill-ok">Danke für den Hinweis!{reportState === 'locked' ? ' Die Frage wird geprüft.' : ''}</p>
-          {/if}
-          {#if session.role !== 'player'}<button class="secondary" onclick={suggestCorrection}>Korrektur vorschlagen</button>{/if}
-        </div>
-      </details>
     {/if}
 
     <div class="card stack">
@@ -326,6 +337,41 @@
               {#each [0, 1, 2] as n (n)}{@const a = r.opponentAnswers?.[n]}<span class={a ? (a.correct ? 'pill-ok' : 'pill-bad') : 'muted'}>{a ? (a.correct ? '●' : '✕') : '○'}</span>{/each}
             </span>
           </div>
+          {#if r.myAnswers.length >= 3}
+            <div class="review-row">
+              <button class="link" aria-expanded={openRound === i} onclick={() => toggleRound(i)}>
+                {openRound === i ? 'Fragen ausblenden' : 'Fragen ansehen, melden oder korrigieren'}
+              </button>
+            </div>
+            {#if openRound === i}
+              <div class="stack review">
+                {#each reviews[i] ?? [] as q (q.questionId)}
+                  <div class="card stack rq">
+                    <strong>{q.text}</strong>
+                    <ul class="ans">
+                      {#each q.answers as text, n (n)}
+                        <li class:ok={n === q.correctIndex} class:bad={n === q.myChoice && !q.correct}>
+                          {text}{#if n === q.correctIndex}&nbsp;✓{/if}{#if n === q.myChoice}&nbsp;<span class="muted">(deine Antwort)</span>{/if}
+                        </li>
+                      {/each}
+                      {#if q.myChoice === null}<li class="muted">Zeit abgelaufen</li>{/if}
+                    </ul>
+                    {#if reportState[q.questionId]}
+                      <p class="pill-ok">Danke für den Hinweis!{reportState[q.questionId] === 'locked' ? ' Die Frage wird geprüft.' : ''}</p>
+                    {:else}
+                      <div class="row wrap">
+                        <select bind:value={reportReason[q.questionId]} aria-label="Grund der Meldung">
+                          {#each Object.entries(REPORT_REASONS) as [k, v] (k)}<option value={k} selected={k === 'wrong_answer'}>{v}</option>{/each}
+                        </select>
+                        <button class="secondary" onclick={() => report(q)}>Melden</button>
+                      </div>
+                    {/if}
+                    {#if session.role !== 'player'}<button class="secondary" onclick={() => suggestCorrection(q)}>Korrektur vorschlagen</button>{/if}
+                  </div>
+                {/each}
+              </div>
+            {/if}
+          {/if}
         {/each}
       </div>
       {#if detail.status === 'active'}<button class="danger" onclick={forfeit}>Aufgeben</button>{/if}
@@ -336,7 +382,6 @@
 
 <style>
   select { font: inherit; padding: 0.7rem; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); flex: 1; min-width: 0; }
-  summary { cursor: pointer; font-weight: 600; }
   .big { font-size: 2rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
   .cat, .answer { text-align: left; }
   .answer { background: var(--card); color: var(--text); border-color: var(--border); }
@@ -350,4 +395,26 @@
   .round.current { background: var(--bg); }
   .marks { letter-spacing: 0.15rem; font-size: 0.9rem; }
   .cname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .review-row { padding: 0 0.5rem 0.25rem; }
+  .link { background: none; border: none; color: var(--primary); padding: 0.25rem 0; font-size: 0.9rem; text-decoration: underline; cursor: pointer; width: auto; min-height: 0; }
+  .review { padding: 0.25rem 0 0.5rem; }
+  .rq { background: var(--bg); }
+  .ans { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; }
+  .ans li { padding: 0.4rem 0.6rem; border-radius: 8px; border: 1px solid var(--border); }
+  .ans li.ok { background: var(--ok-bg); border-color: var(--ok); }
+  .ans li.bad { background: var(--bad-bg); border-color: var(--bad); }
+
+  /* Ankündigung der Kategorie vor der ersten Frage einer Runde */
+  .intro { position: relative; display: grid; place-items: center; min-height: 14rem; overflow: hidden; text-align: center; animation: intro-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+  .intro-ring { position: absolute; width: 6rem; height: 6rem; border-radius: 50%; border: 4px solid var(--primary); opacity: 0; animation: intro-ring 1.6s ease-out 0.15s both; }
+  .intro-label { color: var(--muted, #667); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.85rem; animation: intro-up 0.5s ease-out 0.2s both; }
+  .intro-name { font-size: 2rem; font-weight: 800; color: var(--primary); animation: intro-pop 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) 0.35s both; }
+  @keyframes intro-in { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: none; } }
+  @keyframes intro-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes intro-pop { from { opacity: 0; transform: scale(0.4) rotate(-6deg); } to { opacity: 1; transform: none; } }
+  @keyframes intro-ring { 0% { opacity: 0.8; transform: scale(0.3); } 100% { opacity: 0; transform: scale(3.2); } }
+  @media (prefers-reduced-motion: reduce) {
+    .intro, .intro-ring, .intro-label, .intro-name { animation: none; }
+    .intro-ring { display: none; }
+  }
 </style>

@@ -43,6 +43,7 @@ import {
   decideContribution,
   getReviewQueue,
   getRoleInfo,
+  getRoundReview,
   listMyContributions,
   proposeCorrection,
   releaseLockedQuestion,
@@ -334,6 +335,12 @@ export function createApp(ctx: ApiContext): Hono<Env> {
   app.get('/api/games/:id/question', async (c) =>
     c.json(await getCurrentQuestion(ctx.games, gameId(c), requireAccount(c).id)),
   );
+
+  app.get('/api/games/:id/rounds/:round/review', async (c) => {
+    const round = Number(c.req.param('round'));
+    if (!Number.isInteger(round) || round < 0 || round > 20) throw new GameError('not_found', 'Runde nicht gefunden');
+    return c.json({ questions: await getRoundReview(ctx.games, gameId(c), requireAccount(c).id, round) });
+  });
 
   app.post('/api/games/:id/answer', async (c) => {
     const { choice } = await json(c, z.object({ choice: z.number().int().min(0).max(3).nullable() }));

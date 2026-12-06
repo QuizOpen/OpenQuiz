@@ -574,3 +574,50 @@ export async function processInactivity(
   return { reminded, expired, invitesRemoved: removed.rowCount };
 }
 
+
+export interface ReviewedQuestion {
+  questionId: string;
+  categoryId: string;
+  text: string;
+  answers: string[];
+  correctIndex: number;
+  myChoice: number | null;
+  correct: boolean;
+}
+
+/**
+ * Alle Fragen einer eigenen, abgeschlossenen Runde samt richtiger Antwort, damit man sie ohne Zeitdruck
+ * melden oder korrigieren kann. Erst verfügbar, wenn man die ganze Runde selbst beantwortet hat.
+ */
+export async function getRoundReview(deps: GameDeps, gameId: string, accountId: string, roundIndex: number): Promise<ReviewedQuestion[]> {
+  return deps.db.transaction(async (tx) => {
+    const game = await loadGame(tx, gameId, false);
+    const slot = slotFor(game, accountId);
+    const state = requireState(game);
+    const round = state.rounds[roundIndex];
+    if (!round || round.answers[slot].length < GAME_CONFIG.questionsPerRound) {
+      throw new GameError('invalid_state', 'Du kannst Fragen erst nach deiner abgeschlossenen Runde prüfen');
+    }
+    const result: ReviewedQuestion[] = [];
+    for (const [i, q] of round.questions.entries()) {
+      const { rows } = await tx.query<{ text: string; answers: string[] }>(
+        `SELECT v.text, v.answers FROM questions qq
+           JOIN question_versions v ON v.question_id = qq.id AND v.version = qq.current_version
+          WHERE qq.id = $1`,
+        [q.id],
+      );
+      if (!rows[0]) continue;
+      const a = round.answers[slot][i]!;
+      result.push({
+        questionId: q.id,
+        categoryId: round.categoryId!,
+        text: rows[0].text,
+        answers: rows[0].answers,
+        correctIndex: q.correctIndex,
+        myChoice: a.choice,
+        correct: a.correct,
+      });
+    }
+    return result;
+  });
+}

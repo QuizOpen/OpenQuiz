@@ -9,6 +9,7 @@ import {
   getCurrentQuestion,
   getGame,
   getInvite,
+  getRoundReview,
   joinFriendGame,
   listGames,
   processInactivity,
@@ -384,5 +385,30 @@ describe('Fehlerklasse', () => {
     } catch (err) {
       expect(err).toBeInstanceOf(GameError);
     }
+  });
+});
+
+describe('Prüfung einer abgeschlossenen Runde', () => {
+  const load = async (gameId: string) => (await deps.db.query('SELECT state FROM games WHERE id = $1', [gameId])).rows[0]!.state as GameState;
+
+  it('liefert erst nach der eigenen vollständigen Runde Fragen, Antworten und eigene Wahl', async () => {
+    const { gameId, a, b } = await startedGame();
+    await expect(getRoundReview(deps, gameId, a, 0)).rejects.toMatchObject({ code: 'invalid_state' });
+    await chooseCategory(deps, gameId, a, (await load(gameId)).rounds[0]!.categoryChoices[0]!);
+    const st = await load(gameId);
+    for (let i = 0; i < 3; i++) {
+      await getCurrentQuestion(deps, gameId, a);
+      await expect(getRoundReview(deps, gameId, a, 0)).rejects.toMatchObject({ code: 'invalid_state' });
+      await submitAnswer(deps, gameId, a, i === 0 ? null : st.rounds[0]!.questions[i]!.correctIndex);
+    }
+    env.clock.advance(2 * HOUR); // Zeit spielt keine Rolle mehr
+    const review = await getRoundReview(deps, gameId, a, 0);
+    expect(review).toHaveLength(3);
+    expect(review[0]).toMatchObject({ myChoice: null, correct: false, categoryId: st.rounds[0]!.categoryId });
+    expect(review[1]).toMatchObject({ correct: true, correctIndex: st.rounds[0]!.questions[1]!.correctIndex });
+    expect(review[1]!.answers).toHaveLength(4);
+    // Der Gegner hat die Runde noch nicht gespielt und darf die Fragen nicht sehen.
+    await expect(getRoundReview(deps, gameId, b, 0)).rejects.toMatchObject({ code: 'invalid_state' });
+    await expect(getRoundReview(deps, gameId, a, 1)).rejects.toMatchObject({ code: 'invalid_state' });
   });
 });
