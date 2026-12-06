@@ -1,0 +1,394 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import {
+  AuthError,
+  changeNickname,
+  cleanupInactiveGuests,
+  createGuest,
+  deleteSession,
+  generateGuestNickname,
+  getAccount,
+  getSessionAccount,
+  normalizeEmail,
+  redeemCode,
+  redeemLink,
+  requestLogin,
+  validateNickname,
+} from '../src/auth';
+import { DAY, HOUR, MINUTE } from '../src/auth/config';
+import { createTestEnv, lastLogin, type TestEnv } from './helpers';
+
+let env: TestEnv;
+beforeEach(async () => {
+  env = await createTestEnv();
+});
+
+const expectAuthError = async (promise: Promise<unknown>, code: string) => {
+  await expect(promise).rejects.toMatchObject({ name: 'AuthError', code });
+};
+
+describe('Migrationen', () => {
+  it('legen das Schema an und sind wiederholbar', async () => {
+    const { rows } = await env.deps.db.query<{ n: number }>('SELECT count(*)::int AS n FROM schema_migrations');
+    expect(rows[0]!.n).toBe(2);
+    const { migrate } = await import('../src/db/migrate');
+    const { MIGRATIONS_DIR } = await import('./helpers');
+    expect(await migrate(env.deps.db, MIGRATIONS_DIR)).toEqual([]);
+  });
+});
+
+describe('Spitznamen', () => {
+  it('erzeugt Gastnamen wie Fuchs42', () => {
+    expect(generateGuestNickname(() => 0)).toBe('Fuchs10');
+    expect(generateGuestNickname()).toMatch(/^\p{L}+\d{2,3}$/u);
+  });
+
+  it('akzeptiert gültige Namen und bereinigt Leerzeichen', () => {
+    expect(validateNickname('  Quiz   Meister ')).toBe('Quiz Meister');
+    expect(validateNickname('Müller-Lüdenscheid')).toBe('Müller-Lüdenscheid');
+  });
+
+  it.each([
+    ['ab', 'zu kurz'],
+    ['x'.repeat(25), 'zu lang'],
+    ['12345', 'ohne Buchstaben'],
+    ['Hallo<script>', 'Sonderzeichen'],
+    ['Admin', 'reserviert'],
+    ['4dm1n_Chef', 'reserviert mit Leetspeak'],
+    ['Du Hurensohn', 'Schimpfwort'],
+    ['f.u.c.k', 'getarntes Schimpfwort'],
+    ['Sch31ss3', 'Leetspeak-Schimpfwort'],
+  ])('lehnt %s ab (%s)', (name) => {
+    expect(() => validateNickname(name)).toThrow(AuthError);
+  });
+
+  it('erlaubt reservierte Namen für Admins', () => {
+    expect(validateNickname('Admin', { allowReserved: true })).toBe('Admin');
+  });
+});
+
+describe('E-Mail-Adressen', () => {
+  it('werden normalisiert', () => {
+    expect(normalizeEmail('  Max@Example.COM ')).toBe('max@example.com');
+  });
+  it.each(['', 'max', 'max@', '@example.com', 'max@example', 'a b@example.com'])('lehnt %j ab', (v) => {
+    expect(() => normalizeEmail(v)).toThrow(AuthError);
+  });
+});
+
+describe('Gäste', () => {
+  it('bekommen sofort Konto, Spitznamen und Sitzung', async () => {
+    const { account, sessionToken } = await createGuest(env.deps, { ip: '1.1.1.1' });
+    expect(account.isGuest).toBe(true);
+    expect(account.email).toBeNull();
+    expect(account.nickname).toMatch(/^\p{L}+\d{2,3}$/u);
+    expect(account.elo).toBe(1000);
+    const session = await getSessionAccount(env.deps.db, sessionToken, env.clock.now);
+    expect(session?.id).toBe(account.id);
+  });
+
+  it('bekommen verschiedene Namen, auch bei vielen Konten', async () => {
+    const names = new Set<string>();
+    for (let i = 0; i < 40; i++) {
+      names.add((await createGuest(env.deps, { ip: `10.0.0.${i}` })).account.nickname);
+    }
+    expect(names.size).toBe(40);
+  });
+
+  it('sind pro IP und Tag begrenzt', async () => {
+    for (let i = 0; i < 20; i++) await createGuest(env.deps, { ip: '2.2.2.2' });
+    await expectAuthError(createGuest(env.deps, { ip: '2.2.2.2' }), 'rate_limited');
+    // Andere IP und späterer Tag gehen wieder.
+    await createGuest(env.deps, { ip: '3.3.3.3' });
+    env.clock.advance(DAY + MINUTE);
+    await createGuest(env.deps, { ip: '2.2.2.2' });
+  });
+
+  it('können ihren Spitznamen ändern, aber nicht auf einen vergebenen', async () => {
+    const a = (await createGuest(env.deps, { ip: '4.4.4.1' })).account;
+    const b = (await createGuest(env.deps, { ip: '4.4.4.2' })).account;
+    const renamed = await changeNickname(env.deps.db, a.id, 'Quizfuchs');
+    expect(renamed.nickname).toBe('Quizfuchs');
+    await expectAuthError(changeNickname(env.deps.db, b.id, 'quizfuchs'), 'nickname_taken');
+    await expectAuthError(changeNickname(env.deps.db, b.id, 'Nazi123'), 'invalid_nickname');
+  });
+});
+
+describe('Sitzungen', () => {
+  it('laufen ab und lassen sich beenden', async () => {
+    const { account, sessionToken } = await createGuest(env.deps, { ip: '5.5.5.5' });
+    env.clock.advance(364 * DAY);
+    expect((await getSessionAccount(env.deps.db, sessionToken, env.clock.now))?.id).toBe(account.id);
+    env.clock.advance(2 * DAY);
+    expect(await getSessionAccount(env.deps.db, sessionToken, env.clock.now)).toBeNull();
+
+    const { sessionToken: second } = await createGuest(env.deps, { ip: '5.5.5.6' });
+    await deleteSession(env.deps.db, second);
+    expect(await getSessionAccount(env.deps.db, second, env.clock.now)).toBeNull();
+  });
+
+  it('speichern nur Hashes, keine Klartext-Token', async () => {
+    const { sessionToken } = await createGuest(env.deps, { ip: '5.5.5.7' });
+    const { rows } = await env.deps.db.query('SELECT token_hash FROM sessions');
+    expect(rows.map((r) => r.token_hash)).not.toContain(sessionToken);
+  });
+
+  it('kennen keine erfundenen Token', async () => {
+    expect(await getSessionAccount(env.deps.db, 'nope', env.clock.now)).toBeNull();
+  });
+});
+
+describe('Magic Link', () => {
+  it('schickt E-Mail mit Link und Code', async () => {
+    await requestLogin(env.deps, { email: 'Max@Example.com', ip: '9.9.9.9' });
+    expect(env.mailer.outbox).toHaveLength(1);
+    const mail = env.mailer.outbox[0]!;
+    expect(mail.to).toBe('max@example.com');
+    expect(mail.text).toContain('https://quiz.example/login/verify?token=');
+    expect(lastLogin(env.mailer).code).toMatch(/^\d{6}$/);
+  });
+
+  it('legt über den Link ein neues Konto an', async () => {
+    await requestLogin(env.deps, { email: 'neu@example.com', ip: '9.9.9.9' });
+    const { token } = lastLogin(env.mailer);
+    const result = await redeemLink(env.deps, { token });
+    expect(result.created).toBe(true);
+    expect(result.account.email).toBe('neu@example.com');
+    expect(result.account.isGuest).toBe(false);
+    const session = await getSessionAccount(env.deps.db, result.sessionToken, env.clock.now);
+    expect(session?.id).toBe(result.account.id);
+  });
+
+  it('meldet ein bestehendes Konto beim zweiten Login wieder an', async () => {
+    await requestLogin(env.deps, { email: 'x@example.com', ip: '9.9.9.1' });
+    const first = await redeemLink(env.deps, { token: lastLogin(env.mailer).token });
+    await requestLogin(env.deps, { email: 'x@example.com', ip: '9.9.9.1' });
+    const second = await redeemLink(env.deps, { token: lastLogin(env.mailer).token });
+    expect(second.created).toBe(false);
+    expect(second.account.id).toBe(first.account.id);
+  });
+
+  it('gilt nur einmal', async () => {
+    await requestLogin(env.deps, { email: 'x@example.com', ip: '9.9.9.1' });
+    const { token } = lastLogin(env.mailer);
+    await redeemLink(env.deps, { token });
+    await expectAuthError(redeemLink(env.deps, { token }), 'invalid_token');
+  });
+
+  it('läuft nach 15 Minuten ab', async () => {
+    await requestLogin(env.deps, { email: 'x@example.com', ip: '9.9.9.1' });
+    const { token } = lastLogin(env.mailer);
+    env.clock.advance(15 * MINUTE + 1);
+    await expectAuthError(redeemLink(env.deps, { token }), 'expired');
+  });
+
+  it('lässt nur den neuesten Link gelten', async () => {
+    await requestLogin(env.deps, { email: 'x@example.com', ip: '9.9.9.1' });
+    const old = lastLogin(env.mailer);
+    await requestLogin(env.deps, { email: 'x@example.com', ip: '9.9.9.1' });
+    const fresh = lastLogin(env.mailer);
+    await expectAuthError(redeemLink(env.deps, { token: old.token }), 'invalid_token');
+    await expectAuthError(redeemCode(env.deps, { email: 'x@example.com', code: old.code }), 'invalid_code');
+    await redeemLink(env.deps, { token: fresh.token });
+  });
+
+  it('weist unbekannte Token ab', async () => {
+    await expectAuthError(redeemLink(env.deps, { token: 'gibtsnicht' }), 'invalid_token');
+  });
+
+  it('speichert Link und Code nicht im Klartext', async () => {
+    await requestLogin(env.deps, { email: 'x@example.com', ip: '9.9.9.1' });
+    const { token, code } = lastLogin(env.mailer);
+    const { rows } = await env.deps.db.query('SELECT link_hash, code_hash FROM login_tokens');
+    const dump = JSON.stringify(rows);
+    expect(dump).not.toContain(token);
+    expect(dump).not.toContain(`"${code}"`);
+  });
+
+  it('verlangt eine gültige E-Mail-Adresse', async () => {
+    await expectAuthError(requestLogin(env.deps, { email: 'kaputt', ip: '9.9.9.9' }), 'invalid_email');
+    expect(env.mailer.outbox).toHaveLength(0);
+  });
+
+  it('begrenzt Anfragen pro E-Mail-Adresse (5 pro Stunde)', async () => {
+    for (let i = 0; i < 5; i++) await requestLogin(env.deps, { email: 'opfer@example.com', ip: `7.7.7.${i}` });
+    await expectAuthError(requestLogin(env.deps, { email: 'opfer@example.com', ip: '7.7.7.9' }), 'rate_limited');
+    expect(env.mailer.outbox).toHaveLength(5);
+    env.clock.advance(HOUR + MINUTE);
+    await requestLogin(env.deps, { email: 'opfer@example.com', ip: '7.7.7.9' });
+  });
+
+  it('begrenzt Anfragen pro IP (20 pro Stunde)', async () => {
+    for (let i = 0; i < 20; i++) await requestLogin(env.deps, { email: `u${i}@example.com`, ip: '8.8.8.8' });
+    await expectAuthError(requestLogin(env.deps, { email: 'u99@example.com', ip: '8.8.8.8' }), 'rate_limited');
+  });
+});
+
+describe('Code-Login (APK)', () => {
+  it('meldet mit dem Code aus der E-Mail an', async () => {
+    await requestLogin(env.deps, { email: 'app@example.com', ip: '1.2.3.4' });
+    const { code } = lastLogin(env.mailer);
+    const result = await redeemCode(env.deps, { email: 'APP@example.com', code: ` ${code.slice(0, 3)} ${code.slice(3)} ` });
+    expect(result.account.email).toBe('app@example.com');
+  });
+
+  it('sperrt den Code nach fünf falschen Versuchen, auch für den richtigen Code', async () => {
+    await requestLogin(env.deps, { email: 'app@example.com', ip: '1.2.3.4' });
+    const { code } = lastLogin(env.mailer);
+    const wrong = code === '000000' ? '111111' : '000000';
+    for (let i = 0; i < 5; i++) {
+      await expectAuthError(redeemCode(env.deps, { email: 'app@example.com', code: wrong }), 'invalid_code');
+    }
+    await expectAuthError(redeemCode(env.deps, { email: 'app@example.com', code }), 'invalid_code');
+    // Ein neuer Code funktioniert wieder.
+    await requestLogin(env.deps, { email: 'app@example.com', ip: '1.2.3.4' });
+    await redeemCode(env.deps, { email: 'app@example.com', code: lastLogin(env.mailer).code });
+  });
+
+  it('läuft ab und lässt sich nicht wiederverwenden', async () => {
+    await requestLogin(env.deps, { email: 'app@example.com', ip: '1.2.3.4' });
+    const { code } = lastLogin(env.mailer);
+    await redeemCode(env.deps, { email: 'app@example.com', code });
+    await expectAuthError(redeemCode(env.deps, { email: 'app@example.com', code }), 'invalid_code');
+
+    await requestLogin(env.deps, { email: 'app@example.com', ip: '1.2.3.4' });
+    const late = lastLogin(env.mailer).code;
+    env.clock.advance(16 * MINUTE);
+    await expectAuthError(redeemCode(env.deps, { email: 'app@example.com', code: late }), 'expired');
+  });
+
+  it('weist Codes ohne Anforderung und falsche Formate ab', async () => {
+    await expectAuthError(redeemCode(env.deps, { email: 'nie@example.com', code: '123456' }), 'invalid_code');
+    await requestLogin(env.deps, { email: 'app@example.com', ip: '1.2.3.4' });
+    await expectAuthError(redeemCode(env.deps, { email: 'app@example.com', code: 'abcdef' }), 'invalid_code');
+  });
+
+  it('funktioniert nicht mit dem Code einer anderen Adresse', async () => {
+    await requestLogin(env.deps, { email: 'a@example.com', ip: '1.1.1.1' });
+    const a = lastLogin(env.mailer).code;
+    await requestLogin(env.deps, { email: 'b@example.com', ip: '1.1.1.2' });
+    await expectAuthError(redeemCode(env.deps, { email: 'b@example.com', code: a }), 'invalid_code');
+  });
+});
+
+describe('Gast sichern', () => {
+  it('behält Konto, Namen und Fortschritt, wenn die Adresse neu ist', async () => {
+    const { account: guest } = await createGuest(env.deps, { ip: '6.6.6.6' });
+    await env.deps.db.query('UPDATE accounts SET xp = 120, games_played = 7, elo = 1042 WHERE id = $1', [guest.id]);
+
+    await requestLogin(env.deps, { email: 'sicher@example.com', ip: '6.6.6.6', guestAccountId: guest.id });
+    const result = await redeemLink(env.deps, { token: lastLogin(env.mailer).token });
+
+    expect(result.created).toBe(true);
+    expect(result.account.id).toBe(guest.id);
+    expect(result.account.isGuest).toBe(false);
+    expect(result.account.nickname).toBe(guest.nickname);
+    expect(result.account).toMatchObject({ xp: 120, gamesPlayed: 7, elo: 1042 });
+  });
+
+  it('übernimmt den Fortschritt in ein bestehendes Konto und löscht den Gast', async () => {
+    const db = env.deps.db;
+    // Bestehendes Konto
+    await requestLogin(env.deps, { email: 'alt@example.com', ip: '6.0.0.1' });
+    const existing = (await redeemLink(env.deps, { token: lastLogin(env.mailer).token })).account;
+    await db.query('UPDATE accounts SET xp = 100, games_played = 10, streak_days = 2 WHERE id = $1', [existing.id]);
+
+    // Gast mit Spielen, gesehenen Fragen und Meldungen
+    const { account: guest } = await createGuest(env.deps, { ip: '6.0.0.2' });
+    await db.query('UPDATE accounts SET xp = 40, games_played = 3, streak_days = 5 WHERE id = $1', [guest.id]);
+    const { account: opponent } = await createGuest(env.deps, { ip: '6.0.0.3' });
+
+    await db.query("INSERT INTO categories (id, name) VALUES ('geo', 'Geografie')");
+    const q = await db.query<{ id: string }>(
+      "INSERT INTO questions (category_id, status) VALUES ('geo', 'approved') RETURNING id",
+    );
+    const qid = q.rows[0]!.id;
+    await db.query('INSERT INTO seen_questions (account_id, question_id) VALUES ($1, $2)', [guest.id, qid]);
+    await db.query("INSERT INTO question_reports (question_id, reporter_id, reason) VALUES ($1, $2, 'unclear')", [qid, guest.id]);
+    await db.query('INSERT INTO blocks (blocker_id, blocked_id) VALUES ($1, $2)', [guest.id, opponent.id]);
+
+    const state = JSON.stringify({ players: [guest.id, opponent.id] });
+    const game = await db.query<{ id: string }>(
+      "INSERT INTO games (mode, status, player0_id, player1_id, state) VALUES ('friend', 'active', $1, $2, $3::jsonb) RETURNING id",
+      [guest.id, opponent.id, state],
+    );
+
+    await requestLogin(env.deps, { email: 'alt@example.com', ip: '6.0.0.2', guestAccountId: guest.id });
+    const result = await redeemLink(env.deps, { token: lastLogin(env.mailer).token });
+
+    expect(result.mergedGuest).toBe(true);
+    expect(result.created).toBe(false);
+    expect(result.account.id).toBe(existing.id);
+    expect(result.account).toMatchObject({ xp: 140, gamesPlayed: 13, streakDays: 5 });
+    expect(await getAccount(db, guest.id)).toBeNull();
+
+    const moved = await db.query('SELECT player0_id, state FROM games WHERE id = $1', [game.rows[0]!.id]);
+    expect(moved.rows[0]!.player0_id).toBe(existing.id);
+    expect(moved.rows[0]!.state.players[0]).toBe(existing.id);
+    expect(moved.rows[0]!.state.players[1]).toBe(opponent.id);
+
+    const seen = await db.query('SELECT 1 FROM seen_questions WHERE account_id = $1', [existing.id]);
+    expect(seen.rowCount).toBe(1);
+    const reports = await db.query('SELECT 1 FROM question_reports WHERE reporter_id = $1', [existing.id]);
+    expect(reports.rowCount).toBe(1);
+    const blocks = await db.query('SELECT 1 FROM blocks WHERE blocker_id = $1 AND blocked_id = $2', [existing.id, opponent.id]);
+    expect(blocks.rowCount).toBe(1);
+  });
+
+  it('vermeidet eine Partie des Kontos gegen sich selbst beim Zusammenführen', async () => {
+    const db = env.deps.db;
+    await requestLogin(env.deps, { email: 'alt@example.com', ip: '6.1.0.1' });
+    const existing = (await redeemLink(env.deps, { token: lastLogin(env.mailer).token })).account;
+    const { account: guest } = await createGuest(env.deps, { ip: '6.1.0.2' });
+    await db.query(
+      "INSERT INTO games (mode, status, player0_id, player1_id, state) VALUES ('friend', 'finished', $1, $2, '{}'::jsonb)",
+      [guest.id, existing.id],
+    );
+
+    await requestLogin(env.deps, { email: 'alt@example.com', ip: '6.1.0.2', guestAccountId: guest.id });
+    await redeemLink(env.deps, { token: lastLogin(env.mailer).token });
+
+    const { rows } = await db.query('SELECT player0_id, player1_id FROM games');
+    expect(rows).toHaveLength(1);
+    // Die Partie bleibt für das bestehende Konto sichtbar; der Gast ist nur noch „Gelöschter Spieler".
+    expect(rows[0]).toEqual({ player0_id: null, player1_id: existing.id });
+  });
+
+  it('ignoriert eine fremde oder nicht-Gast-ID als Merge-Ziel', async () => {
+    await requestLogin(env.deps, { email: 'reg@example.com', ip: '6.2.0.1' });
+    const registered = (await redeemLink(env.deps, { token: lastLogin(env.mailer).token })).account;
+
+    // Jemand versucht, ein registriertes Konto als „Gast" zu übernehmen.
+    await requestLogin(env.deps, { email: 'angreifer@example.com', ip: '6.2.0.2', guestAccountId: registered.id });
+    const result = await redeemLink(env.deps, { token: lastLogin(env.mailer).token });
+    expect(result.account.id).not.toBe(registered.id);
+    expect(await getAccount(env.deps.db, registered.id)).not.toBeNull();
+  });
+});
+
+describe('Aufräumen inaktiver Gäste', () => {
+  it('löscht Gäste nach 30 Tagen, aber keine registrierten Konten, und erhält Partien', async () => {
+    const db = env.deps.db;
+    const { account: inactive } = await createGuest(env.deps, { ip: '3.0.0.1' });
+    const { account: opponent } = await createGuest(env.deps, { ip: '3.0.0.2' });
+    await requestLogin(env.deps, { email: 'dauer@example.com', ip: '3.0.0.3' });
+    const registered = (await redeemLink(env.deps, { token: lastLogin(env.mailer).token })).account;
+    await db.query(
+      "INSERT INTO games (mode, status, player0_id, player1_id, state) VALUES ('random', 'forfeited', $1, $2, '{}'::jsonb)",
+      [inactive.id, opponent.id],
+    );
+
+    env.clock.advance(29 * DAY);
+    // Der Gegner ist aktiv, der andere Gast nicht.
+    await db.query('UPDATE accounts SET last_seen_at = $2 WHERE id = $1', [opponent.id, env.clock.now]);
+    expect(await cleanupInactiveGuests(env.deps)).toBe(0);
+
+    env.clock.advance(2 * DAY);
+    expect(await cleanupInactiveGuests(env.deps)).toBe(1);
+    expect(await getAccount(db, inactive.id)).toBeNull();
+    expect(await getAccount(db, opponent.id)).not.toBeNull();
+    expect(await getAccount(db, registered.id)).not.toBeNull();
+
+    const games = await db.query('SELECT player0_id, player1_id FROM games');
+    expect(games.rows[0]).toEqual({ player0_id: null, player1_id: opponent.id });
+  });
+});

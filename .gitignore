@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+google-services.json
+local.properties
+.DS_Store
+
+# Lokal installierte Agent-Skills
+.claude/skills/
+skills-lock.json

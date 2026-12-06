@@ -1,0 +1,83 @@
+import type { Queryable } from '../db/types';
+import { ACCOUNT_COLUMNS, mapAccount, type Account } from './account-model';
+
+export { getAccount, type Account } from './account-model';
+import { DAY, nowOf, type AuthDeps } from './config';
+import { AuthError, isUniqueViolation } from './errors';
+import { generateGuestNickname, validateNickname } from './nickname';
+import { consume } from './rate-limit';
+import { createSession } from './sessions';
+
+/**
+ * Legt ein Konto mit automatischem Spitznamen an. Bei Namenskollision wird mit
+ * einer neuen Zufallszahl wiederholt.
+ */
+export async function insertAccountWithGeneratedNickname(
+  db: Queryable,
+  email: string | null,
+  now: Date,
+  rng?: () => number,
+): Promise<Account> {
+  for (let attempt = 0; attempt < 20; attempt++) {
+    try {
+      const { rows } = await db.query(
+        `INSERT INTO accounts (nickname, email, created_at, last_seen_at)
+         VALUES ($1, $2, $3, $3) RETURNING ${ACCOUNT_COLUMNS}`,
+        [generateGuestNickname(rng), email, now],
+      );
+      return mapAccount(rows[0]!);
+    } catch (err) {
+      if (!isUniqueViolation(err)) throw err;
+      // Bei Kollision des Spitznamens erneut versuchen. Eine doppelte E-Mail ist ein echter Fehler.
+      if (email && String((err as { detail?: string }).detail ?? '').includes('email')) throw err;
+    }
+  }
+  throw new Error('Kein freier Spitzname gefunden');
+}
+
+/** Gastkonto ohne E-Mail: ein Tipp, und es kann losgehen. Gibt das Konto und ein Sitzungs-Token zurück. */
+export async function createGuest(
+  deps: AuthDeps,
+  input: { ip: string; userAgent?: string },
+): Promise<{ account: Account; sessionToken: string }> {
+  const now = nowOf(deps);
+  const { db, config } = deps;
+  await consume(db, `guest:ip:${input.ip}`, config.guestsPerIpPerDay, DAY, now);
+  const account = await insertAccountWithGeneratedNickname(db, null, now, deps.rng);
+  const sessionToken = await createSession(db, account.id, now, config.guestSessionTtlDays, input.userAgent);
+  return { account, sessionToken };
+}
+
+export async function changeNickname(
+  db: Queryable,
+  accountId: string,
+  raw: string,
+  opts: { allowReserved?: boolean } = {},
+): Promise<Account> {
+  const nickname = validateNickname(raw, opts);
+  try {
+    const { rows } = await db.query(
+      `UPDATE accounts SET nickname = $2 WHERE id = $1 AND deleted_at IS NULL RETURNING ${ACCOUNT_COLUMNS}`,
+      [accountId, nickname],
+    );
+    if (!rows[0]) throw new AuthError('unauthenticated', 'Konto nicht gefunden');
+    return mapAccount(rows[0]);
+  } catch (err) {
+    if (isUniqueViolation(err)) throw new AuthError('nickname_taken', 'Dieser Spitzname ist schon vergeben');
+    throw err;
+  }
+}
+
+/**
+ * Löscht Gastkonten, die länger als `guestInactiveDays` nicht aktiv waren.
+ * Partien bleiben für den Gegner erhalten: der Fremdschlüssel setzt den Spieler auf NULL
+ * und die Oberfläche zeigt „Gelöschter Spieler".
+ */
+export async function cleanupInactiveGuests(deps: AuthDeps): Promise<number> {
+  const cutoff = new Date(nowOf(deps).getTime() - deps.config.guestInactiveDays * DAY);
+  const res = await deps.db.query(
+    'DELETE FROM accounts WHERE email IS NULL AND last_seen_at < $1',
+    [cutoff],
+  );
+  return res.rowCount;
+}

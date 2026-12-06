@@ -1,0 +1,23 @@
+# Lokale Entwicklungsumgebung: PostgreSQL und Mailpit (fängt Login-E-Mails ab).
+#   docker compose -f docker-compose.dev.yml up -d
+# Mails ansehen: http://localhost:8025
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: openquiz
+      POSTGRES_PASSWORD: openquiz
+      POSTGRES_DB: openquiz
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - '1025:1025' # SMTP
+      - '8025:8025' # Weboberfläche
+
+volumes:
+  pgdata:
