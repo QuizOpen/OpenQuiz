@@ -9,6 +9,8 @@ import {
 } from '@openquiz/core';
 import type { Queryable } from '../db/types';
 import { categoryExists, insertVersion, loadVersion, mapContent, sameContent, validateContent } from './content';
+import { XP } from '@openquiz/core';
+import { awardXp } from '../progression/xp';
 import { getRoleInfo, nowOf, requirePermission } from './roles';
 import {
   QuestionError,
@@ -271,6 +273,11 @@ export async function decideContribution(
       `UPDATE accounts SET ${accepted ? 'accepted_contributions = accepted_contributions + 1' : 'rejected_contributions = rejected_contributions + 1'} WHERE id = $1`,
       [c.author_id],
     );
+
+    if (accepted) {
+      const amount = c.kind === 'new_question' ? XP.contributionAccepted : XP.correctionAccepted;
+      await awardXp(tx, c.author_id, amount, c.kind === 'new_question' ? 'contribution' : 'correction', now);
+    }
 
     if (c.kind === 'new_question') {
       await tx.query('UPDATE questions SET status = $2 WHERE id = $1', [c.question_id, accepted ? 'approved' : 'removed']);

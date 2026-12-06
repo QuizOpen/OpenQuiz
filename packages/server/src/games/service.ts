@@ -21,6 +21,7 @@ import {
   type Slot,
 } from '@openquiz/core';
 import type { Queryable } from '../db/types';
+import { settleGameProgress } from '../progression/xp';
 import {
   DEFAULT_GAMES_CONFIG,
   GameError,
@@ -464,7 +465,7 @@ export async function submitAnswer(
       throw err;
     }
     await saveState(tx, game, res.state, now);
-    if (res.state.status !== 'active') await finishGame(tx, game, res.state, now);
+    if (res.state.status !== 'active') await finishGame(deps, tx, game, res.state, now);
     const after = currentActor(res.state);
     return { game, slot, result: res.result, state: res.state, nextActor: after };
   });
@@ -488,7 +489,7 @@ export async function forfeitGame(deps: GameDeps, gameId: string, accountId: str
     if (state.status !== 'active') throw new GameError('invalid_state', 'Die Partie ist bereits beendet');
     const next = coreForfeit(state, slot, now.getTime());
     await saveState(tx, game, next, now);
-    await finishGame(tx, game, next, now);
+    await finishGame(deps, tx, game, next, now);
     return { game, slot };
   });
   await notify(deps, slot === 0 ? game.player1_id : game.player0_id, gameId, 'game_finished');
@@ -499,7 +500,7 @@ export async function forfeitGame(deps: GameDeps, gameId: string, accountId: str
 // Spielende: Statistik und Elo
 // ---------------------------------------------------------------------------
 
-async function finishGame(tx: Queryable, game: GameRow, state: GameState, now: Date): Promise<void> {
+async function finishGame(deps: GameDeps, tx: Queryable, game: GameRow, state: GameState, now: Date): Promise<void> {
   const ids = [game.player0_id, game.player1_id];
   const winner = state.winner === null ? null : String(state.winner);
   await tx.query(`UPDATE games SET winner = $2, finished_at = $3 WHERE id = $1`, [game.id, winner, now]);
@@ -507,6 +508,8 @@ async function finishGame(tx: Queryable, game: GameRow, state: GameState, now: D
   for (const id of ids) {
     if (id) await tx.query('UPDATE accounts SET games_played = games_played + 1 WHERE id = $1', [id]);
   }
+
+  await settleGameProgress(tx, game.id, state, now, cfg(deps).timeZone);
 
   // Elo nur für Zufallsgegner und nur, wenn beide Konten noch existieren.
   const score0 = scoreForSlot0(state);
@@ -558,7 +561,7 @@ export async function processInactivity(
       } else if (status.kind === 'expired') {
         const next = applyExpiry(game.state, now.getTime());
         await saveState(tx, game, next, now);
-        await finishGame(tx, game, next, now);
+        await finishGame(deps, tx, game, next, now);
         events.push({ accountId: status.slot === 0 ? game.player1_id : game.player0_id, kind: 'game_finished' });
         expired++;
       }

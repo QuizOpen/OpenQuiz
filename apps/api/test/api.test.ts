@@ -396,3 +396,26 @@ describe('Rollen über die API', () => {
     expect(report.status).toBe(200);
   });
 });
+
+describe('Ranglisten und Fortschritt über die API', () => {
+  it('liefert Level und Serie im Konto und die Ranglisten öffentlich', async () => {
+    const guest = await newGuest();
+    const me = await call('GET', '/api/me', { token: guest.token });
+    expect(me.body.account.level).toMatchObject({ level: 1, xp: 0 });
+    expect(me.body.account).toMatchObject({ streakDays: 0, playedToday: false });
+
+    const empty = await call('GET', '/api/leaderboards/weekly');
+    expect(empty.status).toBe(200);
+    expect(empty.body).toMatchObject({ kind: 'weekly', entries: [], me: null, minGames: 10 });
+
+    const author = await userWithRole('author');
+    await env.deps.db.query('UPDATE accounts SET accepted_contributions = 4 WHERE id = $1', [author.id]);
+    const authors = await call('GET', '/api/leaderboards/authors', { token: author.token });
+    expect(authors.body.entries).toHaveLength(1);
+    expect(authors.body.me).toMatchObject({ value: 4, rank: 1, isMe: true });
+
+    const elo = await call('GET', '/api/leaderboards/elo?securedOnly=1');
+    expect(elo.body.entries.every((e: { isGuest: boolean }) => !e.isGuest)).toBe(true);
+    expect((await call('GET', '/api/leaderboards/unbekannt')).status).toBe(400);
+  });
+});

@@ -76,6 +76,8 @@ export interface Account {
   xp: number;
   gamesPlayed: number;
   streakDays: number;
+  playedToday: boolean;
+  level: { level: number; xp: number; into: number; span: number; fraction: number };
 }
 
 export interface Opponent {
@@ -190,3 +192,21 @@ export const REPORT_REASONS: Record<string, string> = {
   unclear: 'Unklar formuliert',
   offensive: 'Anstößig',
 };
+
+export interface LeaderboardEntry {
+  rank: number;
+  accountId: string;
+  nickname: string;
+  avatar: string | null;
+  isGuest: boolean;
+  value: number;
+  isMe: boolean;
+}
+
+export interface Leaderboard {
+  kind: 'weekly' | 'elo' | 'authors';
+  entries: LeaderboardEntry[];
+  me: LeaderboardEntry | null;
+  since: string | null;
+  minGames: number;
+}

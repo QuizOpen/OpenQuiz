@@ -191,6 +191,7 @@
     {/if}
 
     <div class="card row wrap">
+      <a class="button secondary" href="/leaderboard">Ranglisten</a>
       <a class="button secondary" href="/contribute">Fragen beisteuern</a>
       {#if session.role === 'reviewer' || session.role === 'admin'}<a class="button secondary" href="/review">Review</a>{/if}
       {#if session.role === 'admin'}<a class="button secondary" href="/admin">Administration</a>{/if}
@@ -198,7 +199,17 @@
 
     <div class="card stack">
       <h2>Profil</h2>
-      <p class="muted">Rolle: {{ player: 'Spieler', author: 'Autor', reviewer: 'Reviewer', admin: 'Admin' }[session.role]} · Elo {session.account.elo} · {session.account.gamesPlayed} Partien · Serie {session.account.streakDays} Tage</p>
+      <div class="row between">
+        <strong>Level {session.account.level.level}</strong>
+        <span class="muted">{session.account.level.into}/{session.account.level.span} XP</span>
+      </div>
+      <div class="bar" role="progressbar" aria-label="Fortschritt zum nächsten Level" aria-valuemin="0" aria-valuemax="100" aria-valuenow={Math.round(session.account.level.fraction * 100)}>
+        <div class="fill" style="width: {session.account.level.fraction * 100}%"></div>
+      </div>
+      <p class="muted">
+        {{ player: 'Spieler', author: 'Autor', reviewer: 'Reviewer', admin: 'Admin' }[session.role]} · Elo {session.account.elo} · {session.account.gamesPlayed} Partien
+        {#if session.account.streakDays > 0}· 🔥 {session.account.streakDays} {session.account.streakDays === 1 ? 'Tag' : 'Tage'} in Folge{session.account.playedToday ? '' : ' – spiel heute, um sie zu halten'}{/if}
+      </p>
       {#if editingName}
         <label for="nick">Spitzname</label>
         <input id="nick" bind:value={nicknameInput} maxlength="24" />
@@ -235,6 +246,8 @@
 {/snippet}
 
 <style>
+  .bar { height: 8px; border-radius: 99px; background: var(--border); overflow: hidden; }
+  .fill { height: 100%; background: var(--primary); }
   .game { text-decoration: none; color: var(--text); }
   .score { font-weight: 800; font-variant-numeric: tabular-nums; }
 </style>

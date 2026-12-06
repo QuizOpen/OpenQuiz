@@ -2,6 +2,7 @@ import { Hono, type Context, type MiddlewareHandler } from 'hono';
 import { cors } from 'hono/cors';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { z, ZodError } from 'zod';
+import { activeStreak, dayKey, levelProgress } from '@openquiz/core';
 import {
   AuthError,
   GameError,
@@ -30,6 +31,7 @@ import {
   type GameDeps,
   type QuestionDeps,
   QuestionError,
+  getLeaderboard,
   adminEditQuestion,
   adminListQuestions,
   adminSearchAccounts,
@@ -82,7 +84,8 @@ const STATUS: Record<string, number> = {
 };
 
 /** Öffentliche Sicht auf das eigene Konto. */
-export function publicAccount(a: Account) {
+export function publicAccount(a: Account, now: Date = new Date()) {
+  const today = dayKey(now);
   return {
     id: a.id,
     nickname: a.nickname,
@@ -93,7 +96,9 @@ export function publicAccount(a: Account) {
     elo: a.elo,
     xp: a.xp,
     gamesPlayed: a.gamesPlayed,
-    streakDays: a.streakDays,
+    streakDays: activeStreak({ streakDays: a.streakDays, lastPlayedOn: a.lastPlayedOn }, today),
+    playedToday: a.lastPlayedOn === today,
+    level: levelProgress(a.xp),
   };
 }
 
@@ -175,13 +180,13 @@ export function createApp(ctx: ApiContext): Hono<Env> {
 
   app.post('/api/guest', async (c) => {
     const existing = c.get('account');
-    if (existing) return c.json({ account: publicAccount(existing), sessionToken: c.get('token') });
+    if (existing) return c.json({ account: publicAccount(existing, now()), sessionToken: c.get('token') });
     const { account, sessionToken } = await createGuest(ctx.auth, {
       ip: clientIp(c),
       userAgent: c.req.header('user-agent'),
     });
     startSession(c, sessionToken, ctx.auth.config.guestSessionTtlDays);
-    return c.json({ account: publicAccount(account), sessionToken }, 201);
+    return c.json({ account: publicAccount(account, now()), sessionToken }, 201);
   });
 
   app.post('/api/auth/request', async (c) => {
@@ -198,7 +203,7 @@ export function createApp(ctx: ApiContext): Hono<Env> {
   const loginResponse = (c: Context, r: Awaited<ReturnType<typeof redeemLink>>) => {
     startSession(c, r.sessionToken, ctx.auth.config.sessionTtlDays);
     return c.json({
-      account: publicAccount(r.account),
+      account: publicAccount(r.account, now()),
       sessionToken: r.sessionToken,
       created: r.created,
       mergedGuest: r.mergedGuest,
@@ -225,14 +230,14 @@ export function createApp(ctx: ApiContext): Hono<Env> {
   app.get('/api/me', async (c) => {
     const account = requireAccount(c);
     const { role, progress } = await getRoleInfo(ctx.questions, account.id);
-    return c.json({ account: publicAccount(account), role, progress });
+    return c.json({ account: publicAccount(account, now()), role, progress });
   });
 
   app.patch('/api/me', async (c) => {
     const account = requireAccount(c);
     const { nickname } = await json(c, z.object({ nickname: z.string().max(60) }));
     const updated = await changeNickname(ctx.auth.db, account.id, nickname, { allowReserved: account.isAdmin });
-    return c.json({ account: publicAccount(updated) });
+    return c.json({ account: publicAccount(updated, now()) });
   });
 
   // --- Blockieren -------------------------------------------------------------
@@ -309,6 +314,18 @@ export function createApp(ctx: ApiContext): Hono<Env> {
     return c.json({ ok: true });
   });
 
+
+  // --- Ranglisten ---------------------------------------------------------------
+
+  app.get('/api/leaderboards/:kind', async (c) => {
+    const kind = z.enum(['weekly', 'elo', 'authors']).parse(c.req.param('kind'));
+    const board = await getLeaderboard(ctx.auth.db, kind, {
+      viewerId: c.get('account')?.id ?? null,
+      securedOnly: c.req.query('securedOnly') === '1',
+      now: now(),
+    });
+    return c.json(board);
+  });
 
   // --- Kategorien, Meldungen, Beiträge -----------------------------------------
 

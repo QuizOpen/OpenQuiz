@@ -31,6 +31,8 @@ export interface Notifier {
 
 export interface GamesConfig {
   language: string;
+  /** Zeitzone für Tagesserien und Wochenrangliste. */
+  timeZone: string;
   /** Kategorien brauchen mindestens so viele freigegebene Fragen, um angeboten zu werden. */
   minQuestionsPerCategory: number;
   maxActiveGamesGuest: number;
@@ -41,6 +43,7 @@ export interface GamesConfig {
 
 export const DEFAULT_GAMES_CONFIG: GamesConfig = {
   language: 'de',
+  timeZone: 'Europe/Berlin',
   minQuestionsPerCategory: 6,
   maxActiveGamesGuest: 3,
   maxActiveGamesRegistered: 20,

@@ -123,3 +123,37 @@ export async function makeUser(db: Queryable, role: TestRole = 'player', nicknam
   );
   return id;
 }
+
+// ---------------------------------------------------------------------------
+// Komplette Partien spielen
+// ---------------------------------------------------------------------------
+
+import { currentActor, type GameState } from '@openquiz/core';
+import { chooseCategory, createFriendGame, getCurrentQuestion, joinFriendGame, submitAnswer, type GameDeps } from '../src/games';
+
+/** Spielt eine Partie bis zum Ende; `correct[slot]` entscheidet, ob dieser Spieler richtig antwortet. */
+export async function playOut(deps: GameDeps, gameId: string, ids: [string, string], correct: [boolean, boolean]): Promise<void> {
+  for (let guard = 0; guard < 100; guard++) {
+    const row = await deps.db.query('SELECT state FROM games WHERE id = $1', [gameId]);
+    const state = row.rows[0]!.state as GameState;
+    if (state.status !== 'active') return;
+    const actor = currentActor(state)!;
+    const account = ids[actor.slot];
+    if (actor.action === 'choose_category') {
+      await chooseCategory(deps, gameId, account, state.rounds[actor.roundIndex]!.categoryChoices[0]!);
+    } else {
+      await getCurrentQuestion(deps, gameId, account);
+      const q = state.rounds[actor.roundIndex]!.questions[actor.questionIndex]!;
+      await submitAnswer(deps, gameId, account, correct[actor.slot] ? q.correctIndex : (q.correctIndex + 1) % 4);
+    }
+  }
+  throw new Error('Partie endet nicht');
+}
+
+/** Freundespartie von a (Slot 0) gegen b, komplett gespielt. */
+export async function playFriendGame(deps: GameDeps, a: string, b: string, correct: [boolean, boolean]): Promise<string> {
+  const { inviteCode } = await createFriendGame(deps, a);
+  const { gameId } = await joinFriendGame(deps, inviteCode, b);
+  await playOut(deps, gameId, [a, b], correct);
+  return gameId;
+}
