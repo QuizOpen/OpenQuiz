@@ -64,3 +64,47 @@ export function lastLogin(mailer: ReturnType<typeof createMemoryMailer>): { toke
   if (!token || !code) throw new Error('Link oder Code fehlt in der E-Mail');
   return { token: decodeURIComponent(token), code, to: mail.to };
 }
+
+// ---------------------------------------------------------------------------
+// Fixtures für Spiel-Tests
+// ---------------------------------------------------------------------------
+
+import type { Queryable } from '../src/db/types';
+
+export const CATEGORY_IDS = [
+  'geografie', 'geschichte', 'wissenschaft', 'natur', 'sport', 'kunst',
+  'musik', 'film', 'literatur', 'essen', 'technik', 'politik',
+];
+
+/** Legt Kategorien und freigegebene Fragen an (je Kategorie `perCategory`). */
+export async function seedQuestions(db: Queryable, perCategory = 8, categories = CATEGORY_IDS): Promise<void> {
+  for (const [i, id] of categories.entries()) {
+    await db.query('INSERT INTO categories (id, name, position) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING', [
+      id,
+      id[0]!.toUpperCase() + id.slice(1),
+      i,
+    ]);
+    for (let n = 0; n < perCategory; n++) {
+      const q = await db.query<{ id: string }>(
+        "INSERT INTO questions (category_id, status) VALUES ($1, 'approved') RETURNING id",
+        [id],
+      );
+      await db.query(
+        `INSERT INTO question_versions (question_id, version, text, answers, correct_index)
+         VALUES ($1, 1, $2, $3, $4)`,
+        [q.rows[0]!.id, `Frage ${id} ${n}?`, ['A', 'B', 'C', 'D'], n % 4],
+      );
+    }
+  }
+}
+
+let accountCounter = 0;
+/** Direkt angelegtes Konto; mit `guest: true` ohne E-Mail. */
+export async function makeAccount(db: Queryable, opts: { guest?: boolean; nickname?: string; elo?: number } = {}): Promise<string> {
+  const n = ++accountCounter;
+  const { rows } = await db.query<{ id: string }>(
+    'INSERT INTO accounts (nickname, email, elo) VALUES ($1, $2, $3) RETURNING id',
+    [opts.nickname ?? `Spieler${n}`, opts.guest ? null : `spieler${n}@example.com`, opts.elo ?? 1000],
+  );
+  return rows[0]!.id;
+}

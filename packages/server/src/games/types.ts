@@ -1,0 +1,101 @@
+import type { PlayerView } from '@openquiz/core';
+import type { Db } from '../db/types';
+
+export type GameErrorCode =
+  | 'not_found'
+  | 'forbidden'
+  | 'invalid_state'
+  | 'limit_reached'
+  | 'blocked'
+  | 'not_enough_questions'
+  | 'self_join'
+  | 'expired'
+  | 'rule_violation';
+
+export class GameError extends Error {
+  constructor(
+    public readonly code: GameErrorCode,
+    message: string,
+  ) {
+    super(message);
+    this.name = 'GameError';
+  }
+}
+
+export type NotificationKind = 'game_started' | 'your_turn' | 'reminder' | 'game_finished';
+
+/** Wird vom Benachrichtigungsdienst (Web-Push, UnifiedPush, FCM) implementiert. */
+export interface Notifier {
+  notify(event: { accountId: string; gameId: string; kind: NotificationKind }): Promise<void>;
+}
+
+export interface GamesConfig {
+  language: string;
+  /** Kategorien brauchen mindestens so viele freigegebene Fragen, um angeboten zu werden. */
+  minQuestionsPerCategory: number;
+  maxActiveGamesGuest: number;
+  maxActiveGamesRegistered: number;
+  /** Nach so vielen Tagen verfällt eine nicht angenommene Einladung. */
+  inviteTtlDays: number;
+}
+
+export const DEFAULT_GAMES_CONFIG: GamesConfig = {
+  language: 'de',
+  minQuestionsPerCategory: 6,
+  maxActiveGamesGuest: 3,
+  maxActiveGamesRegistered: 20,
+  inviteTtlDays: 7,
+};
+
+export interface GameDeps {
+  db: Db;
+  config?: Partial<GamesConfig>;
+  now?: () => Date;
+  rng?: () => number;
+  notifier?: Notifier;
+}
+
+export interface OpponentInfo {
+  id: string;
+  nickname: string;
+  avatar: string | null;
+  isGuest: boolean;
+}
+
+export interface GameDetail {
+  id: string;
+  status: 'waiting' | 'active' | 'finished' | 'forfeited';
+  mode: 'friend' | 'random';
+  inviteCode: string | null;
+  /** `null`, wenn der Gegner (noch) fehlt oder sein Konto gelöscht wurde. */
+  opponent: OpponentInfo | null;
+  view: PlayerView | null;
+  categories: Record<string, string>;
+  /** Elo-Änderung des Spielers nach einer beendeten Zufallspartie. */
+  eloChange: number | null;
+  lastActivityAt: Date;
+}
+
+export interface GameSummary {
+  id: string;
+  status: GameDetail['status'];
+  mode: GameDetail['mode'];
+  inviteCode: string | null;
+  opponent: OpponentInfo | null;
+  myTurn: boolean;
+  scores: [number, number] | null;
+  mySlot: 0 | 1;
+  winner: 0 | 1 | 'draw' | null;
+  lastActivityAt: Date;
+}
+
+export interface QuestionForPlayer {
+  roundIndex: number;
+  questionIndex: number;
+  totalQuestions: number;
+  categoryId: string;
+  text: string;
+  answers: string[];
+  secondsLimit: number;
+  secondsLeft: number;
+}

@@ -1,0 +1,388 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import { currentActor, type GameState } from '@openquiz/core';
+import {
+  GameError,
+  cancelWaitingGame,
+  chooseCategory,
+  createFriendGame,
+  forfeitGame,
+  getCurrentQuestion,
+  getGame,
+  getInvite,
+  joinFriendGame,
+  listGames,
+  processInactivity,
+  submitAnswer,
+  type GameDeps,
+  type NotificationKind,
+} from '../src/games';
+import { createTestEnv, makeAccount, seedQuestions, type TestEnv } from './helpers';
+
+const MINUTE = 60_000;
+const HOUR = 3_600_000;
+const DAY = 86_400_000;
+
+let env: TestEnv;
+let deps: GameDeps;
+let events: { accountId: string; gameId: string; kind: NotificationKind }[];
+
+beforeEach(async () => {
+  env = await createTestEnv();
+  events = [];
+  gameCounter = 0;
+  deps = {
+    db: env.deps.db,
+    now: env.deps.now,
+    rng: env.deps.rng,
+    notifier: { notify: async (e) => void events.push(e) },
+  };
+  await seedQuestions(deps.db);
+});
+
+const expectGameError = async (promise: Promise<unknown>, code: string) => {
+  await expect(promise).rejects.toMatchObject({ name: 'GameError', code });
+};
+
+let gameCounter = 0;
+async function startedGame(): Promise<{ gameId: string; a: string; b: string }> {
+  const n = ++gameCounter;
+  const a = await makeAccount(deps.db, { nickname: n === 1 ? 'Alice' : `Alice${n}` });
+  const b = await makeAccount(deps.db, { nickname: n === 1 ? 'Bob' : `Bob${n}` });
+  const { inviteCode } = await createFriendGame(deps, a);
+  const { gameId } = await joinFriendGame(deps, inviteCode, b);
+  return { gameId, a, b };
+}
+
+async function readState(gameId: string): Promise<GameState> {
+  const { rows } = await deps.db.query('SELECT state FROM games WHERE id = $1', [gameId]);
+  return rows[0]!.state;
+}
+
+/** Spielt einen Zug des aktuellen Spielers; `correct` steuert, ob richtig geantwortet wird. */
+async function playTurn(gameId: string, ids: [string, string], correct: boolean): Promise<void> {
+  const state = await readState(gameId);
+  const actor = currentActor(state)!;
+  const account = ids[actor.slot];
+  if (actor.action === 'choose_category') {
+    await chooseCategory(deps, gameId, account, state.rounds[actor.roundIndex]!.categoryChoices[0]!);
+    return;
+  }
+  await getCurrentQuestion(deps, gameId, account);
+  const q = state.rounds[actor.roundIndex]!.questions[actor.questionIndex]!;
+  await submitAnswer(deps, gameId, account, correct ? q.correctIndex : (q.correctIndex + 1) % 4);
+}
+
+describe('Einladung und Beitritt', () => {
+  it('erzeugt eine wartende Partie mit Einladungscode', async () => {
+    const a = await makeAccount(deps.db, { nickname: 'Alice' });
+    const { gameId, inviteCode } = await createFriendGame(deps, a);
+    expect(inviteCode.length).toBeGreaterThanOrEqual(12);
+    const detail = await getGame(deps, gameId, a);
+    expect(detail.status).toBe('waiting');
+    expect(detail.inviteCode).toBe(inviteCode);
+    expect(detail.view).toBeNull();
+    const invite = await getInvite(deps, inviteCode);
+    expect(invite.creator.nickname).toBe('Alice');
+    expect(invite.expired).toBe(false);
+  });
+
+  it('startet die Partie beim Beitritt, der Einladende ist zuerst dran', async () => {
+    const { gameId, a, b } = await startedGame();
+    const detail = await getGame(deps, gameId, a);
+    expect(detail.status).toBe('active');
+    expect(detail.opponent?.nickname).toBe('Bob');
+    expect(detail.view?.turn).toMatchObject({ slot: 0, action: 'choose_category' });
+    expect(detail.view?.rounds).toHaveLength(6);
+    expect((await getGame(deps, gameId, b)).opponent?.nickname).toBe('Alice');
+    expect(events).toEqual([{ accountId: a, gameId, kind: 'game_started' }]);
+  });
+
+  it('verwendet den Code nur einmal', async () => {
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db);
+    const c = await makeAccount(deps.db);
+    const { inviteCode } = await createFriendGame(deps, a);
+    await joinFriendGame(deps, inviteCode, b);
+    await expectGameError(joinFriendGame(deps, inviteCode, c), 'not_found');
+    await expectGameError(getInvite(deps, inviteCode), 'not_found');
+  });
+
+  it('verbietet Beitritt zur eigenen Einladung, unbekannte Codes und fremden Zugriff', async () => {
+    const a = await makeAccount(deps.db);
+    const { inviteCode, gameId } = await createFriendGame(deps, a);
+    await expectGameError(joinFriendGame(deps, inviteCode, a), 'self_join');
+    await expectGameError(joinFriendGame(deps, 'gibtsnicht', a), 'not_found');
+    const stranger = await makeAccount(deps.db);
+    await expectGameError(getGame(deps, gameId, stranger), 'forbidden');
+  });
+
+  it('respektiert Blockierungen in beide Richtungen', async () => {
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db);
+    await deps.db.query('INSERT INTO blocks (blocker_id, blocked_id) VALUES ($1, $2)', [b, a]);
+    const { inviteCode } = await createFriendGame(deps, a);
+    await expectGameError(joinFriendGame(deps, inviteCode, b), 'blocked');
+  });
+
+  it('lässt Einladungen nach sieben Tagen verfallen', async () => {
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db);
+    const { inviteCode } = await createFriendGame(deps, a);
+    env.clock.advance(7 * DAY + MINUTE);
+    expect((await getInvite(deps, inviteCode)).expired).toBe(true);
+    await expectGameError(joinFriendGame(deps, inviteCode, b), 'expired');
+    expect((await processInactivity(deps)).invitesRemoved).toBe(1);
+  });
+
+  it('lässt den Einladenden die Einladung zurückziehen', async () => {
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db);
+    const { gameId, inviteCode } = await createFriendGame(deps, a);
+    await expectGameError(cancelWaitingGame(deps, gameId, b), 'forbidden');
+    await cancelWaitingGame(deps, gameId, a);
+    await expectGameError(getInvite(deps, inviteCode), 'not_found');
+  });
+
+  it('begrenzt Gäste auf drei gleichzeitige Partien, registrierte Konten auf mehr', async () => {
+    const guest = await makeAccount(deps.db, { guest: true });
+    for (let i = 0; i < 3; i++) await createFriendGame(deps, guest);
+    await expectGameError(createFriendGame(deps, guest), 'limit_reached');
+
+    const registered = await makeAccount(deps.db);
+    for (let i = 0; i < 4; i++) await createFriendGame(deps, registered);
+  });
+
+  it('zählt beim Beitritt ebenfalls das Limit des Beitretenden', async () => {
+    const guest = await makeAccount(deps.db, { guest: true });
+    for (let i = 0; i < 3; i++) await createFriendGame(deps, guest);
+    const host = await makeAccount(deps.db);
+    const { inviteCode } = await createFriendGame(deps, host);
+    await expectGameError(joinFriendGame(deps, inviteCode, guest), 'limit_reached');
+  });
+
+  it('startet nicht ohne ausreichend Fragen', async () => {
+    await deps.db.query("UPDATE questions SET status = 'removed'");
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db);
+    const { inviteCode } = await createFriendGame(deps, a);
+    await expectGameError(joinFriendGame(deps, inviteCode, b), 'not_enough_questions');
+  });
+
+  it('bietet nur Kategorien mit genug Fragen an', async () => {
+    // Alle außer drei Kategorien haben nur noch 5 freigegebene Fragen, das Minimum ist 6.
+    await deps.db.query(
+      `UPDATE questions SET status = 'removed' WHERE id IN (
+         SELECT id FROM (SELECT id, row_number() OVER (PARTITION BY category_id ORDER BY id) AS rn
+                           FROM questions WHERE category_id NOT IN ('geografie','geschichte','sport')) t
+          WHERE rn <= 3)`,
+    );
+    const { gameId, a } = await startedGame();
+    const view = (await getGame(deps, gameId, a)).view!;
+    const offered = new Set(view.rounds.flatMap((r) => r.categoryChoices));
+    expect([...offered].sort()).toEqual(['geografie', 'geschichte', 'sport']);
+  });
+});
+
+describe('Spielzüge', () => {
+  it('liefert Fragen ohne die richtige Antwort und prüft die Reihenfolge', async () => {
+    const { gameId, a, b } = await startedGame();
+    const state = await readState(gameId);
+    const choice = state.rounds[0]!.categoryChoices[1]!;
+
+    await expectGameError(chooseCategory(deps, gameId, b, choice), 'rule_violation');
+    await expectGameError(chooseCategory(deps, gameId, a, 'unbekannt'), 'rule_violation');
+    const detail = await chooseCategory(deps, gameId, a, choice);
+    expect(detail.view?.rounds[0]?.categoryId).toBe(choice);
+    expect(JSON.stringify(detail.view)).not.toContain('correctIndex');
+
+    const q = await getCurrentQuestion(deps, gameId, a);
+    expect(q.answers).toHaveLength(4);
+    expect(q.text).toContain(choice);
+    expect(q.secondsLimit).toBe(20);
+    expect(JSON.stringify(q)).not.toContain('correct');
+    await expectGameError(getCurrentQuestion(deps, gameId, b), 'invalid_state');
+  });
+
+  it('verlangt das Abrufen der Frage vor der Antwort', async () => {
+    const { gameId, a } = await startedGame();
+    const state = await readState(gameId);
+    await chooseCategory(deps, gameId, a, state.rounds[0]!.categoryChoices[0]!);
+    await expectGameError(submitAnswer(deps, gameId, a, 0), 'invalid_state');
+  });
+
+  it('misst die Zeit serverseitig und zählt zu späte Antworten als falsch', async () => {
+    const { gameId, a } = await startedGame();
+    const state = await readState(gameId);
+    await chooseCategory(deps, gameId, a, state.rounds[0]!.categoryChoices[0]!);
+    const correct = (await readState(gameId)).rounds[0]!.questions[0]!.correctIndex;
+
+    await getCurrentQuestion(deps, gameId, a);
+    env.clock.advance(5_000);
+    const mid = await getCurrentQuestion(deps, gameId, a);
+    expect(mid.secondsLeft).toBe(15); // der erneute Abruf startet die Uhr nicht neu
+
+    env.clock.advance(17_000); // insgesamt 22 s, über Limit plus Toleranz
+    const late = await submitAnswer(deps, gameId, a, correct);
+    expect(late.correct).toBe(false);
+    expect(late.timedOut).toBe(true);
+  });
+
+  it('wertet rechtzeitige richtige Antworten und gibt die richtige Antwort erst danach preis', async () => {
+    const { gameId, a } = await startedGame();
+    const state = await readState(gameId);
+    await chooseCategory(deps, gameId, a, state.rounds[0]!.categoryChoices[0]!);
+    const correct = (await readState(gameId)).rounds[0]!.questions[0]!.correctIndex;
+    await getCurrentQuestion(deps, gameId, a);
+    env.clock.advance(3_000);
+    const res = await submitAnswer(deps, gameId, a, correct);
+    expect(res).toMatchObject({ correct: true, timedOut: false, correctIndex: correct });
+    expect(res.game.view?.rounds[0]?.myAnswers[0]?.correct).toBe(true);
+  });
+
+  it('erlaubt keine Antwort desselben Spielers doppelt auf dieselbe Frage', async () => {
+    const { gameId, a } = await startedGame();
+    const state = await readState(gameId);
+    await chooseCategory(deps, gameId, a, state.rounds[0]!.categoryChoices[0]!);
+    await getCurrentQuestion(deps, gameId, a);
+    await submitAnswer(deps, gameId, a, 0);
+    // Die nächste Frage wurde noch nicht gestartet, ein Replay schlägt fehl.
+    await expectGameError(submitAnswer(deps, gameId, a, 0), 'invalid_state');
+  });
+
+  it('wechselt nach dem Chooser zum Gegner und benachrichtigt ihn', async () => {
+    const { gameId, a, b } = await startedGame();
+    events.length = 0;
+    await playTurn(gameId, [a, b], true); // wählen
+    for (let i = 0; i < 3; i++) await playTurn(gameId, [a, b], true);
+    expect(events).toEqual([{ accountId: b, gameId, kind: 'your_turn' }]);
+    expect((await getGame(deps, gameId, b)).view?.turn).toMatchObject({ slot: 1, action: 'answer' });
+  });
+
+  it('spielt eine ganze Partie bis zum Sieger', async () => {
+    const { gameId, a, b } = await startedGame();
+    events.length = 0;
+    // 6 Runden: je 1x wählen + 6 Antworten. Alice antwortet immer richtig, Bob immer falsch.
+    let guard = 0;
+    while ((await getGame(deps, gameId, a)).status === 'active') {
+      const state = await readState(gameId);
+      const actor = currentActor(state)!;
+      await playTurn(gameId, [a, b], actor.slot === 0);
+      if (++guard > 100) throw new Error('Partie endet nicht');
+    }
+    const final = await getGame(deps, gameId, a);
+    expect(final.status).toBe('finished');
+    expect(final.view?.winner).toBe(0);
+    expect(final.view?.scores).toEqual([18, 0]);
+    expect(final.eloChange).toBeNull(); // Freundespartie
+    expect(events.at(-1)).toEqual({ accountId: b, gameId, kind: 'game_finished' });
+
+    const { rows } = await deps.db.query('SELECT games_played FROM accounts WHERE id IN ($1, $2) ORDER BY id', [a, b]);
+    expect(rows.map((r) => r.games_played)).toEqual([1, 1]);
+    const game = (await deps.db.query('SELECT winner, finished_at FROM games WHERE id = $1', [gameId])).rows[0]!;
+    expect(game.winner).toBe('0');
+    expect(game.finished_at).not.toBeNull();
+    // Beendete Partien lassen keine Züge mehr zu.
+    await expectGameError(getCurrentQuestion(deps, gameId, a), 'invalid_state');
+  });
+
+  it('verwendet in einer Partie keine Frage doppelt und vermeidet bereits gesehene Fragen', async () => {
+    const { gameId, a, b } = await startedGame();
+    let guard = 0;
+    while ((await getGame(deps, gameId, a)).status === 'active') {
+      await playTurn(gameId, [a, b], true);
+      if (++guard > 100) throw new Error('Partie endet nicht');
+    }
+    const state = await readState(gameId);
+    const ids = state.rounds.flatMap((r) => r.questions.map((q) => q.id));
+    expect(ids).toHaveLength(18);
+    expect(new Set(ids).size).toBe(18);
+
+    const seen = await deps.db.query('SELECT count(*)::int AS n FROM seen_questions WHERE account_id = $1', [a]);
+    expect(seen.rows[0]!.n).toBe(18);
+  });
+
+  it('lässt Aufgabe zu und wertet sie als Niederlage', async () => {
+    const { gameId, a, b } = await startedGame();
+    events.length = 0;
+    const detail = await forfeitGame(deps, gameId, b);
+    expect(detail.status).toBe('forfeited');
+    expect(detail.view?.winner).toBe(0);
+    expect(events).toEqual([{ accountId: a, gameId, kind: 'game_finished' }]);
+    await expectGameError(forfeitGame(deps, gameId, a), 'invalid_state');
+  });
+
+  it('übersteht eine fehlerhafte Benachrichtigung', async () => {
+    const failing: GameDeps = { ...deps, notifier: { notify: async () => { throw new Error('Push kaputt'); } } };
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db);
+    const { inviteCode } = await createFriendGame(failing, a);
+    await expect(joinFriendGame(failing, inviteCode, b)).resolves.toBeTruthy();
+  });
+});
+
+describe('Übersicht', () => {
+  it('zeigt, wer am Zug ist, und sortiert laufende Partien nach vorn', async () => {
+    const { gameId, a, b } = await startedGame();
+    const done = await startedGame();
+    await forfeitGame(deps, done.gameId, done.b);
+
+    const forA = await listGames(deps, a);
+    expect(forA).toHaveLength(1);
+    expect(forA[0]).toMatchObject({ id: gameId, status: 'active', myTurn: true, mySlot: 0 });
+    const forB = await listGames(deps, b);
+    expect(forB[0]).toMatchObject({ myTurn: false, mySlot: 1 });
+
+    const forDone = await listGames(deps, done.a);
+    expect(forDone[0]).toMatchObject({ status: 'forfeited', winner: 0 });
+  });
+
+  it('zeigt gelöschte Gegner als fehlend an', async () => {
+    const { gameId, a, b } = await startedGame();
+    await deps.db.query('DELETE FROM accounts WHERE id = $1', [b]);
+    const detail = await getGame(deps, gameId, a);
+    expect(detail.opponent).toBeNull();
+  });
+});
+
+describe('Inaktivität', () => {
+  it('erinnert nach 24 Stunden einmalig und lässt nach 72 Stunden verfallen', async () => {
+    const { gameId, a, b } = await startedGame();
+    events.length = 0;
+
+    env.clock.advance(23 * HOUR);
+    expect(await processInactivity(deps)).toMatchObject({ reminded: 0, expired: 0 });
+
+    env.clock.advance(2 * HOUR);
+    expect(await processInactivity(deps)).toMatchObject({ reminded: 1, expired: 0 });
+    expect(events).toEqual([{ accountId: a, gameId, kind: 'reminder' }]);
+    // Zweiter Lauf erinnert nicht erneut.
+    expect(await processInactivity(deps)).toMatchObject({ reminded: 0 });
+
+    env.clock.advance(48 * HOUR);
+    expect(await processInactivity(deps)).toMatchObject({ expired: 1 });
+    const detail = await getGame(deps, gameId, b);
+    expect(detail.status).toBe('forfeited');
+    expect(detail.view?.winner).toBe(1); // Bob gewinnt, Alice war am Zug und hat nicht gespielt
+    expect(events.at(-1)).toEqual({ accountId: b, gameId, kind: 'game_finished' });
+  });
+
+  it('setzt die Uhr bei jedem Zug zurück', async () => {
+    const { gameId, a } = await startedGame();
+    env.clock.advance(60 * HOUR);
+    const state = await readState(gameId);
+    await chooseCategory(deps, gameId, a, state.rounds[0]!.categoryChoices[0]!);
+    env.clock.advance(60 * HOUR);
+    expect(await processInactivity(deps)).toMatchObject({ expired: 0, reminded: 1 });
+  });
+});
+
+describe('Fehlerklasse', () => {
+  it('ist von Regel-Fehlern unterscheidbar', async () => {
+    const a = await makeAccount(deps.db);
+    try {
+      await getGame(deps, '00000000-0000-0000-0000-000000000000', a);
+    } catch (err) {
+      expect(err).toBeInstanceOf(GameError);
+    }
+  });
+});

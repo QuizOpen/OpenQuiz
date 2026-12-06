@@ -15,7 +15,7 @@ import {
   validateNickname,
 } from '../src/auth';
 import { DAY, HOUR, MINUTE } from '../src/auth/config';
-import { createTestEnv, lastLogin, type TestEnv } from './helpers';
+import { MIGRATIONS_DIR, createTestEnv, lastLogin, type TestEnv } from './helpers';
 
 let env: TestEnv;
 beforeEach(async () => {
@@ -29,9 +29,9 @@ const expectAuthError = async (promise: Promise<unknown>, code: string) => {
 describe('Migrationen', () => {
   it('legen das Schema an und sind wiederholbar', async () => {
     const { rows } = await env.deps.db.query<{ n: number }>('SELECT count(*)::int AS n FROM schema_migrations');
-    expect(rows[0]!.n).toBe(2);
+    expect(rows[0]!.n).toBe((await import('node:fs')).readdirSync(MIGRATIONS_DIR).filter((f) => f.endsWith('.sql')).length);
     const { migrate } = await import('../src/db/migrate');
-    const { MIGRATIONS_DIR } = await import('./helpers');
+    
     expect(await migrate(env.deps.db, MIGRATIONS_DIR)).toEqual([]);
   });
 });

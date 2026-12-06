@@ -16,6 +16,7 @@
     "@types/pg": "^8.23.1"
   },
   "dependencies": {
+    "@openquiz/core": "*",
     "nodemailer": "^10.6.4",
     "pg": "^8.23.1"
   }
