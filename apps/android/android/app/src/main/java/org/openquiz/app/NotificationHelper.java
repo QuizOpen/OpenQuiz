@@ -1,0 +1,66 @@
+package org.openquiz.app;
+
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Build;
+import androidx.core.app.NotificationCompat;
+import androidx.core.app.NotificationManagerCompat;
+
+/** Zeigt Benachrichtigungen an; gemeinsam genutzt von Hintergrund-Abruf und FCM. */
+final class NotificationHelper {
+    private static final String CHANNEL_ID = "games";
+
+    private NotificationHelper() {}
+
+    static void ensureChannel(Context context) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return;
+        NotificationChannel channel = new NotificationChannel(CHANNEL_ID, "Partien", NotificationManager.IMPORTANCE_DEFAULT);
+        channel.setDescription("Du bist dran, neue Partien und Ergebnisse");
+        context.getSystemService(NotificationManager.class).createNotificationChannel(channel);
+    }
+
+    static String title(String kind) {
+        switch (kind) {
+            case "your_turn": return "Du bist dran";
+            case "game_started": return "Neue Partie";
+            case "reminder": return "Erinnerung";
+            case "game_finished": return "Partie beendet";
+            default: return "OpenQuiz";
+        }
+    }
+
+    static String body(String kind) {
+        switch (kind) {
+            case "your_turn": return "Dein Gegner hat gespielt. Jetzt bist du an der Reihe.";
+            case "game_started": return "Ein Gegner ist deiner Partie beigetreten.";
+            case "reminder": return "Deine Partie wartet auf dich, sonst läuft sie bald ab.";
+            case "game_finished": return "Sieh dir das Ergebnis an.";
+            default: return "";
+        }
+    }
+
+    /** Gleiche Art und Partie ersetzen sich gegenseitig, so entstehen keine Doppelmeldungen (Abruf + FCM). */
+    static void show(Context context, String kind, String gameId) {
+        NotificationManagerCompat manager = NotificationManagerCompat.from(context);
+        if (!manager.areNotificationsEnabled()) return;
+        ensureChannel(context);
+        Intent open = new Intent(context, MainActivity.class).setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        PendingIntent pending = PendingIntent.getActivity(context, 0, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        android.app.Notification n = new NotificationCompat.Builder(context, CHANNEL_ID)
+                .setSmallIcon(R.mipmap.ic_launcher)
+                .setContentTitle(title(kind))
+                .setContentText(body(kind))
+                .setContentIntent(pending)
+                .setAutoCancel(true)
+                .build();
+        String tag = kind + ":" + (gameId == null ? "" : gameId);
+        try {
+            manager.notify(tag, 1, n);
+        } catch (SecurityException ignored) {
+            // Berechtigung wurde entzogen.
+        }
+    }
+}

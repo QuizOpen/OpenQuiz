@@ -29,6 +29,11 @@ export class ApiError extends Error {
   }
 }
 
+/** Aktuelles Token der App (für den nativen Hintergrund-Abruf). */
+export function currentToken(): string | null {
+  return APP_MODE ? (storage()?.getItem(TOKEN_KEY) ?? null) : null;
+}
+
 export function storeToken(token: string | undefined): void {
   if (APP_MODE && token) storage()?.setItem(TOKEN_KEY, token);
 }

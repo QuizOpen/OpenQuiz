@@ -1,0 +1,94 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace "org.openquiz.app"
+    compileSdk rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "org.openquiz.app"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode 1
+        versionName "0.1.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    buildFeatures {
+        buildConfig true
+    }
+
+    // Zwei Varianten: `fdroid` ohne Google-Bibliotheken (Abruf im Hintergrund), `play` mit FCM.
+    flavorDimensions "dist"
+    productFlavors {
+        fdroid {
+            dimension "dist"
+            buildConfigField "boolean", "USE_POLLING", "true"
+        }
+        play {
+            dimension "dist"
+            applicationIdSuffix ".play"
+            versionNameSuffix "-play"
+            buildConfigField "boolean", "USE_POLLING", "false"
+        }
+    }
+
+    // Signierung nur, wenn die Angaben als Gradle-Properties oder Umgebungsvariablen gesetzt sind.
+    // Der Schlüssel selbst liegt nie im Repository (siehe docs/release.md).
+    def ksFile = findProperty('OQ_KEYSTORE') ?: System.getenv('OQ_KEYSTORE')
+    if (ksFile) {
+        signingConfigs {
+            release {
+                storeFile file(ksFile)
+                storePassword findProperty('OQ_KEYSTORE_PASSWORD') ?: System.getenv('OQ_KEYSTORE_PASSWORD')
+                keyAlias findProperty('OQ_KEY_ALIAS') ?: System.getenv('OQ_KEY_ALIAS')
+                keyPassword findProperty('OQ_KEY_PASSWORD') ?: System.getenv('OQ_KEY_PASSWORD')
+            }
+        }
+    }
+
+    // Reproduzierbare Builds für F-Droid: keine Abhängigkeitsinfos in der APK.
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+
+    buildTypes {
+        release {
+            if (ksFile) signingConfig signingConfigs.release
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+repositories {
+    flatDir{
+        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+    implementation project(':capacitor-cordova-android-plugins')
+    implementation "androidx.work:work-runtime:2.10.0"
+    // Nur die Play-Variante; die F-Droid-Variante enthält keine Google-Bibliotheken.
+    playImplementation "com.google.firebase:firebase-messaging:24.1.0"
+}
+
+apply from: 'capacitor.build.gradle'
+
+// Firebase-Plugin nur mit -PwithFirebase=true und vorhandener Konfiguration (Play-Variante)
+// (kommt in CI aus einem Secret, siehe docs/release.md).
+if (project.hasProperty('withFirebase') && file('src/play/google-services.json').exists()) {
+    apply plugin: 'com.google.gms.google-services'
+}

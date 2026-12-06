@@ -1,4 +1,5 @@
-import { ApiError, api, clearToken, storeToken, type Account, type Role, type RoleProgress } from './api';
+import { syncNative } from './native';
+import { ApiError, api, clearToken, currentToken, storeToken, type Account, type Role, type RoleProgress } from './api';
 
 class Session {
   account = $state<Account | null>(null);
@@ -27,6 +28,7 @@ class Session {
     }
     this.ready = true;
     this.error = null;
+    void syncNative(currentToken());
     return this.account!;
   }
 
@@ -34,6 +36,7 @@ class Session {
     storeToken(token);
     this.account = account;
     this.ready = true;
+    void syncNative(currentToken());
     void this.refresh().catch(() => {});
   }
 
@@ -49,6 +52,7 @@ class Session {
       await api('POST', '/auth/logout');
     } finally {
       clearToken();
+      void syncNative(null);
       this.account = null;
       this.role = 'player';
       this.progress = null;
