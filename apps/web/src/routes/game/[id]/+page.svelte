@@ -22,6 +22,12 @@
   let reportReason = $state<Record<string, string>>({});
   let reportState = $state<Record<string, 'sent' | 'locked'>>({});
 
+  /**
+   * Erst wenn der Spieler seinen Zug selbst startet (oder in dieser Sitzung schon mitten im Zug ist),
+   * wird eine Frage geladen. Sonst würde z. B. das Nachladen im Hintergrund den Zeitgeber starten.
+   */
+  let turnStarted = $state(false);
+
   /** Kurze Einblendung der Kategorie vor der ersten Frage einer Runde. */
   let intro = $state<string | null>(null);
 
@@ -56,11 +62,12 @@
     const t = detail?.view?.turn;
     const mine = detail?.status === 'active' && t && t.slot === detail.view!.mySlot && t.action === 'answer';
     if (!mine) {
+      turnStarted = false;
       question = null;
       stopCountdown();
       return;
     }
-    if (question || feedback || intro) return;
+    if (!turnStarted || question || feedback || intro) return;
     try {
       const round = detail!.view!.rounds[t.roundIndex];
       // Vor der ersten Frage der Runde: Kategorie ankündigen. Der Zeitgeber startet erst danach auf dem Server.
@@ -115,10 +122,16 @@
     }
   }
 
+  async function startTurn() {
+    turnStarted = true;
+    await syncQuestion();
+  }
+
   async function chooseCategory(categoryId: string) {
     busy = true;
     try {
       detail = await api<GameDetail>('POST', `/games/${id}/category`, { categoryId });
+      turnStarted = true;
       await syncQuestion();
     } catch (e) {
       fail(e);
@@ -228,6 +241,12 @@
     };
   });
 
+  // Im Tab-Titel anzeigen, dass man dran ist (hilft, wenn das Fenster im Hintergrund liegt).
+  $effect(() => {
+    const waiting = myTurn && detail?.status === 'active' && !turnStarted && !question;
+    document.title = waiting ? '● Du bist dran – OpenQuiz' : 'OpenQuiz';
+  });
+
   const result = $derived.by(() => {
     if (!view || !(detail?.status === 'finished' || detail?.status === 'forfeited')) return null;
     if (view.winner === 'draw') return { text: 'Unentschieden', cls: '' };
@@ -312,6 +331,19 @@
         <div class="intro-ring"></div>
         <div class="intro-label">Runde {(turn?.roundIndex ?? 0) + 1}</div>
         <div class="intro-name">{catName(intro)}</div>
+      </div>
+    {:else if myTurn && turn?.action === 'answer' && !turnStarted}
+      <div class="card stack ready">
+        <h2>Du bist wieder dran!</h2>
+        <p class="muted">
+          {#if view.rounds[turn.roundIndex]?.myAnswers.length}
+            Du hast diese Runde schon begonnen. Weiter geht es mit Frage {(view.rounds[turn.roundIndex]?.myAnswers.length ?? 0) + 1} von 3.
+          {:else}
+            {opponentName} hat gespielt. Runde {turn.roundIndex + 1}: {catName(view.rounds[turn.roundIndex]?.categoryId ?? null)}.
+          {/if}
+          Pro Frage hast du 20 Sekunden; die Zeit läuft erst, wenn du startest.
+        </p>
+        <button onclick={startTurn}>Zug starten</button>
       </div>
     {:else if myTurn}
       <p class="muted">Lade Frage …</p>
