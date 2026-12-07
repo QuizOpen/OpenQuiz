@@ -9,6 +9,8 @@ Von Hand erarbeitete Eingaben liegen in `data/`:
 - `opentdb-de.txt`: geprüfte deutsche Übersetzungen der Open-Trivia-DB-Fragen
   (`nr|kategorie|e/m/h|frage|richtig|falsch1;falsch2;falsch3`).
 - `opentdb-de-drop.txt`: übersetzte Fragen, die inhaltlich schon in anderen deutschen Dateien stehen.
+- `opentriviaqa-de.txt`: geprüfte deutsche Übersetzungen ausgewählter OpenTriviaQA-Fragen (gleiches Format; die
+  Nummer ist der Index in `en-opentriviaqa.json`), dazu `opentriviaqa-de-drop.txt` für inhaltliche Dubletten.
 - `quizfragen-decisions.txt`: Prüfentscheidungen zu den Fragen aus nicoruti/quizfragen (Index in `all.json`).
 
 Die übrigen redaktionellen Entscheidungen stehen direkt in den Skripten (`own_build.py`, `lc_build.py`,
@@ -33,6 +35,7 @@ python3 -I scripts/questions/wd_build.py $DL/wdq $OUT
 python3 -I scripts/questions/wd_review_de.py $OUT/de-wikidata.json
 python3 -I scripts/questions/opentdb_build.py $DL/opentdb $OUT
 python3 -I scripts/questions/tdb_de_build.py $OUT
+python3 -I scripts/questions/otqa_de_build.py $OUT
 python3 -I scripts/questions/nico_build.py $DL/nico $OUT
 python3 -I scripts/questions/otqa_build.py $DL/otqa $OUT
 python3 -I scripts/questions/otqa_dedupe.py $OUT/en-opentriviaqa.json data/questions/en-seed.json \
@@ -43,7 +46,7 @@ python3 -I scripts/questions/assemble.py $OUT data/questions
 ```
 
 `near_dupes.py <datei> <andere dateien…>` listet inhaltliche Dubletten (gleiche richtige Antwort, ähnlicher
-Fragetext) in deutschen Dateien; so ist `opentdb-de-drop.txt` entstanden.
+Fragetext) in deutschen Dateien; so sind `opentdb-de-drop.txt` und `opentriviaqa-de-drop.txt` entstanden.
 
 Mit den Quelldaten vom 07.12.2026 erzeugt dieser Ablauf die Dateien in `data/questions/` bytegleich. Ändern sich
 die Quellen, verschieben sich die Indizes in `wd_review_de.py` und `quizfragen-decisions.txt`; das Skript

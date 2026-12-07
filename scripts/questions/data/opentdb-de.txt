@@ -1142,3 +1142,175 @@
 2350|technik|h|In welchem Jahr wurde die DVD vorgestellt?|1995|2000;1990;1985
 2351|technik|e|Wie heißt der Sprachassistent von Amazon?|Alexa|Siri;Cortana;Bixby
 2352|technik|h|Welche Produkte stellte der Waffenhersteller Remington im 19. Jahrhundert ebenfalls her?|Schreibmaschinen|Nähmaschinen;Fahrräder;Uhren
+r8|literatur|h|Welcher US-Autor beschrieb in „Meine Reise mit Charley“ eine Fahrt durch Amerika mit seinem Hund?|John Steinbeck|F. Scott Fitzgerald;Ernest Hemingway;William Faulkner
+r19|literatur|h|Welches Kinderbuch ist das bekannteste Werk von Maurice Sendak?|Wo die wilden Kerle wohnen|Die unendliche Geschichte;Charlie und die Schokoladenfabrik;Der Kater mit Hut
+r125|film|m|Durch welche Filmrolle wurde der Schauspieler Bela Lugosi 1931 berühmt?|Graf Dracula|Frankensteins Monster;Der Wolfsmensch;Die Mumie
+r134|film|h|Wer führte 1973 bei dem Film „American Graffiti“ Regie?|George Lucas|Ron Howard;Francis Ford Coppola;Steven Spielberg
+r137|film|h|Welchen Marvel-Helden spielte Chris Evans, bevor er Captain America wurde?|Die Fackel (Human Torch)|Cyclops;Iceman;Daredevil
+r289|musik|m|In welchem Jahr erschien Rick Astleys Hit „Never Gonna Give You Up“?|1987|1985;1986;1988
+r297|musik|m|Aus welchem Land stammt das Klavier (Pianoforte)?|Italien|Deutschland;Österreich;Frankreich
+r298|musik|m|Wer sang den Titelsong des James-Bond-Films „GoldenEye“ (1995)?|Tina Turner|Shirley Bassey;Sheryl Crow;Madonna
+r302|musik|m|Welches Musikvideo zeigte MTV als erstes?|Video Killed the Radio Star|Take On Me;Walk This Way;Hungry Like the Wolf
+r304|musik|m|Welche Instrumente stellen in Prokofjews „Peter und der Wolf“ den Wolf dar?|Hörner|Oboen;Klarinetten;Celli
+r305|musik|e|Welcher Musiker wurde 1980 vor dem Dakota-Gebäude in New York erschossen?|John Lennon|John Denver;Freddie Mercury;Elvis Presley
+r306|musik|h|In welchem Film ist der Michael-Jackson-Song „Will You Be There“ zu hören?|Free Willy – Ruf der Freiheit|Schlaflos in Seattle;Men in Black;Bad Boys – Harte Jungs
+r310|musik|m|Auf welche Not in Äthiopien wollte Band Aid 1984 mit „Do They Know It's Christmas?“ aufmerksam machen?|Hungersnot|Menschenrechtsverletzungen;Umweltverschmutzung;Erdbeben
+r312|musik|e|Wie viele Tasten hat ein Klavier üblicherweise?|88|24;72;96
+r316|musik|m|Wer war Sänger und Frontmann der Band R.E.M.?|Michael Stipe|Chris Martin;Thom Yorke;Bono
+r317|musik|m|In welcher italienischen Stadt steht das Opernhaus La Fenice?|Venedig|Mailand;Rom;Neapel
+r319|musik|h|Wie heißt die selbst gebaute Gitarre von Queen-Gitarrist Brian May?|Red Special|Blue Special;Green Special;Black Beauty
+r323|musik|m|Wie heißt George Michaels erstes Soloalbum von 1987?|Faith|Older;Patience;Listen Without Prejudice
+r328|musik|m|Damon Albarn, Mitgründer von Gorillaz, ist auch Sänger welcher Band?|Blur|Oasis;Radiohead;Pulp
+r333|musik|m|Aus welchem Land stammt die Power-Metal-Band Sabaton?|Schweden|Deutschland;Norwegen;Finnland
+r340|musik|h|Aus welchem Landesteil Großbritanniens stammt die Sängerin Shirley Bassey?|Wales|England;Schottland;Nordirland
+r342|musik|h|Welche Band veröffentlichte 1995 das Album „The Bends“?|Radiohead|Nirvana;Coldplay;U2
+r345|musik|h|Wer ist Sänger und Frontmann der Band Muse?|Matt Bellamy|Chris Martin;Thom Yorke;Brandon Flowers
+r347|musik|m|Wer sang 1980 den Hit „Call Me“ aus dem Film „Ein Mann für gewisse Stunden“?|Blondie|Madonna;Tina Turner;Kim Wilde
+r348|musik|m|Wie lautete der bürgerliche Nachname von David Bowie?|Jones|Johnson;Edwards;Carter
+r349|musik|h|Wie heißt das fünfte Studioalbum von Taylor Swift?|1989|Fearless;Red;Speak Now
+r352|musik|e|Wer ist der Sänger der Band Guns N' Roses?|Axl Rose|Kurt Cobain;Slash;Bon Jovi
+r354|musik|h|Welche niederländische Band hatte 1973 einen Hit mit „Hocus Pocus“?|Focus|Golden Earring;Shocking Blue;Pilot
+r355|musik|m|Welcher Beatle ist auf dem Cover von „Abbey Road“ barfuß zu sehen?|Paul McCartney|Ringo Starr;George Harrison;John Lennon
+r358|musik|e|Welcher kanadische Musiker schrieb das Lied „Hallelujah“?|Leonard Cohen|Bryan Adams;Neil Young;Justin Bieber
+r360|musik|h|Welche Band veröffentlichte 1991 das Album „Out of Time“ mit dem Hit „Losing My Religion“?|R.E.M.|U2;Coldplay;The Rolling Stones
+r363|musik|m|Welche dieser Bands wurde zuerst gegründet?|Pink Floyd|AC/DC;Metallica;Red Hot Chili Peppers
+r364|musik|m|Welches Pink-Floyd-Stück ist ihrem früheren Sänger Syd Barrett gewidmet?|Shine On You Crazy Diamond|Another Brick in the Wall;Money;Comfortably Numb
+r370|musik|m|Welcher Gitarrist veröffentlichte vor seinem Tod 1970 das Album „Electric Ladyland“?|Jimi Hendrix|Eric Clapton;Prince;Carlos Santana
+r375|musik|h|Wer ist Gründer und Kopf der Band Nine Inch Nails?|Trent Reznor|Marilyn Manson;Rob Zombie;Josh Homme
+r376|musik|m|In welcher Motown-Band sang Lionel Richie, bevor er 1982 solo ging?|The Commodores|The Temptations;The Jackson Five;The Supremes
+r377|musik|m|Wer spielte das Gitarrensolo in Michael Jacksons „Beat It“?|Eddie Van Halen|Slash;Eric Clapton;Mark Knopfler
+r381|musik|m|Für welche Musikrichtung ist der niederländische DJ Armin van Buuren bekannt?|Trance|House;Drum and Bass;Dubstep
+r382|musik|h|Wer bewahrt in einem Beatles-Song sein Gesicht in einem Glas neben der Tür auf?|Eleanor Rigby|Lucy;Michelle;Lady Madonna
+r386|musik|e|Wie hieß die erste Single von Britney Spears?|...Baby One More Time|Oops!... I Did It Again;Toxic;Lucky
+r387|musik|m|Welches Mitglied der Spice Girls war als „Ginger Spice“ bekannt?|Geri Halliwell|Melanie Brown;Emma Bunton;Victoria Beckham
+r389|musik|h|Welche Elektro-Band gründete Liam Howlett 1990?|The Prodigy|The Chemical Brothers;Faithless;Daft Punk
+r390|musik|h|Wie hieß das erste Studioalbum von Pink Floyd?|The Piper at the Gates of Dawn|Ummagumma;Meddle;Atom Heart Mother
+r391|musik|h|Welche Band veröffentlichte 2014 das Album „Sonic Highways“?|Foo Fighters|Coldplay;Nickelback;Linkin Park
+r398|musik|m|In welchem Jahrzehnt eroberten britische Bands wie die Beatles mit der „British Invasion“ die USA?|1960er|1950er;1970er;1940er
+r399|musik|h|Welches französische Duo hatte 1998 Hits mit „Sexy Boy“ und „Kelly Watch the Stars“?|Air|Daft Punk;Justice;Cassius
+r401|musik|m|Welcher Song nennt den Flugzeugabsturz von 1959, bei dem Buddy Holly starb, „the day the music died“?|American Pie|Hotel California;Bohemian Rhapsody;Imagine
+r404|musik|m|Welcher italienische Komponist war wegen seiner roten Haare als „der rote Priester“ bekannt?|Antonio Vivaldi|Giacomo Puccini;Giuseppe Verdi;Claudio Monteverdi
+r417|musik|m|In welchem Jahr erschien Princes Album „Purple Rain“?|1984|1979;1982;1988
+r418|musik|m|Von welchem Beatle stammt die unfertige Demoaufnahme, aus der 2023 der Song „Now and Then“ entstand?|John Lennon|Paul McCartney;George Harrison;Ringo Starr
+r420|musik|e|Mit welcher Band wurde George Michael bekannt, bevor er solo ging?|Wham!|Culture Club;Duran Duran;Spandau Ballet
+r424|musik|m|Wer spielte bei Queen den Bass?|John Deacon|Brian May;Roger Taylor;Freddie Mercury
+r430|musik|h|In welchem Jahr erschien das erste Beatles-Album „Please Please Me“?|1963|1960;1966;1969
+r432|musik|m|Für welchen Bürgerrechtler schrieb Stevie Wonder 1980 den Song „Happy Birthday“?|Martin Luther King|Malcolm X;Nelson Mandela;Rosa Parks
+r437|musik|h|In welchem Jahr veröffentlichte Radiohead das Album „OK Computer“?|1997|1993;1995;2000
+r438|musik|m|Welchen Elvis-Song nahm UB40 als Reggae-Version auf?|Can't Help Falling in Love|Jailhouse Rock;In the Ghetto;Love Me Tender
+r439|film|m|In welchem Jahr hatte Micky Maus ihren ersten Filmauftritt?|1928|1922;1935;1941
+r441|musik|h|Wer war früher Gitarrist bei Metallica, bevor er Megadeth gründete?|Dave Mustaine|Slash;Kerry King;Zakk Wylde
+r446|musik|m|In welcher britischen Band spielte Keith Moon bis zu seinem Tod 1978 Schlagzeug?|The Who|The Kinks;The Rolling Stones;Led Zeppelin
+r448|musik|h|Welcher dieser Beatles-Songs ist NICHT auf dem Album „Sgt. Pepper's Lonely Hearts Club Band“?|Strawberry Fields Forever|Getting Better;Fixing a Hole;Lucy in the Sky with Diamonds
+r452|musik|m|In welcher Sprache wird das oft für japanisch gehaltene Lied „Caramelldansen“ gesungen?|Schwedisch|Ungarisch;Finnisch;Koreanisch
+r458|musik|m|Wer war der älteste der vier Beatles?|Ringo Starr|John Lennon;Paul McCartney;George Harrison
+r463|musik|m|Aus welchem Wham!-Hit stammt die Zeile „I'm never gonna dance again, guilty feet have got no rhythm“?|Careless Whisper|Last Christmas;Wake Me Up Before You Go-Go;Freedom
+r466|musik|h|Welcher kanadische Reggae-Musiker hatte 1993 einen Hit mit „Informer“?|Snow|Rain;Shaggy;Sean Paul
+r468|musik|h|Welcher Beatle geht auf dem Cover von „Abbey Road“ voran?|John Lennon|Paul McCartney;George Harrison;Ringo Starr
+r475|musik|m|Nach welcher europäischen Hauptstadt ist ein Ultravox-Hit von 1981 benannt?|Wien|Berlin;Paris;Brüssel
+r485|musik|m|Wer sang die Hits „West End Girls“ und „It's a Sin“?|Pet Shop Boys|The Human League;Depeche Mode;Erasure
+r486|musik|m|In welcher Band sang Boy George?|Culture Club|Eurythmics;Wham!;Duran Duran
+r491|musik|m|Welche Taktart ist in der Rockmusik am häufigsten?|4/4-Takt|3/4-Takt;6/8-Takt;5/4-Takt
+r499|musik|m|Welches Pink-Floyd-Album wurde auch verfilmt?|The Wall|The Dark Side of the Moon;Wish You Were Here;Animals
+r502|musik|h|Welche Band hatte 1975 Hits mit „One of These Nights“ und „Lyin' Eyes“?|Eagles|The Doobie Brothers;Fleetwood Mac;Steely Dan
+r518|musik|h|Welchen Song von Nine Inch Nails nahm Johnny Cash 2002 als Coverversion auf?|Hurt|Closer;Head Like a Hole;The Hand That Feeds
+r521|musik|m|Welche britische Sängerin ist in Eminems Hit „Stan“ zu hören?|Dido|Adele;Lily Allen;Leona Lewis
+r523|musik|m|Wer war der jüngste der vier Beatles?|George Harrison|Paul McCartney;John Lennon;Ringo Starr
+r525|musik|h|Welches Instrument wird gern „Clown des Orchesters“ genannt?|Fagott|Piccoloflöte;Tuba;Triangel
+r536|musik|h|Bei welcher Rockband spielt ein einarmiger Schlagzeuger?|Def Leppard|Lynyrd Skynyrd;Foreigner;Bon Jovi
+r537|musik|e|Mit welchem Lied gewann ABBA 1974 den Eurovision Song Contest?|Waterloo|Mamma Mia;Fernando;Dancing Queen
+r543|musik|m|Aus welchem ABBA-Song stammt das Sample in Madonnas „Hung Up“?|Gimme! Gimme! Gimme! (A Man After Midnight)|Dancing Queen;Voulez-Vous;Lay All Your Love on Me
+r544|musik|h|Welche US-Band hatte 1985 einen Nummer-eins-Hit mit „We Built This City“?|Starship|Kansas;Journey;Aerosmith
+r557|musik|h|Wer schrieb und sang ursprünglich „Make You Feel My Love“, später ein Hit für Adele?|Bob Dylan|Elvis Presley;Billy Joel;Leonard Cohen
+r562|musik|h|Wer sang im Refrain von Rockwells Hit „Somebody's Watching Me“ (1984)?|Michael Jackson|Paul McCartney;Elton John;Prince
+r563|musik|m|Aus wie vielen Tönen besteht ein Septakkord?|4|3;5;7
+r566|musik|h|In welchem Song von The Who kommt die Zeile „Teenage Wasteland“ vor?|Baba O'Riley|My Generation;Won't Get Fooled Again;Pinball Wizard
+r567|musik|m|Welches Elektro-Duo ist auf The Weeknds Hit „Starboy“ zu hören?|Daft Punk|The Chemical Brothers;Justice;Disclosure
+r568|musik|e|Welches dieser Alben stammt NICHT von den Beatles?|The Wall|Abbey Road;Magical Mystery Tour;Revolver
+r571|musik|m|Wer singt in Aviciis Hit „Wake Me Up“?|Aloe Blacc|John Legend;Pharrell Williams;Chris Martin
+r572|musik|m|Wer komponierte die „Rhapsody in Blue“?|George Gershwin|Irving Berlin;Duke Ellington;Leonard Bernstein
+r573|musik|h|In welchem Jahr erschien das Album „Scatman's World“ von Scatman John?|1995|1990;1998;2001
+r574|musik|h|In welchem Jahr komponierte Tschaikowski seine Ouvertüre „1812“?|1880|1812;1840;1900
+r575|musik|m|Welche Band sang „Walk Like an Egyptian“?|The Bangles|The Go-Go's;Bananarama;The B-52's
+r580|musik|m|Welcher Tina-Turner-Song ist der Titelsong von „Mad Max – Jenseits der Donnerkuppel“?|We Don't Need Another Hero|The Best;What's Love Got to Do with It;Private Dancer
+r583|musik|m|Welches Datum besingen Earth, Wind & Fire in ihrem Hit „September“?|21. September|1. September;15. September;30. September
+r587|musik|m|Welche Band hatte 1981 einen Nummer-eins-Hit mit „Don't You Want Me“?|The Human League|Depeche Mode;Pet Shop Boys;Eurythmics
+r593|musik|h|Für welches Gitarrenmodell ist Slash von Guns N' Roses bekannt?|Gibson Les Paul|Fender Stratocaster;Fender Telecaster;Gibson Flying V
+r596|musik|m|Aus wie vielen Halbtonschritten besteht eine Oktave?|12|7;8;10
+r599|musik|h|Wer brachte die Beatles 1964 zum ersten Mal mit Cannabis in Kontakt?|Bob Dylan|Jim Morrison;Brian Epstein;Mick Jagger
+r600|musik|m|Welche dieser Bands stammt NICHT aus Frankreich?|The Chemical Brothers|Air;Justice;Daft Punk
+r604|musik|m|Woraus besteht das Stück „4′33″“ von John Cage im Wesentlichen?|Stille|Vogelgezwitscher;Glockenläuten;Meeresrauschen
+r607|musik|h|Mit welchem Album von 1999 gelang dem Musiker Moby der weltweite Durchbruch?|Play|Everything Is Wrong;Hotel;18
+r609|musik|h|In welchem Jahr erschien das Album „Californication“ der Red Hot Chili Peppers?|1999|1991;1995;2003
+r611|musik|e|Von welchem Instrument ist das Piccolo eine kleinere Form?|Querflöte|Trompete;Klarinette;Geige
+r613|musik|m|Wer hat nach Zählung des US-Musikverbands RIAA in den USA die meisten Alben verkauft?|The Beatles|Elvis Presley;Michael Jackson;Pink Floyd
+r619|kunst|h|Die Augen welches Tieres werfen die Hexen in Shakespeares „Macbeth“ in ihren Kessel?|Molch|Kröte;Fledermaus;Schlange
+r626|kunst|h|Wer schrieb die Liedtexte zu Leonard Bernsteins Musical „West Side Story“?|Stephen Sondheim|Leonard Bernstein selbst;Oscar Hammerstein;Cole Porter
+r627|kunst|m|Auf den Gedichten welches Autors beruht Andrew Lloyd Webbers Musical „Cats“?|T. S. Eliot|Rudyard Kipling;Edward Lear;Lewis Carroll
+r630|kunst|m|Aus welchem Theaterstück stammt der Satz „Die Hölle, das sind die anderen“?|Geschlossene Gesellschaft|Die Fliegen;Warten auf Godot;Die Nashörner
+r631|kunst|m|Welche Oper war das letzte Werk von Georges Bizet, der kurz nach ihrer Uraufführung starb?|Carmen|Die Perlenfischer;Djamileh;Hoffmanns Erzählungen
+r634|kunst|m|Wer trägt in „Les Misérables“ die Gefangenennummer 24601?|Jean Valjean|Javert;Marius;Thénardier
+r635|kunst|m|In welchem heutigen Land spielen nach England die meisten Stücke Shakespeares?|Italien|Frankreich;Griechenland;Dänemark
+r636|kunst|e|In welchem Stück von Shakespeare nimmt sich Ophelia das Leben?|Hamlet|Macbeth;Othello;König Lear
+r640|kunst|h|Um welches Jahr schrieb Shakespeare „Macbeth“?|1606|1564;1650;1723
+r647|kunst|e|In welchem Shakespeare-Stück heißt es „Etwas ist faul im Staate Dänemark“?|Hamlet|Macbeth;König Lear;Was ihr wollt
+r662|film|m|An welcher Universität arbeiten die Wissenschaftler in der Serie „The Big Bang Theory“?|Caltech|MIT;Harvard;Stanford
+r696|technik|m|In welchem Jahr wurde Netflix gegründet?|1997|1991;2003;2007
+r713|film|e|Welcher Hunderasse gehört Scooby-Doo an?|Deutsche Dogge|Boxer;Dobermann;Bernhardiner
+r717|film|m|Wie heißt der Kapuzineraffe von Ross in der Serie „Friends“?|Marcel|Jojo;George;Charlie
+r719|film|e|Wofür stehen die Initialen „W. W.“ in der Serie „Breaking Bad“?|Walter White|William Wolf;Willy Wonka;Walter Williams
+r746|film|h|In welchem Jahr lief die Serie „Das A-Team“ in den USA an?|1983|1979;1987;1991
+r756|film|h|Wie heißt das Schwert von Jon Schnee in „Game of Thrones“?|Langklaue|Eidwahrer;Nadel;Eis
+r761|film|m|Wer komponierte die Titelmelodie der „Simpsons“?|Danny Elfman|John Williams;Hans Zimmer;Ennio Morricone
+r763|film|m|Wer spielt die Hauptrolle Jack Bauer in der Serie „24“?|Kiefer Sutherland|Kevin Bacon;Hugh Laurie;Rob Lowe
+r1014|natur|m|Von welchem Kontinent stammt die Süßkartoffel ursprünglich?|Amerika|Asien;Afrika;Australien
+r1034|technik|h|Welcher US-Informatiker entwickelte die Programmiersprache C?|Dennis Ritchie|Tim Berners-Lee;Bill Gates;Alan Turing
+r1166|technik|e|Welches Zeichen erscheint auf einer deutschen Tastatur, wenn man die Umschalttaste gedrückt hält und die 1 drückt?|Ausrufezeichen|Paragrafzeichen;Dollarzeichen;Prozentzeichen
+r1342|sport|m|Welche Sportart gehört NICHT zum traditionellen mongolischen Naadam-Fest?|American Football|Ringen;Bogenschießen;Pferderennen
+r1441|sport|m|Welches Grand-Slam-Turnier im Tennis findet im Kalenderjahr als letztes statt?|US Open|French Open;Wimbledon;Australian Open
+r1450|geografie|m|Wie heißt die Hauptstadt des US-Bundesstaats Texas?|Austin|Dallas;Houston;San Antonio
+r1458|geografie|m|Auf welchem Kontinent liegt Guyana?|Südamerika|Afrika;Nordamerika;Asien
+r1461|geografie|m|Welcher Nationalpark in den USA gilt als erster Nationalpark der Welt?|Yellowstone|Yosemite;Grand Canyon;Sequoia
+r1469|geografie|m|In welcher kanadischen Provinz liegt Montreal?|Québec|Ontario;Nova Scotia;Alberta
+r1483|geografie|h|Welches ist der flächenmäßig kleinste unabhängige Staat Südamerikas?|Suriname|Uruguay;Guyana;Ecuador
+r1504|geografie|e|Welcher Ozean liegt an der Westküste der USA?|Pazifik|Atlantik;Indischer Ozean;Arktischer Ozean
+r1512|geografie|h|Welcher dieser Namen ist KEINE chinesische Provinz?|Jangtse|Fujian;Sichuan;Guangdong
+r1524|geografie|e|Auf welchem Kontinent liegen die Anden?|Südamerika|Asien;Afrika;Nordamerika
+r1528|geografie|m|Wie heißt die Hauptstadt des US-Bundesstaats New York?|Albany|New York City;Buffalo;Rochester
+r1531|geografie|m|Welcher US-Bundesstaat trägt den Beinamen „Lone Star State“?|Texas|Alabama;Tennessee;Arizona
+r1555|geografie|m|Auf welchem Kontinent liegt die Sonora-Wüste?|Nordamerika|Südamerika;Asien;Afrika
+r1581|geografie|e|An wie viele Staaten grenzen die USA auf dem Landweg?|2|1;3;4
+r1597|geografie|m|Wie viele unabhängige Staaten gibt es in Südamerika?|12|8;10;14
+r1600|geografie|h|Welches dieser Länder erhebt KEINEN offiziellen Gebietsanspruch in der Antarktis?|USA|Australien;Chile;Norwegen
+r1623|geografie|m|Zwischen welchen beiden Staaten verläuft die längste Landgrenze der Welt?|Kanada und USA|Chile und Argentinien;Russland und China;Russland und Kasachstan
+r1633|geografie|e|Welcher US-Bundesstaat hat die meisten Einwohner?|Kalifornien|New York;Texas;Florida
+r1636|geografie|h|Zu welcher Sehenswürdigkeit fahren die Ausflugsboote „Maid of the Mist“?|Niagarafälle|Grand Canyon;Freiheitsstatue;Golden Gate Bridge
+r1664|geografie|h|Wie heißt das Felsgebiet, das den größten Teil Ostkanadas einnimmt?|Kanadischer Schild|Rocky Mountains;Appalachen;Kanadische Platte
+r1674|geografie|m|Welche Landenge verbindet Nord- und Südamerika?|Landenge von Panama|Landenge von Suez;Landenge von Korinth;Beringstraße
+r1676|geografie|m|Welcher ist der flächenmäßig kleinste Bundesstaat der USA?|Rhode Island|Delaware;Vermont;Connecticut
+r1678|geografie|h|Wie heißt die Hauptstadt des US-Bundesstaats Nevada?|Carson City|Las Vegas;Reno;Henderson
+r1681|geografie|m|Auf welches Land bezieht sich die Vorsilbe „Sino-“, etwa in „Sinologie“?|China|Japan;Russland;Indien
+r1694|geografie|e|Welcher ist der flächenmäßig größte Bundesstaat der USA?|Alaska|Texas;Kalifornien;Montana
+r1714|geografie|m|Welcher US-Bundesstaat trägt den Beinamen „Golden State“?|Kalifornien|Florida;Nevada;Alaska
+r1715|geografie|h|Welcher US-Bundesstaat hat als einziger keine rechteckige Flagge?|Ohio|Florida;Idaho;New Mexico
+r1743|geschichte|m|Welcher Seefahrer betrat um das Jahr 1000 als erster Europäer nordamerikanischen Boden?|Leif Eriksson|Christoph Kolumbus;Amerigo Vespucci;John Cabot
+r1759|geschichte|e|Welches Land führte 1982 gegen Großbritannien Krieg um die Falklandinseln?|Argentinien|Brasilien;Chile;Uruguay
+r1765|geschichte|e|Welches Land schenkte den USA die Freiheitsstatue?|Frankreich|Spanien;Großbritannien;Deutschland
+r1767|geschichte|e|Welche Stadt war das Ziel der Titanic auf ihrer Jungfernfahrt?|New York|Boston;Halifax;Philadelphia
+r1805|geschichte|e|Was feiern die USA am 4. Juli?|Die Unabhängigkeitserklärung|Das Ende des Bürgerkriegs;Die Verabschiedung der Verfassung;Die Landung der Mayflower
+r1821|geschichte|m|Welcher US-Präsident wurde als einziger viermal gewählt?|Franklin D. Roosevelt|Theodore Roosevelt;George Washington;Abraham Lincoln
+r1822|geschichte|m|Wo landete Christoph Kolumbus 1492 zuerst in Amerika?|Auf den Bahamas|In Florida;In Panama;In Brasilien
+r1851|geschichte|h|Wie hieß die erste dauerhafte englische Siedlung in Nordamerika?|Jamestown|Plymouth;Boston;New York
+r1863|geschichte|h|Welches dieser Länder hatte KEINE Kolonie auf dem Gebiet des heutigen Nordamerikas?|Portugal|Spanien;Schweden;Niederlande
+r1903|geschichte|h|Wer war japanischer Ministerpräsident, als Japan 1941 den USA den Krieg erklärte?|Hideki Tōjō|Kaiser Hirohito;Isoroku Yamamoto;Fumimaro Konoe
+r1909|geschichte|m|Nach welchem Kinofilm wurde das US-Raketenabwehrprogramm SDI im Kalten Krieg spöttisch benannt?|Krieg der Sterne|Der weiße Hai;Blade Runner;Alien
+r1917|geschichte|e|Auf welche zwei japanischen Städte warfen die USA 1945 Atombomben?|Hiroshima und Nagasaki|Hiroshima und Tokio;Nagasaki und Osaka;Tokio und Kyōto
+r1922|geschichte|m|Wer war der erste US-Amerikaner im Weltraum?|Alan Shepard|Neil Armstrong;John Glenn;Buzz Aldrin
+r1986|geschichte|h|Welcher dieser US-Präsidenten wurde ermordet?|William McKinley|Lyndon B. Johnson;Chester Arthur;Franklin D. Roosevelt
+r1988|geschichte|h|Gegen welches Land verlor Bolivien im Salpeterkrieg (1879–1884) seinen Zugang zum Pazifik?|Chile|Peru;Brasilien;Argentinien
+r2013|geschichte|e|Auf welche Kultur geht die Vorstellung zurück, die Welt gehe am 21. Dezember 2012 unter?|Maya|Inka;Azteken;Olmeken
+r2079|geschichte|e|In welchem Jahr unterzeichneten die USA ihre Unabhängigkeitserklärung?|1776|1789;1765;1812
+r2095|politik|m|Welches Instrument spielt der frühere US-Präsident Bill Clinton?|Saxofon|Trompete;Klavier;Geige
+r2109|politik|m|Wie alt muss man laut Verfassung mindestens sein, um US-Präsident zu werden?|35|30;40;45
+r2127|politik|h|Welcher US-Präsident hatte mit nur einem Monat die kürzeste Amtszeit?|William Henry Harrison|Zachary Taylor;James A. Garfield;John F. Kennedy
+r2133|politik|e|Nach welchem US-Präsidenten ist der Teddybär benannt?|Theodore Roosevelt|Woodrow Wilson;Franklin D. Roosevelt;Thomas Jefferson

@@ -38,9 +38,10 @@ Jede Frage trägt ihre Quelle im Feld `source`.
 | `de-learnclash.json` / `en-learnclash.json` | je 69 | [LearnClash Open Trivia](https://github.com/Pluxia-GmbH/learnclash-open-trivia): kuratierte Auswahl, Antworten gekürzt, falsche Antworten ergänzt | CC BY 4.0 |
 | `de-wikidata.json` / `en-wikidata.json` | 554 / 646 | Aus [Wikidata](https://www.wikidata.org) erzeugt (Hauptstädte, Währungen, Elemente, Romane, Gemälde, Opern, Filme, Monde, Berge, Welterbe, Literaturnobelpreis, Landeshauptstädte, Flüsse) | CC0 1.0 |
 | `en-opentdb.json` | 2353 | [Open Trivia Database](https://opentdb.com), nur geprüfte Fragen; ohne zeitabhängige, „All of the above“- und sehr spezielle Popkultur-Fragen | CC BY-SA 4.0 |
-| `de-opentdb.json` | 1091 | Open Trivia Database, ins Deutsche übersetzt (deutsche Werktitel, metrische Einheiten) und für ein deutsches Publikum ausgewählt | CC BY-SA 4.0 |
+| `de-opentdb.json` | 1260 | Open Trivia Database, ins Deutsche übersetzt (deutsche Werktitel, metrische Einheiten) und für ein deutsches Publikum ausgewählt | CC BY-SA 4.0 |
 | `de-quizfragen.json` | 491 | [nicoruti/quizfragen](https://github.com/nicoruti/quizfragen), gesammelt aus Wer-wird-Millionär-Nachbauten (Patrick-DE/OOT_WWM, PatrikLeg/WerWirdMillionaer); Schweizer Schreibweise angepasst, falsche Lösungen der Vorlage korrigiert | **unklar** (keine Lizenzangabe) |
 | `en-opentriviaqa.json` | 9872 | [OpenTriviaQA](https://github.com/uberspot/OpenTriviaQA); ohne Musik/Film/TV, US-spezifische, zeitabhängige und Wahr/Falsch-Fragen | CC BY-SA 4.0 laut Repository, **Herkunft der Fragen unklar** |
+| `de-opentriviaqa.json` | 2478 | OpenTriviaQA, ins Deutsche übersetzt (deutsche Titel und Namen), für ein deutsches Publikum ausgewählt; falsche Angaben der Vorlage korrigiert | CC BY-SA 4.0 laut Repository, **Herkunft der Fragen unklar** |
 
 Bereits in den Startdateien enthaltene Fragen und inhaltliche Dubletten zwischen den Dateien sind entfernt.
 `packages/server/test/question-files.test.ts` prüft alle Dateien hier (Format, Kategorien, Dubletten je Sprache).
@@ -53,11 +54,13 @@ Fragen zu US-Sport, US-Fernsehen, US-Politik und sehr spezieller Popkultur sind 
 mehrdeutige und Scherzfragen. Wikidata-Fragen zu Hauptstädten und Währungen von Kleinststaaten, entlegenen
 Monden, Opern und Welterbestätten sind entfernt; die Schwierigkeit ist für ein deutsches Publikum neu eingestuft
 (z. B. „Im Westen nichts Neues“ leicht, Großglockner leicht, Dodoma schwer); Namen stehen in gebräuchlicher Form
-(„Leo Tolstoi“ statt „Lew Nikolajewitsch Tolstoi“).
+(„Leo Tolstoi“ statt „Lew Nikolajewitsch Tolstoi“). Bei den übersetzten OpenTriviaQA-Fragen sind
+zusätzlich Fragen zu US-Bundesstaaten, Wortspiele, die nur auf Englisch funktionieren, und veraltete Angaben
+entfernt; fehlerhafte Angaben der Vorlage sind korrigiert oder die Frage ist entfernt.
 
 ### Quellen mit unklarer Lizenz
 
-`de-quizfragen.json` und `en-opentriviaqa.json` stammen aus Sammlungen, deren Rechtelage nicht geklärt ist
+`de-quizfragen.json`, `en-opentriviaqa.json` und `de-opentriviaqa.json` stammen aus Sammlungen, deren Rechtelage nicht geklärt ist
 (siehe Spalte „Lizenz“; der Hinweis steht auch in jeder importierten Frageversion). Vor einer Veröffentlichung
 sollte geprüft werden, ob sie verwendet werden dürfen; im Zweifel die Dateien nicht importieren.
 Nicht aufgenommen wurden Quellen, deren Lizenz die Nutzung ausdrücklich ausschließt (z. B. Europaquiz) und

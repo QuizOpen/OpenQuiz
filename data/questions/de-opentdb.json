@@ -12003,6 +12003,1865 @@
     "Uhren"
    ],
    "difficulty": "hard"
+  },
+  {
+   "category": "literatur",
+   "text": "Welcher US-Autor beschrieb in „Meine Reise mit Charley“ eine Fahrt durch Amerika mit seinem Hund?",
+   "correct": "John Steinbeck",
+   "wrong": [
+    "F. Scott Fitzgerald",
+    "Ernest Hemingway",
+    "William Faulkner"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "literatur",
+   "text": "Welches Kinderbuch ist das bekannteste Werk von Maurice Sendak?",
+   "correct": "Wo die wilden Kerle wohnen",
+   "wrong": [
+    "Die unendliche Geschichte",
+    "Charlie und die Schokoladenfabrik",
+    "Der Kater mit Hut"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "film",
+   "text": "Durch welche Filmrolle wurde der Schauspieler Bela Lugosi 1931 berühmt?",
+   "correct": "Graf Dracula",
+   "wrong": [
+    "Frankensteins Monster",
+    "Der Wolfsmensch",
+    "Die Mumie"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "film",
+   "text": "Wer führte 1973 bei dem Film „American Graffiti“ Regie?",
+   "correct": "George Lucas",
+   "wrong": [
+    "Ron Howard",
+    "Francis Ford Coppola",
+    "Steven Spielberg"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "film",
+   "text": "Welchen Marvel-Helden spielte Chris Evans, bevor er Captain America wurde?",
+   "correct": "Die Fackel (Human Torch)",
+   "wrong": [
+    "Cyclops",
+    "Iceman",
+    "Daredevil"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Jahr erschien Rick Astleys Hit „Never Gonna Give You Up“?",
+   "correct": "1987",
+   "wrong": [
+    "1985",
+    "1986",
+    "1988"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Aus welchem Land stammt das Klavier (Pianoforte)?",
+   "correct": "Italien",
+   "wrong": [
+    "Deutschland",
+    "Österreich",
+    "Frankreich"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Wer sang den Titelsong des James-Bond-Films „GoldenEye“ (1995)?",
+   "correct": "Tina Turner",
+   "wrong": [
+    "Shirley Bassey",
+    "Sheryl Crow",
+    "Madonna"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Welches Musikvideo zeigte MTV als erstes?",
+   "correct": "Video Killed the Radio Star",
+   "wrong": [
+    "Take On Me",
+    "Walk This Way",
+    "Hungry Like the Wolf"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Welche Instrumente stellen in Prokofjews „Peter und der Wolf“ den Wolf dar?",
+   "correct": "Hörner",
+   "wrong": [
+    "Oboen",
+    "Klarinetten",
+    "Celli"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Welcher Musiker wurde 1980 vor dem Dakota-Gebäude in New York erschossen?",
+   "correct": "John Lennon",
+   "wrong": [
+    "John Denver",
+    "Freddie Mercury",
+    "Elvis Presley"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Film ist der Michael-Jackson-Song „Will You Be There“ zu hören?",
+   "correct": "Free Willy – Ruf der Freiheit",
+   "wrong": [
+    "Schlaflos in Seattle",
+    "Men in Black",
+    "Bad Boys – Harte Jungs"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "musik",
+   "text": "Auf welche Not in Äthiopien wollte Band Aid 1984 mit „Do They Know It's Christmas?“ aufmerksam machen?",
+   "correct": "Hungersnot",
+   "wrong": [
+    "Menschenrechtsverletzungen",
+    "Umweltverschmutzung",
+    "Erdbeben"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Wer war Sänger und Frontmann der Band R.E.M.?",
+   "correct": "Michael Stipe",
+   "wrong": [
+    "Chris Martin",
+    "Thom Yorke",
+    "Bono"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "In welcher italienischen Stadt steht das Opernhaus La Fenice?",
+   "correct": "Venedig",
+   "wrong": [
+    "Mailand",
+    "Rom",
+    "Neapel"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Wie heißt die selbst gebaute Gitarre von Queen-Gitarrist Brian May?",
+   "correct": "Red Special",
+   "wrong": [
+    "Blue Special",
+    "Green Special",
+    "Black Beauty"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "musik",
+   "text": "Wie heißt George Michaels erstes Soloalbum von 1987?",
+   "correct": "Faith",
+   "wrong": [
+    "Older",
+    "Patience",
+    "Listen Without Prejudice"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Damon Albarn, Mitgründer von Gorillaz, ist auch Sänger welcher Band?",
+   "correct": "Blur",
+   "wrong": [
+    "Oasis",
+    "Radiohead",
+    "Pulp"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Aus welchem Land stammt die Power-Metal-Band Sabaton?",
+   "correct": "Schweden",
+   "wrong": [
+    "Deutschland",
+    "Norwegen",
+    "Finnland"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Aus welchem Landesteil Großbritanniens stammt die Sängerin Shirley Bassey?",
+   "correct": "Wales",
+   "wrong": [
+    "England",
+    "Schottland",
+    "Nordirland"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "musik",
+   "text": "Welche Band veröffentlichte 1995 das Album „The Bends“?",
+   "correct": "Radiohead",
+   "wrong": [
+    "Nirvana",
+    "Coldplay",
+    "U2"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "musik",
+   "text": "Wer ist Sänger und Frontmann der Band Muse?",
+   "correct": "Matt Bellamy",
+   "wrong": [
+    "Chris Martin",
+    "Thom Yorke",
+    "Brandon Flowers"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "musik",
+   "text": "Wer sang 1980 den Hit „Call Me“ aus dem Film „Ein Mann für gewisse Stunden“?",
+   "correct": "Blondie",
+   "wrong": [
+    "Madonna",
+    "Tina Turner",
+    "Kim Wilde"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Wie lautete der bürgerliche Nachname von David Bowie?",
+   "correct": "Jones",
+   "wrong": [
+    "Johnson",
+    "Edwards",
+    "Carter"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Wie heißt das fünfte Studioalbum von Taylor Swift?",
+   "correct": "1989",
+   "wrong": [
+    "Fearless",
+    "Red",
+    "Speak Now"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "musik",
+   "text": "Wer ist der Sänger der Band Guns N' Roses?",
+   "correct": "Axl Rose",
+   "wrong": [
+    "Kurt Cobain",
+    "Slash",
+    "Bon Jovi"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "musik",
+   "text": "Welche niederländische Band hatte 1973 einen Hit mit „Hocus Pocus“?",
+   "correct": "Focus",
+   "wrong": [
+    "Golden Earring",
+    "Shocking Blue",
+    "Pilot"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "musik",
+   "text": "Welcher Beatle ist auf dem Cover von „Abbey Road“ barfuß zu sehen?",
+   "correct": "Paul McCartney",
+   "wrong": [
+    "Ringo Starr",
+    "George Harrison",
+    "John Lennon"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Welcher kanadische Musiker schrieb das Lied „Hallelujah“?",
+   "correct": "Leonard Cohen",
+   "wrong": [
+    "Bryan Adams",
+    "Neil Young",
+    "Justin Bieber"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "musik",
+   "text": "Welche Band veröffentlichte 1991 das Album „Out of Time“ mit dem Hit „Losing My Religion“?",
+   "correct": "R.E.M.",
+   "wrong": [
+    "U2",
+    "Coldplay",
+    "The Rolling Stones"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "musik",
+   "text": "Welche dieser Bands wurde zuerst gegründet?",
+   "correct": "Pink Floyd",
+   "wrong": [
+    "AC/DC",
+    "Metallica",
+    "Red Hot Chili Peppers"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Welches Pink-Floyd-Stück ist ihrem früheren Sänger Syd Barrett gewidmet?",
+   "correct": "Shine On You Crazy Diamond",
+   "wrong": [
+    "Another Brick in the Wall",
+    "Money",
+    "Comfortably Numb"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Welcher Gitarrist veröffentlichte vor seinem Tod 1970 das Album „Electric Ladyland“?",
+   "correct": "Jimi Hendrix",
+   "wrong": [
+    "Eric Clapton",
+    "Prince",
+    "Carlos Santana"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Wer ist Gründer und Kopf der Band Nine Inch Nails?",
+   "correct": "Trent Reznor",
+   "wrong": [
+    "Marilyn Manson",
+    "Rob Zombie",
+    "Josh Homme"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "musik",
+   "text": "In welcher Motown-Band sang Lionel Richie, bevor er 1982 solo ging?",
+   "correct": "The Commodores",
+   "wrong": [
+    "The Temptations",
+    "The Jackson Five",
+    "The Supremes"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Wer spielte das Gitarrensolo in Michael Jacksons „Beat It“?",
+   "correct": "Eddie Van Halen",
+   "wrong": [
+    "Slash",
+    "Eric Clapton",
+    "Mark Knopfler"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Für welche Musikrichtung ist der niederländische DJ Armin van Buuren bekannt?",
+   "correct": "Trance",
+   "wrong": [
+    "House",
+    "Drum and Bass",
+    "Dubstep"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Wer bewahrt in einem Beatles-Song sein Gesicht in einem Glas neben der Tür auf?",
+   "correct": "Eleanor Rigby",
+   "wrong": [
+    "Lucy",
+    "Michelle",
+    "Lady Madonna"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "musik",
+   "text": "Wie hieß die erste Single von Britney Spears?",
+   "correct": "...Baby One More Time",
+   "wrong": [
+    "Oops!... I Did It Again",
+    "Toxic",
+    "Lucky"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "musik",
+   "text": "Welches Mitglied der Spice Girls war als „Ginger Spice“ bekannt?",
+   "correct": "Geri Halliwell",
+   "wrong": [
+    "Melanie Brown",
+    "Emma Bunton",
+    "Victoria Beckham"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Welche Elektro-Band gründete Liam Howlett 1990?",
+   "correct": "The Prodigy",
+   "wrong": [
+    "The Chemical Brothers",
+    "Faithless",
+    "Daft Punk"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "musik",
+   "text": "Wie hieß das erste Studioalbum von Pink Floyd?",
+   "correct": "The Piper at the Gates of Dawn",
+   "wrong": [
+    "Ummagumma",
+    "Meddle",
+    "Atom Heart Mother"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "musik",
+   "text": "Welche Band veröffentlichte 2014 das Album „Sonic Highways“?",
+   "correct": "Foo Fighters",
+   "wrong": [
+    "Coldplay",
+    "Nickelback",
+    "Linkin Park"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Jahrzehnt eroberten britische Bands wie die Beatles mit der „British Invasion“ die USA?",
+   "correct": "1960er",
+   "wrong": [
+    "1950er",
+    "1970er",
+    "1940er"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Welches französische Duo hatte 1998 Hits mit „Sexy Boy“ und „Kelly Watch the Stars“?",
+   "correct": "Air",
+   "wrong": [
+    "Daft Punk",
+    "Justice",
+    "Cassius"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "musik",
+   "text": "Welcher Song nennt den Flugzeugabsturz von 1959, bei dem Buddy Holly starb, „the day the music died“?",
+   "correct": "American Pie",
+   "wrong": [
+    "Hotel California",
+    "Bohemian Rhapsody",
+    "Imagine"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Welcher italienische Komponist war wegen seiner roten Haare als „der rote Priester“ bekannt?",
+   "correct": "Antonio Vivaldi",
+   "wrong": [
+    "Giacomo Puccini",
+    "Giuseppe Verdi",
+    "Claudio Monteverdi"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Jahr erschien Princes Album „Purple Rain“?",
+   "correct": "1984",
+   "wrong": [
+    "1979",
+    "1982",
+    "1988"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Beatle stammt die unfertige Demoaufnahme, aus der 2023 der Song „Now and Then“ entstand?",
+   "correct": "John Lennon",
+   "wrong": [
+    "Paul McCartney",
+    "George Harrison",
+    "Ringo Starr"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Mit welcher Band wurde George Michael bekannt, bevor er solo ging?",
+   "correct": "Wham!",
+   "wrong": [
+    "Culture Club",
+    "Duran Duran",
+    "Spandau Ballet"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "musik",
+   "text": "Wer spielte bei Queen den Bass?",
+   "correct": "John Deacon",
+   "wrong": [
+    "Brian May",
+    "Roger Taylor",
+    "Freddie Mercury"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Jahr erschien das erste Beatles-Album „Please Please Me“?",
+   "correct": "1963",
+   "wrong": [
+    "1960",
+    "1966",
+    "1969"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "musik",
+   "text": "Für welchen Bürgerrechtler schrieb Stevie Wonder 1980 den Song „Happy Birthday“?",
+   "correct": "Martin Luther King",
+   "wrong": [
+    "Malcolm X",
+    "Nelson Mandela",
+    "Rosa Parks"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Jahr veröffentlichte Radiohead das Album „OK Computer“?",
+   "correct": "1997",
+   "wrong": [
+    "1993",
+    "1995",
+    "2000"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "musik",
+   "text": "Welchen Elvis-Song nahm UB40 als Reggae-Version auf?",
+   "correct": "Can't Help Falling in Love",
+   "wrong": [
+    "Jailhouse Rock",
+    "In the Ghetto",
+    "Love Me Tender"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "film",
+   "text": "In welchem Jahr hatte Micky Maus ihren ersten Filmauftritt?",
+   "correct": "1928",
+   "wrong": [
+    "1922",
+    "1935",
+    "1941"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Wer war früher Gitarrist bei Metallica, bevor er Megadeth gründete?",
+   "correct": "Dave Mustaine",
+   "wrong": [
+    "Slash",
+    "Kerry King",
+    "Zakk Wylde"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "musik",
+   "text": "In welcher britischen Band spielte Keith Moon bis zu seinem Tod 1978 Schlagzeug?",
+   "correct": "The Who",
+   "wrong": [
+    "The Kinks",
+    "The Rolling Stones",
+    "Led Zeppelin"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Welcher dieser Beatles-Songs ist NICHT auf dem Album „Sgt. Pepper's Lonely Hearts Club Band“?",
+   "correct": "Strawberry Fields Forever",
+   "wrong": [
+    "Getting Better",
+    "Fixing a Hole",
+    "Lucy in the Sky with Diamonds"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "musik",
+   "text": "In welcher Sprache wird das oft für japanisch gehaltene Lied „Caramelldansen“ gesungen?",
+   "correct": "Schwedisch",
+   "wrong": [
+    "Ungarisch",
+    "Finnisch",
+    "Koreanisch"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Wer war der älteste der vier Beatles?",
+   "correct": "Ringo Starr",
+   "wrong": [
+    "John Lennon",
+    "Paul McCartney",
+    "George Harrison"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Aus welchem Wham!-Hit stammt die Zeile „I'm never gonna dance again, guilty feet have got no rhythm“?",
+   "correct": "Careless Whisper",
+   "wrong": [
+    "Last Christmas",
+    "Wake Me Up Before You Go-Go",
+    "Freedom"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Welcher kanadische Reggae-Musiker hatte 1993 einen Hit mit „Informer“?",
+   "correct": "Snow",
+   "wrong": [
+    "Rain",
+    "Shaggy",
+    "Sean Paul"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "musik",
+   "text": "Welcher Beatle geht auf dem Cover von „Abbey Road“ voran?",
+   "correct": "John Lennon",
+   "wrong": [
+    "Paul McCartney",
+    "George Harrison",
+    "Ringo Starr"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "musik",
+   "text": "Nach welcher europäischen Hauptstadt ist ein Ultravox-Hit von 1981 benannt?",
+   "correct": "Wien",
+   "wrong": [
+    "Berlin",
+    "Paris",
+    "Brüssel"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Wer sang die Hits „West End Girls“ und „It's a Sin“?",
+   "correct": "Pet Shop Boys",
+   "wrong": [
+    "The Human League",
+    "Depeche Mode",
+    "Erasure"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "In welcher Band sang Boy George?",
+   "correct": "Culture Club",
+   "wrong": [
+    "Eurythmics",
+    "Wham!",
+    "Duran Duran"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Welche Taktart ist in der Rockmusik am häufigsten?",
+   "correct": "4/4-Takt",
+   "wrong": [
+    "3/4-Takt",
+    "6/8-Takt",
+    "5/4-Takt"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Welches Pink-Floyd-Album wurde auch verfilmt?",
+   "correct": "The Wall",
+   "wrong": [
+    "The Dark Side of the Moon",
+    "Wish You Were Here",
+    "Animals"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Welche Band hatte 1975 Hits mit „One of These Nights“ und „Lyin' Eyes“?",
+   "correct": "Eagles",
+   "wrong": [
+    "The Doobie Brothers",
+    "Fleetwood Mac",
+    "Steely Dan"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "musik",
+   "text": "Welchen Song von Nine Inch Nails nahm Johnny Cash 2002 als Coverversion auf?",
+   "correct": "Hurt",
+   "wrong": [
+    "Closer",
+    "Head Like a Hole",
+    "The Hand That Feeds"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "musik",
+   "text": "Welche britische Sängerin ist in Eminems Hit „Stan“ zu hören?",
+   "correct": "Dido",
+   "wrong": [
+    "Adele",
+    "Lily Allen",
+    "Leona Lewis"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Wer war der jüngste der vier Beatles?",
+   "correct": "George Harrison",
+   "wrong": [
+    "Paul McCartney",
+    "John Lennon",
+    "Ringo Starr"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Welches Instrument wird gern „Clown des Orchesters“ genannt?",
+   "correct": "Fagott",
+   "wrong": [
+    "Piccoloflöte",
+    "Tuba",
+    "Triangel"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "musik",
+   "text": "Bei welcher Rockband spielt ein einarmiger Schlagzeuger?",
+   "correct": "Def Leppard",
+   "wrong": [
+    "Lynyrd Skynyrd",
+    "Foreigner",
+    "Bon Jovi"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "musik",
+   "text": "Mit welchem Lied gewann ABBA 1974 den Eurovision Song Contest?",
+   "correct": "Waterloo",
+   "wrong": [
+    "Mamma Mia",
+    "Fernando",
+    "Dancing Queen"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "musik",
+   "text": "Aus welchem ABBA-Song stammt das Sample in Madonnas „Hung Up“?",
+   "correct": "Gimme! Gimme! Gimme! (A Man After Midnight)",
+   "wrong": [
+    "Dancing Queen",
+    "Voulez-Vous",
+    "Lay All Your Love on Me"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Welche US-Band hatte 1985 einen Nummer-eins-Hit mit „We Built This City“?",
+   "correct": "Starship",
+   "wrong": [
+    "Kansas",
+    "Journey",
+    "Aerosmith"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "musik",
+   "text": "Wer schrieb und sang ursprünglich „Make You Feel My Love“, später ein Hit für Adele?",
+   "correct": "Bob Dylan",
+   "wrong": [
+    "Elvis Presley",
+    "Billy Joel",
+    "Leonard Cohen"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "musik",
+   "text": "Wer sang im Refrain von Rockwells Hit „Somebody's Watching Me“ (1984)?",
+   "correct": "Michael Jackson",
+   "wrong": [
+    "Paul McCartney",
+    "Elton John",
+    "Prince"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "musik",
+   "text": "Aus wie vielen Tönen besteht ein Septakkord?",
+   "correct": "4",
+   "wrong": [
+    "3",
+    "5",
+    "7"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Song von The Who kommt die Zeile „Teenage Wasteland“ vor?",
+   "correct": "Baba O'Riley",
+   "wrong": [
+    "My Generation",
+    "Won't Get Fooled Again",
+    "Pinball Wizard"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "musik",
+   "text": "Welches Elektro-Duo ist auf The Weeknds Hit „Starboy“ zu hören?",
+   "correct": "Daft Punk",
+   "wrong": [
+    "The Chemical Brothers",
+    "Justice",
+    "Disclosure"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Welches dieser Alben stammt NICHT von den Beatles?",
+   "correct": "The Wall",
+   "wrong": [
+    "Abbey Road",
+    "Magical Mystery Tour",
+    "Revolver"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "musik",
+   "text": "Wer singt in Aviciis Hit „Wake Me Up“?",
+   "correct": "Aloe Blacc",
+   "wrong": [
+    "John Legend",
+    "Pharrell Williams",
+    "Chris Martin"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Wer komponierte die „Rhapsody in Blue“?",
+   "correct": "George Gershwin",
+   "wrong": [
+    "Irving Berlin",
+    "Duke Ellington",
+    "Leonard Bernstein"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Jahr erschien das Album „Scatman's World“ von Scatman John?",
+   "correct": "1995",
+   "wrong": [
+    "1990",
+    "1998",
+    "2001"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Jahr komponierte Tschaikowski seine Ouvertüre „1812“?",
+   "correct": "1880",
+   "wrong": [
+    "1812",
+    "1840",
+    "1900"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "musik",
+   "text": "Welche Band sang „Walk Like an Egyptian“?",
+   "correct": "The Bangles",
+   "wrong": [
+    "The Go-Go's",
+    "Bananarama",
+    "The B-52's"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Welcher Tina-Turner-Song ist der Titelsong von „Mad Max – Jenseits der Donnerkuppel“?",
+   "correct": "We Don't Need Another Hero",
+   "wrong": [
+    "The Best",
+    "What's Love Got to Do with It",
+    "Private Dancer"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Welches Datum besingen Earth, Wind & Fire in ihrem Hit „September“?",
+   "correct": "21. September",
+   "wrong": [
+    "1. September",
+    "15. September",
+    "30. September"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Welche Band hatte 1981 einen Nummer-eins-Hit mit „Don't You Want Me“?",
+   "correct": "The Human League",
+   "wrong": [
+    "Depeche Mode",
+    "Pet Shop Boys",
+    "Eurythmics"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Für welches Gitarrenmodell ist Slash von Guns N' Roses bekannt?",
+   "correct": "Gibson Les Paul",
+   "wrong": [
+    "Fender Stratocaster",
+    "Fender Telecaster",
+    "Gibson Flying V"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "musik",
+   "text": "Aus wie vielen Halbtonschritten besteht eine Oktave?",
+   "correct": "12",
+   "wrong": [
+    "7",
+    "8",
+    "10"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Wer brachte die Beatles 1964 zum ersten Mal mit Cannabis in Kontakt?",
+   "correct": "Bob Dylan",
+   "wrong": [
+    "Jim Morrison",
+    "Brian Epstein",
+    "Mick Jagger"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "musik",
+   "text": "Welche dieser Bands stammt NICHT aus Frankreich?",
+   "correct": "The Chemical Brothers",
+   "wrong": [
+    "Air",
+    "Justice",
+    "Daft Punk"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Woraus besteht das Stück „4′33″“ von John Cage im Wesentlichen?",
+   "correct": "Stille",
+   "wrong": [
+    "Vogelgezwitscher",
+    "Glockenläuten",
+    "Meeresrauschen"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Mit welchem Album von 1999 gelang dem Musiker Moby der weltweite Durchbruch?",
+   "correct": "Play",
+   "wrong": [
+    "Everything Is Wrong",
+    "Hotel",
+    "18"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Jahr erschien das Album „Californication“ der Red Hot Chili Peppers?",
+   "correct": "1999",
+   "wrong": [
+    "1991",
+    "1995",
+    "2003"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Instrument ist das Piccolo eine kleinere Form?",
+   "correct": "Querflöte",
+   "wrong": [
+    "Trompete",
+    "Klarinette",
+    "Geige"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "musik",
+   "text": "Wer hat nach Zählung des US-Musikverbands RIAA in den USA die meisten Alben verkauft?",
+   "correct": "The Beatles",
+   "wrong": [
+    "Elvis Presley",
+    "Michael Jackson",
+    "Pink Floyd"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "kunst",
+   "text": "Die Augen welches Tieres werfen die Hexen in Shakespeares „Macbeth“ in ihren Kessel?",
+   "correct": "Molch",
+   "wrong": [
+    "Kröte",
+    "Fledermaus",
+    "Schlange"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "kunst",
+   "text": "Wer schrieb die Liedtexte zu Leonard Bernsteins Musical „West Side Story“?",
+   "correct": "Stephen Sondheim",
+   "wrong": [
+    "Leonard Bernstein selbst",
+    "Oscar Hammerstein",
+    "Cole Porter"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "kunst",
+   "text": "Auf den Gedichten welches Autors beruht Andrew Lloyd Webbers Musical „Cats“?",
+   "correct": "T. S. Eliot",
+   "wrong": [
+    "Rudyard Kipling",
+    "Edward Lear",
+    "Lewis Carroll"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "kunst",
+   "text": "Aus welchem Theaterstück stammt der Satz „Die Hölle, das sind die anderen“?",
+   "correct": "Geschlossene Gesellschaft",
+   "wrong": [
+    "Die Fliegen",
+    "Warten auf Godot",
+    "Die Nashörner"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "kunst",
+   "text": "Welche Oper war das letzte Werk von Georges Bizet, der kurz nach ihrer Uraufführung starb?",
+   "correct": "Carmen",
+   "wrong": [
+    "Die Perlenfischer",
+    "Djamileh",
+    "Hoffmanns Erzählungen"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "kunst",
+   "text": "Wer trägt in „Les Misérables“ die Gefangenennummer 24601?",
+   "correct": "Jean Valjean",
+   "wrong": [
+    "Javert",
+    "Marius",
+    "Thénardier"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "kunst",
+   "text": "In welchem heutigen Land spielen nach England die meisten Stücke Shakespeares?",
+   "correct": "Italien",
+   "wrong": [
+    "Frankreich",
+    "Griechenland",
+    "Dänemark"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "kunst",
+   "text": "In welchem Stück von Shakespeare nimmt sich Ophelia das Leben?",
+   "correct": "Hamlet",
+   "wrong": [
+    "Macbeth",
+    "Othello",
+    "König Lear"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "kunst",
+   "text": "Um welches Jahr schrieb Shakespeare „Macbeth“?",
+   "correct": "1606",
+   "wrong": [
+    "1564",
+    "1650",
+    "1723"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "kunst",
+   "text": "In welchem Shakespeare-Stück heißt es „Etwas ist faul im Staate Dänemark“?",
+   "correct": "Hamlet",
+   "wrong": [
+    "Macbeth",
+    "König Lear",
+    "Was ihr wollt"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "film",
+   "text": "An welcher Universität arbeiten die Wissenschaftler in der Serie „The Big Bang Theory“?",
+   "correct": "Caltech",
+   "wrong": [
+    "MIT",
+    "Harvard",
+    "Stanford"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "technik",
+   "text": "In welchem Jahr wurde Netflix gegründet?",
+   "correct": "1997",
+   "wrong": [
+    "1991",
+    "2003",
+    "2007"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "film",
+   "text": "Welcher Hunderasse gehört Scooby-Doo an?",
+   "correct": "Deutsche Dogge",
+   "wrong": [
+    "Boxer",
+    "Dobermann",
+    "Bernhardiner"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "film",
+   "text": "Wie heißt der Kapuzineraffe von Ross in der Serie „Friends“?",
+   "correct": "Marcel",
+   "wrong": [
+    "Jojo",
+    "George",
+    "Charlie"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "film",
+   "text": "In welchem Jahr lief die Serie „Das A-Team“ in den USA an?",
+   "correct": "1983",
+   "wrong": [
+    "1979",
+    "1987",
+    "1991"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "film",
+   "text": "Wie heißt das Schwert von Jon Schnee in „Game of Thrones“?",
+   "correct": "Langklaue",
+   "wrong": [
+    "Eidwahrer",
+    "Nadel",
+    "Eis"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "film",
+   "text": "Wer komponierte die Titelmelodie der „Simpsons“?",
+   "correct": "Danny Elfman",
+   "wrong": [
+    "John Williams",
+    "Hans Zimmer",
+    "Ennio Morricone"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "film",
+   "text": "Wer spielt die Hauptrolle Jack Bauer in der Serie „24“?",
+   "correct": "Kiefer Sutherland",
+   "wrong": [
+    "Kevin Bacon",
+    "Hugh Laurie",
+    "Rob Lowe"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "natur",
+   "text": "Von welchem Kontinent stammt die Süßkartoffel ursprünglich?",
+   "correct": "Amerika",
+   "wrong": [
+    "Asien",
+    "Afrika",
+    "Australien"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "technik",
+   "text": "Welches Zeichen erscheint auf einer deutschen Tastatur, wenn man die Umschalttaste gedrückt hält und die 1 drückt?",
+   "correct": "Ausrufezeichen",
+   "wrong": [
+    "Paragrafzeichen",
+    "Dollarzeichen",
+    "Prozentzeichen"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "sport",
+   "text": "Welche Sportart gehört NICHT zum traditionellen mongolischen Naadam-Fest?",
+   "correct": "American Football",
+   "wrong": [
+    "Ringen",
+    "Bogenschießen",
+    "Pferderennen"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "sport",
+   "text": "Welches Grand-Slam-Turnier im Tennis findet im Kalenderjahr als letztes statt?",
+   "correct": "US Open",
+   "wrong": [
+    "French Open",
+    "Wimbledon",
+    "Australian Open"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "geografie",
+   "text": "Wie heißt die Hauptstadt des US-Bundesstaats Texas?",
+   "correct": "Austin",
+   "wrong": [
+    "Dallas",
+    "Houston",
+    "San Antonio"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "geografie",
+   "text": "Auf welchem Kontinent liegt Guyana?",
+   "correct": "Südamerika",
+   "wrong": [
+    "Afrika",
+    "Nordamerika",
+    "Asien"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher Nationalpark in den USA gilt als erster Nationalpark der Welt?",
+   "correct": "Yellowstone",
+   "wrong": [
+    "Yosemite",
+    "Grand Canyon",
+    "Sequoia"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "geografie",
+   "text": "In welcher kanadischen Provinz liegt Montreal?",
+   "correct": "Québec",
+   "wrong": [
+    "Ontario",
+    "Nova Scotia",
+    "Alberta"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "geografie",
+   "text": "Welches ist der flächenmäßig kleinste unabhängige Staat Südamerikas?",
+   "correct": "Suriname",
+   "wrong": [
+    "Uruguay",
+    "Guyana",
+    "Ecuador"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher Ozean liegt an der Westküste der USA?",
+   "correct": "Pazifik",
+   "wrong": [
+    "Atlantik",
+    "Indischer Ozean",
+    "Arktischer Ozean"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher dieser Namen ist KEINE chinesische Provinz?",
+   "correct": "Jangtse",
+   "wrong": [
+    "Fujian",
+    "Sichuan",
+    "Guangdong"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "geografie",
+   "text": "Auf welchem Kontinent liegen die Anden?",
+   "correct": "Südamerika",
+   "wrong": [
+    "Asien",
+    "Afrika",
+    "Nordamerika"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "geografie",
+   "text": "Wie heißt die Hauptstadt des US-Bundesstaats New York?",
+   "correct": "Albany",
+   "wrong": [
+    "New York City",
+    "Buffalo",
+    "Rochester"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher US-Bundesstaat trägt den Beinamen „Lone Star State“?",
+   "correct": "Texas",
+   "wrong": [
+    "Alabama",
+    "Tennessee",
+    "Arizona"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "geografie",
+   "text": "Auf welchem Kontinent liegt die Sonora-Wüste?",
+   "correct": "Nordamerika",
+   "wrong": [
+    "Südamerika",
+    "Asien",
+    "Afrika"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "geografie",
+   "text": "An wie viele Staaten grenzen die USA auf dem Landweg?",
+   "correct": "2",
+   "wrong": [
+    "1",
+    "3",
+    "4"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "geografie",
+   "text": "Wie viele unabhängige Staaten gibt es in Südamerika?",
+   "correct": "12",
+   "wrong": [
+    "8",
+    "10",
+    "14"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder erhebt KEINEN offiziellen Gebietsanspruch in der Antarktis?",
+   "correct": "USA",
+   "wrong": [
+    "Australien",
+    "Chile",
+    "Norwegen"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "geografie",
+   "text": "Zwischen welchen beiden Staaten verläuft die längste Landgrenze der Welt?",
+   "correct": "Kanada und USA",
+   "wrong": [
+    "Chile und Argentinien",
+    "Russland und China",
+    "Russland und Kasachstan"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher US-Bundesstaat hat die meisten Einwohner?",
+   "correct": "Kalifornien",
+   "wrong": [
+    "New York",
+    "Texas",
+    "Florida"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "geografie",
+   "text": "Zu welcher Sehenswürdigkeit fahren die Ausflugsboote „Maid of the Mist“?",
+   "correct": "Niagarafälle",
+   "wrong": [
+    "Grand Canyon",
+    "Freiheitsstatue",
+    "Golden Gate Bridge"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "geografie",
+   "text": "Wie heißt das Felsgebiet, das den größten Teil Ostkanadas einnimmt?",
+   "correct": "Kanadischer Schild",
+   "wrong": [
+    "Rocky Mountains",
+    "Appalachen",
+    "Kanadische Platte"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "geografie",
+   "text": "Welche Landenge verbindet Nord- und Südamerika?",
+   "correct": "Landenge von Panama",
+   "wrong": [
+    "Landenge von Suez",
+    "Landenge von Korinth",
+    "Beringstraße"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher ist der flächenmäßig kleinste Bundesstaat der USA?",
+   "correct": "Rhode Island",
+   "wrong": [
+    "Delaware",
+    "Vermont",
+    "Connecticut"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "geografie",
+   "text": "Wie heißt die Hauptstadt des US-Bundesstaats Nevada?",
+   "correct": "Carson City",
+   "wrong": [
+    "Las Vegas",
+    "Reno",
+    "Henderson"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "geografie",
+   "text": "Auf welches Land bezieht sich die Vorsilbe „Sino-“, etwa in „Sinologie“?",
+   "correct": "China",
+   "wrong": [
+    "Japan",
+    "Russland",
+    "Indien"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher ist der flächenmäßig größte Bundesstaat der USA?",
+   "correct": "Alaska",
+   "wrong": [
+    "Texas",
+    "Kalifornien",
+    "Montana"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher US-Bundesstaat trägt den Beinamen „Golden State“?",
+   "correct": "Kalifornien",
+   "wrong": [
+    "Florida",
+    "Nevada",
+    "Alaska"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher US-Bundesstaat hat als einziger keine rechteckige Flagge?",
+   "correct": "Ohio",
+   "wrong": [
+    "Florida",
+    "Idaho",
+    "New Mexico"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "geschichte",
+   "text": "Welcher Seefahrer betrat um das Jahr 1000 als erster Europäer nordamerikanischen Boden?",
+   "correct": "Leif Eriksson",
+   "wrong": [
+    "Christoph Kolumbus",
+    "Amerigo Vespucci",
+    "John Cabot"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "geschichte",
+   "text": "Welches Land führte 1982 gegen Großbritannien Krieg um die Falklandinseln?",
+   "correct": "Argentinien",
+   "wrong": [
+    "Brasilien",
+    "Chile",
+    "Uruguay"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "geschichte",
+   "text": "Welches Land schenkte den USA die Freiheitsstatue?",
+   "correct": "Frankreich",
+   "wrong": [
+    "Spanien",
+    "Großbritannien",
+    "Deutschland"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "geschichte",
+   "text": "Welche Stadt war das Ziel der Titanic auf ihrer Jungfernfahrt?",
+   "correct": "New York",
+   "wrong": [
+    "Boston",
+    "Halifax",
+    "Philadelphia"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "geschichte",
+   "text": "Was feiern die USA am 4. Juli?",
+   "correct": "Die Unabhängigkeitserklärung",
+   "wrong": [
+    "Das Ende des Bürgerkriegs",
+    "Die Verabschiedung der Verfassung",
+    "Die Landung der Mayflower"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "geschichte",
+   "text": "Welcher US-Präsident wurde als einziger viermal gewählt?",
+   "correct": "Franklin D. Roosevelt",
+   "wrong": [
+    "Theodore Roosevelt",
+    "George Washington",
+    "Abraham Lincoln"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "geschichte",
+   "text": "Wo landete Christoph Kolumbus 1492 zuerst in Amerika?",
+   "correct": "Auf den Bahamas",
+   "wrong": [
+    "In Florida",
+    "In Panama",
+    "In Brasilien"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "geschichte",
+   "text": "Wie hieß die erste dauerhafte englische Siedlung in Nordamerika?",
+   "correct": "Jamestown",
+   "wrong": [
+    "Plymouth",
+    "Boston",
+    "New York"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "geschichte",
+   "text": "Welches dieser Länder hatte KEINE Kolonie auf dem Gebiet des heutigen Nordamerikas?",
+   "correct": "Portugal",
+   "wrong": [
+    "Spanien",
+    "Schweden",
+    "Niederlande"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "geschichte",
+   "text": "Wer war japanischer Ministerpräsident, als Japan 1941 den USA den Krieg erklärte?",
+   "correct": "Hideki Tōjō",
+   "wrong": [
+    "Kaiser Hirohito",
+    "Isoroku Yamamoto",
+    "Fumimaro Konoe"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "geschichte",
+   "text": "Nach welchem Kinofilm wurde das US-Raketenabwehrprogramm SDI im Kalten Krieg spöttisch benannt?",
+   "correct": "Krieg der Sterne",
+   "wrong": [
+    "Der weiße Hai",
+    "Blade Runner",
+    "Alien"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "geschichte",
+   "text": "Auf welche zwei japanischen Städte warfen die USA 1945 Atombomben?",
+   "correct": "Hiroshima und Nagasaki",
+   "wrong": [
+    "Hiroshima und Tokio",
+    "Nagasaki und Osaka",
+    "Tokio und Kyōto"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "geschichte",
+   "text": "Wer war der erste US-Amerikaner im Weltraum?",
+   "correct": "Alan Shepard",
+   "wrong": [
+    "Neil Armstrong",
+    "John Glenn",
+    "Buzz Aldrin"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "geschichte",
+   "text": "Welcher dieser US-Präsidenten wurde ermordet?",
+   "correct": "William McKinley",
+   "wrong": [
+    "Lyndon B. Johnson",
+    "Chester Arthur",
+    "Franklin D. Roosevelt"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "geschichte",
+   "text": "Gegen welches Land verlor Bolivien im Salpeterkrieg (1879–1884) seinen Zugang zum Pazifik?",
+   "correct": "Chile",
+   "wrong": [
+    "Peru",
+    "Brasilien",
+    "Argentinien"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "geschichte",
+   "text": "Auf welche Kultur geht die Vorstellung zurück, die Welt gehe am 21. Dezember 2012 unter?",
+   "correct": "Maya",
+   "wrong": [
+    "Inka",
+    "Azteken",
+    "Olmeken"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "geschichte",
+   "text": "In welchem Jahr unterzeichneten die USA ihre Unabhängigkeitserklärung?",
+   "correct": "1776",
+   "wrong": [
+    "1789",
+    "1765",
+    "1812"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "politik",
+   "text": "Welches Instrument spielt der frühere US-Präsident Bill Clinton?",
+   "correct": "Saxofon",
+   "wrong": [
+    "Trompete",
+    "Klavier",
+    "Geige"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "politik",
+   "text": "Wie alt muss man laut Verfassung mindestens sein, um US-Präsident zu werden?",
+   "correct": "35",
+   "wrong": [
+    "30",
+    "40",
+    "45"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "politik",
+   "text": "Welcher US-Präsident hatte mit nur einem Monat die kürzeste Amtszeit?",
+   "correct": "William Henry Harrison",
+   "wrong": [
+    "Zachary Taylor",
+    "James A. Garfield",
+    "John F. Kennedy"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "politik",
+   "text": "Nach welchem US-Präsidenten ist der Teddybär benannt?",
+   "correct": "Theodore Roosevelt",
+   "wrong": [
+    "Woodrow Wilson",
+    "Franklin D. Roosevelt",
+    "Thomas Jefferson"
+   ],
+   "difficulty": "easy"
   }
  ]
 }
