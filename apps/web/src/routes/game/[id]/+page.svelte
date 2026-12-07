@@ -255,6 +255,20 @@
   const opponentName = $derived(detail?.opponent?.nickname ?? (detail?.status === 'waiting' ? '…' : 'Gelöschter Spieler'));
 </script>
 
+{#snippet roundCells(r: NonNullable<typeof view>['rounds'][number], i: number, reviewable: boolean)}
+  <span class="muted">{i + 1}</span>
+  <span class="cname">
+    {r.categoryId ? catName(r.categoryId) : '–'}
+    {#if reviewable}<span class="chev" aria-hidden="true">›</span>{/if}
+  </span>
+  <span class="marks" aria-label="Deine Antworten">
+    {#each [0, 1, 2] as n (n)}{@const a = r.myAnswers[n]}<span class={a ? (a.correct ? 'pill-ok' : 'pill-bad') : 'muted'}>{a ? (a.correct ? '●' : '✕') : '○'}</span>{/each}
+  </span>
+  <span class="marks" aria-label="Antworten des Gegners">
+    {#each [0, 1, 2] as n (n)}{@const a = r.opponentAnswers?.[n]}<span class={a ? (a.correct ? 'pill-ok' : 'pill-bad') : 'muted'}>{a ? (a.correct ? '●' : '✕') : '○'}</span>{/each}
+  </span>
+{/snippet}
+
 {#if !detail}
   {#if error}<div class="card stack"><p class="error">{error}</p><a href="/">Zur Startseite</a></div>{:else}<p class="muted">Lade …</p>{/if}
 {:else if detail.status === 'waiting'}
@@ -359,50 +373,47 @@
       <h2>Runden</h2>
       <div class="rounds">
         {#each view.rounds as r, i (i)}
-          <div class="round" class:current={turn?.roundIndex === i && detail.status === 'active'}>
-            <span class="muted">{i + 1}</span>
-            <span class="cname">{r.categoryId ? catName(r.categoryId) : '–'}</span>
-            <span class="marks" aria-label="Deine Antworten">
-              {#each [0, 1, 2] as n (n)}{@const a = r.myAnswers[n]}<span class={a ? (a.correct ? 'pill-ok' : 'pill-bad') : 'muted'}>{a ? (a.correct ? '●' : '✕') : '○'}</span>{/each}
-            </span>
-            <span class="marks" aria-label="Antworten des Gegners">
-              {#each [0, 1, 2] as n (n)}{@const a = r.opponentAnswers?.[n]}<span class={a ? (a.correct ? 'pill-ok' : 'pill-bad') : 'muted'}>{a ? (a.correct ? '●' : '✕') : '○'}</span>{/each}
-            </span>
-          </div>
+          {@const current = turn?.roundIndex === i && detail.status === 'active'}
           {#if r.myAnswers.length >= 3}
-            <div class="review-row">
-              <button class="link" aria-expanded={openRound === i} onclick={() => toggleRound(i)}>
-                {openRound === i ? 'Fragen ausblenden' : 'Fragen ansehen, melden oder korrigieren'}
-              </button>
-            </div>
+            <button
+              class="round clickable"
+              class:current
+              class:open={openRound === i}
+              aria-expanded={openRound === i}
+              aria-label={`Runde ${i + 1}, ${catName(r.categoryId)}: Fragen ansehen, melden oder korrigieren`}
+              onclick={() => toggleRound(i)}>
+              {@render roundCells(r, i, true)}
+            </button>
             {#if openRound === i}
-              <div class="stack review">
-                {#each reviews[i] ?? [] as q (q.questionId)}
-                  <div class="card stack rq">
-                    <strong>{q.text}</strong>
+              <div class="review">
+                {#each reviews[i] ?? [] as q, qi (q.questionId)}
+                  <div class="rq">
+                    <p class="qtext"><span class="muted">{qi + 1}.</span> {q.text}</p>
                     <ul class="ans">
                       {#each q.answers as text, n (n)}
                         <li class:ok={n === q.correctIndex} class:bad={n === q.myChoice && !q.correct}>
-                          {text}{#if n === q.correctIndex}&nbsp;✓{/if}{#if n === q.myChoice}&nbsp;<span class="muted">(deine Antwort)</span>{/if}
+                          {text}{#if n === q.correctIndex}&nbsp;✓{/if}{#if n === q.myChoice}&nbsp;<span class="muted">· du</span>{/if}
                         </li>
                       {/each}
-                      {#if q.myChoice === null}<li class="muted">Zeit abgelaufen</li>{/if}
                     </ul>
+                    {#if q.myChoice === null}<p class="muted small">Zeit abgelaufen</p>{/if}
                     {#if reportState[q.questionId]}
-                      <p class="pill-ok">Danke für den Hinweis!{reportState[q.questionId] === 'locked' ? ' Die Frage wird geprüft.' : ''}</p>
+                      <p class="pill-ok small">Danke für den Hinweis!{reportState[q.questionId] === 'locked' ? ' Die Frage wird geprüft.' : ''}</p>
                     {:else}
-                      <div class="row wrap">
+                      <div class="actions">
                         <select bind:value={reportReason[q.questionId]} aria-label="Grund der Meldung">
                           {#each Object.entries(REPORT_REASONS) as [k, v] (k)}<option value={k} selected={k === 'wrong_answer'}>{v}</option>{/each}
                         </select>
-                        <button class="secondary" onclick={() => report(q)}>Melden</button>
+                        <button class="mini" onclick={() => report(q)}>Melden</button>
+                        {#if session.role !== 'player'}<button class="mini" onclick={() => suggestCorrection(q)}>Korrigieren</button>{/if}
                       </div>
                     {/if}
-                    {#if session.role !== 'player'}<button class="secondary" onclick={() => suggestCorrection(q)}>Korrektur vorschlagen</button>{/if}
                   </div>
                 {/each}
               </div>
             {/if}
+          {:else}
+            <div class="round" class:current>{@render roundCells(r, i, false)}</div>
           {/if}
         {/each}
       </div>
@@ -427,14 +438,21 @@
   .round.current { background: var(--bg); }
   .marks { letter-spacing: 0.15rem; font-size: 0.9rem; }
   .cname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .review-row { padding: 0 0.5rem 0.25rem; }
-  .link { background: none; border: none; color: var(--primary); padding: 0.25rem 0; font-size: 0.9rem; text-decoration: underline; cursor: pointer; width: auto; min-height: 0; }
-  .review { padding: 0.25rem 0 0.5rem; }
-  .rq { background: var(--bg); }
-  .ans { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; }
-  .ans li { padding: 0.4rem 0.6rem; border-radius: 8px; border: 1px solid var(--border); }
+  button.round { font: inherit; font-weight: 400; width: 100%; text-align: left; background: transparent; color: var(--text); border: 0; border-radius: 8px; padding: 0.25rem 0.5rem; cursor: pointer; }
+  button.round:hover, button.round.open { background: var(--bg); }
+  .chev { display: inline-block; margin-left: 0.25rem; color: var(--muted); transition: transform 0.15s ease; }
+  .open .chev { transform: rotate(90deg); }
+  .review { display: grid; gap: 0.5rem; margin: 0 0 0.5rem 1.75rem; padding-left: 0.75rem; border-left: 2px solid var(--border); }
+  .rq { display: grid; gap: 0.35rem; padding: 0.25rem 0; font-size: 0.9rem; }
+  .qtext { margin: 0; font-weight: 600; }
+  .small { margin: 0; font-size: 0.85rem; }
+  .ans { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; }
+  .ans li { padding: 0.25rem 0.45rem; border-radius: 6px; border: 1px solid var(--border); font-size: 0.85rem; }
   .ans li.ok { background: var(--ok-bg); border-color: var(--ok); }
   .ans li.bad { background: var(--bad-bg); border-color: var(--bad); }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+  .actions select { flex: 1 1 9rem; padding: 0.35rem 0.5rem; border-radius: 8px; font-size: 0.85rem; }
+  button.mini { background: transparent; color: var(--primary); border: 1px solid var(--border); border-radius: 8px; padding: 0.35rem 0.7rem; font-size: 0.85rem; }
 
   /* Ankündigung der Kategorie vor der ersten Frage einer Runde */
   .intro { position: relative; display: grid; place-items: center; min-height: 14rem; overflow: hidden; text-align: center; animation: intro-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
