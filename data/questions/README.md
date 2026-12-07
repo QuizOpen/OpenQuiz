@@ -23,10 +23,14 @@ Fragen werden als JSON importiert (`npm run import-questions -w @openquiz/api --
 - `en-seed.json` enthält 120 englische Startfragen (10 je Kategorie) unter CC BY-SA 4.0: überwiegend Übersetzungen
   der deutschen Fragen; Deutschland-spezifische Fragen sind durch international bekannte ersetzt.
 
-## Zusätzliche Fragen (ungeprüft importieren)
+## Erstbefüllung
 
-Diese Dateien sind für den Import **ohne** `--approve` gedacht: Sie landen als „ungeprüft“ in der Datenbank und
-werden im Admin-Bereich freigegeben. Jede Frage trägt ihre Quelle im Feld `source`.
+Startet die App mit einer leeren Datenbank, importiert sie alle Dateien in diesem Ordner, freigegeben (siehe
+`docs/deploy.md`). Bestehende Datenbanken bleiben unverändert; neue Dateien kommen dort per `import-questions` dazu.
+
+## Zusätzliche Fragen
+
+Jede Frage trägt ihre Quelle im Feld `source`.
 
 | Datei | Fragen | Quelle | Lizenz |
 | --- | --- | --- | --- |

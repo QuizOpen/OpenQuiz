@@ -15,6 +15,7 @@ import {
   parseServiceAccount,
   purgeNotifications,
   vapidFromEnv,
+  importInitialQuestions,
   migrate,
   processInactivity,
   purgeRateLimitEvents,
@@ -31,6 +32,8 @@ function required(name: string): string {
 }
 
 const MIGRATIONS_DIR = process.env.MIGRATIONS_DIR ?? fileURLToPath(new URL('../../../packages/db/migrations', import.meta.url));
+// Fragendateien für die Erstbefüllung einer neuen Datenbank; QUESTIONS_DIR=off schaltet sie ab.
+const QUESTIONS_DIR = process.env.QUESTIONS_DIR || fileURLToPath(new URL('../../../data/questions', import.meta.url));
 
 async function main() {
   const db = createPgDb(required('DATABASE_URL'));
@@ -99,6 +102,17 @@ async function main() {
   every(60 * 60_000, 'Rate-Limits', () => purgeRateLimitEvents(db, new Date(Date.now() - 2 * 86_400_000)));
   every(6 * 60 * 60_000, 'Postfach', () => purgeNotifications(db, new Date(Date.now() - 14 * 86_400_000)));
   every(24 * 60 * 60_000, 'Gäste', () => cleanupInactiveGuests(auth));
+
+  // Neue Datenbank: alle mitgelieferten Fragen laden. Läuft im Hintergrund, damit die App sofort antwortet.
+  if (QUESTIONS_DIR !== 'off' && existsSync(QUESTIONS_DIR)) {
+    void run('Erstbefüllung mit Fragen', async () => {
+      const results = await importInitialQuestions(db, QUESTIONS_DIR);
+      if (!results) return;
+      for (const r of results) {
+        console.log(`Fragen aus ${r.file}: ${r.imported} importiert, ${r.duplicates} vorhanden, ${r.invalid.length} ungültig`);
+      }
+    });
+  }
 
   const port = Number(process.env.PORT ?? 3000);
   serve({ fetch: app.fetch, port }, () => console.log(`OpenQuiz läuft auf Port ${port}`));
