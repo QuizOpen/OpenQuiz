@@ -3,7 +3,7 @@
   import { api, type Category, type QuestionContent } from '$lib/api';
   import QuestionForm from '$lib/QuestionForm.svelte';
   import { session } from '$lib/session.svelte';
-  import { t } from '$lib/i18n.svelte';
+  import { i18n, languageName, t } from '$lib/i18n.svelte';
 
   interface Mine { id: string; kind: string; status: 'pending' | 'accepted' | 'rejected'; text: string; reviewNote: string | null }
   interface Correction { questionId: string; categoryId: string; content: QuestionContent }
@@ -88,6 +88,7 @@
         <button class="secondary" onclick={dropCorrection}>{t('contrib.newInstead')}</button>
       {:else}
         <h2>{t('contrib.submitNew')}</h2>
+        <p class="muted">{t('contrib.language', { language: languageName(i18n.lang) })}</p>
       {/if}
       {#key formKey}
         <QuestionForm

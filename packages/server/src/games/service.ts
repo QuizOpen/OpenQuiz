@@ -25,6 +25,7 @@ import type { Queryable } from '../db/types';
 import { settleGameProgress } from '../progression/xp';
 import {
   DEFAULT_GAMES_CONFIG,
+  GAME_LANGUAGES,
   GameError,
   type GameDeps,
   type GameDetail,
@@ -38,6 +39,9 @@ import {
 const DAY = 86_400_000;
 
 export const cfg = (deps: GameDeps): GamesConfig => ({ ...DEFAULT_GAMES_CONFIG, ...deps.config });
+/** Sprache einer neuen Partie: die gewünschte, wenn unterstützt, sonst die Voreinstellung. */
+export const gameLanguage = (deps: GameDeps, requested?: string | null): string =>
+  requested && (GAME_LANGUAGES as readonly string[]).includes(requested) ? requested : cfg(deps).language;
 export const nowOf = (deps: GameDeps): Date => (deps.now ?? (() => new Date()))();
 const rngOf = (deps: GameDeps) => deps.rng ?? Math.random;
 
@@ -136,6 +140,7 @@ export async function isBlocked(tx: Queryable, a: string, b: string): Promise<bo
 export async function createFriendGame(
   deps: GameDeps,
   accountId: string,
+  language?: string | null,
 ): Promise<{ gameId: string; inviteCode: string }> {
   const now = nowOf(deps);
   return deps.db.transaction(async (tx) => {
@@ -144,7 +149,7 @@ export async function createFriendGame(
     const { rows } = await tx.query<{ id: string }>(
       `INSERT INTO games (mode, status, player0_id, invite_code, language, last_activity_at, created_at)
        VALUES ('friend', 'waiting', $1, $2, $3, $4, $4) RETURNING id`,
-      [accountId, inviteCode, cfg(deps).language, now],
+      [accountId, inviteCode, gameLanguage(deps, language), now],
     );
     return { gameId: rows[0]!.id, inviteCode };
   });
@@ -154,6 +159,8 @@ export interface InviteInfo {
   gameId: string;
   creator: OpponentInfo;
   expired: boolean;
+  /** Sprache der Fragen in dieser Partie. */
+  language: string;
 }
 
 /** Vorschau für den Einladungslink; verlangt kein Konto. */
@@ -165,8 +172,9 @@ export async function getInvite(deps: GameDeps, inviteCode: string): Promise<Inv
     nickname: string;
     avatar: string | null;
     is_guest: boolean;
+    language: string;
   }>(
-    `SELECT g.id, g.created_at, a.id AS id2, a.nickname, a.avatar, a.is_guest
+    `SELECT g.id, g.created_at, g.language, a.id AS id2, a.nickname, a.avatar, a.is_guest
        FROM games g JOIN accounts a ON a.id = g.player0_id
       WHERE g.invite_code = $1 AND g.status = 'waiting'`,
     [inviteCode],
@@ -177,17 +185,18 @@ export async function getInvite(deps: GameDeps, inviteCode: string): Promise<Inv
   return {
     gameId: row.id,
     expired,
+    language: row.language,
     creator: { id: row.id2, nickname: row.nickname, avatar: row.avatar, isGuest: row.is_guest },
   };
 }
 
 /** Kategorien, aus denen genug freigegebene Fragen vorhanden sind. */
-async function playableCategories(deps: GameDeps, tx: Queryable): Promise<string[]> {
+async function playableCategories(deps: GameDeps, tx: Queryable, language: string): Promise<string[]> {
   const { rows } = await tx.query<{ category_id: string }>(
     `SELECT category_id FROM questions
       WHERE status = 'approved' AND language = $1
       GROUP BY category_id HAVING count(*) >= $2 ORDER BY category_id`,
-    [cfg(deps).language, cfg(deps).minQuestionsPerCategory],
+    [language, cfg(deps).minQuestionsPerCategory],
   );
   return rows.map((r) => r.category_id);
 }
@@ -201,7 +210,7 @@ export async function startGame(
   player1: string,
   now: Date,
 ): Promise<GameState> {
-  const categories = await playableCategories(deps, tx);
+  const categories = await playableCategories(deps, tx, game.language);
   if (categories.length < GAME_CONFIG.categoryChoices) {
     throw new GameError('not_enough_questions', 'Es sind noch nicht genug Fragen für eine Partie vorhanden');
   }
@@ -323,12 +332,12 @@ export async function listGames(deps: GameDeps, accountId: string): Promise<Game
 // Spielzüge
 // ---------------------------------------------------------------------------
 
-async function loadPoolForCategory(deps: GameDeps, tx: Queryable, categoryId: string): Promise<PoolQuestion[]> {
+async function loadPoolForCategory(tx: Queryable, language: string, categoryId: string): Promise<PoolQuestion[]> {
   const { rows } = await tx.query<{ id: string; category_id: string; correct_index: number }>(
     `SELECT q.id, q.category_id, v.correct_index
        FROM questions q JOIN question_versions v ON v.question_id = q.id AND v.version = q.current_version
       WHERE q.status = 'approved' AND q.language = $1 AND q.category_id = $2`,
-    [cfg(deps).language, categoryId],
+    [language, categoryId],
   );
   return rows.map((r) => ({ id: r.id, categoryId: r.category_id, correctIndex: r.correct_index }));
 }
@@ -349,7 +358,7 @@ export async function chooseCategory(deps: GameDeps, gameId: string, accountId: 
       throw new GameError('rule_violation', 'Diese Kategorie steht in dieser Runde nicht zur Wahl');
     }
 
-    const pool = await loadPoolForCategory(deps, tx, categoryId);
+    const pool = await loadPoolForCategory(tx, game.language, categoryId);
     const used = new Set(state.rounds.flatMap((r) => r.questions.map((q) => q.id)));
     const seenRes = await tx.query<{ question_id: string }>(
       `SELECT question_id FROM seen_questions WHERE account_id IN ($1, $2)`,

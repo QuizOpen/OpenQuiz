@@ -487,3 +487,48 @@ describe('Gemischte Antworten', () => {
     }
   });
 });
+
+describe('Sprache der Partie', () => {
+  async function englishGame(): Promise<{ gameId: string; a: string; b: string }> {
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db);
+    const { inviteCode } = await createFriendGame(deps, a, 'en');
+    const { gameId } = await joinFriendGame(deps, inviteCode, b);
+    return { gameId, a, b };
+  }
+
+  it('startet ohne englische Fragen keine englische Partie', async () => {
+    await expectGameError(englishGame(), 'not_enough_questions');
+  });
+
+  it('bietet nur Kategorien und Fragen der Partiesprache an', async () => {
+    await seedQuestions(deps.db, 20, ['geografie', 'sport', 'musik', 'film'], 'en');
+    const { gameId, a, b } = await englishGame();
+    const { rows } = await deps.db.query('SELECT language FROM games WHERE id = $1', [gameId]);
+    expect(rows[0]!.language).toBe('en');
+
+    for (let guard = 0; guard < 100; guard++) {
+      const state = await readState(gameId);
+      if (state.status !== 'active') break;
+      const actor = currentActor(state)!;
+      const account = actor.slot === 0 ? a : b;
+      if (actor.action === 'choose_category') {
+        const choices = state.rounds[actor.roundIndex]!.categoryChoices;
+        expect(['geografie', 'sport', 'musik', 'film']).toEqual(expect.arrayContaining(choices));
+        await chooseCategory(deps, gameId, account, choices[0]!);
+      } else {
+        const q = await getCurrentQuestion(deps, gameId, account);
+        expect(q.text).toMatch(/^Question en /);
+        await submitAnswer(deps, gameId, account, 0);
+      }
+    }
+    expect((await readState(gameId)).status).toBe('finished');
+  });
+
+  it('nimmt unbekannte Sprachen als Voreinstellung', async () => {
+    const a = await makeAccount(deps.db);
+    const { gameId } = await createFriendGame(deps, a, 'xx');
+    const { rows } = await deps.db.query('SELECT language FROM games WHERE id = $1', [gameId]);
+    expect(rows[0]!.language).toBe('de');
+  });
+});

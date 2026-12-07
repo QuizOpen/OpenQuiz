@@ -49,6 +49,7 @@ export interface ContributionItem {
   kind: 'new_question' | 'correction';
   questionId: string;
   categoryId: string;
+  language: string;
   author: { id: string; nickname: string };
   createdAt: Date;
   proposed: QuestionContent;
@@ -60,6 +61,7 @@ export interface ContributionItem {
 export interface ReportedQuestionItem {
   questionId: string;
   categoryId: string;
+  language: string;
   content: QuestionContent;
   /** Gesperrt, weil die Meldeschwelle erreicht wurde. */
   locked: boolean;
@@ -87,6 +89,7 @@ export interface MyContribution {
 export interface AdminQuestion {
   id: string;
   categoryId: string;
+  language: string;
   status: QuestionStatus;
   origin: string;
   content: QuestionContent;

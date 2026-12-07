@@ -29,7 +29,11 @@ export interface Notifier {
   notify(event: { accountId: string; gameId: string; kind: NotificationKind }): Promise<void>;
 }
 
+/** Sprachen, in denen Partien gespielt werden können. */
+export const GAME_LANGUAGES = ['de', 'en'] as const;
+
 export interface GamesConfig {
+  /** Sprache, wenn der Client keine (unterstützte) angibt. */
   language: string;
   /** Zeitzone für Tagesserien und Wochenrangliste. */
   timeZone: string;

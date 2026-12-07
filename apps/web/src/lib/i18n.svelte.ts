@@ -34,6 +34,8 @@ const de = {
   'api.network': 'Keine Verbindung zum Server',
   'api.unknown': 'Etwas ist schiefgelaufen',
   'lang.switch': 'Sprache wählen',
+  'lang.de': 'Deutsch',
+  'lang.en': 'Englisch',
 
   // Benutzermenü
   'menu.nickname': 'Spitzname',
@@ -48,7 +50,7 @@ const de = {
   'home.serverAddress': 'Server-Adresse',
   'home.playFriend': 'Gegen Freund spielen',
   'home.cancelSearch': 'Suche abbrechen …',
-  'home.searching': 'Wir suchen einen Gegner. Du kannst die Seite offen lassen oder später zurückkommen.',
+  'home.searching': 'Wir suchen einen Gegner, der auf {language} spielt. Du kannst die Seite offen lassen oder später zurückkommen.',
   'home.secureTitle': 'Konto sichern',
   'home.secureText': 'Du spielst als Gast. Sichere dein Konto per E-Mail, damit du deinen Fortschritt nicht verlierst.',
   'home.secureButton': 'Per E-Mail sichern',
@@ -178,6 +180,7 @@ const de = {
   'contrib.submitCorrection': 'Korrektur einreichen',
   'contrib.submitQuestion': 'Frage einreichen',
   'contrib.mine': 'Meine Beiträge',
+  'contrib.language': 'Deine Frage wird in Partien auf {language} gestellt. Die Sprache stellst du oben über die Flagge um.',
   'contrib.kind.correction': 'Korrektur',
   'contrib.kind.new': 'Neue Frage',
 
@@ -262,6 +265,7 @@ const de = {
   'join.askNew': 'Bitte {name} um einen neuen Link.',
   'join.notFound': 'Einladung nicht gefunden',
   'join.notFoundText': 'Der Link wurde schon benutzt oder zurückgezogen.',
+  'join.otherLanguage': 'Die Fragen dieser Partie sind auf {language}.',
 } satisfies Record<string, Msg>;
 
 export type Key = keyof typeof de;
@@ -282,6 +286,8 @@ const en: Record<Key, Msg> = {
   'api.network': 'No connection to the server',
   'api.unknown': 'Something went wrong',
   'lang.switch': 'Choose language',
+  'lang.de': 'German',
+  'lang.en': 'English',
 
   'menu.nickname': 'Nickname',
   'menu.saveFailed': 'Saving failed',
@@ -294,7 +300,7 @@ const en: Record<Key, Msg> = {
   'home.serverAddress': 'Server address',
   'home.playFriend': 'Play a friend',
   'home.cancelSearch': 'Cancel search …',
-  'home.searching': "We're looking for an opponent. You can keep this page open or come back later.",
+  'home.searching': "We're looking for an opponent who plays in {language}. You can keep this page open or come back later.",
   'home.secureTitle': 'Secure your account',
   'home.secureText': "You're playing as a guest. Secure your account by email so you don't lose your progress.",
   'home.secureButton': 'Secure by email',
@@ -418,6 +424,7 @@ const en: Record<Key, Msg> = {
   'contrib.submitCorrection': 'Submit correction',
   'contrib.submitQuestion': 'Submit question',
   'contrib.mine': 'My contributions',
+  'contrib.language': 'Your question will be asked in {language} games. Change the language with the flag at the top.',
   'contrib.kind.correction': 'Correction',
   'contrib.kind.new': 'New question',
 
@@ -497,6 +504,7 @@ const en: Record<Key, Msg> = {
   'join.askNew': 'Ask {name} for a new link.',
   'join.notFound': 'Invitation not found',
   'join.notFoundText': 'The link has already been used or was withdrawn.',
+  'join.otherLanguage': 'The questions in this game are in {language}.',
 };
 
 /** Englische Namen der fest eingebauten Kategorien (siehe Migration 0004). */
@@ -566,6 +574,11 @@ export function t(key: Key, params: Params = {}): string {
   const msg = DICTS[i18n.lang][key] ?? de[key];
   if (typeof msg === 'function') return msg(params);
   return msg.replace(/\{(\w+)\}/g, (_, k) => (k in params ? String(params[k]) : `{${k}}`));
+}
+
+/** Name einer Sprache in der aktuellen Oberflächensprache (z. B. „Englisch“). */
+export function languageName(code: string): string {
+  return code === 'de' || code === 'en' ? t(`lang.${code}`) : code.toUpperCase();
 }
 
 /** Anzeigename einer Kategorie in der aktuellen Sprache; unbekannte Kategorien behalten den Servernamen. */

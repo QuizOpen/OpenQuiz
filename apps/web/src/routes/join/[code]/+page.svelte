@@ -4,10 +4,11 @@
   import { onMount } from 'svelte';
   import { api } from '$lib/api';
   import { session } from '$lib/session.svelte';
-  import { t } from '$lib/i18n.svelte';
+  import { i18n, languageName, t } from '$lib/i18n.svelte';
 
   let creator = $state<string | null>(null);
   let expired = $state(false);
+  let language = $state<string | null>(null);
   let error = $state('');
   let loading = $state(true);
   let joining = $state(false);
@@ -19,6 +20,7 @@
       const info = await api('GET', `/invites/${code}`);
       creator = info.creator.nickname;
       expired = info.expired;
+      language = info.language ?? null;
     } catch (e) {
       error = e instanceof Error ? e.message : t('common.error');
     }
@@ -46,6 +48,7 @@
   {:else if creator && !expired}
     <h1>{t('join.challenge', { name: creator })}</h1>
     <p class="muted">{t('join.rules')}</p>
+    {#if language && language !== i18n.lang}<p class="badge">{t('join.otherLanguage', { language: languageName(language) })}</p>{/if}
     <button onclick={join} disabled={joining}>{joining ? t('join.wait') : t('join.accept')}</button>
   {:else if expired}
     <h1>{t('join.expired')}</h1>

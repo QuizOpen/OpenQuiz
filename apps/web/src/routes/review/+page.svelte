@@ -9,6 +9,7 @@
     kind: 'new_question' | 'correction';
     questionId: string;
     categoryId: string;
+    language: string;
     author: { nickname: string };
     proposed: QuestionContent;
     current: QuestionContent | null;
@@ -16,6 +17,7 @@
   interface Reported {
     questionId: string;
     categoryId: string;
+    language: string;
     content: QuestionContent;
     locked: boolean;
     reports: { reason: string; count: number }[];
@@ -85,7 +87,7 @@
       <h2>{t('review.contributions', { n: items.length })}</h2>
       {#each items as it (it.id)}
         <div class="card stack">
-          <div class="muted">{t('review.by', { kind: it.kind === 'correction' ? t('contrib.kind.correction') : t('contrib.kind.new'), name: it.author.nickname })} · {categoryName(it.categoryId)}</div>
+          <div class="muted">{t('review.by', { kind: it.kind === 'correction' ? t('contrib.kind.correction') : t('contrib.kind.new'), name: it.author.nickname })} · {categoryName(it.categoryId)} · {it.language.toUpperCase()}</div>
           {#if it.current}
             <div class="cols">
               <div><h3>{t('review.before')}</h3>{@render content(it.current)}</div>
@@ -111,7 +113,7 @@
         <div class="card stack">
           <div class="row between wrap">
             <span class={q.locked ? 'tag locked' : 'tag'}>{q.locked ? t('review.locked') : t('review.stillInGame')}</span>
-            <span class="muted">{categoryName(q.categoryId)} · {t('review.reports', { n: q.reportCount })} · {t('review.weight', { n: q.weight })}</span>
+            <span class="muted">{categoryName(q.categoryId)} · {q.language.toUpperCase()} · {t('review.reports', { n: q.reportCount })} · {t('review.weight', { n: q.weight })}</span>
           </div>
           <div class="muted">{q.reports.map((r) => `${reportReason(r.reason)} ×${r.count}`).join(', ')}</div>
           {@render content(q.content)}

@@ -91,6 +91,17 @@ describe('Einreichen', () => {
     expect(mine).toEqual([expect.objectContaining({ id: contributionId, kind: 'new_question', status: 'pending' })]);
   });
 
+  it('speichert die Sprache der Frage', async () => {
+    const author = await makeUser(deps.db, 'author');
+    const de = await submitQuestion(deps, author, 'sport', good(1));
+    const en = await submitQuestion(deps, author, 'sport', good(2), 'en');
+    const lang = async (id: string) =>
+      (await deps.db.query('SELECT language FROM questions WHERE id = $1', [id])).rows[0]!.language;
+    expect(await lang(de.questionId)).toBe('de');
+    expect(await lang(en.questionId)).toBe('en');
+    await expectQErr(submitQuestion(deps, author, 'sport', good(3), 'xx'), 'invalid_input');
+  });
+
   it('prüft den Inhalt', async () => {
     const author = await makeUser(deps.db, 'author');
     const bad = [

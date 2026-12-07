@@ -53,6 +53,7 @@ const EN: Record<string, string> = {
   'Schlüssel für Web-Push fehlen': 'Web push keys are missing',
   'Unbekannte Kategorie': 'Unknown category',
   'Unbekannter Kanal': 'Unknown channel',
+  'Unbekannte Sprache': 'Unknown language',
   'Unbekannter Status': 'Unknown status',
   'Ungültige Schwierigkeit': 'Invalid difficulty',
   'Ungültiger Meldegrund': 'Invalid report reason',

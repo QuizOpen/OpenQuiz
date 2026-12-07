@@ -1,5 +1,5 @@
 import type { Queryable } from '../db/types';
-import { assertBelowGameLimit, cfg, isBlocked, loadGame, nowOf, notify, startGame } from './service';
+import { assertBelowGameLimit, gameLanguage, isBlocked, loadGame, nowOf, notify, startGame } from './service';
 import { GameError, type GameDeps } from './types';
 
 /** Erlaubter Elo-Abstand: startet eng und wird mit der Wartezeit des Wartenden weiter. */
@@ -13,8 +13,9 @@ export type MatchResult = { matched: true; gameId: string } | { matched: false }
  * Sucht einen Zufallsgegner. Findet sich keiner, wartet der Spieler in der Schlange und
  * fragt mit `pollMatch` nach. Wer zuerst wartete, beginnt die Partie.
  */
-export async function findRandomOpponent(deps: GameDeps, accountId: string): Promise<MatchResult> {
+export async function findRandomOpponent(deps: GameDeps, accountId: string, requestedLanguage?: string | null): Promise<MatchResult> {
   const now = nowOf(deps);
+  const language = gameLanguage(deps, requestedLanguage);
   const outcome = await deps.db.transaction(async (tx): Promise<{ result: MatchResult; notifyId?: string }> => {
     const me = await tx.query<{ elo: number }>('SELECT elo FROM accounts WHERE id = $1 AND deleted_at IS NULL FOR UPDATE', [accountId]);
     if (!me.rows[0]) throw new GameError('forbidden', 'Konto nicht gefunden');
@@ -37,13 +38,13 @@ export async function findRandomOpponent(deps: GameDeps, accountId: string): Pro
 
     const candidates = await tx.query<{ account_id: string; elo: number; joined_at: Date }>(
       `SELECT q.account_id, q.elo, q.joined_at FROM matchmaking_queue q
-        WHERE q.game_id IS NULL AND q.account_id <> $1
+        WHERE q.game_id IS NULL AND q.account_id <> $1 AND q.language = $3
           AND NOT EXISTS (SELECT 1 FROM games g WHERE g.status = 'active'
                             AND ((g.player0_id = $1 AND g.player1_id = q.account_id)
                               OR (g.player1_id = $1 AND g.player0_id = q.account_id)))
         ORDER BY abs(q.elo - $2), q.joined_at
         LIMIT 20 FOR UPDATE OF q SKIP LOCKED`,
-      [accountId, myElo],
+      [accountId, myElo, language],
     );
     for (const c of candidates.rows) {
       const waited = now.getTime() - new Date(c.joined_at).getTime();
@@ -54,15 +55,16 @@ export async function findRandomOpponent(deps: GameDeps, accountId: string): Pro
       } catch {
         continue;
       }
-      const gameId = await createRandomGame(deps, tx, c.account_id, accountId, now);
+      const gameId = await createRandomGame(deps, tx, c.account_id, accountId, language, now);
       await tx.query('UPDATE matchmaking_queue SET game_id = $2 WHERE account_id = $1', [c.account_id, gameId]);
       return { result: { matched: true, gameId }, notifyId: c.account_id };
     }
 
-    await tx.query('INSERT INTO matchmaking_queue (account_id, elo, joined_at) VALUES ($1, $2, $3)', [
+    await tx.query('INSERT INTO matchmaking_queue (account_id, elo, joined_at, language) VALUES ($1, $2, $3, $4)', [
       accountId,
       myElo,
       now,
+      language,
     ]);
     return { result: { matched: false } };
   });
@@ -77,12 +79,13 @@ async function createRandomGame(
   tx: Queryable,
   player0: string,
   player1: string,
+  language: string,
   now: Date,
 ): Promise<string> {
   const { rows } = await tx.query<{ id: string }>(
     `INSERT INTO games (mode, status, player0_id, language, last_activity_at, created_at)
      VALUES ('random', 'waiting', $1, $2, $3, $3) RETURNING id`,
-    [player0, cfg(deps).language, now],
+    [player0, language, now],
   );
   const game = await loadGame(tx, rows[0]!.id, true);
   await startGame(deps, tx, game, player0, player1, now);

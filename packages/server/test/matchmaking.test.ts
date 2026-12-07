@@ -210,3 +210,23 @@ describe('Elo nach Zufallspartien', () => {
     expect(await elo(b)).toBe(1000);
   });
 });
+
+describe('Gegnersuche nach Sprache', () => {
+  it('paart nur Spieler derselben Sprache', async () => {
+    await seedQuestions(deps.db, 8, ['geografie', 'sport', 'musik'], 'en');
+    const de = await makeAccount(deps.db);
+    const en1 = await makeAccount(deps.db);
+    const en2 = await makeAccount(deps.db);
+
+    expect(await findRandomOpponent(deps, de, 'de')).toEqual({ matched: false });
+    expect(await findRandomOpponent(deps, en1, 'en')).toEqual({ matched: false });
+    const m = await findRandomOpponent(deps, en2, 'en');
+    expect(m.matched).toBe(true);
+    const gameId = (m as { gameId: string }).gameId;
+    expect((await pollMatch(deps, en1)).matched).toBe(true);
+    expect(await pollMatch(deps, de)).toEqual({ matched: false, waiting: true });
+
+    const { rows } = await deps.db.query('SELECT language, player0_id, player1_id FROM games WHERE id = $1', [gameId]);
+    expect(rows[0]).toMatchObject({ language: 'en', player0_id: en1, player1_id: en2 });
+  });
+});

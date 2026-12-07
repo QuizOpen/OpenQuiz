@@ -212,7 +212,7 @@ describe('Freundespartie über die API', () => {
 
     // Einladungsvorschau braucht kein Konto und verrät keine IDs.
     const preview = await call('GET', `/api/invites/${inviteCode}`);
-    expect(preview.body).toEqual({ creator: { nickname: 'Alice', avatar: null }, expired: false });
+    expect(preview.body).toEqual({ creator: { nickname: 'Alice', avatar: null }, expired: false, language: 'de' });
 
     expect((await call('POST', `/api/invites/${inviteCode}/join`)).status).toBe(401);
     expect((await call('POST', `/api/invites/${inviteCode}/join`, { token: alice.token })).body.error.code).toBe('self_join');

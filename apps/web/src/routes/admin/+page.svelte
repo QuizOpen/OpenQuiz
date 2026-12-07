@@ -5,7 +5,7 @@
   import { session } from '$lib/session.svelte';
   import { categoryName, t } from '$lib/i18n.svelte';
 
-  interface AQ { id: string; categoryId: string; status: string; origin: string; content: QuestionContent; reportCount: number }
+  interface AQ { id: string; categoryId: string; language: string; status: string; origin: string; content: QuestionContent; reportCount: number }
   interface AA { id: string; nickname: string; email: string | null; isGuest: boolean; isAdmin: boolean; gamesPlayed: number }
 
   let tab = $state<'questions' | 'accounts'>('questions');
@@ -124,7 +124,7 @@
           <button class="secondary" onclick={() => (editing = null)}>{t('common.cancel')}</button>
         {:else}
           <div class="row between wrap">
-            <span class="muted">{categoryName(q.categoryId, categories.find((c) => c.id === q.categoryId)?.name ?? q.categoryId)} · {q.origin}{q.reportCount ? ` · ${t('admin.reports', { n: q.reportCount })}` : ''}</span>
+            <span class="muted">{categoryName(q.categoryId, categories.find((c) => c.id === q.categoryId)?.name ?? q.categoryId)} · {q.language.toUpperCase()} · {q.origin}{q.reportCount ? ` · ${t('admin.reports', { n: q.reportCount })}` : ''}</span>
             <span class="badge">{statusLabel(q.status)}</span>
           </div>
           <strong>{q.content.text}</strong>

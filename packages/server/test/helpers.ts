@@ -77,7 +77,7 @@ export const CATEGORY_IDS = [
 ];
 
 /** Legt Kategorien und freigegebene Fragen an (je Kategorie `perCategory`). */
-export async function seedQuestions(db: Queryable, perCategory = 8, categories = CATEGORY_IDS): Promise<void> {
+export async function seedQuestions(db: Queryable, perCategory = 8, categories = CATEGORY_IDS, language = 'de'): Promise<void> {
   for (const [i, id] of categories.entries()) {
     await db.query('INSERT INTO categories (id, name, position) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING', [
       id,
@@ -86,13 +86,13 @@ export async function seedQuestions(db: Queryable, perCategory = 8, categories =
     ]);
     for (let n = 0; n < perCategory; n++) {
       const q = await db.query<{ id: string }>(
-        "INSERT INTO questions (category_id, status) VALUES ($1, 'approved') RETURNING id",
-        [id],
+        "INSERT INTO questions (category_id, status, language) VALUES ($1, 'approved', $2) RETURNING id",
+        [id, language],
       );
       await db.query(
         `INSERT INTO question_versions (question_id, version, text, answers, correct_index)
          VALUES ($1, 1, $2, $3, $4)`,
-        [q.rows[0]!.id, `Frage ${id} ${n}?`, ['A', 'B', 'C', 'D'], n % 4],
+        [q.rows[0]!.id, language === 'de' ? `Frage ${id} ${n}?` : `Question ${language} ${id} ${n}?`, ['A', 'B', 'C', 'D'], n % 4],
       );
     }
   }

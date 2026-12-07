@@ -169,7 +169,9 @@ export function createApp(ctx: ApiContext): Hono<Env> {
     return schema.parse(body);
   };
 
-  const msg = (c: Context, message: string) => translateMessage(message, pickLanguage(c.req.header('accept-language')));
+  /** Sprache des Clients (Accept-Language): bestimmt Meldungen sowie Sprache neuer Partien und Fragen. */
+  const lang = (c: Context) => pickLanguage(c.req.header('accept-language'));
+  const msg = (c: Context, message: string) => translateMessage(message, lang(c));
 
   app.onError((err, c) => {
     if (err instanceof ZodError) {
@@ -206,7 +208,7 @@ export function createApp(ctx: ApiContext): Hono<Env> {
       email,
       ip: clientIp(c),
       guestAccountId: current?.isGuest ? current.id : undefined,
-      language: pickLanguage(c.req.header('accept-language')),
+      language: lang(c),
     });
     return c.json({ ok: true });
   });
@@ -308,7 +310,7 @@ export function createApp(ctx: ApiContext): Hono<Env> {
 
   app.get('/api/invites/:code', async (c) => {
     const info = await getInvite(ctx.games, c.req.param('code'));
-    return c.json({ creator: { nickname: info.creator.nickname, avatar: info.creator.avatar }, expired: info.expired });
+    return c.json({ creator: { nickname: info.creator.nickname, avatar: info.creator.avatar }, expired: info.expired, language: info.language });
   });
 
   app.post('/api/invites/:code/join', async (c) => {
@@ -320,7 +322,7 @@ export function createApp(ctx: ApiContext): Hono<Env> {
 
   app.get('/api/games', async (c) => c.json({ games: await listGames(ctx.games, requireAccount(c).id) }));
 
-  app.post('/api/games', async (c) => c.json(await createFriendGame(ctx.games, requireAccount(c).id), 201));
+  app.post('/api/games', async (c) => c.json(await createFriendGame(ctx.games, requireAccount(c).id, lang(c)), 201));
 
   const gameId = (c: Context) => z.string().uuid().parse(c.req.param('id'));
 
@@ -357,7 +359,7 @@ export function createApp(ctx: ApiContext): Hono<Env> {
 
   // --- Zufallsgegner ---------------------------------------------------------
 
-  app.post('/api/matchmaking', async (c) => c.json(await findRandomOpponent(ctx.games, requireAccount(c).id)));
+  app.post('/api/matchmaking', async (c) => c.json(await findRandomOpponent(ctx.games, requireAccount(c).id, lang(c))));
   app.get('/api/matchmaking', async (c) => c.json(await pollMatch(ctx.games, requireAccount(c).id)));
   app.delete('/api/matchmaking', async (c) => {
     await leaveQueue(ctx.games, requireAccount(c).id);
@@ -406,7 +408,7 @@ export function createApp(ctx: ApiContext): Hono<Env> {
   app.post('/api/contributions', async (c) => {
     const body = await json(c, questionInput.extend({ categoryId: z.string().max(60) }));
     const { categoryId, ...input } = body;
-    return c.json(await submitQuestion(ctx.questions, requireAccount(c).id, categoryId, input), 201);
+    return c.json(await submitQuestion(ctx.questions, requireAccount(c).id, categoryId, input, lang(c)), 201);
   });
 
   app.post('/api/questions/:id/corrections', async (c) => {

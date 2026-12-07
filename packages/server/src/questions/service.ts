@@ -106,7 +106,10 @@ export async function submitQuestion(
   authorId: string,
   categoryId: string,
   input: QuestionInput,
+  /** Sprache der Frage ('de' oder 'en'); sie wird nur in Partien dieser Sprache gestellt. */
+  language = 'de',
 ): Promise<{ contributionId: string; questionId: string }> {
+  if (language !== 'de' && language !== 'en') throw new QuestionError('invalid_input', 'Unbekannte Sprache');
   await requirePermission(deps, authorId, 'submit_question');
   const content = validateContent(input);
   const now = nowOf(deps);
@@ -114,9 +117,9 @@ export async function submitQuestion(
     if (!(await categoryExists(tx, categoryId))) throw new QuestionError('invalid_input', 'Unbekannte Kategorie');
     await assertPendingLimit(deps, tx, authorId);
     const q = await tx.query<{ id: string }>(
-      `INSERT INTO questions (category_id, status, origin, created_by, created_at)
-       VALUES ($1, 'pending', 'user', $2, $3) RETURNING id`,
-      [categoryId, authorId, now],
+      `INSERT INTO questions (category_id, language, status, origin, created_by, created_at)
+       VALUES ($1, $4, 'pending', 'user', $2, $3) RETURNING id`,
+      [categoryId, authorId, now, language],
     );
     const questionId = q.rows[0]!.id;
     await insertVersion(tx, questionId, 1, content, authorId, now);
@@ -199,7 +202,7 @@ export async function listMyContributions(deps: QuestionDeps, accountId: string)
 export async function getReviewQueue(deps: QuestionDeps, reviewerId: string): Promise<ReviewQueue> {
   await requirePermission(deps, reviewerId, 'review_submission');
   const { rows } = await deps.db.query<Record<string, any>>(
-    `SELECT c.id, c.kind, c.question_id, c.version, c.created_at, q.category_id, q.current_version,
+    `SELECT c.id, c.kind, c.question_id, c.version, c.created_at, q.category_id, q.language, q.current_version,
             a.id AS author_id, a.nickname
        FROM contributions c
        JOIN questions q ON q.id = c.question_id
@@ -215,6 +218,7 @@ export async function getReviewQueue(deps: QuestionDeps, reviewerId: string): Pr
       kind: r.kind,
       questionId: r.question_id,
       categoryId: r.category_id,
+      language: r.language,
       author: { id: r.author_id, nickname: r.nickname },
       createdAt: new Date(r.created_at),
       proposed: await loadVersion(deps.db, r.question_id, r.version),
@@ -224,7 +228,7 @@ export async function getReviewQueue(deps: QuestionDeps, reviewerId: string): Pr
 
   // Gesperrte Fragen und Fragen mit offenen Meldungen unterhalb der Sperrschwelle.
   const reported = await deps.db.query<Record<string, any>>(
-    `SELECT q.id, q.category_id, q.current_version, q.reports_reset_at, q.status
+    `SELECT q.id, q.category_id, q.language, q.current_version, q.reports_reset_at, q.status
        FROM questions q
       WHERE q.status = 'locked'
          OR (q.status = 'approved' AND EXISTS (
@@ -240,6 +244,7 @@ export async function getReviewQueue(deps: QuestionDeps, reviewerId: string): Pr
     reportedQuestions.push({
       questionId: q.id,
       categoryId: q.category_id,
+      language: q.language,
       content: await loadVersion(deps.db, q.id, q.current_version),
       locked: q.status === 'locked',
       reports: [...counts.entries()].map(([reason, count]) => ({ reason, count })),
@@ -398,7 +403,7 @@ export async function adminListQuestions(
   const limit = Math.min(Math.max(filter.limit ?? 50, 1), 200);
   const offset = Math.max(filter.offset ?? 0, 0);
   const { rows } = await deps.db.query<Record<string, any>>(
-    `SELECT q.id, q.category_id, q.status, q.origin, q.created_at, v.text, v.answers, v.correct_index, v.difficulty, v.source,
+    `SELECT q.id, q.category_id, q.language, q.status, q.origin, q.created_at, v.text, v.answers, v.correct_index, v.difficulty, v.source,
             (SELECT count(*)::int FROM question_reports r WHERE r.question_id = q.id) AS report_count
        ${from} ORDER BY q.created_at DESC, q.id LIMIT ${limit} OFFSET ${offset}`,
     params,
@@ -408,6 +413,7 @@ export async function adminListQuestions(
     questions: rows.map((r) => ({
       id: r.id,
       categoryId: r.category_id,
+      language: r.language,
       status: r.status,
       origin: r.origin,
       content: mapContent(r),

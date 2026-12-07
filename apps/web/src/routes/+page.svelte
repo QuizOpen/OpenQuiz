@@ -5,7 +5,7 @@
   import { session } from '$lib/session.svelte';
   import NotifyButton from '$lib/NotifyButton.svelte';
   import RankCard from '$lib/RankCard.svelte';
-  import { t } from '$lib/i18n.svelte';
+  import { i18n, languageName, t } from '$lib/i18n.svelte';
 
   let games = $state<GameSummary[]>([]);
   let loading = $state(true);
@@ -131,7 +131,7 @@
           <button class="secondary" onclick={findRandom}>{t('common.randomOpponent')}</button>
         {/if}
       </div>
-      {#if searching}<p class="muted">{t('home.searching')}</p>{/if}
+      {#if searching}<p class="muted">{t('home.searching', { language: languageName(i18n.lang) })}</p>{/if}
       {#if error}<p class="error">{error}</p>{/if}
     </div>
 
