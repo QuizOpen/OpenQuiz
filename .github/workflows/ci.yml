@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Von Hand starten (Actions → CI → Run workflow), etwa wenn GitHub einen Push nicht ausgelöst hat.
+  workflow_dispatch:
 
 jobs:
   test:
@@ -43,7 +45,7 @@ jobs:
       contents: read
       packages: write
     env:
-      PUBLISH: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+      PUBLISH: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
     steps:
       - uses: actions/checkout@v7
       - uses: docker/setup-buildx-action@v4
