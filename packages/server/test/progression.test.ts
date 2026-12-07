@@ -187,6 +187,24 @@ describe('Ranglisten', () => {
     expect(secured.entries[0]!.rank).toBe(1);
   });
 
+  it('nennt Gesamtzahl und die Nachbarn des Spielers, auch außerhalb der Top-Liste', async () => {
+    const ids: string[] = [];
+    for (let i = 0; i < 12; i++) ids.push(await player(`Spieler${i}`, { elo: 2000 - i * 10 }));
+    const mid = await getLeaderboard(deps.db, 'elo', { viewerId: ids[6], limit: 3 });
+    expect(mid.total).toBe(12);
+    expect(mid.me?.rank).toBe(7);
+    expect(mid.around.map((e) => e.nickname)).toEqual(["Spieler4", "Spieler5", "Spieler6", "Spieler7", "Spieler8"]);
+    expect(mid.entries.map((e) => e.nickname)).toEqual(['Spieler0', 'Spieler1', 'Spieler2']);
+    const top = await getLeaderboard(deps.db, 'elo', { viewerId: ids[0] });
+    expect(top.around.map((e) => e.nickname)).toEqual(['Spieler0', 'Spieler1', 'Spieler2']);
+    const last = await getLeaderboard(deps.db, 'elo', { viewerId: ids[11] });
+    expect(last.around.map((e) => e.rank)).toEqual([10, 11, 12]);
+    const outsider = await getLeaderboard(deps.db, 'elo', { viewerId: await player('Neuling', { games: 2 }), limit: 1 });
+    expect(outsider.me).toBeNull();
+    expect(outsider.around).toEqual([]);
+    expect(outsider.total).toBe(12);
+  });
+
   it('ordnet die Gesamtliste nach Elo', async () => {
     await player('Stark', { elo: 1300 });
     await player('Mittel', { elo: 1100 });

@@ -18,6 +18,10 @@ export interface Leaderboard {
   entries: LeaderboardEntry[];
   /** Platz des Betrachters, auch wenn er nicht unter den Top-Einträgen ist. */
   me: LeaderboardEntry | null;
+  /** Anzahl aller Plätze in dieser Liste. */
+  total: number;
+  /** Bis zu zwei Plätze über und unter dem Betrachter (inklusive ihm selbst), sonst leer. */
+  around: LeaderboardEntry[];
   /** Anfang des Zeitraums (nur Wochenliste). */
   since: Date | null;
   minGames: number;
@@ -62,8 +66,16 @@ export async function getLeaderboard(
 
   const { rows } = await db.query<Record<string, any>>(
     `WITH scores AS (${base[kind]}),
-          ranked AS (SELECT scores.*, rank() OVER (ORDER BY value DESC)::int AS rank FROM scores)
-     SELECT * FROM ranked WHERE rank <= $4 OR id = $5::uuid ORDER BY rank, created_at, id`,
+          ranked AS (
+            SELECT scores.*, rank() OVER (ORDER BY value DESC)::int AS rank,
+                   row_number() OVER (ORDER BY value DESC, created_at, id)::int AS pos,
+                   count(*) OVER ()::int AS total
+              FROM scores),
+          me AS (SELECT pos FROM ranked WHERE id = $5::uuid)
+     SELECT ranked.*, (ranked.pos BETWEEN me.pos - 2 AND me.pos + 2) AS near
+       FROM ranked LEFT JOIN me ON true
+      WHERE ranked.rank <= $4 OR ranked.pos BETWEEN me.pos - 2 AND me.pos + 2
+      ORDER BY ranked.pos`,
     [since, LEADERBOARD_MIN_GAMES, opts.securedOnly ?? false, limit, opts.viewerId ?? null],
   );
 
@@ -82,7 +94,14 @@ export async function getLeaderboard(
     kind,
     entries: all.filter((e) => e.rank <= limit),
     me,
+    total: rows[0]?.total ?? (await countRanked(db, base[kind], since, opts.securedOnly ?? false)),
+    around: me ? rows.filter((r) => r.near).map(map) : [],
     since,
     minGames: LEADERBOARD_MIN_GAMES,
   };
+}
+
+async function countRanked(db: Db, base: string, since: Date | null, securedOnly: boolean): Promise<number> {
+  const { rows } = await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM (${base}) s`, [since, LEADERBOARD_MIN_GAMES, securedOnly]);
+  return rows[0]?.n ?? 0;
 }

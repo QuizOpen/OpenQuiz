@@ -10,7 +10,8 @@
     { kind: 'authors', label: 'Autoren', unit: 'Beiträge' },
   ];
 
-  let kind = $state<Kind>('weekly');
+  const fromUrl = typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('kind');
+  let kind = $state<Kind>(TABS.some((t) => t.kind === fromUrl) ? (fromUrl as Kind) : 'weekly');
   let securedOnly = $state(false);
   let board = $state<Leaderboard | null>(null);
   let error = $state('');

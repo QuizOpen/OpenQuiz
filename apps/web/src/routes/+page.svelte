@@ -4,6 +4,7 @@
   import { ApiError, api, APP_MODE, serverUrl, setServerUrl, type GameSummary } from '$lib/api';
   import { session } from '$lib/session.svelte';
   import NotifyButton from '$lib/NotifyButton.svelte';
+  import RankCard from '$lib/RankCard.svelte';
 
   let games = $state<GameSummary[]>([]);
   let loading = $state(true);
@@ -177,12 +178,14 @@
       <p class="muted">Noch keine Partien. Starte eine gegen einen Freund oder einen Zufallsgegner.</p>
     {/if}
 
-    <div class="card row wrap">
-      <a class="button secondary" href="/leaderboard">Ranglisten</a>
-      <a class="button secondary" href="/contribute">Fragen beisteuern</a>
-      {#if session.role === 'reviewer' || session.role === 'admin'}<a class="button secondary" href="/review">Review</a>{/if}
-      {#if session.role === 'admin'}<a class="button secondary" href="/admin">Administration</a>{/if}
-    </div>
+    <RankCard />
+
+    {#if session.role === 'reviewer' || session.role === 'admin'}
+      <div class="card row wrap">
+        <a class="button secondary" href="/review">Review</a>
+        {#if session.role === 'admin'}<a class="button secondary" href="/admin">Administration</a>{/if}
+      </div>
+    {/if}
 
     <div class="card stack">
       <h2>Profil</h2>
@@ -206,6 +209,8 @@
         <div class="row"><input id="server2" bind:value={serverInput} /><button class="secondary" onclick={saveServer}>Ändern</button></div>
       {/if}
     </div>
+
+    <a class="button secondary" href="/contribute">Fragen beisteuern</a>
   </div>
 {/if}
 

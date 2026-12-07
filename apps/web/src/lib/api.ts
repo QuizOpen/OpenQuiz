@@ -212,6 +212,8 @@ export interface Leaderboard {
   kind: 'weekly' | 'elo' | 'authors';
   entries: LeaderboardEntry[];
   me: LeaderboardEntry | null;
+  total: number;
+  around: LeaderboardEntry[];
   since: string | null;
   minGames: number;
 }
