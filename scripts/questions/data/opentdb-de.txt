@@ -1,0 +1,1144 @@
+2|literatur|e|Wer schrieb das Buch „Der kleine Prinz“?|Antoine de Saint-Exupéry|Miguel de Cervantes;Jane Austen;F. Scott Fitzgerald
+3|literatur|m|Wie heißt der erste Sherlock-Holmes-Roman von Arthur Conan Doyle?|Eine Studie in Scharlachrot|Das Zeichen der Vier;Der Hund von Baskerville;Das Tal der Angst
+7|literatur|e|Wie heißt das U-Boot von Kapitän Nemo in „20.000 Meilen unter dem Meer“?|Nautilus|Neptun;Poseidon;Atlantis
+11|literatur|m|Was für eine Schlange ist Kaa in Rudyard Kiplings „Dschungelbuch“?|Python|Kobra;Anakonda;Viper
+14|literatur|m|In welchem Harry-Potter-Band taucht zum ersten Mal ein Horkrux auf?|Die Kammer des Schreckens|Der Halbblutprinz;Der Feuerkelch;Die Heiligtümer des Todes
+18|literatur|m|Wie heißt der Bruder von Sherlock Holmes?|Mycroft|Sherrinford;Martin;Edward
+20|literatur|m|Welcher dieser Autoren wurde nicht in England geboren?|Arthur Conan Doyle|Graham Greene;H. G. Wells;Arthur C. Clarke
+25|literatur|m|Unter welchem Pseudonym veröffentlichte Stephen King zwischen 1977 und 1984 fünf Romane?|Richard Bachman|J. D. Robb;Mark Twain;Lewis Carroll
+26|literatur|m|Welcher berühmte Roman trägt den Untertitel „Der moderne Prometheus“?|Frankenstein|Dracula;Der seltsame Fall des Dr. Jekyll und Mr. Hyde;Die Legende von Sleepy Hollow
+28|literatur|e|Aus wie vielen Bänden besteht die Harry-Potter-Romanreihe?|7|5;6;8
+29|literatur|m|Wer schrieb den Roman „Von Mäusen und Menschen“?|John Steinbeck|George Orwell;Mark Twain;Harper Lee
+30|literatur|m|Woher stammt der Bär Paddington ursprünglich?|Peru|Indien;Island;Kanada
+32|literatur|e|Wer schrieb die Harry-Potter-Bücher?|J. K. Rowling|J. R. R. Tolkien;Terry Pratchett;Cornelia Funke
+33|literatur|m|Wer schrieb „Eine Geschichte aus zwei Städten“?|Charles Dickens|Charles Darwin;Mark Twain;Roald Dahl
+35|literatur|m|Was ist laut „Per Anhalter durch die Galaxis“ die Antwort auf die Frage nach dem Leben, dem Universum und dem ganzen Rest?|42|Liebe;Schokolade;Der Tod
+37|literatur|m|Wie viele Ringe der Macht erhielten im „Herrn der Ringe“ die Menschen?|Neun|Fünf;Sieben;Drei
+38|literatur|e|Wer schrieb das Märchen „Das kleine Mädchen mit den Schwefelhölzern“?|Hans Christian Andersen|Charles Dickens;Brüder Grimm;Oscar Wilde
+39|literatur|m|Welcher dieser Romane stammt nicht von Fjodor Dostojewski?|Anna Karenina|Aufzeichnungen aus dem Kellerloch;Schuld und Sühne;Die Brüder Karamasow
+41|literatur|e|Wer schrieb die Fantasy-Reihe „Das Lied von Eis und Feuer“, die Vorlage zu „Game of Thrones“?|George R. R. Martin|George Lucas;Terry Pratchett;J. R. R. Tolkien
+44|literatur|m|Wer tötet im „Hobbit“ den Drachen Smaug?|Bard|Bilbo Beutlin;Gandalf;Thorin Eichenschild
+46|literatur|m|Wie lautet die letzte Botschaft der Delfine in „Per Anhalter durch die Galaxis“?|„Macht’s gut, und danke für den Fisch“|„Die Antwort ist 42“;„Keine Panik“;„Lebt wohl, grausame Welt“
+50|literatur|m|Unter welchem Namen wurde der Schriftsteller Eric Blair bekannt?|George Orwell|Aldous Huxley;Ernest Hemingway;Ray Bradbury
+55|literatur|e|Wie heißt der dreiköpfige Hund in „Harry Potter und der Stein der Weisen“?|Fluffy|Spike;Bello;Rex
+56|literatur|m|Welcher berühmte Autor von Spionageromanen schrieb das Kinderbuch „Tschitti Tschitti Bäng Bäng“?|Ian Fleming|Joseph Conrad;John le Carré;Graham Greene
+58|literatur|m|Aus wie vielen Büchern besteht die Reihe „Die Chroniken von Narnia“?|7|5;6;8
+60|literatur|h|Wie heißt Alices Katze in „Alice im Wunderland“?|Dinah|Oscar;Grinsekatze;Mimi
+62|literatur|h|Wer ist im „Herrn der Ringe“ der Vater des Zwergs Gimli?|Glóin|Thorin Eichenschild;Bombur;Dwalin
+63|literatur|h|Unter welchem Pseudonym schrieb die Romanautorin Mary Ann Evans?|George Eliot|George Orwell;George Sand;George Saunders
+64|literatur|m|Wie heißt die Hauptfigur in J. D. Salingers Roman „Der Fänger im Roggen“?|Holden Caulfield|Jay Gatsby;Fletcher Christian;Randall Flagg
+65|literatur|e|Welcher Roman beginnt mit dem Satz „Nennt mich Ismael“?|Moby Dick|Die Schatzinsel;Robinson Crusoe;Sturmhöhe
+71|literatur|m|Welches historische Geschehen inspirierte George Orwells „Farm der Tiere“?|Die Russische Revolution und der Stalinismus|Der Aufstieg des Faschismus in Italien;Die Französische Revolution;Die Weltwirtschaftskrise in den USA
+73|literatur|m|Wer schrieb den Roman „Herr der Fliegen“ (1954)?|William Golding|Stephen King;F. Scott Fitzgerald;Aldous Huxley
+75|literatur|m|Was muss man bei Harry Potter tun, um in den Gemeinschaftsraum von Ravenclaw zu gelangen?|Ein Rätsel lösen|Ein Passwort sagen;Mit dem Zauberstab auf Fässer klopfen;In bestimmter Reihenfolge anklopfen
+76|kunst|m|Wie heißt das vierte Buch Mose im Alten Testament?|Numeri|Genesis;Exodus;Levitikus
+77|literatur|m|Welcher Dichter schrieb „Die Ballade vom Zuchthaus zu Reading“ während seiner Haft wegen Homosexualität?|Oscar Wilde|Lord Byron;William Blake;Wilfred Owen
+78|literatur|m|Wer schrieb die Buchreihe „Percy Jackson“?|Rick Riordan|J. K. Rowling;Cornelia Funke;Roald Dahl
+80|film|e|Auf welchen Film bezieht sich der Satz „Die erste Regel lautet: Ihr verliert kein Wort darüber“?|Fight Club|Die Insel;Matrix;American Pie
+82|film|m|In welchem Film tauschen Eddie Murphy und Dan Aykroyd ihre Rollen im Leben?|Die Glücksritter|Ghostbusters;Der Prinz aus Zamunda;Blues Brothers
+84|film|m|In welchem Zeichentrickfilm kommt ein riesiger, hasenähnlicher Waldgeist vor, der Bäume wachsen lassen kann?|Mein Nachbar Totoro|Chihiros Reise ins Zauberland;Die Hüter des Lichts;Alice im Wunderland
+90|film|e|Welchen Superhelden spielten Michael Keaton, Val Kilmer, George Clooney und Christian Bale?|Batman|Superman;Iron Man;Spider-Man
+93|film|m|Welche Modellbezeichnung trägt der von Arnold Schwarzenegger gespielte Terminator im ersten Film (1984)?|T-800|T-1000;T-888;T-X
+94|film|e|In welchem Film mit Bruce Willis fällt der Satz „Ich sehe tote Menschen“?|The Sixth Sense|Das fünfte Element;Stirb langsam;Armageddon
+97|film|e|Welcher Schauspieler spielte in „Top Gun“, „Jerry Maguire“ und „Geboren am 4. Juli“?|Tom Cruise|John Travolta;George Clooney;Brad Pitt
+99|film|m|Wer schrieb und inszenierte den Film „Platoon“ (1986)?|Oliver Stone|Francis Ford Coppola;Stanley Kubrick;Michael Cimino
+101|film|e|Wer spielt Obi-Wan Kenobi in den Star-Wars-Episoden I bis III?|Ewan McGregor|Alec Guinness;Hayden Christensen;Liam Neeson
+102|film|m|Welcher dieser Filme basiert nicht auf einem Buch?|Citizen Kane|Der Pate;Forrest Gump;Jurassic Park
+106|film|m|Welcher Film gilt bei Kritikern häufig als bester Film aller Zeiten?|Citizen Kane|Avatar;Der Pate – Teil II;The Room
+108|film|m|Wer führte Regie bei „Pans Labyrinth“?|Guillermo del Toro|Alfonso Cuarón;Alejandro González Iñárritu;Pedro Almodóvar
+110|film|e|Wer drehte die Filme „Pulp Fiction“, „Reservoir Dogs“ und „Django Unchained“?|Quentin Tarantino|Martin Scorsese;Steven Spielberg;James Cameron
+111|film|m|Welcher dieser Schauspieler spielte nur in einem einzigen Film von Quentin Tarantino mit?|John Travolta|Christoph Waltz;Harvey Keitel;Samuel L. Jackson
+113|film|m|Wer komponierte die Musik zum ersten „Blade Runner“?|Vangelis|Hans Zimmer;Jean-Michel Jarre;Enya
+115|film|h|Wofür steht „TIE“ beim TIE-Jäger aus „Star Wars“?|Twin Ion Engine|Twin Iron Engine;Twin Interceptor Engine;Turbo Impulse Engine
+120|film|e|Wer spielt Bruce Wayne in „The Dark Knight“ (2008)?|Christian Bale|Michael Caine;Ben Affleck;Heath Ledger
+122|film|e|Welcher dieser Schauspieler hat nie Spider-Man im Kino gespielt?|Michael Cera|Tobey Maguire;Andrew Garfield;Tom Holland
+123|film|m|Wie schnell muss der Bus im Film „Speed“ (1994) mindestens fahren, damit die Bombe nicht explodiert?|50 Meilen pro Stunde|40 Meilen pro Stunde;60 Meilen pro Stunde;70 Meilen pro Stunde
+126|film|e|Wer spielte Han Solo in den Star-Wars-Hauptfilmen?|Harrison Ford|Mark Hamill;Peter Cushing;Alec Guinness
+131|film|m|Wer führte Regie bei „The Revenant“ (2015)?|Alejandro G. Iñárritu|Christopher Nolan;David Fincher;Wes Anderson
+132|film|m|Welche Filmfigur steht im Mittelpunkt von „Der Unerbittliche“, „Dirty Harry kommt zurück“ und „Das Todesspiel“?|Dirty Harry|Indiana Jones;James Bond;Rambo
+143|film|e|In welchem Film sagt Humphrey Bogart „Ich schau dir in die Augen, Kleines“?|Casablanca|Die Spur des Falken;Der Schatz der Sierra Madre;Citizen Kane
+152|film|e|In welchem Jahr kam James Camerons „Titanic“ in die Kinos?|1997|1995;1998;1999
+153|film|m|Wie heißt die Insel, auf der der „Jurassic Park“ gebaut wurde?|Isla Nublar|Isla Sorna;Isla Muerta;Isla Pena
+154|film|m|Warum kehrt John Wick im ersten Film aus dem Ruhestand zurück?|Sein Hund wird getötet und sein Auto gestohlen|Er wird ausgeraubt;Er braucht Geld;Seine Frau wird entführt
+155|film|m|Bei welchem dieser Filme führte Quentin Tarantino nicht Regie?|From Dusk Till Dawn|Jackie Brown;Pulp Fiction;Reservoir Dogs
+158|film|m|Welcher dieser Schauspieler spielt nicht in „Der Soldat James Ryan“ (1998) mit?|Ralph Fiennes|Tom Hanks;Vin Diesel;Matt Damon
+159|film|e|In welchem Film verkleidet sich Robin Williams als Haushälterin?|Mrs. Doubtfire|Jumanji;Zeit des Erwachens;Hook
+160|film|m|An welches Datum erinnert der maskierte „V“ im Film „V wie Vendetta“?|5. November|4. November;6. November;5. September
+161|film|e|Auf welcher Kultur basiert der Disney-Film „Vaiana“ (2016)?|Polynesische Kultur|Indianische Kultur;Japanische Kultur;Nordische Kultur
+162|film|m|Wer führte Regie bei „Das Schweigen der Lämmer“ (1991)?|Jonathan Demme|Stanley Kubrick;Frank Darabont;David Fincher
+166|film|m|Velma Kelly und Roxie Hart sind die Hauptfiguren welches Oscar-prämierten Films?|Chicago|Dreamgirls;Cabaret;All That Jazz
+170|film|e|Wer spielt Ethan Hunt in der „Mission: Impossible“-Filmreihe?|Tom Cruise|Johnny Depp;Matt Damon;Pierce Brosnan
+172|film|m|Welchen Film löste „Avatar“ als erfolgreichsten Film aller Zeiten ab?|Titanic|Krieg der Sterne;Vom Winde verweht;Der weiße Hai
+173|film|m|Wer sang den Titelsong des James-Bond-Films „Goldfinger“?|Shirley Bassey|Tom Jones;Nancy Sinatra;Sheena Easton
+179|film|m|Wie lautet in „Das Leben des Brian“ die korrekte lateinische Form von „Romanes eunt domus“?|Romani ite domum|Romanes ite domus;Romani eunt domum;Romanus ite domo
+181|film|m|Welcher Film von Stanley Kubrick basiert auf einem Roman von Stephen King?|Shining|2001: Odyssee im Weltraum;Dr. Seltsam;Eyes Wide Shut
+182|film|e|Wer spielte Batman in Tim Burtons Film „Batman“ (1989)?|Michael Keaton|George Clooney;Val Kilmer;Adam West
+190|film|m|Wer spielte den US-Marshal Samuel Gerard in „Auf der Flucht“ (1993)?|Tommy Lee Jones|Harrison Ford;Harvey Keitel;Gene Hackman
+191|film|e|Wer spielt die Titelrolle in „Edward mit den Scherenhänden“ (1990)?|Johnny Depp|Clint Eastwood;Leonardo DiCaprio;Ben Stiller
+192|film|e|Wie heißt die Hauptfigur in „Zurück in die Zukunft“ (1985)?|Marty McFly|Doc Brown;Biff Tannen;George McFly
+194|film|m|Wie lautet Darth Vaders berühmte Enthüllung gegenüber Luke im Original korrekt?|„Nein. Ich bin dein Vater.“|„Luke, ich bin dein Vater.“;„Du irrst dich. Ich bin dein Vater.“;„Die Wahrheit ist: Ich bin dein Vater.“
+196|film|e|Wer spielte die Hauptrolle in „Der Mann mit der Todeskralle“ (1973)?|Bruce Lee|Jackie Chan;Jet Li;Chow Yun-Fat
+202|film|e|Wie hieß der erste James-Bond-Kinofilm aus dem Jahr 1962?|James Bond jagt Dr. No|Liebesgrüße aus Moskau;Goldfinger;Feuerball
+203|film|m|Wer spielte Willy Wonka in „Charlie und die Schokoladenfabrik“ von 1971?|Gene Wilder|Johnny Depp;Peter Ostrum;Dick Van Dyke
+206|film|e|Mit welcher Filmreihe wurde Daniel Radcliffe weltberühmt?|Harry Potter|Spy Kids;Fluch der Karibik;Die Tribute von Panem
+210|film|e|Wie heißt der orange-weiße Kugelroboter in „Star Wars: Das Erwachen der Macht“?|BB-8|BB-3;R2-D2;C-3PO
+214|film|m|Welche Schauspielerin tanzt in „Pulp Fiction“ mit John Travolta Twist?|Uma Thurman|Pam Grier;Bridget Fonda;Rosanna Arquette
+215|film|m|In welches Datum reisen Marty und Doc Brown in „Zurück in die Zukunft II“?|21. Oktober 2015|28. August 2015;20. Juli 2015;25. Januar 2015
+218|film|m|Welches Land produziert nach Indien jährlich die meisten Spielfilme?|Nigeria|USA;China;Frankreich
+219|film|h|Wer spielte die weibliche Hauptrolle im Film „King Kong“ von 1933?|Fay Wray|Jean Harlow;Vivien Leigh;Mae West
+222|film|m|Wer führte Regie bei „Alien“ (1979)?|Ridley Scott|Christopher Nolan;James Cameron;John Carpenter
+223|film|m|Für welchen Film erhielt Leonardo DiCaprio seinen ersten Oscar als bester Hauptdarsteller?|The Revenant|The Wolf of Wall Street;Shutter Island;Inception
+225|film|m|Welcher ist der älteste abendfüllende Disney-Zeichentrickfilm?|Schneewittchen und die sieben Zwerge|Pinocchio;Dumbo;Fantasia
+226|film|m|Wer ist der Hauptgegenspieler in Christopher Nolans „The Dark Knight Rises“ (2012)?|Bane|Joker;Riddler;Two-Face
+229|film|e|Wie werden die menschenähnlichen Androiden in „Blade Runner“ genannt?|Replikanten|Zylonen;Synthetiker;Cyborgs
+230|film|m|In welchem Film von 1973 spielt Yul Brynner einen Roboter-Cowboy, der außer Kontrolle gerät?|Westworld|Runaway;Android;Der Terminator
+231|film|m|Wie lautet der richtige Name von ALF aus der gleichnamigen Fernsehserie?|Gordon Shumway|Gordon Milipp;Gordon Foster;Gordon Tanner
+233|film|e|In welchem Land wurde Peter Jacksons „Herr der Ringe“-Trilogie gedreht?|Neuseeland|Schottland;Kanada;Island
+235|film|m|Welche Hunderasse hat Marley im Film „Marley & ich“ (2008)?|Labrador Retriever|Golden Retriever;Dalmatiner;Beagle
+240|film|e|Welchen Namen gibt Tom Hanks seinem Volleyball im Film „Cast Away – Verschollen“?|Wilson|Freitag;Jones;Billy
+244|film|m|Welcher dieser Disney-Klassiker kam 1970 heraus?|Aristocats|101 Dalmatiner;Cap und Capper;Arielle, die Meerjungfrau
+246|film|e|Wer führte Regie bei „E.T. – Der Außerirdische“ (1982)?|Steven Spielberg|Stanley Kubrick;James Cameron;Tim Burton
+247|film|m|Wohin bringen die Orks in „Der Herr der Ringe: Die zwei Türme“ die gefangenen Hobbits?|Isengart|Bruchtal;Mordor;Moria
+250|film|m|In welchem afrikanischen Land spielt der Film „Blood Diamond“ (2006) überwiegend?|Sierra Leone|Liberia;Burkina Faso;Zentralafrikanische Republik
+252|film|m|Wer spielte Thanos in „Avengers: Infinity War“ und „Avengers: Endgame“?|Josh Brolin|Tom Hiddleston;Dave Bautista;Mark Ruffalo
+254|film|m|Wann spielt „Rogue One: A Star Wars Story“ innerhalb der Filmreihe?|Zwischen Episode III und IV|Nach Episode VI;Vor Episode I;Zwischen Episode IV und V
+257|film|e|Nach welcher Uhrzeit darf man die Mogwais im Film „Gremlins“ nicht mehr füttern?|Mitternacht|Sonnenuntergang;Mittag;Sonnenaufgang
+258|film|h|Wie heißt Nemos Mutter im Film „Findet Nemo“?|Coral|Sandy;Perla;Shelly
+260|film|m|Welche Geschwindigkeit muss der DeLorean in „Zurück in die Zukunft“ für eine Zeitreise erreichen?|88 Meilen pro Stunde|77 Meilen pro Stunde;100 Meilen pro Stunde;70 Meilen pro Stunde
+262|film|m|Von welcher Droge wird die von Jared Leto gespielte Figur in „Requiem for a Dream“ abhängig?|Heroin|Kokain;Marihuana;LSD
+263|film|m|Welcher Star-Wars-Film kam als erster in die Kinos?|Eine neue Hoffnung (Episode IV)|Die dunkle Bedrohung (Episode I);Das Erwachen der Macht (Episode VII);Die Rache der Sith (Episode III)
+265|film|e|In welchem Film fällt der Satz „Sag Hallo zu meinem kleinen Freund!“?|Scarface|Reservoir Dogs;Heat;GoodFellas
+266|film|e|In welchem Land spielt der Film „28 Days Later“ (2002) hauptsächlich?|Vereinigtes Königreich|Frankreich;Italien;Deutschland
+267|film|m|Welche Stadt greift das Monster im Film „Cloverfield“ an?|New York|Las Vegas;Chicago;Los Angeles
+268|film|e|Für welchen James-Bond-Film schrieb und sang Adele den Titelsong?|Skyfall|Casino Royale;Ein Quantum Trost;Spectre
+274|film|e|Max Schreck spielt in einem berühmten deutschen Stummfilm von 1922 ein Monster. Wie heißt der Film?|Nosferatu|Das Cabinet des Dr. Caligari;Metropolis;Der Golem
+279|film|m|In welchem Film von 1986 ist der Queen-Song „A Kind of Magic“ zu hören?|Highlander|Flash Gordon;Die Reise ins Labyrinth;Howard – Ein tierischer Held
+280|film|m|Welcher dieser Filme kam nicht 1996 in die Kinos?|Gladiator|Independence Day;The Rock;Mission: Impossible
+281|film|m|Welche Figur aus dem Buch fehlt im Film „Der Herr der Ringe: Die Gefährten“?|Tom Bombadil|Streicher;Gerstenmann Butterblume;Celeborn
+284|film|m|Welcher dieser Schauspieler gehörte nicht zu den „Glorreichen Sieben“ (1960)?|Clint Eastwood|Steve McQueen;Charles Bronson;Yul Brynner
+318|musik|m|Auf dem Cover welches Beatles-Albums ist keines der Bandmitglieder zu sehen?|The Beatles („White Album“)|Rubber Soul;Abbey Road;Sgt. Pepper’s Lonely Hearts Club Band
+321|musik|e|In welcher Band war Brian May Gitarrist?|Queen|Pink Floyd;The Rolling Stones;The Doors
+325|musik|e|Welches Mitglied der Foo Fighters war vorher Schlagzeuger bei Nirvana?|Dave Grohl|Taylor Hawkins;Krist Novoselic;Chris Shiflett
+326|musik|m|Welches dieser Alben stammt nicht von Pink Floyd?|Moving Pictures|The Dark Side of the Moon;Wish You Were Here;The Wall
+330|musik|e|Welches dieser Instrumente ist kein Holzblasinstrument?|Posaune|Oboe;Klarinette;Fagott
+336|musik|m|Welcher dieser Songs stammt von Tears for Fears?|Shout|Scream;Yell;Cry
+344|musik|h|„Some people call me the space cowboy“ ist die erste Zeile welches Songs der Steve Miller Band?|The Joker|Fandango;Abracadabra;Fly Like an Eagle
+346|musik|m|„Don’t Fear the …“ – wie heißt der Song von Blue Öyster Cult (1976) vollständig?|Don’t Fear the Reaper|Don’t Fear the Dark;Don’t Fear the Silence;Don’t Fear the Night
+357|musik|e|Welches ist das tiefste Blechblasinstrument im Orchester?|Tuba|Posaune;Horn;Trompete
+368|musik|m|Wer sang „I Took a Pill in Ibiza“?|Mike Posner|Avicii;Robbie Williams;Ed Sheeran
+372|musik|m|Welche Band veröffentlichte 1978 das Album „Parallel Lines“ mit „Heart of Glass“?|Blondie|The Police;The Pretenders;Talking Heads
+385|musik|e|Welche Band hatte 1983 einen Hit mit „Africa“?|Toto|Foreigner;Journey;Chicago
+395|musik|e|Unter welchem Namen wurde der schwedische DJ Tim Bergling („Levels“, „Wake Me Up“) bekannt?|Avicii|deadmau5;Alesso;Skrillex
+403|musik|m|Welcher Schauspieler ist Sänger der Band 30 Seconds to Mars?|Jared Leto|Johnny Depp;Keanu Reeves;Jack Black
+409|musik|m|Welche Band veröffentlichte „Rio“, „Girls on Film“ und „Wild Boys“?|Duran Duran|The Cure;Depeche Mode;Spandau Ballet
+413|musik|m|Wer ist der Sänger der Arctic Monkeys?|Alex Turner|Liam Gallagher;Chris Martin;Brandon Flowers
+415|musik|e|Wie heißt der Barbier in Rossinis Oper „Der Barbier von Sevilla“?|Figaro|Almaviva;Bartolo;Basilio
+423|musik|h|Wessen typische Gitarrentechnik wird „Windmühle“ genannt?|Pete Townshend|Jimmy Page;Eddie Van Halen;Jimi Hendrix
+427|musik|e|Welche dänische Eurodance-Gruppe sang „Barbie Girl“ (1997)?|Aqua|Vengaboys;Eiffel 65;Scooter
+428|musik|e|Von welcher Band stammen die Alben „Back in Black“ und „Highway to Hell“?|AC/DC|Iron Maiden;Black Sabbath;Metallica
+444|musik|e|Aus welchem Land stammt die Band Rammstein?|Deutschland|Österreich;Schweiz;Norwegen
+449|musik|e|In welcher Band war Ozzy Osbourne Sänger?|Black Sabbath|AC/DC;Iron Maiden;Judas Priest
+456|musik|e|Mit welcher Musikrichtung wird der Saxofonist John Coltrane verbunden?|Jazz|Rock ’n’ Roll;Country;Klassik
+457|musik|e|Welcher ehemalige Take-That-Sänger hatte 1997 einen Solohit mit „Angels“?|Robbie Williams|Gary Barlow;Ronan Keating;Justin Timberlake
+460|musik|m|Welcher Song auf Daft Punks Album „Random Access Memories“ entstand mit Pharrell Williams?|Get Lucky|Instant Crush;Lose Yourself to Dance;One More Time
+464|musik|m|Wer schrieb den Song „Nothing Compares 2 U“, mit dem Sinéad O’Connor 1990 einen Welthit hatte?|Prince|Michael Jackson;George Michael;Bono
+467|musik|m|Wer hatte 1974 einen Welthit mit „Kung Fu Fighting“?|Carl Douglas|Bee Gees;Boney M.;Kool & the Gang
+470|musik|e|Wofür steht das „K“ in „K-Pop“?|Koreanisch|Kantonesisch;Kasachisch;Kenianisch
+471|musik|e|Welches ist das meistverkaufte Musikalbum aller Zeiten?|Thriller (Michael Jackson)|Back in Black (AC/DC);Abbey Road (The Beatles);The Dark Side of the Moon (Pink Floyd)
+474|musik|e|In welcher Boygroup sang Justin Timberlake in den 1990er-Jahren?|*NSYNC|Backstreet Boys;Westlife;Take That
+478|musik|e|„Heaven Is a Place on …“ – wie geht der Titel des Hits von Belinda Carlisle weiter?|Earth|Venus;Mars;Paradise
+479|musik|e|Welchen Song sang Elton John 1997 in neuer Fassung zum Tod von Prinzessin Diana?|Candle in the Wind|Your Song;Rocket Man;Sacrifice
+480|musik|e|Welche Band veröffentlichte „Californication“, „Can’t Stop“ und „Under the Bridge“?|Red Hot Chili Peppers|Green Day;Linkin Park;Foo Fighters
+482|musik|m|Wer hatte 1969 einen Hit mit „A Boy Named Sue“?|Johnny Cash|Bob Dylan;Willie Nelson;Elvis Presley
+490|musik|e|In welcher Band spielten Sting, Stewart Copeland und Andy Summers?|The Police|Dire Straits;The Cure;Simple Minds
+492|musik|m|Wie viele Mitglieder hatte die Band Nirvana in ihrer bekanntesten Besetzung?|Drei|Zwei;Vier;Fünf
+496|musik|m|Welcher dieser Songs ist nicht von Tom Jones?|Never Gonna Give You Up|It’s Not Unusual;Sex Bomb;Delilah
+498|musik|e|Zu welcher Instrumentengruppe gehört die Mandoline?|Saiteninstrumente|Blechblasinstrumente;Schlaginstrumente;Holzblasinstrumente
+500|musik|h|Wie hieß das erste Studioalbum von Daft Punk?|Homework|Discovery;Random Access Memories;Human After All
+503|musik|e|Wie viele Saiten hat ein Violoncello?|4|5;6;8
+508|musik|m|Welche Rapgruppe veröffentlichte das Album „Straight Outta Compton“?|N.W.A|Wu-Tang Clan;Run-D.M.C.;Beastie Boys
+509|musik|e|Wie heißt der Hit des finnischen DJs Darude aus dem Jahr 1999?|Sandstorm|Desert Storm;Sirocco;Thunderstorm
+512|musik|m|Welche dieser Zahlen ist kein Albumtitel der Sängerin Adele?|12|19;21;25
+516|musik|e|Welches Instrument spielte Ringo Starr bei den Beatles?|Schlagzeug|Bass;Gitarre;Klavier
+520|musik|e|Auf dem Cover welches Nirvana-Albums schwimmt ein nacktes Baby?|Nevermind|Bleach;In Utero;Unplugged in New York
+524|musik|e|„Knockin’ on … Door“ – an wessen Tür klopft Bob Dylan in seinem Song von 1973?|Heaven’s|Hell’s;Angie’s;Mama’s
+529|musik|e|Wer ist der Sänger der Band Coldplay?|Chris Martin|Chris Isaak;Chris Rea;Chris de Burgh
+530|musik|m|Welcher englische Gitarrist trägt den Spitznamen „Slowhand“?|Eric Clapton|Mark Knopfler;Jeff Beck;Jimmy Page
+534|musik|h|Wie heißt das erste Album von Metallica (1983)?|Kill ’Em All|…And Justice for All;Master of Puppets;Ride the Lightning
+545|musik|m|Wer ist der Frontmann der Metal-Band Megadeth?|Dave Mustaine|Rob Halford;Bruce Dickinson;James Hetfield
+546|musik|e|Aus welchem Land stammt der Song „Gangnam Style“?|Südkorea|Japan;China;Thailand
+549|musik|m|Welcher dieser Songs stammt nicht von Men at Work?|The Safety Dance|Down Under;Who Can It Be Now?;Overkill
+550|musik|m|Eine Violine hat die Saiten G, D, A und …?|E|C;H;F
+556|musik|m|Wer ist der Sänger von Pearl Jam?|Eddie Vedder|Kurt Cobain;Chris Cornell;Layne Staley
+577|musik|m|Welches Instrument spielte Sting bei The Police hauptsächlich?|E-Bass|Schlagzeug;Gitarre;Keyboard
+582|musik|m|Auf welchem Led-Zeppelin-Album ist „Stairway to Heaven“ erschienen?|Led Zeppelin IV|Houses of the Holy;Physical Graffiti;Led Zeppelin III
+588|musik|m|Unter welchem Namen wurde ein Ausschnitt aus Francisco Tárregas Gitarrenstück „Gran Vals“ weltbekannt?|Nokia-Klingelton|Windows-Startmelodie;Motorola-Klingelton;Melodie der Telekom
+589|musik|m|Wen unterbrach Kanye West 2009 bei den MTV Video Music Awards auf der Bühne?|Taylor Swift|Beyoncé;Lady Gaga;Rihanna
+592|musik|m|Welche Band der 1980er-Jahre wird von Sänger und Gitarrist Robert Smith angeführt?|The Cure|The Smiths;Depeche Mode;New Order
+597|musik|m|Wer ist der Sänger von Green Day?|Billie Joe Armstrong|Mark Hoppus;Dexter Holland;Tom DeLonge
+610|musik|e|Welcher Komponist schrieb die „Mondscheinsonate“?|Ludwig van Beethoven|Wolfgang Amadeus Mozart;Johannes Brahms;Frédéric Chopin
+621|kunst|e|Auf welchem Shakespeare-Stück beruht das Musical „West Side Story“?|Romeo und Julia|Hamlet;Macbeth;Othello
+624|kunst|m|Wie viele Theaterstücke werden William Shakespeare üblicherweise zugeschrieben?|Etwa 37|Etwa 18;Etwa 54;Etwa 25
+628|literatur|h|Welche Häftlingsnummer trägt Jean Valjean in „Die Elenden“?|24601|9430;1729;32769
+649|kunst|m|Wer schrieb das Musical „Hamilton“?|Lin-Manuel Miranda|Andrew Lloyd Webber;Stephen Sondheim;Tim Rice
+650|literatur|e|Mit welchen Worten wendet sich Caesar in Shakespeares „Julius Caesar“ sterbend an Brutus?|Et tu, Brute?|Alea iacta est;Veni, vidi, vici;Carpe diem
+653|film|m|Welche Fernsehserie handelt von den älteren Damen Blanche, Rose, Dorothy und Sophia?|Golden Girls|Cheers;Wunderbare Jahre;Unsere kleine Farm
+674|film|m|An welcher Krebsart erkrankt Walter White in „Breaking Bad“?|Lungenkrebs|Prostatakrebs;Hirntumor;Hodenkrebs
+677|film|m|Von welchem Planeten stammt der „Doctor“ aus „Doctor Who“?|Gallifrey|Skaro;Vulkan;Krypton
+684|film|m|Welcher Kontinent liegt in „Game of Thrones“ jenseits der Meerenge von Westeros?|Essos|Sothoryos;Ulthos;Valyria
+705|film|e|In welcher Stadt leben Dagobert Duck und Donald Duck?|Entenhausen|Gänsewitz;Quakenbrück;Erpelstadt
+722|film|m|Wofür steht das „T.“ im Namen von Captain James T. Kirk aus „Raumschiff Enterprise“?|Tiberius|Trevor;Theodor;Tyrone
+731|film|e|Welche Spezies aus „Star Trek“ entwickelt sich durch Assimilation weiter?|Borg|Vulkanier;Klingonen;Romulaner
+734|film|e|Welcher Schauspieler spielt Walter White in der Serie „Breaking Bad“?|Bryan Cranston|Aaron Paul;Bob Odenkirk;Kevin Spacey
+742|film|m|Welche Farbe hat das Blut der Vulkanier in „Star Trek“?|Grün|Blau;Rot;Lila
+753|film|m|Wie werden die Zombies in der Serie „The Walking Dead“ meist genannt?|Walker|Creeper;Crawler;Runner
+760|literatur|m|Auf welcher Romanreihe beruht die Serie „Game of Thrones“?|Das Lied von Eis und Feuer|Das Rad der Zeit;Die Chroniken von Narnia;Die Scheibenwelt
+764|film|m|Wer spielte FBI-Agent Fox Mulder in „Akte X“?|David Duchovny|Gillian Anderson;Robert Patrick;Kiefer Sutherland
+767|film|m|Wie heißt die von Melissa Joan Hart gespielte Teenager-Hexe, die bei ihren Tanten Hilda und Zelda lebt?|Sabrina|Samantha;Phoebe;Bibi
+781|film|h|Wofür steht die Abkürzung TARDIS aus „Doctor Who“?|Time And Relative Dimension In Space|Time And Random Distance In Space;Travel Across Real Dimensions In Space;Time And Rapid Displacement In Space
+787|film|h|Wie lautet in der Serie „M*A*S*H“ der Spitzname von Corporal Walter O’Reilly?|Radar|Hawkeye;Hot Lips;Trapper
+789|wissenschaft|m|Wie viele Zähne hat ein Erwachsener mit Weisheitszähnen normalerweise?|32|36;20;28
+790|wissenschaft|e|Welcher dieser Knochen befindet sich nicht im Bein?|Speiche|Kniescheibe;Schienbein;Wadenbein
+791|wissenschaft|m|Oberarmknochen, Elle und Speiche bilden zusammen welches Gelenk?|Ellenbogengelenk|Kniegelenk;Schultergelenk;Handgelenk
+792|wissenschaft|h|Welches Element wird typischerweise zum Dotieren des Halbleiters Silizium verwendet?|Bor|Sauerstoff;Kohlenstoff;Eisen
+795|wissenschaft|h|Wie viele Hauptsätze der Thermodynamik gibt es (einschließlich des nullten)?|Vier|Drei;Zwei;Fünf
+796|wissenschaft|h|Wie viele Quarkarten (Flavours) kennt das Standardmodell der Teilchenphysik?|6|2;3;4
+797|wissenschaft|e|Für welches Element steht das Symbol Au im Periodensystem?|Gold|Silber;Aluminium;Argon
+798|wissenschaft|m|Die Monde Miranda, Ariel, Umbriel, Titania und Oberon umkreisen welchen Planeten?|Uranus|Jupiter;Saturn;Neptun
+800|wissenschaft|e|Welches Gas macht etwa 78 % der Erdatmosphäre aus?|Stickstoff|Sauerstoff;Argon;Kohlendioxid
+801|wissenschaft|h|Wie viele Lungenlappen hat die rechte Lunge des Menschen?|3|4;2;1
+802|wissenschaft|h|Welches Gesetz verknüpft den elektrischen Fluss durch eine geschlossene Fläche mit der eingeschlossenen Ladung?|Gaußsches Gesetz|Faradaysches Gesetz;Ampèresches Gesetz;Biot-Savart-Gesetz
+804|wissenschaft|h|Welche dieser Verbindungen ist nicht im Magensaft enthalten?|Schwefelsäure|Salzsäure;Kaliumchlorid;Natriumchlorid
+806|wissenschaft|e|Welche SI-Basiseinheit hat die Zeit?|Sekunde|Minute;Stunde;Tag
+807|wissenschaft|h|Wie heißt das supermassereiche Schwarze Loch im Zentrum der Milchstraße?|Sagittarius A*|Messier 87;Alpha Centauri;Cygnus X-1
+808|wissenschaft|e|Wie hieß der erste künstliche Erdsatellit, den die Sowjetunion 1957 startete?|Sputnik 1|Wostok 1;Sojus 1;Mir
+811|wissenschaft|e|Welcher Stoff im Tabak macht vor allem süchtig?|Nikotin|Teer;Koffein;Ephedrin
+812|wissenschaft|m|Ganymed ist der größte Mond welches Planeten?|Jupiter|Uranus;Neptun;Saturn
+813|wissenschaft|h|Wo im Körper liegt die Zirbeldrüse?|Im Gehirn|In der Leiste;Im Brustkorb;Im Hals
+814|wissenschaft|m|Etwa wie viel Prozent der Erdatmosphäre sind Sauerstoff?|21 %|54 %;78 %;7 %
+815|natur|h|Wie heißt die Wissenschaft von den Geweben der Pflanzen und Tiere?|Histologie|Mikrobiologie;Anatomie;Biochemie
+816|wissenschaft|e|Welcher Planet ist der Sonne am nächsten?|Merkur|Venus;Mars;Erde
+817|natur|m|Welches Zellorganell gilt als „Kraftwerk der Zelle“?|Mitochondrium|Zellkern;Chloroplast;Ribosom
+818|wissenschaft|h|Wie lautet die heutige Fachbezeichnung für die „multiple Persönlichkeitsstörung“?|Dissoziative Identitätsstörung|Schizophrenie;Borderline-Störung;Bipolare Störung
+820|wissenschaft|m|Welche funktionelle Gruppe kennzeichnet einen Alkohol?|Hydroxygruppe|Carbonylgruppe;Carboxygruppe;Aminogruppe
+821|wissenschaft|h|Wie heißt die Gashülle um den Kern eines Kometen?|Koma|Korona;Aura;Halo
+822|wissenschaft|e|Welchen Teil des Körpers betrifft Osteoporose?|Knochen|Haut;Gehirn;Herz
+825|wissenschaft|m|Welches chemische Symbol hat Zinn?|Sn|Ti;Zn;Zi
+827|wissenschaft|m|Zu welchem Gelenk gehört der Innenmeniskus?|Knie|Ellenbogen;Sprunggelenk;Schulter
+828|wissenschaft|h|Welcher organische Stoff wurde 1828 von Friedrich Wöhler als erster aus anorganischen Stoffen hergestellt?|Harnstoff|Ethanol;Essigsäure;Glucose
+829|wissenschaft|h|Welche physikalische Einheit ist nach einem italienischen Adligen benannt?|Volt|Pascal;Ohm;Hertz
+832|technik|h|Was beeinflussen Landeklappen und Vorflügel an einem Flugzeug hauptsächlich?|Den Auftrieb|Den Schub;Das Gewicht;Die Seitenneigung
+833|natur|h|Welche dieser Früchte ist botanisch gesehen keine Beere?|Erdbeere|Heidelbeere;Banane;Weintraube
+834|wissenschaft|m|Nach wem ist kein chemisches Element benannt?|Isaac Newton|Albert Einstein;Niels Bohr;Enrico Fermi
+835|wissenschaft|h|Bei welcher Temperatur zeigen Celsius- und Fahrenheit-Skala denselben Wert?|−40 Grad|0 Grad;−32 Grad;100 Grad
+836|wissenschaft|e|Sterne bestehen hauptsächlich aus Wasserstoff und welchem anderen Gas?|Helium|Sauerstoff;Argon;Stickstoff
+837|wissenschaft|m|Welche SI-Basiseinheit hat die Temperatur?|Kelvin|Grad Celsius;Grad Fahrenheit;Joule
+839|wissenschaft|m|Wie lang ist ein Lichtjahr ungefähr?|9,46 Billionen Kilometer|150 Millionen Kilometer;300.000 Kilometer;1 Milliarde Kilometer
+840|natur|h|Welches dieser Tiere gehört zu den Knorpelfischen?|Weißer Hai|Krake;Schwertwal;Wels
+842|wissenschaft|m|Welches Element hat die Ordnungszahl 7?|Stickstoff|Sauerstoff;Kohlenstoff;Neon
+843|wissenschaft|h|Welches dieser Metalle ist bei oder nahe Raumtemperatur nicht flüssig?|Beryllium|Gallium;Caesium;Quecksilber
+844|wissenschaft|e|Welches ist das häufigste Element im Universum?|Wasserstoff|Helium;Sauerstoff;Kohlenstoff
+845|wissenschaft|h|Die Fujita-Skala misst die Stärke welcher Naturereignisse?|Tornados|Hurrikane;Erdbeben;Vulkanausbrüche
+846|wissenschaft|h|In welchem Sternbild liegt das Zentrum der Milchstraße?|Schütze|Skorpion;Schlangenträger;Steinbock
+848|wissenschaft|h|Unter welchem Namen ist Isobutylphenylpropionsäure besser bekannt?|Ibuprofen|Paracetamol;Morphin;Aspirin
+850|wissenschaft|e|Was befindet sich im Zentrum unserer Galaxie?|Ein Schwarzes Loch|Ein Wurmloch;Eine Supernova;Ein Quasar
+851|wissenschaft|e|Welches Element steht an erster Stelle im Periodensystem?|Wasserstoff|Helium;Sauerstoff;Lithium
+852|wissenschaft|e|Welches Element hat das chemische Symbol Fe?|Eisen|Fluor;Silber;Zinn
+853|wissenschaft|e|Trockeneis ist die feste Form welches Stoffes?|Kohlendioxid|Stickstoff;Ammoniak;Sauerstoff
+854|wissenschaft|e|Welches dieser Elemente ist ein Edelgas?|Neon|Kalium;Iod;Kobalt
+855|wissenschaft|m|Wie viele Chromosomen hat eine normale menschliche Körperzelle?|46|23;44;48
+856|wissenschaft|e|Wer formulierte das Gravitationsgesetz?|Isaac Newton|Galileo Galilei;Charles Darwin;Albert Einstein
+859|wissenschaft|e|Etwa wie viel Prozent der Erdoberfläche sind von Wasser bedeckt?|70 %|30 %;50 %;90 %
+860|natur|m|In welchem Jahr wurde das Schaf Dolly als erstes geklontes Säugetier geboren?|1996|2009;1999;1985
+861|wissenschaft|m|Auf welchen Zeitraum bezieht sich der circadiane Rhythmus ungefähr?|24 Stunden|8 Stunden;12 Stunden;7 Tage
+864|wissenschaft|h|Mit welchem Versuch lässt sich die Erdrotation direkt nachweisen?|Foucaultsches Pendel|Sonnenuhr;Michelson-Experiment;Galileis Fallversuch
+865|wissenschaft|h|Welches dieser Elemente gibt es nicht?|Vitrainium|Praseodym;Hassium;Lutetium
+866|wissenschaft|e|Wie heißt der Stern, der dem Himmelsnordpol am nächsten liegt?|Polarstern|Sirius;Wega;Beteigeuze
+867|wissenschaft|m|Welche Summenformel hat Glucose (Traubenzucker)?|C6H12O6|C2H4O2;C12H22O11;CH4
+868|technik|m|Welches Halbleiterbauelement kann Signale verstärken?|Transistor|Diode;Widerstand;Kondensator
+869|wissenschaft|h|Welches Blutgefäß transportiert sauerstoffarmes Blut?|Lungenarterie|Lungenvene;Aorta;Herzkranzarterie
+870|wissenschaft|h|Wie viele Teilchen entsprechen einem Mol?|Etwa 6,022 · 10²³|Etwa 6,022 · 10²²;Etwa 3,14 · 10²³;Etwa 1,602 · 10¹⁹
+872|technik|h|Aus welchem Kunststoff bestehen CDs, Schutzbrillen und Polizeischilde?|Polycarbonat|Nylon;Bakelit;Polyethylen
+873|wissenschaft|e|Wie lautet der gebräuchliche Name von „Diwasserstoffmonoxid“?|Wasser|Methan;Ammoniak;Lachgas
+874|wissenschaft|m|Welches Organ betrifft der Grüne Star (Glaukom)?|Auge|Ohr;Lunge;Haut
+875|wissenschaft|m|Von welchem Planeten sendete die Sonde „Viking 1“ ab 1976 Bilder der Oberfläche?|Mars|Venus;Jupiter;Merkur
+876|wissenschaft|e|Welcher ist der längste Knochen des Menschen?|Oberschenkelknochen|Schienbein;Oberarmknochen;Wadenbein
+877|wissenschaft|m|Welches Mineral hat auf der Mohs-Härteskala den niedrigsten Wert?|Talk|Quarz;Gips;Diamant
+879|natur|m|Wie lautet der wissenschaftliche Name des Rotfuchses?|Vulpes vulpes|Canis lupus;Felis silvestris;Vulpes lagopus
+880|natur|e|Aus welchem Land stammt der Chihuahua?|Mexiko|Spanien;Frankreich;Peru
+881|wissenschaft|e|Mit welcher Apollo-Mission landeten erstmals Menschen auf dem Mond?|Apollo 11|Apollo 10;Apollo 13;Apollo 8
+882|wissenschaft|e|Zwischen welchen Planeten liegt der Asteroidengürtel?|Mars und Jupiter|Jupiter und Saturn;Erde und Mars;Venus und Erde
+883|wissenschaft|m|Wie heißt der Effekt, bei dem inkompetente Menschen ihr Können überschätzen?|Dunning-Kruger-Effekt|Placebo-Effekt;Pygmalion-Effekt;Halo-Effekt
+884|wissenschaft|h|Wovor haben Menschen mit Coulrophobie Angst?|Clowns|Friedhöfen;Spritzen;Tunneln
+885|wissenschaft|h|Wodurch entsteht hauptsächlich das Geräusch des Herzschlags?|Durch das Schließen der Herzklappen|Durch das Zusammenziehen der Kammern;Durch das ausströmende Blut;Durch das Entspannen der Kammern
+886|natur|m|Wodurch wird Borreliose (Lyme-Krankheit) ausgelöst?|Durch Bakterien|Durch Viren;Durch Würmer;Durch Pilze
+887|natur|m|Was wächst, wenn man Samen von Quercus robur pflanzt?|Eine Stieleiche|Eine Rotbuche;Eine Sonnenblume;Roggen
+888|wissenschaft|m|Welcher Schweizer Psychologe prägte die Begriffe „introvertiert“ und „extravertiert“?|Carl Gustav Jung|Jean Piaget;Sigmund Freud;Hermann Rorschach
+889|wissenschaft|m|Welches Gestein entsteht durch große Hitze und hohen Druck aus anderem Gestein?|Metamorphes Gestein|Sedimentgestein;Magmatisches Gestein;Vulkanisches Glas
+890|wissenschaft|h|Welches ist das stärkste bekannte Gift?|Botulinumtoxin|Rizin;Zyanid;Arsen
+892|wissenschaft|m|Welcher Hirnteil ist nach dem griechischen Wort für „Seepferdchen“ benannt?|Hippocampus|Kleinhirn;Thalamus;Amygdala
+893|wissenschaft|m|Wie viel Grad Fahrenheit entsprechen 100 Grad Celsius?|212|100;180;451
+895|wissenschaft|e|Welches Organ produziert Insulin?|Bauchspeicheldrüse|Niere;Leber;Magen
+896|wissenschaft|e|Welche SI-Basiseinheit hat die Masse?|Kilogramm|Gramm;Tonne;Newton
+897|wissenschaft|m|Wie viele Knochen hat ein erwachsener Mensch?|206|186;256;212
+898|wissenschaft|m|Welche chemische Formel hat Ammoniak?|NH3|CO2;NO3;CH4
+900|wissenschaft|m|Wie lautet der Fachbegriff für Unterzuckerung?|Hypoglykämie|Hypothyreose;Hypothermie;Hypoxie
+902|wissenschaft|m|Welche dieser Bezeichnungen ist keine Gruppe im Periodensystem?|Fluorine|Alkalimetalle;Halogene;Edelgase
+903|natur|m|Wohin wendet sich ein heliotroper Organismus?|Zum Licht|Zum Wasser;Zur Erde;Zum Wind
+904|wissenschaft|m|Welches Experiment gilt als klassisches Beispiel für klassische Konditionierung?|Pawlowscher Hund|Skinner-Box;Schrödingers Katze;Milgram-Experiment
+906|wissenschaft|h|Welche Bezeichnung hat Windstärke 8 auf der Beaufortskala?|Stürmischer Wind|Orkan;Schwerer Sturm;Frische Brise
+907|wissenschaft|h|Wer entwickelte in den 1950er-Jahren den ersten erfolgreichen Polio-Impfstoff?|Jonas Salk|Robert Koch;Louis Pasteur;Paul Ehrlich
+910|wissenschaft|h|Wie lange dauert ein Umlauf des Uranus um die Sonne ungefähr?|84 Erdjahre|47 Erdjahre;29 Erdjahre;165 Erdjahre
+911|wissenschaft|m|Welcher ist der heißeste Planet im Sonnensystem?|Venus|Merkur;Mars;Jupiter
+913|wissenschaft|m|Wie viele Milchzähne hat ein Kind insgesamt?|20|10;16;24
+918|wissenschaft|e|Wie viele Planeten hat unser Sonnensystem?|8|7;9;10
+919|wissenschaft|e|Welches Organ betrifft die Alzheimer-Krankheit vor allem?|Gehirn|Lunge;Haut;Herz
+920|natur|h|Welche Lebewesen flogen 1947 als erste Tiere ins All?|Fruchtfliegen|Affen;Hunde;Mäuse
+921|wissenschaft|h|Wie heißt die SI-Basiseinheit der Lichtstärke?|Candela|Lumen;Lux;Watt
+922|wissenschaft|e|In welchem Körperteil befindet sich das Schienbein (Tibia)?|Im Bein|Im Arm;In der Hand;Im Kopf
+923|natur|m|Welche dieser Krankheiten wird durch Bakterien verursacht?|Cholera|Masern;Aids;Grippe
+924|wissenschaft|m|Welches Element hat die Ordnungszahl 92?|Uran|Plutonium;Blei;Radium
+927|wissenschaft|e|Aus welchem Element entstehen unter extremer Hitze und hohem Druck Diamanten?|Kohlenstoff|Stickstoff;Silizium;Wasserstoff
+928|wissenschaft|e|Wie heißt die dünne äußerste Schicht der festen Erde?|Erdkruste|Erdmantel;Äußerer Kern;Exosphäre
+929|wissenschaft|h|Aus welchem Isotop besteht natürliches Uran überwiegend?|Uran-238|Uran-235;Uran-239;Uran-233
+930|wissenschaft|m|Welches Edelgas hat die niedrigste Ordnungszahl?|Helium|Neon;Argon;Krypton
+931|wissenschaft|m|Welche Sehschwäche bezeichnet der Fachbegriff Myopie?|Kurzsichtigkeit|Weitsichtigkeit;Doppeltsehen;Farbenblindheit
+934|wissenschaft|h|Welcher dieser Muskeln liegt am Rücken?|Trapezmuskel|Bizeps;Quadrizeps;Deltamuskel
+937|wissenschaft|e|Welche chemische Formel hat Wasser?|H2O|CO2;H2O2;HO2
+938|wissenschaft|h|Wie viele bekannte Monde hat der Zwergplanet Pluto?|Fünf|Zwei;Drei;Einen
+940|wissenschaft|h|Nach welcher dänischen Stadt ist das Element Hafnium benannt?|Kopenhagen|Odense;Aarhus;Aalborg
+941|wissenschaft|e|Woraus bestehen menschliche Fingernägel?|Keratin|Knochen;Chitin;Kalk
+942|wissenschaft|h|Der Urknall wurde zuerst von Georges Lemaître beschrieben. Welchen Beruf hatte er neben der Physik?|Katholischer Priester|Arzt;Rabbiner;Offizier
+944|wissenschaft|m|An welchem Körperteil wird eine Rhinoplastik vorgenommen?|Nase|Ohr;Kinn;Hals
+945|wissenschaft|h|Mit welcher Base paart sich Guanin in der DNA?|Cytosin|Thymin;Adenin;Uracil
+946|wissenschaft|h|Folsäure ist die synthetische Form welches Vitamins?|Vitamin B9|Vitamin A;Vitamin C;Vitamin D
+947|wissenschaft|m|Wie alt ist die Erde ungefähr?|4,5 Milliarden Jahre|3,5 Milliarden Jahre;13,8 Milliarden Jahre;6.000 Jahre
+950|wissenschaft|h|Wie heißt die Einheit der elektrischen Induktivität?|Henry|Weber;Coulomb;Tesla
+953|wissenschaft|e|Wer entdeckte 1895 die nach ihm benannten X-Strahlen?|Wilhelm Conrad Röntgen|Thomas Alva Edison;Max Planck;Albert Einstein
+954|wissenschaft|m|Wie heißen die kleinsten Blutgefäße des Menschen?|Kapillaren|Arteriolen;Venolen;Lymphgefäße
+955|natur|e|Mit welchen Pflanzen untersuchte Gregor Mendel die Vererbung?|Erbsen|Bohnen;Rosen;Tulpen
+956|wissenschaft|m|Wie lautet das ohmsche Gesetz?|U = R · I|I = U · R;R = U · I;U = I / R
+957|technik|m|Wofür steht das Wort „Laser“?|Light Amplification by Stimulated Emission of Radiation|Light Amplifier by Standby Energy of Radio;Linear Amplification by Selective Emission of Rays;Light Activated Sensor Energy Radiation
+958|wissenschaft|e|Nach wem ist das chemische Element Curium benannt?|Marie und Pierre Curie|Dem Mars-Rover Curiosity;Dem Physiker Paul Curie;Der Stadt Curitiba
+959|musik|h|Wie heißt die Hörillusion eines Tons, der scheinbar endlos ansteigt?|Shepard-Ton|Doppler-Effekt;McGurk-Effekt;Glissando-Illusion
+960|wissenschaft|m|Das Positron ist das Antiteilchen welches Teilchens?|Elektron|Neutron;Proton;Photon
+963|wissenschaft|m|Welche Summenformel hat Ozon?|O3|O2;N2O;SO4
+964|natur|h|Wie nennt man im Englischen alle Beuteltierjungen, etwa ein junges Känguru?|Joey|Calf;Pup;Cub
+966|wissenschaft|e|Aus welchen beiden Elementen besteht die Sonne hauptsächlich?|Wasserstoff und Helium|Wasserstoff und Stickstoff;Kohlenstoff und Sauerstoff;Helium und Neon
+969|natur|h|Hundertfüßer haben immer eine ungerade Zahl von Beinpaaren. Welche Beinzahl ist für sie daher unmöglich?|100|26;50;74
+973|wissenschaft|e|Wie heißt die Einheit des elektrischen Widerstands?|Ohm|Ampere;Tesla;Joule
+975|wissenschaft|h|Welches chemische Element wurde ursprünglich als „Alabamine“ gemeldet?|Astat|Selen;Antimon;Molybdän
+976|natur|h|Was unterscheidet eine eukaryotische Zelle vor allem von einer prokaryotischen?|Sie hat einen Zellkern|Sie ist kleiner;Sie hat eine Zellwand;Sie teilt sich nicht
+977|wissenschaft|h|Was müssen Menschen mit dem „photischen Niesreflex“ tun, wenn sie in die Sonne blicken?|Niesen|Husten;Gähnen;Schluckauf bekommen
+978|wissenschaft|h|Welcher Mond hat als einziger im Sonnensystem eine dichte Atmosphäre?|Titan|Europa;Ganymed;Kallisto
+979|wissenschaft|h|Das englische Wort „science“ geht auf das lateinische „scire“ zurück. Was bedeutet es?|Wissen|Messen;Leben;Zählen
+980|wissenschaft|m|Wie heißt die unterste Schicht der Erdatmosphäre?|Troposphäre|Stratosphäre;Mesosphäre;Thermosphäre
+982|natur|h|An welcher Erdzeitalter-Grenze starben die meisten Dinosaurier nach einem Asteroideneinschlag aus?|Kreide-Paläogen-Grenze|Trias-Jura-Grenze;Perm-Trias-Grenze;Ordovizium-Silur-Grenze
+983|wissenschaft|m|Welches chemische Symbol hat Quecksilber?|Hg|Qs;Me;Hy
+984|wissenschaft|h|Wie lautet der Fachbegriff für die Kniescheibe?|Patella|Femur;Scapula;Tibia
+985|natur|h|Welche Blütenfarbe kommt bei Rosen natürlicherweise nicht vor und ließ sich auch durch Gentechnik nicht echt erzeugen?|Blau|Gelb;Orange;Weiß
+986|wissenschaft|m|Welches Chromosom ist beim Down-Syndrom dreifach vorhanden?|21|23;15;18
+989|wissenschaft|m|Welche Raumfähre zerbrach am 1. Februar 2003 beim Wiedereintritt in die Atmosphäre?|Columbia|Challenger;Discovery;Endeavour
+990|wissenschaft|e|Wie viele Kammern hat das menschliche Herz (Vorhöfe mitgezählt)?|4|2;6;3
+992|wissenschaft|h|Welche Temperatur herrscht ungefähr im Kern der Sonne?|15 Millionen Grad Celsius|5.500 Grad Celsius;1 Million Grad Celsius;4 Milliarden Grad Celsius
+993|natur|m|Wie heißt das männliche, Pollen bildende Organ einer Blüte?|Staubblatt|Kelchblatt;Stempel;Kronblatt
+994|wissenschaft|m|Wie alt ist das Universum nach heutigem Kenntnisstand?|Etwa 13,8 Milliarden Jahre|Etwa 4,5 Milliarden Jahre;Etwa 7,9 Milliarden Jahre;Etwa 100 Milliarden Jahre
+995|wissenschaft|m|Wie heißt die Einheit der elektrischen Kapazität?|Farad|Gauß;Henry;Watt
+997|wissenschaft|m|Welches chemische Symbol hat Blei?|Pb|Bl;Le;Pl
+998|wissenschaft|m|Welcher dieser Knochen befindet sich nicht im Arm?|Schienbein|Oberarmknochen;Elle;Speiche
+999|natur|e|Welcher Farbstoff macht die meisten Pflanzenblätter grün?|Chlorophyll|Carotin;Melanin;Hämoglobin
+1000|wissenschaft|e|Wofür steht das „S“ in „NASA“?|Space|Science;Satellite;Star
+1001|wissenschaft|m|Wie lautet der medizinische Fachbegriff für den Bauchnabel?|Umbilicus|Naevus;Plexus;Sternum
+1002|wissenschaft|e|Wo befindet sich der Gluteus maximus (großer Gesäßmuskel)?|Am Gesäß|Am Arm;Am Kopf;An der Brust
+1003|wissenschaft|h|In welchem Organ befinden sich die Langerhans-Inseln?|Bauchspeicheldrüse|Niere;Leber;Gehirn
+1004|wissenschaft|e|Welches Tier kommt in Schrödingers berühmtem Gedankenexperiment vor?|Katze|Hund;Maus;Papagei
+1005|wissenschaft|h|Welches Element hat den niedrigsten Siedepunkt?|Helium|Wasserstoff;Neon;Stickstoff
+1006|wissenschaft|e|Welches chemische Symbol hat Helium?|He|H;Hl;Hm
+1007|wissenschaft|m|Deuterium ist ein Isotop welches Elements?|Wasserstoff|Stickstoff;Helium;Kohlenstoff
+1008|wissenschaft|e|Welches Element im Hämoglobin ist für die rote Farbe des Blutes verantwortlich?|Eisen|Kupfer;Zink;Kobalt
+1009|wissenschaft|m|Wie nennt man in der Psychologie den Spannungszustand durch widersprüchliche Überzeugungen?|Kognitive Dissonanz|Konfirmationsfehler;Gruppendenken;Projektion
+1010|wissenschaft|m|Welches Metall verbrennt mit grellweißer Flamme?|Magnesium|Kupfer;Lithium;Blei
+1012|wissenschaft|h|Wie heißt ein im Körper vergessener Operationstupfer in der Fachsprache?|Gossypibom|Granulom;Lipom;Hämatom
+1015|technik|m|Aus welchem Kunststoff bestehen häufig Fensterrahmen, Regenrinnen und Abwasserrohre?|PVC|Polyethylen;Polystyrol;Plexiglas
+1017|natur|h|Welche dieser Bezeichnungen ist keine Phase der Mitose?|Diplophase|Metaphase;Anaphase;Telophase
+1019|wissenschaft|m|Wie viele Protonen hat ein Sauerstoffatom?|Acht|Vier;Zwei;Sechzehn
+1020|natur|e|Womit beschäftigt sich die Entomologie?|Mit Insekten|Mit Fischen;Mit Vögeln;Mit Pilzen
+1021|wissenschaft|h|Zu welcher Art gehört das berühmte Vormenschen-Fossil „Lucy“?|Australopithecus afarensis|Homo erectus;Homo habilis;Australopithecus africanus
+1022|wissenschaft|m|Welcher Physiker zeigte mit dem Goldfolienexperiment, dass Atome größtenteils leer sind?|Ernest Rutherford|Joseph John Thomson;Niels Bohr;Max Planck
+1023|technik|h|Welches dieser Bauteile ist kein passives Bauelement?|Transistor|Widerstand;Kondensator;Spule
+1024|wissenschaft|e|Welcher Begriff ist eng mit Sigmund Freud verbunden?|Psychoanalyse|Verhaltenstherapie;Gravitationstheorie;Evolutionstheorie
+1026|wissenschaft|m|Wie lange braucht das Licht ungefähr von der Sonne zur Erde?|Etwa 8 Minuten|Etwa 8 Sekunden;Etwa 1 Stunde;Etwa 1 Sekunde
+1027|technik|h|Welchen Standard-Port verwendet unverschlüsseltes HTTP?|80|53;443;23
+1029|technik|h|Welcher war der erste kommerziell erhältliche Mikroprozessor?|Intel 4004|Intel 8086;Zilog Z80;MOS 6502
+1030|technik|m|Welche Programmiersprache verwendet Node.js?|JavaScript|Java;Python;C#
+1031|technik|m|Mit welchem SQL-Befehl liest man Daten aus einer Datenbank?|SELECT|INDEX;VALUES;EXEC
+1032|technik|h|Welche Programmiersprache wird für Skripte in der Spiele-Engine Unity verwendet?|C#|Java;C++;Python
+1033|technik|h|Wie heißt das Standard-Design von Windows XP?|Luna|Aero;Bliss;Metro
+1035|technik|m|Wie viele Kilobyte hat ein Gigabyte im Dezimalsystem?|1.000.000|1.024;1.000;1.048.576
+1036|technik|e|Welche Firma gründeten Steve Jobs, Steve Wozniak und Ronald Wayne am 1. April 1976?|Apple|Microsoft;Atari;Commodore
+1038|technik|e|Was bewirkt die Taste „Druck“ (Print Screen) unter Windows normalerweise?|Sie kopiert ein Bildschirmfoto in die Zwischenablage|Sie druckt das Dokument aus;Sie schließt alle Fenster;Sie startet den Rechner neu
+1040|technik|m|Wo im Computer befindet sich der BIOS-Chip?|Auf der Hauptplatine|Auf der Festplatte;Im Prozessor;Auf der Grafikkarte
+1041|technik|m|Wofür steht die Abkürzung GPU?|Graphics Processing Unit|Gaming Processor Unit;General Power Unit;Graphical Program Utility
+1043|technik|m|Wofür stehen die Buchstaben im Firmennamen HP?|Hewlett-Packard|Hardware & Programs;High Performance;Hansen-Peterson
+1045|technik|e|Wofür steht die Abkürzung SSD?|Solid State Drive|Super Speed Disk;System Storage Device;Serial Storage Drive
+1046|technik|h|Mit welcher Abtastrate ist Musik auf einer Audio-CD gespeichert?|44,1 kHz|32 kHz;48 kHz;96 kHz
+1048|technik|h|Welches Bauteil eines Spiele-PCs verbraucht in der Regel am meisten Strom?|Grafikkarte|Festplatte;Arbeitsspeicher;Netzwerkkarte
+1053|technik|h|Welches ist der größte Wert einer vorzeichenbehafteten 32-Bit-Ganzzahl?|2.147.483.647|65.535;4.294.967.296;9.223.372.036.854.775.807
+1055|technik|e|Welche Firma entwickelte das Betriebssystem Windows?|Microsoft|Apple;IBM;Google
+1056|technik|h|In welchem Jahr übernahm Lenovo die PC-Sparte von IBM samt ThinkPad?|2005|1999;2002;2010
+1057|technik|m|Welches Internetunternehmen startete als Online-Buchhandlung unter dem Namen „Cadabra“?|Amazon|eBay;Zalando;Google
+1058|technik|h|Wofür steht die Abkürzung RAID bei Festplattenverbünden?|Redundant Array of Independent Disks|Rapid Access for Indexed Devices;Random Array of Internal Drives;Reliable Archive for Important Data
+1060|technik|m|Wofür steht „DOS“ in Microsofts Betriebssystem MS-DOS?|Disk Operating System|Data Operating Software;Digital Office System;Direct Operating Shell
+1061|technik|h|Wie hieß die 2014 entdeckte schwere Sicherheitslücke in der Verschlüsselungsbibliothek OpenSSL?|Heartbleed|Shellshock;Spectre;WannaCry
+1063|technik|m|Wie viele Zeichen durfte ein Tweet auf Twitter ursprünglich höchstens haben?|140|120;160;280
+1066|technik|m|Welche Programmiersprache stellte Sun Microsystems 1995 vor?|Java|Python;C++;PHP
+1069|technik|m|Wofür steht CSS im Webdesign?|Cascading Style Sheets|Computer Style Sheets;Creative Style System;Colorful Style Sheets
+1070|technik|h|Mit wie vielen Halbbildern pro Sekunde arbeitet die Fernsehnorm PAL?|50|60;25;30
+1071|technik|m|Wie heißt das Metallteil zwischen Prozessor und Lüfter, das die Wärme ableitet?|Kühlkörper|Wärmeleitpaste;Heatpipe-Ventil;Lüftergitter
+1073|technik|m|Wofür steht die Abkürzung LCD?|Liquid Crystal Display|Light Color Display;Low Contrast Display;Laser Crystal Device
+1074|technik|h|Bei welcher Datenstruktur wird das zuletzt eingefügte Element zuerst entnommen (LIFO)?|Stapel (Stack)|Warteschlange (Queue);Baum;Hashtabelle
+1075|technik|m|Wie heißt das berühmte Hintergrundbild von Windows XP mit grüner Wiese und blauem Himmel?|Bliss|Azul;Luna;Grüne Hügel
+1078|technik|e|Welche Programmiersprache hat denselben Namen wie eine indonesische Insel?|Java|Python;Ruby;Sumatra
+1080|technik|e|Wofür steht die Abkürzung CPU?|Central Processing Unit|Computer Personal Unit;Central Program Utility;Core Power Unit
+1081|technik|h|Welche RAID-Stufe spiegelt die Daten auf zwei Festplatten?|RAID 1|RAID 0;RAID 5;RAID 6
+1083|technik|h|Wie heißt die oberste Schicht (Schicht 7) des OSI-Modells?|Anwendungsschicht|Sitzungsschicht;Vermittlungsschicht;Darstellungsschicht
+1085|technik|m|Welcher Inselstaat besitzt die Internet-Länderendung .tv?|Tuvalu|Tonga;Trinidad und Tobago;Tansania
+1086|technik|h|Wie lang ist eine IPv6-Adresse?|128 Bit|32 Bit;64 Bit;256 Bit
+1088|technik|h|Moore sagte 1965 zunächst voraus, dass sich die Zahl der Transistoren auf einem Chip in welchem Zeitraum verdoppelt?|Jedes Jahr|Alle vier Jahre;Alle zehn Jahre;Alle sechs Monate
+1089|technik|m|Wer gehörte nicht zu den Gründern von Apple?|Jonathan Ive|Steve Jobs;Ronald Wayne;Steve Wozniak
+1092|technik|e|Was hat Linus Torvalds entwickelt?|Linux|Windows;Python;Wikipedia
+1093|technik|e|Wofür steht die Abkürzung USB?|Universal Serial Bus|Unified Signal Bus;Universal System Board;Ultra Speed Bus
+1094|technik|e|Aus wie vielen Bits besteht ein Byte?|8|4;12;16
+1096|technik|h|Die Unixzeit zählt die Sekunden seit welchem Zeitpunkt?|1. Januar 1970, 0 Uhr UTC|1. Januar 1980, 0 Uhr UTC;1. Januar 2000, 0 Uhr UTC;4. Juli 1976, 0 Uhr UTC
+1101|technik|h|In welchem US-Bundesstaat wurde Microsoft 1975 gegründet?|New Mexico|Washington;Kalifornien;Texas
+1102|technik|h|Wie viele Bits hat ein „Nibble“?|4|2;16;32
+1103|technik|m|Wofür steht „MP“ in MP3?|Moving Picture (Experts Group)|Music Player;Multi Pass;Media Package
+1105|technik|m|Was für eine Sprache ist HTML?|Auszeichnungssprache|Programmiersprache;Datenbanksprache;Skriptsprache
+1106|technik|e|Wofür steht die Abkürzung LAN?|Local Area Network|Large Access Network;Line Area Node;Linked Antenna Network
+1108|technik|e|Welches Bauteil gilt als „Gehirn“ des Computers?|Prozessor (CPU)|Hauptplatine;Grafikkarte;Netzteil
+1111|technik|h|Welcher dieser Begriffe ist kein Sortieralgorithmus?|Floatsort|Bubblesort;Mergesort;Quicksort
+1112|technik|h|Wie lautet das berühmte Ein-Wort-Motto von IBM?|Think|Click;Logic;Create
+1113|technik|h|Für wessen Namen steht das „S“ im Verschlüsselungsverfahren RSA?|Adi Shamir|Claude Shannon;Secure;Standard
+1114|technik|m|Welche Farbe ergibt der Hex-Farbcode #00FF00?|Grün|Rot;Blau;Gelb
+1115|technik|m|Wie viel Speicherplatz bot Gmail beim Start 2004?|1 GB|50 MB;5 GB;Unbegrenzt
+1116|technik|m|Welche Programmiersprache sollte Apples „Swift“ ablösen?|Objective-C|C#;Ruby;Java
+1117|technik|h|Wie heißen 1024 Byte nach der korrekten Binärpräfix-Norm?|Kibibyte|Kilobyte;Megabyte;Kibobyte
+1120|technik|h|Mit welchem nicht standardisierten HTML-Element ließ man früher Text über den Bildschirm laufen?|<marquee>|<scroll>;<move>;<blink>
+1121|technik|m|Wofür steht „LTS“ bei Softwareversionen?|Long Term Support|Latest Tested Software;Low Traffic Server;Limited Time Service
+1122|technik|h|Wie hieß die 2014 entdeckte Sicherheitslücke in der Bash-Shell?|Shellshock|Heartbleed;Bashbug;Stagefright
+1124|technik|m|Welche dieser Programmiersprachen ist eine maschinennahe Sprache?|Assembler|Python;C#;Pascal
+1130|technik|m|Wofür stand der Name des Anonymisierungsnetzwerks Tor ursprünglich?|The Onion Router|The Only Router;The Open Relay;Total Online Routing
+1131|technik|m|Zu welchem Land gehört die Internet-Endung .rs?|Serbien|Rumänien;Russland;Ruanda
+1133|technik|e|Welches Zahlensystem verwendet nur die Ziffern 0 und 1?|Binärsystem|Dezimalsystem;Hexadezimalsystem;Oktalsystem
+1135|technik|h|Welches dieser Programme ist kein pixelbasiertes Grafikprogramm, sondern ein Vektorprogramm?|Inkscape|Paint.NET;GIMP;Adobe Photoshop
+1137|technik|h|Wofür steht die Abkürzung CDN im Internet?|Content Delivery Network|Central Data Node;Computer Domain Network;Compressed Data Network
+1140|technik|e|Mit welcher Tastenkombination kopiert man unter Windows markierten Text?|Strg + C|Strg + X;Strg + V;Alt + C
+1144|technik|m|Wofür stehen die Buchstaben im Farbmodell CMYK?|Cyan, Magenta, Gelb (Yellow) und Schwarz (Key)|Cyan, Magenta, Gelb und Khaki;Creme, Magenta, Gelb und Schwarz;Cyan, Mint, Gelb und Schwarz
+1147|technik|m|Über welche Komponente sind alle anderen Teile eines PCs miteinander verbunden?|Hauptplatine (Mainboard)|Prozessor;Festplatte;Arbeitsspeicher
+1149|technik|h|Mit welchem Java-Schlüsselwort verhindert man, dass eine Variable verändert wird?|final|static;private;const
+1150|technik|m|Wofür steht CLI in der Informatik?|Command Line Interface|Common Language Input;Control Line Interface;Computer Logic Interface
+1154|technik|m|Mit welcher Kontrollstruktur durchläuft man in der Programmierung meist ein Array?|For-Schleife|If-Anweisung;Switch-Anweisung;Try-Block
+1159|technik|e|Zu welchem Land gehört die Internet-Endung .at?|Österreich|Argentinien;Australien;Angola
+1160|technik|m|Zu welcher Programmiersprache gehört das Webframework Django?|Python|C#;Java;PHP
+1162|technik|m|Wie viele verschiedene Werte kann ein Byte darstellen?|256|8;255;1024
+1163|technik|h|„Whistler“ war der Codename welches Microsoft-Betriebssystems?|Windows XP|Windows 2000;Windows 7;Windows 95
+1167|technik|h|Welche Android-Version war als erste speziell für Tablets gedacht?|Honeycomb (3.0)|Eclair (2.1);Froyo (2.2);Marshmallow (6.0)
+1171|technik|m|Wie gibt man in Python 3 „Hello World“ auf dem Bildschirm aus?|print("Hello World")|console.log("Hello World");echo "Hello World";System.out.println("Hello World")
+1172|technik|e|Wofür steht die Einheit GHz?|Gigahertz|Gigahöhe;Gigaherz;Gigahits
+1173|musik|h|Wofür steht die Abkürzung MIDI?|Musical Instrument Digital Interface|Music Input Device Interface;Modular Instrument Data Integration;Multi Instrument Digital Input
+1175|wissenschaft|e|Wie viele Seiten hat ein Trapez?|4|3;5;6
+1178|wissenschaft|h|Wie heißt die zeitliche Ableitung der Beschleunigung in der Physik?|Ruck|Schub;Stoß;Impuls
+1179|wissenschaft|m|Mit welcher Formel berechnet man die Oberfläche einer Kugel?|4πr²|(4/3)πr³;πr²;2πr
+1181|wissenschaft|e|Wie viele Seiten hat ein Fünfeck?|5|4;6;7
+1182|wissenschaft|m|Welches Zeichen folgt im Hexadezimalsystem auf die 9?|A|10;0;F
+1183|wissenschaft|e|Wie nennt man ein Vieleck mit acht Seiten?|Achteck (Oktagon)|Sechseck (Hexagon);Siebeneck (Heptagon);Neuneck (Nonagon)
+1184|wissenschaft|h|Mit welchem griechischen Buchstaben wird der Goldene Schnitt meist bezeichnet?|Φ (Phi)|π (Pi);Ψ (Psi);τ (Tau)
+1185|wissenschaft|e|Was ist die Quadratwurzel aus 49?|7|4;12;9
+1187|wissenschaft|e|Wie viele Flächen hat ein Würfel?|6|4;8;12
+1188|wissenschaft|m|Welche Art von Funktion ist x² + 2x + 1?|Quadratische Funktion|Lineare Funktion;Exponentialfunktion;Gebrochenrationale Funktion
+1189|wissenschaft|h|Welcher dieser Spielwürfel ist kein platonischer Körper?|Zehnseitiger Würfel|Zwölfseitiger Würfel;Zwanzigseitiger Würfel;Achtseitiger Würfel
+1192|wissenschaft|m|Wie viele Nullen hat ein Googol?|100|10;1.000;1.000.000
+1194|wissenschaft|m|Welcher griechische Buchstabe steht in der Mathematik für eine Summe?|Sigma|Delta;Alpha;Omega
+1195|wissenschaft|m|Welche beiden Männer entwickelten unabhängig voneinander die Differentialrechnung?|Newton und Leibniz|Platon und Aristoteles;Euler und Gauß;Kepler und Galilei
+1197|wissenschaft|e|Wie viele Seiten hat ein Vieleck mindestens?|3|1;2;4
+1198|wissenschaft|h|Welcher Mathematiker gilt als Mitbegründer der Spieltheorie?|John von Neumann|Carl Friedrich Gauß;Leonhard Euler;Stefan Banach
+1202|wissenschaft|h|Welcher berühmte Mathematiker starb 1832 mit 20 Jahren an den Folgen eines Duells?|Évariste Galois|Niels Henrik Abel;Leonhard Euler;Carl Friedrich Gauß
+1203|wissenschaft|h|Welche dieser Wahrscheinlichkeitsverteilungen ist nicht diskret?|Normalverteilung|Binomialverteilung;Poisson-Verteilung;Hypergeometrische Verteilung
+1206|wissenschaft|m|Welche Form hat der Graph von sin(x)?|Eine Welle|Eine Parabel;Eine Gerade;Eine Hyperbel
+1207|wissenschaft|e|Wie viel Grad hat ein Vollkreis?|360|180;90;720
+1208|wissenschaft|h|Wer bewies 1994 den Großen Fermatschen Satz?|Andrew Wiles|Leonhard Euler;Carl Friedrich Gauß;Grigori Perelman
+1209|wissenschaft|h|Innerhalb wie vieler Standardabweichungen um den Mittelwert liegen bei einer Normalverteilung rund 95 % der Werte?|2|1;3;4
+1210|wissenschaft|e|Welche Zahl steht in römischen Ziffern für XL?|40|60;15;90
+1212|wissenschaft|h|Wie schreibt man die Dezimalzahl 31 im Hexadezimalsystem?|1F|3D;2E;1B
+1215|wissenschaft|e|Wie viele Seiten hat ein Siebeneck (Heptagon)?|7|8;6;5
+1216|wissenschaft|m|Welchen ungefähren Wert hat die eulersche Zahl e?|2,72|3,14;1,62;1,41
+1217|wissenschaft|h|Welcher Mathematiker lehnte 2006 die Fields-Medaille ab?|Grigori Perelman|Andrew Wiles;Terence Tao;Edward Witten
+1219|wissenschaft|h|Welche ist die kleinste Zahl, die sich auf zwei Arten als Summe zweier positiver Kubikzahlen schreiben lässt?|1729|91;561;4104
+1220|wissenschaft|m|Mit welchem Buchstaben wird die imaginäre Einheit bezeichnet?|i|e;n;x
+1221|wissenschaft|m|Die Integration ist die Umkehrung welcher mathematischen Operation?|Differentiation (Ableitung)|Division;Multiplikation;Potenzierung
+1222|wissenschaft|m|Wie viele Seiten hat ein Möbiusband?|1|2;3;4
+1223|wissenschaft|e|Wie lautet der Vorname des Mathematikers Euler?|Leonhard|Lionel;Ludwig;Leopold
+1224|wissenschaft|m|Wie lauten die ersten sechs Ziffern der Kreiszahl π?|3,14159|3,14169;3,12423;3,14195
+1225|wissenschaft|m|Welche römische Ziffer steht für 500?|D|L;C;M
+1227|wissenschaft|e|Welcher griechische Gelehrte soll „Heureka!“ rufend nackt durch Syrakus gelaufen sein?|Archimedes|Euklid;Pythagoras;Eratosthenes
+1229|wissenschaft|e|Welche Primzahl folgt auf 19?|23|21;25;27
+1230|wissenschaft|h|Welcher englische Philosoph formulierte das Paradox der „Menge aller Mengen, die sich nicht selbst enthalten“?|Bertrand Russell|Francis Bacon;John Locke;Alfred North Whitehead
+1231|wissenschaft|e|Wie heißt ein Winkel, der größer als 90° und kleiner als 180° ist?|Stumpfer Winkel|Spitzer Winkel;Rechter Winkel;Gestreckter Winkel
+1232|kunst|m|Zu welcher Strafe wurde Sisyphos in der griechischen Mythologie verurteilt?|Einen Felsblock ewig einen Berg hinaufzurollen|An einen Felsen gekettet von Adlern zerfleischt zu werden;Im Wasser zu stehen, ohne trinken zu können;Ein Fass ohne Boden mit Wasser zu füllen
+1233|kunst|m|Wessen Tochter ist die Totengöttin Hel in der nordischen Mythologie?|Loki|Thor;Odin;Baldur
+1234|kunst|h|Odins Raben heißen Hugin und Munin. Was bedeuten ihre Namen?|Gedanke und Erinnerung|Macht und Frieden;Krieg und Wissen;Schlaf und Wachen
+1235|kunst|m|Wie heißt der griechische Gott der Schmiedekunst?|Hephaistos|Hermes;Vulcanus;Ares
+1236|kunst|h|Welcher Wolf ist in der nordischen Mythologie ein Sohn Lokis?|Fenrir|Sleipnir;Garm;Hati
+1237|kunst|m|Der Hippogreif hat vorn die Gestalt eines Adlers. Welches Tier ist er hinten?|Pferd|Drache;Tiger;Löwe
+1238|kunst|e|Der Minotaurus ist halb Mensch, halb …?|Stier|Pferd;Löwe;Adler
+1239|kunst|e|Wie heißt der römische Meeresgott Neptun in der griechischen Mythologie?|Poseidon|Ares;Zeus;Apollon
+1241|kunst|e|Welches Fabelwesen ist halb Mensch, halb Pferd?|Kentaur|Minotaurus;Pegasus;Gorgone
+1242|kunst|m|Wer tötete in der griechischen Sage Achilles?|Paris|Hektor;Odysseus;Agamemnon
+1243|kunst|h|Welche Insel bewachte der bronzene Riese Talos in der griechischen Mythologie?|Kreta|Sardinien;Sizilien;Zypern
+1244|kunst|m|Welcher griechische Gott ist unter anderem für Musik, Dichtung, Heilkunst und Weissagung zuständig?|Apollon|Aphrodite;Artemis;Hermes
+1245|kunst|m|Welchem nordischen Gott gehört das achtbeinige Pferd Sleipnir?|Odin|Thor;Freyr;Baldur
+1247|kunst|h|Aus welcher Pflanze bestand der Pfeil oder Speer, mit dem Baldur auf Lokis Betreiben getötet wurde?|Mistel|Eisenhut;Faulbaum;Schierling
+1248|kunst|e|Wer führte die Argonauten auf der Suche nach dem Goldenen Vlies an?|Jason|Herakles;Odysseus;Theseus
+1250|kunst|e|Wer war in der griechischen Mythologie die Ehefrau des Zeus?|Hera|Aphrodite;Athene;Hestia
+1251|kunst|h|Welcher römische Gott hat kein Gegenstück in der griechischen Mythologie?|Janus|Vulcanus;Juno;Mars
+1252|kunst|e|Wofür war der griechische Gott Poseidon zuständig?|Das Meer|Den Krieg;Die Sonne;Das Feuer
+1253|kunst|e|An welcher Körperstelle war Achilles verwundbar?|An der Ferse|Am Nacken;Am Rücken;An der Schulter
+1254|kunst|m|Wie heißt der Vater des Ikarus, der zu nah an die Sonne flog?|Daidalos|Minos;Perseus;Theseus
+1255|kunst|m|Was ist Yggdrasil in der nordischen Mythologie?|Ein Baum (die Weltesche)|Ein Berg;Ein Tempel;Eine Burg
+1259|kunst|h|Wie heißt der wilde Mann, mit dem sich Gilgamesch im Epos anfreundet?|Enkidu|Ischtar;Utnapischtim;Humbaba
+1260|kunst|m|Wer gehört nicht zu den drei griechischen Schicksalsgöttinnen (Moiren)?|Narziss|Klotho;Atropos;Lachesis
+1261|kunst|m|Welche griechische Göttin steht für Weisheit und Kriegsstrategie?|Athene|Ares;Artemis;Hera
+1263|kunst|m|Wer ermordete im ägyptischen Mythos den Gott Osiris?|Seth|Horus;Re;Anubis
+1264|kunst|h|Welche Göttin warf den goldenen Apfel mit der Aufschrift „der Schönsten“ unter die Götter?|Eris|Hera;Athene;Artemis
+1265|kunst|e|Wie viele Köpfe hat der Höllenhund Kerberos?|3|2;5;7
+1267|kunst|m|Welche Fabelwesen der griechischen Sage haben Frauengesichter und Vogelleiber?|Harpyien|Nixen;Nymphen;Gorgonen
+1270|wissenschaft|h|Nach welcher griechischen Göttin der Zwietracht wurde der Zwergplanet benannt, der Plutos Herabstufung auslöste?|Eris|Charon;Ceres;Dysnomia
+1271|kunst|e|Wie hieß der römische Gott des Krieges?|Mars|Jupiter;Merkur;Ares
+1273|kunst|h|In welcher Tiergestalt tritt der westafrikanische Listenreiche Anansi auf?|Spinne|Hyäne;Affe;Krokodil
+1274|kunst|m|Wofür ist die griechische Göttin Hera vor allem zuständig?|Ehe und Familie|Ackerbau;Meer;Krieg
+1275|geografie|m|Welches Land heißt in der Sprache der Maori „Aotearoa“ – „Land der langen weißen Wolke“?|Neuseeland|Fidschi;Hawaii;Samoa
+1278|kunst|h|Weil sie Kerne welcher Frucht gegessen hatte, musste Persephone in die Unterwelt zurückkehren?|Granatapfel|Feige;Olive;Weintraube
+1280|kunst|e|Wer war der Göttervater der griechischen Mythologie?|Zeus|Apollon;Hermes;Poseidon
+1282|kunst|m|Was bedeutet die altägyptische Hieroglyphe Anch (Henkelkreuz)?|Leben|Liebe;Tod;Macht
+1283|kunst|m|Wer stieg in die Unterwelt hinab, um seine Frau Eurydike zurückzuholen?|Orpheus|Herakles;Perseus;Odysseus
+1284|kunst|e|Wer ist der griechische Gott des Weines?|Dionysos|Hephaistos;Demeter;Apollon
+1285|kunst|h|Welche Tochter des Königs Minos half Theseus mit einem Faden aus dem Labyrinth?|Ariadne|Phaidra;Medea;Andromeda
+1286|kunst|h|Wie heißt der griechische Gott des (sanften) Todes?|Thanatos|Hypnos;Hades;Chronos
+1287|kunst|m|Welcher griechische Gott behielt bei den Römern seinen Namen?|Apollon (Apollo)|Zeus;Hermes;Ares
+1288|sport|e|Nach welcher griechischen Göttin ist die Sportmarke Nike benannt?|Göttin des Sieges|Göttin der Jagd;Göttin der Weisheit;Göttin der Schönheit
+1289|kunst|m|Wie hieß der römische Gott des Feuers und der Schmiede?|Vulcanus|Apollo;Jupiter;Merkur
+1291|sport|e|Welcher deutsche Fahrer wurde 2016 Formel-1-Weltmeister und trat danach zurück?|Nico Rosberg|Sebastian Vettel;Michael Schumacher;Nico Hülkenberg
+1293|sport|h|Nach dem tödlichen Unfall welches Fahrers führte die Formel 1 das „virtuelle Safety Car“ ein?|Jules Bianchi|Ayrton Senna;Roland Ratzenberger;Gilles Villeneuve
+1298|sport|e|Wie endete das WM-Halbfinale 2014 zwischen Brasilien und Deutschland?|1:7|1:5;0:4;2:6
+1300|sport|h|Welcher Fußballer sprang 1995 einem Fan von Crystal Palace mit einem Kung-Fu-Tritt entgegen?|Eric Cantona|Vinnie Jones;Roy Keane;Mark Hughes
+1301|sport|m|Von welcher portugiesischen Insel stammt Cristiano Ronaldo?|Madeira|Azoren;Porto Santo;Sal
+1304|sport|e|Aus welchem Land kommen die Fußballer Cafu, Roberto Carlos und Pelé?|Brasilien|Argentinien;Portugal;Uruguay
+1305|sport|e|Welcher Trainer gewann mit Manchester United die meisten Titel?|Sir Alex Ferguson|José Mourinho;Louis van Gaal;Matt Busby
+1311|sport|m|In welchem Jahr wurde Jenson Button mit Brawn GP Formel-1-Weltmeister?|2009|2010;2007;2012
+1312|sport|m|Welcher englische Fußballverein trägt den Spitznamen „The Foxes“?|Leicester City|Norwich City;Hull City;Aston Villa
+1313|sport|m|Welcher Außenseiter wurde 2015/16 sensationell englischer Fußballmeister?|Leicester City|Tottenham Hotspur;Watford;Stoke City
+1316|sport|e|Welche Sportart gehört nicht zum Triathlon?|Reiten|Radfahren;Schwimmen;Laufen
+1321|sport|h|Wie viele verschiedene Punktfelder hat eine klassische Dartscheibe?|82|62;42;102
+1322|sport|m|Wer erzielte die meisten Tore in der englischen Premier League?|Alan Shearer|Wayne Rooney;Harry Kane;Thierry Henry
+1325|sport|m|Wer gilt als bester rumänischer Fußballer aller Zeiten?|Gheorghe Hagi|Cristian Chivu;Adrian Mutu;Gheorghe Popescu
+1326|sport|m|Welcher Spieler bestritt die meisten Länderspiele für die deutsche Fußballnationalmannschaft?|Lothar Matthäus|Miroslav Klose;Thomas Müller;Philipp Lahm
+1327|sport|e|Welcher Boxer biss Evander Holyfield 1997 ein Stück vom Ohr ab?|Mike Tyson|Lennox Lewis;George Foreman;Riddick Bowe
+1330|sport|h|Wie nennt man im Cricket das Ausscheiden eines Schlagmanns ohne einen einzigen Lauf?|Duck|Bye;Beamer;Carry
+1338|sport|e|In welcher Sportart gibt es die Begriffe „Einstand“, „Volley“ und „Aufschlag“?|Tennis|Cricket;Basketball;Curling
+1339|sport|e|Gegen welche Mannschaft gewann England 1966 das WM-Finale im Wembley-Stadion?|Deutschland (BR)|Sowjetunion;Portugal;Brasilien
+1340|sport|e|In welchem Land fanden die Olympischen Sommerspiele 2020 statt (ausgetragen 2021)?|Japan|China;Australien;Südkorea
+1341|sport|m|Mit welchem Verein gewann Steven Gerrard 2005 die Champions League?|FC Liverpool|Real Madrid;FC Chelsea;Manchester United
+1343|sport|e|Welches Land wurde 2018 in Russland Fußballweltmeister?|Frankreich|Kroatien;Belgien;Brasilien
+1347|sport|h|Wie oft gewann Björn Borg die French Open?|6-mal|4-mal;9-mal;2-mal
+1348|sport|m|In welchem Jahr wurde der FC Schalke 04 gegründet?|1904|1909;1900;1924
+1350|sport|h|Wie heißt beim Curling der Vorteil, den letzten Stein eines Ends zu spielen?|Hammer|Besen;Haus;Button
+1351|sport|h|McLaren gewann 1988 alle Formel-1-Rennen bis auf eines. Welches?|Großer Preis von Italien|Großer Preis von Japan;Großer Preis von Monaco;Großer Preis von Brasilien
+1352|sport|h|Welcher Spieler bestritt die meisten Pflichtspiele für Manchester United?|Ryan Giggs|David Beckham;Wayne Rooney;Bobby Charlton
+1354|sport|h|Wie oft gewann Martina Navratilova das Damen-Einzel in Wimbledon?|9-mal|10-mal;7-mal;6-mal
+1356|sport|m|Wer gewann 1994 den Großen Preis von San Marino, bei dem Ayrton Senna tödlich verunglückte?|Michael Schumacher|Damon Hill;Gerhard Berger;Mika Häkkinen
+1358|sport|m|Welcher Fußballverein spielt im Etihad Stadium?|Manchester City|Manchester United;FC Arsenal;FC Everton
+1359|sport|m|Welche deutsche Sportartikelfirma hat den „Formstrip“ im Logo?|Puma|Adidas;Jako;Uhlsport
+1361|sport|m|Welcher Dartspieler gewann die meisten Weltmeistertitel?|Phil Taylor|Michael van Gerwen;Raymond van Barneveld;Eric Bristow
+1362|sport|h|Welche Sportart wird im Englischen „Sport der Könige“ genannt?|Pferderennen|Schach;Turnierreiten;Fechten
+1365|sport|h|Gegen wen gewann England 1966 das WM-Halbfinale?|Portugal|Deutschland (BR);Sowjetunion;Argentinien
+1368|sport|e|Welcher Fahrer wurde als erster siebenmal Formel-1-Weltmeister?|Michael Schumacher|Ayrton Senna;Sebastian Vettel;Juan Manuel Fangio
+1369|sport|e|In welchem Land fand die Fußball-WM 2022 statt?|Katar|Saudi-Arabien;Vereinigte Arabische Emirate;Russland
+1371|sport|m|Welcher Fußballer heißt mit vollem Namen Edson Arantes do Nascimento?|Pelé|Romário;Zico;Garrincha
+1373|sport|h|Welcher japanische Hersteller gewann vor 2018 als einziger die 24 Stunden von Le Mans?|Mazda|Toyota;Nissan;Honda
+1376|sport|e|Welcher Schweizer Tennisspieler wird oft „Maestro“ genannt?|Roger Federer|Stan Wawrinka;Marc Rosset;Heinz Günthardt
+1378|sport|m|Für welches Team fuhr Michael Schumacher 1991 sein erstes Formel-1-Rennen?|Jordan|Benetton;Ferrari;Williams
+1381|sport|e|Welche Gürtelfarbe steht im Taekwondo für die höchsten Grade?|Schwarz|Weiß;Rot;Braun
+1382|sport|h|Für welches Turnier entstand 1996 das englische Fußballlied „Three Lions“?|Europameisterschaft|Weltmeisterschaft;Champions League;Confed-Cup
+1383|sport|h|Wie nennt man beim Bowling drei Strikes in Folge?|Turkey|Flamingo;Birdie;Eagle
+1385|sport|e|Welches Land richtete die Fußball-WM 2006 aus?|Deutschland|Frankreich;Südafrika;Japan und Südkorea
+1386|sport|m|Welcher Hersteller gewann 2016 die 24 Stunden von Le Mans?|Porsche|Toyota;Audi;Ferrari
+1393|sport|h|Welche Stadt richtete als erste dreimal Olympische Sommerspiele aus?|London|Paris;Athen;Los Angeles
+1394|sport|m|Wer gewann 1999 das Champions-League-Finale gegen den FC Bayern München?|Manchester United|FC Barcelona;Real Madrid;FC Liverpool
+1399|sport|e|Wie viele Spieler stehen bei einem Fußballspiel insgesamt auf dem Platz?|22|20;24;26
+1405|sport|e|Wer wurde 2015 Formel-1-Weltmeister?|Lewis Hamilton|Nico Rosberg;Sebastian Vettel;Fernando Alonso
+1407|sport|e|Wer wurde 2014 in Brasilien Fußballweltmeister?|Deutschland|Argentinien;Brasilien;Niederlande
+1408|sport|h|Welche Farbe hat beim Snooker die Kugel, die 3 Punkte zählt?|Grün|Gelb;Braun;Blau
+1410|sport|h|Welcher Formel-1-Fahrer erhielt den Spitznamen „Der Professor“?|Alain Prost|Ayrton Senna;Niki Lauda;Emerson Fittipaldi
+1411|sport|e|Wie viele Spieler hat eine Fußballmannschaft auf dem Feld?|11|10;9;12
+1412|sport|m|Welche Disziplin gehört nicht zum Zehnkampf der Männer?|Hammerwurf|Stabhochsprung;Weitsprung;Kugelstoßen
+1413|sport|h|Aus welchem Land stammt der Mannschaftssport Kabaddi?|Indien|Australien;Türkei;Kambodscha
+1414|sport|m|Wer schoss 1999 im Champions-League-Finale das 2:1-Siegtor für Manchester United gegen Bayern München?|Ole Gunnar Solskjær|Teddy Sheringham;Dwight Yorke;David Beckham
+1416|sport|h|Welche Nationalmannschaft gewann 2019 die erste Austragung der UEFA Nations League?|Portugal|Niederlande;England;Schweiz
+1417|sport|h|Welchen legendären Schlagdurchschnitt erreichte der australische Cricketspieler Donald Bradman in Test Matches?|99,94|100,00;69,51;44,78
+1419|sport|m|Wer wurde bei der Fußball-WM 2014 Torschützenkönig?|James Rodríguez|Thomas Müller;Lionel Messi;Neymar
+1421|sport|m|Welcher dieser englischen Fußballvereine ist in Liverpool beheimatet?|FC Everton|West Ham United;Crystal Palace;FC Arsenal
+1423|sport|e|Welches Land richtete die Olympischen Winterspiele 2014 in Sotschi aus?|Russland|Kanada;Südkorea;Norwegen
+1426|sport|e|Wofür ist die Formel-1-Saison 1994 traurig in Erinnerung geblieben?|Den tödlichen Unfall von Ayrton Senna|Den tödlichen Unfall von Niki Lauda;Den Rücktritt von Alain Prost nach einem Unfall;Die Absage aller Rennen in Europa
+1427|sport|h|In welchem Jahr gewann Steaua Bukarest den Europapokal der Landesmeister gegen den FC Barcelona?|1986|1990;1982;1989
+1428|sport|e|Wie heißt der Stab, mit dem man beim Billard die Kugeln stößt?|Queue|Schläger;Kelle;Schlegel
+1429|sport|e|In welcher Sportart verwendet man einen Federball?|Badminton|Tischtennis;Squash;Volleyball
+1433|sport|e|Welches Land wurde 2016 Fußball-Europameister?|Portugal|Frankreich;Deutschland;Wales
+1434|sport|e|Wie heißt das Stadion von Manchester United?|Old Trafford|Anfield;Etihad Stadium;St James’ Park
+1436|sport|h|Wie heißt im Golf ein Ergebnis von zwei Schlägen unter Par an einem Loch?|Eagle|Birdie;Bogey;Albatros
+1439|sport|h|Welcher Spieler erzielte bei seinem Debüt für Manchester United einen Hattrick?|Wayne Rooney|Cristiano Ronaldo;Robin van Persie;David Beckham
+1444|sport|h|Auf welcher Oberfläche misst ein Stimpmeter die Geschwindigkeit eines Balls?|Auf dem Grün beim Golf|Auf dem Fußballrasen;Auf dem Tennis-Sandplatz;Auf dem Billardtisch
+1445|sport|e|Vereine welches Kontinents spielen in der UEFA Champions League?|Europa|Südamerika;Afrika;Asien
+1446|geografie|m|Wie viele dauerhaft wasserführende Flüsse gibt es in Saudi-Arabien?|Keinen|Einen;Zwei;Drei
+1447|geografie|e|Welche ist die größte Hitzewüste der Welt?|Sahara|Gobi;Kalahari;Atacama
+1448|geografie|h|Wofür ist der Titicacasee bekannt?|Er ist der höchstgelegene schiffbare See der Welt|Er ist der tiefste See der Welt;Er ist der längste See der Welt;Er ist das ganze Jahr zugefroren
+1452|geografie|e|Welche Farbe hat der Kreis auf der japanischen Flagge?|Rot|Weiß;Gelb;Schwarz
+1453|geografie|e|Welche ist die zweitgrößte Stadt Russlands?|Sankt Petersburg|Nowosibirsk;Kasan;Wladiwostok
+1455|geografie|m|Welches ist das bevölkerungsreichste mehrheitlich muslimische Land der Welt?|Indonesien|Pakistan;Saudi-Arabien;Iran
+1456|geschichte|e|In welchem heutigen Land lag die antike Stadt Pompeji?|Italien|Griechenland;Türkei;Spanien
+1460|geografie|h|In welchem Land leben außerhalb Japans die meisten Menschen japanischer Abstammung?|Brasilien|China;USA;Peru
+1462|geografie|h|Welche beiden Länder verbindet der Khyberpass?|Afghanistan und Pakistan|Indien und Nepal;Pakistan und Indien;Tadschikistan und Kirgisistan
+1465|geschichte|e|Welchem Tier entspricht der Körper der Sphinx von Gizeh?|Löwe|Stier;Pferd;Schakal
+1467|geografie|e|Zu welchem Land gehört die Insel Santorin?|Griechenland|Italien;Kroatien;Türkei
+1468|geografie|e|Welcher Kleinstaat liegt in den Pyrenäen zwischen Frankreich und Spanien?|Andorra|San Marino;Monaco;Liechtenstein
+1470|geografie|e|Welches Land hat das Kfz-Kennzeichen CH?|Schweiz|China;Chile;Tschechien
+1473|geografie|h|Welche dieser Sprachen gehört nicht zu den finno-ugrischen Sprachen?|Litauisch|Ungarisch;Finnisch;Estnisch
+1474|geografie|m|In welchem afrikanischen Land ist Portugiesisch Amtssprache?|Mosambik|Botswana;Gabun;Togo
+1477|geografie|m|Welches Land hat drei Hauptstädte?|Südafrika|Somalia;China;Vereinigtes Königreich
+1478|geografie|h|Wie viele Zeitzonen hat Russland?|11|6;9;16
+1480|geografie|m|Zwischen welchen beiden Ländern liegt der Titicacasee?|Peru und Bolivien|Chile und Argentinien;Ecuador und Kolumbien;Bolivien und Paraguay
+1481|geografie|m|Wofür steht die Abkürzung SBB?|Schweizerische Bundesbahnen|Schweizer Bahnbetriebe;Süddeutsche Bundesbahn;Staatliche Bahn Bern
+1482|geografie|e|Wie nennt man ein ringförmiges Korallenriff mit Lagune in der Mitte?|Atoll|Halbinsel;Landenge;Delta
+1484|geografie|e|Wie heißen die Ureinwohner Neuseelands?|Māori|Aborigines;Inuit;Samoaner
+1485|geografie|h|Welcher Ort ist Verwaltungssitz und größte Siedlung auf Spitzbergen?|Longyearbyen|Ny-Ålesund;Barentsburg;Tromsø
+1486|geografie|m|Wie heißt der asiatische Teil der heutigen Türkei?|Anatolien|Thrakien;Kappadokien;Mesopotamien
+1487|geografie|e|Auf welcher Halbinsel liegen Spanien und Portugal?|Iberische Halbinsel|Apenninhalbinsel;Balkanhalbinsel;Skandinavische Halbinsel
+1488|geografie|m|Mit wie vielen Ländern hat Luxemburg eine gemeinsame Landgrenze?|3|4;2;5
+1490|geografie|e|Auf welchem Kontinent liegen die Alpen?|Europa|Asien;Nordamerika;Afrika
+1492|geografie|e|Welche Mittelmeerinsel gehört zu Frankreich?|Korsika|Mallorca;Sardinien;Malta
+1494|geografie|h|Welche dieser spanischen Regionen liegt nicht im Norden Spaniens?|Murcia|Asturien;Navarra;Kantabrien
+1496|geografie|h|Welche Währung wird auf den Cookinseln offiziell verwendet?|Neuseeland-Dollar|US-Dollar;Pfund Sterling;Australischer Dollar
+1498|geografie|m|Welches Land betrachtet das Kosovo weiterhin als Teil seines Staatsgebiets?|Serbien|Kroatien;Albanien;Nordmazedonien
+1500|geografie|h|Auf welcher walisischen Insel liegt der Ort mit dem längsten Namen Europas, Llanfairpwllgwyngyll…gogogoch?|Anglesey|Bardsey;Caldey;Isle of Man
+1501|geografie|m|Welches Land hat die meisten aktiven Vulkane?|Indonesien|Japan;Italien;Island
+1503|geografie|e|Welcher ist der längste Fluss Europas?|Wolga|Donau;Rhein;Dnepr
+1505|geografie|m|Welches dieser Länder liegt nicht (auch nicht teilweise) in Asien?|Suriname|Georgien;Russland;Singapur
+1508|geografie|e|Welche europäische Stadt wird „Stadt der Lichter“ genannt?|Paris|Rom;London;Madrid
+1510|geografie|m|Auf welchem Kontinent liegt Eritrea?|Afrika|Asien;Europa;Südamerika
+1511|geografie|h|Wie viele Bundesstaaten hat Australien (ohne Territorien)?|6|7;8;5
+1513|geografie|m|In welcher Stadt steht die „Space Needle“?|Seattle|Los Angeles;Toronto;Vancouver
+1514|geografie|m|In welchem westafrikanischen Land liegt die historische Stadt Timbuktu?|Mali|Senegal;Niger;Burkina Faso
+1516|politik|h|Welches dieser Länder hat den Euro, gehört aber nicht zum Schengen-Raum?|Zypern|Malta;Griechenland;Portugal
+1517|geografie|m|Welches ist das einzige noch bestehende Großherzogtum der Welt?|Luxemburg|Liechtenstein;Monaco;Andorra
+1519|geografie|e|Welche Region in Osteuropa wird mit Vampiren in Verbindung gebracht?|Transsilvanien|Schlesien;Mähren;Galizien
+1520|geografie|h|Wie viele Staaten der Erde sind flächenmäßig größer als Australien?|5|4;3;7
+1521|geografie|m|In welchem Land liegt die Stadt Haarlem?|Niederlande|Belgien;Dänemark;Deutschland
+1523|geografie|e|Welches dieser Länder liegt nicht in Afrika?|Suriname|Burkina Faso;Mosambik;Algerien
+1526|geografie|m|Welches dieser Länder ist ein Inselstaat?|Zypern|Aserbaidschan;El Salvador;Dschibuti
+1527|geografie|m|Welche ist die größte japanische Insel?|Honshū|Hokkaidō;Shikoku;Kyūshū
+1529|geografie|h|Welchen Spitznamen hat das Tokioter Viertel Akihabara?|Electric Town|Golden Mile;Neon City;Silicon Street
+1530|geografie|h|An welchem Tag feiert Finnland seinen Unabhängigkeitstag?|6. Dezember|17. Mai;3. Oktober;24. Juni
+1533|geografie|h|Welches ist der flächenmäßig größte Süßwassersee der Erde?|Oberer See|Kaspisches Meer;Baikalsee;Victoriasee
+1535|geografie|m|Welches Land hat als einziges keine rechteckige Nationalflagge?|Nepal|Bhutan;Schweiz;Vatikanstadt
+1536|geografie|e|Welche Stadt ist die Hauptstadt Schottlands?|Edinburgh|Glasgow;Aberdeen;Dundee
+1541|geografie|e|In welchem Ozean liegt Hawaii?|Pazifik|Atlantik;Indischer Ozean;Arktischer Ozean
+1543|geografie|h|Vor der Küste welches Landes liegt die nicht anerkannte Mikronation „Sealand“?|Vereinigtes Königreich|Niederlande;Dänemark;Irland
+1544|geografie|m|Welcher ist der größte Seehafen Europas?|Rotterdam|Antwerpen;Hamburg;Amsterdam
+1545|geografie|h|In welchem afrikanischen Land ist Spanisch Amtssprache?|Äquatorialguinea|Guinea;Kamerun;Angola
+1546|geografie|h|Welche ist die größte Stadt Sri Lankas?|Colombo|Kandy;Galle;Jaffna
+1547|geografie|m|Welcher Fluss gilt meist als längster der Welt?|Nil|Amazonas;Jangtse;Mississippi
+1548|geografie|h|Welche Sprache ist die Nationalsprache Pakistans?|Urdu|Hindi;Pandschabi;Paschtu
+1549|geografie|m|Welches dieser Länder liegt nicht in Afrika?|Guyana|Senegal;Liberia;Somalia
+1550|geografie|h|Welche ist die größte Insel Kanadas?|Baffininsel|Neufundland;Vancouver Island;Prince Edward Island
+1551|geschichte|m|In welchem Land befindet sich der römische Hadrianswall?|England|Schottland;Wales;Irland
+1552|geografie|e|Welches ist der kleinste Staat der Welt?|Vatikanstadt|Monaco;San Marino;Liechtenstein
+1558|geografie|m|Wie viele Einwohner hat Liechtenstein ungefähr?|Rund 40.000|Rund 4.000;Rund 400.000;Rund 1 Million
+1559|geografie|m|Wie heißt die zwischen Indien, Pakistan und China umstrittene Region im Himalaya?|Kaschmir|Tibet;Punjab;Sikkim
+1560|geschichte|m|Wie hieß Simbabwe früher?|Rhodesien|Sambia;Njassaland;Betschuanaland
+1561|geografie|e|Welcher Teil Russlands grenzt an Polen?|Oblast Kaliningrad|Oblast Samara;Oblast Smolensk;Oblast Pskow
+1563|geografie|e|Welche ist die größte Insel der Welt (ohne Australien)?|Grönland|Neuguinea;Borneo;Madagaskar
+1565|geografie|e|Zu welchem Land gehört Gibraltar?|Vereinigtes Königreich|Spanien;Portugal;Marokko
+1567|geografie|e|Zu welchem Königreich gehört Grönland?|Dänemark|Schweden;Norwegen;Vereinigtes Königreich
+1568|geografie|m|Aus wie vielen Landesteilen (Nations) besteht das Vereinigte Königreich?|Vier|Zwei;Drei;Fünf
+1569|geografie|m|Wie heißt Finnland auf Finnisch?|Suomi|Eesti;Sverige;Norge
+1570|geografie|m|Welches Land grenzt sowohl an Uruguay als auch an Venezuela?|Brasilien|Argentinien;Kolumbien;Paraguay
+1571|geschichte|m|Bei welcher chinesischen Stadt wurde die Terrakotta-Armee gefunden?|Xi’an|Peking;Shanghai;Nanjing
+1572|geografie|h|Um welche Inseln streiten Japan und Russland?|Kurilen|Paracel-Inseln;Spratly-Inseln;Senkaku-Inseln
+1573|geografie|h|Welcher Staat ist vollständig von Südafrika umschlossen?|Lesotho|Eswatini;Botswana;Simbabwe
+1574|geografie|m|Welche dieser Städte liegt nicht in Indien?|Islamabad|Hyderabad;Ahmedabad;Bangalore
+1578|wissenschaft|h|In welcher Stadt liegt die Harvard University?|Cambridge (Massachusetts)|Boston;New Haven;Princeton
+1580|geografie|h|Auf welchen Kontinenten liegt Spanien, wenn man alle Landesteile berücksichtigt?|Europa und Afrika|Nur Europa;Europa und Asien;Europa, Afrika und Südamerika
+1583|geografie|e|Welches Land hat ein Ahornblatt auf der Flagge?|Kanada|Mexiko;Schweden;Neuseeland
+1586|geografie|m|Welcher ist der größte See Afrikas?|Victoriasee|Tanganjikasee;Malawisee;Tschadsee
+1590|geografie|h|Zu welchem Land gehören die Andamanen und Nikobaren?|Indien|Thailand;Indonesien;Myanmar
+1593|geografie|m|Welche dieser Inseln ist die größte?|Borneo|Großbritannien;Kuba;Madagaskar
+1594|geografie|m|Welcher dieser Nachfolgestaaten Jugoslawiens hat keinen Meerzugang?|Serbien|Bosnien und Herzegowina;Montenegro;Kroatien
+1595|geschichte|h|Welche beiden heutigen Staaten bildeten früher die Region Rhodesien?|Sambia und Simbabwe|Togo und Benin;Lesotho und Eswatini;Ruanda und Burundi
+1599|geografie|h|Welches dieser Länder ist nur von Binnenstaaten umgeben („doppelter Binnenstaat“)?|Usbekistan|Schweiz;Bolivien;Äthiopien
+1601|geschichte|e|Welches Land gehörte nicht zur Sowjetunion?|Rumänien|Turkmenistan;Belarus;Tadschikistan
+1602|geografie|m|An welches Land grenzt Belize?|Guatemala|Honduras;Nicaragua;Panama
+1603|geografie|h|Welcher ist der nördlichste dauerhaft bewohnte Ort der Erde?|Alert (Kanada)|Longyearbyen (Norwegen);Barrow (USA);Qaanaaq (Grönland)
+1604|geografie|h|Zwischen welchen beiden Ländern liegt das herrenlose Gebiet Bir Tawil?|Ägypten und Sudan|Israel und Jordanien;Tschad und Libyen;Irak und Saudi-Arabien
+1605|geografie|h|Welches afrikanische Land zeigt ein Sturmgewehr auf seiner Flagge?|Mosambik|Uganda;Angola;Kenia
+1606|politik|e|Welches dieser europäischen Länder ist nicht Mitglied der EU?|Norwegen|Litauen;Irland;Tschechien
+1609|geografie|h|Die Flagge welches Landes zeigt einen Löwen mit Schwert?|Sri Lanka|Albanien;Sambia;Bhutan
+1610|geografie|e|Welches ist das zweitgrößte Land der Welt nach Fläche?|Kanada|Russland;China;USA
+1611|geografie|m|Welches dieser Länder grenzt an Polen?|Litauen|Lettland;Österreich;Ungarn
+1613|geografie|m|Wie viele Zeitzonen hat China offiziell?|1|3;4;5
+1614|geografie|m|In welches Gewässer mündet der Jordan?|Totes Meer|See Genezareth;Rotes Meer;Mittelmeer
+1615|geschichte|m|In welchem Land liegt die antike Felsenstadt Petra?|Jordanien|Ägypten;Israel;Syrien
+1616|geografie|m|Welche ist die größte Stadt Marokkos?|Casablanca|Rabat;Fès;Marrakesch
+1619|geografie|m|Zu welchem Land gehört die Ostseeinsel Gotland?|Schweden|Dänemark;Finnland;Estland
+1621|geografie|h|Zu welchem Land gehören die Molukken, die „Gewürzinseln“?|Indonesien|Philippinen;Malaysia;Papua-Neuguinea
+1624|geografie|m|Welche ist die größte Stadt Kanadas?|Toronto|Montreal;Vancouver;Ottawa
+1628|geschichte|m|In welchem Land liegen die Nazca-Linien?|Peru|Brasilien;Mexiko;Ecuador
+1630|geografie|h|Welche dieser Inselgruppen gehört nicht zum Vereinigten Königreich?|Kanalinseln|Orkney-Inseln;Scilly-Inseln;Shetlandinseln
+1631|geografie|m|Welche dieser Inseln gehört nicht zu den Philippinen?|Java|Luzon;Mindanao;Palawan
+1632|geografie|e|Welcher ist der größte und bevölkerungsreichste Kontinent?|Asien|Afrika;Europa;Amerika
+1635|geografie|e|In welchem Land liegt der Suezkanal?|Ägypten|Libyen;Sudan;Israel
+1637|geografie|e|In welchem Land liegt Rio de Janeiro?|Brasilien|Argentinien;Portugal;Chile
+1639|geografie|h|Welcher Fluss wurde für den Gatúnsee am Panamakanal aufgestaut?|Río Chagres|Río Tuira;Río Grande;Río Bayano
+1640|geografie|e|An welches Land grenzt Österreich nicht?|Frankreich|Slowenien;Schweiz;Slowakei
+1641|geografie|m|Welche Stadt ist die Hauptstadt Brasiliens?|Brasília|Rio de Janeiro;São Paulo;Salvador
+1643|geografie|e|Wie viele Staaten gibt es ungefähr auf der Welt?|Etwa 200|Etwa 100;Etwa 300;Etwa 500
+1645|geografie|h|In welchem Land fließt der Taedong, an dem die Hauptstadt liegt?|Nordkorea|Südkorea;Japan;China
+1647|geografie|e|Welches ist das flächenmäßig größte Land der Welt?|Russland|China;Kanada;USA
+1648|geografie|e|An welchem Fluss liegt München?|Isar|Donau;Inn;Lech
+1651|politik|m|In welchem Land hat die Weltgesundheitsorganisation (WHO) ihren Sitz?|Schweiz|Vereinigtes Königreich;Frankreich;Belgien
+1653|geografie|h|Welches ist das fünftgrößte Land der Welt nach Fläche?|Brasilien|USA;Australien;Indien
+1654|geografie|e|Wie heißt die Stadt Danzig auf Polnisch?|Gdańsk|Gdynia;Poznań;Szczecin
+1655|geografie|e|In welchem Land liegen die weißen Klippen von Dover?|Vereinigtes Königreich|Frankreich;Irland;Dänemark
+1656|geografie|m|Welcher dieser Inselstaaten liegt in der Karibik?|Barbados|Fidschi;Malediven;Seychellen
+1657|geografie|m|Welcher Süßwassersee enthält das meiste Wasser?|Baikalsee|Oberer See;Victoriasee;Tanganjikasee
+1658|geografie|h|Welches dieser Länder liegt am weitesten vom Südchinesischen Meer entfernt?|Bangladesch|Malaysia;Vietnam;Philippinen
+1659|geografie|e|Welche dieser Städte liegt nicht in Saudi-Arabien?|Dubai|Riad;Mekka;Medina
+1660|geografie|e|Welche dieser Städte ist keine Hauptstadt?|Sydney|Kairo;Moskau;Peking
+1663|geschichte|h|Welches Ereignis führte dazu, dass Liechtenstein eine Krone in seine Flagge aufnahm?|Die Olympischen Spiele 1936|Die Krönung von Fürst Johann I. 1805;Ein Erlass Kaiser Karls VI. 1719;Die Verfassung von 1862
+1665|geografie|e|In welcher Stadt befindet sich die „Spanische Treppe“?|Rom|Barcelona;Madrid;Florenz
+1666|geografie|m|Welches Land hat eine waagerecht geteilte rot-weiße Flagge (Rot oben)?|Monaco|Malta;Bahrain;Österreich
+1667|geografie|e|Von welchem Land ist die Vatikanstadt vollständig umgeben?|Italien|Frankreich;Spanien;San Marino
+1668|geografie|m|Zu welchem Land gehört Spitzbergen?|Norwegen|Dänemark;Island;Russland
+1670|geografie|h|Mit wie vielen Ländern hat Spanien eine Landgrenze (einschließlich Gibraltar)?|5|2;3;4
+1671|geografie|m|Was ist kein Bundesstaat oder Territorium Australiens?|Alberta|New South Wales;Victoria;Queensland
+1672|geografie|m|Welcher Staat hat die wenigsten Einwohner?|Vatikanstadt|Nauru;Tuvalu;Liechtenstein
+1673|geschichte|m|Auf welcher Kanareninsel stießen 1977 zwei Jumbo-Jets zusammen – das bis heute schwerste Flugzeugunglück?|Teneriffa|Fuerteventura;Gran Canaria;Lanzarote
+1675|geografie|m|Wie viele Provinzen haben die Niederlande?|12|14;10;16
+1677|geografie|h|Welche dieser Erdplatten gibt es nicht?|Atlantische Platte|Nordamerikanische Platte;Eurasische Platte;Nazca-Platte
+1682|geografie|e|Welche Amtssprache hat Costa Rica?|Spanisch|Englisch;Portugiesisch;Französisch
+1683|geografie|h|Welches dieser Länder grenzt nicht an die Demokratische Republik Kongo?|Sudan|Zentralafrikanische Republik;Tansania;Sambia
+1685|geografie|m|Welche dieser Sprachen verwendet nicht das lateinische Alphabet?|Georgisch|Türkisch;Suaheli;Vietnamesisch
+1686|geografie|e|Was ist Laos?|Ein Staat|Ein Fluss;Eine Stadt;Eine Insel
+1687|geografie|m|Welches Land gehörte nicht zu Jugoslawien?|Albanien|Kroatien;Serbien;Nordmazedonien
+1688|geografie|h|Wie viele Sterne zeigt die Flagge Neuseelands?|4|5;6;7
+1692|geschichte|e|Aus welchem ehemaligen Staat gingen unter anderem Serbien, Kroatien und Slowenien hervor?|Jugoslawien|Tschechoslowakei;Sowjetunion;Österreich-Ungarn
+1695|geografie|h|Welche ist die bevölkerungsreichste Stadt Amerikas (Nord- und Südamerika)?|São Paulo|New York;Mexiko-Stadt;Buenos Aires
+1697|geschichte|m|Zu welchem Staat gehört das Bikini-Atoll, auf dem die USA Atombomben testeten?|Marshallinseln|Fidschi;Kiribati;Bahamas
+1699|geografie|e|Welche Meerenge verbindet den Atlantik mit dem Mittelmeer?|Straße von Gibraltar|Bosporus;Ärmelkanal;Straße von Messina
+1701|geografie|e|Welcher Landesteil des Vereinigten Königreichs hat einen Drachen auf der Flagge?|Wales|England;Nordirland;Schottland
+1702|geografie|e|In welcher indischen Stadt steht das Taj Mahal?|Agra|Mumbai;Delhi;Jaipur
+1703|geografie|m|Welcher Landesteil ist im „Union Jack“ nicht vertreten?|Wales|Schottland;England;Nordirland
+1705|geografie|e|Welcher ist der höchste Berg der Welt?|Mount Everest|K2;Kangchendzönga;Annapurna
+1706|geografie|h|In welchem Land liegen die Städte Arlon und Ath?|Belgien|Frankreich;Luxemburg;Schweiz
+1708|geografie|e|Zwischen welchen beiden Ländern verlaufen die Pyrenäen?|Frankreich und Spanien|Italien und Schweiz;Norwegen und Schweden;Spanien und Portugal
+1709|politik|h|Welches Land erkennt Armenien als einziges nicht als Staat an?|Pakistan|Iran;Türkei;Aserbaidschan
+1710|geografie|h|Welcher ist der höchste Berg Kanadas?|Mount Logan|Mount Robson;Whistler Mountain;Mount Columbia
+1712|geografie|m|Welches Land gehört im engeren Sinn nicht zu Skandinavien?|Finnland|Norwegen;Schweden;Dänemark
+1716|geografie|m|An wie viele Länder grenzt Mexiko?|3|2;4;1
+1718|geografie|h|Welche Amtssprache hat Bhutan?|Dzongkha|Nepali;Tibetisch;Hindi
+1721|politik|m|Welche Länder bezeichnete die abwertende Abkürzung „PIIGS“ während der Eurokrise?|Portugal, Irland, Italien, Griechenland, Spanien|Polen, Island, Italien, Griechenland, Serbien;Portugal, Island, Irland, Griechenland, Slowenien;Polen, Irland, Italien, Griechenland, Spanien
+1722|geografie|e|Welche Amtssprache hat Liechtenstein?|Deutsch|Französisch;Italienisch;Rätoromanisch
+1724|geografie|m|Wofür steht das „C“ in „Washington, D.C.“?|Columbia|Capital;City;Carolina
+1725|politik|h|Welches dieser Länder ist kein UN-Mitglied?|Niue|Tuvalu;Südsudan;Montenegro
+1726|geografie|m|Wie hieß Ho-Chi-Minh-Stadt früher?|Saigon|Hanoi;Huế;Da Nang
+1730|geografie|m|Welcher dieser Flüsse ist der längste Europas?|Wolga|Donau;Ural;Dnepr
+1732|geografie|m|In welchem Ozean liegt die französische Insel Réunion?|Indischer Ozean|Atlantischer Ozean;Pazifischer Ozean;Karibisches Meer
+1734|geografie|e|Welche dieser Städte liegt nicht in England?|Edinburgh|Oxford;Manchester;Southampton
+1736|geografie|m|Wo liegt das sogenannte Bermudadreieck?|Im Nordatlantik zwischen Florida, Bermuda und Puerto Rico|Im Nordpazifik zwischen Japan und Hawaii;Im Golf von Mexiko;Im Südatlantik vor Brasilien
+1737|geschichte|m|Nach der Niederlage in welchem Krieg wurde das Osmanische Reich aufgelöst?|Erster Weltkrieg|Krimkrieg;Zweiter Balkankrieg;Zweiter Weltkrieg
+1738|geschichte|m|In welchem Jahr endete der Vietnamkrieg?|1975|1978;1967;1969
+1739|geschichte|e|Wie nennt man die antiken Handelswege zwischen China und dem Mittelmeerraum?|Seidenstraße|Gewürzstraße;Bernsteinstraße;Salzstraße
+1741|geschichte|m|Zu welchem Königshaus gehörte Heinrich VIII. von England?|Tudor|York;Stuart;Lancaster
+1742|geschichte|m|Welcher Partei gehörte Abraham Lincoln bei seiner Wahl zum US-Präsidenten an?|Republikaner|Demokraten;Whigs;Unabhängige
+1744|literatur|e|Von wem stammt der Satz „Ich denke, also bin ich“?|René Descartes|Platon;Aristoteles;Immanuel Kant
+1746|geschichte|h|Womit verschaffte sich der junge Stalin Geld für die Bolschewiki?|Mit Banküberfällen und Raub|Mit Auftragsmorden;Mit Steuerbetrug;Mit Glücksspiel
+1747|geschichte|h|Wer war Bohdan Chmelnyzkyj?|Anführer der ukrainischen Kosaken|Generalsekretär der KPdSU;Fürst der Walachei;Großfürst von Nowgorod
+1749|geschichte|m|Mit welchem Ereignis in Prag begann 1618 der Dreißigjährige Krieg?|Mit dem Prager Fenstersturz|Mit der Krönung Ferdinands II.;Mit der Schlacht am Weißen Berg;Mit der Ermordung Wallensteins
+1750|geschichte|m|Wie heißen die Kriege zwischen den Häusern York und Lancaster im 15. Jahrhundert?|Rosenkriege|Lilienkriege;Tulpenkriege;Hundertjähriger Krieg
+1751|geografie|m|Welche dieser Sprachen ist keine indogermanische Sprache?|Finnisch|Englisch;Hindi;Russisch
+1752|geschichte|m|Auf welcher Insel wurde Napoleon Bonaparte geboren?|Korsika|Elba;Sardinien;St. Helena
+1753|geschichte|m|Welcher Verschwörer wollte 1605 das englische Parlament in die Luft sprengen?|Guy Fawkes|Robert Catesby;Oliver Cromwell;Thomas Becket
+1754|geschichte|e|In welchem Jahr eroberte Wilhelm der Eroberer England?|1066|1123;1205;901
+1755|geschichte|h|Wer war der letzte Kaiser von Mexiko?|Maximilian I. (Ferdinand Maximilian von Österreich)|Napoleon III.;Agustín de Iturbide;Porfirio Díaz
+1757|geschichte|h|Welcher US-Präsident soll seinem Vater als Kind gestanden haben, einen Kirschbaum gefällt zu haben?|George Washington|Abraham Lincoln;Thomas Jefferson;John Adams
+1760|geschichte|m|Gegen welches Land führten die Niederlande den Achtzigjährigen Krieg?|Spanien|Frankreich;England;Portugal
+1762|geschichte|e|In welchem Jahr endete der Zweite Weltkrieg?|1945|1943;1947;1950
+1763|geschichte|h|Die Monarchen welcher Länder waren im Ersten Weltkrieg eng miteinander verwandt?|Großbritannien, Deutschland, Russland|Frankreich, Russland, Deutschland;Serbien, Russland, Österreich;Deutschland, Spanien, Italien
+1764|geschichte|m|Unter welchem Kaiser erreichte das Römische Reich seine größte Ausdehnung?|Trajan|Augustus;Claudius;Konstantin der Große
+1766|geschichte|h|Wer führte Schweden im Großen Nordischen Krieg?|Karl XII.|Gustav II. Adolf;Peter der Große;Christina
+1769|geschichte|h|Welches südostasiatische Land hieß früher „Lan Xang“ (Land der Million Elefanten)?|Laos|Kambodscha;Vietnam;Thailand
+1770|geschichte|h|Welche Schlacht gilt oft als Beginn des Untergangs des Weströmischen Reichs?|Schlacht von Adrianopel (378)|Schlacht im Teutoburger Wald (9);Schlacht an der Milvischen Brücke (312);Schlacht auf den Katalaunischen Feldern (451)
+1773|geschichte|m|In welchem Jahr ereignete sich der große Börsenkrach an der Wall Street?|1929|1932;1923;1919
+1774|geschichte|m|In welchem Jahr begann der Koreakrieg?|1950|1945;1960;1953
+1776|geschichte|e|An welchem Tag begann mit dem Überfall auf Polen der Zweite Weltkrieg?|1. September 1939|22. Juni 1941;7. Dezember 1941;3. September 1939
+1777|geschichte|h|In welcher Branche arbeiteten die ursprünglichen „Ludditen“, die Maschinen zerstörten?|Textilindustrie|Landwirtschaft;Bergbau;Eisenbahnbau
+1778|geschichte|h|Welcher Volksgruppe gehörte Sultan Saladin an?|Kurden|Araber;Türken;Perser
+1779|geschichte|e|Wie lautete der Deckname für den deutschen Überfall auf die Sowjetunion 1941?|Unternehmen Barbarossa|Unternehmen Seelöwe;Unternehmen Zitadelle;Unternehmen Taifun
+1780|geschichte|h|Welches Schicksal hatten die sechs Frauen Heinrichs VIII. der Reihe nach?|Geschieden, geköpft, gestorben, geschieden, geköpft, überlebt|Geköpft, gestorben, geschieden, geschieden, geköpft, überlebt;Gestorben, geköpft, geschieden, geköpft, überlebt, geschieden;Überlebt, geköpft, gestorben, geschieden, geschieden, geköpft
+1781|geschichte|m|In welchem Land fand 2004/05 die „Orange Revolution“ statt?|Ukraine|Belarus;Georgien;Litauen
+1783|geschichte|m|Wer führte Frankreich während der „Schreckensherrschaft“ der Revolution?|Maximilien de Robespierre|Napoleon Bonaparte;Jean-Paul Marat;Ludwig XVI.
+1784|geschichte|e|In welchem Krieg wurden Atombomben auf Hiroshima und Nagasaki abgeworfen?|Zweiter Weltkrieg|Koreakrieg;Russisch-Japanischer Krieg;Vietnamkrieg
+1789|geschichte|h|Womit wurde der Scharlatan John R. Brinkley in den 1920er-Jahren in den USA reich?|Mit Transplantationen von Ziegenhoden|Mit Bluttransfusionen von Schweinen;Mit Wunderwasser aus Kansas;Mit Haarwuchsmitteln aus Pferdemist
+1790|geschichte|e|Welche Stadt wurde 1453 von den Osmanen erobert?|Konstantinopel|Rom;Wien;Athen
+1792|geschichte|e|Wer war während des größten Teils des Zweiten Weltkriegs britischer Premierminister?|Winston Churchill|Neville Chamberlain;Clement Attlee;Anthony Eden
+1793|geschichte|e|In welchem Land herrschte der Diktator Pol Pot?|Kambodscha|Laos;Nordkorea;Vietnam
+1795|geschichte|h|Wie lange dauerte der Warschauer Aufstand 1944?|63 Tage|20 Tage;7 Tage;224 Tage
+1796|geschichte|m|Welche Nationalität hatte Arthur Scherbius, der Erfinder der Verschlüsselungsmaschine Enigma?|Deutsch|Britisch;Polnisch;Amerikanisch
+1797|geschichte|m|Wer kam 2010 beim Flugzeugabsturz bei Smolensk ums Leben?|Der polnische Staatspräsident|Der russische Ministerpräsident;Der Papst;Der ukrainische Präsident
+1798|geschichte|m|An welcher Krankheit litt US-Präsident Franklin D. Roosevelt?|Kinderlähmung (Polio)|Tuberkulose;Multiple Sklerose;Diabetes
+1799|kunst|m|Welcher Architekt entwarf das Haus „Fallingwater“ in Pennsylvania?|Frank Lloyd Wright|Ludwig Mies van der Rohe;Frank Gehry;Le Corbusier
+1800|geschichte|h|In welchem Jahr veröffentlichte Ludwik Zamenhof das erste Lehrbuch der Plansprache Esperanto?|1887|1897;1905;1915
+1802|geschichte|m|Auf welcher Seite kämpfte Francisco Franco im Spanischen Bürgerkrieg?|Nationalisten|Republikaner;Volksfront;Anarchisten
+1803|geschichte|m|Welcher Europäer sichtete 1642 als Erster Neuseeland?|Abel Tasman|James Cook;Christoph Kolumbus;Ferdinand Magellan
+1804|geschichte|m|Wer erschoss 1914 in Sarajevo Erzherzog Franz Ferdinand?|Gavrilo Princip|Nedeljko Čabrinović;Oskar Potiorek;Danilo Ilić
+1806|geschichte|e|Welcher deutsche General wurde „Wüstenfuchs“ genannt?|Erwin Rommel|Gerd von Rundstedt;Wilhelm Keitel;Heinz Guderian
+1807|literatur|m|Welchem griechischen Philosophen wird der Satz „Ich weiß, dass ich nichts weiß“ zugeschrieben?|Sokrates|Aristoteles;Platon;Pythagoras
+1810|geschichte|m|Wie hieß New York ursprünglich, als es eine niederländische Kolonie war?|Nieuw Amsterdam|New London;Neu-Rotterdam;Fort Orange
+1812|geschichte|m|Wer war der erste Präsident Kenias?|Jomo Kenyatta|Daniel arap Moi;Julius Nyerere;Kwame Nkrumah
+1814|geschichte|h|Wie alt war Tutanchamun ungefähr, als er starb?|19|25;15;30
+1815|geschichte|h|In welchem Jahr entstand der Staat Kanada als Dominion?|1867|1776;1812;1901
+1817|geschichte|h|Welcher byzantinische Kaiser ließ die Hagia Sophia in ihrer heutigen Form errichten?|Justinian I.|Konstantin der Große;Theodosius I.;Basileios II.
+1819|geschichte|m|Wer war der Lehrer Alexanders des Großen?|Aristoteles|Sokrates;Platon;Diogenes
+1820|geschichte|h|In welchem Jahr feierte Finnland 100 Jahre Unabhängigkeit?|2017|2016;2018;2015
+1823|geschichte|e|Welches Land gehörte im Zweiten Weltkrieg nicht zu den Achsenmächten?|Sowjetunion|Italien;Deutschland;Japan
+1824|geschichte|e|Welchen Spitznamen hatte der Jagdflieger Manfred von Richthofen?|Der Rote Baron|Der Schwarze Ritter;Der Blaue Max;Der Eiserne Adler
+1825|geschichte|e|In welchem Jahr sank die Titanic?|1912|1905;1915;1921
+1826|geschichte|h|Welches Jahr ging als „Jahr ohne Sommer“ in die Geschichte ein?|1816|1823;1848;1789
+1828|geschichte|h|In welcher Straße brach 1666 der Große Brand von London aus?|Pudding Lane|Baker Street;Fleet Street;Downing Street
+1831|geschichte|h|Unter welchem Namen wurde Rodrigo Borgia Papst?|Alexander VI.|Julius II.;Leo X.;Innozenz VIII.
+1832|kunst|m|Wer war der griechische Gott der Sonne?|Helios|Zeus;Hades;Hermes
+1833|geschichte|m|Welche Kultur erbaute Chichén Itzá?|Maya|Azteken;Inka;Olmeken
+1834|geschichte|m|In welchem Jahr krönte sich Napoleon zum Kaiser der Franzosen?|1804|1799;1806;1812
+1835|geschichte|m|Welcher US-Präsident nahm 1945 an der Potsdamer Konferenz teil?|Harry S. Truman|Franklin D. Roosevelt;Dwight D. Eisenhower;Herbert Hoover
+1836|geschichte|h|Wer ging als letzter Sieger aus dem römischen Vierkaiserjahr 69 n. Chr. hervor?|Vespasian|Vitellius;Otho;Galba
+1837|wissenschaft|e|Wer entdeckte das Penicillin?|Alexander Fleming|Robert Koch;Louis Pasteur;Paul Ehrlich
+1838|geschichte|e|In welchem Jahr endete der Erste Weltkrieg?|1918|1914;1916;1919
+1839|geschichte|e|In welchem Jahr landeten Neil Armstrong und Buzz Aldrin auf dem Mond?|1969|1965;1967;1972
+1840|geschichte|m|Welcher US-Präsident war 1991 zu Beginn des Golfkriegs im Amt?|George H. W. Bush|Ronald Reagan;Bill Clinton;George W. Bush
+1846|geschichte|h|In welchem Jahr endete der Große Nordische Krieg zwischen Russland und Schweden?|1721|1709;1700;1763
+1847|literatur|m|In welchem Krieg kämpfte George Orwell als Freiwilliger und wurde schwer verwundet?|Spanischer Bürgerkrieg|Erster Weltkrieg;Zweiter Weltkrieg;Russischer Bürgerkrieg
+1848|geschichte|m|Welcher chinesische Militärstratege schrieb „Die Kunst des Krieges“?|Sunzi (Sun Tzu)|Konfuzius;Laozi;Dschingis Khan
+1849|geschichte|h|Wofür stand die Abkürzung „RMS“ im Namen der Titanic?|Royal Mail Ship|Royal Majesty Service;Regular Maritime Service;Royal Marine Steamer
+1852|geschichte|h|Wie heißt der Palast Heinrichs VIII. an der Themse bei Richmond?|Hampton Court|St James’s Palace;Buckingham Palace;Windsor Castle
+1854|geschichte|e|Unter welchem Namen ist der deutsche Staat zwischen 1919 und 1933 bekannt?|Weimarer Republik|Deutsche Demokratische Republik;Bundesrepublik Deutschland;Norddeutscher Bund
+1855|geschichte|m|Welche Schlacht des Ersten Weltkriegs dauerte mit rund 300 Tagen am längsten?|Schlacht um Verdun|Schlacht von Tannenberg;Schlacht bei Amiens;Schlacht an der Marne
+1856|geschichte|h|Nach welchem Volk sind die Kriege benannt, die ab 1845 in Neuseeland stattfanden?|Māori|Papua;Aborigines;Samoaner
+1857|geschichte|m|Wofür steht die Abkürzung IRA im Nordirlandkonflikt?|Irish Republican Army|Irish Rebel Alliance;Irish Royal Army;Irish Resistance Association
+1860|geschichte|m|Welche Kolonialmacht beging Anfang des 20. Jahrhunderts den Völkermord an den Herero und Nama?|Deutschland|Großbritannien;Belgien;Portugal
+1861|geschichte|m|Wer setzte sich nach Stalins Tod als Führer der Sowjetunion durch?|Nikita Chruschtschow|Lawrenti Beria;Wjatscheslaw Molotow;Leonid Breschnew
+1862|geschichte|e|Welcher französische König wurde „Sonnenkönig“ genannt?|Ludwig XIV.|Ludwig XIII.;Ludwig XV.;Ludwig XVI.
+1866|geschichte|h|An welchem Tag erklärte Österreich-Ungarn Serbien den Krieg, womit der Erste Weltkrieg begann?|28. Juli 1914|28. Juni 1914;1. August 1914;4. August 1914
+1868|geschichte|m|Welcher dieser Namen war kein Landungsabschnitt bei der Landung in der Normandie?|Silver|Gold;Juno;Sword
+1869|geschichte|h|Wem wird der ontologische Gottesbeweis ursprünglich zugeschrieben?|Anselm von Canterbury|René Descartes;Immanuel Kant;Thomas von Aquin
+1870|geschichte|h|In welchem Land führte Toussaint Louverture einen erfolgreichen Sklavenaufstand an?|Haiti|Kuba;Jamaika;Brasilien
+1871|geschichte|h|Welcher Scharfschütze hat die meisten bestätigten Abschüsse?|Simo Häyhä|Chris Kyle;Wassili Saizew;Craig Harrison
+1872|geschichte|h|Wofür war die Spitze des Empire State Building ursprünglich gedacht?|Als Ankermast für Luftschiffe|Als Blitzableiter;Als Funkantenne;Als Fahnenmast
+1874|geschichte|h|Welcher englische König sah sich 1381 dem Bauernaufstand gegenüber?|Richard II.|Eduard III.;Heinrich IV.;Heinrich V.
+1875|geschichte|e|Welcher Konflikt forderte die meisten Todesopfer der Geschichte?|Zweiter Weltkrieg|Erster Weltkrieg;Dreißigjähriger Krieg;Taiping-Aufstand
+1876|geschichte|h|In welchem Jahr löste sich Norwegen aus der Union mit Schweden?|1905|1925;1814;1945
+1878|geschichte|m|Wo befand sich Abraham Lincoln, als er 1865 erschossen wurde?|Im Theater|Auf einem Schiff;In seinem Arbeitszimmer;Auf einer Kundgebung
+1880|geschichte|m|Was geschah am 6. Juni 1944?|Die Landung der Alliierten in der Normandie (D-Day)|Der Abwurf der Atombombe auf Hiroshima;Der Angriff auf Pearl Harbor;Die Befreiung von Paris
+1881|wissenschaft|m|Wie oft war Albert Einstein verheiratet?|Zweimal|Einmal;Dreimal;Viermal
+1882|geschichte|h|Wer flog als erster Mensch zweimal ins All?|Gus Grissom|Juri Gagarin;Wladimir Komarow;John Glenn
+1883|geschichte|e|In welchem Jahr ereignete sich die Reaktorkatastrophe von Tschernobyl?|1986|1991;1979;1998
+1884|geschichte|h|In welchem Jahr verübte die Aum-Sekte den Sarin-Anschlag auf die Tokioter U-Bahn?|1995|2001;2011;1989
+1885|geschichte|m|Wann zerstörte der Ausbruch des Vesuvs die Stadt Pompeji?|79 n. Chr.|62 n. Chr.;31 v. Chr.;410 n. Chr.
+1887|geschichte|h|Welche Länder führten in den 1960er-Jahren den sogenannten „Langustenkrieg“?|Frankreich und Brasilien|Kanada und Norwegen;Australien und Neuseeland;USA und Kanada
+1888|geschichte|m|Welches Land brachte als erstes einen Gegenstand ins Weltall?|Deutschland (mit der Rakete V2)|USA;Sowjetunion;China
+1889|geschichte|h|In welcher Stadt ereignete sich 1858 der „Große Gestank“?|London|Paris;New York;Hamburg
+1890|sport|e|Welcher Sport wurde als erster auf dem Mond betrieben?|Golf|Fußball;Tennis;Baseball
+1891|geschichte|e|Wer führte die Oktoberrevolution in Russland an?|Lenin|Stalin;Gorbatschow;Trotzki
+1892|geschichte|e|Wer führte Jugoslawien nach dem Zweiten Weltkrieg?|Josip Broz Tito|Slobodan Milošević;Enver Hoxha;Nicolae Ceaușescu
+1894|wissenschaft|h|Welcher Physiker sagte als erster die Existenz von Antimaterie voraus?|Paul Dirac|Niels Bohr;Albert Einstein;Werner Heisenberg
+1895|geschichte|m|Wie hieß der Bomber, der die Atombombe über Hiroshima abwarf?|Enola Gay|Bockscar;Memphis Belle;Spirit of St. Louis
+1896|geschichte|m|Welches der sieben Weltwunder der Antike ist heute noch erhalten?|Die Cheops-Pyramide in Gizeh|Der Koloss von Rhodos;Der Leuchtturm von Alexandria;Die Zeusstatue von Olympia
+1898|geschichte|h|Wie nennt man den Austausch von Pflanzen, Tieren und Krankheiten zwischen Alter und Neuer Welt nach 1492?|Kolumbischer Austausch|Dreieckshandel;Seidenstraße;Hanse
+1899|geschichte|m|Wie heißen die Konflikte zwischen Großbritannien und Island um Fischereirechte?|Kabeljaukriege|Heringskriege;Hummerkriege;Makrelenkriege
+1901|geschichte|h|Welche Reihenfolge der persischen Großreiche ist chronologisch richtig?|Meder, Achämeniden, Parther, Sassaniden|Meder, Achämeniden, Sassaniden, Parther;Achämeniden, Meder, Parther, Sassaniden;Parther, Meder, Achämeniden, Sassaniden
+1904|musik|m|An welches Ereignis erinnert Tschaikowskis „Ouvertüre 1812“?|Napoleons Russlandfeldzug|Den britisch-amerikanischen Krieg von 1812;Die Russische Revolution;Den Krimkrieg
+1905|geschichte|m|In welchem heutigen Land wurde Josef Stalin geboren?|Georgien|Russland;Ukraine;Armenien
+1906|geschichte|h|Welche dieser Sprachen ist keine semitische Sprache?|Sumerisch|Maltesisch;Akkadisch;Hebräisch
+1908|geschichte|h|Welches Land hielt Hongkong besetzt, bevor Großbritannien es 1945 zurückerhielt?|Japan|China;Frankreich;Russland
+1911|geschichte|m|Auf welchen Tag fallen die Iden des März, an denen Caesar ermordet wurde?|15. März|14. März;1. März;31. März
+1913|geschichte|m|In welcher Religion sind die Veden heilige Schriften?|Hinduismus|Judentum;Islam;Buddhismus
+1915|geschichte|e|Wer war 1871 der erste Reichskanzler des Deutschen Reiches?|Otto von Bismarck|Wilhelm I.;Leo von Caprivi;Friedrich III.
+1916|geschichte|e|Welches hölzerne Tier bauten die Griechen der Sage nach, um nach Troja zu gelangen?|Ein Pferd|Einen Stier;Einen Elefanten;Einen Wolf
+1918|literatur|h|In welchem Werk Platons verteidigt sich Sokrates vor dem Gericht von Athen?|Apologie|Euthyphron;Nomoi (Gesetze);Politeia (Der Staat)
+1919|geschichte|m|Welche Kultur gilt als eine der ältesten Hochkulturen der Menschheit?|Sumerer|Babylonier;Assyrer;Phönizier
+1920|geschichte|h|Wo wurde der Seefahrer Ferdinand Magellan 1521 getötet?|Auf den Philippinen|Auf den Kanarischen Inseln;Auf Guam;In Patagonien
+1921|politik|m|In welchem Land begann 2010 der „Arabische Frühling“?|Tunesien|Marokko;Syrien;Ägypten
+1924|geschichte|e|In welchem Jahr fiel die Berliner Mauer?|1989|1987;1990;1991
+1925|geschichte|e|In welchem Jahr begann der Erste Weltkrieg?|1914|1905;1918;1912
+1926|geschichte|h|Wie viele Jahre dauerte der Hundertjährige Krieg tatsächlich?|116|100;90;101
+1927|geschichte|h|Was verkauften die ersten Münzautomaten in London um 1880?|Postkarten|Alkohol;Zigaretten;Limonade
+1929|geschichte|h|In welchem Land fand 1854 die Eureka-Rebellion der Goldgräber statt?|Australien|Kanada;Südafrika;Neuseeland
+1930|geschichte|e|Welches Land gehörte im Ersten Weltkrieg nicht zu den Mittelmächten?|Spanien|Österreich-Ungarn;Osmanisches Reich;Deutschland
+1931|geschichte|m|In welchem Jahr ereignete sich das Erdbeben mit Tsunami im Indischen Ozean am zweiten Weihnachtstag?|2004|2006;2011;2002
+1932|geschichte|e|Nach dem Überfall auf welches Land erklärten Großbritannien und Frankreich 1939 Deutschland den Krieg?|Polen|Tschechoslowakei;Österreich;Dänemark
+1937|geschichte|e|In welchem Jahr gab Großbritannien Hongkong an China zurück?|1997|1999;1984;2000
+1940|geschichte|h|Gegen welchen englischen König richtete sich die Pulververschwörung von 1605?|Jakob I.|Elisabeth I.;Karl I.;Heinrich VIII.
+1941|literatur|e|Wem wird die „Odyssee“ zugeschrieben?|Homer|Aristoteles;Sophokles;Vergil
+1945|geschichte|h|Mit welcher seiner sechs Frauen war Heinrich VIII. am längsten verheiratet?|Katharina von Aragón|Anne Boleyn;Jane Seymour;Catherine Parr
+1946|geschichte|m|Welches afrikanische Land konnte sich der Kolonialisierung am erfolgreichsten widersetzen?|Äthiopien|Elfenbeinküste;Kongo;Namibia
+1948|geschichte|m|Wie alt war Adolf Hitler, als er starb?|56|43;65;61
+1949|geschichte|h|Welcher Physiker arbeitete am Atomprojekt des nationalsozialistischen Deutschlands mit?|Werner Heisenberg|John von Neumann;Albert Einstein;Lise Meitner
+1950|geschichte|e|In welchem Jahr fand die Schlacht bei Hastings statt?|1066|911;1204;1415
+1952|geschichte|e|Welches Land war früher die Kolonialmacht in Brasilien?|Portugal|Spanien;Niederlande;Frankreich
+1953|geschichte|h|Wodurch wurden die mongolischen Flotten bei ihren Invasionen Japans vor allem gestoppt?|Durch Taifune|Durch eine Seuche;Durch Samurai-Flotten;Durch Hungersnot
+1954|geschichte|e|In welchem Land fand die Schlacht an der Somme statt?|Frankreich|Belgien;Deutschland;Italien
+1955|essen|m|Wo wurden Kartoffeln ursprünglich angebaut?|In Südamerika (Anden)|In Irland;In Nordamerika;In Indien
+1956|geschichte|h|Worüber veröffentlichte Nostradamus 1555 neben seinen Prophezeiungen ein Buch?|Über das Einkochen von Marmeladen|Über das Abrichten von Papageien;Über Falschspiel beim Kartenspiel;Über die Seefahrt
+1958|geschichte|h|Wer war der erste Herrscher Haitis nach der Unabhängigkeit?|Jean-Jacques Dessalines|Toussaint Louverture;Henri Christophe;Alexandre Pétion
+1962|geschichte|m|An welchem Tag wurde Adolf Hitler zum Reichskanzler ernannt?|30. Januar 1933|1. September 1939;27. Februar 1933;9. November 1923
+1963|geschichte|h|Wann endete die Belagerung Leningrads im Zweiten Weltkrieg?|Januar 1944|September 1943;Mai 1945;März 1942
+1964|musik|h|Wie viele Klaviersonaten schrieb Ludwig van Beethoven (mit Opuszahl)?|32|50;24;9
+1966|geschichte|h|Welcher britische König war auch als „Wilhelm von Oranien“ bekannt?|Wilhelm III.|Wilhelm I.;Wilhelm II.;Wilhelm IV.
+1967|geschichte|m|Wie lautete der eigentliche Name von Dschingis Khan?|Temüdschin|Möngke;Ögedei;Kublai
+1968|geschichte|m|Welches Land wird „Friedhof der Imperien“ genannt?|Afghanistan|Irak;Russland;Vietnam
+1969|geschichte|h|Wann erklärte Litauen seine Unabhängigkeit von der Sowjetunion?|11. März 1990|25. Dezember 1991;3. Oktober 1990;20. April 1989
+1970|geschichte|h|In welchem Jahr fand die Schlacht von Azincourt statt?|1415|1346;1453;1356
+1972|geschichte|m|Wo wurde der Zweite Burenkrieg ab 1899 ausgetragen?|Im südlichen Afrika|In Argentinien;In Indien;In Australien
+1974|geschichte|m|Welches Säugetier gelangte als erstes in eine Erdumlaufbahn?|Die Hündin Laika|Der Schimpanse Ham;Die Hündin Belka;Der Affe Albert
+1976|geschichte|m|In welchem Jahr fand die Schlacht um Verdun statt?|1916|1917;1915;1918
+1978|geschichte|m|In welchem Jahr wurde der Suezkanal eröffnet?|1869|1859;1914;1889
+1980|geschichte|e|Wie lange dauerte der Zweite Weltkrieg in Europa ungefähr?|6 Jahre|4 Jahre;5 Jahre;8 Jahre
+1982|geschichte|e|Wem wird der Satz „Sollen sie doch Kuchen essen“ zugeschrieben, obwohl sie ihn wohl nie gesagt hat?|Marie Antoinette|Katharina die Große;Elisabeth I.;Kaiserin Sisi
+1983|geschichte|e|In welchem Jahr zerfiel die Sowjetunion?|1991|1989;1990;1993
+1984|geschichte|h|Mit welchem englischen König war Eleonore von Aquitanien verheiratet?|Heinrich II.|Richard I. Löwenherz;Heinrich I.;Johann Ohneland
+1985|geschichte|m|Wie viele bemannte Mondlandungen gab es im Apollo-Programm?|6|1;3;9
+1990|geschichte|m|Unter welchem Namen wurde William Frederick Cody bekannt?|Buffalo Bill|Billy the Kid;Wild Bill Hickok;Wyatt Earp
+1991|geschichte|h|Wie lautete der eigentliche Name des albanischen Nationalhelden Skanderbeg?|Gjergj Kastrioti|Ismail Qemali;Ahmet Zogu;Lekë Dukagjini
+1994|geschichte|m|Welche beiden Republiken erklärten 1991 als erste ihre Unabhängigkeit von Jugoslawien?|Slowenien und Kroatien|Mazedonien und Montenegro;Slowenien und Mazedonien;Bosnien und Serbien
+1995|geschichte|h|Wer ist der Nationalheld der Philippinen, der den Widerstand gegen die spanische Kolonialherrschaft inspirierte?|José Rizal|Simón Bolívar;Benito Juárez;José de San Martín
+1996|geschichte|h|In welchem Jahr schlossen sich die australischen Kolonien zu einem Bundesstaat zusammen?|1901|1910;1888;1919
+1997|geschichte|m|Welches dieser Länder gehörte nicht zur Sowjetunion?|Afghanistan|Turkmenistan;Kasachstan;Usbekistan
+1998|geschichte|e|Wer flog 1961 als erster Mensch ins Weltall?|Juri Gagarin|Neil Armstrong;Alan Shepard;Sigmund Jähn
+1999|geschichte|h|Wer wurde in den Rosenkriegen „der Königsmacher“ genannt?|Richard Neville, Earl of Warwick|Richard III.;Heinrich VII.;Edmund Beaufort
+2000|technik|h|Welcher britische Erfinder entwickelte die Sämaschine?|Jethro Tull|Charles Babbage;James Watt;Richard Arkwright
+2001|geschichte|h|Wie hieß die deutsche Offensive auf Moskau im Oktober 1941?|Unternehmen Taifun|Unternehmen Barbarossa;Unternehmen Zitadelle;Fall Blau
+2003|geschichte|h|Wie lautete der Deckname der alliierten Landung in Südfrankreich im August 1944?|Operation Dragoon|Operation Overlord;Operation Market Garden;Operation Torch
+2005|geschichte|e|Welches dieser Länder blieb im Zweiten Weltkrieg neutral?|Schweiz|Vereinigtes Königreich;Frankreich;Italien
+2007|geschichte|h|Etwa welcher Anteil der Weltbevölkerung starb an der Spanischen Grippe 1918–1920?|3 bis 6 Prozent|10 bis 20 Prozent;1 bis 2 Prozent;Unter 0,5 Prozent
+2009|technik|m|In welchem Jahr wurde Google gegründet?|1998|1995;2001;2004
+2010|geschichte|m|Wie wurde Sokrates hingerichtet?|Durch einen Schierlingsbecher (Gift)|Durch Enthauptung;Durch Steinigung;Durch Kreuzigung
+2012|geschichte|e|Welches Ereignis markiert den Beginn des Zweiten Weltkriegs?|Der Überfall auf Polen 1939|Der Überfall auf die Sowjetunion 1941;Die Luftschlacht um England 1940;Der Anschluss Österreichs 1938
+2014|geschichte|m|Wer war die erste Ehefrau Heinrichs VIII.?|Katharina von Aragón|Jane Seymour;Anne Boleyn;Anna von Kleve
+2015|geschichte|h|Welcher australische Premierminister verschwand 1967 beim Schwimmen spurlos?|Harold Holt|Robert Menzies;Edmund Barton;Gough Whitlam
+2016|geschichte|m|Welcher König fiel 1485 in der Schlacht von Bosworth?|Richard III.|Eduard IV.;Heinrich VII.;Heinrich VI.
+2017|geschichte|m|Wie hieß das Entlaubungsmittel, das die USA im Vietnamkrieg versprühten?|Agent Orange|Phosgen;Senfgas;Napalm
+2018|geschichte|h|Welcher dieser Herrscher gehörte nicht zum Haus Habsburg?|Philipp V. von Spanien|Karl V.;Philipp II. von Spanien;Franz Joseph I.
+2020|geschichte|h|Die Ehe Isabellas von Kastilien mit Ferdinand von welchem Königreich begründete 1469 das spätere Spanien?|Aragón|Galicien;León;Navarra
+2022|wissenschaft|h|Welcher dieser Physiker arbeitete nicht am Manhattan-Projekt?|Murray Gell-Mann|Richard Feynman;J. Robert Oppenheimer;John von Neumann
+2023|geschichte|h|An welchem Tag wurde mit dem „Trinity“-Test die erste Atombombe gezündet?|16. Juli 1945|22. Juni 1945;6. August 1945;5. April 1945
+2025|geschichte|m|Wie hieß der berühmte Apachen-Anführer, der 1909 starb?|Geronimo|Sitting Bull;Red Cloud;Crazy Horse
+2027|geschichte|m|Wie nannte man das Bündnis aus Deutschland, Österreich-Ungarn, Osmanischem Reich und Bulgarien im Ersten Weltkrieg?|Mittelmächte|Achsenmächte;Entente;Dreibund
+2028|politik|m|Welches Land trat 2013 als bislang letztes der EU bei?|Kroatien|Bulgarien;Slowenien;Rumänien
+2029|geschichte|m|Mit welchem Friedensschluss endete 1648 der Dreißigjährige Krieg?|Westfälischer Friede|Vertrag von Versailles;Prager Frieden;Augsburger Religionsfrieden
+2030|geschichte|m|Welche war die letzte Mission des Apollo-Programms, die auf dem Mond landete?|Apollo 17|Apollo 13;Apollo 11;Apollo 15
+2031|geschichte|h|In welchem Jahr wurde der Gregorianische Kalender eingeführt?|1582|1623;1517;1555
+2032|geschichte|m|Welche Religionsgemeinschaft gründete Joseph Smith?|Die Mormonen|Die Zeugen Jehovas;Die Quäker;Die Amischen
+2033|geschichte|m|Wer war der erste römische Kaiser?|Augustus|Julius Caesar;Pompeius;Nero
+2035|geschichte|h|In welchem Jahr erhielt Norwegen seine Verfassung?|1814|1905;1848;1866
+2036|geschichte|m|Wer war bei Ausbruch des Zweiten Weltkriegs 1939 britischer Premierminister?|Neville Chamberlain|Stanley Baldwin;Winston Churchill;Ramsay MacDonald
+2037|geschichte|h|In welchen Jahren fand die Schlacht von Gallipoli statt?|1915–1916|1914–1918;1914–1915;1916–1917
+2041|geschichte|m|An welchem Tag wurde Adolf Hitler geboren?|20. April 1889|12. Juni 1889;6. Februar 1889;20. April 1899
+2042|geschichte|m|In welchem Ort wurde 1968 das erste Legoland eröffnet?|Billund (Dänemark)|Günzburg (Deutschland);Windsor (England);Kopenhagen (Dänemark)
+2044|wissenschaft|h|Wofür erhielt Albert Einstein den Nobelpreis für Physik?|Für die Erklärung des photoelektrischen Effekts|Für die Relativitätstheorie;Für die Formel E = mc²;Für die Entdeckung der Gravitationswellen
+2045|geschichte|m|Welche beiden Länder bildeten vom 16. bis 18. Jahrhundert eine gemeinsame Adelsrepublik?|Polen und Litauen|Schweden und Finnland;Dänemark und Norwegen;Österreich und Ungarn
+2046|musik|m|Welcher Musikepoche wird der Komponist Frédéric Chopin zugeordnet?|Romantik|Klassik;Barock;Renaissance
+2047|geschichte|h|In welchem heutigen Land lag die antike Landschaft Phrygien?|Türkei|Syrien;Griechenland;Ägypten
+2048|geschichte|e|Während welches Konflikts ereignete sich die Kubakrise?|Kalter Krieg|Zweiter Weltkrieg;Koreakrieg;Vietnamkrieg
+2050|geschichte|e|Welches Bauwerk gehört nicht zu den sieben Weltwundern der Antike?|Chinesische Mauer|Cheops-Pyramide;Koloss von Rhodos;Hängende Gärten von Babylon
+2054|geschichte|m|Wer war der Erbauer des Suezkanals?|Ferdinand de Lesseps|Gustave Eiffel;Isambard Kingdom Brunel;Alfred Nobel
+2055|geschichte|h|Wie lautete Napoleons Name in seiner ursprünglichen italienischen Form?|Napoleone di Buonaparte|Napoleone de Bonapartino;Napoléon de Bonneparte;Napoleone Bonaparti
+2058|geschichte|h|Was entdeckten Hirten 1946/47 in Höhlen bei Qumran?|Die Schriftrollen vom Toten Meer|Den Schatz des Priamos;Das Grab Tutanchamuns;Die Bundeslade
+2059|geschichte|m|Auf welches Jahr datiert die Sage die Gründung Roms?|753 v. Chr.|902 v. Chr.;509 v. Chr.;44 v. Chr.
+2061|geschichte|m|Wer rief 1949 die Volksrepublik China aus?|Mao Zedong|Deng Xiaoping;Zhou Enlai;Chiang Kai-shek
+2063|geschichte|e|Wie hieß die deutsche Währung bis zur Einführung des Euro-Bargelds 2002?|D-Mark|Reichsmark;Gulden;Taler
+2064|geschichte|e|Wer war Hannibal?|Ein karthagischer Feldherr|Ein römischer Kaiser;Ein griechischer Philosoph;Ein ägyptischer Pharao
+2066|geschichte|m|In welchem Gefängnis saß Adolf Hitler 1924 in Haft?|Landsberg am Lech|Spandau;Stadelheim;Hohenasperg
+2068|technik|h|Wer erfand 1733 den „Schnellschützen“, eine Schlüsselerfindung der Industrialisierung der Weberei?|John Kay|James Hargreaves;Richard Arkwright;Edmund Cartwright
+2069|geschichte|m|Welcher Papst krönte Karl den Großen am Weihnachtstag 800 zum Kaiser?|Leo III.|Gregor I.;Urban II.;Stephan II.
+2070|geschichte|m|Welcher Revolutionär wurde aus der Sowjetunion verbannt und 1940 in Mexiko ermordet?|Leo Trotzki|Lew Kamenew;Nikolai Bucharin;Grigori Sinowjew
+2072|geschichte|e|Auf welche Insel wurde Napoleon nach der Niederlage bei Waterloo verbannt?|St. Helena|Elba;Korsika;Malta
+2075|geschichte|m|Wie hieß Sri Lanka bis 1972?|Ceylon|Siam;Formosa;Birma
+2076|geschichte|m|In welchem Jahr überfiel der Irak Kuwait?|1990|1992;1988;1980
+2077|geschichte|e|Welcher Feldherr überquerte mit Kriegselefanten die Alpen?|Hannibal|Julius Caesar;Alexander der Große;Attila
+2078|geschichte|m|In welchem Jahr wurde die Volksrepublik China gegründet?|1949|1945;1937;1956
+2081|geschichte|e|Welches dieser Länder gehörte im Zweiten Weltkrieg zu den Alliierten?|Sowjetunion|Italien;Ungarn;Japan
+2082|geschichte|h|In welchem Jahr wurde Jamaika unabhängig?|1962|1947;1973;1981
+2083|geschichte|h|Welche Seeschlacht gilt als Wendepunkt des Pazifikkriegs?|Schlacht um Midway|Angriff auf Pearl Harbor;Schlacht im Korallenmeer;Schlacht um Iwo Jima
+2084|wissenschaft|h|In welchem Jahr wurde der letzte natürliche Fall von Pocken registriert?|1977|1982;1965;1990
+2089|literatur|m|In welchem Werk beschreibt Niccolò Machiavelli, wie ein Herrscher seine Macht sichert?|Der Fürst (Il Principe)|Der Staat;Leviathan;Utopia
+2091|sport|m|Unter welchem Namen tritt Taiwan bei Olympischen Spielen an?|Chinese Taipei|Taiwan;Republik China;Formosa
+2092|politik|h|Welche skurrile Figur trat 2015, 2017 und 2019 gegen britische Premierminister in deren Wahlkreis an?|Lord Buckethead|Captain Crumpet;Mister Teapot;Sir Umbrella
+2096|politik|h|Wie heißen Vater und Sohn, die beide Premierminister Kanadas wurden?|Pierre und Justin Trudeau|Brian und Ben Mulroney;John und Paul Martin;Lester und Geoffrey Pearson
+2097|politik|h|Welches Land trat 2017 als 29. Mitglied der NATO bei?|Montenegro|Nordmazedonien;Albanien;Kroatien
+2098|politik|h|Mit welchem Land brachen Saudi-Arabien und weitere Staaten 2017 die Beziehungen ab?|Katar|Bahrain;Iran;Oman
+2100|politik|m|Welcher Inselstaat im Pazifik ist eine konstitutionelle Monarchie mit eigenem König?|Tonga|Palau;Fidschi;Kiribati
+2103|politik|m|In welcher Stadt sitzen Regierung und Parlament der Niederlande?|Den Haag|Amsterdam;Utrecht;Rotterdam
+2104|politik|m|Wer wurde im Juli 2016 britische Premierministerin?|Theresa May|Liz Truss;Margaret Thatcher;Andrea Leadsom
+2105|politik|h|Wie viele stimmberechtigte Abgeordnete hat das US-Repräsentantenhaus?|435|100;538;50
+2107|politik|m|Welche Führerscheinklasse braucht man in der EU, um jedes Motorrad fahren zu dürfen?|A|B;C;D
+2113|politik|m|Die Pleite welcher Bank verschärfte 2008 die Finanzkrise?|Lehman Brothers|HSBC;Barclays;Deutsche Bank
+2115|politik|h|In welchem Land gingen 1991 rund 315 Millionen Menschen zur Wahl – damals ein Weltrekord?|Indien|USA;Sowjetunion;Brasilien
+2117|politik|m|Was versteht man unter Zentralismus?|Die Bündelung staatlicher Macht in einer zentralen Stelle|Die politische Mitte zwischen links und rechts;Strikte Neutralität eines Staates;Die Aufteilung der Macht auf Bundesländer
+2122|technik|h|China verbot ab 2000 den Verkauf von Spielkonsolen. In welchem Jahr wurde das Verbot vollständig aufgehoben?|2015|2012;2008;2019
+2123|politik|m|In welchem Jahr begann die Watergate-Affäre mit dem Einbruch ins Hauptquartier der Demokraten?|1972|1974;1968;1976
+2130|politik|h|Welches Hauptorgan der Vereinten Nationen ruht seit 1994?|Treuhandrat|Sekretariat;Generalversammlung;Wirtschafts- und Sozialrat
+2131|politik|m|Welches Land regierte Diktator Augusto Pinochet von 1973 bis 1990?|Chile|Argentinien;Paraguay;Bolivien
+2132|politik|h|Wer ist einer der beiden Kofürsten von Andorra?|Der französische Staatspräsident|Der spanische König;Der Papst;Der Fürst von Monaco
+2135|politik|e|Wer war der erste schwarze Präsident Südafrikas?|Nelson Mandela|Desmond Tutu;Thabo Mbeki;Steve Biko
+2137|politik|h|Welcher US-Präsident amtierte nie in Washington, D.C.?|George Washington|Abraham Lincoln;Thomas Jefferson;John Adams
+2138|kunst|e|Welche Nationalität hatte Pablo Picasso?|Spanisch|Französisch;Italienisch;Portugiesisch
+2139|literatur|m|Welches ist das älteste bekannte literarische Werk der Menschheit?|Das Gilgamesch-Epos|Die Ilias;Der Codex Hammurapi;Das Totenbuch
+2141|kunst|h|Welcher Kunstrichtung gehörte der Maler Piet Mondrian an?|De Stijl (Neoplastizismus)|Kubismus;Impressionismus;Surrealismus
+2143|kunst|e|Wer malte die Decke der Sixtinischen Kapelle aus?|Michelangelo|Leonardo da Vinci;Raffael;Botticelli
+2145|kunst|m|Welche Kunstrichtung begründete Pablo Picasso mit Georges Braque?|Kubismus|Futurismus;Expressionismus;Impressionismus
+2146|kunst|e|Welche Nationalität hatte der Surrealist Salvador Dalí?|Spanisch|Italienisch;Französisch;Mexikanisch
+2147|kunst|m|Welches Gemälde van Goghs zeigt den Blick aus seiner Anstalt in Saint-Rémy-de-Provence?|Die Sternennacht|Weizenfeld mit Raben;Der Sämann;Die Kirche von Auvers
+2148|kunst|h|Welcher französische Bildhauer entwarf die Freiheitsstatue?|Frédéric-Auguste Bartholdi|Auguste Rodin;Gustave Eiffel;Camille Claudel
+2150|kunst|m|Welches dieser Gemälde stammt nicht von Caspar David Friedrich?|Das Schwarze Meer|Das Eismeer;Der Wanderer über dem Nebelmeer;Der Mönch am Meer
+2151|kunst|m|Welches Gemälde stammt nicht von Vincent van Gogh?|Die neunte Woge|Caféterrasse am Abend;Das Schlafzimmer in Arles;Die Sternennacht
+2152|kunst|m|Welches dieser Bilder malte Jan Vermeer nicht?|Bacchus|Das Mädchen mit dem Perlenohrgehänge;Die Milchmagd;Die Spitzenklöpplerin
+2153|kunst|m|Welcher Künstler entwarf das Logo der Lutscher-Marke Chupa Chups?|Salvador Dalí|Pablo Picasso;Andy Warhol;Joan Miró
+2155|kunst|e|Wie heißt die japanische Kunst des Papierfaltens?|Origami|Ikebana;Ukiyo-e;Haiku
+2156|kunst|m|Wer malte das Bild „Nighthawks“ (Nachtschwärmer)?|Edward Hopper|Andy Warhol;Jackson Pollock;Norman Rockwell
+2157|kunst|m|Auf welche Insel zog Paul Gauguin, wo viele seiner bekanntesten Bilder entstanden?|Tahiti|Martinique;Sizilien;Korsika
+2158|kunst|h|Welches war das erste kommerziell erfolgreiche fotografische Verfahren?|Daguerreotypie|Kollodium-Nassplatte;Polaroid;Kodachrome
+2159|kunst|m|Auf welches Ereignis reagierte Picasso mit seinem Gemälde „Guernica“?|Die Bombardierung im Spanischen Bürgerkrieg|Den Ersten Weltkrieg;Den Krimkrieg;Den Spanisch-Amerikanischen Krieg
+2161|kunst|e|Welcher Maler schnitt sich einen Teil seines Ohrs ab?|Vincent van Gogh|Salvador Dalí;Rembrandt;Paul Gauguin
+2164|kunst|e|Wer schuf die berühmte Marmorstatue des David in Florenz?|Michelangelo|Bernini;Rodin;Donatello
+2166|kunst|h|In welchem Jahr schuf Albrecht Dürer das Aquarell „Feldhase“?|1502|1702;1402;1602
+2167|kunst|e|Wer malte das Wandgemälde „Das Abendmahl“ in Mailand?|Leonardo da Vinci|Michelangelo;Raffael;Tizian
+2168|kunst|e|Unter welchem Namen ist „La Gioconda“ besser bekannt?|Mona Lisa|Das Mädchen mit dem Perlenohrgehänge;Die Geburt der Venus;Die Dame mit dem Hermelin
+2169|kunst|h|Welcher griechische Bildhauer schuf die Statue der Athena Parthenos im Parthenon?|Phidias|Praxiteles;Myron;Polyklet
+2170|kunst|m|In welcher Stadt wurde Albrecht Dürer geboren und starb er?|Nürnberg|Augsburg;Bamberg;Würzburg
+2171|kunst|e|Wer malte das Fresko „Die Erschaffung Adams“?|Michelangelo|Leonardo da Vinci;Caravaggio;Rembrandt
+2173|kunst|e|Wer malte „Die Beständigkeit der Erinnerung“ mit den zerfließenden Uhren?|Salvador Dalí|René Magritte;Max Ernst;Joan Miró
+2174|kunst|e|Wer malte „Der Schrei“?|Edvard Munch|Vincent van Gogh;Egon Schiele;Gustav Klimt
+2175|kunst|m|Welcher Maler schrieb unter das Bild einer Pfeife „Ceci n’est pas une pipe“?|René Magritte|Henri Matisse;Amedeo Modigliani;Marcel Duchamp
+2176|kunst|h|Zu welcher Kunstrichtung zählt van Goghs „Sternennacht“?|Postimpressionismus|Romantik;Klassizismus;Expressionismus
+2177|kunst|m|Wessen Atelier hieß „The Factory“?|Andy Warhol|Roy Lichtenstein;David Hockney;Keith Haring
+2178|kunst|e|Welche Nationalität hatte Vincent van Gogh?|Niederländisch|Französisch;Belgisch;Deutsch
+2179|kunst|m|Welches Bauelement ist typisch für die Gotik?|Der Spitzbogen|Der Rundbogen;Die Kuppel;Der Dreiecksgiebel
+2180|kunst|m|Welcher Maler setzte seine Bilder aus vielen kleinen Farbpunkten zusammen (Pointillismus)?|Georges Seurat|Paul Cézanne;Claude Monet;Henri Rousseau
+2181|kunst|h|Was sind Marcel Duchamps „Readymades“?|Alltagsgegenstände, die zu Kunstwerken erklärt wurden|Bilder, die nur aus Farbflächen bestehen;Skulpturen aus gegossenem Stahl;Fotografien von Gemälden
+2182|kunst|e|Wer malte „Guernica“?|Pablo Picasso|Francisco de Goya;Salvador Dalí;Joan Miró
+2183|natur|m|Welches Tier ist das Nationaltier Indiens?|Tiger|Löwe;Elefant;Pfau
+2184|natur|m|Woraus besteht das Horn eines Nashorns?|Keratin|Knochen;Elfenbein;Kalk
+2185|natur|m|Warum züngeln Schlangen?|Um Duftstoffe aufzunehmen|Um zu trinken;Um Feinde zu bedrohen;Um Partner anzulocken
+2186|natur|m|Wie alt wird ein Hauskaninchen durchschnittlich?|8–12 Jahre|1–2 Jahre;3–5 Jahre;15–20 Jahre
+2188|natur|h|Wie lautet der wissenschaftliche Name des Geparden?|Acinonyx jubatus|Panthera onca;Lynx lynx;Felis catus
+2190|natur|e|Welches ist das schnellste Landtier?|Gepard|Löwe;Gazelle;Pferd
+2191|natur|m|Was für ein Tier ist eine Kreuzkröte?|Ein Amphib|Ein Reptil;Ein Insekt;Ein Fisch
+2193|natur|m|Ein Karnivore frisst Fleisch. Was frisst ein nucivores Tier?|Nüsse|Nichts;Früchte;Algen
+2194|natur|e|Wie lautet der wissenschaftliche Name des modernen Menschen?|Homo sapiens|Homo erectus;Homo habilis;Homo neanderthalensis
+2195|natur|e|In welchem Land leben Wombats ursprünglich?|Australien|Neuseeland;Papua-Neuguinea;Südafrika
+2197|natur|h|Welcher Vogel hat als Küken Krallen an den Flügeln?|Hoatzin|Kormoran;Kasuar;Sekretär
+2203|natur|h|Welcher Körperteil ist bei Molchen seitlich abgeflacht?|Der Schwanz|Der Kopf;Die Füße;Der Rumpf
+2204|natur|e|Wie viele Beine haben Schmetterlinge?|6|2;4;8
+2205|natur|e|Zu welcher Tierklasse gehören Molche?|Amphibien|Fische;Reptilien;Säugetiere
+2208|natur|m|Von welchem Tier stammt Kaschmirwolle?|Ziege|Schaf;Kamel;Lama
+2209|natur|h|Zehnfußkrebse (Decapoda) sind eine Ordnung der Krebstiere. Welches Tier gehört nicht dazu?|Krill|Hummer;Garnele;Krabbe
+2210|natur|e|Unter welchem Namen ist die Bovine spongiforme Enzephalopathie (BSE) bekannt?|Rinderwahnsinn|Maul- und Klauenseuche;Milchfieber;Schweinepest
+2211|natur|h|Wie heißt die Tierfamilie, zu der die Hauskatze gehört?|Felidae (Katzen)|Canidae (Hunde);Mustelidae (Marder);Viverridae (Schleichkatzen)
+2213|natur|m|Welche Farbe hat das Weibchen der Amsel?|Braun|Schwarz;Grau;Gelb
+2215|natur|e|Welche dieser Tierarten ist nicht ausgestorben?|Komodowaran|Beutelwolf;Japanischer Seelöwe;Dodo
+2218|natur|h|Was für ein Tier ist das „Bergküken“ (Mountain Chicken) aus der Karibik?|Ein Frosch|Ein Huhn;Eine Eidechse;Ein Papagei
+2219|natur|m|Was bedeutet „Hippopotamus“ auf Griechisch?|Flusspferd|Dickes Schwein;Wasserbüffel;Großes Maul
+2221|natur|h|Welches dieser Tiere ist keine Echse?|Brückenechse (Tuatara)|Komodowaran;Gila-Krustenechse;Grüner Leguan
+2223|natur|h|Welche dieser Hunderassen gehört zu den ältesten und war schon vor 400 v. Chr. bekannt?|Mops|Bulldogge;Boxer;Chihuahua
+2224|natur|h|Zu welchem Tierstamm gehören alle Säugetiere, Vögel und Reptilien?|Chordatiere|Stachelhäuter;Ringelwürmer;Gliederfüßer
+2226|natur|h|Welches kupferhaltige Protein färbt das Blut von Tintenfischen blau?|Hämocyanin|Hämoglobin;Myoglobin;Chlorophyll
+2228|natur|m|Welche dieser Schlangen ist nicht giftig?|Netzpython|Krait;Plättchen-Seeschlange;Schwarze Mamba
+2230|natur|m|In welchem Land lebt der flugunfähige Kakapo-Papagei?|Neuseeland|Südafrika;Australien;Madagaskar
+2231|natur|h|Welches dieser Nesseltiere ist keine echte Qualle, sondern eine Kolonie von Polypen?|Portugiesische Galeere|Seewespe;Irukandji-Qualle;Feuerqualle
+2232|natur|m|Welche Hunderasse wird traditionell mit der amerikanischen Feuerwehr verbunden?|Dalmatiner|Deutscher Schäferhund;Deutsche Dogge;Bernhardiner
+2233|natur|m|Wie lautet der wissenschaftliche Name des Grauwolfs?|Canis lupus|Canis aureus;Canis latrans;Vulpes vulpes
+2234|natur|m|Was für ein Tier ist ein Bonobo?|Ein Menschenaffe|Eine Raubkatze;Ein Papagei;Ein Lemur
+2235|natur|m|Wie heißt die männliche Biene, die aus einem unbefruchteten Ei schlüpft?|Drohne|Arbeiterin;Königin;Wächterin
+2237|natur|h|Wie lautet der wissenschaftliche Name des Eisbären?|Ursus maritimus|Ursus arctos;Ursus spelaeus;Thalarctos polaris
+2238|natur|m|Welches ist das schnellste Tier der Welt (im Sturzflug)?|Wanderfalke|Steinadler;Gepard;Mauersegler
+2239|natur|m|Wo lebte der ausgestorbene Beutelwolf zuletzt?|Tasmanien|Neuseeland;Madagaskar;Patagonien
+2240|natur|h|Wie viele heute lebende Hyänenarten gibt es?|4|8;2;6
+2242|natur|h|Welche Tiere wurden ab 1959 in einem berühmten sowjetischen Domestizierungsexperiment gezüchtet?|Füchse|Tauben;Bären;Wölfe
+2244|natur|e|Welches Meerestier trägt den lateinischen Gattungsnamen Hippocampus?|Seepferdchen|Delfin;Wal;Krake
+2247|natur|h|Welche Farbe hat die Haut eines Eisbären?|Schwarz|Weiß;Rosa;Gelb
+2248|essen|m|Aus welchem Fisch wird die japanische Spezialität Fugu zubereitet?|Kugelfisch|Barsch;Lachs;Makrele
+2249|natur|h|Wie lautet der wissenschaftliche Name des Gemeinen Schimpansen?|Pan troglodytes|Pan paniscus;Gorilla gorilla;Pongo pygmaeus
+2250|natur|m|Welche ist die längste Giftschlange der Welt?|Königskobra|Grüne Anakonda;Inlandtaipan;Schwarze Mamba
+2256|technik|e|In welchem Land wurde der Trabant 601 gebaut?|DDR|Sowjetunion;Tschechoslowakei;Polen
+2257|technik|m|Wofür stehen die vier Ringe im Logo von Audi?|Für vier früher eigenständige Autohersteller|Für die vier wichtigsten Absatzländer;Für vier Werksstandorte;Für vier Gründer
+2259|technik|e|In welchem Land werden Autos der Marke Ferrari gebaut?|Italien|Spanien;Deutschland;Frankreich
+2260|technik|m|Audi gehört zu Volkswagen wie Infiniti zu …?|Nissan|Honda;Toyota;Hyundai
+2264|technik|m|Welcher Reifenhersteller ist für seine Reihe „P Zero“ bekannt?|Pirelli|Continental;Bridgestone;Michelin
+2269|geschichte|h|Nach welcher Automarke wurde die Endphase des Krieges zwischen Tschad und Libyen 1987 benannt?|Toyota|Land Rover;Jeep;Mercedes-Benz
+2270|technik|m|Welches Ford-Modell ist nach einem Jagdflugzeug des Zweiten Weltkriegs benannt?|Mustang|Explorer;Ranger;Galaxy
+2271|technik|m|Welches dieser Automodelle stammt nicht von Ford?|Camry|Fiesta;Mondeo;Focus
+2274|technik|h|Welchen Spitznamen bekam Air-Canada-Flug 143, der 1983 ohne Treibstoff sicher im Gleitflug landete?|Gimli Glider|Winnipeg Wonder;Canadian Miracle;Maple Glider
+2276|technik|m|Welcher Autohersteller gab sein Patent auf den Dreipunktgurt frei, um Leben zu retten?|Volvo|Mercedes-Benz;Ford;Saab
+2277|technik|m|Welche Aufgabe hat das Motoröl im Automotor nicht?|Verbrennung|Schmierung;Kühlung;Korrosionsschutz
+2278|technik|h|Welches Motorteil öffnet und schließt mit Nocken die Ein- und Auslassventile?|Nockenwelle|Kolben;Kardanwelle;Kurbelwelle
+2279|technik|m|Wie heißt das bekannteste Elektroauto von Nissan?|Leaf|Micra;Juke;Qashqai
+2280|technik|e|Welches Land hat das internationale Kfz-Kennzeichen „A“?|Österreich|Australien;Argentinien;Albanien
+2283|geschichte|h|Welchen Sportwagen schenkte die französische Regierung 1965 Juri Gagarin?|Matra Djet|Porsche 911;Alpine A110;Citroën DS
+2284|technik|h|In welchem Land wird der Supersportwagen Arrinera Hussarya gebaut?|Polen|China;Schweden;Italien
+2289|technik|m|Für welchen Hersteller fuhr Enzo Ferrari Rennen, bevor er seine eigene Firma gründete?|Alfa Romeo|Auto Union;Mercedes-Benz;Maserati
+2290|technik|e|Mit welcher Energie fahren Autos von Tesla?|Strom|Benzin;Diesel;Wasserstoff
+2292|technik|m|Welches dieser Modelle stammt von Lamborghini?|Aventador|Huayra;918 Spyder;Chiron
+2293|technik|e|Wie viele Räder hat ein Einrad?|1|2;3;0
+2294|technik|e|Welches Tier ist im Logo von Porsche abgebildet?|Pferd|Stier;Löwe;Gepard
+2296|technik|m|Welcher Supersportwagenhersteller stammt aus Schweden?|Koenigsegg|Bugatti;Pagani;McLaren
+2297|technik|e|Wie heißen die Teile, die sich im Zylinder eines Motors auf und ab bewegen?|Kolben|Blattfedern;Kühler;Zündkerzen
+2299|technik|m|Welche Automarke gehört nicht zu General Motors?|Ford|Buick;Cadillac;Chevrolet
+2300|film|e|Von welchem Hersteller stammt das Auto aus „Zurück in die Zukunft“?|DeLorean|Ford;Porsche;Lotus
+2302|technik|m|In welchem Jahr wurde Tesla gegründet?|2003|2008;1998;2010
+2306|technik|e|Welche dieser Firmen baut keine Motorräder?|Toyota|Honda;Kawasaki;Yamaha
+2307|technik|m|Welcher japanische Konzern ist der größte Motorradhersteller der Welt?|Honda|Yamaha;Suzuki;Kawasaki
+2308|technik|m|Welche Marke gehört nicht zum Volkswagen-Konzern?|Opel|Porsche;Bugatti;Bentley
+2309|technik|m|In welcher italienischen Stadt hat Fiat seinen Stammsitz?|Turin|Maranello;Mailand;Rom
+2312|technik|h|Welchem Autohersteller gehörte Jaguar von 1989 bis 2008?|Ford|Chrysler;General Motors;BMW
+2315|technik|e|Welche dieser Automarken stammt aus Schweden?|Volvo|Škoda;Seat;Opel
+2317|technik|h|Welches Tier ist im Logo von Abarth, der Sportabteilung von Fiat, zu sehen?|Skorpion|Schlange;Stier;Pferd
+2318|technik|e|Welches Tier zeigt das Logo von Lamborghini?|Stier|Pferd;Fledermaus;Löwe
+2319|technik|m|Welches war das erste in Großserie gebaute Hybridauto?|Toyota Prius|Honda Insight;Chevrolet Volt;Lexus RX
+2322|technik|m|In welchem Jahr kam der erste CD-Spieler auf den Markt?|1982|1979;1987;1975
+2324|technik|h|Wer prägte den Begriff „Batterie“ für einen elektrischen Speicher?|Benjamin Franklin|Nikola Tesla;Luigi Galvani;Alessandro Volta
+2325|musik|h|Welche Firma baute den legendären Drumcomputer TR-808?|Roland|Technics;Korg;Yamaha
+2326|technik|e|In welchem Jahr stellte Apple das erste iPhone vor?|2007|2005;2009;2004
+2328|technik|h|Was ist der „Mitsubishi Wakamaru“?|Ein Roboter|Ein Pick-up;Ein Motorrad;Ein Motorboot
+2330|technik|m|Welcher dieser Handyhersteller hat seinen Sitz nicht in Asien?|Nokia|LG;Samsung;HTC
+2331|technik|e|Wofür steht die Abkürzung GPS?|Global Positioning System|General Positioning Service;Global Personal Satellite;Ground Position Sensor
+2334|technik|m|Wer patentierte eine Dampfmaschine mit kontinuierlicher Drehbewegung?|James Watt|Thomas Newcomen;George Stephenson;Alessandro Volta
+2335|technik|h|Wer baute 1960 den ersten funktionierenden Laser?|Theodore Maiman|Nikola Tesla;Charles Townes;Jack Kilby
+2336|technik|m|Mit welchem iPhone kam der Sprachassistent Siri auf den Markt?|iPhone 4S|iPhone 3GS;iPhone 5;iPhone 6
+2338|technik|m|In welchem Land wurde der Smartphone-Hersteller BlackBerry gegründet?|Kanada|Finnland;USA;Vereinigtes Königreich
+2340|technik|m|Wie trennt eine Zentrifuge schwere und leichte Teilchen?|Durch schnelles Drehen|Durch Rütteln;Durch Sieben;Durch elektrische Ladung
+2341|technik|m|Welche Firma entwickelte die Datenbrille HoloLens?|Microsoft|HTC;Meta;Sony
+2342|wissenschaft|h|Wie heißt das klassische Gerät zur Blutdruckmessung mit Manschette in der Fachsprache?|Sphygmomanometer|Barometer;Stethoskop;Hämometer
+2344|technik|m|In welchem Jahr kam das digitale Haustier Tamagotchi auf den Markt?|1996|1989;2001;1992
+2346|technik|m|Welche Firma entwickelte das Videoformat Betamax?|Sony|Panasonic;JVC;Philips
+2348|technik|e|Wie heißt die einfache Maschine aus einem starren Stab, der sich um einen festen Punkt dreht?|Hebel|Keil;Schraube;Flaschenzug
+2349|technik|e|Welche Spielkonsole wird von Sony hergestellt?|PlayStation|Xbox;Wii;Switch
+2350|technik|h|In welchem Jahr wurde die DVD vorgestellt?|1995|2000;1990;1985
+2351|technik|e|Wie heißt der Sprachassistent von Amazon?|Alexa|Siri;Cortana;Bixby
+2352|technik|h|Welche Produkte stellte der Waffenhersteller Remington im 19. Jahrhundert ebenfalls her?|Schreibmaschinen|Nähmaschinen;Fahrräder;Uhren

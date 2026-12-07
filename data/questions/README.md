@@ -22,3 +22,39 @@ Fragen werden als JSON importiert (`npm run import-questions -w @openquiz/api --
 - `de-seed.json` enthält 120 eigene Startfragen (10 je Kategorie) unter CC BY-SA 4.0.
 - `en-seed.json` enthält 120 englische Startfragen (10 je Kategorie) unter CC BY-SA 4.0: überwiegend Übersetzungen
   der deutschen Fragen; Deutschland-spezifische Fragen sind durch international bekannte ersetzt.
+
+## Zusätzliche Fragen (ungeprüft importieren)
+
+Diese Dateien sind für den Import **ohne** `--approve` gedacht: Sie landen als „ungeprüft“ in der Datenbank und
+werden im Admin-Bereich freigegeben. Jede Frage trägt ihre Quelle im Feld `source`.
+
+| Datei | Fragen | Quelle | Lizenz |
+| --- | --- | --- | --- |
+| `de-extra.json` / `en-extra.json` | 202 / 199 | Eigene Fragen (Schwerpunkt Deutschland/DACH, Olympia, Fußball-WM), Fakten anhand Wikipedia geprüft | CC BY-SA 4.0 |
+| `de-learnclash.json` / `en-learnclash.json` | je 69 | [LearnClash Open Trivia](https://github.com/Pluxia-GmbH/learnclash-open-trivia): kuratierte Auswahl, Antworten gekürzt, falsche Antworten ergänzt | CC BY 4.0 |
+| `de-wikidata.json` / `en-wikidata.json` | 554 / 646 | Aus [Wikidata](https://www.wikidata.org) erzeugt (Hauptstädte, Währungen, Elemente, Romane, Gemälde, Opern, Filme, Monde, Berge, Welterbe, Literaturnobelpreis, Landeshauptstädte, Flüsse) | CC0 1.0 |
+| `en-opentdb.json` | 2353 | [Open Trivia Database](https://opentdb.com), nur geprüfte Fragen; ohne zeitabhängige, „All of the above“- und sehr spezielle Popkultur-Fragen | CC BY-SA 4.0 |
+| `de-opentdb.json` | 1091 | Open Trivia Database, ins Deutsche übersetzt (deutsche Werktitel, metrische Einheiten) und für ein deutsches Publikum ausgewählt | CC BY-SA 4.0 |
+| `de-quizfragen.json` | 491 | [nicoruti/quizfragen](https://github.com/nicoruti/quizfragen), gesammelt aus Wer-wird-Millionär-Nachbauten (Patrick-DE/OOT_WWM, PatrikLeg/WerWirdMillionaer); Schweizer Schreibweise angepasst, falsche Lösungen der Vorlage korrigiert | **unklar** (keine Lizenzangabe) |
+| `en-opentriviaqa.json` | 9872 | [OpenTriviaQA](https://github.com/uberspot/OpenTriviaQA); ohne Musik/Film/TV, US-spezifische, zeitabhängige und Wahr/Falsch-Fragen | CC BY-SA 4.0 laut Repository, **Herkunft der Fragen unklar** |
+
+Bereits in den Startdateien enthaltene Fragen und inhaltliche Dubletten zwischen den Dateien sind entfernt.
+`packages/server/test/question-files.test.ts` prüft alle Dateien hier (Format, Kategorien, Dubletten je Sprache).
+Die Dateien werden mit den Skripten in `scripts/questions/` erzeugt (Ablauf siehe dortige README).
+
+### Redaktionelle Prüfung der deutschen Fragen
+
+Die deutschen Dateien sind darauf geprüft, ob sie für Menschen in Deutschland verständlich und beantwortbar sind:
+Fragen zu US-Sport, US-Fernsehen, US-Politik und sehr spezieller Popkultur sind entfernt, ebenso zeitabhängige,
+mehrdeutige und Scherzfragen. Wikidata-Fragen zu Hauptstädten und Währungen von Kleinststaaten, entlegenen
+Monden, Opern und Welterbestätten sind entfernt; die Schwierigkeit ist für ein deutsches Publikum neu eingestuft
+(z. B. „Im Westen nichts Neues“ leicht, Großglockner leicht, Dodoma schwer); Namen stehen in gebräuchlicher Form
+(„Leo Tolstoi“ statt „Lew Nikolajewitsch Tolstoi“).
+
+### Quellen mit unklarer Lizenz
+
+`de-quizfragen.json` und `en-opentriviaqa.json` stammen aus Sammlungen, deren Rechtelage nicht geklärt ist
+(siehe Spalte „Lizenz“; der Hinweis steht auch in jeder importierten Frageversion). Vor einer Veröffentlichung
+sollte geprüft werden, ob sie verwendet werden dürfen; im Zweifel die Dateien nicht importieren.
+Nicht aufgenommen wurden Quellen, deren Lizenz die Nutzung ausdrücklich ausschließt (z. B. Europaquiz) und
+Mitschriften der Fernsehsendung „Wer wird Millionär?“.

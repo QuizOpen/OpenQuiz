@@ -1,0 +1,492 @@
+# i|kategorie|schwierigkeit|richtige Antwort (leer = wie Quelle)|falsche Antworten ; getrennt (leer = wie Quelle)|Fragetext (leer = wie Quelle)
+0|geografie|m|||
+1|geografie|e|||
+2|geografie|e|||
+3|geografie|h|||
+4|geografie|m|||
+5|geografie|m|||
+6|geografie|h|||
+8|geografie|e|||
+9|geschichte|e|||
+10|geschichte|h|||Wie hieß die deutsche Verteidigungslinie in Italien, an der im Zweiten Weltkrieg das Kloster Monte Cassino lag?
+11|geschichte|h|||Welcher General verteidigte im Ersten Weltkrieg die Kolonie Deutsch-Ostafrika bis Kriegsende gegen britische, belgische und portugiesische Truppen?
+12|geschichte|m|||1994 kam es in Ruanda zu einem Völkermord. Zwischen welchen beiden Volksgruppen bestand die jahrzehntelange Feindschaft?
+14|geschichte|m|||Welche deutsche Großstadt wurde im Zweiten Weltkrieg als erste von amerikanischen Truppen eingenommen?
+15|geschichte|e|||Byzanz und Konstantinopel sind frühere Namen welcher Stadt?
+16|geschichte|m|Kleopatra|Cäsar;Marcus Antonius;Sophokles|Welche berühmte Person der Antike soll sich der Überlieferung nach von einer Schlange beißen gelassen haben, um Selbstmord zu begehen?
+17|geschichte|h|||Auf welches Jahr datiert die Überlieferung die Gründung der Schweizer Eidgenossenschaft durch Uri, Schwyz und Unterwalden?
+19|sport|m|||Wie viele Punkte zählt der erste gewonnene Ballwechsel eines Spiels beim Tennis?
+20|sport|m|||
+21|sport|e|||
+22|sport|m|||In welcher Sportart muss das Tor laut Regeln 7,32 Meter breit sein?
+24|sport|e|||
+25|sport|m|||Welche Sportart betrieb die Olympiasiegerin Hilde Gerg?
+26|sport|m|||Wie lange dauert ein reguläres Handballspiel?
+28|sport|h|||Welcher deutsche Langstreckenläufer und Olympiasieger war 1999/2000 in einen Dopingskandal um eine Zahnpasta verwickelt?
+29|wissenschaft|e|||
+31|wissenschaft|m|||In welchem Jahr wurde der Nobelpreis erstmals an einen Deutschen verliehen?
+32|wissenschaft|h||am Oberschenkel;am Brustbein;an der Wirbelsäule|Wo im menschlichen Körper liegt das Keilbein (Os sphenoidale)?
+33|natur|h|||
+34|wissenschaft|m|||
+35|natur|h|||
+36|wissenschaft|h|Georg von Neumayer|Alexander von Humboldt;Johann Christian Senckenberg;Roald Amundsen|
+39|natur|e|||
+41|geschichte|m|||
+42|technik|m|||
+43|film|m|||
+44|geschichte|h|||Wer von diesen Personen wurde tatsächlich einmal für den Friedensnobelpreis nominiert?
+46|natur|m|||
+47|wissenschaft|m|Nikolaus Kopernikus|Galileo Galilei;Leonardo da Vinci;Aristoteles|Wer begründete das heliozentrische Weltbild der Neuzeit?
+49|geografie|h|||Welcher Berg gilt als zweithöchster Berg Deutschlands?
+50|geografie|e|Gelb|Beige;Grün;Orange|
+51|geografie|e|||
+52|sport|h|||Aus wie vielen sichtbaren kleinen Würfeln besteht der klassische Zauberwürfel (3×3×3)?
+54|film|e|||
+55|film|e|||
+56|wissenschaft|e|||
+57|politik|e|||
+58|film|m|||Wie heißt der erste vollständig computeranimierte Kinofilm?
+59|geschichte|m|||Wessen Firma brachte die ersten Jeans auf den Markt?
+60|musik|m|||Welche dieser Personen gehört nicht zum „Club 27“?
+62|natur|m|||Welches Tier wird in den USA häufiger als Haustier gehalten, als es weltweit in freier Wildbahn vorkommt?
+63|literatur|m||Umberto Eco;Franz Kafka;Johann Wolfgang von Goethe|Wer schrieb die Komödie „Die Physiker“?
+64|film|h|||„Ich gehe gern im Regen spazieren, damit niemand meine Tränen sieht“ – von wem stammt dieses Zitat?
+65|wissenschaft|h|||Wie lange braucht der Saturn für einen Umlauf um die Sonne?
+67|literatur|m|||Wie wird das Wort richtig geschrieben?
+71|technik|m|||Auf welchem Kontinent wurde Elon Musk geboren?
+73|technik|h|||Wer erhielt 1810 das Patent auf die Blechdose zur Konservierung von Lebensmitteln?
+76|geografie|e|||Welches Blatt ist auf der Flagge Kanadas zu sehen?
+77|geografie|m|||Welches Land hat als einziges keine rechteckige Nationalflagge?
+78|geschichte|e|Ludwig XIV.|Karl der Kahle;Iwan der Schreckliche;Ludwig VII.|Welcher König ist auch als „Sonnenkönig“ bekannt?
+79|natur|m|Etwa 20.000|Etwa 5.000;Etwa 40.000;Etwa 1.000|Wie viele Atemzüge macht ein erwachsener Mensch ungefähr pro Tag?
+80|kunst|e|Indianische Kulturen Nordamerikas|Jüdische Kultur;Japanische Kultur;Islamische Kultur|Aus welcher Kultur stammt der Traumfänger?
+81|wissenschaft|e|||
+83|kunst|e|||Wie wird der Laufsteg bei Modenschauen auch genannt?
+84|politik|m|||Wie nennt man Angehörige der UN-Friedenstruppen umgangssprachlich?
+85|kunst|e|||Welcher Begriff gehört nicht zur Dialektik?
+88|literatur|m|||Wie nennt man ein Kind, das von seinen Eltern ausgesetzt und dann gefunden wurde?
+89|geografie|m|Bad Aachen|Sankt Aachen;Freie Stadt Aachen;Kaiserstadt Aachen|Wie lautet der offizielle Name der Stadt Aachen?
+91|kunst|e|Teppiche|Häuser;Münzen;Tische|Welche Gegenstände können in den Geschichten aus „Tausendundeine Nacht“ fliegen?
+92|natur|e|Chamäleon|Ringelnatter;Waldkauz;Ameisenbär|Welches Tier ist dafür bekannt, seine Hautfarbe ändern zu können?
+93|literatur|e|Winnetou|Asterix;Pluto;Pater Brown|
+94|technik|m|Kolbenfresser|Ventiltrinker;Reifenmümmler;Schaltungsmampfer|Vor welchem Motorschaden fürchtet sich der Autobesitzer?
+96|literatur|m|Brücke|Leiter;Stuhlbein;Krückstock|Was sägen Max und Moritz an, um dem Schneider Böck einen Streich zu spielen?
+97|natur|m|Wirt|Kneipier;Oberkellner;Barkeeper|Wen brauchen viele Parasiten zum Überleben?
+98|kunst|e|Klagemauer|Trauermauer;Tempelmauer;Schlossmauer|Wie heißt die bekannteste religiöse Stätte des Judentums in Jerusalem?
+100|essen|e|||
+101|geschichte|h|Aramäisch|Hebräisch;Griechisch;Latein|Welche Sprache sprach Jesus im Alltag?
+102|geografie|m|Ein Urkontinent|Ein Mädchenname;Ein Land;Eine Insel|
+103|wissenschaft|e|||
+106|geografie|e|||
+107|geschichte|e|||Welches Schiff rammte 1912 einen Eisberg und sank?
+108|literatur|e|||Wenn das Wetter gut ist, wird der Bauer bestimmt den Eber, das Ferkel und …?
+110|literatur|e|||Wessen Genesung schnell voranschreitet, der erholt sich …?
+112|literatur|e|||
+115|literatur|e|||Wie heißt das Sprichwort? Eine Schwalbe macht noch keinen …
+116|wissenschaft|e|||
+117|wissenschaft|e||Addition;Multiplikation;Subtraktion|Wie heißt die Grundrechenart, deren Ergebnis „Quotient“ heißt?
+118|wissenschaft|m|Exponentialfunktion|Kreisfunktion;Gerade;Parabel|Wie heißt die Umkehrfunktion einer Logarithmusfunktion?
+119|geschichte|e||1918;1939;1962|In welchem Jahr endete der Zweite Weltkrieg?
+120|wissenschaft|e|||
+121|sport|m|||Wie hieß Muhammad Ali, bevor er zum Islam konvertierte?
+122|wissenschaft|e||Kreis;Dreieck;Ellipse|
+123|wissenschaft|e||Zylinder;Kegel;Quader|
+124|geografie|m|||Welcher ist der größte Hafen Europas?
+125|geografie|h|||Welcher Staat richtete 1909/1910 als erstes europäisches Land Nationalparks ein?
+126|geschichte|m|||Welches Zahlungsmittel war ab 1969 in vielen europäischen Ländern verbreitet?
+127|literatur|m|||Woraus besteht in der Regel eine Entourage?
+128|film|m|||
+129|wissenschaft|m|||
+131|geografie|e|Beringstraße|Bosporus;Dardanellen;Straße von Gibraltar|Wie heißt die Meeresstraße zwischen Alaska und Sibirien?
+132|geschichte|m|||Welchen Beinamen hatte Kaiser Friedrich I., der der Sage nach im Kyffhäuser schläft?
+134|literatur|m|||Wie heißt der Fuchs in der Tierfabel?
+135|wissenschaft|m|||Bei welcher Temperatur hat Wasser seine größte Dichte?
+136|geschichte|e|||
+137|wissenschaft|m|Druck|Länge;Meerestiefe;Oberfläche|Was misst man mit einem Manometer?
+138|wissenschaft|m|||Welcher dieser Begriffe ist kein altes Flächenmaß?
+139|sport|m|||
+141|politik|m|||
+143|sport|h|||Mit Motoren welches Herstellers fuhr Sebastian Vettel seine ersten drei Weltmeistertitel ein?
+145|musik|m|||
+146|wissenschaft|m|||Was soll man nach der sogenannten ABCDE-Regel regelmäßig kontrollieren?
+147|essen|m|||Wer sollte sich mit der „Zwanzig-nach-vier“-Stellung des Bestecks auskennen?
+148|natur|m|||Welche Pflanzen, die es heute noch gibt, wuchsen vor Jahrmillionen baumhoch?
+149|kunst|h|||
+150|natur|m|||Unter welchem Namen ist der afrikanische Baobab bei uns besser bekannt?
+151|wissenschaft|h|||Wie heißt die astronomische Entfernungseinheit, die rund 30,86 Billionen Kilometern entspricht?
+152|wissenschaft|m|||Woraus bestand Stanniolpapier ursprünglich?
+153|geschichte|m|||Welche Handwerker probten 1844 in Schlesien einen berühmten Aufstand?
+154|natur|m|||
+155|wissenschaft|h|||
+156|wissenschaft|h|||
+157|natur|e|||
+158|politik|m|||
+161|literatur|e|||
+167|literatur|e|||Wie lautet die Redensart vollständig? Irren ist …
+168|literatur|e|||
+170|literatur|e|||Wie lautet die Redensart? Das läuft ja wie am …
+172|essen|e|||
+174|literatur|e|||
+176|geschichte|m||Friedrich der Große;Johann der Beständige;Friedrich der Weise|Wer war Kurfürst von Sachsen und zugleich König von Polen?
+177|essen|m||Kurkuma;Kardamom;Zimt|Unter welchem Namen ist die ostasiatische Pflanze Zingiber officinalis bei uns bekannt?
+180|kunst|m||Thanksgiving;Saint Patrick’s Day;Chinesisches Neujahr|Welches Fest wird seit Ende der 1990er-Jahre auch in Deutschland verstärkt gefeiert?
+185|literatur|e|||
+186|technik|m|||Welches Auto wurde im Juli 2003 nach Jahrzehnten zum letzten Mal gebaut?
+188|literatur|e|||
+189|politik|e||Focus;Profil;Cicero|Wie heißt das wöchentlich erscheinende Hamburger Nachrichtenmagazin?
+191|literatur|e|||
+192|kunst|m||Nikolaus;Stephanus;Valentin|Welchem Heiligen ist der 31. Dezember gewidmet?
+193|kunst|e|||
+194|sport|e|||
+195|literatur|e|||
+196|technik|m|||
+197|film|e|||Wie heißen die Zeichentrickfiguren, die im ZDF-Werbefernsehen „Gu’n Abend!“ wünschen?
+198|technik|e|||
+201|literatur|e|||
+202|literatur|e|||
+203|technik|e|||
+204|literatur|e|||
+205|literatur|e|||
+206|technik|e|||
+209|natur|e|||
+211|literatur|e|||
+212|essen|e|||
+213|sport|e|||
+215|film|e|||
+217|geschichte|m||Mururoa;Tuvalu;Malediven|Nach welchem Atoll, auf dem Atombomben getestet wurden, ist eine zweiteilige Damenbadebekleidung benannt?
+218|literatur|e|||
+219|literatur|e|||
+220|literatur|e|||
+221|essen|e|Veganer|Vegetarier;Pescetarier;Flexitarier|
+222|literatur|e|||
+224|film|m||Rom;London;New York|Gene Kelly spielte den „Amerikaner in …“?
+225|sport|e|||
+226|literatur|e|||
+227|natur|e|||
+228|literatur|e|||
+229|literatur|m|||
+230|essen|e|||
+231|literatur|e|||
+232|sport|e||Hamburg;München;Köln|
+233|kunst|e|||
+234|kunst|e|||
+235|geografie|e|||
+237|literatur|e|||
+238|literatur|e|||
+239|politik|e|||Womit kennzeichnet der Handel Verpackungen, die gesammelt und verwertet werden können?
+241|kunst|e|||
+242|literatur|e|||
+243|natur|e|||Wie nennt man die Paarungszeit der Hirsche?
+244|sport|e|||
+245|literatur|e|||
+246|literatur|e|||
+247|literatur|e|||
+248|wissenschaft|e|||
+249|literatur|e|||
+250|natur|e|||
+251|wissenschaft|e|||
+252|film|e|||Wie heißt die Nachrichtensendung, die um 20 Uhr in der ARD ausgestrahlt wird?
+253|sport|e|||
+254|wissenschaft|e|||
+255|natur|e|||
+256|essen|e|||
+257|literatur|e|||
+259|musik|m|||
+260|politik|e|||
+261|geografie|e|||
+263|technik|e|||
+264|geografie|e|||
+265|technik|e|||
+266|politik|e|||
+267|essen|e|||
+268|wissenschaft|e|||
+269|film|m|||
+270|kunst|e|||
+271|geografie|e||Monaco;Liechtenstein;Luxemburg|
+272|geografie|m||Melbourne;Brisbane;Perth|Welche Stadt ist die größte Australiens?
+273|natur|e|||
+274|wissenschaft|e|||
+275|geografie|e|||Welche dieser Inseln gehört zu Japan?
+277|politik|m|Mehr als die Hälfte der Stimmen|Mindestens ein Drittel der Stimmen;Die meisten Stimmen;Zwei Drittel der Stimmen|Was braucht man bei einer Abstimmung für eine absolute Mehrheit?
+278|musik|e|||
+279|literatur|e|||
+281|geschichte|e|Ein hölzernes Pferd|Ein goldenes Vlies;Ein bronzener Stier;Ein steinerner Löwe|Womit überlisteten die Griechen der Sage nach die Trojaner?
+282|wissenschaft|e|||
+283|technik|e|||
+284|literatur|e|||
+286|wissenschaft|e|||
+288|natur|e|||
+289|technik|e|||Wie wird der innere Durchmesser von Pistolenläufen genannt?
+290|film|e|||
+291|musik|e|||
+292|natur|e|||
+293|politik|m|||
+294|literatur|m|||
+295|kunst|m|||
+296|wissenschaft|m|||
+297|politik|m|||
+298|geschichte|m|||
+300|musik|m|||
+301|sport|e|||
+302|wissenschaft|e|||
+304|literatur|m|||
+305|geografie|m|||
+306|geschichte|m|||
+307|politik|m|||
+308|politik|e|||
+310|film|e|||
+311|kunst|e|||
+313|kunst|e|||In welchem Fastenmonat dürfen gläubige Muslime tagsüber weder essen noch trinken?
+314|sport|e|||
+315|geografie|e|||In welchem Land werden die Ureinwohner Aborigines genannt?
+316|technik|e|||
+318|kunst|e|||Wie heißen die gegensätzlichen weiblichen und männlichen Kräfte in der chinesischen Philosophie?
+319|essen|e|||
+320|technik|e|HTML|CSV;FTP;PDF|Wie heißt die Auszeichnungssprache, mit der Webseiten beschrieben werden?
+321|sport|m|Zwei Spiele in einer Woche||Was wird im Fußball als „englische Woche“ bezeichnet?
+322|essen|e|||
+323|kunst|e|||Wann ist Valentinstag?
+325|geografie|m||Wurmberg;Achtermannshöhe;Ramberg|
+326|geografie|e|||
+327|literatur|e|||
+328|essen|e|||
+329|literatur|e|||Welches Pronomen steht grammatikalisch für die zweite Person Singular?
+330|kunst|e|||Welches japanische Wort bedeutet so viel wie „Baum in der Schale“ und bezeichnet Zwergbäume?
+331|geografie|m||Emden;Cuxhaven;Bremerhaven|Welche Stadt liegt am Jadebusen?
+332|kunst|m|Er erhängte sich|Er wurde Gladiator;Er wurde Weinhändler;Er ging ins Kloster|Was tat Judas laut dem Matthäusevangelium, nachdem er Jesus verraten hatte?
+334|musik|m|||
+335|geschichte|m|||Welche spätere Nationalheilige Frankreichs wurde 1431 als Ketzerin verbrannt?
+336|geografie|e|||
+337|geschichte|m|||In welchem Jahr brannte die Kathedrale Notre-Dame de Paris?
+338|literatur|m|||
+339|literatur|e|||
+340|literatur|e|||
+341|literatur|m|||
+342|literatur|m|||
+343|wissenschaft|m|||
+344|film|m||Goldener Bär;Goldener Löwe;Goldene Himbeere|
+345|sport|m|||
+346|natur|m|||
+347|politik|e|||
+348|kunst|m|||
+349|natur|m|||
+350|kunst|e|||
+352|sport|e|||
+353|geschichte|m|||
+354|natur|m|||
+355|musik|e|||
+356|geografie|e|||
+357|film|e|Dinner for One||
+358|technik|e|||
+360|geschichte|m|||
+361|geografie|e|||
+362|film|h|||
+364|sport|m|||
+366|essen|e|||
+367|literatur|e|||
+368|technik|m|||
+369|literatur|m|||
+370|kunst|m|Reliquie||
+371|geografie|e|||
+373|film|e|||Wer spielt Indiana Jones?
+374|kunst|e|||
+375|essen|e|||
+376|literatur|m|||
+377|essen|e|||
+379|technik|e|||
+380|kunst|m|||
+381|kunst|m|||
+382|wissenschaft|m|||
+383|essen|m|||
+384|literatur|m|||
+386|literatur|e|||
+387|geografie|e|||
+389|musik|m|||Wie geht es weiter? „Vor der Kaserne, vor dem großen Tor …“
+390|geschichte|m|Gymnasion|Agora;Akropolis;Odeon|Wie nannten die alten Griechen den Ort, an dem man unbekleidet Sport trieb?
+391|kunst|e|||
+393|essen|m|||
+394|essen|e|||
+395|technik|m|||
+396|literatur|e|||
+397|natur|e|||
+398|sport|e|||
+399|essen|m|||
+400|kunst|m|||
+401|geschichte|e|||
+402|politik|e|||
+403|politik|m|||
+404|geschichte|m|||Wofür wurde in der Schifffahrt das „Blaue Band“ verliehen?
+405|wissenschaft|e|||
+406|geografie|m|||Welcher ist der höchste aktive Vulkan Europas?
+408|literatur|e|Muggel|Squibs;Zentauren;Kobolde|Wie heißen die nichtmagischen Menschen in den Harry-Potter-Büchern?
+409|technik|m|||In welchem Jahr flog das Spaceshuttle zum letzten Mal?
+410|wissenschaft|m|||Welches dieser Elemente hat drei Außenelektronen?
+411|wissenschaft|e|||
+412|technik|e|||
+413|geschichte|m|||In welchem Land zahlte man bis 2001 mit Escudos?
+414|musik|m|Noch einmal von vorn|Alles kaputt;Von unten;Da vorne|
+415|politik|m|||
+416|natur|m|||
+417|kunst|e||Gold;Myrrhe;Weihrauch|
+418|geografie|m|||
+419|geschichte|m|Alexander der Große|Napoleon;Spartacus;Hannibal|Wer siegte 333 v. Chr. in der Schlacht bei Issos?
+420|politik|m|||
+421|wissenschaft|e|||Welches Chromosom haben in der Regel nur Männer?
+422|literatur|m|||
+423|politik|m||Kredithaie;Zahnärzte;Sternkundige|
+424|natur|h|||Wie lautet der alte deutsche Name für Primaten?
+425|wissenschaft|m|||
+427|geschichte|m|||Welchem Staat kauften die USA 1867 Alaska ab?
+428|kunst|m|||
+429|geografie|m|||Welche dieser Inseln gehört zu den Kleinen Sundainseln?
+430|kunst|m|||
+431|literatur|h|||
+433|geografie|e|||
+434|geschichte|m|Neu-Amsterdam|Neu-Haarlem;Neu-Rotterdam;Neu-London|
+435|literatur|m|||
+436|geografie|e|||
+437|literatur|m|konjugieren|deklinieren;extrahieren;tranchieren|Was macht man in der Grammatik mit einem Verb, wenn man es beugt?
+438|wissenschaft|e|||
+439|literatur|m|||
+440|sport|m|||
+441|geografie|m|||
+442|wissenschaft|m|||
+443|wissenschaft|e|||
+444|essen|m|||
+445|natur|m|||Wie nennt man die von Greifvögeln und Eulen ausgewürgten Klumpen unverdaulicher Nahrung?
+446|literatur|m|||
+447|sport|m|||
+448|technik|m|||
+449|natur|m|||
+451|film|m|||
+452|natur|m|||
+453|literatur|h|||
+454|kunst|m|||
+455|wissenschaft|h||Otoplastik;Blepharoplastik;Mammaplastik|
+456|literatur|m|||
+457|sport|e|||
+458|wissenschaft|m|||
+459|sport|e|||
+462|kunst|m|||
+463|wissenschaft|m||Penicillin;Röntgenstrahlen;Insulin|
+464|natur|e|||
+465|essen|m|||
+466|politik|e|||
+467|natur|e|||
+468|politik|m|||
+469|wissenschaft|e|||
+470|natur|m|||Welcher dieser Ausdrücke bezeichnet kein Pferd?
+472|essen|m|||Von welchem Begriff leitet sich der Name des Pfifferlings ab?
+473|politik|m|||Wie nennt man den Schlussvortrag von Verteidigung oder Staatsanwaltschaft vor Gericht?
+475|natur|m|||Welche Tiere gehören zur Familie der Felidae?
+476|essen|m|||
+478|geografie|m|||Welches dieser südamerikanischen Länder hat keine Meeresküste?
+479|kunst|m|Siddhartha Gautama|Ananda;Ashoka;Bodhidharma|Wie hieß Buddha vor seiner Erleuchtung?
+480|kunst|e|||Welcher dieser Künstler zählt zu den bildenden Künstlern?
+481|wissenschaft|m|||
+482|politik|m|||
+483|geschichte|m|||
+484|geschichte|m|||
+485|technik|m|||
+486|kunst|e|||
+487|politik|m|||
+488|technik|m|||Wer entwickelte 1876 den ersten funktionsfähigen Viertaktmotor?
+489|natur|m|||
+490|kunst|m|||
+491|wissenschaft|m|||
+492|literatur|m|||
+493|essen|m|||
+494|musik|m|||Welche dieser Personen wurde nicht in Wien geboren?
+495|geschichte|h|||Welches Gewand gehörte nicht zur Kleidung der alten Römer?
+496|musik|m|||Zu welcher Band gehört der ehemalige Friseur Thomas D.?
+497|politik|m|||
+498|natur|m|||
+499|wissenschaft|m|||
+501|geografie|e|||
+502|technik|e|||
+503|essen|m||Tulpe;Rose;Orchidee|
+504|sport|m|||
+506|wissenschaft|m|||
+507|essen|h|Brokkoli||
+508|wissenschaft|m|||
+510|literatur|m|||
+511|wissenschaft|h|||
+512|literatur|m|||
+513|essen|m|||
+514|technik|m||1978;1989;1994|In welchem Jahr erschien das Computerspiel Tetris erstmals?
+515|natur|m|Krebstier|Zecke;Insekt;Spinne|
+516|literatur|m|||
+517|musik|h|||
+518|geografie|m|||
+519|technik|h|||Wie hieß das erste Spaceshuttle, das ins All flog?
+520|natur|m|||
+521|wissenschaft|h|||Wie viele Nullen hat eine Trillion im deutschen Zahlensystem?
+522|film|m|||Wie heißt der kleine Roboter mit Glühbirnenkopf, der Daniel Düsentrieb hilft?
+523|kunst|m|||Welchem Gott widmeten die Germanen den Donnerstag?
+524|film|m|||Wer erfand den dicken Comic-Kater Garfield?
+525|essen|h|zweimal gebacken|mit Honig gefüllt;schaumig geschlagen;Weizenmantel|Was bedeutete das Wort Biskuit ursprünglich?
+526|geschichte|m|||Welches dieser Schiffe gehörte nicht zur Expedition von Kolumbus im Jahr 1492?
+527|geschichte|m|||
+528|wissenschaft|m|||
+529|kunst|h|||Welche Kunstepoche folgte in Europa auf das Barock?
+530|literatur|h|||
+531|wissenschaft|m|||Worunter leidet ein Patient, dem Adipositas bescheinigt wird?
+532|sport|m|||
+533|kunst|m|||
+535|kunst|m|||
+536|wissenschaft|e|||Aus welchem chemischen Element besteht Ozon?
+537|geografie|m|||
+538|natur|m|||Welche Großkatze kann als einzige ihre Krallen nicht vollständig einziehen?
+539|kunst|h|||
+540|geografie|m|||
+541|natur|m|||
+542|kunst|e|||
+546|natur|m|||
+548|essen|m|||Welches japanische Kugelfischgericht ist bei unsachgemäßer Zubereitung hochgiftig?
+549|geografie|m|||
+550|sport|h|||Bei welchem europäischen Verein spielte der brasilianische Stürmer Ronaldo als Erstes?
+551|essen|h|||Was bekommt man, wenn man in Ostdeutschland Plinsen bestellt?
+552|kunst|h|||
+553|natur|h|||Welchen Schmetterling gibt es tatsächlich?
+555|kunst|m|Karmin|Ocker;Umbra;Azur|Welcher dieser Farbtöne ist ein Rot?
+556|wissenschaft|m|||Welches Gift können Kartoffeln bilden, wenn sie zu viel Licht abbekommen?
+557|geografie|m|||
+559|musik|h|||In welcher Stadt starb Richard Wagner?
+560|kunst|h|||
+561|kunst|m|||
+562|musik|h|||
+563|geschichte|h|||
+564|geschichte|m|||Welcher dieser US-Präsidenten war am längsten im Amt?
+565|politik|m|||
+566|natur|m|||
+567|natur|h|||
+568|wissenschaft|h|||Wie lautete der Vorname des Arztes, nach dem die Alzheimer-Krankheit benannt ist?
+569|essen|h||Mürbeteig;Spekulatius;Hefezopf|Aus welchem Hefegebäck wird durch nochmaliges Backen Zwieback hergestellt?
+570|geschichte|m|||
+572|geografie|m|||
+574|natur|m|||
+576|essen|m|||Welche dieser Biersorten ist obergärig?
+577|wissenschaft|m|||Was wurde mit dem foucaultschen Pendel nachgewiesen?
+578|wissenschaft|h|||
+579|politik|m|||
+580|wissenschaft|m|||
+582|film|h|||
+583|literatur|h|||
+584|natur|h|||
+585|geografie|m|||
+586|geschichte|h|||
+587|geografie|h|||
+588|geschichte|h|||
+590|musik|h|Wilhelm Furtwängler||Wer war Herbert von Karajans Vorgänger als Chefdirigent der Berliner Philharmoniker?
+591|literatur|h|||
+593|wissenschaft|h||Fritz Haber;Walther Nernst;Emil Fischer|Welcher Begründer der physikalischen Chemie erhielt 1909 den Chemie-Nobelpreis?
+594|film|h|||Welche Fernsehsendung wurde erstmals am 8. Mai 1954 ausgestrahlt?
+595|kunst|m|||Laut Immanuel Kant ist Aufklärung der Ausgang des Menschen aus seiner selbstverschuldeten …?
+596|natur|h|||
+597|technik|h|||Wo und wann wurde der erste Geldautomat aufgestellt?
+599|geschichte|m|||
+600|sport|h|||Wer gewann 1950 die erste Formel-1-Weltmeisterschaft?
+603|literatur|h|||
+606|technik|h|||Wer gründete 1883 die Rheinische Gasmotorenfabrik in Mannheim?
+607|kunst|h|||Um was für ein Tier handelt es sich beim Zwietracht säenden Ratatöskr aus der nordischen Mythologie?
+610|geschichte|m|||Wer flog am 16. Juni 1963 als erste Frau ins Weltall?

@@ -1,0 +1,766 @@
+{
+ "language": "de",
+ "source": "LearnClash Open Trivia (https://github.com/Pluxia-GmbH/learnclash-open-trivia), Antworten gekürzt und falsche Antworten ergänzt",
+ "license": "CC BY 4.0",
+ "questions": [
+  {
+   "category": "wissenschaft",
+   "text": "Welcher Planet ist der heißeste in unserem Sonnensystem?",
+   "correct": "Venus",
+   "wrong": [
+    "Merkur",
+    "Mars",
+    "Jupiter"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist das häufigste Gas in der Erdatmosphäre?",
+   "correct": "Stickstoff",
+   "wrong": [
+    "Sauerstoff",
+    "Kohlendioxid",
+    "Argon"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist der kleinste Knochen im menschlichen Körper?",
+   "correct": "Steigbügel",
+   "wrong": [
+    "Hammer",
+    "Amboss",
+    "Kleiner Zeh"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welche Kraft hält die Planeten in ihrer Umlaufbahn um die Sonne?",
+   "correct": "Gravitation",
+   "wrong": [
+    "Magnetismus",
+    "Fliehkraft",
+    "Elektrostatische Kraft"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie viele Chromosomen hat der Mensch?",
+   "correct": "46",
+   "wrong": [
+    "23",
+    "44",
+    "48"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Organ im menschlichen Körper produziert Insulin?",
+   "correct": "Bauchspeicheldrüse",
+   "wrong": [
+    "Leber",
+    "Niere",
+    "Milz"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist die chemische Formel für Kochsalz?",
+   "correct": "NaCl",
+   "wrong": [
+    "KCl",
+    "NaOH",
+    "CaCO₃"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie schnell ist das Licht im Vakuum?",
+   "correct": "Etwa 300.000 km/s",
+   "wrong": [
+    "Etwa 30.000 km/s",
+    "Etwa 3.000.000 km/s",
+    "Etwa 343 m/s"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist das chemische Symbol für Kalium?",
+   "correct": "K",
+   "wrong": [
+    "P",
+    "Ka",
+    "Po"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "geografie",
+   "text": "Was ist die größte Wüste der Welt?",
+   "correct": "Antarktis",
+   "wrong": [
+    "Sahara",
+    "Gobi",
+    "Arabische Wüste"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "geografie",
+   "text": "Was ist der tiefste Punkt im Ozean?",
+   "correct": "Challengertief im Marianengraben",
+   "wrong": [
+    "Tongagraben",
+    "Puerto-Rico-Graben",
+    "Kurilengraben"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher Kontinent hat die meisten Länder?",
+   "correct": "Afrika",
+   "wrong": [
+    "Asien",
+    "Europa",
+    "Südamerika"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher See ist der tiefste der Welt?",
+   "correct": "Baikalsee",
+   "wrong": [
+    "Tanganjikasee",
+    "Kaspisches Meer",
+    "Lago Maggiore"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "geografie",
+   "text": "Was ist die längste Gebirgskette an Land?",
+   "correct": "Anden",
+   "wrong": [
+    "Rocky Mountains",
+    "Himalaya",
+    "Ural"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "geografie",
+   "text": "Was ist das kleinste Land der Welt nach Fläche?",
+   "correct": "Vatikanstadt",
+   "wrong": [
+    "Monaco",
+    "San Marino",
+    "Liechtenstein"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "geografie",
+   "text": "Welche Meerenge trennt Afrika von Europa?",
+   "correct": "Straße von Gibraltar",
+   "wrong": [
+    "Bosporus",
+    "Straße von Messina",
+    "Ärmelkanal"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "geografie",
+   "text": "Was ist der trockenste bewohnte Kontinent?",
+   "correct": "Australien",
+   "wrong": [
+    "Afrika",
+    "Südamerika",
+    "Asien"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "geschichte",
+   "text": "Welche antike Zivilisation hat Machu Picchu erbaut?",
+   "correct": "Inka",
+   "wrong": [
+    "Maya",
+    "Azteken",
+    "Olmeken"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "geschichte",
+   "text": "Welcher Krieg dauerte von 1337 bis 1453?",
+   "correct": "Hundertjähriger Krieg",
+   "wrong": [
+    "Dreißigjähriger Krieg",
+    "Rosenkriege",
+    "Achtzigjähriger Krieg"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "kunst",
+   "text": "Wer hat die Decke der Sixtinischen Kapelle gemalt?",
+   "correct": "Michelangelo",
+   "wrong": [
+    "Raffael",
+    "Leonardo da Vinci",
+    "Botticelli"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "geschichte",
+   "text": "Welches Reich wurde von Dschingis Khan regiert?",
+   "correct": "Mongolisches Reich",
+   "wrong": [
+    "Osmanisches Reich",
+    "Perserreich",
+    "Chinesisches Kaiserreich"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "geschichte",
+   "text": "Was war der kürzeste Krieg der Geschichte?",
+   "correct": "Anglo-Sansibar-Krieg",
+   "wrong": [
+    "Fußballkrieg",
+    "Sechstagekrieg",
+    "Falklandkrieg"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "geschichte",
+   "text": "Welcher Vertrag beendete den Ersten Weltkrieg?",
+   "correct": "Vertrag von Versailles",
+   "wrong": [
+    "Wiener Kongress",
+    "Vertrag von Trianon",
+    "Westfälischer Friede"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "geschichte",
+   "text": "Wie hieß das Schiff, mit dem die Pilgerväter 1620 nach Amerika segelten?",
+   "correct": "Mayflower",
+   "wrong": [
+    "Santa María",
+    "Endeavour",
+    "Bounty"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "geschichte",
+   "text": "Wer hat die „I Have a Dream“-Rede geschrieben?",
+   "correct": "Martin Luther King Jr.",
+   "wrong": [
+    "Malcolm X",
+    "John F. Kennedy",
+    "Nelson Mandela"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "geschichte",
+   "text": "Welches antike Weltwunder befand sich in Alexandria, Ägypten?",
+   "correct": "Leuchtturm von Alexandria",
+   "wrong": [
+    "Koloss von Rhodos",
+    "Hängende Gärten der Semiramis",
+    "Mausoleum von Halikarnassos"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist das größte Organ im menschlichen Körper?",
+   "correct": "Haut",
+   "wrong": [
+    "Leber",
+    "Lunge",
+    "Darm"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "sport",
+   "text": "Wie viele Felder hat ein Standard-Schachbrett?",
+   "correct": "64",
+   "wrong": [
+    "49",
+    "81",
+    "100"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "kunst",
+   "text": "Welche Sprache hat weltweit die meisten Muttersprachler?",
+   "correct": "Mandarin-Chinesisch",
+   "wrong": [
+    "Englisch",
+    "Spanisch",
+    "Hindi"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist die kleinste Primzahl?",
+   "correct": "2",
+   "wrong": [
+    "1",
+    "3",
+    "0"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wofür steht die Abkürzung DNA (deutsch DNS)?",
+   "correct": "Desoxyribonukleinsäure",
+   "wrong": [
+    "Diaminonukleinsäure",
+    "Desoxyribonitratase",
+    "Dinukleotidase"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher Buchstabe kommt in keinem Namen eines US-Bundesstaates vor?",
+   "correct": "Q",
+   "wrong": [
+    "J",
+    "X",
+    "Z"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "technik",
+   "text": "Wer erhielt 1876 das US-Patent auf das Telefon?",
+   "correct": "Alexander Graham Bell",
+   "wrong": [
+    "Thomas Edison",
+    "Nikola Tesla",
+    "Guglielmo Marconi"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "kunst",
+   "text": "In welcher Sprache wurde das Alte Testament der Bibel hauptsächlich geschrieben?",
+   "correct": "Hebräisch",
+   "wrong": [
+    "Griechisch",
+    "Latein",
+    "Arabisch"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wird der Begriff „Love“ für null verwendet?",
+   "correct": "Tennis",
+   "wrong": [
+    "Golf",
+    "Cricket",
+    "Badminton"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "sport",
+   "text": "Wie viele Löcher hat eine Standardrunde Golf?",
+   "correct": "18",
+   "wrong": [
+    "9",
+    "12",
+    "24"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "sport",
+   "text": "Welches Grand-Slam-Tennisturnier wird auf Sandplätzen gespielt?",
+   "correct": "French Open",
+   "wrong": [
+    "Wimbledon",
+    "US Open",
+    "Australian Open"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "sport",
+   "text": "Wie viele Runs sind ein „Century“ im Cricket?",
+   "correct": "100",
+   "wrong": [
+    "50",
+    "10",
+    "1.000"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "sport",
+   "text": "Welcher Athlet hat die meisten olympischen Goldmedaillen gewonnen?",
+   "correct": "Michael Phelps",
+   "wrong": [
+    "Usain Bolt",
+    "Carl Lewis",
+    "Mark Spitz"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "essen",
+   "text": "Was ist die Hauptzutat in Hummus?",
+   "correct": "Kichererbsen",
+   "wrong": [
+    "Linsen",
+    "Weiße Bohnen",
+    "Erbsen"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "essen",
+   "text": "Welches Land produziert den meisten Kaffee der Welt?",
+   "correct": "Brasilien",
+   "wrong": [
+    "Kolumbien",
+    "Vietnam",
+    "Äthiopien"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "essen",
+   "text": "Welche Pastaform sieht aus wie kleine Ohren?",
+   "correct": "Orecchiette",
+   "wrong": [
+    "Farfalle",
+    "Fusilli",
+    "Rigatoni"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "essen",
+   "text": "Was ist das meistgetrunkene Getränk der Welt nach Wasser?",
+   "correct": "Tee",
+   "wrong": [
+    "Kaffee",
+    "Bier",
+    "Milch"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "essen",
+   "text": "Welche Nuss wird zur Herstellung von Marzipan verwendet?",
+   "correct": "Mandeln",
+   "wrong": [
+    "Haselnüsse",
+    "Walnüsse",
+    "Cashewkerne"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "essen",
+   "text": "Was ist die Hauptzutat in Tofu?",
+   "correct": "Sojabohnen",
+   "wrong": [
+    "Reis",
+    "Kichererbsen",
+    "Weizen"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "essen",
+   "text": "Welches Gewürz gibt Curry seine gelbe Farbe?",
+   "correct": "Kurkuma",
+   "wrong": [
+    "Safran",
+    "Paprika",
+    "Kreuzkümmel"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "kunst",
+   "text": "Wie heißt Thors Hammer in der nordischen Mythologie?",
+   "correct": "Mjölnir",
+   "wrong": [
+    "Gungnir",
+    "Gram",
+    "Draupnir"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "kunst",
+   "text": "Wer verwandelte in der griechischen Mythologie Menschen mit ihrem Blick in Stein?",
+   "correct": "Medusa",
+   "wrong": [
+    "Kirke",
+    "Hydra",
+    "Echidna"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "kunst",
+   "text": "Wer ist der nordische Gott des Unheils?",
+   "correct": "Loki",
+   "wrong": [
+    "Odin",
+    "Baldur",
+    "Heimdall"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "kunst",
+   "text": "Was war in der griechischen Mythologie Achilles' einzige Schwachstelle?",
+   "correct": "Die Ferse",
+   "wrong": [
+    "Die Schulter",
+    "Das Knie",
+    "Der Nacken"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "kunst",
+   "text": "Wie heißt der Fluss des Vergessens in der griechischen Mythologie?",
+   "correct": "Lethe",
+   "wrong": [
+    "Styx",
+    "Acheron",
+    "Kokytos"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "kunst",
+   "text": "Wer war der römische Gott des Krieges?",
+   "correct": "Mars",
+   "wrong": [
+    "Jupiter",
+    "Merkur",
+    "Neptun"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "kunst",
+   "text": "Wer flog in der griechischen Mythologie mit Wachsflügeln zu nah an die Sonne?",
+   "correct": "Ikarus",
+   "wrong": [
+    "Dädalus",
+    "Phaethon",
+    "Perseus"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "kunst",
+   "text": "Welches mythologische Wesen wird aus seiner eigenen Asche wiedergeboren?",
+   "correct": "Phönix",
+   "wrong": [
+    "Greif",
+    "Basilisk",
+    "Pegasus"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "kunst",
+   "text": "Wie heißt der Weltenbaum in der nordischen Mythologie?",
+   "correct": "Yggdrasil",
+   "wrong": [
+    "Asgard",
+    "Bifröst",
+    "Walhall"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "kunst",
+   "text": "Wer war die griechische Göttin der Weisheit?",
+   "correct": "Athene",
+   "wrong": [
+    "Hera",
+    "Aphrodite",
+    "Artemis"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "kunst",
+   "text": "Wer ist in der griechischen Mythologie der König der Götter?",
+   "correct": "Zeus",
+   "wrong": [
+    "Poseidon",
+    "Hades",
+    "Apollon"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "kunst",
+   "text": "Welches Wesen der ägyptischen Mythologie hat den Körper eines Löwen und den Kopf eines Menschen?",
+   "correct": "Sphinx",
+   "wrong": [
+    "Chimäre",
+    "Mantikor",
+    "Greif"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "film",
+   "text": "Aus welchem fiktiven Metall besteht Captain Americas Schild?",
+   "correct": "Vibranium",
+   "wrong": [
+    "Adamantium",
+    "Mithril",
+    "Kryptonit"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "literatur",
+   "text": "Welche Position spielt Harry in der Harry-Potter-Reihe beim Quidditch?",
+   "correct": "Sucher",
+   "wrong": [
+    "Hüter",
+    "Treiber",
+    "Jäger"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "film",
+   "text": "Wie heißt der fiktive Kontinent in Game of Thrones?",
+   "correct": "Westeros",
+   "wrong": [
+    "Mittelerde",
+    "Narnia",
+    "Tamriel"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "film",
+   "text": "Welche Farbe hat Mace Windus Lichtschwert in Star Wars?",
+   "correct": "Lila",
+   "wrong": [
+    "Grün",
+    "Blau",
+    "Rot"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "category": "literatur",
+   "text": "Wie heißt Gandalfs Pferd in Der Herr der Ringe?",
+   "correct": "Schattenfell",
+   "wrong": [
+    "Brego",
+    "Asfaloth",
+    "Bill"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "category": "musik",
+   "text": "Welche Band nahm das Album „Abbey Road“ auf?",
+   "correct": "The Beatles",
+   "wrong": [
+    "The Rolling Stones",
+    "The Who",
+    "The Kinks"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "technik",
+   "text": "Wie heißt Marios Bruder in der Mario-Videospielreihe?",
+   "correct": "Luigi",
+   "wrong": [
+    "Wario",
+    "Toad",
+    "Yoshi"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "film",
+   "text": "Wie heißt Batmans Butler mit Vornamen?",
+   "correct": "Alfred",
+   "wrong": [
+    "Jarvis",
+    "James",
+    "Lucius"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "literatur",
+   "text": "Wie heißt die Zauberschule in der Harry-Potter-Reihe?",
+   "correct": "Hogwarts",
+   "wrong": [
+    "Durmstrang",
+    "Beauxbatons",
+    "Ilvermorny"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "film",
+   "text": "Welche Biermarke trinkt Homer in „Die Simpsons“ am liebsten?",
+   "correct": "Duff",
+   "wrong": [
+    "Buzz Cola",
+    "Fudd",
+    "Krusty"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "category": "technik",
+   "text": "In welchem Jahr erschien das originale Super Mario Bros.?",
+   "correct": "1985",
+   "wrong": [
+    "1981",
+    "1989",
+    "1991"
+   ],
+   "difficulty": "medium"
+  }
+ ]
+}

@@ -1,0 +1,2196 @@
+{
+ "language": "en",
+ "source": "OpenQuiz-Projekt (eigene Fragen, Fakten anhand Wikipedia geprüft)",
+ "license": "CC BY-SA 4.0",
+ "questions": [
+  {
+   "category": "geografie",
+   "difficulty": "easy",
+   "text": "What is Germany's highest mountain?",
+   "correct": "Zugspitze",
+   "wrong": [
+    "Watzmann",
+    "Feldberg",
+    "Brocken"
+   ]
+  },
+  {
+   "category": "geografie",
+   "difficulty": "medium",
+   "text": "What is the largest lake lying entirely within Germany?",
+   "correct": "Müritz",
+   "wrong": [
+    "Chiemsee",
+    "Lake Constance",
+    "Lake Starnberg"
+   ]
+  },
+  {
+   "category": "geografie",
+   "difficulty": "medium",
+   "text": "How many countries share a land border with Germany?",
+   "correct": "Nine",
+   "wrong": [
+    "Seven",
+    "Eight",
+    "Ten"
+   ]
+  },
+  {
+   "category": "geografie",
+   "difficulty": "medium",
+   "text": "Which river forms a large part of the border between Germany and Poland?",
+   "correct": "Oder",
+   "wrong": [
+    "Elbe",
+    "Vistula",
+    "Neman"
+   ]
+  },
+  {
+   "category": "geografie",
+   "difficulty": "medium",
+   "text": "What is Germany's largest island?",
+   "correct": "Rügen",
+   "wrong": [
+    "Usedom",
+    "Fehmarn",
+    "Sylt"
+   ]
+  },
+  {
+   "category": "geografie",
+   "difficulty": "medium",
+   "text": "In which German state is the island of Sylt?",
+   "correct": "Schleswig-Holstein",
+   "wrong": [
+    "Lower Saxony",
+    "Mecklenburg-Western Pomerania",
+    "Hamburg"
+   ]
+  },
+  {
+   "category": "geografie",
+   "difficulty": "easy",
+   "text": "Which mountain range is commonly regarded as the boundary between Europe and Asia?",
+   "correct": "Ural Mountains",
+   "wrong": [
+    "Caucasus",
+    "Carpathians",
+    "Altai"
+   ]
+  },
+  {
+   "category": "geografie",
+   "difficulty": "medium",
+   "text": "In which country is Mount Kilimanjaro?",
+   "correct": "Tanzania",
+   "wrong": [
+    "Kenya",
+    "Uganda",
+    "Ethiopia"
+   ]
+  },
+  {
+   "category": "geografie",
+   "difficulty": "easy",
+   "text": "What is the largest country in the world by area?",
+   "correct": "Russia",
+   "wrong": [
+    "Canada",
+    "China",
+    "United States"
+   ]
+  },
+  {
+   "category": "geografie",
+   "difficulty": "easy",
+   "text": "Which major city lies on both the European and the Asian continent?",
+   "correct": "Istanbul",
+   "wrong": [
+    "Cairo",
+    "Moscow",
+    "Athens"
+   ]
+  },
+  {
+   "category": "geografie",
+   "difficulty": "easy",
+   "text": "Which river flows through Vienna, Budapest and Belgrade?",
+   "correct": "Danube",
+   "wrong": [
+    "Rhine",
+    "Vltava",
+    "Sava"
+   ]
+  },
+  {
+   "category": "geografie",
+   "difficulty": "hard",
+   "text": "What is the name of the strait between the Danish island of Zealand and Sweden?",
+   "correct": "Øresund",
+   "wrong": [
+    "Skagerrak",
+    "Kattegat",
+    "Fehmarn Belt"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "difficulty": "easy",
+   "text": "In which year was German reunification completed?",
+   "correct": "1990",
+   "wrong": [
+    "1989",
+    "1991",
+    "1992"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "difficulty": "medium",
+   "text": "Which German chancellor was awarded the Nobel Peace Prize in 1971?",
+   "correct": "Willy Brandt",
+   "wrong": [
+    "Helmut Schmidt",
+    "Konrad Adenauer",
+    "Helmut Kohl"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "difficulty": "easy",
+   "text": "Who published the Ninety-five Theses against the sale of indulgences in 1517?",
+   "correct": "Martin Luther",
+   "wrong": [
+    "John Calvin",
+    "Huldrych Zwingli",
+    "Philip Melanchthon"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "difficulty": "medium",
+   "text": "Which peace settlement ended the Thirty Years' War in 1648?",
+   "correct": "Peace of Westphalia",
+   "wrong": [
+    "Peace of Utrecht",
+    "Congress of Vienna",
+    "Peace of Augsburg"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "difficulty": "medium",
+   "text": "In which year was Charlemagne crowned emperor in Rome?",
+   "correct": "800",
+   "wrong": [
+    "768",
+    "814",
+    "962"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "difficulty": "medium",
+   "text": "Which Germanic leader defeated the legions of Varus in AD 9?",
+   "correct": "Arminius",
+   "wrong": [
+    "Vercingetorix",
+    "Maroboduus",
+    "Alaric"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "difficulty": "easy",
+   "text": "In which year did the Second World War begin?",
+   "correct": "1939",
+   "wrong": [
+    "1938",
+    "1940",
+    "1941"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "difficulty": "easy",
+   "text": "In which year was the Bastille stormed in Paris?",
+   "correct": "1789",
+   "wrong": [
+    "1776",
+    "1799",
+    "1815"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "difficulty": "easy",
+   "text": "Which monarch reigned over the United Kingdom from 1952 to 2022?",
+   "correct": "Elizabeth II",
+   "wrong": [
+    "Victoria",
+    "Elizabeth I",
+    "Anne"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "difficulty": "easy",
+   "text": "Which city was supplied by an airlift in 1948–49?",
+   "correct": "West Berlin",
+   "wrong": [
+    "Vienna",
+    "Hamburg",
+    "Bonn"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "difficulty": "medium",
+   "text": "In which year was the Berlin Wall built?",
+   "correct": "1961",
+   "wrong": [
+    "1949",
+    "1953",
+    "1968"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "difficulty": "medium",
+   "text": "Who was the only head of state of the Soviet Union to hold the title of President?",
+   "correct": "Mikhail Gorbachev",
+   "wrong": [
+    "Boris Yeltsin",
+    "Leonid Brezhnev",
+    "Yuri Andropov"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "difficulty": "easy",
+   "text": "Which physical quantity is measured in hertz?",
+   "correct": "Frequency",
+   "wrong": [
+    "Force",
+    "Pressure",
+    "Power"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "difficulty": "easy",
+   "text": "What is the electrically neutral particle in the atomic nucleus called?",
+   "correct": "Neutron",
+   "wrong": [
+    "Proton",
+    "Electron",
+    "Positron"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "difficulty": "medium",
+   "text": "Which chemist published a periodic table in 1869 that predicted yet undiscovered elements?",
+   "correct": "Dmitri Mendeleev",
+   "wrong": [
+    "Marie Curie",
+    "Niels Bohr",
+    "Antoine Lavoisier"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "difficulty": "easy",
+   "text": "What is the largest planet in the Solar System?",
+   "correct": "Jupiter",
+   "wrong": [
+    "Saturn",
+    "Neptune",
+    "Uranus"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "difficulty": "easy",
+   "text": "Who discovered penicillin in 1928?",
+   "correct": "Alexander Fleming",
+   "wrong": [
+    "Louis Pasteur",
+    "Robert Koch",
+    "Paul Ehrlich"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "difficulty": "easy",
+   "text": "Which German physicist discovered X-rays in 1895?",
+   "correct": "Wilhelm Conrad Röntgen",
+   "wrong": [
+    "Max Planck",
+    "Heinrich Hertz",
+    "Otto Hahn"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "difficulty": "easy",
+   "text": "What is the sum of the interior angles of a flat triangle?",
+   "correct": "180 degrees",
+   "wrong": [
+    "90 degrees",
+    "270 degrees",
+    "360 degrees"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "difficulty": "easy",
+   "text": "What is the unit of electric current?",
+   "correct": "Ampere",
+   "wrong": [
+    "Ohm",
+    "Watt",
+    "Coulomb"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "difficulty": "medium",
+   "text": "Roughly how long does sunlight take to reach Earth?",
+   "correct": "About 8 minutes",
+   "wrong": [
+    "About 8 seconds",
+    "About 1 hour",
+    "About 1 day"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "difficulty": "medium",
+   "text": "Which famous physicist was born in Ulm in 1879?",
+   "correct": "Albert Einstein",
+   "wrong": [
+    "Max Planck",
+    "Werner Heisenberg",
+    "Carl Friedrich Gauss"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "difficulty": "easy",
+   "text": "What is the value of π rounded to two decimal places?",
+   "correct": "3.14",
+   "wrong": [
+    "3.41",
+    "3.16",
+    "2.72"
+   ]
+  },
+  {
+   "category": "natur",
+   "difficulty": "easy",
+   "text": "How many compartments does a cow's stomach have?",
+   "correct": "Four",
+   "wrong": [
+    "Two",
+    "Three",
+    "Six"
+   ]
+  },
+  {
+   "category": "natur",
+   "difficulty": "easy",
+   "text": "Which bird lays the largest eggs?",
+   "correct": "Ostrich",
+   "wrong": [
+    "Emu",
+    "Cassowary",
+    "Albatross"
+   ]
+  },
+  {
+   "category": "natur",
+   "difficulty": "easy",
+   "text": "What are male honey bees called?",
+   "correct": "Drones",
+   "wrong": [
+    "Workers",
+    "Bumblebees",
+    "Queens"
+   ]
+  },
+  {
+   "category": "natur",
+   "difficulty": "easy",
+   "text": "What do giant pandas mainly eat?",
+   "correct": "Bamboo",
+   "wrong": [
+    "Eucalyptus",
+    "Grass",
+    "Insects"
+   ]
+  },
+  {
+   "category": "natur",
+   "difficulty": "medium",
+   "text": "Which conifer native to Europe sheds its needles in autumn?",
+   "correct": "Larch",
+   "wrong": [
+    "Spruce",
+    "Fir",
+    "Pine"
+   ]
+  },
+  {
+   "category": "natur",
+   "difficulty": "easy",
+   "text": "To which class of animals do whales belong?",
+   "correct": "Mammals",
+   "wrong": [
+    "Fish",
+    "Amphibians",
+    "Reptiles"
+   ]
+  },
+  {
+   "category": "natur",
+   "difficulty": "easy",
+   "text": "How many legs do insects have?",
+   "correct": "Six",
+   "wrong": [
+    "Eight",
+    "Four",
+    "Ten"
+   ]
+  },
+  {
+   "category": "natur",
+   "difficulty": "medium",
+   "text": "What colour is the blood of an octopus?",
+   "correct": "Blue",
+   "wrong": [
+    "Green",
+    "Red",
+    "Colourless"
+   ]
+  },
+  {
+   "category": "natur",
+   "difficulty": "easy",
+   "text": "Which mammal is famous for its extremely slow movements?",
+   "correct": "Sloth",
+   "wrong": [
+    "Koala",
+    "Hedgehog",
+    "Mole"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "How many players per team are on the court in handball, including the goalkeeper?",
+   "correct": "Seven",
+   "wrong": [
+    "Six",
+    "Eight",
+    "Eleven"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "easy",
+   "text": "In which sport is the Stanley Cup awarded?",
+   "correct": "Ice hockey",
+   "wrong": [
+    "Basketball",
+    "Baseball",
+    "American football"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "easy",
+   "text": "Which German driver won the Formula One World Championship seven times?",
+   "correct": "Michael Schumacher",
+   "wrong": [
+    "Sebastian Vettel",
+    "Nico Rosberg",
+    "Ralf Schumacher"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "How many Grand Slam singles titles did Steffi Graf win?",
+   "correct": "22",
+   "wrong": [
+    "18",
+    "20",
+    "24"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "easy",
+   "text": "How long is an Olympic swimming pool?",
+   "correct": "50 metres",
+   "wrong": [
+    "25 metres",
+    "100 metres",
+    "33 metres"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "In which sport does an 'albatross' mean three strokes under par?",
+   "correct": "Golf",
+   "wrong": [
+    "Tennis",
+    "Cricket",
+    "Bowling"
+   ]
+  },
+  {
+   "category": "kunst",
+   "difficulty": "easy",
+   "text": "Which German Romantic painter created \"Wanderer above the Sea of Fog\"?",
+   "correct": "Caspar David Friedrich",
+   "wrong": [
+    "Albrecht Dürer",
+    "Franz Marc",
+    "Max Liebermann"
+   ]
+  },
+  {
+   "category": "kunst",
+   "difficulty": "easy",
+   "text": "Which art movement is Salvador Dalí associated with?",
+   "correct": "Surrealism",
+   "wrong": [
+    "Cubism",
+    "Impressionism",
+    "Expressionism"
+   ]
+  },
+  {
+   "category": "kunst",
+   "difficulty": "easy",
+   "text": "Which influential art school was founded in Weimar in 1919?",
+   "correct": "Bauhaus",
+   "wrong": [
+    "Deutscher Werkbund",
+    "Die Brücke",
+    "Der Blaue Reiter"
+   ]
+  },
+  {
+   "category": "kunst",
+   "difficulty": "medium",
+   "text": "Which artist couple wrapped the Reichstag building in Berlin in 1995?",
+   "correct": "Christo and Jeanne-Claude",
+   "wrong": [
+    "Gilbert & George",
+    "Joseph Beuys and Imi Knoebel",
+    "Marina Abramović and Ulay"
+   ]
+  },
+  {
+   "category": "kunst",
+   "difficulty": "medium",
+   "text": "Who founded Cubism together with Georges Braque?",
+   "correct": "Pablo Picasso",
+   "wrong": [
+    "Henri Matisse",
+    "Paul Cézanne",
+    "Marc Chagall"
+   ]
+  },
+  {
+   "category": "kunst",
+   "difficulty": "medium",
+   "text": "What is the technique of painting on fresh, still-wet plaster called?",
+   "correct": "Fresco",
+   "wrong": [
+    "Watercolour",
+    "Gouache",
+    "Collage"
+   ]
+  },
+  {
+   "category": "musik",
+   "difficulty": "easy",
+   "text": "How many lines does a musical staff have?",
+   "correct": "Five",
+   "wrong": [
+    "Four",
+    "Six",
+    "Seven"
+   ]
+  },
+  {
+   "category": "musik",
+   "difficulty": "medium",
+   "text": "Which composer was born in Eisenach in 1685?",
+   "correct": "Johann Sebastian Bach",
+   "wrong": [
+    "George Frideric Handel",
+    "Joseph Haydn",
+    "Georg Philipp Telemann"
+   ]
+  },
+  {
+   "category": "musik",
+   "difficulty": "medium",
+   "text": "Which Düsseldorf band released the album \"Trans-Europe Express\" in 1977?",
+   "correct": "Kraftwerk",
+   "wrong": [
+    "Tangerine Dream",
+    "Can",
+    "Scorpions"
+   ]
+  },
+  {
+   "category": "musik",
+   "difficulty": "easy",
+   "text": "Who composed \"Eine kleine Nachtmusik\"?",
+   "correct": "Wolfgang Amadeus Mozart",
+   "wrong": [
+    "Joseph Haydn",
+    "Ludwig van Beethoven",
+    "Franz Schubert"
+   ]
+  },
+  {
+   "category": "musik",
+   "difficulty": "easy",
+   "text": "Which instrument made Jimi Hendrix famous?",
+   "correct": "Electric guitar",
+   "wrong": [
+    "Drums",
+    "Bass guitar",
+    "Saxophone"
+   ]
+  },
+  {
+   "category": "musik",
+   "difficulty": "medium",
+   "text": "With which song did Lena win the Eurovision Song Contest in 2010?",
+   "correct": "Satellite",
+   "wrong": [
+    "Euphoria",
+    "Ein bißchen Frieden",
+    "Taken by a Stranger"
+   ]
+  },
+  {
+   "category": "musik",
+   "difficulty": "medium",
+   "text": "With which song did Nicole become the first German winner of the Eurovision Song Contest in 1982?",
+   "correct": "Ein bißchen Frieden",
+   "wrong": [
+    "Satellite",
+    "Dschinghis Khan",
+    "Theater"
+   ]
+  },
+  {
+   "category": "film",
+   "difficulty": "medium",
+   "text": "Which German film won the 2007 Academy Award for Best Foreign Language Film?",
+   "correct": "The Lives of Others",
+   "wrong": [
+    "Good Bye, Lenin!",
+    "Downfall",
+    "Run Lola Run"
+   ]
+  },
+  {
+   "category": "film",
+   "difficulty": "easy",
+   "text": "What is the name of the German ARD crime series that has been running since 1970?",
+   "correct": "Tatort",
+   "wrong": [
+    "Polizeiruf 110",
+    "Derrick",
+    "Der Alte"
+   ]
+  },
+  {
+   "category": "film",
+   "difficulty": "medium",
+   "text": "Which German film won the 2023 Academy Award for Best International Feature Film?",
+   "correct": "All Quiet on the Western Front",
+   "wrong": [
+    "The Teachers' Lounge",
+    "Toni Erdmann",
+    "System Crasher"
+   ]
+  },
+  {
+   "category": "film",
+   "difficulty": "medium",
+   "text": "Who directed \"Run Lola Run\" (1998)?",
+   "correct": "Tom Tykwer",
+   "wrong": [
+    "Wolfgang Petersen",
+    "Fatih Akin",
+    "Wim Wenders"
+   ]
+  },
+  {
+   "category": "film",
+   "difficulty": "easy",
+   "text": "What is the title of Wolfgang Petersen's 1981 U-boat film?",
+   "correct": "Das Boot",
+   "wrong": [
+    "The Bridge",
+    "Stalingrad",
+    "Downfall"
+   ]
+  },
+  {
+   "category": "film",
+   "difficulty": "easy",
+   "text": "What colour is the little elephant in the German children's show \"Die Sendung mit der Maus\"?",
+   "correct": "Blue",
+   "wrong": [
+    "Grey",
+    "Pink",
+    "Green"
+   ]
+  },
+  {
+   "category": "literatur",
+   "difficulty": "easy",
+   "text": "Who wrote \"The Neverending Story\"?",
+   "correct": "Michael Ende",
+   "wrong": [
+    "Cornelia Funke",
+    "Otfried Preußler",
+    "Erich Kästner"
+   ]
+  },
+  {
+   "category": "literatur",
+   "difficulty": "easy",
+   "text": "Who wrote \"Emil and the Detectives\"?",
+   "correct": "Erich Kästner",
+   "wrong": [
+    "Michael Ende",
+    "James Krüss",
+    "Otfried Preußler"
+   ]
+  },
+  {
+   "category": "literatur",
+   "difficulty": "medium",
+   "text": "In which city is Thomas Mann's novel \"Buddenbrooks\" set?",
+   "correct": "Lübeck",
+   "wrong": [
+    "Hamburg",
+    "Bremen",
+    "Munich"
+   ]
+  },
+  {
+   "category": "literatur",
+   "difficulty": "easy",
+   "text": "Who wrote the ballad \"Der Erlkönig\" (The Erl-King)?",
+   "correct": "Johann Wolfgang von Goethe",
+   "wrong": [
+    "Friedrich Schiller",
+    "Heinrich Heine",
+    "Joseph von Eichendorff"
+   ]
+  },
+  {
+   "category": "literatur",
+   "difficulty": "medium",
+   "text": "Who wrote the novel \"The Reader\" (Der Vorleser)?",
+   "correct": "Bernhard Schlink",
+   "wrong": [
+    "Patrick Süskind",
+    "Daniel Kehlmann",
+    "Uwe Timm"
+   ]
+  },
+  {
+   "category": "literatur",
+   "difficulty": "easy",
+   "text": "Who wrote the novel \"Perfume: The Story of a Murderer\"?",
+   "correct": "Patrick Süskind",
+   "wrong": [
+    "Bernhard Schlink",
+    "Daniel Kehlmann",
+    "Günter Grass"
+   ]
+  },
+  {
+   "category": "literatur",
+   "difficulty": "easy",
+   "text": "What is the name of the robber in Otfried Preußler's famous children's book?",
+   "correct": "Hotzenplotz",
+   "wrong": [
+    "Rumpelstiltskin",
+    "Rinaldo Rinaldini",
+    "Karl Moor"
+   ]
+  },
+  {
+   "category": "literatur",
+   "difficulty": "medium",
+   "text": "Which work contains the monologue beginning \"Habe nun, ach! Philosophie …\"?",
+   "correct": "Faust",
+   "wrong": [
+    "The Robbers",
+    "Nathan the Wise",
+    "Woyzeck"
+   ]
+  },
+  {
+   "category": "literatur",
+   "difficulty": "easy",
+   "text": "Who wrote and illustrated \"Max and Moritz\"?",
+   "correct": "Wilhelm Busch",
+   "wrong": [
+    "Heinrich Hoffmann",
+    "Erich Kästner",
+    "Heinrich Zille"
+   ]
+  },
+  {
+   "category": "literatur",
+   "difficulty": "medium",
+   "text": "Which poet wrote \"Die Lorelei\" (\"Ich weiß nicht, was soll es bedeuten …\")?",
+   "correct": "Heinrich Heine",
+   "wrong": [
+    "Johann Wolfgang von Goethe",
+    "Joseph von Eichendorff",
+    "Friedrich Hölderlin"
+   ]
+  },
+  {
+   "category": "essen",
+   "difficulty": "medium",
+   "text": "Which German city is especially famous for its Lebkuchen (gingerbread)?",
+   "correct": "Nuremberg",
+   "wrong": [
+    "Cologne",
+    "Dresden",
+    "Lübeck"
+   ]
+  },
+  {
+   "category": "essen",
+   "difficulty": "easy",
+   "text": "Which Hanseatic city is famous for its marzipan?",
+   "correct": "Lübeck",
+   "wrong": [
+    "Bremen",
+    "Rostock",
+    "Kiel"
+   ]
+  },
+  {
+   "category": "essen",
+   "difficulty": "easy",
+   "text": "Which country does Gouda cheese come from?",
+   "correct": "Netherlands",
+   "wrong": [
+    "Belgium",
+    "Switzerland",
+    "France"
+   ]
+  },
+  {
+   "category": "essen",
+   "difficulty": "easy",
+   "text": "Which vegetable is sauerkraut made from?",
+   "correct": "White cabbage",
+   "wrong": [
+    "Red cabbage",
+    "Savoy cabbage",
+    "Spinach"
+   ]
+  },
+  {
+   "category": "essen",
+   "difficulty": "medium",
+   "text": "Which part of the plant does cinnamon come from?",
+   "correct": "Bark",
+   "wrong": [
+    "Flower",
+    "Root",
+    "Seed"
+   ]
+  },
+  {
+   "category": "essen",
+   "difficulty": "easy",
+   "text": "Which Christmas bake is especially associated with Dresden?",
+   "correct": "Stollen",
+   "wrong": [
+    "Panettone",
+    "Speculaas",
+    "Baumkuchen"
+   ]
+  },
+  {
+   "category": "essen",
+   "difficulty": "medium",
+   "text": "Which alcoholic drink is made by fermenting honey?",
+   "correct": "Mead",
+   "wrong": [
+    "Perry",
+    "Cider",
+    "Kvass"
+   ]
+  },
+  {
+   "category": "essen",
+   "difficulty": "easy",
+   "text": "Which country does goulash originally come from?",
+   "correct": "Hungary",
+   "wrong": [
+    "Austria",
+    "Czech Republic",
+    "Poland"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "medium",
+   "text": "Who built the Z3 in 1941, the first working programmable digital computer?",
+   "correct": "Konrad Zuse",
+   "wrong": [
+    "Alan Turing",
+    "John von Neumann",
+    "Charles Babbage"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "easy",
+   "text": "What does the abbreviation \"PDF\" stand for?",
+   "correct": "Portable Document Format",
+   "wrong": [
+    "Printable Data File",
+    "Public Document Format",
+    "Personal Digital File"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "medium",
+   "text": "Which German research organisation played the leading role in developing the MP3 format?",
+   "correct": "Fraunhofer Society",
+   "wrong": [
+    "Max Planck Society",
+    "Siemens",
+    "Deutsche Telekom"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "medium",
+   "text": "Who filed the 1886 patent for the first motor car powered by an internal combustion engine?",
+   "correct": "Carl Benz",
+   "wrong": [
+    "Gottlieb Daimler",
+    "Rudolf Diesel",
+    "Ferdinand Porsche"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "easy",
+   "text": "What does \"HTTP\" stand for?",
+   "correct": "Hypertext Transfer Protocol",
+   "wrong": [
+    "High Transfer Text Protocol",
+    "Hyperlink Text Transmission Process",
+    "Host Transfer Type Protocol"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "medium",
+   "text": "How many bits does an IPv4 address have?",
+   "correct": "32",
+   "wrong": [
+    "16",
+    "64",
+    "128"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "easy",
+   "text": "What is malware called that encrypts data and demands a ransom?",
+   "correct": "Ransomware",
+   "wrong": [
+    "Spyware",
+    "Adware",
+    "Rootkit"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "easy",
+   "text": "Who released the first version of the Linux kernel in 1991?",
+   "correct": "Linus Torvalds",
+   "wrong": [
+    "Richard Stallman",
+    "Dennis Ritchie",
+    "Ken Thompson"
+   ]
+  },
+  {
+   "category": "politik",
+   "difficulty": "medium",
+   "text": "Which body elects the Federal Chancellor of Germany?",
+   "correct": "Bundestag",
+   "wrong": [
+    "Bundesrat",
+    "Federal Convention",
+    "Federal Government"
+   ]
+  },
+  {
+   "category": "politik",
+   "difficulty": "easy",
+   "text": "How many votes does each voter cast in a German federal election?",
+   "correct": "Two",
+   "wrong": [
+    "One",
+    "Three",
+    "Four"
+   ]
+  },
+  {
+   "category": "politik",
+   "difficulty": "easy",
+   "text": "What is the electoral threshold for parties in German federal elections?",
+   "correct": "5 percent",
+   "wrong": [
+    "3 percent",
+    "4 percent",
+    "10 percent"
+   ]
+  },
+  {
+   "category": "politik",
+   "difficulty": "medium",
+   "text": "What are the 1957 treaties that founded the European Economic Community called?",
+   "correct": "Treaties of Rome",
+   "wrong": [
+    "Maastricht Treaty",
+    "Treaty of Lisbon",
+    "Élysée Treaty"
+   ]
+  },
+  {
+   "category": "politik",
+   "difficulty": "medium",
+   "text": "Which 1963 treaty sealed Franco-German friendship?",
+   "correct": "Élysée Treaty",
+   "wrong": [
+    "Treaty of Moscow",
+    "Treaties of Rome",
+    "Treaty of Nice"
+   ]
+  },
+  {
+   "category": "politik",
+   "difficulty": "easy",
+   "text": "Where is the European Central Bank headquartered?",
+   "correct": "Frankfurt am Main",
+   "wrong": [
+    "Brussels",
+    "Luxembourg",
+    "Paris"
+   ]
+  },
+  {
+   "category": "politik",
+   "difficulty": "medium",
+   "text": "How many permanent members does the UN Security Council have?",
+   "correct": "Five",
+   "wrong": [
+    "Three",
+    "Seven",
+    "Ten"
+   ]
+  },
+  {
+   "category": "politik",
+   "difficulty": "easy",
+   "text": "Which article of the German Basic Law begins \"Human dignity shall be inviolable\"?",
+   "correct": "Article 1",
+   "wrong": [
+    "Article 3",
+    "Article 5",
+    "Article 20"
+   ]
+  },
+  {
+   "category": "politik",
+   "difficulty": "medium",
+   "text": "From what age can people vote in German federal elections?",
+   "correct": "18",
+   "wrong": [
+    "16",
+    "17",
+    "21"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "Which city hosted the 1900 Summer Olympics?",
+   "correct": "Paris",
+   "wrong": [
+    "Rio de Janeiro",
+    "Stockholm",
+    "Tokyo"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "Which city hosted the 1908 Summer Olympics?",
+   "correct": "London",
+   "wrong": [
+    "Amsterdam",
+    "Paris",
+    "Seoul"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "Which city hosted the 1912 Summer Olympics?",
+   "correct": "Stockholm",
+   "wrong": [
+    "Melbourne",
+    "Montreal",
+    "Helsinki"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "Which city hosted the 1920 Summer Olympics?",
+   "correct": "Antwerp",
+   "wrong": [
+    "Beijing",
+    "London",
+    "Los Angeles"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "Which city hosted the 1928 Summer Olympics?",
+   "correct": "Amsterdam",
+   "wrong": [
+    "Helsinki",
+    "Berlin",
+    "Paris"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "Which city hosted the 1932 Summer Olympics?",
+   "correct": "Los Angeles",
+   "wrong": [
+    "Paris",
+    "Berlin",
+    "Tokyo"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "easy",
+   "text": "Which city hosted the 1936 Summer Olympics?",
+   "correct": "Berlin",
+   "wrong": [
+    "Amsterdam",
+    "Athens",
+    "Montreal"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "Which city hosted the 1952 Summer Olympics?",
+   "correct": "Helsinki",
+   "wrong": [
+    "Sydney",
+    "Athens",
+    "Paris"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "Which city hosted the 1956 Summer Olympics?",
+   "correct": "Melbourne",
+   "wrong": [
+    "Paris",
+    "Sydney",
+    "Athens"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which city hosted the 1960 Summer Olympics?",
+   "correct": "Rome",
+   "wrong": [
+    "Berlin",
+    "London",
+    "Paris"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which city hosted the 1964 Summer Olympics?",
+   "correct": "Tokyo",
+   "wrong": [
+    "Helsinki",
+    "London",
+    "Moscow"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which city hosted the 1968 Summer Olympics?",
+   "correct": "Mexico City",
+   "wrong": [
+    "Melbourne",
+    "London",
+    "Berlin"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "easy",
+   "text": "Which city hosted the 1972 Summer Olympics?",
+   "correct": "Munich",
+   "wrong": [
+    "Melbourne",
+    "Mexico City",
+    "Atlanta"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which city hosted the 1976 Summer Olympics?",
+   "correct": "Montreal",
+   "wrong": [
+    "Seoul",
+    "Moscow",
+    "Los Angeles"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which city hosted the 1980 Summer Olympics?",
+   "correct": "Moscow",
+   "wrong": [
+    "Sydney",
+    "Montreal",
+    "Beijing"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which city hosted the 1988 Summer Olympics?",
+   "correct": "Seoul",
+   "wrong": [
+    "Moscow",
+    "Melbourne",
+    "London"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which city hosted the 1992 Summer Olympics?",
+   "correct": "Barcelona",
+   "wrong": [
+    "Montreal",
+    "Stockholm",
+    "London"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which city hosted the 1996 Summer Olympics?",
+   "correct": "Atlanta",
+   "wrong": [
+    "Rome",
+    "Seoul",
+    "Beijing"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "easy",
+   "text": "Which city hosted the 2000 Summer Olympics?",
+   "correct": "Sydney",
+   "wrong": [
+    "Amsterdam",
+    "Athens",
+    "Tokyo"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which city hosted the 2004 Summer Olympics?",
+   "correct": "Athens",
+   "wrong": [
+    "Montreal",
+    "Moscow",
+    "Rio de Janeiro"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "easy",
+   "text": "Which city hosted the 2008 Summer Olympics?",
+   "correct": "Beijing",
+   "wrong": [
+    "Montreal",
+    "Mexico City",
+    "Rome"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "easy",
+   "text": "Which city hosted the 2016 Summer Olympics?",
+   "correct": "Rio de Janeiro",
+   "wrong": [
+    "Stockholm",
+    "Rome",
+    "Antwerp"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "easy",
+   "text": "Which city hosted the 2024 Summer Olympics?",
+   "correct": "Paris",
+   "wrong": [
+    "Seoul",
+    "Amsterdam",
+    "Rio de Janeiro"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "Which city hosted the 1924 Winter Olympics?",
+   "correct": "Chamonix",
+   "wrong": [
+    "Innsbruck",
+    "Cortina d'Ampezzo",
+    "Sarajevo"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "Which city hosted the 1928 Winter Olympics?",
+   "correct": "St. Moritz",
+   "wrong": [
+    "Beijing",
+    "Nagano",
+    "Sochi"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "easy",
+   "text": "Which city hosted the 1936 Winter Olympics?",
+   "correct": "Garmisch-Partenkirchen",
+   "wrong": [
+    "Innsbruck",
+    "Calgary",
+    "St. Moritz"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "Which city hosted the 1952 Winter Olympics?",
+   "correct": "Oslo",
+   "wrong": [
+    "Innsbruck",
+    "Cortina d'Ampezzo",
+    "Garmisch-Partenkirchen"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "Which city hosted the 1956 Winter Olympics?",
+   "correct": "Cortina d'Ampezzo",
+   "wrong": [
+    "Grenoble",
+    "Albertville",
+    "Sapporo"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which city hosted the 1964 Winter Olympics?",
+   "correct": "Innsbruck",
+   "wrong": [
+    "Calgary",
+    "Salt Lake City",
+    "Sarajevo"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which city hosted the 1968 Winter Olympics?",
+   "correct": "Grenoble",
+   "wrong": [
+    "Garmisch-Partenkirchen",
+    "Nagano",
+    "Calgary"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "easy",
+   "text": "Which city hosted the 1972 Winter Olympics?",
+   "correct": "Sapporo",
+   "wrong": [
+    "Lake Placid",
+    "Calgary",
+    "Sochi"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which city hosted the 1980 Winter Olympics?",
+   "correct": "Lake Placid",
+   "wrong": [
+    "Albertville",
+    "Vancouver",
+    "Sochi"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which city hosted the 1984 Winter Olympics?",
+   "correct": "Sarajevo",
+   "wrong": [
+    "Lillehammer",
+    "Oslo",
+    "Sochi"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which city hosted the 1988 Winter Olympics?",
+   "correct": "Calgary",
+   "wrong": [
+    "Oslo",
+    "Grenoble",
+    "Lillehammer"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which city hosted the 1992 Winter Olympics?",
+   "correct": "Albertville",
+   "wrong": [
+    "Beijing",
+    "Innsbruck",
+    "Nagano"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which city hosted the 1994 Winter Olympics?",
+   "correct": "Lillehammer",
+   "wrong": [
+    "Salt Lake City",
+    "Sapporo",
+    "Grenoble"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which city hosted the 1998 Winter Olympics?",
+   "correct": "Nagano",
+   "wrong": [
+    "Sapporo",
+    "Turin",
+    "Sarajevo"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which city hosted the 2002 Winter Olympics?",
+   "correct": "Salt Lake City",
+   "wrong": [
+    "Calgary",
+    "St. Moritz",
+    "Vancouver"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "easy",
+   "text": "Which city hosted the 2006 Winter Olympics?",
+   "correct": "Turin",
+   "wrong": [
+    "Cortina d'Ampezzo",
+    "St. Moritz",
+    "Oslo"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which city hosted the 2010 Winter Olympics?",
+   "correct": "Vancouver",
+   "wrong": [
+    "Pyeongchang",
+    "Albertville",
+    "Beijing"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which city hosted the 2014 Winter Olympics?",
+   "correct": "Sochi",
+   "wrong": [
+    "Oslo",
+    "Lillehammer",
+    "Grenoble"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "easy",
+   "text": "Which city hosted the 2018 Winter Olympics?",
+   "correct": "Pyeongchang",
+   "wrong": [
+    "Lillehammer",
+    "St. Moritz",
+    "Garmisch-Partenkirchen"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "easy",
+   "text": "Which city hosted the 2022 Winter Olympics?",
+   "correct": "Beijing",
+   "wrong": [
+    "Sochi",
+    "Chamonix",
+    "Cortina d'Ampezzo"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "Which national team won the 1930 FIFA World Cup?",
+   "correct": "Uruguay",
+   "wrong": [
+    "Argentina",
+    "Italy",
+    "Netherlands"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "Which national team won the 1934 FIFA World Cup?",
+   "correct": "Italy",
+   "wrong": [
+    "Argentina",
+    "Netherlands",
+    "England"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "Which national team won the 1938 FIFA World Cup?",
+   "correct": "Italy",
+   "wrong": [
+    "Spain",
+    "Brazil",
+    "Argentina"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "Which country hosted the 1938 FIFA World Cup?",
+   "correct": "France",
+   "wrong": [
+    "Switzerland",
+    "United States",
+    "Spain"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "Which national team won the 1950 FIFA World Cup?",
+   "correct": "Uruguay",
+   "wrong": [
+    "Argentina",
+    "Italy",
+    "France"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "Which country hosted the 1950 FIFA World Cup?",
+   "correct": "Brazil",
+   "wrong": [
+    "Spain",
+    "United States",
+    "England"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "Which national team won the 1954 FIFA World Cup?",
+   "correct": "West Germany",
+   "wrong": [
+    "Brazil",
+    "Spain",
+    "Italy"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "Which country hosted the 1954 FIFA World Cup?",
+   "correct": "Switzerland",
+   "wrong": [
+    "Mexico",
+    "Chile",
+    "Argentina"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "Which national team won the 1958 FIFA World Cup?",
+   "correct": "Brazil",
+   "wrong": [
+    "Argentina",
+    "Italy",
+    "Netherlands"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "Which country hosted the 1958 FIFA World Cup?",
+   "correct": "Sweden",
+   "wrong": [
+    "Spain",
+    "Uruguay",
+    "Russia"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "Which national team won the 1962 FIFA World Cup?",
+   "correct": "Brazil",
+   "wrong": [
+    "Croatia",
+    "Argentina",
+    "Uruguay"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "Which country hosted the 1962 FIFA World Cup?",
+   "correct": "Chile",
+   "wrong": [
+    "Spain",
+    "Brazil",
+    "England"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "Which national team won the 1966 FIFA World Cup?",
+   "correct": "England",
+   "wrong": [
+    "Spain",
+    "Argentina",
+    "Brazil"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "Which national team won the 1970 FIFA World Cup?",
+   "correct": "Brazil",
+   "wrong": [
+    "France",
+    "Netherlands",
+    "Uruguay"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "Which country hosted the 1970 FIFA World Cup?",
+   "correct": "Mexico",
+   "wrong": [
+    "Qatar",
+    "South Africa",
+    "France"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which national team won the 1974 FIFA World Cup?",
+   "correct": "West Germany",
+   "wrong": [
+    "France",
+    "Croatia",
+    "Uruguay"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which national team won the 1978 FIFA World Cup?",
+   "correct": "Argentina",
+   "wrong": [
+    "England",
+    "Germany",
+    "Croatia"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which national team won the 1982 FIFA World Cup?",
+   "correct": "Italy",
+   "wrong": [
+    "Germany",
+    "Croatia",
+    "Brazil"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which country hosted the 1982 FIFA World Cup?",
+   "correct": "Spain",
+   "wrong": [
+    "Chile",
+    "Uruguay",
+    "Russia"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which national team won the 1986 FIFA World Cup?",
+   "correct": "Argentina",
+   "wrong": [
+    "Germany",
+    "England",
+    "Spain"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which country hosted the 1986 FIFA World Cup?",
+   "correct": "Mexico",
+   "wrong": [
+    "Russia",
+    "United States",
+    "Uruguay"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which national team won the 1990 FIFA World Cup?",
+   "correct": "West Germany",
+   "wrong": [
+    "Spain",
+    "England",
+    "Brazil"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which country hosted the 1990 FIFA World Cup?",
+   "correct": "Italy",
+   "wrong": [
+    "Chile",
+    "Sweden",
+    "Spain"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which national team won the 1994 FIFA World Cup?",
+   "correct": "Brazil",
+   "wrong": [
+    "England",
+    "Argentina",
+    "Germany"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which country hosted the 1994 FIFA World Cup?",
+   "correct": "United States",
+   "wrong": [
+    "Spain",
+    "Uruguay",
+    "Sweden"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which national team won the 1998 FIFA World Cup?",
+   "correct": "France",
+   "wrong": [
+    "Brazil",
+    "England",
+    "Netherlands"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which national team won the 2002 FIFA World Cup?",
+   "correct": "Brazil",
+   "wrong": [
+    "France",
+    "Argentina",
+    "Uruguay"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which national team won the 2006 FIFA World Cup?",
+   "correct": "Italy",
+   "wrong": [
+    "England",
+    "Uruguay",
+    "Spain"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which country hosted the 2006 FIFA World Cup?",
+   "correct": "Germany",
+   "wrong": [
+    "Spain",
+    "France",
+    "Sweden"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which national team won the 2010 FIFA World Cup?",
+   "correct": "Spain",
+   "wrong": [
+    "Germany",
+    "England",
+    "Argentina"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which country hosted the 2010 FIFA World Cup?",
+   "correct": "South Africa",
+   "wrong": [
+    "Germany",
+    "United States",
+    "Uruguay"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which national team won the 2018 FIFA World Cup?",
+   "correct": "France",
+   "wrong": [
+    "England",
+    "Argentina",
+    "Brazil"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which country hosted the 2018 FIFA World Cup?",
+   "correct": "Russia",
+   "wrong": [
+    "Argentina",
+    "Qatar",
+    "Chile"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which national team won the 2022 FIFA World Cup?",
+   "correct": "Argentina",
+   "wrong": [
+    "England",
+    "Croatia",
+    "Italy"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Which country hosted the 2022 FIFA World Cup?",
+   "correct": "Qatar",
+   "wrong": [
+    "Germany",
+    "Switzerland",
+    "Spain"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "easy",
+   "text": "Who co-founded Microsoft with Paul Allen in 1975?",
+   "correct": "Bill Gates",
+   "wrong": [
+    "Rudolf Dassler",
+    "Jeff Bezos",
+    "Ferdinand Porsche"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "easy",
+   "text": "Who founded IKEA?",
+   "correct": "Ingvar Kamprad",
+   "wrong": [
+    "Jeff Bezos",
+    "Larry Page",
+    "Enzo Ferrari"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "medium",
+   "text": "Who founded the sportswear company Adidas?",
+   "correct": "Adolf Dassler",
+   "wrong": [
+    "Jeff Bezos",
+    "Rudolf Dassler",
+    "Bill Gates"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "medium",
+   "text": "Who founded the sportswear company Puma?",
+   "correct": "Rudolf Dassler",
+   "wrong": [
+    "Ingvar Kamprad",
+    "Elon Musk",
+    "Steve Jobs"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "medium",
+   "text": "Who founded Netflix?",
+   "correct": "Reed Hastings",
+   "wrong": [
+    "Soichiro Honda",
+    "Steve Jobs",
+    "Hasso Plattner"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "easy",
+   "text": "Who founded Amazon?",
+   "correct": "Jeff Bezos",
+   "wrong": [
+    "Elon Musk",
+    "Henry Ford",
+    "Robert Bosch"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "medium",
+   "text": "Who founded SpaceX?",
+   "correct": "Elon Musk",
+   "wrong": [
+    "Linus Torvalds",
+    "Robert Bosch",
+    "Steve Jobs"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "medium",
+   "text": "Who created the programming language C?",
+   "correct": "Dennis Ritchie",
+   "wrong": [
+    "Niklaus Wirth",
+    "Guido van Rossum",
+    "James Gosling"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "medium",
+   "text": "Who created the programming language C++?",
+   "correct": "Bjarne Stroustrup",
+   "wrong": [
+    "Dennis Ritchie",
+    "Rasmus Lerdorf",
+    "Brendan Eich"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "medium",
+   "text": "Who created the programming language Java?",
+   "correct": "James Gosling",
+   "wrong": [
+    "Rasmus Lerdorf",
+    "Brendan Eich",
+    "Niklaus Wirth"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "medium",
+   "text": "Who created the programming language Python?",
+   "correct": "Guido van Rossum",
+   "wrong": [
+    "Yukihiro Matsumoto",
+    "James Gosling",
+    "Brendan Eich"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "medium",
+   "text": "Who created the programming language JavaScript?",
+   "correct": "Brendan Eich",
+   "wrong": [
+    "James Gosling",
+    "Rasmus Lerdorf",
+    "Bjarne Stroustrup"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "hard",
+   "text": "Who created the programming language Ruby?",
+   "correct": "Yukihiro Matsumoto",
+   "wrong": [
+    "Niklaus Wirth",
+    "Rasmus Lerdorf",
+    "Brendan Eich"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "hard",
+   "text": "Who created the programming language PHP?",
+   "correct": "Rasmus Lerdorf",
+   "wrong": [
+    "Brendan Eich",
+    "James Gosling",
+    "Larry Wall"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "hard",
+   "text": "Who created the programming language Pascal?",
+   "correct": "Niklaus Wirth",
+   "wrong": [
+    "Rasmus Lerdorf",
+    "James Gosling",
+    "Brendan Eich"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "hard",
+   "text": "Who created the programming language Perl?",
+   "correct": "Larry Wall",
+   "wrong": [
+    "Yukihiro Matsumoto",
+    "Dennis Ritchie",
+    "James Gosling"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "hard",
+   "text": "Who created the programming language Lisp?",
+   "correct": "John McCarthy",
+   "wrong": [
+    "Guido van Rossum",
+    "Niklaus Wirth",
+    "Bjarne Stroustrup"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,7759 @@
+{
+ "language": "en",
+ "source": "Wikidata (https://www.wikidata.org), automatisch erzeugt",
+ "license": "CC0 1.0",
+ "questions": [
+  {
+   "category": "geografie",
+   "text": "What is the capital of Gabon?",
+   "correct": "Libreville",
+   "wrong": [
+    "Dakar",
+    "Khartoum",
+    "Monrovia"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3825)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of The Gambia?",
+   "correct": "Banjul",
+   "wrong": [
+    "Bangui",
+    "Libreville",
+    "Nairobi"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3726)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Guinea?",
+   "correct": "Conakry",
+   "wrong": [
+    "Port Louis",
+    "Banjul",
+    "Moroni"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3733)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Guinea-Bissau?",
+   "correct": "Bissau",
+   "wrong": [
+    "Libreville",
+    "Lusaka",
+    "Mogadishu"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3739)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Ivory Coast?",
+   "correct": "Yamoussoukro",
+   "wrong": [
+    "Tripoli",
+    "Victoria",
+    "Libreville"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3768)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Cameroon?",
+   "correct": "Yaoundé",
+   "wrong": [
+    "Asmara",
+    "Luanda",
+    "Khartoum"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3808)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Cape Verde?",
+   "correct": "Praia",
+   "wrong": [
+    "Mogadishu",
+    "Ouagadougou",
+    "Monrovia"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3751)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Lesotho?",
+   "correct": "Maseru",
+   "wrong": [
+    "Bangui",
+    "Juba",
+    "Freetown"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q3909)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Liberia?",
+   "correct": "Monrovia",
+   "wrong": [
+    "Kampala",
+    "Praia",
+    "Djibouti"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3748)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Libya?",
+   "correct": "Tripoli",
+   "wrong": [
+    "Dakar",
+    "Libreville",
+    "São Tomé"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3579)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Madagascar?",
+   "correct": "Antananarivo",
+   "wrong": [
+    "Luanda",
+    "Freetown",
+    "Dakar"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3915)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Malawi?",
+   "correct": "Lilongwe",
+   "wrong": [
+    "Mogadishu",
+    "Port Louis",
+    "Kampala"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3876)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Mauritania?",
+   "correct": "Nouakchott",
+   "wrong": [
+    "São Tomé",
+    "Lilongwe",
+    "Dakar"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3688)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Mauritius?",
+   "correct": "Port Louis",
+   "wrong": [
+    "Niamey",
+    "Harare",
+    "Addis Ababa"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q3929)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Morocco?",
+   "correct": "Rabat",
+   "wrong": [
+    "Harare",
+    "Moroni",
+    "Cairo"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3551)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Mozambique?",
+   "correct": "Maputo",
+   "wrong": [
+    "Bamako",
+    "Dodoma",
+    "Victoria"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3889)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Namibia?",
+   "correct": "Windhoek",
+   "wrong": [
+    "Addis Ababa",
+    "Yamoussoukro",
+    "Conakry"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3935)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Niger?",
+   "correct": "Niamey",
+   "wrong": [
+    "Juba",
+    "Maputo",
+    "Bamako"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3674)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Uganda?",
+   "correct": "Kampala",
+   "wrong": [
+    "Praia",
+    "Moroni",
+    "Conakry"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3894)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Rwanda?",
+   "correct": "Kigali",
+   "wrong": [
+    "Porto-Novo",
+    "Harare",
+    "Rabat"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3859)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Senegal?",
+   "correct": "Dakar",
+   "wrong": [
+    "Mogadishu",
+    "Bangui",
+    "Libreville"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3718)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of the Seychelles?",
+   "correct": "Victoria",
+   "wrong": [
+    "Freetown",
+    "Gitega",
+    "Djibouti"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q3940)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Sierra Leone?",
+   "correct": "Freetown",
+   "wrong": [
+    "Libreville",
+    "Bangui",
+    "Kigali"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3780)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Somalia?",
+   "correct": "Mogadishu",
+   "wrong": [
+    "Lusaka",
+    "Djibouti",
+    "Libreville"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q2449)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Sudan?",
+   "correct": "Khartoum",
+   "wrong": [
+    "Rabat",
+    "Conakry",
+    "Kinshasa"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q1963)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Kenya?",
+   "correct": "Nairobi",
+   "wrong": [
+    "Khartoum",
+    "Praia",
+    "Algiers"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3870)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Ethiopia?",
+   "correct": "Addis Ababa",
+   "wrong": [
+    "Bissau",
+    "Maseru",
+    "Lilongwe"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q3624)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Ghana?",
+   "correct": "Accra",
+   "wrong": [
+    "Juba",
+    "Praia",
+    "Maseru"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3761)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Kosovo?",
+   "correct": "Pristina",
+   "wrong": [
+    "Ankara",
+    "Luxembourg",
+    "Bucharest"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q25270)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of France?",
+   "correct": "Paris",
+   "wrong": [
+    "Warsaw",
+    "Pristina",
+    "Reykjavík"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q90)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of the United Kingdom?",
+   "correct": "London",
+   "wrong": [
+    "Belgrade",
+    "Ankara",
+    "Nicosia"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q84)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of China?",
+   "correct": "Beijing",
+   "wrong": [
+    "Riyadh",
+    "Naypyidaw",
+    "Kathmandu"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q956)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Russia?",
+   "correct": "Moscow",
+   "wrong": [
+    "Warsaw",
+    "Vaduz",
+    "Skopje"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q649)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Canada?",
+   "correct": "Ottawa",
+   "wrong": [
+    "Panama City",
+    "Washington, D.C.",
+    "Basseterre"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q1930)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Japan?",
+   "correct": "Tokyo",
+   "wrong": [
+    "Doha",
+    "Abu Dhabi",
+    "Yerevan"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q1490)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Germany?",
+   "correct": "Berlin",
+   "wrong": [
+    "Pristina",
+    "Reykjavík",
+    "Tbilisi"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q64)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Belarus?",
+   "correct": "Minsk",
+   "wrong": [
+    "Vilnius",
+    "Podgorica",
+    "Budapest"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q2280)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Iceland?",
+   "correct": "Reykjavík",
+   "wrong": [
+    "Tirana",
+    "London",
+    "Vaduz"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q1764)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Estonia?",
+   "correct": "Tallinn",
+   "wrong": [
+    "Budapest",
+    "Andorra la Vella",
+    "Sofia"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q1770)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Latvia?",
+   "correct": "Riga",
+   "wrong": [
+    "Vienna",
+    "London",
+    "Belgrade"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q1773)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Ukraine?",
+   "correct": "Kyiv",
+   "wrong": [
+    "Warsaw",
+    "Skopje",
+    "Paris"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q1899)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of the Czech Republic?",
+   "correct": "Prague",
+   "wrong": [
+    "Athens",
+    "Ljubljana",
+    "Vatican City"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q1085)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Slovakia?",
+   "correct": "Bratislava",
+   "wrong": [
+    "Valletta",
+    "Tallinn",
+    "Ljubljana"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q1780)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Slovenia?",
+   "correct": "Ljubljana",
+   "wrong": [
+    "Vilnius",
+    "Belgrade",
+    "Stockholm"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q437)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Moldova?",
+   "correct": "Chișinău",
+   "wrong": [
+    "San Marino",
+    "Reykjavík",
+    "Ankara"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q21197)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Romania?",
+   "correct": "Bucharest",
+   "wrong": [
+    "Vienna",
+    "Sarajevo",
+    "Luxembourg"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q19660)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Bulgaria?",
+   "correct": "Sofia",
+   "wrong": [
+    "Podgorica",
+    "Athens",
+    "Bratislava"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q472)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of North Macedonia?",
+   "correct": "Skopje",
+   "wrong": [
+    "Tirana",
+    "Kyiv",
+    "Madrid"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q384)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Albania?",
+   "correct": "Tirana",
+   "wrong": [
+    "Belgrade",
+    "Chișinău",
+    "Zagreb"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q19689)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Croatia?",
+   "correct": "Zagreb",
+   "wrong": [
+    "Vatican City",
+    "Bern",
+    "Andorra la Vella"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q1435)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Bosnia and Herzegovina?",
+   "correct": "Sarajevo",
+   "wrong": [
+    "Pristina",
+    "Ankara",
+    "Valletta"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q11194)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Azerbaijan?",
+   "correct": "Baku",
+   "wrong": [
+    "Astana",
+    "New Delhi",
+    "Malé"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q9248)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Cyprus?",
+   "correct": "Nicosia",
+   "wrong": [
+    "Ljubljana",
+    "Helsinki",
+    "Paris"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3856)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Georgia?",
+   "correct": "Tbilisi",
+   "wrong": [
+    "Pristina",
+    "London",
+    "Chișinău"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q994)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Kazakhstan?",
+   "correct": "Astana",
+   "wrong": [
+    "Belgrade",
+    "Budapest",
+    "Riga"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q1520)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Malta?",
+   "correct": "Valletta",
+   "wrong": [
+    "Vienna",
+    "Brussels",
+    "Ljubljana"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q23800)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Montenegro?",
+   "correct": "Podgorica",
+   "wrong": [
+    "Ljubljana",
+    "Monaco",
+    "Reykjavík"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q23564)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Cuba?",
+   "correct": "Havana",
+   "wrong": [
+    "Port of Spain",
+    "Ottawa",
+    "Bridgetown"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q1563)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Belize?",
+   "correct": "Belmopan",
+   "wrong": [
+    "San Salvador",
+    "Kingstown",
+    "Roseau"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q3043)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Barbados?",
+   "correct": "Bridgetown",
+   "wrong": [
+    "Ottawa",
+    "San José",
+    "Washington, D.C."
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q36168)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Algeria?",
+   "correct": "Algiers",
+   "wrong": [
+    "Bamako",
+    "Moroni",
+    "Lomé"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q3561)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Uzbekistan?",
+   "correct": "Tashkent",
+   "wrong": [
+    "Jerusalem",
+    "Pyongyang",
+    "Beijing"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q269)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Ireland?",
+   "correct": "Dublin",
+   "wrong": [
+    "Budapest",
+    "Nicosia",
+    "Monaco"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q1761)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Hungary?",
+   "correct": "Budapest",
+   "wrong": [
+    "Monaco",
+    "Vienna",
+    "Tbilisi"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q1781)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Spain?",
+   "correct": "Madrid",
+   "wrong": [
+    "Belgrade",
+    "Chișinău",
+    "Valletta"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q2807)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of the Netherlands?",
+   "correct": "Amsterdam",
+   "wrong": [
+    "Prague",
+    "Pristina",
+    "Valletta"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q727)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of the United States?",
+   "correct": "Washington, D.C.",
+   "wrong": [
+    "San Salvador",
+    "Castries",
+    "Managua"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q61)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Belgium?",
+   "correct": "Brussels",
+   "wrong": [
+    "Astana",
+    "Moscow",
+    "Dublin"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q239)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Finland?",
+   "correct": "Helsinki",
+   "wrong": [
+    "Skopje",
+    "Kyiv",
+    "Vaduz"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q1757)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Sweden?",
+   "correct": "Stockholm",
+   "wrong": [
+    "Vatican City",
+    "Helsinki",
+    "Madrid"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q1754)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Liechtenstein?",
+   "correct": "Vaduz",
+   "wrong": [
+    "London",
+    "Vatican City",
+    "Vienna"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q1844)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Poland?",
+   "correct": "Warsaw",
+   "wrong": [
+    "Vienna",
+    "Berlin",
+    "Skopje"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q270)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Lithuania?",
+   "correct": "Vilnius",
+   "wrong": [
+    "Sofia",
+    "Bratislava",
+    "Belgrade"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q216)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Italy?",
+   "correct": "Rome",
+   "wrong": [
+    "Andorra la Vella",
+    "Valletta",
+    "Prague"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q220)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Bahrain?",
+   "correct": "Manama",
+   "wrong": [
+    "Islamabad",
+    "Astana",
+    "Riyadh"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3882)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Armenia?",
+   "correct": "Yerevan",
+   "wrong": [
+    "Malé",
+    "Ulaanbaatar",
+    "Naypyidaw"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q1953)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Austria?",
+   "correct": "Vienna",
+   "wrong": [
+    "Podgorica",
+    "Skopje",
+    "Pristina"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q1741)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Serbia?",
+   "correct": "Belgrade",
+   "wrong": [
+    "Helsinki",
+    "Chișinău",
+    "Berlin"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q3711)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Greece?",
+   "correct": "Athens",
+   "wrong": [
+    "Vilnius",
+    "Podgorica",
+    "Kyiv"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q1524)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Argentina?",
+   "correct": "Buenos Aires",
+   "wrong": [
+    "Montevideo",
+    "Bogotá",
+    "Lima"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q1486)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Peru?",
+   "correct": "Lima",
+   "wrong": [
+    "Georgetown",
+    "Montevideo",
+    "Bogotá"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q2868)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of North Korea?",
+   "correct": "Pyongyang",
+   "wrong": [
+    "Phnom Penh",
+    "Baghdad",
+    "Vientiane"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q18808)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Cambodia?",
+   "correct": "Phnom Penh",
+   "wrong": [
+    "Bishkek",
+    "Doha",
+    "Naypyidaw"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q1850)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Turkey?",
+   "correct": "Ankara",
+   "wrong": [
+    "Copenhagen",
+    "Warsaw",
+    "Athens"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q3640)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Portugal?",
+   "correct": "Lisbon",
+   "wrong": [
+    "Warsaw",
+    "Brussels",
+    "Amsterdam"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q597)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Timor-Leste?",
+   "correct": "Dili",
+   "wrong": [
+    "Jakarta",
+    "Pyongyang",
+    "Dushanbe"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q9310)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Chad?",
+   "correct": "N'Djamena",
+   "wrong": [
+    "Harare",
+    "Antananarivo",
+    "Asmara"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3659)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of New Zealand?",
+   "correct": "Wellington",
+   "wrong": [
+    "Majuro",
+    "Palikir",
+    "Nukuʻalofa"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q23661)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of India?",
+   "correct": "New Delhi",
+   "wrong": [
+    "Taipei",
+    "Astana",
+    "Amman"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q987)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Tuvalu?",
+   "correct": "Funafuti",
+   "wrong": [
+    "Apia",
+    "South Tarawa",
+    "Honiara"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q34126)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Tonga?",
+   "correct": "Nukuʻalofa",
+   "wrong": [
+    "Honiara",
+    "Canberra",
+    "Yaren District"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q38834)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Samoa?",
+   "correct": "Apia",
+   "wrong": [
+    "South Tarawa",
+    "Majuro",
+    "Honiara"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q36260)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of the Solomon Islands?",
+   "correct": "Honiara",
+   "wrong": [
+    "Port Moresby",
+    "Nukuʻalofa",
+    "Palikir"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q40921)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Vanuatu?",
+   "correct": "Port Vila",
+   "wrong": [
+    "Honiara",
+    "Ngerulmud",
+    "South Tarawa"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q37806)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Papua New Guinea?",
+   "correct": "Port Moresby",
+   "wrong": [
+    "Majuro",
+    "Funafuti",
+    "Wellington"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q36526)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Palau?",
+   "correct": "Ngerulmud",
+   "wrong": [
+    "Majuro",
+    "Nukuʻalofa",
+    "Palikir"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q515229)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Nauru?",
+   "correct": "Yaren District",
+   "wrong": [
+    "Ngerulmud",
+    "Majuro",
+    "Apia"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q31026)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Federated States of Micronesia?",
+   "correct": "Palikir",
+   "wrong": [
+    "Funafuti",
+    "Wellington",
+    "Ngerulmud"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q42751)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of the Marshall Islands?",
+   "correct": "Majuro",
+   "wrong": [
+    "Canberra",
+    "Port Moresby",
+    "Wellington"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q12919)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Kiribati?",
+   "correct": "South Tarawa",
+   "wrong": [
+    "Canberra",
+    "Port Moresby",
+    "Nukuʻalofa"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q131233)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Mongolia?",
+   "correct": "Ulaanbaatar",
+   "wrong": [
+    "Naypyidaw",
+    "Manila",
+    "Muscat"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q23430)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Fiji?",
+   "correct": "Suva",
+   "wrong": [
+    "Funafuti",
+    "Honiara",
+    "Port Vila"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q38807)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Venezuela?",
+   "correct": "Caracas",
+   "wrong": [
+    "Asunción",
+    "Brasília",
+    "Paramaribo"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q1533)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Suriname?",
+   "correct": "Paramaribo",
+   "wrong": [
+    "Asunción",
+    "Santiago",
+    "Georgetown"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q3001)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Paraguay?",
+   "correct": "Asunción",
+   "wrong": [
+    "Lima",
+    "Brasília",
+    "Montevideo"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q2933)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Guyana?",
+   "correct": "Georgetown",
+   "wrong": [
+    "Caracas",
+    "Buenos Aires",
+    "Bogotá"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q10717)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Ecuador?",
+   "correct": "Quito",
+   "wrong": [
+    "Buenos Aires",
+    "Santiago",
+    "Paramaribo"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q2900)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Colombia?",
+   "correct": "Bogotá",
+   "wrong": [
+    "Buenos Aires",
+    "Santiago",
+    "Lima"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q2841)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Trinidad and Tobago?",
+   "correct": "Port of Spain",
+   "wrong": [
+    "Panama City",
+    "Managua",
+    "San José"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q39178)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Denmark?",
+   "correct": "Copenhagen",
+   "wrong": [
+    "Lisbon",
+    "Minsk",
+    "London"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q1748)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Saint Vincent and the Grenadines?",
+   "correct": "Kingstown",
+   "wrong": [
+    "San José",
+    "Havana",
+    "Belmopan"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q41474)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Saint Lucia?",
+   "correct": "Castries",
+   "wrong": [
+    "Ottawa",
+    "St. George's",
+    "San José"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q41699)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Saint Kitts and Nevis?",
+   "correct": "Basseterre",
+   "wrong": [
+    "Roseau",
+    "San José",
+    "Kingston"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q41295)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Jamaica?",
+   "correct": "Kingston",
+   "wrong": [
+    "Panama City",
+    "Castries",
+    "Guatemala City"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q34692)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Grenada?",
+   "correct": "St. George's",
+   "wrong": [
+    "Tegucigalpa",
+    "Panama City",
+    "Mexico City"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q41547)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Uruguay?",
+   "correct": "Montevideo",
+   "wrong": [
+    "Santiago",
+    "Bogotá",
+    "Brasília"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q1335)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of The Bahamas?",
+   "correct": "Nassau",
+   "wrong": [
+    "Kingstown",
+    "Havana",
+    "Tegucigalpa"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q2467)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Honduras?",
+   "correct": "Tegucigalpa",
+   "wrong": [
+    "Panama City",
+    "Basseterre",
+    "St. George's"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3238)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Dominica?",
+   "correct": "Roseau",
+   "wrong": [
+    "Guatemala City",
+    "Ottawa",
+    "Tegucigalpa"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q36281)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Egypt?",
+   "correct": "Cairo",
+   "wrong": [
+    "Port Louis",
+    "Asmara",
+    "Rabat"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q85)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Haiti?",
+   "correct": "Port-au-Prince",
+   "wrong": [
+    "Kingston",
+    "Santo Domingo",
+    "Managua"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q34261)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of El Salvador?",
+   "correct": "San Salvador",
+   "wrong": [
+    "Ottawa",
+    "San José",
+    "Mexico City"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q3110)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Iran?",
+   "correct": "Tehran",
+   "wrong": [
+    "Tokyo",
+    "Abu Dhabi",
+    "Manila"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q3616)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Iraq?",
+   "correct": "Baghdad",
+   "wrong": [
+    "Bangkok",
+    "Riyadh",
+    "Tehran"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q1530)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Costa Rica?",
+   "correct": "San José",
+   "wrong": [
+    "Castries",
+    "San Salvador",
+    "Panama City"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3070)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Jordan?",
+   "correct": "Amman",
+   "wrong": [
+    "Kuwait City",
+    "Astana",
+    "Naypyidaw"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3805)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Nicaragua?",
+   "correct": "Managua",
+   "wrong": [
+    "Havana",
+    "Bridgetown",
+    "Roseau"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q131546626)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Kyrgyzstan?",
+   "correct": "Bishkek",
+   "wrong": [
+    "Ashgabat",
+    "Kuala Lumpur",
+    "Beijing"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q9361)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Laos?",
+   "correct": "Vientiane",
+   "wrong": [
+    "Taipei",
+    "Phnom Penh",
+    "Islamabad"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q9326)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Lebanon?",
+   "correct": "Beirut",
+   "wrong": [
+    "Pyongyang",
+    "Doha",
+    "Beijing"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3820)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of the Maldives?",
+   "correct": "Malé",
+   "wrong": [
+    "Kuala Lumpur",
+    "Amman",
+    "Dhaka"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q9347)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Malaysia?",
+   "correct": "Kuala Lumpur",
+   "wrong": [
+    "Jerusalem",
+    "Pyongyang",
+    "Singapore"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q1865)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Myanmar?",
+   "correct": "Naypyidaw",
+   "wrong": [
+    "Damascus",
+    "Islamabad",
+    "Vientiane"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q37400)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Nepal?",
+   "correct": "Kathmandu",
+   "wrong": [
+    "Beijing",
+    "Tashkent",
+    "Riyadh"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3037)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Oman?",
+   "correct": "Muscat",
+   "wrong": [
+    "Riyadh",
+    "Tashkent",
+    "Jerusalem"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3826)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Pakistan?",
+   "correct": "Islamabad",
+   "wrong": [
+    "Beirut",
+    "Pyongyang",
+    "Kabul"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q1362)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Qatar?",
+   "correct": "Doha",
+   "wrong": [
+    "Astana",
+    "Baku",
+    "Dushanbe"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3861)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Saudi Arabia?",
+   "correct": "Riyadh",
+   "wrong": [
+    "Beirut",
+    "Bishkek",
+    "Jakarta"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q3692)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Syria?",
+   "correct": "Damascus",
+   "wrong": [
+    "Riyadh",
+    "Dhaka",
+    "New Delhi"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3766)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Tajikistan?",
+   "correct": "Dushanbe",
+   "wrong": [
+    "Riyadh",
+    "Jakarta",
+    "Moscow"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q9365)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Taiwan?",
+   "correct": "Taipei",
+   "wrong": [
+    "Hanoi",
+    "Bangkok",
+    "Doha"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q1867)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Thailand?",
+   "correct": "Bangkok",
+   "wrong": [
+    "Hanoi",
+    "Ulaanbaatar",
+    "Kuwait City"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q1861)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Turkmenistan?",
+   "correct": "Ashgabat",
+   "wrong": [
+    "Kuala Lumpur",
+    "Singapore",
+    "Baku"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q23438)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of the United Arab Emirates?",
+   "correct": "Abu Dhabi",
+   "wrong": [
+    "Doha",
+    "Tashkent",
+    "Thimphu"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q1519)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Vietnam?",
+   "correct": "Hanoi",
+   "wrong": [
+    "Amman",
+    "Ashgabat",
+    "Dili"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q1858)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of South Korea?",
+   "correct": "Seoul",
+   "wrong": [
+    "Ulaanbaatar",
+    "Taipei",
+    "Thimphu"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q8684)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Afghanistan?",
+   "correct": "Kabul",
+   "wrong": [
+    "Ankara",
+    "Jerusalem",
+    "Hanoi"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q5838)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Bangladesh?",
+   "correct": "Dhaka",
+   "wrong": [
+    "Muscat",
+    "Tehran",
+    "Abu Dhabi"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q1354)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Mali?",
+   "correct": "Bamako",
+   "wrong": [
+    "Juba",
+    "Monrovia",
+    "Lilongwe"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3703)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Angola?",
+   "correct": "Luanda",
+   "wrong": [
+    "Cairo",
+    "Khartoum",
+    "Addis Ababa"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3897)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Bhutan?",
+   "correct": "Thimphu",
+   "wrong": [
+    "Ankara",
+    "Tokyo",
+    "Manama"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q9270)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Brunei?",
+   "correct": "Bandar Seri Begawan",
+   "wrong": [
+    "Seoul",
+    "Manila",
+    "Malé"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q9279)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Tanzania?",
+   "correct": "Dodoma",
+   "wrong": [
+    "Khartoum",
+    "Bangui",
+    "Ouagadougou"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3866)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of the Philippines?",
+   "correct": "Manila",
+   "wrong": [
+    "Beirut",
+    "Damascus",
+    "Ashgabat"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q1461)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of the Central African Republic?",
+   "correct": "Bangui",
+   "wrong": [
+    "Tripoli",
+    "Luanda",
+    "Dakar"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3832)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Togo?",
+   "correct": "Lomé",
+   "wrong": [
+    "Victoria",
+    "Harare",
+    "Lusaka"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3792)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Zambia?",
+   "correct": "Lusaka",
+   "wrong": [
+    "Praia",
+    "Dodoma",
+    "Nairobi"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3881)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Zimbabwe?",
+   "correct": "Harare",
+   "wrong": [
+    "Victoria",
+    "Moroni",
+    "Gaborone"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3921)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of South Sudan?",
+   "correct": "Juba",
+   "wrong": [
+    "Tripoli",
+    "Dakar",
+    "Dodoma"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q1947)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Benin?",
+   "correct": "Porto-Novo",
+   "wrong": [
+    "Bamako",
+    "Brazzaville",
+    "Bangui"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3799)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Botswana?",
+   "correct": "Gaborone",
+   "wrong": [
+    "Cairo",
+    "Kigali",
+    "Moroni"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3919)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Burkina Faso?",
+   "correct": "Ouagadougou",
+   "wrong": [
+    "Windhoek",
+    "Antananarivo",
+    "Moroni"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3777)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Burundi?",
+   "correct": "Gitega",
+   "wrong": [
+    "Asmara",
+    "Monrovia",
+    "Praia"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q167551)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of the Comoros?",
+   "correct": "Moroni",
+   "wrong": [
+    "Windhoek",
+    "Maputo",
+    "Brazzaville"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q3901)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of the Republic of the Congo?",
+   "correct": "Brazzaville",
+   "wrong": [
+    "Dodoma",
+    "Djibouti",
+    "Dakar"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3844)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of the Democratic Republic of the Congo?",
+   "correct": "Kinshasa",
+   "wrong": [
+    "Ciudad de la Paz",
+    "Lusaka",
+    "Harare"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3838)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of Eritrea?",
+   "correct": "Asmara",
+   "wrong": [
+    "Juba",
+    "Yamoussoukro",
+    "Yaoundé"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3642)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Gabon?",
+   "correct": "Central African CFA franc",
+   "wrong": [
+    "Rand",
+    "Comorian franc",
+    "Mauritanian ouguiya"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q847739)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of The Gambia?",
+   "correct": "Dalasi",
+   "wrong": [
+    "Tanzanian shilling",
+    "Zimbabwean dollar",
+    "Renminbi"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q202885)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Guinea-Bissau?",
+   "correct": "West African CFA franc",
+   "wrong": [
+    "Zambian Kwacha",
+    "Mauritanian ouguiya",
+    "Rand"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q861690)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Ivory Coast?",
+   "correct": "West African CFA franc",
+   "wrong": [
+    "Central African CFA franc",
+    "Comorian franc",
+    "Egyptian pound"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q861690)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Cameroon?",
+   "correct": "Central African CFA franc",
+   "wrong": [
+    "Comorian franc",
+    "Cape Verdean escudo",
+    "West African CFA franc"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q847739)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Madagascar?",
+   "correct": "Ariary",
+   "wrong": [
+    "Rwandan franc",
+    "Cape Verdean escudo",
+    "Dalasi"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q4584)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Niger?",
+   "correct": "West African CFA franc",
+   "wrong": [
+    "Egyptian pound",
+    "Bir",
+    "Rand"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q861690)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Nigeria?",
+   "correct": "Naira",
+   "wrong": [
+    "Pound sterling",
+    "West African CFA franc",
+    "Malawian kwacha"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q203567)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Senegal?",
+   "correct": "West African CFA franc",
+   "wrong": [
+    "Naira",
+    "Rand",
+    "Rwandan franc"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q861690)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Eswatini?",
+   "correct": "Lilangeni",
+   "wrong": [
+    "Euro",
+    "Kwanza",
+    "Cape Verdean escudo"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q4823)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of the United Kingdom?",
+   "correct": "Pound sterling",
+   "wrong": [
+    "Euro",
+    "Georgian lari",
+    "Swiss franc"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q25224)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of China?",
+   "correct": "Renminbi",
+   "wrong": [
+    "Azerbaijani manat",
+    "Bahraini dinar",
+    "Nepalese rupee"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q39099)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Japan?",
+   "correct": "Yen",
+   "wrong": [
+    "Azerbaijani manat",
+    "Iranian rial",
+    "Kazakhstani tenge"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q8146)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Ukraine?",
+   "correct": "Hryvnia",
+   "wrong": [
+    "Euro",
+    "CFP Franc",
+    "Swiss franc"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q81893)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of North Macedonia?",
+   "correct": "Macedonian denar",
+   "wrong": [
+    "Euro",
+    "Turkish lira",
+    "Romanian leu"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q177875)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Bosnia and Herzegovina?",
+   "correct": "Convertible mark",
+   "wrong": [
+    "Caribbean guilder",
+    "Swiss franc",
+    "Macedonian denar"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q179620)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Hungary?",
+   "correct": "Forint",
+   "wrong": [
+    "Euro",
+    "Złoty",
+    "CFP Franc"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q47190)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Liechtenstein?",
+   "correct": "Swiss franc",
+   "wrong": [
+    "Aruban florin",
+    "Euro",
+    "Moldovan leu"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q25344)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Poland?",
+   "correct": "Złoty",
+   "wrong": [
+    "Norwegian krone",
+    "Euro",
+    "Moldovan leu"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q123213)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Chad?",
+   "correct": "Central African CFA franc",
+   "wrong": [
+    "Leone",
+    "Djiboutian franc",
+    "Loti"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q847739)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Papua New Guinea?",
+   "correct": "Kina",
+   "wrong": [
+    "Kiribati dollar",
+    "Australian dollar",
+    "Tongan paʻanga"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q200759)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Palau?",
+   "correct": "United States dollar",
+   "wrong": [
+    "Australian dollar",
+    "Kiribati dollar",
+    "Tongan paʻanga"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q4917)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Nauru?",
+   "correct": "Australian dollar",
+   "wrong": [
+    "Kina",
+    "United States dollar",
+    "Tuvaluan dollar"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q259502)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Federated States of Micronesia?",
+   "correct": "United States dollar",
+   "wrong": [
+    "Samoan tālā",
+    "Kiribati dollar",
+    "Australian dollar"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q4917)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of the Marshall Islands?",
+   "correct": "United States dollar",
+   "wrong": [
+    "Samoan tālā",
+    "Australian dollar",
+    "Kiribati dollar"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q4917)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Ecuador?",
+   "correct": "United States dollar",
+   "wrong": [
+    "Surinamese dollar",
+    "Boliviano",
+    "Brazilian real"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q4917)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Saint Vincent and the Grenadines?",
+   "correct": "Eastern Caribbean dollar",
+   "wrong": [
+    "Canadian dollar",
+    "Jamaican dollar",
+    "Cuban peso"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q26365)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Saint Lucia?",
+   "correct": "Eastern Caribbean dollar",
+   "wrong": [
+    "Canadian dollar",
+    "Panamanian balboa",
+    "Cuban peso"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q26365)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Saint Kitts and Nevis?",
+   "correct": "Eastern Caribbean dollar",
+   "wrong": [
+    "Trinidad and Tobago dollar",
+    "Nicaraguan córdoba",
+    "Panamanian balboa"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q26365)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Grenada?",
+   "correct": "Eastern Caribbean dollar",
+   "wrong": [
+    "United States dollar",
+    "Peso",
+    "Belize dollar"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q26365)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Antigua and Barbuda?",
+   "correct": "Eastern Caribbean dollar",
+   "wrong": [
+    "Barbadian dollar",
+    "United States dollar",
+    "Panamanian balboa"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q26365)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Dominica?",
+   "correct": "Eastern Caribbean dollar",
+   "wrong": [
+    "United States dollar",
+    "Barbadian dollar",
+    "Canadian dollar"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q26365)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Haiti?",
+   "correct": "Gourde",
+   "wrong": [
+    "United States dollar",
+    "Eastern Caribbean dollar",
+    "Honduran lempira"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q203955)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of El Salvador?",
+   "correct": "United States dollar",
+   "wrong": [
+    "Quetzal",
+    "Cuban peso",
+    "Nicaraguan córdoba"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q4917)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Israel?",
+   "correct": "New shekel",
+   "wrong": [
+    "Kuwaiti dinar",
+    "Philippine peso",
+    "Vietnamese đồng"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q131309)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Laos?",
+   "correct": "Lao kip",
+   "wrong": [
+    "Omani rial",
+    "Malaysian ringgit",
+    "Armenian dram"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q200055)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Myanmar?",
+   "correct": "Kyat",
+   "wrong": [
+    "Won",
+    "Vietnamese đồng",
+    "Kazakhstani tenge"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q201875)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Thailand?",
+   "correct": "Baht",
+   "wrong": [
+    "Jordanian dinar",
+    "Russian ruble",
+    "Bahraini dinar"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q177882)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Mali?",
+   "correct": "West African CFA franc",
+   "wrong": [
+    "Australian dollar",
+    "Euro",
+    "Indian rupee"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q861690)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Angola?",
+   "correct": "Kwanza",
+   "wrong": [
+    "Algerian dinar",
+    "São Tomé and Príncipe dobra",
+    "West African CFA franc"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q200337)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Bhutan?",
+   "correct": "Ngultrum",
+   "wrong": [
+    "Azerbaijani manat",
+    "Yen",
+    "New shekel"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q201799)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Togo?",
+   "correct": "West African CFA franc",
+   "wrong": [
+    "Zimbabwe ZiG",
+    "Sudanese pound",
+    "South Sudanese pound"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q861690)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Benin?",
+   "correct": "West African CFA franc",
+   "wrong": [
+    "Seychellois rupee",
+    "Ariary",
+    "Liberian dollar"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q861690)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Burkina Faso?",
+   "correct": "West African CFA franc",
+   "wrong": [
+    "Comorian franc",
+    "Rand",
+    "Rwandan franc"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q861690)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of the Republic of the Congo?",
+   "correct": "Central African CFA franc",
+   "wrong": [
+    "Moroccan dirham",
+    "Ariary",
+    "West African CFA franc"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q847739)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of the Democratic Republic of the Congo?",
+   "correct": "Congolese franc",
+   "wrong": [
+    "West African CFA franc",
+    "São Tomé and Príncipe dobra",
+    "Lilangeni"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q4734)"
+  },
+  {
+   "category": "politik",
+   "text": "What is the currency of Equatorial Guinea?",
+   "correct": "Central African CFA franc",
+   "wrong": [
+    "Malawian kwacha",
+    "Dalasi",
+    "Mozambican metical"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q847739)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol H?",
+   "correct": "Hydrogen",
+   "wrong": [
+    "Hafnium",
+    "Holmium",
+    "Helium"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q556)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol He?",
+   "correct": "Helium",
+   "wrong": [
+    "Holmium",
+    "Hafnium",
+    "Hydrogen"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q560)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol Li?",
+   "correct": "Lithium",
+   "wrong": [
+    "Lanthanum",
+    "Lead",
+    "Lutetium"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q568)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol Be?",
+   "correct": "Beryllium",
+   "wrong": [
+    "Bromine",
+    "Bismuth",
+    "Boron"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q569)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol B?",
+   "correct": "Boron",
+   "wrong": [
+    "Barium",
+    "Lead",
+    "Bromine"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q618)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol C?",
+   "correct": "Carbon",
+   "wrong": [
+    "Cobalt",
+    "Chromium",
+    "Copper"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q623)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol N?",
+   "correct": "Nitrogen",
+   "wrong": [
+    "Niobium",
+    "Neon",
+    "Neodymium"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q627)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol O?",
+   "correct": "Oxygen",
+   "wrong": [
+    "Osmium",
+    "Molybdenum",
+    "Cadmium"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q629)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol F?",
+   "correct": "Fluorine",
+   "wrong": [
+    "Francium",
+    "Aluminium",
+    "Antimony"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q650)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol Ne?",
+   "correct": "Neon",
+   "wrong": [
+    "Nitrogen",
+    "Sodium",
+    "Nickel"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q654)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol Na?",
+   "correct": "Sodium",
+   "wrong": [
+    "Nickel",
+    "Neon",
+    "Nitrogen"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q658)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol Mg?",
+   "correct": "Magnesium",
+   "wrong": [
+    "Molybdenum",
+    "Manganese",
+    "Mercury"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q660)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol Al?",
+   "correct": "Aluminium",
+   "wrong": [
+    "Actinium",
+    "Argon",
+    "Antimony"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q663)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol Si?",
+   "correct": "Silicon",
+   "wrong": [
+    "Selenium",
+    "Silver",
+    "Sulfur"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q670)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol P?",
+   "correct": "Phosphorus",
+   "wrong": [
+    "Palladium",
+    "Protactinium",
+    "Platinum"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q674)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol S?",
+   "correct": "Sulfur",
+   "wrong": [
+    "Samarium",
+    "Scandium",
+    "Oxygen"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q682)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol Cl?",
+   "correct": "Chlorine",
+   "wrong": [
+    "Carbon",
+    "Chromium",
+    "Copper"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q688)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol Ar?",
+   "correct": "Argon",
+   "wrong": [
+    "Arsenic",
+    "Actinium",
+    "Antimony"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q696)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol Ca?",
+   "correct": "Calcium",
+   "wrong": [
+    "Chromium",
+    "Carbon",
+    "Cobalt"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q706)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol Sc?",
+   "correct": "Scandium",
+   "wrong": [
+    "Nitrogen",
+    "Samarium",
+    "Silicon"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q713)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol Ti?",
+   "correct": "Titanium",
+   "wrong": [
+    "Thorium",
+    "Terbium",
+    "Tantalum"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q716)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol V?",
+   "correct": "Vanadium",
+   "wrong": [
+    "Oxygen",
+    "Chlorine",
+    "Carbon"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q722)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol Cr?",
+   "correct": "Chromium",
+   "wrong": [
+    "Cadmium",
+    "Calcium",
+    "Cobalt"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q725)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol Mn?",
+   "correct": "Manganese",
+   "wrong": [
+    "Mercury",
+    "Magnesium",
+    "Molybdenum"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q731)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol Fe?",
+   "correct": "Iron",
+   "wrong": [
+    "Fluorine",
+    "Francium",
+    "Caesium"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q677)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol Co?",
+   "correct": "Cobalt",
+   "wrong": [
+    "Copper",
+    "Calcium",
+    "Chromium"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q740)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol Ni?",
+   "correct": "Nickel",
+   "wrong": [
+    "Niobium",
+    "Nitrogen",
+    "Neodymium"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q744)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol Cu?",
+   "correct": "Copper",
+   "wrong": [
+    "Cadmium",
+    "Cerium",
+    "Chromium"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q753)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol Zn?",
+   "correct": "Zinc",
+   "wrong": [
+    "Zirconium",
+    "Tin",
+    "Krypton"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q758)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol Ag?",
+   "correct": "Silver",
+   "wrong": [
+    "Astatine",
+    "Antimony",
+    "Argon"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q1090)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol Sn?",
+   "correct": "Tin",
+   "wrong": [
+    "Silver",
+    "Selenium",
+    "Strontium"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q1096)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol I?",
+   "correct": "Iodine",
+   "wrong": [
+    "Iron",
+    "Indium",
+    "Iridium"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q1103)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol W?",
+   "correct": "Tungsten",
+   "wrong": [
+    "Hydrogen",
+    "Indium",
+    "Phosphorus"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q743)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol Pt?",
+   "correct": "Platinum",
+   "wrong": [
+    "Palladium",
+    "Promethium",
+    "Phosphorus"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q880)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol Hg?",
+   "correct": "Mercury",
+   "wrong": [
+    "Holmium",
+    "Hafnium",
+    "Helium"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q925)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol Pb?",
+   "correct": "Lead",
+   "wrong": [
+    "Platinum",
+    "Promethium",
+    "Praseodymium"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q708)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol Rn?",
+   "correct": "Radon",
+   "wrong": [
+    "Rubidium",
+    "Rhodium",
+    "Rhenium"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q1133)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol Ra?",
+   "correct": "Radium",
+   "wrong": [
+    "Radon",
+    "Rhodium",
+    "Rubidium"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q1128)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which chemical element has the symbol U?",
+   "correct": "Uranium",
+   "wrong": [
+    "Sulfur",
+    "Chromium",
+    "Magnesium"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q1098)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Don Quixote\"?",
+   "correct": "Miguel de Cervantes",
+   "wrong": [
+    "Stephen King",
+    "Emily Brontë",
+    "James Fenimore Cooper"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q5682)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Alice's Adventures in Wonderland\"?",
+   "correct": "Lewis Carroll",
+   "wrong": [
+    "George R. R. Martin",
+    "Alexandre Dumas fils",
+    "Mikhail Bulgakov"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q38082)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Animal Farm\"?",
+   "correct": "George Orwell",
+   "wrong": [
+    "Patrick Süskind",
+    "Fyodor Dostoyevsky",
+    "Fernando de Rojas"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q3335)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"The Hobbit\"?",
+   "correct": "J. R. R. Tolkien",
+   "wrong": [
+    "Emily Brontë",
+    "Henryk Sienkiewicz",
+    "Marcel Proust"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q892)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Dream of the Red Chamber\"?",
+   "correct": "Cao Xueqin",
+   "wrong": [
+    "Kurt Vonnegut",
+    "Albert Camus",
+    "Jack London"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q182874)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Anna Karenina\"?",
+   "correct": "Leo Tolstoy",
+   "wrong": [
+    "Stendhal",
+    "Gaston Leroux",
+    "L. Frank Baum"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q7243)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Crime and Punishment\"?",
+   "correct": "Fyodor Dostoyevsky",
+   "wrong": [
+    "Maxim Gorky",
+    "Suzanne Collins",
+    "Mary Shelley"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q991)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Harry Potter and the Philosopher's Stone\"?",
+   "correct": "J. K. Rowling",
+   "wrong": [
+    "Stendhal",
+    "John Green",
+    "Victor Hugo"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q34660)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Pride and Prejudice\"?",
+   "correct": "Jane Austen",
+   "wrong": [
+    "Jack London",
+    "Harriet Beecher Stowe",
+    "Walter Scott"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q36322)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Robinson Crusoe\"?",
+   "correct": "Daniel Defoe",
+   "wrong": [
+    "James Joyce",
+    "Rick Riordan",
+    "Marcel Proust"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q40946)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Les Misérables\"?",
+   "correct": "Victor Hugo",
+   "wrong": [
+    "John Green",
+    "F. Scott Fitzgerald",
+    "Emily Brontë"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q535)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"The Alchemist\"?",
+   "correct": "Paulo Coelho",
+   "wrong": [
+    "Leo Tolstoy",
+    "Wu Cheng'en",
+    "Honoré de Balzac"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q12881)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Moby-Dick\"?",
+   "correct": "Herman Melville",
+   "wrong": [
+    "Jules Verne",
+    "Stephen King",
+    "Aldous Huxley"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q4985)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"The Three Musketeers\"?",
+   "correct": "Alexandre Dumas",
+   "wrong": [
+    "Marcel Proust",
+    "Suzanne Collins",
+    "Walter Scott"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q38337)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Frankenstein; or, The Modern Prometheus\"?",
+   "correct": "Mary Shelley",
+   "wrong": [
+    "John Green",
+    "Thomas Mann",
+    "Lewis Carroll"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q47152)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"The Stranger\"?",
+   "correct": "Albert Camus",
+   "wrong": [
+    "Selma Lagerlöf",
+    "Stephenie Meyer",
+    "L. Frank Baum"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q34670)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"The Catcher in the Rye\"?",
+   "correct": "J. D. Salinger",
+   "wrong": [
+    "Joseph Heller",
+    "Lewis Carroll",
+    "Maxim Gorky"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q79904)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Gulliver's Travels\"?",
+   "correct": "Jonathan Swift",
+   "wrong": [
+    "Selma Lagerlöf",
+    "Virginia Woolf",
+    "Honoré de Balzac"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q41166)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Treasure Island\"?",
+   "correct": "Robert Louis Stevenson",
+   "wrong": [
+    "James Fenimore Cooper",
+    "William Makepeace Thackeray",
+    "John Green"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q1512)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"The Da Vinci Code\"?",
+   "correct": "Dan Brown",
+   "wrong": [
+    "Wu Cheng'en",
+    "D. H. Lawrence",
+    "Jostein Gaarder"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q7345)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"The Great Gatsby\"?",
+   "correct": "F. Scott Fitzgerald",
+   "wrong": [
+    "Stanisław Lem",
+    "Dan Brown",
+    "J. K. Rowling"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q93354)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Ulysses\"?",
+   "correct": "James Joyce",
+   "wrong": [
+    "Anthony Burgess",
+    "Albert Camus",
+    "Margaret Mitchell"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q6882)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Oliver Twist\"?",
+   "correct": "Charles Dickens",
+   "wrong": [
+    "Rick Riordan",
+    "Paulo Coelho",
+    "James Fenimore Cooper"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q5686)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Charlotte's Web\"?",
+   "correct": "E. B. White",
+   "wrong": [
+    "Milan Kundera",
+    "Patrick Süskind",
+    "Thomas Mann"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q361617)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"The Picture of Dorian Gray\"?",
+   "correct": "Oscar Wilde",
+   "wrong": [
+    "Louisa May Alcott",
+    "J. R. R. Tolkien",
+    "Alexander Pushkin"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q30875)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Wuthering Heights\"?",
+   "correct": "Emily Brontë",
+   "wrong": [
+    "Nikolai Gogol",
+    "Émile Zola",
+    "George R. R. Martin"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q80137)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Around the World in Eighty Days\"?",
+   "correct": "Jules Verne",
+   "wrong": [
+    "Hermann Hesse",
+    "F. Scott Fitzgerald",
+    "Patrick Süskind"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q33977)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"The Master and Margarita\"?",
+   "correct": "Mikhail Bulgakov",
+   "wrong": [
+    "George Orwell",
+    "Boris Pasternak",
+    "Stanisław Lem"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q835)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Journey to the West\"?",
+   "correct": "Wu Cheng'en",
+   "wrong": [
+    "Gabriel García Márquez",
+    "Kenneth Grahame",
+    "J. R. R. Tolkien"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q228889)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Lolita\"?",
+   "correct": "Vladimir Nabokov",
+   "wrong": [
+    "Virginia Woolf",
+    "Stephenie Meyer",
+    "Gustave Flaubert"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q36591)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Dune\"?",
+   "correct": "Frank Herbert",
+   "wrong": [
+    "Paulo Coelho",
+    "Patrick Süskind",
+    "Ayn Rand"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q7934)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"The Adventures of Tom Sawyer\"?",
+   "correct": "Mark Twain",
+   "wrong": [
+    "L. Frank Baum",
+    "Dan Brown",
+    "Lewis Carroll"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q7245)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Dracula\"?",
+   "correct": "Bram Stoker",
+   "wrong": [
+    "Mario Puzo",
+    "Paulo Coelho",
+    "D. H. Lawrence"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q36184)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"The Romance of the Three Kingdoms\"?",
+   "correct": "Luo Guanzhong",
+   "wrong": [
+    "Vladimir Nabokov",
+    "Émile Zola",
+    "D. H. Lawrence"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q264517)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Brave New World\"?",
+   "correct": "Aldous Huxley",
+   "wrong": [
+    "Jules Verne",
+    "George Orwell",
+    "Bram Stoker"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q81447)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Madame Bovary\"?",
+   "correct": "Gustave Flaubert",
+   "wrong": [
+    "Charlotte Brontë",
+    "Alexander Pushkin",
+    "Mikhail Bulgakov"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q43444)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"The Trial\"?",
+   "correct": "Franz Kafka",
+   "wrong": [
+    "J. R. R. Tolkien",
+    "Marcel Proust",
+    "Nikolai Gogol"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q905)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Uncle Tom's Cabin\"?",
+   "correct": "Harriet Beecher Stowe",
+   "wrong": [
+    "Maxim Gorky",
+    "Stephenie Meyer",
+    "C. S. Lewis"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q102513)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Eugene Onegin\"?",
+   "correct": "Alexander Pushkin",
+   "wrong": [
+    "Ivan Turgenev",
+    "Rick Riordan",
+    "Dan Brown"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q7200)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Jane Eyre\"?",
+   "correct": "Charlotte Brontë",
+   "wrong": [
+    "Yevgeny Zamyatin",
+    "Umberto Eco",
+    "William Makepeace Thackeray"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q127332)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"To Kill a Mockingbird\"?",
+   "correct": "Harper Lee",
+   "wrong": [
+    "D. H. Lawrence",
+    "Rick Riordan",
+    "Michael Ende"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q182658)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"The Wonderful Wizard of Oz\"?",
+   "correct": "L. Frank Baum",
+   "wrong": [
+    "Ray Bradbury",
+    "Herman Melville",
+    "Alexandre Dumas fils"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q207544)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Fahrenheit 451\"?",
+   "correct": "Ray Bradbury",
+   "wrong": [
+    "Mario Puzo",
+    "Khaled Hosseini",
+    "Louisa May Alcott"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q40640)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"All Quiet on the Western Front\"?",
+   "correct": "Erich Maria Remarque",
+   "wrong": [
+    "J. K. Rowling",
+    "George R. R. Martin",
+    "Wu Cheng'en"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q47293)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"The Name of the Rose\"?",
+   "correct": "Umberto Eco",
+   "wrong": [
+    "Bram Stoker",
+    "Fyodor Dostoyevsky",
+    "Yann Martel"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q12807)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"For Whom the Bell Tolls\"?",
+   "correct": "Ernest Hemingway",
+   "wrong": [
+    "Leo Tolstoy",
+    "Nikolai Gogol",
+    "Mario Puzo"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q23434)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"The War of the Worlds\"?",
+   "correct": "H. G. Wells",
+   "wrong": [
+    "Patrick Süskind",
+    "Ivan Turgenev",
+    "William Golding"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q42511)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"The Grapes of Wrath\"?",
+   "correct": "John Steinbeck",
+   "wrong": [
+    "Fernando de Rojas",
+    "Maxim Gorky",
+    "Apuleius"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q39212)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Gone with the Wind\"?",
+   "correct": "Margaret Mitchell",
+   "wrong": [
+    "José Saramago",
+    "D. H. Lawrence",
+    "Stephenie Meyer"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q173540)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"A Game of Thrones\"?",
+   "correct": "George R. R. Martin",
+   "wrong": [
+    "Virginia Woolf",
+    "James Joyce",
+    "Alexander Pushkin"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q181677)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Lord of the Flies\"?",
+   "correct": "William Golding",
+   "wrong": [
+    "William Faulkner",
+    "Jack London",
+    "Frank Herbert"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q44183)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Dead Souls\"?",
+   "correct": "Nikolai Gogol",
+   "wrong": [
+    "Charles Dickens",
+    "J. K. Rowling",
+    "Rick Riordan"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q43718)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Water Margin\"?",
+   "correct": "Shi Nai'an",
+   "wrong": [
+    "Homer",
+    "Alexander Pushkin",
+    "Lewis Carroll"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q1777502)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Twilight\"?",
+   "correct": "Stephenie Meyer",
+   "wrong": [
+    "Christopher Paolini",
+    "Gabriel García Márquez",
+    "Mary Shelley"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q160219)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Père Goriot\"?",
+   "correct": "Honoré de Balzac",
+   "wrong": [
+    "Kurt Vonnegut",
+    "Ivan Turgenev",
+    "William Faulkner"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q9711)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"The Kite Runner\"?",
+   "correct": "Khaled Hosseini",
+   "wrong": [
+    "Walter Scott",
+    "Henryk Sienkiewicz",
+    "Kurt Vonnegut"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q193116)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Siddhartha\"?",
+   "correct": "Hermann Hesse",
+   "wrong": [
+    "Boris Pasternak",
+    "Ray Bradbury",
+    "Patrick Süskind"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q25973)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"In Search of Lost Time\"?",
+   "correct": "Marcel Proust",
+   "wrong": [
+    "Paulo Coelho",
+    "Luo Guanzhong",
+    "Oscar Wilde"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q7199)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"The Lion, the Witch, and the Wardrobe\"?",
+   "correct": "C. S. Lewis",
+   "wrong": [
+    "Margaret Mitchell",
+    "Louis-Ferdinand Céline",
+    "Daniel Defoe"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q9204)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Doctor Zhivago\"?",
+   "correct": "Boris Pasternak",
+   "wrong": [
+    "Philip Pullman",
+    "Stephen King",
+    "Mary Shelley"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q41223)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"The Unbearable Lightness of Being\"?",
+   "correct": "Milan Kundera",
+   "wrong": [
+    "Alexander Pushkin",
+    "Oscar Wilde",
+    "H. G. Wells"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q93166)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"The Hunger Games\"?",
+   "correct": "Suzanne Collins",
+   "wrong": [
+    "Jostein Gaarder",
+    "Selma Lagerlöf",
+    "Stephenie Meyer"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q228624)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"The Good Soldier Švejk\"?",
+   "correct": "Jaroslav Hašek",
+   "wrong": [
+    "Victor Hugo",
+    "Stephenie Meyer",
+    "Louis-Ferdinand Céline"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q2754)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"The Call of the Wild\"?",
+   "correct": "Jack London",
+   "wrong": [
+    "Cao Xueqin",
+    "Harper Lee",
+    "Christopher Paolini"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q45765)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Sophie's World\"?",
+   "correct": "Jostein Gaarder",
+   "wrong": [
+    "F. Scott Fitzgerald",
+    "Cao Xueqin",
+    "Paulo Coelho"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q185548)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Solaris\"?",
+   "correct": "Stanisław Lem",
+   "wrong": [
+    "William Golding",
+    "Mikhail Sholokhov",
+    "Ray Bradbury"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q6530)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Catch-22\"?",
+   "correct": "Joseph Heller",
+   "wrong": [
+    "Apuleius",
+    "Patrick Süskind",
+    "Aldous Huxley"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q208101)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"Eragon\"?",
+   "correct": "Christopher Paolini",
+   "wrong": [
+    "Nathaniel Hawthorne",
+    "George R. R. Martin",
+    "Alexandre Dumas"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q93620)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who wrote the novel \"The Red and the Black\"?",
+   "correct": "Stendhal",
+   "wrong": [
+    "Ayn Rand",
+    "Apuleius",
+    "Jonathan Swift"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q502)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"The Starry Night\"?",
+   "correct": "Vincent van Gogh",
+   "wrong": [
+    "Francisco Goya",
+    "Gustav Klimt",
+    "Paolo Veronese"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q5582)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"Girl with a Pearl Earring\"?",
+   "correct": "Johannes Vermeer",
+   "wrong": [
+    "J. M. W. Turner",
+    "Paul Gauguin",
+    "Ilya Repin"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q41264)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"Liberty Leading the People\"?",
+   "correct": "Eugène Delacroix",
+   "wrong": [
+    "Paul Balze",
+    "Jean-Auguste-Dominique Ingres",
+    "Thomas Gainsborough"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q33477)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"The Night Watch\"?",
+   "correct": "Rembrandt",
+   "wrong": [
+    "Édouard Manet",
+    "Raphael",
+    "El Greco"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q5598)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"The Birth of Venus\"?",
+   "correct": "Sandro Botticelli",
+   "wrong": [
+    "Gustave Courbet",
+    "Caspar David Friedrich",
+    "Vincent van Gogh"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q5669)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"Las Meninas\"?",
+   "correct": "Diego Velázquez",
+   "wrong": [
+    "Johannes Vermeer",
+    "Andy Warhol",
+    "Caravaggio"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q297)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"The Death of Socrates\"?",
+   "correct": "Jacques-Louis David",
+   "wrong": [
+    "Jean-Auguste-Dominique Ingres",
+    "Joseph Wright of Derby",
+    "Sandro Botticelli"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q83155)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"Impression, Sunrise\"?",
+   "correct": "Claude Monet",
+   "wrong": [
+    "Hugo Simberg",
+    "Ivan Aivazovsky",
+    "Paolo Veronese"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q296)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"The Kiss\"?",
+   "correct": "Gustav Klimt",
+   "wrong": [
+    "John Constable",
+    "Georges Seurat",
+    "Andrea Mantegna"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q34661)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"Salvator Mundi\"?",
+   "correct": "Leonardo da Vinci",
+   "wrong": [
+    "Andrea del Verrocchio",
+    "Paul Balze",
+    "Sandro Botticelli"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q762)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"The Garden of Earthly Delights\"?",
+   "correct": "Hieronymus Bosch",
+   "wrong": [
+    "Karl Bryullov",
+    "Michelangelo",
+    "El Greco"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q130531)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"The Persistence of Memory\"?",
+   "correct": "Salvador Dalí",
+   "wrong": [
+    "Ilya Repin",
+    "Pierre-Auguste Renoir",
+    "Edgar Degas"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q5577)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"Wanderer above the Sea younes non non non ci je ne le connais plus je t envoie moi\"?",
+   "correct": "Caspar David Friedrich",
+   "wrong": [
+    "Grant Wood",
+    "Pieter Bruegel the Elder",
+    "Joseph Wright of Derby"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q104884)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"The Raft of the Medusa\"?",
+   "correct": "Théodore Géricault",
+   "wrong": [
+    "Francisco Goya",
+    "Salvador Dalí",
+    "James McNeill Whistler"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q184212)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"Reply of the Zaporozhian Cossacks\"?",
+   "correct": "Ilya Repin",
+   "wrong": [
+    "James McNeill Whistler",
+    "Claude Monet",
+    "René Magritte"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q172911)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"The Third of May 1808\"?",
+   "correct": "Francisco Goya",
+   "wrong": [
+    "Paolo Veronese",
+    "Édouard Manet",
+    "Jean-François Millet"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q5432)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"Luncheon on the Grass\"?",
+   "correct": "Édouard Manet",
+   "wrong": [
+    "Francesco Hayez",
+    "Henri Rousseau",
+    "Ivan Shishkin"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q40599)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"American Gothic\"?",
+   "correct": "Grant Wood",
+   "wrong": [
+    "Hieronymus Bosch",
+    "Pieter Bruegel the Elder",
+    "Caspar David Friedrich"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q217434)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"Bal du moulin de la Galette\"?",
+   "correct": "Pierre-Auguste Renoir",
+   "wrong": [
+    "Andrea del Verrocchio",
+    "Rembrandt",
+    "Andrea Mantegna"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q39931)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"Arnolfini Portrait\"?",
+   "correct": "Jan van Eyck",
+   "wrong": [
+    "Edward Hopper",
+    "Grant Wood",
+    "Titian"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q102272)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"Venus of Urbino\"?",
+   "correct": "Titian",
+   "wrong": [
+    "Grant Wood",
+    "Hans Holbein the Younger",
+    "J. M. W. Turner"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q47551)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"The Hunters in the Snow\"?",
+   "correct": "Pieter Bruegel the Elder",
+   "wrong": [
+    "Diego Velázquez",
+    "Konstantin Savitsky",
+    "Paul Gauguin"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q43270)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"The Blue Boy\"?",
+   "correct": "Thomas Gainsborough",
+   "wrong": [
+    "James McNeill Whistler",
+    "Eugène Delacroix",
+    "Paolo Veronese"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q192720)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"Sistine Madonna\"?",
+   "correct": "Raphael",
+   "wrong": [
+    "Jean-Honoré Fragonard",
+    "El Greco",
+    "Gustave Courbet"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q5597)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"Nighthawks\"?",
+   "correct": "Edward Hopper",
+   "wrong": [
+    "Pieter Bruegel the Elder",
+    "Gustav Klimt",
+    "Théodore Géricault"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q203401)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"The Ninth Wave\"?",
+   "correct": "Ivan Aivazovsky",
+   "wrong": [
+    "Pieter Bruegel the Elder",
+    "Johannes Vermeer",
+    "Edward Hopper"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q181568)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"Black Square (1915)\"?",
+   "correct": "Kazimir Malevich",
+   "wrong": [
+    "Rembrandt",
+    "Raphael",
+    "Pierre-Auguste Renoir"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q130777)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"A Sunday Afternoon on the Island of La Grande Jatte\"?",
+   "correct": "Georges Seurat",
+   "wrong": [
+    "Diego Velázquez",
+    "Giorgione",
+    "Rogier van der Weyden"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q34013)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"The Tempest\"?",
+   "correct": "Giorgione",
+   "wrong": [
+    "Hugo Simberg",
+    "Édouard Manet",
+    "Edward Hopper"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q8459)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"The Ambassadors\"?",
+   "correct": "Hans Holbein the Younger",
+   "wrong": [
+    "René Magritte",
+    "Andy Warhol",
+    "Henri Rousseau"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q48319)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"Grande Odalisque\"?",
+   "correct": "Jean-Auguste-Dominique Ingres",
+   "wrong": [
+    "Ivan Aivazovsky",
+    "Thomas Gainsborough",
+    "Alexandre Desgoffe"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q23380)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"The Swing\"?",
+   "correct": "Jean-Honoré Fragonard",
+   "wrong": [
+    "Hubert van Eyck",
+    "Sandro Botticelli",
+    "Gustave Courbet"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q127171)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"A Burial at Ornans\"?",
+   "correct": "Gustave Courbet",
+   "wrong": [
+    "John Constable",
+    "William-Adolphe Bouguereau",
+    "Jan van Eyck"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q34618)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"Ophelia\"?",
+   "correct": "John Everett Millais",
+   "wrong": [
+    "Rembrandt",
+    "Francesco Hayez",
+    "Raphael"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q159606)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"Where Do We Come From? What Are We? Where Are We Going?\"?",
+   "correct": "Paul Gauguin",
+   "wrong": [
+    "Ilya Repin",
+    "El Greco",
+    "Edward Hopper"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q37693)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"The Calling of Saint Matthew\"?",
+   "correct": "Caravaggio",
+   "wrong": [
+    "Gustave Courbet",
+    "Jean-François Millet",
+    "Jean-Honoré Fragonard"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q42207)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"The Treachery of Images\"?",
+   "correct": "René Magritte",
+   "wrong": [
+    "Konstantin Savitsky",
+    "Pierre-Auguste Renoir",
+    "Hieronymus Bosch"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q7836)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"The Wedding at Cana\"?",
+   "correct": "Paolo Veronese",
+   "wrong": [
+    "Hans Holbein the Younger",
+    "Jacques-Louis David",
+    "El Greco"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q9440)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"Lamentation of Christ\"?",
+   "correct": "Andrea Mantegna",
+   "wrong": [
+    "Rembrandt",
+    "James McNeill Whistler",
+    "Jean-Auguste-Dominique Ingres"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q5681)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"Doni Tondo\"?",
+   "correct": "Michelangelo",
+   "wrong": [
+    "Henri Rousseau",
+    "Kazimir Malevich",
+    "Karl Bryullov"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q5592)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"L'Absinthe\"?",
+   "correct": "Edgar Degas",
+   "wrong": [
+    "Salvador Dalí",
+    "John Everett Millais",
+    "J. M. W. Turner"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q46373)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"The Hay Wain\"?",
+   "correct": "John Constable",
+   "wrong": [
+    "Hubert van Eyck",
+    "Johannes Vermeer",
+    "Salvador Dalí"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q159297)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"The Wounded Angel\"?",
+   "correct": "Hugo Simberg",
+   "wrong": [
+    "Sandro Botticelli",
+    "Caspar David Friedrich",
+    "Hieronymus Bosch"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q263080)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"A Philosopher Lecturing on the Orrery\"?",
+   "correct": "Joseph Wright of Derby",
+   "wrong": [
+    "Henri Rousseau",
+    "Pierre-Auguste Renoir",
+    "El Greco"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q214062)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"The Burial of the Count of Orgaz\"?",
+   "correct": "El Greco",
+   "wrong": [
+    "Claude Monet",
+    "Sandro Botticelli",
+    "Rogier van der Weyden"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q301)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"Portrait of an Unknown Woman\"?",
+   "correct": "Ivan Kramskoi",
+   "wrong": [
+    "Diego Velázquez",
+    "Andy Warhol",
+    "Francesco Hayez"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q207758)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"The Sleeping Gypsy\"?",
+   "correct": "Henri Rousseau",
+   "wrong": [
+    "Francesco Hayez",
+    "Alexandre Desgoffe",
+    "Pierre-Auguste Renoir"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q156386)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"The Last Day of Pompeii\"?",
+   "correct": "Karl Bryullov",
+   "wrong": [
+    "Hans Holbein the Younger",
+    "Alexandre Desgoffe",
+    "Ivan Kramskoi"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q4768)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"The Descent from the Cross\"?",
+   "correct": "Rogier van der Weyden",
+   "wrong": [
+    "Sandro Botticelli",
+    "Jacques-Louis David",
+    "Thomas Gainsborough"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q68631)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"The Gleaners\"?",
+   "correct": "Jean-François Millet",
+   "wrong": [
+    "Ilya Repin",
+    "Rogier van der Weyden",
+    "Gustave Courbet"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q148458)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"Rain, Steam and Speed – The Great Western Railway\"?",
+   "correct": "J. M. W. Turner",
+   "wrong": [
+    "El Greco",
+    "Hugo Simberg",
+    "Claude Monet"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q159758)"
+  },
+  {
+   "category": "kunst",
+   "text": "Who painted \"Campbell's Soup Cans\"?",
+   "correct": "Andy Warhol",
+   "wrong": [
+    "Leonardo da Vinci",
+    "John Constable",
+    "Alexandre Desgoffe"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q5603)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"Carmen\"?",
+   "correct": "Georges Bizet",
+   "wrong": [
+    "Amilcare Ponchielli",
+    "Alexander Borodin",
+    "Gaetano Donizetti"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q56158)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"The Magic Flute\"?",
+   "correct": "Wolfgang Amadeus Mozart",
+   "wrong": [
+    "Dmitri Shostakovich",
+    "Franz Lehár",
+    "Jacques Offenbach"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q254)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"Madama Butterfly\"?",
+   "correct": "Giacomo Puccini",
+   "wrong": [
+    "Franz Lehár",
+    "Giovanni Battista Pergolesi",
+    "Jules Massenet"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q7311)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"Aida\"?",
+   "correct": "Giuseppe Verdi",
+   "wrong": [
+    "Giovanni Battista Pergolesi",
+    "Giacomo Puccini",
+    "Dmitri Shostakovich"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q7317)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"Der Ring des Nibelungen\"?",
+   "correct": "Richard Wagner",
+   "wrong": [
+    "Gaetano Donizetti",
+    "Richard Strauss",
+    "Dmitri Shostakovich"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q1511)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"The Barber of Seville\"?",
+   "correct": "Gioachino Rossini",
+   "wrong": [
+    "Alban Berg",
+    "Nikolai Rimsky-Korsakov",
+    "Ruggero Leoncavallo"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q9726)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"Fidelio\"?",
+   "correct": "Ludwig van Beethoven",
+   "wrong": [
+    "Vincenzo Bellini",
+    "Alexander Borodin",
+    "Béla Bartók"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q255)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"Cavalleria rusticana\"?",
+   "correct": "Pietro Mascagni",
+   "wrong": [
+    "Léo Delibes",
+    "George Gershwin",
+    "Johann Strauss II"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q181894)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"Jesus Christ Superstar\"?",
+   "correct": "Andrew Lloyd Webber",
+   "wrong": [
+    "Antonín Dvořák",
+    "Richard Strauss",
+    "Wolfgang Amadeus Mozart"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q180975)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"Pagliacci\"?",
+   "correct": "Ruggero Leoncavallo",
+   "wrong": [
+    "Nikolai Rimsky-Korsakov",
+    "Vincenzo Bellini",
+    "Antonín Dvořák"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q189015)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"Eugene Onegin\"?",
+   "correct": "Pyotr Ilyich Tchaikovsky",
+   "wrong": [
+    "Wolfgang Amadeus Mozart",
+    "Ludwig van Beethoven",
+    "Alexander Borodin"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q7315)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"Der Freischütz\"?",
+   "correct": "Carl Maria von Weber",
+   "wrong": [
+    "Ruggero Leoncavallo",
+    "Umberto Giordano",
+    "Jules Massenet"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q154812)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"Lucia di Lammermoor\"?",
+   "correct": "Gaetano Donizetti",
+   "wrong": [
+    "Pietro Mascagni",
+    "Carl Maria von Weber",
+    "Nikolai Rimsky-Korsakov"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q101698)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"Norma\"?",
+   "correct": "Vincenzo Bellini",
+   "wrong": [
+    "Modest Petrovich Mussorgsky",
+    "Georges Bizet",
+    "Umberto Giordano"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q170209)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"Salome\"?",
+   "correct": "Richard Strauss",
+   "wrong": [
+    "Nikolai Rimsky-Korsakov",
+    "Engelbert Humperdinck",
+    "Claudio Monteverdi"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q13894)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"The Tales of Hoffmann\"?",
+   "correct": "Jacques Offenbach",
+   "wrong": [
+    "George Gershwin",
+    "Pietro Mascagni",
+    "Andrew Lloyd Webber"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q41555)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"Die Fledermaus\"?",
+   "correct": "Johann Strauss II",
+   "wrong": [
+    "Engelbert Humperdinck",
+    "Henry Purcell",
+    "Johann Christoph Pepusch"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q83309)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"The Merry Widow\"?",
+   "correct": "Franz Lehár",
+   "wrong": [
+    "Camille Saint-Saëns",
+    "Pietro Mascagni",
+    "Nikolai Rimsky-Korsakov"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q191917)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"Orfeo ed Euridice\"?",
+   "correct": "Christoph Willibald von Gluck",
+   "wrong": [
+    "Giacomo Puccini",
+    "Johann Christoph Pepusch",
+    "Dmitri Shostakovich"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q130759)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"Rinaldo\"?",
+   "correct": "George Frideric Handel",
+   "wrong": [
+    "Gioachino Rossini",
+    "Bedřich Smetana",
+    "Franz Lehár"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q7302)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"The Bartered Bride\"?",
+   "correct": "Bedřich Smetana",
+   "wrong": [
+    "Giovanni Battista Pergolesi",
+    "Franz Lehár",
+    "Camille Saint-Saëns"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q48173)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"L'Orfeo\"?",
+   "correct": "Claudio Monteverdi",
+   "wrong": [
+    "George Frideric Handel",
+    "Johann Strauss II",
+    "Modest Petrovich Mussorgsky"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q53068)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"Boris Godunov\"?",
+   "correct": "Modest Petrovich Mussorgsky",
+   "wrong": [
+    "Charles Gounod",
+    "George Frideric Handel",
+    "Vincenzo Bellini"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q132682)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"Dido and Aeneas\"?",
+   "correct": "Henry Purcell",
+   "wrong": [
+    "Carl Maria von Weber",
+    "Modest Petrovich Mussorgsky",
+    "Umberto Giordano"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q9695)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"Prince Igor\"?",
+   "correct": "Alexander Borodin",
+   "wrong": [
+    "Amilcare Ponchielli",
+    "Jacques Offenbach",
+    "Henry Purcell"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q164004)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"Samson and Delilah\"?",
+   "correct": "Camille Saint-Saëns",
+   "wrong": [
+    "Jacques Offenbach",
+    "Bedřich Smetana",
+    "Ruggero Leoncavallo"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q150445)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"Lakmé\"?",
+   "correct": "Léo Delibes",
+   "wrong": [
+    "Dmitri Shostakovich",
+    "Alexander Borodin",
+    "Ruggero Leoncavallo"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q207951)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"Rusalka\"?",
+   "correct": "Antonín Dvořák",
+   "wrong": [
+    "Jacques Offenbach",
+    "Ludwig van Beethoven",
+    "Dmitri Shostakovich"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q7298)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"Porgy and Bess\"?",
+   "correct": "George Gershwin",
+   "wrong": [
+    "Béla Bartók",
+    "Johann Strauss II",
+    "Giovanni Battista Pergolesi"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q123829)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"Manon\"?",
+   "correct": "Jules Massenet",
+   "wrong": [
+    "Nikolai Rimsky-Korsakov",
+    "Alexander Borodin",
+    "Georges Bizet"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q194436)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"La serva padrona\"?",
+   "correct": "Giovanni Battista Pergolesi",
+   "wrong": [
+    "Pietro Mascagni",
+    "Umberto Giordano",
+    "Johann Christoph Pepusch"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q185312)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"Wozzeck\"?",
+   "correct": "Alban Berg",
+   "wrong": [
+    "Nikolai Rimsky-Korsakov",
+    "Béla Bartók",
+    "Vincenzo Bellini"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q78475)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"Lady Macbeth of the Mtsensk District\"?",
+   "correct": "Dmitri Shostakovich",
+   "wrong": [
+    "Richard Strauss",
+    "Umberto Giordano",
+    "Richard Wagner"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q80135)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"Andrea Chénier\"?",
+   "correct": "Umberto Giordano",
+   "wrong": [
+    "Giovanni Battista Pergolesi",
+    "Jacques Offenbach",
+    "Jules Massenet"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q294826)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"Hänsel und Gretel\"?",
+   "correct": "Engelbert Humperdinck",
+   "wrong": [
+    "Jacques Offenbach",
+    "Johann Strauss II",
+    "Dmitri Shostakovich"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q55010)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"The Beggar's Opera\"?",
+   "correct": "Johann Christoph Pepusch",
+   "wrong": [
+    "Richard Strauss",
+    "George Gershwin",
+    "George Frideric Handel"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q371825)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"Leyli and Majnun\"?",
+   "correct": "Uzeyir Hajibeyov",
+   "wrong": [
+    "Andrew Lloyd Webber",
+    "Antonín Dvořák",
+    "Ludwig van Beethoven"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q317397)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"Bluebeard's Castle\"?",
+   "correct": "Béla Bartók",
+   "wrong": [
+    "Johann Christoph Pepusch",
+    "Henry Purcell",
+    "Pietro Mascagni"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q83326)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"La Gioconda\"?",
+   "correct": "Amilcare Ponchielli",
+   "wrong": [
+    "Léo Delibes",
+    "Umberto Giordano",
+    "Wolfgang Amadeus Mozart"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q207390)"
+  },
+  {
+   "category": "musik",
+   "text": "Who composed the opera \"The Love for Three Oranges\"?",
+   "correct": "Sergei Prokofiev",
+   "wrong": [
+    "Henry Purcell",
+    "Wolfgang Amadeus Mozart",
+    "Johann Strauss II"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q49481)"
+  },
+  {
+   "category": "film",
+   "text": "Who directed \"Casablanca\" (1942)?",
+   "correct": "Michael Curtiz",
+   "wrong": [
+    "Alfred Hitchcock",
+    "Sam Raimi",
+    "Zack Snyder"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q51491)"
+  },
+  {
+   "category": "film",
+   "text": "Who directed \"The Silence of the Lambs\" (1991)?",
+   "correct": "Jonathan Demme",
+   "wrong": [
+    "Martin Campbell",
+    "David Fincher",
+    "Jean-Pierre Jeunet"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q48987)"
+  },
+  {
+   "category": "film",
+   "text": "Who directed \"Schindler's List\" (1993)?",
+   "correct": "Steven Spielberg",
+   "wrong": [
+    "Robert Wise",
+    "David Fincher",
+    "Ang Lee"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q8877)"
+  },
+  {
+   "category": "film",
+   "text": "Who directed \"V for Vendetta\" (2005)?",
+   "correct": "James McTeigue",
+   "wrong": [
+    "Sam Raimi",
+    "Jean-Pierre Jeunet",
+    "Luc Besson"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q456008)"
+  },
+  {
+   "category": "film",
+   "text": "Who directed \"The Good, the Bad and the Ugly\" (1966)?",
+   "correct": "Sergio Leone",
+   "wrong": [
+    "Bong Joon-ho",
+    "Wilfred Jackson",
+    "Jonathan Demme"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q164562)"
+  },
+  {
+   "category": "film",
+   "text": "Who directed \"Star Wars: Episode I – The Phantom Menace\" (1999)?",
+   "correct": "George Lucas",
+   "wrong": [
+    "David Fincher",
+    "Todd Phillips",
+    "Anthony Russo"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q38222)"
+  },
+  {
+   "category": "film",
+   "text": "Who directed \"2001: A Space Odyssey\" (1968)?",
+   "correct": "Stanley Kubrick",
+   "wrong": [
+    "Robert Wise",
+    "Jack Kinney",
+    "Jon Favreau"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q2001)"
+  },
+  {
+   "category": "film",
+   "text": "Who directed \"Brokeback Mountain\" (2005)?",
+   "correct": "Ang Lee",
+   "wrong": [
+    "Michael Curtiz",
+    "Norm Ferguson",
+    "Steven Spielberg"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q160726)"
+  },
+  {
+   "category": "film",
+   "text": "Who directed \"Blade Runner\" (1982)?",
+   "correct": "Ridley Scott",
+   "wrong": [
+    "Martin Campbell",
+    "Wilfred Jackson",
+    "Ang Lee"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q56005)"
+  },
+  {
+   "category": "film",
+   "text": "Who directed \"Spider-Man\" (2002)?",
+   "correct": "Sam Raimi",
+   "wrong": [
+    "Jon Favreau",
+    "Akira Kurosawa",
+    "Jonathan Demme"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q275402)"
+  },
+  {
+   "category": "film",
+   "text": "Who directed \"300\" (2006)?",
+   "correct": "Zack Snyder",
+   "wrong": [
+    "Luc Besson",
+    "Wilfred Jackson",
+    "Catherine Hardwicke"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q139890)"
+  },
+  {
+   "category": "film",
+   "text": "Who directed \"Parasite\" (2019)?",
+   "correct": "Bong Joon-ho",
+   "wrong": [
+    "Sam Mendes",
+    "Clyde Geronimi",
+    "Michael Curtiz"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q495980)"
+  },
+  {
+   "category": "film",
+   "text": "Who directed \"The Great Dictator\" (1940)?",
+   "correct": "Charlie Chaplin",
+   "wrong": [
+    "Ang Lee",
+    "Sam Mendes",
+    "Joe Russo"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q882)"
+  },
+  {
+   "category": "film",
+   "text": "Who directed \"Life Is Beautiful\" (1997)?",
+   "correct": "Roberto Benigni",
+   "wrong": [
+    "Sam Raimi",
+    "Terence Young",
+    "Catherine Hardwicke"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q23301)"
+  },
+  {
+   "category": "film",
+   "text": "Who directed \"The Pianist\" (2002)?",
+   "correct": "Roman Polanski",
+   "wrong": [
+    "Robert Wise",
+    "Catherine Hardwicke",
+    "Jean-Pierre Jeunet"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q51552)"
+  },
+  {
+   "category": "film",
+   "text": "Who directed \"Psycho\" (1960)?",
+   "correct": "Alfred Hitchcock",
+   "wrong": [
+    "Joe Russo",
+    "Ang Lee",
+    "Roberto Benigni"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q7374)"
+  },
+  {
+   "category": "film",
+   "text": "Who directed \"Lawrence of Arabia\" (1962)?",
+   "correct": "David Lean",
+   "wrong": [
+    "Jack Kinney",
+    "Norm Ferguson",
+    "Jonathan Demme"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q55260)"
+  },
+  {
+   "category": "film",
+   "text": "Who directed \"Amélie\" (2001)?",
+   "correct": "Jean-Pierre Jeunet",
+   "wrong": [
+    "Zack Snyder",
+    "Stanley Kubrick",
+    "Hamilton Luske"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q217324)"
+  },
+  {
+   "category": "film",
+   "text": "Who directed \"Joker\" (2019)?",
+   "correct": "Todd Phillips",
+   "wrong": [
+    "Norm Ferguson",
+    "Tim Miller",
+    "Bill Roberts"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q362824)"
+  },
+  {
+   "category": "film",
+   "text": "Who directed \"Dr. No\" (1962)?",
+   "correct": "Terence Young",
+   "wrong": [
+    "Hamilton Luske",
+    "Sam Raimi",
+    "Darren Aronofsky"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q314882)"
+  },
+  {
+   "category": "film",
+   "text": "Who directed \"Twilight\" (2008)?",
+   "correct": "Catherine Hardwicke",
+   "wrong": [
+    "Ridley Scott",
+    "Wilfred Jackson",
+    "Norm Ferguson"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q229598)"
+  },
+  {
+   "category": "film",
+   "text": "Who directed \"Black Swan\" (2010)?",
+   "correct": "Darren Aronofsky",
+   "wrong": [
+    "Charlie Chaplin",
+    "Sam Raimi",
+    "Jack Kinney"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q192762)"
+  },
+  {
+   "category": "film",
+   "text": "Who directed \"The Social Network\" (2010)?",
+   "correct": "David Fincher",
+   "wrong": [
+    "Steven Spielberg",
+    "Ridley Scott",
+    "Luc Besson"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q184903)"
+  },
+  {
+   "category": "film",
+   "text": "Who directed \"Seven Samurai\" (1954)?",
+   "correct": "Akira Kurosawa",
+   "wrong": [
+    "Hamilton Luske",
+    "Ang Lee",
+    "Michael Curtiz"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q8006)"
+  },
+  {
+   "category": "film",
+   "text": "Who directed \"Iron Man 2\" (2010)?",
+   "correct": "Jon Favreau",
+   "wrong": [
+    "Ang Lee",
+    "Steven Spielberg",
+    "Roberto Benigni"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q295964)"
+  },
+  {
+   "category": "film",
+   "text": "Who directed \"Léon: The Professional\" (1994)?",
+   "correct": "Luc Besson",
+   "wrong": [
+    "Stanley Kubrick",
+    "Sergei Eisenstein",
+    "Greta Gerwig"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q484779)"
+  },
+  {
+   "category": "film",
+   "text": "Who directed \"Deadpool\" (2016)?",
+   "correct": "Tim Miller",
+   "wrong": [
+    "David Fincher",
+    "Terence Young",
+    "Catherine Hardwicke"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q19561563)"
+  },
+  {
+   "category": "film",
+   "text": "Who directed \"Scarface\" (1983)?",
+   "correct": "Brian De Palma",
+   "wrong": [
+    "Darren Aronofsky",
+    "Robert Wise",
+    "Sam Raimi"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q189526)"
+  },
+  {
+   "category": "film",
+   "text": "Who directed \"Casino Royale\" (2006)?",
+   "correct": "Martin Campbell",
+   "wrong": [
+    "Catherine Hardwicke",
+    "Wilfred Jackson",
+    "Harold Young"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q282033)"
+  },
+  {
+   "category": "film",
+   "text": "Who directed \"Battleship Potemkin\" (1925)?",
+   "correct": "Sergei Eisenstein",
+   "wrong": [
+    "Hamilton Luske",
+    "Akira Kurosawa",
+    "Jack Kinney"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q8003)"
+  },
+  {
+   "category": "film",
+   "text": "Who directed \"Spectre\" (2015)?",
+   "correct": "Sam Mendes",
+   "wrong": [
+    "Joe Russo",
+    "Bill Roberts",
+    "George Lucas"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q223233)"
+  },
+  {
+   "category": "film",
+   "text": "Who directed \"Iron Man 3\" (2013)?",
+   "correct": "Shane Black",
+   "wrong": [
+    "Tim Miller",
+    "James McTeigue",
+    "Norm Ferguson"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q726126)"
+  },
+  {
+   "category": "film",
+   "text": "Who directed \"Barbie\" (2023)?",
+   "correct": "Greta Gerwig",
+   "wrong": [
+    "David Fincher",
+    "Catherine Hardwicke",
+    "Todd Phillips"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q271967)"
+  },
+  {
+   "category": "film",
+   "text": "Who directed \"The Sound of Music\" (1965)?",
+   "correct": "Robert Wise",
+   "wrong": [
+    "George Lucas",
+    "Jonathan Demme",
+    "Tim Miller"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q59821)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which planet does the moon Titan orbit?",
+   "correct": "Saturn",
+   "wrong": [
+    "Jupiter",
+    "Neptune",
+    "Mars"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q193)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which planet does the moon Phobos orbit?",
+   "correct": "Mars",
+   "wrong": [
+    "Uranus",
+    "Saturn",
+    "Jupiter"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q111)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which planet does the moon Europa orbit?",
+   "correct": "Jupiter",
+   "wrong": [
+    "Saturn",
+    "Neptune",
+    "Uranus"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q319)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which planet does the moon Io orbit?",
+   "correct": "Jupiter",
+   "wrong": [
+    "Mars",
+    "Neptune",
+    "Uranus"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q319)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which planet does the moon Ganymede orbit?",
+   "correct": "Jupiter",
+   "wrong": [
+    "Mars",
+    "Neptune",
+    "Uranus"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q319)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which planet does the moon Deimos orbit?",
+   "correct": "Mars",
+   "wrong": [
+    "Saturn",
+    "Jupiter",
+    "Neptune"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q111)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which planet does the moon Callisto orbit?",
+   "correct": "Jupiter",
+   "wrong": [
+    "Neptune",
+    "Uranus",
+    "Mars"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q319)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which planet does the moon Triton orbit?",
+   "correct": "Neptune",
+   "wrong": [
+    "Saturn",
+    "Jupiter",
+    "Mars"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q332)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which planet does the moon Enceladus orbit?",
+   "correct": "Saturn",
+   "wrong": [
+    "Neptune",
+    "Mars",
+    "Uranus"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q193)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which planet does the moon Titania orbit?",
+   "correct": "Uranus",
+   "wrong": [
+    "Jupiter",
+    "Saturn",
+    "Neptune"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q324)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which planet does the moon Oberon orbit?",
+   "correct": "Uranus",
+   "wrong": [
+    "Mars",
+    "Neptune",
+    "Saturn"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q324)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which planet does the moon Mimas orbit?",
+   "correct": "Saturn",
+   "wrong": [
+    "Uranus",
+    "Mars",
+    "Jupiter"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q193)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which planet does the moon Rhea orbit?",
+   "correct": "Saturn",
+   "wrong": [
+    "Jupiter",
+    "Neptune",
+    "Uranus"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q193)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which planet does the moon Dione orbit?",
+   "correct": "Saturn",
+   "wrong": [
+    "Mars",
+    "Jupiter",
+    "Neptune"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q193)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which planet does the moon Metis orbit?",
+   "correct": "Jupiter",
+   "wrong": [
+    "Saturn",
+    "Neptune",
+    "Mars"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q319)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which planet does the moon Umbriel orbit?",
+   "correct": "Uranus",
+   "wrong": [
+    "Jupiter",
+    "Saturn",
+    "Mars"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q324)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which planet does the moon Miranda orbit?",
+   "correct": "Uranus",
+   "wrong": [
+    "Jupiter",
+    "Mars",
+    "Saturn"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q324)"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Which planet does the moon Iapetus orbit?",
+   "correct": "Saturn",
+   "wrong": [
+    "Uranus",
+    "Mars",
+    "Neptune"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q193)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Mount Fuji?",
+   "correct": "Japan",
+   "wrong": [
+    "Afghanistan",
+    "Kazakhstan",
+    "Pakistan"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q17)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Mount Vesuvius?",
+   "correct": "Italy",
+   "wrong": [
+    "Denmark",
+    "Vatican City",
+    "Latvia"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q38)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Aconcagua?",
+   "correct": "Argentina",
+   "wrong": [
+    "Peru",
+    "Guyana",
+    "Brazil"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q414)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Mount Elbrus?",
+   "correct": "Russia",
+   "wrong": [
+    "North Macedonia",
+    "France",
+    "Croatia"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q159)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Mount Ararat?",
+   "correct": "Turkey",
+   "wrong": [
+    "Slovenia",
+    "Ireland",
+    "Hungary"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q43)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is K2?",
+   "correct": "Pakistan",
+   "wrong": [
+    "Qatar",
+    "Syria",
+    "Brunei"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q843)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Mount Olympus?",
+   "correct": "Greece",
+   "wrong": [
+    "Hungary",
+    "Cyprus",
+    "Belarus"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q41)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Denali?",
+   "correct": "United States",
+   "wrong": [
+    "Belize",
+    "Canada",
+    "Cuba"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q30)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Mount Kailash?",
+   "correct": "China",
+   "wrong": [
+    "Turkmenistan",
+    "Thailand",
+    "Philippines"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q148)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Nanga Parbat?",
+   "correct": "Pakistan",
+   "wrong": [
+    "Saudi Arabia",
+    "Philippines",
+    "Bangladesh"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q843)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Dhaulagiri?",
+   "correct": "Nepal",
+   "wrong": [
+    "Pakistan",
+    "Bhutan",
+    "Myanmar"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q837)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Mount Sinai?",
+   "correct": "Egypt",
+   "wrong": [
+    "Botswana",
+    "Equatorial Guinea",
+    "Rwanda"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q79)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Mount Kenya?",
+   "correct": "Kenya",
+   "wrong": [
+    "Tanzania",
+    "Rwanda",
+    "Guinea-Bissau"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q114)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Mount Athos?",
+   "correct": "Greece",
+   "wrong": [
+    "Portugal",
+    "Finland",
+    "Spain"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q41)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Mauna Kea?",
+   "correct": "United States",
+   "wrong": [
+    "Saint Lucia",
+    "Panama",
+    "Saint Vincent and the Grenadines"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q30)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Mount Kosciuszko?",
+   "correct": "Australia",
+   "wrong": [
+    "Tonga",
+    "Samoa",
+    "Papua New Guinea"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q408)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Chimborazo?",
+   "correct": "Ecuador",
+   "wrong": [
+    "Peru",
+    "Uruguay",
+    "Brazil"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q736)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Manaslu?",
+   "correct": "Nepal",
+   "wrong": [
+    "Taiwan",
+    "Pakistan",
+    "Turkmenistan"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q837)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Mount St. Helens?",
+   "correct": "United States",
+   "wrong": [
+    "Honduras",
+    "Saint Vincent and the Grenadines",
+    "El Salvador"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q30)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Damavand?",
+   "correct": "Iran",
+   "wrong": [
+    "Turkey",
+    "North Korea",
+    "Laos"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q794)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Ben Nevis?",
+   "correct": "United Kingdom",
+   "wrong": [
+    "Albania",
+    "Lithuania",
+    "Spain"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q145)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Shishapangma?",
+   "correct": "China",
+   "wrong": [
+    "India",
+    "Indonesia",
+    "Timor-Leste"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q148)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Puncak Jaya?",
+   "correct": "Indonesia",
+   "wrong": [
+    "Afghanistan",
+    "Vietnam",
+    "Iraq"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q252)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Mount Logan?",
+   "correct": "Canada",
+   "wrong": [
+    "Cuba",
+    "Dominica",
+    "Nicaragua"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q16)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Tambora?",
+   "correct": "Indonesia",
+   "wrong": [
+    "Mongolia",
+    "Armenia",
+    "Nepal"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q252)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Table Mountain?",
+   "correct": "South Africa",
+   "wrong": [
+    "Djibouti",
+    "Malawi",
+    "Tunisia"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q258)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Mount Tai?",
+   "correct": "China",
+   "wrong": [
+    "Cambodia",
+    "Maldives",
+    "Oman"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q148)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Mayon Volcano?",
+   "correct": "Philippines",
+   "wrong": [
+    "Iran",
+    "Myanmar",
+    "Turkey"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q928)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Mount Kinabalu?",
+   "correct": "Malaysia",
+   "wrong": [
+    "Qatar",
+    "Iran",
+    "Nepal"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q833)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Pinatubo?",
+   "correct": "Philippines",
+   "wrong": [
+    "North Korea",
+    "Armenia",
+    "Turkmenistan"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q928)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Mount Rainier?",
+   "correct": "United States",
+   "wrong": [
+    "Barbados",
+    "Jamaica",
+    "Dominica"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q30)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Mount Aragats?",
+   "correct": "Armenia",
+   "wrong": [
+    "Maldives",
+    "Jordan",
+    "China"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q399)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Aoraki / Mount Cook?",
+   "correct": "New Zealand",
+   "wrong": [
+    "Kiribati",
+    "Australia",
+    "Palau"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q664)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Mount of Olives?",
+   "correct": "Israel",
+   "wrong": [
+    "Russia",
+    "Jordan",
+    "South Korea"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q801)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Mount Parnassus?",
+   "correct": "Greece",
+   "wrong": [
+    "Luxembourg",
+    "Andorra",
+    "Portugal"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q41)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Citlaltepetl?",
+   "correct": "Mexico",
+   "wrong": [
+    "Guatemala",
+    "Dominica",
+    "Canada"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q96)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Triglav?",
+   "correct": "Slovenia",
+   "wrong": [
+    "Ireland",
+    "Finland",
+    "Russia"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q215)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Cotopaxi volcano?",
+   "correct": "Ecuador",
+   "wrong": [
+    "Peru",
+    "Uruguay",
+    "Argentina"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q736)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Gangkhar Puensum?",
+   "correct": "Bhutan",
+   "wrong": [
+    "Turkmenistan",
+    "Philippines",
+    "Iran"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q917)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Mount Kazbek?",
+   "correct": "Russia",
+   "wrong": [
+    "Albania",
+    "Austria",
+    "Malaysia"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q159)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Grossglockner?",
+   "correct": "Austria",
+   "wrong": [
+    "United Kingdom",
+    "Turkey",
+    "France"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q40)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Mount Nemrut?",
+   "correct": "Turkey",
+   "wrong": [
+    "Hungary",
+    "Singapore",
+    "Portugal"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q43)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Klyuchevskaya Sopka?",
+   "correct": "Russia",
+   "wrong": [
+    "Croatia",
+    "Malta",
+    "Iraq"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q159)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Mount Whitney?",
+   "correct": "United States",
+   "wrong": [
+    "Cuba",
+    "Haiti",
+    "Belize"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q30)"
+  },
+  {
+   "category": "geografie",
+   "text": "In which country is Mount Arafat?",
+   "correct": "Saudi Arabia",
+   "wrong": [
+    "Kuwait",
+    "Lebanon",
+    "Iran"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q851)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Lake Baikal\"?",
+   "correct": "Russia",
+   "wrong": [
+    "Latvia",
+    "South Korea",
+    "Moldova"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q159)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Statue of Liberty\"?",
+   "correct": "United States",
+   "wrong": [
+    "Dominican Republic",
+    "Saint Lucia",
+    "Panama"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q30)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Great Barrier Reef\"?",
+   "correct": "Australia",
+   "wrong": [
+    "Kiribati",
+    "Marshall Islands",
+    "New Zealand"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q408)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Jaipur\"?",
+   "correct": "India",
+   "wrong": [
+    "Lebanon",
+    "Sri Lanka",
+    "Brunei"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q668)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Verona\"?",
+   "correct": "Italy",
+   "wrong": [
+    "Ireland",
+    "Serbia",
+    "Andorra"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q38)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Salvador\"?",
+   "correct": "Brazil",
+   "wrong": [
+    "Venezuela",
+    "Chile",
+    "Paraguay"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q155)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Stonehenge\"?",
+   "correct": "United Kingdom",
+   "wrong": [
+    "Estonia",
+    "Slovenia",
+    "Ireland"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q145)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Galapagos Islands\"?",
+   "correct": "Ecuador",
+   "wrong": [
+    "Argentina",
+    "Guyana",
+    "Chile"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q736)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Timbuktu\"?",
+   "correct": "Mali",
+   "wrong": [
+    "Burundi",
+    "Mauritania",
+    "Kenya"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q912)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Troy\"?",
+   "correct": "Turkey",
+   "wrong": [
+    "Ukraine",
+    "Poland",
+    "North Korea"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q43)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Yellowstone National Park\"?",
+   "correct": "United States",
+   "wrong": [
+    "Costa Rica",
+    "Cuba",
+    "Trinidad and Tobago"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q30)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Cusco\"?",
+   "correct": "Peru",
+   "wrong": [
+    "Chile",
+    "Guyana",
+    "Colombia"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q419)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Petra\"?",
+   "correct": "Jordan",
+   "wrong": [
+    "Philippines",
+    "Palestine",
+    "Bhutan"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q810)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Bath\"?",
+   "correct": "United Kingdom",
+   "wrong": [
+    "Ireland",
+    "Belgium",
+    "Ukraine"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q145)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Basilica and Expiatory Church of the Holy Family\"?",
+   "correct": "Spain",
+   "wrong": [
+    "Poland",
+    "Russia",
+    "Albania"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q29)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Chichen Itza\"?",
+   "correct": "Mexico",
+   "wrong": [
+    "Dominican Republic",
+    "Panama",
+    "Costa Rica"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q96)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Palace of Versailles\"?",
+   "correct": "France",
+   "wrong": [
+    "Czech Republic",
+    "Romania",
+    "Kazakhstan"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q142)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Palmyra\"?",
+   "correct": "Syria",
+   "wrong": [
+    "Sri Lanka",
+    "Azerbaijan",
+    "South Korea"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q858)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Kyoto Prefecture\"?",
+   "correct": "Japan",
+   "wrong": [
+    "Qatar",
+    "Lebanon",
+    "Mongolia"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q17)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Persepolis\"?",
+   "correct": "Iran",
+   "wrong": [
+    "Nepal",
+    "Turkmenistan",
+    "Bangladesh"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q794)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Al-Aqsa Mosque\"?",
+   "correct": "Palestine",
+   "wrong": [
+    "Myanmar",
+    "Tajikistan",
+    "Malaysia"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q219060)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Acre\"?",
+   "correct": "Israel",
+   "wrong": [
+    "Yemen",
+    "Iran",
+    "India"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q801)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Derbent\"?",
+   "correct": "Russia",
+   "wrong": [
+    "Maldives",
+    "Pakistan",
+    "Turkmenistan"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q159)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Sydney Opera House\"?",
+   "correct": "Australia",
+   "wrong": [
+    "New Zealand",
+    "Federated States of Micronesia",
+    "Tonga"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q408)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Mohenjo-daro\"?",
+   "correct": "Pakistan",
+   "wrong": [
+    "Japan",
+    "Armenia",
+    "Oman"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q843)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Acropolis of Athens\"?",
+   "correct": "Greece",
+   "wrong": [
+    "Russia",
+    "Austria",
+    "Monaco"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q41)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Heard Island and McDonald Islands\"?",
+   "correct": "Australia",
+   "wrong": [
+    "New Zealand",
+    "Palau",
+    "Kiribati"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q408)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Samarra\"?",
+   "correct": "Iraq",
+   "wrong": [
+    "Jordan",
+    "Israel",
+    "Malaysia"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q796)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Luang Prabang\"?",
+   "correct": "Laos",
+   "wrong": [
+    "Russia",
+    "Maldives",
+    "Cambodia"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q819)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Olympia\"?",
+   "correct": "Greece",
+   "wrong": [
+    "Iceland",
+    "Lithuania",
+    "Belgium"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q41)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Axum\"?",
+   "correct": "Ethiopia",
+   "wrong": [
+    "Liberia",
+    "Chad",
+    "Central African Republic"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q115)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Baalbek\"?",
+   "correct": "Lebanon",
+   "wrong": [
+    "Uzbekistan",
+    "Israel",
+    "Kyrgyzstan"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q822)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Kandy\"?",
+   "correct": "Sri Lanka",
+   "wrong": [
+    "Bangladesh",
+    "Malaysia",
+    "Oman"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q854)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Tower of London\"?",
+   "correct": "United Kingdom",
+   "wrong": [
+    "Cyprus",
+    "Lithuania",
+    "Andorra"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q145)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Dome of the Rock\"?",
+   "correct": "Palestine",
+   "wrong": [
+    "Pakistan",
+    "Turkmenistan",
+    "Syria"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q219060)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Yosemite National Park\"?",
+   "correct": "United States",
+   "wrong": [
+    "Canada",
+    "Saint Kitts and Nevis",
+    "Nicaragua"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q30)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Hạ Long Bay\"?",
+   "correct": "Vietnam",
+   "wrong": [
+    "Israel",
+    "Myanmar",
+    "Oman"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q881)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"San Cristóbal de La Laguna\"?",
+   "correct": "Spain",
+   "wrong": [
+    "Germany",
+    "Slovenia",
+    "Turkey"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q29)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Marquesas Islands\"?",
+   "correct": "France",
+   "wrong": [
+    "Cyprus",
+    "Malta",
+    "Bosnia and Herzegovina"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q142)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Fatehpur Sikri\"?",
+   "correct": "India",
+   "wrong": [
+    "Azerbaijan",
+    "Maldives",
+    "Bangladesh"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q668)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Potosí\"?",
+   "correct": "Bolivia",
+   "wrong": [
+    "Paraguay",
+    "Venezuela",
+    "Chile"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q750)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Byblos\"?",
+   "correct": "Lebanon",
+   "wrong": [
+    "Sri Lanka",
+    "Kuwait",
+    "India"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q822)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Ajanta Caves\"?",
+   "correct": "India",
+   "wrong": [
+    "Malaysia",
+    "Israel",
+    "China"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q668)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Western Ghats\"?",
+   "correct": "India",
+   "wrong": [
+    "Japan",
+    "Iran",
+    "Brunei"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q668)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Hadrian's Wall\"?",
+   "correct": "United Kingdom",
+   "wrong": [
+    "San Marino",
+    "Spain",
+    "Estonia"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q145)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Kairouan\"?",
+   "correct": "Tunisia",
+   "wrong": [
+    "Burkina Faso",
+    "Guinea-Bissau",
+    "Rwanda"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q948)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Bagan\"?",
+   "correct": "Myanmar",
+   "wrong": [
+    "Palestine",
+    "Armenia",
+    "Japan"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q836)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Shahrisabz\"?",
+   "correct": "Uzbekistan",
+   "wrong": [
+    "Kyrgyzstan",
+    "Yemen",
+    "Myanmar"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q265)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Anuradhapura\"?",
+   "correct": "Sri Lanka",
+   "wrong": [
+    "Brunei",
+    "Cambodia",
+    "Armenia"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q854)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Delos\"?",
+   "correct": "Greece",
+   "wrong": [
+    "Georgia",
+    "France",
+    "United Kingdom"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q41)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Susa\"?",
+   "correct": "Iran",
+   "wrong": [
+    "Afghanistan",
+    "Thailand",
+    "Mongolia"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q794)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Assur\"?",
+   "correct": "Iraq",
+   "wrong": [
+    "Vietnam",
+    "Yemen",
+    "Lebanon"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q796)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Göbekli Tepe\"?",
+   "correct": "Turkey",
+   "wrong": [
+    "Uzbekistan",
+    "Monaco",
+    "North Macedonia"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q43)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Teotihuacan\"?",
+   "correct": "Mexico",
+   "wrong": [
+    "Canada",
+    "Saint Vincent and the Grenadines",
+    "Barbados"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q96)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Himeji Castle\"?",
+   "correct": "Japan",
+   "wrong": [
+    "China",
+    "Laos",
+    "Tajikistan"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q17)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Virunga National Park\"?",
+   "correct": "Democratic Republic of the Congo",
+   "wrong": [
+    "Mauritania",
+    "Burundi",
+    "Mozambique"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q974)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Agra Fort\"?",
+   "correct": "India",
+   "wrong": [
+    "Kazakhstan",
+    "Pakistan",
+    "United Arab Emirates"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q668)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Serengeti National Park\"?",
+   "correct": "Tanzania",
+   "wrong": [
+    "Morocco",
+    "Malawi",
+    "Comoros"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q924)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Kaziranga National Park\"?",
+   "correct": "India",
+   "wrong": [
+    "Bahrain",
+    "Afghanistan",
+    "Bangladesh"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q668)"
+  },
+  {
+   "category": "kunst",
+   "text": "In which country is the World Heritage Site \"Lumbini\"?",
+   "correct": "Nepal",
+   "wrong": [
+    "Kuwait",
+    "Mongolia",
+    "China"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q837)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who was awarded the Nobel Prize in Literature in 1902?",
+   "correct": "Theodor Mommsen",
+   "wrong": [
+    "Hermann Hesse",
+    "Albert Camus",
+    "Alice Munro"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q25351)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who was awarded the Nobel Prize in Literature in 1909?",
+   "correct": "Selma Lagerlöf",
+   "wrong": [
+    "Olga Tokarczuk",
+    "Winston Churchill",
+    "Doris Lessing"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q44519)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who was awarded the Nobel Prize in Literature in 1910?",
+   "correct": "Paul Heyse",
+   "wrong": [
+    "John Steinbeck",
+    "Ernest Hemingway",
+    "Günter Grass"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q76487)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who was awarded the Nobel Prize in Literature in 1912?",
+   "correct": "Gerhart Hauptmann",
+   "wrong": [
+    "Toni Morrison",
+    "Hermann Hesse",
+    "Thomas Mann"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q43523)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who was awarded the Nobel Prize in Literature in 1913?",
+   "correct": "Rabindranath Tagore",
+   "wrong": [
+    "Kazuo Ishiguro",
+    "Günter Grass",
+    "T. S. Eliot"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q7241)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who was awarded the Nobel Prize in Literature in 1920?",
+   "correct": "Knut Hamsun",
+   "wrong": [
+    "Gabriel García Márquez",
+    "Jon Fosse",
+    "Alice Munro"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q40826)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who was awarded the Nobel Prize in Literature in 1925?",
+   "correct": "George Bernard Shaw",
+   "wrong": [
+    "Wisława Szymborska",
+    "Orhan Pamuk",
+    "William Faulkner"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q19185)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who was awarded the Nobel Prize in Literature in 1929?",
+   "correct": "Thomas Mann",
+   "wrong": [
+    "Doris Lessing",
+    "T. S. Eliot",
+    "Peter Handke"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q37030)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who was awarded the Nobel Prize in Literature in 1946?",
+   "correct": "Hermann Hesse",
+   "wrong": [
+    "Winston Churchill",
+    "Günter Grass",
+    "Herta Müller"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q25973)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who was awarded the Nobel Prize in Literature in 1948?",
+   "correct": "T. S. Eliot",
+   "wrong": [
+    "Ernest Hemingway",
+    "Rabindranath Tagore",
+    "William Faulkner"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q37767)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who was awarded the Nobel Prize in Literature in 1949?",
+   "correct": "William Faulkner",
+   "wrong": [
+    "Pablo Neruda",
+    "Theodor Mommsen",
+    "Nelly Sachs"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q38392)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who was awarded the Nobel Prize in Literature in 1953?",
+   "correct": "Winston Churchill",
+   "wrong": [
+    "Wisława Szymborska",
+    "Kazuo Ishiguro",
+    "Toni Morrison"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q8016)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who was awarded the Nobel Prize in Literature in 1954?",
+   "correct": "Ernest Hemingway",
+   "wrong": [
+    "Annie Ernaux",
+    "Peter Handke",
+    "Knut Hamsun"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q23434)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who was awarded the Nobel Prize in Literature in 1957?",
+   "correct": "Albert Camus",
+   "wrong": [
+    "William Faulkner",
+    "Thomas Mann",
+    "John Steinbeck"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q34670)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who was awarded the Nobel Prize in Literature in 1962?",
+   "correct": "John Steinbeck",
+   "wrong": [
+    "Orhan Pamuk",
+    "Jon Fosse",
+    "Selma Lagerlöf"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q39212)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who was awarded the Nobel Prize in Literature in 1969?",
+   "correct": "Samuel Beckett",
+   "wrong": [
+    "Selma Lagerlöf",
+    "Gabriel García Márquez",
+    "Kazuo Ishiguro"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q37327)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who was awarded the Nobel Prize in Literature in 1971?",
+   "correct": "Pablo Neruda",
+   "wrong": [
+    "Orhan Pamuk",
+    "Theodor Mommsen",
+    "Elfriede Jelinek"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q34189)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who was awarded the Nobel Prize in Literature in 1972?",
+   "correct": "Heinrich Böll",
+   "wrong": [
+    "Jon Fosse",
+    "Thomas Mann",
+    "Rabindranath Tagore"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q42747)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who was awarded the Nobel Prize in Literature in 1982?",
+   "correct": "Gabriel García Márquez",
+   "wrong": [
+    "Paul Heyse",
+    "Herta Müller",
+    "Nelly Sachs"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q5878)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who was awarded the Nobel Prize in Literature in 1993?",
+   "correct": "Toni Morrison",
+   "wrong": [
+    "Winston Churchill",
+    "Wisława Szymborska",
+    "George Bernard Shaw"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q72334)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who was awarded the Nobel Prize in Literature in 1996?",
+   "correct": "Wisława Szymborska",
+   "wrong": [
+    "Orhan Pamuk",
+    "Gerhart Hauptmann",
+    "Jon Fosse"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q42552)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who was awarded the Nobel Prize in Literature in 1998?",
+   "correct": "José Saramago",
+   "wrong": [
+    "Samuel Beckett",
+    "Knut Hamsun",
+    "Ernest Hemingway"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q37060)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who was awarded the Nobel Prize in Literature in 1999?",
+   "correct": "Günter Grass",
+   "wrong": [
+    "Toni Morrison",
+    "Annie Ernaux",
+    "Ernest Hemingway"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q6538)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who was awarded the Nobel Prize in Literature in 2004?",
+   "correct": "Elfriede Jelinek",
+   "wrong": [
+    "Selma Lagerlöf",
+    "Samuel Beckett",
+    "Peter Handke"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q47243)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who was awarded the Nobel Prize in Literature in 2006?",
+   "correct": "Orhan Pamuk",
+   "wrong": [
+    "Samuel Beckett",
+    "Herta Müller",
+    "T. S. Eliot"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q241248)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who was awarded the Nobel Prize in Literature in 2007?",
+   "correct": "Doris Lessing",
+   "wrong": [
+    "Herta Müller",
+    "Alice Munro",
+    "Winston Churchill"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q40874)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who was awarded the Nobel Prize in Literature in 2009?",
+   "correct": "Herta Müller",
+   "wrong": [
+    "William Faulkner",
+    "Nelly Sachs",
+    "Thomas Mann"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q38049)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who was awarded the Nobel Prize in Literature in 2010?",
+   "correct": "Mario Vargas Llosa",
+   "wrong": [
+    "Nelly Sachs",
+    "Orhan Pamuk",
+    "Kazuo Ishiguro"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q39803)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who was awarded the Nobel Prize in Literature in 2013?",
+   "correct": "Alice Munro",
+   "wrong": [
+    "Ernest Hemingway",
+    "Hermann Hesse",
+    "Jon Fosse"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q234819)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who was awarded the Nobel Prize in Literature in 2017?",
+   "correct": "Kazuo Ishiguro",
+   "wrong": [
+    "T. S. Eliot",
+    "William Faulkner",
+    "Herta Müller"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q272855)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who was awarded the Nobel Prize in Literature in 2018?",
+   "correct": "Olga Tokarczuk",
+   "wrong": [
+    "Hermann Hesse",
+    "Günter Grass",
+    "Gerhart Hauptmann"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q254032)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who was awarded the Nobel Prize in Literature in 2019?",
+   "correct": "Peter Handke",
+   "wrong": [
+    "Selma Lagerlöf",
+    "Herta Müller",
+    "Wisława Szymborska"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q44107)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who was awarded the Nobel Prize in Literature in 2022?",
+   "correct": "Annie Ernaux",
+   "wrong": [
+    "Kazuo Ishiguro",
+    "Paul Heyse",
+    "Herta Müller"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q1153825)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who was awarded the Nobel Prize in Literature in 2023?",
+   "correct": "Jon Fosse",
+   "wrong": [
+    "Annie Ernaux",
+    "Han Kang",
+    "Mario Vargas Llosa"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q443868)"
+  },
+  {
+   "category": "literatur",
+   "text": "Who was awarded the Nobel Prize in Literature in 2024?",
+   "correct": "Han Kang",
+   "wrong": [
+    "Olga Tokarczuk",
+    "Günter Grass",
+    "Mario Vargas Llosa"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q5646626)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of the German state of Schleswig-Holstein?",
+   "correct": "Kiel",
+   "wrong": [
+    "Munich",
+    "Erfurt",
+    "Stuttgart"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q1707)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of the German state of Mecklenburg-Vorpommern?",
+   "correct": "Schwerin",
+   "wrong": [
+    "Potsdam",
+    "Hanover",
+    "Erfurt"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q1709)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of the German state of Lower Saxony?",
+   "correct": "Hanover",
+   "wrong": [
+    "Saarbrücken",
+    "Potsdam",
+    "Kiel"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q1715)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of the German state of North Rhine-Westphalia?",
+   "correct": "Düsseldorf",
+   "wrong": [
+    "Magdeburg",
+    "Potsdam",
+    "Mainz"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q1718)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of the German state of Hesse?",
+   "correct": "Wiesbaden",
+   "wrong": [
+    "Magdeburg",
+    "Erfurt",
+    "Munich"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q1721)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of the German state of Rhineland-Palatinate?",
+   "correct": "Mainz",
+   "wrong": [
+    "Wiesbaden",
+    "Schwerin",
+    "Magdeburg"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q1720)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of the German state of Saarland?",
+   "correct": "Saarbrücken",
+   "wrong": [
+    "Kiel",
+    "Bremen",
+    "Stuttgart"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q1724)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of the German state of Saxony?",
+   "correct": "Dresden",
+   "wrong": [
+    "Potsdam",
+    "Hanover",
+    "Munich"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q1731)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of the German state of Thuringia?",
+   "correct": "Erfurt",
+   "wrong": [
+    "Bremen",
+    "Munich",
+    "Saarbrücken"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q1729)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of the German state of Saxony-Anhalt?",
+   "correct": "Magdeburg",
+   "wrong": [
+    "Düsseldorf",
+    "Saarbrücken",
+    "Wiesbaden"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q1733)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of the German state of Brandenburg?",
+   "correct": "Potsdam",
+   "wrong": [
+    "Munich",
+    "Bremen",
+    "Hanover"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q1711)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of the German state of Bavaria?",
+   "correct": "Munich",
+   "wrong": [
+    "Schwerin",
+    "Düsseldorf",
+    "Saarbrücken"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q1726)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of the German state of Baden-Württemberg?",
+   "correct": "Stuttgart",
+   "wrong": [
+    "Hanover",
+    "Mainz",
+    "Düsseldorf"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q1022)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of the Austrian state of Carinthia?",
+   "correct": "Klagenfurt am Wörthersee",
+   "wrong": [
+    "Graz",
+    "Innsbruck",
+    "St. Pölten"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q41753)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of the Austrian state of Vorarlberg?",
+   "correct": "Bregenz",
+   "wrong": [
+    "Linz",
+    "Innsbruck",
+    "Eisenstadt"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q21882134)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of the Austrian state of Styria?",
+   "correct": "Graz",
+   "wrong": [
+    "Linz",
+    "Bregenz",
+    "Klagenfurt am Wörthersee"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q13298)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of the Austrian state of Upper Austria?",
+   "correct": "Linz",
+   "wrong": [
+    "Graz",
+    "Innsbruck",
+    "Salzburg"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q41329)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of the Austrian state of Lower Austria?",
+   "correct": "St. Pölten",
+   "wrong": [
+    "Innsbruck",
+    "Bregenz",
+    "Klagenfurt am Wörthersee"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q82500)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of the Austrian state of Tyrol?",
+   "correct": "Innsbruck",
+   "wrong": [
+    "Linz",
+    "Eisenstadt",
+    "Graz"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q1735)"
+  },
+  {
+   "category": "geografie",
+   "text": "What is the capital of the Austrian state of Burgenland?",
+   "correct": "Eisenstadt",
+   "wrong": [
+    "Salzburg",
+    "Bregenz",
+    "Graz"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q126321)"
+  },
+  {
+   "category": "geografie",
+   "text": "Which river does the city of Cologne lie on?",
+   "correct": "Rhine",
+   "wrong": [
+    "Neckar",
+    "Wupper",
+    "Warnow"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q584)"
+  },
+  {
+   "category": "geografie",
+   "text": "Which river does the city of Bremen lie on?",
+   "correct": "Weser",
+   "wrong": [
+    "Fulda",
+    "Aller",
+    "White Elster"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q1650)"
+  },
+  {
+   "category": "geografie",
+   "text": "Which river does the city of Essen lie on?",
+   "correct": "Ruhr",
+   "wrong": [
+    "Mur",
+    "Neckar",
+    "Lech"
+   ],
+   "difficulty": "easy",
+   "source": "Wikidata (Q1664)"
+  },
+  {
+   "category": "geografie",
+   "text": "Which river does the city of Graz lie on?",
+   "correct": "Mur",
+   "wrong": [
+    "Rhône",
+    "Havel",
+    "Neckar"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q204040)"
+  },
+  {
+   "category": "geografie",
+   "text": "Which river does the city of Wiesbaden lie on?",
+   "correct": "Rhine",
+   "wrong": [
+    "Salzach",
+    "Lech",
+    "Elbe"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q584)"
+  },
+  {
+   "category": "geografie",
+   "text": "Which river does the city of Linz lie on?",
+   "correct": "Danube",
+   "wrong": [
+    "Inn",
+    "Fulda",
+    "Aller"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q1653)"
+  },
+  {
+   "category": "geografie",
+   "text": "Which river does the city of Rostock lie on?",
+   "correct": "Warnow",
+   "wrong": [
+    "Spree",
+    "Aller",
+    "Havel"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q3280)"
+  },
+  {
+   "category": "geografie",
+   "text": "Which river does the city of Solingen lie on?",
+   "correct": "Wupper",
+   "wrong": [
+    "Moselle",
+    "Mur",
+    "Pleiße"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q639374)"
+  },
+  {
+   "category": "geografie",
+   "text": "Which river does the city of Heidelberg lie on?",
+   "correct": "Neckar",
+   "wrong": [
+    "Spree",
+    "Ruhr",
+    "Saar"
+   ],
+   "difficulty": "medium",
+   "source": "Wikidata (Q1673)"
+  },
+  {
+   "category": "geografie",
+   "text": "Which river does the city of Bern lie on?",
+   "correct": "Aare",
+   "wrong": [
+    "Lech",
+    "Mur",
+    "Main"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q1675)"
+  },
+  {
+   "category": "geografie",
+   "text": "Which river does the city of Würzburg lie on?",
+   "correct": "Main",
+   "wrong": [
+    "Limmat",
+    "Salzach",
+    "Aare"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q1670)"
+  },
+  {
+   "category": "geografie",
+   "text": "Which river does the city of Heilbronn lie on?",
+   "correct": "Neckar",
+   "wrong": [
+    "Danube",
+    "Aller",
+    "Leine"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q1673)"
+  },
+  {
+   "category": "geografie",
+   "text": "Which river does the city of Wolfsburg lie on?",
+   "correct": "Aller",
+   "wrong": [
+    "Lech",
+    "Leine",
+    "Rhine"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q1967803)"
+  },
+  {
+   "category": "geografie",
+   "text": "Which river does the city of Remscheid lie on?",
+   "correct": "Wupper",
+   "wrong": [
+    "Havel",
+    "Saale",
+    "Elbe"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q639374)"
+  },
+  {
+   "category": "geografie",
+   "text": "Which river does the city of Trier lie on?",
+   "correct": "Moselle",
+   "wrong": [
+    "Mur",
+    "Lech",
+    "Warnow"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q1667)"
+  },
+  {
+   "category": "geografie",
+   "text": "Which river does the city of Gütersloh lie on?",
+   "correct": "Ems",
+   "wrong": [
+    "Moselle",
+    "Elbe",
+    "Limmat"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q1648)"
+  },
+  {
+   "category": "geografie",
+   "text": "Which river does the city of Hanau lie on?",
+   "correct": "Main",
+   "wrong": [
+    "Isar",
+    "Rhône",
+    "Fulda"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q1670)"
+  },
+  {
+   "category": "geografie",
+   "text": "Which river does the city of Cottbus lie on?",
+   "correct": "Spree",
+   "wrong": [
+    "Wupper",
+    "Elbe",
+    "Ruhr"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q1684)"
+  },
+  {
+   "category": "geografie",
+   "text": "Which river does the city of Tübingen lie on?",
+   "correct": "Neckar",
+   "wrong": [
+    "Ems",
+    "Rhine",
+    "Pleiße"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q1673)"
+  },
+  {
+   "category": "geografie",
+   "text": "Which river does the city of Witten lie on?",
+   "correct": "Ruhr",
+   "wrong": [
+    "White Elster",
+    "Ems",
+    "Inn"
+   ],
+   "difficulty": "hard",
+   "source": "Wikidata (Q1664)"
+  }
+ ]
+}

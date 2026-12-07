@@ -1,0 +1,2229 @@
+{
+ "language": "de",
+ "source": "OpenQuiz-Projekt (eigene Fragen, Fakten anhand Wikipedia geprüft)",
+ "license": "CC BY-SA 4.0",
+ "questions": [
+  {
+   "category": "geografie",
+   "difficulty": "easy",
+   "text": "Welcher ist der höchste Berg Deutschlands?",
+   "correct": "Zugspitze",
+   "wrong": [
+    "Watzmann",
+    "Feldberg",
+    "Brocken"
+   ]
+  },
+  {
+   "category": "geografie",
+   "difficulty": "medium",
+   "text": "Welcher ist der größte See, der vollständig in Deutschland liegt?",
+   "correct": "Müritz",
+   "wrong": [
+    "Chiemsee",
+    "Bodensee",
+    "Starnberger See"
+   ]
+  },
+  {
+   "category": "geografie",
+   "difficulty": "medium",
+   "text": "Wie viele Nachbarstaaten hat Deutschland?",
+   "correct": "Neun",
+   "wrong": [
+    "Sieben",
+    "Acht",
+    "Zehn"
+   ]
+  },
+  {
+   "category": "geografie",
+   "difficulty": "medium",
+   "text": "Welcher Fluss bildet einen großen Teil der Grenze zwischen Deutschland und Polen?",
+   "correct": "Oder",
+   "wrong": [
+    "Elbe",
+    "Weichsel",
+    "Memel"
+   ]
+  },
+  {
+   "category": "geografie",
+   "difficulty": "medium",
+   "text": "Welche ist die größte Insel Deutschlands?",
+   "correct": "Rügen",
+   "wrong": [
+    "Usedom",
+    "Fehmarn",
+    "Sylt"
+   ]
+  },
+  {
+   "category": "geografie",
+   "difficulty": "medium",
+   "text": "In welchem Bundesland liegt die Insel Sylt?",
+   "correct": "Schleswig-Holstein",
+   "wrong": [
+    "Niedersachsen",
+    "Mecklenburg-Vorpommern",
+    "Hamburg"
+   ]
+  },
+  {
+   "category": "geografie",
+   "difficulty": "easy",
+   "text": "Welches Gebirge gilt üblicherweise als Grenze zwischen Europa und Asien?",
+   "correct": "Ural",
+   "wrong": [
+    "Kaukasus",
+    "Karpaten",
+    "Altai"
+   ]
+  },
+  {
+   "category": "geografie",
+   "difficulty": "medium",
+   "text": "In welchem Land liegt der Kilimandscharo?",
+   "correct": "Tansania",
+   "wrong": [
+    "Kenia",
+    "Uganda",
+    "Äthiopien"
+   ]
+  },
+  {
+   "category": "geografie",
+   "difficulty": "easy",
+   "text": "Welches ist das flächenmäßig größte Land der Erde?",
+   "correct": "Russland",
+   "wrong": [
+    "Kanada",
+    "China",
+    "USA"
+   ]
+  },
+  {
+   "category": "geografie",
+   "difficulty": "easy",
+   "text": "Welche Millionenstadt liegt sowohl in Europa als auch in Asien?",
+   "correct": "Istanbul",
+   "wrong": [
+    "Kairo",
+    "Moskau",
+    "Athen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "difficulty": "easy",
+   "text": "Welcher Fluss fließt durch Wien, Budapest und Belgrad?",
+   "correct": "Donau",
+   "wrong": [
+    "Rhein",
+    "Moldau",
+    "Save"
+   ]
+  },
+  {
+   "category": "geografie",
+   "difficulty": "hard",
+   "text": "Wie heißt die Meerenge zwischen der dänischen Insel Seeland und Schweden?",
+   "correct": "Öresund",
+   "wrong": [
+    "Skagerrak",
+    "Kattegat",
+    "Fehmarnbelt"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "difficulty": "easy",
+   "text": "In welchem Jahr wurde die Deutsche Einheit vollzogen?",
+   "correct": "1990",
+   "wrong": [
+    "1989",
+    "1991",
+    "1992"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "difficulty": "medium",
+   "text": "Welcher Bundeskanzler erhielt 1971 den Friedensnobelpreis?",
+   "correct": "Willy Brandt",
+   "wrong": [
+    "Helmut Schmidt",
+    "Konrad Adenauer",
+    "Helmut Kohl"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "difficulty": "easy",
+   "text": "Wer veröffentlichte 1517 die 95 Thesen gegen den Ablasshandel?",
+   "correct": "Martin Luther",
+   "wrong": [
+    "Johannes Calvin",
+    "Huldrych Zwingli",
+    "Philipp Melanchthon"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "difficulty": "medium",
+   "text": "Welcher Friedensschluss beendete 1648 den Dreißigjährigen Krieg?",
+   "correct": "Westfälischer Friede",
+   "wrong": [
+    "Frieden von Utrecht",
+    "Wiener Kongress",
+    "Augsburger Religionsfriede"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "difficulty": "medium",
+   "text": "In welchem Jahr wurde Karl der Große in Rom zum Kaiser gekrönt?",
+   "correct": "800",
+   "wrong": [
+    "768",
+    "814",
+    "962"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "difficulty": "medium",
+   "text": "Welcher germanische Anführer besiegte im Jahr 9 n. Chr. die Legionen des Varus?",
+   "correct": "Arminius",
+   "wrong": [
+    "Vercingetorix",
+    "Marbod",
+    "Alarich"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "difficulty": "easy",
+   "text": "In welchem Jahr begann der Zweite Weltkrieg?",
+   "correct": "1939",
+   "wrong": [
+    "1938",
+    "1940",
+    "1941"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "difficulty": "easy",
+   "text": "Wer war der erste Präsident der Vereinigten Staaten?",
+   "correct": "George Washington",
+   "wrong": [
+    "Thomas Jefferson",
+    "John Adams",
+    "Abraham Lincoln"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "difficulty": "easy",
+   "text": "In welchem Jahr stürmten Pariser Aufständische die Bastille?",
+   "correct": "1789",
+   "wrong": [
+    "1776",
+    "1799",
+    "1815"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "difficulty": "easy",
+   "text": "Welche Monarchin regierte das Vereinigte Königreich von 1952 bis 2022?",
+   "correct": "Elisabeth II.",
+   "wrong": [
+    "Victoria",
+    "Elisabeth I.",
+    "Anne"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "difficulty": "easy",
+   "text": "Welche Stadt wurde 1948/49 über eine Luftbrücke versorgt?",
+   "correct": "West-Berlin",
+   "wrong": [
+    "Wien",
+    "Hamburg",
+    "Bonn"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "difficulty": "medium",
+   "text": "In welchem Jahr wurde die Berliner Mauer errichtet?",
+   "correct": "1961",
+   "wrong": [
+    "1949",
+    "1953",
+    "1968"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "difficulty": "medium",
+   "text": "Wer war das einzige Staatsoberhaupt der Sowjetunion mit dem Titel „Präsident“?",
+   "correct": "Michail Gorbatschow",
+   "wrong": [
+    "Boris Jelzin",
+    "Leonid Breschnew",
+    "Juri Andropow"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "difficulty": "easy",
+   "text": "Welche physikalische Größe wird in Hertz gemessen?",
+   "correct": "Frequenz",
+   "wrong": [
+    "Kraft",
+    "Druck",
+    "Leistung"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "difficulty": "easy",
+   "text": "Wie heißt das elektrisch neutrale Teilchen im Atomkern?",
+   "correct": "Neutron",
+   "wrong": [
+    "Proton",
+    "Elektron",
+    "Positron"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "difficulty": "medium",
+   "text": "Welcher Chemiker veröffentlichte 1869 ein Periodensystem der Elemente, das noch unbekannte Elemente vorhersagte?",
+   "correct": "Dmitri Mendelejew",
+   "wrong": [
+    "Marie Curie",
+    "Niels Bohr",
+    "Antoine Lavoisier"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "difficulty": "easy",
+   "text": "Welcher ist der größte Planet des Sonnensystems?",
+   "correct": "Jupiter",
+   "wrong": [
+    "Saturn",
+    "Neptun",
+    "Uranus"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "difficulty": "easy",
+   "text": "Wer entdeckte 1928 das Penicillin?",
+   "correct": "Alexander Fleming",
+   "wrong": [
+    "Louis Pasteur",
+    "Robert Koch",
+    "Paul Ehrlich"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "difficulty": "easy",
+   "text": "Welcher deutsche Physiker entdeckte 1895 eine neue Art von Strahlung, die heute nach ihm benannt ist?",
+   "correct": "Wilhelm Conrad Röntgen",
+   "wrong": [
+    "Max Planck",
+    "Heinrich Hertz",
+    "Otto Hahn"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "difficulty": "easy",
+   "text": "Wie groß ist die Winkelsumme eines ebenen Dreiecks?",
+   "correct": "180 Grad",
+   "wrong": [
+    "90 Grad",
+    "270 Grad",
+    "360 Grad"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "difficulty": "easy",
+   "text": "In welcher Einheit wird die elektrische Stromstärke gemessen?",
+   "correct": "Ampere",
+   "wrong": [
+    "Ohm",
+    "Watt",
+    "Coulomb"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "difficulty": "medium",
+   "text": "Wie lange braucht das Sonnenlicht ungefähr bis zur Erde?",
+   "correct": "Etwa 8 Minuten",
+   "wrong": [
+    "Etwa 8 Sekunden",
+    "Etwa 1 Stunde",
+    "Etwa 1 Tag"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "difficulty": "medium",
+   "text": "Welcher berühmte Physiker wurde 1879 in Ulm geboren?",
+   "correct": "Albert Einstein",
+   "wrong": [
+    "Max Planck",
+    "Werner Heisenberg",
+    "Carl Friedrich Gauß"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "difficulty": "easy",
+   "text": "Wie lautet die Kreiszahl π, auf zwei Nachkommastellen gerundet?",
+   "correct": "3,14",
+   "wrong": [
+    "3,41",
+    "3,16",
+    "2,72"
+   ]
+  },
+  {
+   "category": "natur",
+   "difficulty": "easy",
+   "text": "Wie viele Magenabschnitte hat eine Kuh?",
+   "correct": "Vier",
+   "wrong": [
+    "Zwei",
+    "Drei",
+    "Sechs"
+   ]
+  },
+  {
+   "category": "natur",
+   "difficulty": "easy",
+   "text": "Welcher Vogel legt die größten Eier?",
+   "correct": "Strauß",
+   "wrong": [
+    "Emu",
+    "Kasuar",
+    "Albatros"
+   ]
+  },
+  {
+   "category": "natur",
+   "difficulty": "easy",
+   "text": "Wie nennt man die männlichen Honigbienen?",
+   "correct": "Drohnen",
+   "wrong": [
+    "Arbeiterinnen",
+    "Hummeln",
+    "Königinnen"
+   ]
+  },
+  {
+   "category": "natur",
+   "difficulty": "easy",
+   "text": "Wovon ernähren sich Große Pandas hauptsächlich?",
+   "correct": "Bambus",
+   "wrong": [
+    "Eukalyptus",
+    "Gras",
+    "Insekten"
+   ]
+  },
+  {
+   "category": "natur",
+   "difficulty": "medium",
+   "text": "Welcher heimische Nadelbaum wirft im Herbst seine Nadeln ab?",
+   "correct": "Lärche",
+   "wrong": [
+    "Fichte",
+    "Tanne",
+    "Kiefer"
+   ]
+  },
+  {
+   "category": "natur",
+   "difficulty": "easy",
+   "text": "Zu welcher Tierklasse gehören Wale?",
+   "correct": "Säugetiere",
+   "wrong": [
+    "Fische",
+    "Amphibien",
+    "Reptilien"
+   ]
+  },
+  {
+   "category": "natur",
+   "difficulty": "easy",
+   "text": "Wie viele Beine haben Insekten?",
+   "correct": "Sechs",
+   "wrong": [
+    "Acht",
+    "Vier",
+    "Zehn"
+   ]
+  },
+  {
+   "category": "natur",
+   "difficulty": "medium",
+   "text": "Wie nennt man ein junges Wildschwein?",
+   "correct": "Frischling",
+   "wrong": [
+    "Ferkel",
+    "Kitz",
+    "Welpe"
+   ]
+  },
+  {
+   "category": "natur",
+   "difficulty": "medium",
+   "text": "Welche Farbe hat das Blut von Kraken?",
+   "correct": "Blau",
+   "wrong": [
+    "Grün",
+    "Rot",
+    "Farblos"
+   ]
+  },
+  {
+   "category": "natur",
+   "difficulty": "easy",
+   "text": "Welches Säugetier ist für seine extrem langsamen Bewegungen bekannt?",
+   "correct": "Faultier",
+   "wrong": [
+    "Koala",
+    "Igel",
+    "Maulwurf"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Wie viele Spieler einer Handballmannschaft stehen gleichzeitig auf dem Feld (inklusive Torwart)?",
+   "correct": "Sieben",
+   "wrong": [
+    "Sechs",
+    "Acht",
+    "Elf"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "easy",
+   "text": "In welcher Sportart wird der Stanley Cup vergeben?",
+   "correct": "Eishockey",
+   "wrong": [
+    "Basketball",
+    "Baseball",
+    "American Football"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "easy",
+   "text": "Welcher deutsche Rennfahrer wurde siebenmal Formel-1-Weltmeister?",
+   "correct": "Michael Schumacher",
+   "wrong": [
+    "Sebastian Vettel",
+    "Nico Rosberg",
+    "Ralf Schumacher"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "Wie viele Grand-Slam-Titel im Einzel gewann Steffi Graf?",
+   "correct": "22",
+   "wrong": [
+    "18",
+    "20",
+    "24"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "easy",
+   "text": "Wie lang ist ein Schwimmbecken bei olympischen Wettkämpfen?",
+   "correct": "50 Meter",
+   "wrong": [
+    "25 Meter",
+    "100 Meter",
+    "33 Meter"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "In welcher Sportart bezeichnet „Albatros“ ein Ergebnis von drei Schlägen unter Par?",
+   "correct": "Golf",
+   "wrong": [
+    "Tennis",
+    "Cricket",
+    "Bowling"
+   ]
+  },
+  {
+   "category": "kunst",
+   "difficulty": "easy",
+   "text": "Welcher deutsche Maler der Romantik schuf „Der Wanderer über dem Nebelmeer“?",
+   "correct": "Caspar David Friedrich",
+   "wrong": [
+    "Albrecht Dürer",
+    "Franz Marc",
+    "Max Liebermann"
+   ]
+  },
+  {
+   "category": "kunst",
+   "difficulty": "easy",
+   "text": "Welcher Kunstrichtung wird Salvador Dalí zugeordnet?",
+   "correct": "Surrealismus",
+   "wrong": [
+    "Kubismus",
+    "Impressionismus",
+    "Expressionismus"
+   ]
+  },
+  {
+   "category": "kunst",
+   "difficulty": "easy",
+   "text": "Welche einflussreiche Kunstschule wurde 1919 in Weimar gegründet?",
+   "correct": "Bauhaus",
+   "wrong": [
+    "Deutscher Werkbund",
+    "Die Brücke",
+    "Der Blaue Reiter"
+   ]
+  },
+  {
+   "category": "kunst",
+   "difficulty": "medium",
+   "text": "Welches Künstlerpaar verhüllte 1995 den Berliner Reichstag?",
+   "correct": "Christo und Jeanne-Claude",
+   "wrong": [
+    "Gilbert & George",
+    "Joseph Beuys und Imi Knoebel",
+    "Marina Abramović und Ulay"
+   ]
+  },
+  {
+   "category": "kunst",
+   "difficulty": "medium",
+   "text": "Wer begründete gemeinsam mit Georges Braque den Kubismus?",
+   "correct": "Pablo Picasso",
+   "wrong": [
+    "Henri Matisse",
+    "Paul Cézanne",
+    "Marc Chagall"
+   ]
+  },
+  {
+   "category": "kunst",
+   "difficulty": "medium",
+   "text": "Wie heißt die Technik, bei der auf frischen, noch feuchten Putz gemalt wird?",
+   "correct": "Fresko",
+   "wrong": [
+    "Aquarell",
+    "Gouache",
+    "Collage"
+   ]
+  },
+  {
+   "category": "musik",
+   "difficulty": "easy",
+   "text": "Aus wie vielen Linien besteht ein Notensystem?",
+   "correct": "Fünf",
+   "wrong": [
+    "Vier",
+    "Sechs",
+    "Sieben"
+   ]
+  },
+  {
+   "category": "musik",
+   "difficulty": "medium",
+   "text": "Welcher Komponist wurde 1685 in Eisenach geboren?",
+   "correct": "Johann Sebastian Bach",
+   "wrong": [
+    "Georg Friedrich Händel",
+    "Joseph Haydn",
+    "Georg Philipp Telemann"
+   ]
+  },
+  {
+   "category": "musik",
+   "difficulty": "medium",
+   "text": "Welche Düsseldorfer Band veröffentlichte 1977 das Album „Trans Europa Express“?",
+   "correct": "Kraftwerk",
+   "wrong": [
+    "Tangerine Dream",
+    "Can",
+    "Scorpions"
+   ]
+  },
+  {
+   "category": "musik",
+   "difficulty": "easy",
+   "text": "Wer komponierte „Eine kleine Nachtmusik“?",
+   "correct": "Wolfgang Amadeus Mozart",
+   "wrong": [
+    "Joseph Haydn",
+    "Ludwig van Beethoven",
+    "Franz Schubert"
+   ]
+  },
+  {
+   "category": "musik",
+   "difficulty": "easy",
+   "text": "Welches Instrument machte Jimi Hendrix berühmt?",
+   "correct": "E-Gitarre",
+   "wrong": [
+    "Schlagzeug",
+    "Bass",
+    "Saxophon"
+   ]
+  },
+  {
+   "category": "musik",
+   "difficulty": "medium",
+   "text": "Mit welchem Lied gewann Lena 2010 den Eurovision Song Contest?",
+   "correct": "Satellite",
+   "wrong": [
+    "Euphoria",
+    "Ein bißchen Frieden",
+    "Taken by a Stranger"
+   ]
+  },
+  {
+   "category": "musik",
+   "difficulty": "medium",
+   "text": "Mit welchem Lied gewann Nicole 1982 als erste deutsche Teilnehmerin den Eurovision Song Contest?",
+   "correct": "Ein bißchen Frieden",
+   "wrong": [
+    "Satellite",
+    "Dschinghis Khan",
+    "Theater"
+   ]
+  },
+  {
+   "category": "film",
+   "difficulty": "medium",
+   "text": "Welcher deutsche Film gewann 2007 den Oscar als bester fremdsprachiger Film?",
+   "correct": "Das Leben der Anderen",
+   "wrong": [
+    "Good Bye, Lenin!",
+    "Der Untergang",
+    "Lola rennt"
+   ]
+  },
+  {
+   "category": "film",
+   "difficulty": "easy",
+   "text": "Wie heißt die ARD-Krimireihe, die seit 1970 ausgestrahlt wird?",
+   "correct": "Tatort",
+   "wrong": [
+    "Polizeiruf 110",
+    "Derrick",
+    "Der Alte"
+   ]
+  },
+  {
+   "category": "film",
+   "difficulty": "medium",
+   "text": "Welcher deutsche Film gewann 2023 den Oscar als bester internationaler Film?",
+   "correct": "Im Westen nichts Neues",
+   "wrong": [
+    "Das Lehrerzimmer",
+    "Toni Erdmann",
+    "Systemsprenger"
+   ]
+  },
+  {
+   "category": "film",
+   "difficulty": "medium",
+   "text": "Wer führte Regie bei „Lola rennt“ (1998)?",
+   "correct": "Tom Tykwer",
+   "wrong": [
+    "Wolfgang Petersen",
+    "Fatih Akin",
+    "Wim Wenders"
+   ]
+  },
+  {
+   "category": "film",
+   "difficulty": "easy",
+   "text": "Wie heißt Wolfgang Petersens U-Boot-Film aus dem Jahr 1981?",
+   "correct": "Das Boot",
+   "wrong": [
+    "Die Brücke",
+    "Stalingrad",
+    "Der Untergang"
+   ]
+  },
+  {
+   "category": "film",
+   "difficulty": "easy",
+   "text": "Welche Farbe hat der kleine Elefant in der „Sendung mit der Maus“?",
+   "correct": "Blau",
+   "wrong": [
+    "Grau",
+    "Rosa",
+    "Grün"
+   ]
+  },
+  {
+   "category": "literatur",
+   "difficulty": "easy",
+   "text": "Wer schrieb „Die unendliche Geschichte“?",
+   "correct": "Michael Ende",
+   "wrong": [
+    "Cornelia Funke",
+    "Otfried Preußler",
+    "Erich Kästner"
+   ]
+  },
+  {
+   "category": "literatur",
+   "difficulty": "easy",
+   "text": "Wer schrieb „Emil und die Detektive“?",
+   "correct": "Erich Kästner",
+   "wrong": [
+    "Michael Ende",
+    "James Krüss",
+    "Otfried Preußler"
+   ]
+  },
+  {
+   "category": "literatur",
+   "difficulty": "medium",
+   "text": "In welcher Stadt spielt Thomas Manns Roman „Buddenbrooks“?",
+   "correct": "Lübeck",
+   "wrong": [
+    "Hamburg",
+    "Bremen",
+    "München"
+   ]
+  },
+  {
+   "category": "literatur",
+   "difficulty": "easy",
+   "text": "Wer schrieb die Ballade „Erlkönig“?",
+   "correct": "Johann Wolfgang von Goethe",
+   "wrong": [
+    "Friedrich Schiller",
+    "Heinrich Heine",
+    "Joseph von Eichendorff"
+   ]
+  },
+  {
+   "category": "literatur",
+   "difficulty": "medium",
+   "text": "Wer schrieb den Roman „Der Vorleser“?",
+   "correct": "Bernhard Schlink",
+   "wrong": [
+    "Patrick Süskind",
+    "Daniel Kehlmann",
+    "Uwe Timm"
+   ]
+  },
+  {
+   "category": "literatur",
+   "difficulty": "easy",
+   "text": "Wer schrieb den Roman „Das Parfum“?",
+   "correct": "Patrick Süskind",
+   "wrong": [
+    "Bernhard Schlink",
+    "Daniel Kehlmann",
+    "Günter Grass"
+   ]
+  },
+  {
+   "category": "literatur",
+   "difficulty": "easy",
+   "text": "Wie heißt der Räuber in Otfried Preußlers bekanntem Kinderbuch?",
+   "correct": "Hotzenplotz",
+   "wrong": [
+    "Rumpelstilzchen",
+    "Rinaldo Rinaldini",
+    "Karl Moor"
+   ]
+  },
+  {
+   "category": "literatur",
+   "difficulty": "medium",
+   "text": "Welches Werk enthält den Monolog „Habe nun, ach! Philosophie, Juristerei und Medizin …“?",
+   "correct": "Faust",
+   "wrong": [
+    "Die Räuber",
+    "Nathan der Weise",
+    "Woyzeck"
+   ]
+  },
+  {
+   "category": "literatur",
+   "difficulty": "easy",
+   "text": "Wer schrieb und zeichnete „Max und Moritz“?",
+   "correct": "Wilhelm Busch",
+   "wrong": [
+    "Heinrich Hoffmann",
+    "Erich Kästner",
+    "Heinrich Zille"
+   ]
+  },
+  {
+   "category": "literatur",
+   "difficulty": "medium",
+   "text": "Welcher Dichter schrieb „Die Lore-Ley“ („Ich weiß nicht, was soll es bedeuten …“)?",
+   "correct": "Heinrich Heine",
+   "wrong": [
+    "Johann Wolfgang von Goethe",
+    "Joseph von Eichendorff",
+    "Friedrich Hölderlin"
+   ]
+  },
+  {
+   "category": "essen",
+   "difficulty": "medium",
+   "text": "Welche Stadt ist besonders für ihre Lebkuchen bekannt?",
+   "correct": "Nürnberg",
+   "wrong": [
+    "Köln",
+    "Dresden",
+    "Lübeck"
+   ]
+  },
+  {
+   "category": "essen",
+   "difficulty": "easy",
+   "text": "Welche Hansestadt ist für ihr Marzipan berühmt?",
+   "correct": "Lübeck",
+   "wrong": [
+    "Bremen",
+    "Rostock",
+    "Kiel"
+   ]
+  },
+  {
+   "category": "essen",
+   "difficulty": "easy",
+   "text": "Aus welchem Land stammt der Käse Gouda?",
+   "correct": "Niederlande",
+   "wrong": [
+    "Belgien",
+    "Schweiz",
+    "Frankreich"
+   ]
+  },
+  {
+   "category": "essen",
+   "difficulty": "easy",
+   "text": "Aus welchem Gemüse wird Sauerkraut hergestellt?",
+   "correct": "Weißkohl",
+   "wrong": [
+    "Rotkohl",
+    "Wirsing",
+    "Spinat"
+   ]
+  },
+  {
+   "category": "essen",
+   "difficulty": "medium",
+   "text": "Aus welchem Teil der Pflanze wird Zimt gewonnen?",
+   "correct": "Rinde",
+   "wrong": [
+    "Blüte",
+    "Wurzel",
+    "Samen"
+   ]
+  },
+  {
+   "category": "essen",
+   "difficulty": "easy",
+   "text": "Welches Weihnachtsgebäck ist besonders eng mit Dresden verbunden?",
+   "correct": "Stollen",
+   "wrong": [
+    "Panettone",
+    "Spekulatius",
+    "Baumkuchen"
+   ]
+  },
+  {
+   "category": "essen",
+   "difficulty": "medium",
+   "text": "Welches alkoholische Getränk wird durch Vergären von Honig hergestellt?",
+   "correct": "Met",
+   "wrong": [
+    "Most",
+    "Cidre",
+    "Kwass"
+   ]
+  },
+  {
+   "category": "essen",
+   "difficulty": "easy",
+   "text": "Aus welchem Land stammt das Gericht Gulasch ursprünglich?",
+   "correct": "Ungarn",
+   "wrong": [
+    "Österreich",
+    "Tschechien",
+    "Polen"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "medium",
+   "text": "Wer baute 1941 mit der Z3 den ersten funktionsfähigen programmgesteuerten Digitalrechner?",
+   "correct": "Konrad Zuse",
+   "wrong": [
+    "Alan Turing",
+    "John von Neumann",
+    "Charles Babbage"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "easy",
+   "text": "Wofür steht die Abkürzung „PDF“?",
+   "correct": "Portable Document Format",
+   "wrong": [
+    "Printable Data File",
+    "Public Document Format",
+    "Personal Digital File"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "medium",
+   "text": "Welche deutsche Forschungsorganisation entwickelte das MP3-Format maßgeblich?",
+   "correct": "Fraunhofer-Gesellschaft",
+   "wrong": [
+    "Max-Planck-Gesellschaft",
+    "Siemens",
+    "Deutsche Telekom"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "medium",
+   "text": "Wer meldete 1886 den ersten Motorwagen mit Verbrennungsmotor zum Patent an?",
+   "correct": "Carl Benz",
+   "wrong": [
+    "Gottlieb Daimler",
+    "Rudolf Diesel",
+    "Ferdinand Porsche"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "easy",
+   "text": "Wofür steht die Abkürzung „HTTP“?",
+   "correct": "Hypertext Transfer Protocol",
+   "wrong": [
+    "High Transfer Text Protocol",
+    "Hyperlink Text Transmission Process",
+    "Host Transfer Type Protocol"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "medium",
+   "text": "Wie viele Bit hat eine IPv4-Adresse?",
+   "correct": "32",
+   "wrong": [
+    "16",
+    "64",
+    "128"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "easy",
+   "text": "Wie nennt man Schadsoftware, die Daten verschlüsselt und Lösegeld fordert?",
+   "correct": "Ransomware",
+   "wrong": [
+    "Spyware",
+    "Adware",
+    "Rootkit"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "easy",
+   "text": "Wer veröffentlichte 1991 die erste Version des Linux-Kernels?",
+   "correct": "Linus Torvalds",
+   "wrong": [
+    "Richard Stallman",
+    "Dennis Ritchie",
+    "Ken Thompson"
+   ]
+  },
+  {
+   "category": "politik",
+   "difficulty": "medium",
+   "text": "Welches Organ wählt in Deutschland die Bundeskanzlerin bzw. den Bundeskanzler?",
+   "correct": "Bundestag",
+   "wrong": [
+    "Bundesrat",
+    "Bundesversammlung",
+    "Bundesregierung"
+   ]
+  },
+  {
+   "category": "politik",
+   "difficulty": "easy",
+   "text": "Wie viele Stimmen hat jede Wählerin und jeder Wähler bei der Bundestagswahl?",
+   "correct": "Zwei",
+   "wrong": [
+    "Eine",
+    "Drei",
+    "Vier"
+   ]
+  },
+  {
+   "category": "politik",
+   "difficulty": "easy",
+   "text": "Wie hoch ist die Sperrklausel für Parteien bei der Bundestagswahl?",
+   "correct": "5 Prozent",
+   "wrong": [
+    "3 Prozent",
+    "4 Prozent",
+    "10 Prozent"
+   ]
+  },
+  {
+   "category": "politik",
+   "difficulty": "medium",
+   "text": "Wie heißen die Verträge von 1957, mit denen die Europäische Wirtschaftsgemeinschaft gegründet wurde?",
+   "correct": "Römische Verträge",
+   "wrong": [
+    "Vertrag von Maastricht",
+    "Vertrag von Lissabon",
+    "Élysée-Vertrag"
+   ]
+  },
+  {
+   "category": "politik",
+   "difficulty": "medium",
+   "text": "Welcher Vertrag von 1963 besiegelte die deutsch-französische Freundschaft?",
+   "correct": "Élysée-Vertrag",
+   "wrong": [
+    "Moskauer Vertrag",
+    "Römische Verträge",
+    "Vertrag von Nizza"
+   ]
+  },
+  {
+   "category": "politik",
+   "difficulty": "medium",
+   "text": "In welcher Stadt hat das Europäische Parlament seinen offiziellen Sitz?",
+   "correct": "Straßburg",
+   "wrong": [
+    "Brüssel",
+    "Luxemburg",
+    "Frankfurt am Main"
+   ]
+  },
+  {
+   "category": "politik",
+   "difficulty": "easy",
+   "text": "In welcher Stadt hat die Europäische Zentralbank ihren Sitz?",
+   "correct": "Frankfurt am Main",
+   "wrong": [
+    "Brüssel",
+    "Luxemburg",
+    "Paris"
+   ]
+  },
+  {
+   "category": "politik",
+   "difficulty": "medium",
+   "text": "Wie viele ständige Mitglieder hat der UN-Sicherheitsrat?",
+   "correct": "Fünf",
+   "wrong": [
+    "Drei",
+    "Sieben",
+    "Zehn"
+   ]
+  },
+  {
+   "category": "politik",
+   "difficulty": "easy",
+   "text": "Welcher Artikel des Grundgesetzes beginnt mit „Die Würde des Menschen ist unantastbar“?",
+   "correct": "Artikel 1",
+   "wrong": [
+    "Artikel 3",
+    "Artikel 5",
+    "Artikel 20"
+   ]
+  },
+  {
+   "category": "politik",
+   "difficulty": "medium",
+   "text": "Ab welchem Alter darf man in Deutschland an der Bundestagswahl teilnehmen?",
+   "correct": "18 Jahre",
+   "wrong": [
+    "16 Jahre",
+    "17 Jahre",
+    "21 Jahre"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "In welcher Stadt fanden die Olympischen Sommerspiele 1900 statt?",
+   "correct": "Paris",
+   "wrong": [
+    "Rio de Janeiro",
+    "Stockholm",
+    "Tokio"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "In welcher Stadt fanden die Olympischen Sommerspiele 1908 statt?",
+   "correct": "London",
+   "wrong": [
+    "Amsterdam",
+    "Paris",
+    "Seoul"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "In welcher Stadt fanden die Olympischen Sommerspiele 1912 statt?",
+   "correct": "Stockholm",
+   "wrong": [
+    "Melbourne",
+    "Montreal",
+    "Helsinki"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "In welcher Stadt fanden die Olympischen Sommerspiele 1920 statt?",
+   "correct": "Antwerpen",
+   "wrong": [
+    "Peking",
+    "London",
+    "Los Angeles"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "In welcher Stadt fanden die Olympischen Sommerspiele 1928 statt?",
+   "correct": "Amsterdam",
+   "wrong": [
+    "Helsinki",
+    "Berlin",
+    "Paris"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "In welcher Stadt fanden die Olympischen Sommerspiele 1932 statt?",
+   "correct": "Los Angeles",
+   "wrong": [
+    "Paris",
+    "Berlin",
+    "Tokio"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "easy",
+   "text": "In welcher Stadt fanden die Olympischen Sommerspiele 1936 statt?",
+   "correct": "Berlin",
+   "wrong": [
+    "Amsterdam",
+    "Athen",
+    "Montreal"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "In welcher Stadt fanden die Olympischen Sommerspiele 1952 statt?",
+   "correct": "Helsinki",
+   "wrong": [
+    "Sydney",
+    "Athen",
+    "Paris"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "In welcher Stadt fanden die Olympischen Sommerspiele 1956 statt?",
+   "correct": "Melbourne",
+   "wrong": [
+    "Paris",
+    "Sydney",
+    "Athen"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "In welcher Stadt fanden die Olympischen Sommerspiele 1960 statt?",
+   "correct": "Rom",
+   "wrong": [
+    "Berlin",
+    "London",
+    "Paris"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "In welcher Stadt fanden die Olympischen Sommerspiele 1964 statt?",
+   "correct": "Tokio",
+   "wrong": [
+    "Helsinki",
+    "London",
+    "Moskau"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "In welcher Stadt fanden die Olympischen Sommerspiele 1968 statt?",
+   "correct": "Mexiko-Stadt",
+   "wrong": [
+    "Melbourne",
+    "London",
+    "Berlin"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "easy",
+   "text": "In welcher Stadt fanden die Olympischen Sommerspiele 1972 statt?",
+   "correct": "München",
+   "wrong": [
+    "Melbourne",
+    "Mexiko-Stadt",
+    "Atlanta"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "In welcher Stadt fanden die Olympischen Sommerspiele 1976 statt?",
+   "correct": "Montreal",
+   "wrong": [
+    "Seoul",
+    "Moskau",
+    "Los Angeles"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "In welcher Stadt fanden die Olympischen Sommerspiele 1980 statt?",
+   "correct": "Moskau",
+   "wrong": [
+    "Sydney",
+    "Montreal",
+    "Peking"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "In welcher Stadt fanden die Olympischen Sommerspiele 1988 statt?",
+   "correct": "Seoul",
+   "wrong": [
+    "Moskau",
+    "Melbourne",
+    "London"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "In welcher Stadt fanden die Olympischen Sommerspiele 1992 statt?",
+   "correct": "Barcelona",
+   "wrong": [
+    "Montreal",
+    "Stockholm",
+    "London"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "In welcher Stadt fanden die Olympischen Sommerspiele 1996 statt?",
+   "correct": "Atlanta",
+   "wrong": [
+    "Rom",
+    "Seoul",
+    "Peking"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "easy",
+   "text": "In welcher Stadt fanden die Olympischen Sommerspiele 2000 statt?",
+   "correct": "Sydney",
+   "wrong": [
+    "Amsterdam",
+    "Athen",
+    "Tokio"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "In welcher Stadt fanden die Olympischen Sommerspiele 2004 statt?",
+   "correct": "Athen",
+   "wrong": [
+    "Montreal",
+    "Moskau",
+    "Rio de Janeiro"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "easy",
+   "text": "In welcher Stadt fanden die Olympischen Sommerspiele 2008 statt?",
+   "correct": "Peking",
+   "wrong": [
+    "Montreal",
+    "Mexiko-Stadt",
+    "Rom"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "easy",
+   "text": "In welcher Stadt fanden die Olympischen Sommerspiele 2016 statt?",
+   "correct": "Rio de Janeiro",
+   "wrong": [
+    "Stockholm",
+    "Rom",
+    "Antwerpen"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "easy",
+   "text": "In welcher Stadt fanden die Olympischen Sommerspiele 2024 statt?",
+   "correct": "Paris",
+   "wrong": [
+    "Seoul",
+    "Amsterdam",
+    "Rio de Janeiro"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "In welcher Stadt fanden die Olympischen Winterspiele 1924 statt?",
+   "correct": "Chamonix",
+   "wrong": [
+    "Innsbruck",
+    "Cortina d'Ampezzo",
+    "Sarajevo"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "In welcher Stadt fanden die Olympischen Winterspiele 1928 statt?",
+   "correct": "St. Moritz",
+   "wrong": [
+    "Peking",
+    "Nagano",
+    "Sotschi"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "easy",
+   "text": "In welcher Stadt fanden die Olympischen Winterspiele 1936 statt?",
+   "correct": "Garmisch-Partenkirchen",
+   "wrong": [
+    "Innsbruck",
+    "Calgary",
+    "St. Moritz"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "In welcher Stadt fanden die Olympischen Winterspiele 1952 statt?",
+   "correct": "Oslo",
+   "wrong": [
+    "Innsbruck",
+    "Cortina d'Ampezzo",
+    "Garmisch-Partenkirchen"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "In welcher Stadt fanden die Olympischen Winterspiele 1956 statt?",
+   "correct": "Cortina d'Ampezzo",
+   "wrong": [
+    "Grenoble",
+    "Albertville",
+    "Sapporo"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "In welcher Stadt fanden die Olympischen Winterspiele 1964 statt?",
+   "correct": "Innsbruck",
+   "wrong": [
+    "Calgary",
+    "Salt Lake City",
+    "Sarajevo"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "In welcher Stadt fanden die Olympischen Winterspiele 1968 statt?",
+   "correct": "Grenoble",
+   "wrong": [
+    "Garmisch-Partenkirchen",
+    "Nagano",
+    "Calgary"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "easy",
+   "text": "In welcher Stadt fanden die Olympischen Winterspiele 1972 statt?",
+   "correct": "Sapporo",
+   "wrong": [
+    "Lake Placid",
+    "Calgary",
+    "Sotschi"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "In welcher Stadt fanden die Olympischen Winterspiele 1980 statt?",
+   "correct": "Lake Placid",
+   "wrong": [
+    "Albertville",
+    "Vancouver",
+    "Sotschi"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "In welcher Stadt fanden die Olympischen Winterspiele 1984 statt?",
+   "correct": "Sarajevo",
+   "wrong": [
+    "Lillehammer",
+    "Oslo",
+    "Sotschi"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "In welcher Stadt fanden die Olympischen Winterspiele 1988 statt?",
+   "correct": "Calgary",
+   "wrong": [
+    "Oslo",
+    "Grenoble",
+    "Lillehammer"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "In welcher Stadt fanden die Olympischen Winterspiele 1992 statt?",
+   "correct": "Albertville",
+   "wrong": [
+    "Peking",
+    "Innsbruck",
+    "Nagano"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "In welcher Stadt fanden die Olympischen Winterspiele 1994 statt?",
+   "correct": "Lillehammer",
+   "wrong": [
+    "Salt Lake City",
+    "Sapporo",
+    "Grenoble"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "In welcher Stadt fanden die Olympischen Winterspiele 1998 statt?",
+   "correct": "Nagano",
+   "wrong": [
+    "Sapporo",
+    "Turin",
+    "Sarajevo"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "In welcher Stadt fanden die Olympischen Winterspiele 2002 statt?",
+   "correct": "Salt Lake City",
+   "wrong": [
+    "Calgary",
+    "St. Moritz",
+    "Vancouver"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "easy",
+   "text": "In welcher Stadt fanden die Olympischen Winterspiele 2006 statt?",
+   "correct": "Turin",
+   "wrong": [
+    "Cortina d'Ampezzo",
+    "St. Moritz",
+    "Oslo"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "In welcher Stadt fanden die Olympischen Winterspiele 2010 statt?",
+   "correct": "Vancouver",
+   "wrong": [
+    "Pyeongchang",
+    "Albertville",
+    "Peking"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "In welcher Stadt fanden die Olympischen Winterspiele 2014 statt?",
+   "correct": "Sotschi",
+   "wrong": [
+    "Oslo",
+    "Lillehammer",
+    "Grenoble"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "easy",
+   "text": "In welcher Stadt fanden die Olympischen Winterspiele 2018 statt?",
+   "correct": "Pyeongchang",
+   "wrong": [
+    "Lillehammer",
+    "St. Moritz",
+    "Garmisch-Partenkirchen"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "easy",
+   "text": "In welcher Stadt fanden die Olympischen Winterspiele 2022 statt?",
+   "correct": "Peking",
+   "wrong": [
+    "Sotschi",
+    "Chamonix",
+    "Cortina d'Ampezzo"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "Welche Nationalmannschaft gewann die Fußball-Weltmeisterschaft der Männer 1930?",
+   "correct": "Uruguay",
+   "wrong": [
+    "Argentinien",
+    "Italien",
+    "Niederlande"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "Welche Nationalmannschaft gewann die Fußball-Weltmeisterschaft der Männer 1934?",
+   "correct": "Italien",
+   "wrong": [
+    "Argentinien",
+    "Niederlande",
+    "England"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "Welche Nationalmannschaft gewann die Fußball-Weltmeisterschaft der Männer 1938?",
+   "correct": "Italien",
+   "wrong": [
+    "Spanien",
+    "Brasilien",
+    "Argentinien"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "In welchem Land fand die Fußball-Weltmeisterschaft der Männer 1938 statt?",
+   "correct": "Frankreich",
+   "wrong": [
+    "Schweiz",
+    "USA",
+    "Spanien"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "Welche Nationalmannschaft gewann die Fußball-Weltmeisterschaft der Männer 1950?",
+   "correct": "Uruguay",
+   "wrong": [
+    "Argentinien",
+    "Italien",
+    "Frankreich"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "In welchem Land fand die Fußball-Weltmeisterschaft der Männer 1950 statt?",
+   "correct": "Brasilien",
+   "wrong": [
+    "Spanien",
+    "USA",
+    "England"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "Welche Nationalmannschaft gewann die Fußball-Weltmeisterschaft der Männer 1954?",
+   "correct": "BR Deutschland",
+   "wrong": [
+    "Brasilien",
+    "Spanien",
+    "Italien"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "In welchem Land fand die Fußball-Weltmeisterschaft der Männer 1954 statt?",
+   "correct": "Schweiz",
+   "wrong": [
+    "Mexiko",
+    "Chile",
+    "Argentinien"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "Welche Nationalmannschaft gewann die Fußball-Weltmeisterschaft der Männer 1958?",
+   "correct": "Brasilien",
+   "wrong": [
+    "Argentinien",
+    "Italien",
+    "Niederlande"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "In welchem Land fand die Fußball-Weltmeisterschaft der Männer 1958 statt?",
+   "correct": "Schweden",
+   "wrong": [
+    "Spanien",
+    "Uruguay",
+    "Russland"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "Welche Nationalmannschaft gewann die Fußball-Weltmeisterschaft der Männer 1962?",
+   "correct": "Brasilien",
+   "wrong": [
+    "Kroatien",
+    "Argentinien",
+    "Uruguay"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "In welchem Land fand die Fußball-Weltmeisterschaft der Männer 1962 statt?",
+   "correct": "Chile",
+   "wrong": [
+    "Spanien",
+    "Brasilien",
+    "England"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "Welche Nationalmannschaft gewann die Fußball-Weltmeisterschaft der Männer 1966?",
+   "correct": "England",
+   "wrong": [
+    "Spanien",
+    "Argentinien",
+    "Brasilien"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "Welche Nationalmannschaft gewann die Fußball-Weltmeisterschaft der Männer 1970?",
+   "correct": "Brasilien",
+   "wrong": [
+    "Frankreich",
+    "Niederlande",
+    "Uruguay"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "hard",
+   "text": "In welchem Land fand die Fußball-Weltmeisterschaft der Männer 1970 statt?",
+   "correct": "Mexiko",
+   "wrong": [
+    "Katar",
+    "Südafrika",
+    "Frankreich"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Welche Nationalmannschaft gewann die Fußball-Weltmeisterschaft der Männer 1974?",
+   "correct": "BR Deutschland",
+   "wrong": [
+    "Frankreich",
+    "Kroatien",
+    "Uruguay"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Welche Nationalmannschaft gewann die Fußball-Weltmeisterschaft der Männer 1978?",
+   "correct": "Argentinien",
+   "wrong": [
+    "England",
+    "Deutschland",
+    "Kroatien"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Welche Nationalmannschaft gewann die Fußball-Weltmeisterschaft der Männer 1982?",
+   "correct": "Italien",
+   "wrong": [
+    "Deutschland",
+    "Kroatien",
+    "Brasilien"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "In welchem Land fand die Fußball-Weltmeisterschaft der Männer 1982 statt?",
+   "correct": "Spanien",
+   "wrong": [
+    "Chile",
+    "Uruguay",
+    "Russland"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Welche Nationalmannschaft gewann die Fußball-Weltmeisterschaft der Männer 1986?",
+   "correct": "Argentinien",
+   "wrong": [
+    "Deutschland",
+    "England",
+    "Spanien"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "In welchem Land fand die Fußball-Weltmeisterschaft der Männer 1986 statt?",
+   "correct": "Mexiko",
+   "wrong": [
+    "Russland",
+    "USA",
+    "Uruguay"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Welche Nationalmannschaft gewann die Fußball-Weltmeisterschaft der Männer 1990?",
+   "correct": "BR Deutschland",
+   "wrong": [
+    "Spanien",
+    "England",
+    "Brasilien"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "In welchem Land fand die Fußball-Weltmeisterschaft der Männer 1990 statt?",
+   "correct": "Italien",
+   "wrong": [
+    "Chile",
+    "Schweden",
+    "Spanien"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Welche Nationalmannschaft gewann die Fußball-Weltmeisterschaft der Männer 1994?",
+   "correct": "Brasilien",
+   "wrong": [
+    "England",
+    "Argentinien",
+    "Deutschland"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "In welchem Land fand die Fußball-Weltmeisterschaft der Männer 1994 statt?",
+   "correct": "USA",
+   "wrong": [
+    "Spanien",
+    "Uruguay",
+    "Schweden"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Welche Nationalmannschaft gewann die Fußball-Weltmeisterschaft der Männer 1998?",
+   "correct": "Frankreich",
+   "wrong": [
+    "Brasilien",
+    "England",
+    "Niederlande"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Welche Nationalmannschaft gewann die Fußball-Weltmeisterschaft der Männer 2002?",
+   "correct": "Brasilien",
+   "wrong": [
+    "Frankreich",
+    "Argentinien",
+    "Uruguay"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Welche Nationalmannschaft gewann die Fußball-Weltmeisterschaft der Männer 2006?",
+   "correct": "Italien",
+   "wrong": [
+    "England",
+    "Uruguay",
+    "Spanien"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "In welchem Land fand die Fußball-Weltmeisterschaft der Männer 2006 statt?",
+   "correct": "Deutschland",
+   "wrong": [
+    "Spanien",
+    "Frankreich",
+    "Schweden"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Welche Nationalmannschaft gewann die Fußball-Weltmeisterschaft der Männer 2010?",
+   "correct": "Spanien",
+   "wrong": [
+    "Deutschland",
+    "England",
+    "Argentinien"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "In welchem Land fand die Fußball-Weltmeisterschaft der Männer 2010 statt?",
+   "correct": "Südafrika",
+   "wrong": [
+    "Deutschland",
+    "USA",
+    "Uruguay"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Welche Nationalmannschaft gewann die Fußball-Weltmeisterschaft der Männer 2018?",
+   "correct": "Frankreich",
+   "wrong": [
+    "England",
+    "Argentinien",
+    "Brasilien"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "In welchem Land fand die Fußball-Weltmeisterschaft der Männer 2018 statt?",
+   "correct": "Russland",
+   "wrong": [
+    "Argentinien",
+    "Katar",
+    "Chile"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "Welche Nationalmannschaft gewann die Fußball-Weltmeisterschaft der Männer 2022?",
+   "correct": "Argentinien",
+   "wrong": [
+    "England",
+    "Kroatien",
+    "Italien"
+   ]
+  },
+  {
+   "category": "sport",
+   "difficulty": "medium",
+   "text": "In welchem Land fand die Fußball-Weltmeisterschaft der Männer 2022 statt?",
+   "correct": "Katar",
+   "wrong": [
+    "Deutschland",
+    "Schweiz",
+    "Spanien"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "easy",
+   "text": "Wer gründete 1975 zusammen mit Paul Allen das Unternehmen Microsoft?",
+   "correct": "Bill Gates",
+   "wrong": [
+    "Rudolf Dassler",
+    "Jeff Bezos",
+    "Ferdinand Porsche"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "easy",
+   "text": "Wer gründete das Unternehmen IKEA?",
+   "correct": "Ingvar Kamprad",
+   "wrong": [
+    "Jeff Bezos",
+    "Larry Page",
+    "Enzo Ferrari"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "medium",
+   "text": "Wer gründete den Sportartikelhersteller Adidas?",
+   "correct": "Adolf Dassler",
+   "wrong": [
+    "Jeff Bezos",
+    "Rudolf Dassler",
+    "Bill Gates"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "medium",
+   "text": "Wer gründete den Sportartikelhersteller Puma?",
+   "correct": "Rudolf Dassler",
+   "wrong": [
+    "Ingvar Kamprad",
+    "Elon Musk",
+    "Steve Jobs"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "medium",
+   "text": "Wer gründete das Unternehmen Netflix?",
+   "correct": "Reed Hastings",
+   "wrong": [
+    "Soichiro Honda",
+    "Steve Jobs",
+    "Hasso Plattner"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "easy",
+   "text": "Wer gründete das Unternehmen Amazon?",
+   "correct": "Jeff Bezos",
+   "wrong": [
+    "Elon Musk",
+    "Henry Ford",
+    "Robert Bosch"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "medium",
+   "text": "Wer gründete das Unternehmen SpaceX?",
+   "correct": "Elon Musk",
+   "wrong": [
+    "Linus Torvalds",
+    "Robert Bosch",
+    "Steve Jobs"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "medium",
+   "text": "Wer entwickelte die Programmiersprache C?",
+   "correct": "Dennis Ritchie",
+   "wrong": [
+    "Niklaus Wirth",
+    "Guido van Rossum",
+    "James Gosling"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "medium",
+   "text": "Wer entwickelte die Programmiersprache C++?",
+   "correct": "Bjarne Stroustrup",
+   "wrong": [
+    "Dennis Ritchie",
+    "Rasmus Lerdorf",
+    "Brendan Eich"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "medium",
+   "text": "Wer entwickelte die Programmiersprache Java?",
+   "correct": "James Gosling",
+   "wrong": [
+    "Rasmus Lerdorf",
+    "Brendan Eich",
+    "Niklaus Wirth"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "medium",
+   "text": "Wer entwickelte die Programmiersprache Python?",
+   "correct": "Guido van Rossum",
+   "wrong": [
+    "Yukihiro Matsumoto",
+    "James Gosling",
+    "Brendan Eich"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "medium",
+   "text": "Wer entwickelte die Programmiersprache JavaScript?",
+   "correct": "Brendan Eich",
+   "wrong": [
+    "James Gosling",
+    "Rasmus Lerdorf",
+    "Bjarne Stroustrup"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "hard",
+   "text": "Wer entwickelte die Programmiersprache Ruby?",
+   "correct": "Yukihiro Matsumoto",
+   "wrong": [
+    "Niklaus Wirth",
+    "Rasmus Lerdorf",
+    "Brendan Eich"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "hard",
+   "text": "Wer entwickelte die Programmiersprache PHP?",
+   "correct": "Rasmus Lerdorf",
+   "wrong": [
+    "Brendan Eich",
+    "James Gosling",
+    "Larry Wall"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "hard",
+   "text": "Wer entwickelte die Programmiersprache Pascal?",
+   "correct": "Niklaus Wirth",
+   "wrong": [
+    "Rasmus Lerdorf",
+    "James Gosling",
+    "Brendan Eich"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "hard",
+   "text": "Wer entwickelte die Programmiersprache Perl?",
+   "correct": "Larry Wall",
+   "wrong": [
+    "Yukihiro Matsumoto",
+    "Dennis Ritchie",
+    "James Gosling"
+   ]
+  },
+  {
+   "category": "technik",
+   "difficulty": "hard",
+   "text": "Wer entwickelte die Programmiersprache Lisp?",
+   "correct": "John McCarthy",
+   "wrong": [
+    "Guido van Rossum",
+    "Niklaus Wirth",
+    "Bjarne Stroustrup"
+   ]
+  }
+ ]
+}

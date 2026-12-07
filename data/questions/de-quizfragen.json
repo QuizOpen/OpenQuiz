@@ -1,0 +1,5899 @@
+{
+ "language": "de",
+ "source": "nicoruti/quizfragen (https://github.com/nicoruti/quizfragen), gesammelt aus Patrick-DE/OOT_WWM und PatrikLeg/WerWirdMillionaer",
+ "license": "unklar (keine Lizenzangabe in der Quelle)",
+ "questions": [
+  {
+   "category": "geografie",
+   "text": "Wie wird das windstille Zentrum eines Wirbelsturms genannt?",
+   "correct": "Auge",
+   "wrong": [
+    "Herz",
+    "Hirn",
+    "Körper"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Wie nennt man die starken Regenfälle, die zu bestimmten Jahreszeiten in Asien niedergehen?",
+   "correct": "Monsun",
+   "wrong": [
+    "Taikun",
+    "Orkan",
+    "Zyklon"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Was ist ein Mittelgebirge?",
+   "correct": "ein Gebirge von mittlerer Höhe",
+   "wrong": [
+    "die Mitte eines Gebirges",
+    "ein Gebirge in der Mitte eines Landes",
+    "ein Gebirge zwischen zwei Gebirgen"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Welche Küstenform gibt es nicht?",
+   "correct": "Geestküste",
+   "wrong": [
+    "Schärenküste",
+    "Boddenküste",
+    "Fördenküste"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher der folgenden Begriffe bezeichnet keinen Wind?",
+   "correct": "Tsunami",
+   "wrong": [
+    "Bora",
+    "Mistral",
+    "Schirokko"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Wie nennt man die Wolken, die sehr hoch am Himmel dünne weiße Streifen bilden und schlechtes Wetter ankündigen?",
+   "correct": "Federwolken",
+   "wrong": [
+    "Haufenwolken",
+    "Schäfchenwolken",
+    "Schichtwolken"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "In welcher Zeitzone liegt Saudi-Arabien?",
+   "correct": "MEZ + 2 Stunden",
+   "wrong": [
+    "MEZ + 3 Stunden",
+    "GMT + 1 Stunde",
+    "GMT + 4 Stunden"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Breite Flussmündungen mit vielen Flussarmen nennt man ...?",
+   "correct": "Delta",
+   "wrong": [
+    "Alpha",
+    "Beta",
+    "Gamma"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Wer war während des zweiten Weltkrieges US-Präsident?",
+   "correct": "Franklin D. Roosevelt",
+   "wrong": [
+    "Richard Nixon",
+    "John F. Kennedy",
+    "Ronald Reagan"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Wie hieß die deutsche Verteidigungslinie in Italien, an der im Zweiten Weltkrieg das Kloster Monte Cassino lag?",
+   "correct": "Gustavlinie",
+   "wrong": [
+    "Ferdinandlinie",
+    "Franzlinie",
+    "Gretellinie"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Welcher General verteidigte im Ersten Weltkrieg die Kolonie Deutsch-Ostafrika bis Kriegsende gegen britische, belgische und portugiesische Truppen?",
+   "correct": "Paul von Lettow-Vorbeck",
+   "wrong": [
+    "Lothar von Trotha",
+    "Freiherr von Schleinitz",
+    "Graf von Götzen"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "1994 kam es in Ruanda zu einem Völkermord. Zwischen welchen beiden Volksgruppen bestand die jahrzehntelange Feindschaft?",
+   "correct": "Hutu und Tutsi",
+   "wrong": [
+    "Zulu und Xhosa",
+    "Bemda und Nyanja",
+    "Kikuyu und Massai"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Welche deutsche Großstadt wurde im Zweiten Weltkrieg als erste von amerikanischen Truppen eingenommen?",
+   "correct": "Aachen",
+   "wrong": [
+    "Kaiserslautern",
+    "Mannheim",
+    "Koblenz"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Byzanz und Konstantinopel sind frühere Namen welcher Stadt?",
+   "correct": "Istanbul",
+   "wrong": [
+    "Bagdad",
+    "Damaskus",
+    "Athen"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Welche berühmte Person der Antike soll sich der Überlieferung nach von einer Schlange beißen gelassen haben, um Selbstmord zu begehen?",
+   "correct": "Kleopatra",
+   "wrong": [
+    "Cäsar",
+    "Marcus Antonius",
+    "Sophokles"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Auf welches Jahr datiert die Überlieferung die Gründung der Schweizer Eidgenossenschaft durch Uri, Schwyz und Unterwalden?",
+   "correct": "1291",
+   "wrong": [
+    "1266",
+    "1298",
+    "1307"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "sport",
+   "text": "Wie viele Punkte zählt der erste gewonnene Ballwechsel eines Spiels beim Tennis?",
+   "correct": "15",
+   "wrong": [
+    "1",
+    "5",
+    "10"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart kann man einen Satz mit 25:21 gewinnen?",
+   "correct": "Volleyball",
+   "wrong": [
+    "Tischtennis",
+    "Badminton",
+    "Prellball"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "sport",
+   "text": "Welche alte ostasiatische Kampfsportart perfektionierte Bruce Lee?",
+   "correct": "Kung Fu",
+   "wrong": [
+    "Makramee",
+    "Ikebana",
+    "Manga"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart muss das Tor laut Regeln 7,32 Meter breit sein?",
+   "correct": "Fußball",
+   "wrong": [
+    "Handball",
+    "Wasserball",
+    "Feldhockey"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "sport",
+   "text": "Was machen die Sportler beim Triathlon nicht?",
+   "correct": "reiten",
+   "wrong": [
+    "schwimmen",
+    "Rad fahren",
+    "laufen"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "sport",
+   "text": "Welche Sportart betrieb die Olympiasiegerin Hilde Gerg?",
+   "correct": "Skifahren",
+   "wrong": [
+    "Radsport",
+    "Schwimmen",
+    "Tennis"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "sport",
+   "text": "Wie lange dauert ein reguläres Handballspiel?",
+   "correct": "2 x 30 Minuten",
+   "wrong": [
+    "2 x 45 Minuten",
+    "2 x 20 Minuten",
+    "2 x 35 Minuten"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "sport",
+   "text": "Welcher deutsche Langstreckenläufer und Olympiasieger war 1999/2000 in einen Dopingskandal um eine Zahnpasta verwickelt?",
+   "correct": "Dieter Baumann",
+   "wrong": [
+    "Frank Busemann",
+    "Heinz Weiss",
+    "Lars Riedel"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welche Formel passt: Die Energie, die einem Körper innewohnt, entspricht seiner Masse, multipliziert mit dem Quadrat der Lichtgeschwindigkeit?",
+   "correct": "E = mc²",
+   "wrong": [
+    "E = mg²",
+    "A= A+B-B",
+    "E = mc³"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "In welchem Jahr wurde der Nobelpreis erstmals an einen Deutschen verliehen?",
+   "correct": "1901",
+   "wrong": [
+    "1908",
+    "1912",
+    "1883"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wo im menschlichen Körper liegt das Keilbein (Os sphenoidale)?",
+   "correct": "am Schädel",
+   "wrong": [
+    "am Oberschenkel",
+    "am Brustbein",
+    "an der Wirbelsäule"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Welches dieser Lebewesen ist das stammesgeschichtlich älteste?",
+   "correct": "Blaualge",
+   "wrong": [
+    "Rotalge",
+    "Grünalge",
+    "Kieselalge"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Woraus wird Lanolin gewonnen?",
+   "correct": "Wolle",
+   "wrong": [
+    "Walfett",
+    "Robbenöl",
+    "Katzendarm"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Warum ist die Banane krumm?",
+   "correct": "wegen des Geotropismus",
+   "wrong": [
+    "wegen der Anamorphose",
+    "wegen des Bioflorismus",
+    "wegen der Parazentese"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Nach wem wurde die erste ständig besetzte Antarktisstation der Bundesrepublik Deutschland benannt?",
+   "correct": "Georg von Neumayer",
+   "wrong": [
+    "Alexander von Humboldt",
+    "Johann Christian Senckenberg",
+    "Roald Amundsen"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Wie viele Zähne hat ein erwachsener Mensch normalerweise?",
+   "correct": "32",
+   "wrong": [
+    "26",
+    "30",
+    "36"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Was soll Cäsar gesagt haben, als er den Rubikon überquerte?",
+   "correct": "alea iacta est",
+   "wrong": [
+    "veni, vidi, vici",
+    "divide et empera",
+    "et tu, brute"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "technik",
+   "text": "Was ist nicht nur eine Programmiersprache, sondern auch eine Insel von Indonesien?",
+   "correct": "Java",
+   "wrong": [
+    "Python",
+    "Sumatra",
+    "Medan"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "film",
+   "text": "Wie viele Oscars gewann der Film Titanic?",
+   "correct": "11",
+   "wrong": [
+    "10",
+    "12",
+    "13"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Wer von diesen Personen wurde tatsächlich einmal für den Friedensnobelpreis nominiert?",
+   "correct": "Adolf Hitler",
+   "wrong": [
+    "Mao Tse-Dong",
+    "Osama bin Laden",
+    "Ludwig XIII"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Welche dieser Pflanzen existiert wirklich?",
+   "correct": "Goldregen",
+   "wrong": [
+    "Silbersonne",
+    "Bronzewolke",
+    "Platindürre"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wer begründete das heliozentrische Weltbild der Neuzeit?",
+   "correct": "Nikolaus Kopernikus",
+   "wrong": [
+    "Galileo Galilei",
+    "Leonardo da Vinci",
+    "Aristoteles"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher Berg gilt als zweithöchster Berg Deutschlands?",
+   "correct": "Hochwanner",
+   "wrong": [
+    "Brocken",
+    "Watzmann",
+    "Zugspitze"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Welche Farbe haben die Taxis in New York?",
+   "correct": "Gelb",
+   "wrong": [
+    "Beige",
+    "Grün",
+    "Orange"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Wie lang ist der Äquator in etwa?",
+   "correct": "40.000km",
+   "wrong": [
+    "50.000km",
+    "10.000km",
+    "70.000km"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "sport",
+   "text": "Aus wie vielen sichtbaren kleinen Würfeln besteht der klassische Zauberwürfel (3×3×3)?",
+   "correct": "26",
+   "wrong": [
+    "22",
+    "28",
+    "24"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "film",
+   "text": "Um welche Art von Fisch handelt es sich bei Nemo aus dem Film ‘Findet Nemo’?",
+   "correct": "Clownfisch",
+   "wrong": [
+    "Zirkusfisch",
+    "Orangenfisch",
+    "Dompteurfisch"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "film",
+   "text": "Welcher Agent steht im Zusammenhang mit der Lizenz zum Töten?",
+   "correct": "James Bond",
+   "wrong": [
+    "Jason Bourne",
+    "Ethan Hunt",
+    "Kingsmen"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie lange dauert es, bis die Erde einmal die Sonne umkreist hat?",
+   "correct": "365 Tage",
+   "wrong": [
+    "24Stunden",
+    "31 Tage",
+    "4 Jahre"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "politik",
+   "text": "Wie nennt sich die Währung in Russland?",
+   "correct": "Rubel",
+   "wrong": [
+    "Kronen",
+    "Zloty",
+    "Euro"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "film",
+   "text": "Wie heißt der erste vollständig computeranimierte Kinofilm?",
+   "correct": "Toy Story",
+   "wrong": [
+    "Shrek",
+    "Findet Nemo",
+    "Horton hört ein Hu"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Wessen Firma brachte die ersten Jeans auf den Markt?",
+   "correct": "Levi Strauss",
+   "wrong": [
+    "Tom Wrangler",
+    "Peter Diesel",
+    "Tim Mustang"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "musik",
+   "text": "Welche dieser Personen gehört nicht zum „Club 27“?",
+   "correct": "Avicii",
+   "wrong": [
+    "Amy Winehouse",
+    "Jimi Hendrix",
+    "Brian Jones"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Welches Tier wird in den USA häufiger als Haustier gehalten, als es weltweit in freier Wildbahn vorkommt?",
+   "correct": "Tiger",
+   "wrong": [
+    "Löwe",
+    "Grizzlybär",
+    "Nilpferd"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb die Komödie „Die Physiker“?",
+   "correct": "Friedrich Dürrenmatt",
+   "wrong": [
+    "Umberto Eco",
+    "Franz Kafka",
+    "Johann Wolfgang von Goethe"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "film",
+   "text": "„Ich gehe gern im Regen spazieren, damit niemand meine Tränen sieht“ – von wem stammt dieses Zitat?",
+   "correct": "Charlie Chaplin",
+   "wrong": [
+    "Amy Winehouse",
+    "Frank Sinatra",
+    "Albert Einstein"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie lange braucht der Saturn für einen Umlauf um die Sonne?",
+   "correct": "ca. 29 Jahre",
+   "wrong": [
+    "ca. 40 Jahre",
+    "ca. 10 Jahre",
+    "ca. 20 Jahre"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Wie wird das Wort richtig geschrieben?",
+   "correct": "Attrappe",
+   "wrong": [
+    "Atrappe",
+    "Attrape",
+    "Atrape"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "technik",
+   "text": "Auf welchem Kontinent wurde Elon Musk geboren?",
+   "correct": "Afrika",
+   "wrong": [
+    "Amerika",
+    "Europa",
+    "Asien"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "technik",
+   "text": "Wer erhielt 1810 das Patent auf die Blechdose zur Konservierung von Lebensmitteln?",
+   "correct": "Peter Durand",
+   "wrong": [
+    "Friedrich Koenig",
+    "Joseph von Fraunhofer",
+    "Humphry Davy"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Welches Blatt ist auf der Flagge Kanadas zu sehen?",
+   "correct": "Ahorn",
+   "wrong": [
+    "Buche",
+    "Eiche",
+    "Birke"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Welches Land hat als einziges keine rechteckige Nationalflagge?",
+   "correct": "Nepal",
+   "wrong": [
+    "Kasachstan",
+    "Bangladesh",
+    "Mongolei"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Welcher König ist auch als „Sonnenkönig“ bekannt?",
+   "correct": "Ludwig XIV.",
+   "wrong": [
+    "Karl der Kahle",
+    "Iwan der Schreckliche",
+    "Ludwig VII."
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Wie viele Atemzüge macht ein erwachsener Mensch ungefähr pro Tag?",
+   "correct": "Etwa 20.000",
+   "wrong": [
+    "Etwa 5.000",
+    "Etwa 40.000",
+    "Etwa 1.000"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Aus welcher Kultur stammt der Traumfänger?",
+   "correct": "Indianische Kulturen Nordamerikas",
+   "wrong": [
+    "Jüdische Kultur",
+    "Japanische Kultur",
+    "Islamische Kultur"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Glas kennt man aus dem Chemieunterricht?",
+   "correct": "Reagenzglas",
+   "wrong": [
+    "Fernglas",
+    "Kirchenglas",
+    "Weinglas"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Wie wird der Laufsteg bei Modenschauen auch genannt?",
+   "correct": "Catwalk",
+   "wrong": [
+    "Horseroad",
+    "Mouserun",
+    "Dogstreet"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "politik",
+   "text": "Wie nennt man Angehörige der UN-Friedenstruppen umgangssprachlich?",
+   "correct": "Blauhelme",
+   "wrong": [
+    "Blaustrümpfe",
+    "Blaujacken",
+    "Blauschilde"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Welcher Begriff gehört nicht zur Dialektik?",
+   "correct": "Photosynthese",
+   "wrong": [
+    "These",
+    "Antithese",
+    "Synthese"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Wie nennt man ein Kind, das von seinen Eltern ausgesetzt und dann gefunden wurde?",
+   "correct": "Findelkind",
+   "wrong": [
+    "Schlüsselkind",
+    "Wolfskind",
+    "Schmuddelkind"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Wie lautet der offizielle Name der Stadt Aachen?",
+   "correct": "Bad Aachen",
+   "wrong": [
+    "Sankt Aachen",
+    "Freie Stadt Aachen",
+    "Kaiserstadt Aachen"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Welche Gegenstände können in den Geschichten aus „Tausendundeine Nacht“ fliegen?",
+   "correct": "Teppiche",
+   "wrong": [
+    "Häuser",
+    "Münzen",
+    "Tische"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Welches Tier ist dafür bekannt, seine Hautfarbe ändern zu können?",
+   "correct": "Chamäleon",
+   "wrong": [
+    "Ringelnatter",
+    "Waldkauz",
+    "Ameisenbär"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Welche Figur wurde von Karl May erschaffen?",
+   "correct": "Winnetou",
+   "wrong": [
+    "Asterix",
+    "Pluto",
+    "Pater Brown"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "technik",
+   "text": "Vor welchem Motorschaden fürchtet sich der Autobesitzer?",
+   "correct": "Kolbenfresser",
+   "wrong": [
+    "Ventiltrinker",
+    "Reifenmümmler",
+    "Schaltungsmampfer"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Was sägen Max und Moritz an, um dem Schneider Böck einen Streich zu spielen?",
+   "correct": "Brücke",
+   "wrong": [
+    "Leiter",
+    "Stuhlbein",
+    "Krückstock"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Wen brauchen viele Parasiten zum Überleben?",
+   "correct": "Wirt",
+   "wrong": [
+    "Kneipier",
+    "Oberkellner",
+    "Barkeeper"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Wie heißt die bekannteste religiöse Stätte des Judentums in Jerusalem?",
+   "correct": "Klagemauer",
+   "wrong": [
+    "Trauermauer",
+    "Tempelmauer",
+    "Schlossmauer"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "essen",
+   "text": "Was ist Red Snapper?",
+   "correct": "Fisch",
+   "wrong": [
+    "Hunderasse",
+    "Cocktail",
+    "Film"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Welche Sprache sprach Jesus im Alltag?",
+   "correct": "Aramäisch",
+   "wrong": [
+    "Hebräisch",
+    "Griechisch",
+    "Latein"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Was ist Gondwana?",
+   "correct": "Ein Urkontinent",
+   "wrong": [
+    "Ein Mädchenname",
+    "Ein Land",
+    "Eine Insel"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wer gilt als Vater der Medizin?",
+   "correct": "Hippokrates",
+   "wrong": [
+    "Rene Lennec",
+    "Thomas Dydenhams",
+    "Santorio"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Was entdeckte Jakob Roggeveen am Ostersonntag des Jahres 1722?",
+   "correct": "Osterinsel",
+   "wrong": [
+    "Osterhase",
+    "Osterglocke",
+    "Österreich"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Welches Schiff rammte 1912 einen Eisberg und sank?",
+   "correct": "Titanic",
+   "wrong": [
+    "Hindenburg",
+    "Bounty",
+    "Kon-Tiki"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Wenn das Wetter gut ist, wird der Bauer bestimmt den Eber, das Ferkel und …?",
+   "correct": "...die Sau rauslassen",
+   "wrong": [
+    "...einen draufmachen",
+    "...die Nacht durchzechen",
+    "...auf die Kacke hauen"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Wessen Genesung schnell voranschreitet, der erholt sich …?",
+   "correct": "...zusehends",
+   "wrong": [
+    "...hinguckends",
+    "...anschauends",
+    "...glotzends"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Wobei gibt es keine geregelten Öffnungszeiten?",
+   "correct": "Fensterläden",
+   "wrong": [
+    "Baumärkte",
+    "Möbelhäuser",
+    "Teppichgeschäfte"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Wie heißt das Sprichwort? Eine Schwalbe macht noch keinen …",
+   "correct": "Sommer",
+   "wrong": [
+    "Frühling",
+    "Herbst",
+    "Winter"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie nennt man den Graphen einer quadratischen Funktion?",
+   "correct": "Parabel",
+   "wrong": [
+    "Hyperbel",
+    "Gerade",
+    "Kreis"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie heißt die Grundrechenart, deren Ergebnis „Quotient“ heißt?",
+   "correct": "Division",
+   "wrong": [
+    "Addition",
+    "Multiplikation",
+    "Subtraktion"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie heißt die Umkehrfunktion einer Logarithmusfunktion?",
+   "correct": "Exponentialfunktion",
+   "wrong": [
+    "Kreisfunktion",
+    "Gerade",
+    "Parabel"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "In welchem Jahr endete der Zweite Weltkrieg?",
+   "correct": "1945",
+   "wrong": [
+    "1918",
+    "1939",
+    "1962"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welcher Monat hat in einem Schaltjahr einen Tag mehr als sonst?",
+   "correct": "Februar",
+   "wrong": [
+    "Dezember",
+    "April",
+    "Juni"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "sport",
+   "text": "Wie hieß Muhammad Ali, bevor er zum Islam konvertierte?",
+   "correct": "Cassius Clay",
+   "wrong": [
+    "Dale Carnegie",
+    "Samuel L. Jackson",
+    "Will Smith"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Die Fläche welcher geometrischen Figur wird durch das Produkt aus Länge und Breite berechnet?",
+   "correct": "Rechteck",
+   "wrong": [
+    "Kreis",
+    "Dreieck",
+    "Ellipse"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Das Volumen welchen geometrischen Körpers wird durch die Formel 4/3πr³ berechnet?",
+   "correct": "Kugel",
+   "wrong": [
+    "Zylinder",
+    "Kegel",
+    "Quader"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher ist der größte Hafen Europas?",
+   "correct": "Rotterdam",
+   "wrong": [
+    "Amsterdam",
+    "Hamburg",
+    "Genua"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher Staat richtete 1909/1910 als erstes europäisches Land Nationalparks ein?",
+   "correct": "Schweden",
+   "wrong": [
+    "Frankreich",
+    "Norwegen",
+    "Italien"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Welches Zahlungsmittel war ab 1969 in vielen europäischen Ländern verbreitet?",
+   "correct": "Eurocheques",
+   "wrong": [
+    "Euronoten",
+    "Euroscheine",
+    "Euromünzen"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Woraus besteht in der Regel eine Entourage?",
+   "correct": "Freunde & Bekannte",
+   "wrong": [
+    "Baguette & Rotwein",
+    "Mascara & Lidschatten",
+    "Sofa & Sessel"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "film",
+   "text": "Was haben die Hollywood-Stars Gosling, Reynolds und Phillippe gemeinsam?",
+   "correct": "Vorname Ryan",
+   "wrong": [
+    "Ex-Frau Megan Fox",
+    "Geburtsjahr 1978",
+    "irische Staatsbürgerschaft"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist ein Kaolin?",
+   "correct": "Porzellan-Erde",
+   "wrong": [
+    "Gleitflüssigkeit",
+    "Weichspüler",
+    "Zinn-Kupfer-Legierung"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Wie heißt die Meeresstraße zwischen Alaska und Sibirien?",
+   "correct": "Beringstraße",
+   "wrong": [
+    "Bosporus",
+    "Dardanellen",
+    "Straße von Gibraltar"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Welchen Beinamen hatte Kaiser Friedrich I., der der Sage nach im Kyffhäuser schläft?",
+   "correct": "Barbarossa",
+   "wrong": [
+    "Alter Fritz",
+    "Rübezahl",
+    "Eisenherz"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Wie heißt der Fuchs in der Tierfabel?",
+   "correct": "Reineke",
+   "wrong": [
+    "Lampe",
+    "Isegrim",
+    "Adebar"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Bei welcher Temperatur hat Wasser seine größte Dichte?",
+   "correct": "4°C",
+   "wrong": [
+    "0°C",
+    "100°C",
+    "-20°C"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Auf welcher Burg übersetzte Martin Luther die Bibel ins Deutsche?",
+   "correct": "Wartburg",
+   "wrong": [
+    "Salzburg",
+    "Adelburg",
+    "Velburg"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was misst man mit einem Manometer?",
+   "correct": "Druck",
+   "wrong": [
+    "Länge",
+    "Meerestiefe",
+    "Oberfläche"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welcher dieser Begriffe ist kein altes Flächenmaß?",
+   "correct": "Abend",
+   "wrong": [
+    "Hektar",
+    "Morgen",
+    "Tagwerk"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "sport",
+   "text": "Welcher Boxkampf ging als „Rumble in the Jungle“ in die Geschichte ein?",
+   "correct": "Muhammad Ali vs. George Foreman",
+   "wrong": [
+    "Wladimir Klitschko vs. Vitali Klitschko",
+    "Muhammad Ali vs. Joe Frazier",
+    "Mike Tyson vs. Evander Holyfield"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "politik",
+   "text": "Welches Land hat eine Nationalhymne ohne Text?",
+   "correct": "Spanien",
+   "wrong": [
+    "Haiti",
+    "Irak",
+    "Frankreich"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "sport",
+   "text": "Mit Motoren welches Herstellers fuhr Sebastian Vettel seine ersten drei Weltmeistertitel ein?",
+   "correct": "Renault",
+   "wrong": [
+    "Ferrari",
+    "Mercedes",
+    "Toyota"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "musik",
+   "text": "Der Text welches dieser berühmten Songs ist ganz offensichtlich an eine Prostituierte gerichtet?",
+   "correct": "„Roxanne“ von The Police",
+   "wrong": [
+    "„Angie“ von den Stones",
+    "Manilows „Mandy“",
+    "Jacksons „Billie Jean“"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was soll man nach der sogenannten ABCDE-Regel regelmäßig kontrollieren?",
+   "correct": "Leberflecken auf der Haut",
+   "wrong": [
+    "Komposthaufen im Garten",
+    "Luftdruck der Autoreifen",
+    "Aktienfonds bei der Bank"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "essen",
+   "text": "Wer sollte sich mit der „Zwanzig-nach-vier“-Stellung des Bestecks auskennen?",
+   "correct": "Kellner",
+   "wrong": [
+    "Fahrlehrer",
+    "Karatemeister",
+    "Landschaftsarchitekt"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Welche Pflanzen, die es heute noch gibt, wuchsen vor Jahrmillionen baumhoch?",
+   "correct": "Schachtelhalme",
+   "wrong": [
+    "Besenginister",
+    "Braunalgen",
+    "Kakteen"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Wie nennt man die Vorderseite einer Münze?",
+   "correct": "Avers",
+   "wrong": [
+    "Legende",
+    "Musiv",
+    "Numismat"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Unter welchem Namen ist der afrikanische Baobab bei uns besser bekannt?",
+   "correct": "Affenbrotbaum",
+   "wrong": [
+    "Eukalyptusbaum",
+    "Mammutbaum",
+    "Bambus"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie heißt die astronomische Entfernungseinheit, die rund 30,86 Billionen Kilometern entspricht?",
+   "correct": "Parsek",
+   "wrong": [
+    "Fenek",
+    "Palstek",
+    "Perihel"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Woraus bestand Stanniolpapier ursprünglich?",
+   "correct": "Ausgewalztes Zinn",
+   "wrong": [
+    "Dünnes Aluminium",
+    "Blattgold",
+    "Tafelsilber"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Welche Handwerker probten 1844 in Schlesien einen berühmten Aufstand?",
+   "correct": "Die Weber",
+   "wrong": [
+    "Die Schneider",
+    "Die Bäcker",
+    "Die Schlosser"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Wie bezeichnet man es, wenn Wildtiere mit der Zeit durch den Einfluss der Menschen zu Haustieren werden?",
+   "correct": "Domestikation",
+   "wrong": [
+    "Metamorphose",
+    "Mimikri",
+    "Anamnese"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie nennt man das Zusammenziehen einzelner Darmabschnitte, um den Inhalt weiterzubefördern?",
+   "correct": "Peristaltik",
+   "wrong": [
+    "Pneumatik",
+    "Scholastik",
+    "Galvanik"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie nennt man in der Geometrie einen ringförmigen Körper?",
+   "correct": "Torus",
+   "wrong": [
+    "Prisma",
+    "Tetraeder",
+    "Sphäroid"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Wie nennt man die besonderen Augen, die z.B. Insekten besitzen?",
+   "correct": "Facettenaugen",
+   "wrong": [
+    "Neunaugen",
+    "Argusaugen",
+    "Pfauenaugen"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "politik",
+   "text": "Welches Land misst das Glück seiner Bürger zur Bestimmung des Wohlstandes?",
+   "correct": "Bhutan",
+   "wrong": [
+    "Ungarn",
+    "Taiwan",
+    "Mongolei"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Wird ein Roman häppchenweise in der Tageszeitung abgedruckt, steht am Ende eines Teils meist …?",
+   "correct": "Fortsetzung folgt",
+   "wrong": [
+    "Bleiben Sie dran!",
+    "Die Spannung steigt",
+    "Ende offen"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Wie lautet die Redensart vollständig? Irren ist …",
+   "correct": "Menschlich",
+   "wrong": [
+    "Männlich",
+    "Verzeihlich",
+    "Nebensächlich"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Wovon ist laut einer Redensart noch kein Meister gefallen?",
+   "correct": "Vom Himmel",
+   "wrong": [
+    "Vom Barhocker",
+    "Vom Dach",
+    "Vom Glauben"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Wie lautet die Redensart? Das läuft ja wie am …",
+   "correct": "Schnürchen",
+   "wrong": [
+    "Bändchen",
+    "Fädchen",
+    "Seilchen"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "essen",
+   "text": "Welche chinesische Köstlichkeit ist auch bei uns als warme Vorspeise beliebt?",
+   "correct": "Frühlingsrolle",
+   "wrong": [
+    "Sommerscholle",
+    "Herbstknolle",
+    "Winterwolle"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Was begräbt man redensartlich, wenn man mit jemandem Frieden schließt?",
+   "correct": "Kriegsbeil",
+   "wrong": [
+    "Käsemesser",
+    "Silberpfeil",
+    "Damoklesschwert"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Wer war Kurfürst von Sachsen und zugleich König von Polen?",
+   "correct": "August der Starke",
+   "wrong": [
+    "Friedrich der Große",
+    "Johann der Beständige",
+    "Friedrich der Weise"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "essen",
+   "text": "Unter welchem Namen ist die ostasiatische Pflanze Zingiber officinalis bei uns bekannt?",
+   "correct": "Ingwer",
+   "wrong": [
+    "Kurkuma",
+    "Kardamom",
+    "Zimt"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Welches Fest wird seit Ende der 1990er-Jahre auch in Deutschland verstärkt gefeiert?",
+   "correct": "Halloween",
+   "wrong": [
+    "Thanksgiving",
+    "Saint Patrick’s Day",
+    "Chinesisches Neujahr"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Einen Anrufer hat man redensartlich an der …",
+   "correct": "Strippe",
+   "wrong": [
+    "Kordel",
+    "Leine",
+    "Kette"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "technik",
+   "text": "Welches Auto wurde im Juli 2003 nach Jahrzehnten zum letzten Mal gebaut?",
+   "correct": "VW Käfer",
+   "wrong": [
+    "Marienkäfer",
+    "Hirschkäfer",
+    "Borkenkäfer"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Wie wird der Arbeitgeber auch bezeichnet?",
+   "correct": "Brötchengeber",
+   "wrong": [
+    "Teigschaber",
+    "Tortenheber",
+    "Krümel"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "politik",
+   "text": "Wie heißt das wöchentlich erscheinende Hamburger Nachrichtenmagazin?",
+   "correct": "Der Spiegel",
+   "wrong": [
+    "Focus",
+    "Profil",
+    "Cicero"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Eine tolle Sache nennt man umgangssprachlich auch ...",
+   "correct": "erste Sahne",
+   "wrong": [
+    "vierter Käse",
+    "zweite Milch",
+    "dritter Quark"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Welchem Heiligen ist der 31. Dezember gewidmet?",
+   "correct": "Silvester",
+   "wrong": [
+    "Nikolaus",
+    "Stephanus",
+    "Valentin"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist laut den biblischen 10 Geboten nicht ausdrücklich verboten?",
+   "correct": "Rauchen",
+   "wrong": [
+    "Ehebrechen",
+    "Töten",
+    "Stehlen"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "sport",
+   "text": "Worauf radelt man zu zweit?",
+   "correct": "Tandem",
+   "wrong": [
+    "Trabant",
+    "Katamaran",
+    "Zweierbob"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Wer zuletzt lacht, lacht am …?",
+   "correct": "besten",
+   "wrong": [
+    "dümmsten",
+    "dollsten",
+    "wenigsten"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "technik",
+   "text": "Wie heißen die Sicherheitscontainer, in denen radioaktives Material befördert wird?",
+   "correct": "CASTOR",
+   "wrong": [
+    "ARCOR",
+    "ERROR",
+    "GREGOR"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "film",
+   "text": "Wie heißen die Zeichentrickfiguren, die im ZDF-Werbefernsehen „Gu’n Abend!“ wünschen?",
+   "correct": "Mainzelmännchen",
+   "wrong": [
+    "Heinzelmännchen",
+    "Lerchenzwerge",
+    "Fruchtzwerge"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "technik",
+   "text": "Was sucht man bei einem Pkw mit Automatik-Getriebe vergeblich?",
+   "correct": "Kupplungspedal",
+   "wrong": [
+    "Zündschloss",
+    "Gaspedal",
+    "Tank"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Viele Köche verderben …?",
+   "correct": "den Brei",
+   "wrong": [
+    "den Markt",
+    "den Appetit",
+    "die Laune"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Der Apfel fällt nicht weit vom …?",
+   "correct": "Stamm",
+   "wrong": [
+    "Kopf",
+    "Strauch",
+    "Schneewittchen"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "technik",
+   "text": "Wie heißt das Großraumflugzeug Boeing 747 im Volksmund?",
+   "correct": "Jumbo",
+   "wrong": [
+    "Bingo",
+    "Bongo",
+    "Mango"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Für einen guten Freund lege ich meine Hand ins …?",
+   "correct": "Feuer",
+   "wrong": [
+    "Grab",
+    "Wasser",
+    "Gefrierfach"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Wie nennt man eine schmeichelhafte Äußerung noch?",
+   "correct": "Kompliment",
+   "wrong": [
+    "Kompromiss",
+    "Komplikation",
+    "Komplott"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "technik",
+   "text": "Wie heißt der Geschwindigkeitsmesser in Fahrzeugen?",
+   "correct": "Tachometer",
+   "wrong": [
+    "Echolot",
+    "Radar",
+    "Blinker"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Wie nennt man ein kleines Pferd?",
+   "correct": "Pony",
+   "wrong": [
+    "Klepper",
+    "Mustang",
+    "Hottemax"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Wie nennt man den gleich klingenden Ausgang zweier Verse?",
+   "correct": "Reim",
+   "wrong": [
+    "Finale",
+    "Kür",
+    "Kollaps"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "essen",
+   "text": "Was ist eine Remoulade?",
+   "correct": "Kräutermajonäse",
+   "wrong": [
+    "Fensterrolle",
+    "Geheimschubfach",
+    "Pralinenfüllung"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "sport",
+   "text": "Wie nennt der Spieler die Punkte auf einem Würfel?",
+   "correct": "Augen",
+   "wrong": [
+    "Beine",
+    "Ohren",
+    "Zehen"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "film",
+   "text": "Wie heißt der Mitbewohner von Ernie in der Sesamstraße?",
+   "correct": "Bert",
+   "wrong": [
+    "Bart",
+    "Brot",
+    "Brett"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Nach welchem Atoll, auf dem Atombomben getestet wurden, ist eine zweiteilige Damenbadebekleidung benannt?",
+   "correct": "Bikini",
+   "wrong": [
+    "Mururoa",
+    "Tuvalu",
+    "Malediven"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Was machen Geister in alten Gemäuern?",
+   "correct": "spuken",
+   "wrong": [
+    "spucken",
+    "spintisieren",
+    "spinnen"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Wie nennt man den schriftlich fixierten letzten Willen?",
+   "correct": "Testament",
+   "wrong": [
+    "Firmament",
+    "Posament",
+    "Konsument"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Wie nennt man jemanden, der ohne gültigen Fahrausweis ein öffentliches Verkehrsmittel benutzt?",
+   "correct": "Schwarzfahrer",
+   "wrong": [
+    "Blaumann",
+    "Grünschnabel",
+    "Weißdorn"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "essen",
+   "text": "Wie nennt man einen Menschen, der sich ausschließlich von pflanzlicher Kost ernährt?",
+   "correct": "Veganer",
+   "wrong": [
+    "Vegetarier",
+    "Pescetarier",
+    "Flexitarier"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Wer hat das Autofahren zu seinem Beruf gemacht?",
+   "correct": "Chauffeur",
+   "wrong": [
+    "Coiffeur",
+    "Charmeur",
+    "Chauvinist"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "film",
+   "text": "Gene Kelly spielte den „Amerikaner in …“?",
+   "correct": "Paris",
+   "wrong": [
+    "Rom",
+    "London",
+    "New York"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "sport",
+   "text": "Welches der folgenden Wörter bezeichnet keine japanische Form der Selbstverteidigung?",
+   "correct": "Mikado",
+   "wrong": [
+    "Judo",
+    "Aikido",
+    "Karate"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Was schmiert man jemandem sprichwörtlich schmeichelnd um den Bart?",
+   "correct": "Honig",
+   "wrong": [
+    "Schleim",
+    "Farbe",
+    "Sahne"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Was ist eine Glucke?",
+   "correct": "brütendes Huhn",
+   "wrong": [
+    "Gewohnheitstrinkerin",
+    "Dunstschicht",
+    "Himmelbett"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Was gießt man sprichwörtlich ins Feuer, um einen Streit zu verschärfen?",
+   "correct": "Öl",
+   "wrong": [
+    "Wasser",
+    "Spiritus",
+    "Benzin"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Über welchen Fluss geht man sprichwörtlich, wenn man das Zeitliche segnet?",
+   "correct": "Jordan",
+   "wrong": [
+    "Mosel",
+    "Donau",
+    "Euphrat"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "essen",
+   "text": "Wie nennt man Kaffee mit einem Schuss Whiskey und Schlagsahne?",
+   "correct": "Irish Coffee",
+   "wrong": [
+    "Scottish Delight",
+    "English Cream",
+    "Nessies Dream"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Was wird als Firmament bezeichnet?",
+   "correct": "Himmelsgewölbe",
+   "wrong": [
+    "Unternehmensgründung",
+    "trockener Zement",
+    "Ladendiebstahl"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Stadt ist der Fußball-Verein Hertha BSC beheimatet?",
+   "correct": "Berlin",
+   "wrong": [
+    "Hamburg",
+    "München",
+    "Köln"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Wie lautet der Name Gottes bei den Muslimen?",
+   "correct": "Allah",
+   "wrong": [
+    "Koran",
+    "Mohammed",
+    "Buddha"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "In welchem Behältnis wird die Asche eines Verstorbenen beigesetzt?",
+   "correct": "Urne",
+   "wrong": [
+    "Vase",
+    "Terrarium",
+    "Wabe"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Wie heißt das Nachbarland Portugals auf der Iberischen Halbinsel?",
+   "correct": "Spanien",
+   "wrong": [
+    "Frankreich",
+    "Italien",
+    "Andorra"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Wie heißt der junge Freund von Lukas, dem Lokomotivführer?",
+   "correct": "Jim Knopf",
+   "wrong": [
+    "Nils Holgersson",
+    "Karlsson vom Dach",
+    "Kevin"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Wer übersetzt professionell Fremdsprachen?",
+   "correct": "Dolmetscher",
+   "wrong": [
+    "Systemadministrator",
+    "Hotelier",
+    "Orthopäde"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "politik",
+   "text": "Womit kennzeichnet der Handel Verpackungen, die gesammelt und verwertet werden können?",
+   "correct": "Grüner Punkt",
+   "wrong": [
+    "Gelbe Ampel",
+    "Rotes Kreuz",
+    "Blauer Enzian"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Wie heißt der tiefe Ausschnitt bei Damenkleidern?",
+   "correct": "Dekolletee",
+   "wrong": [
+    "Negligee",
+    "Fabergé",
+    "Kanapee"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Wie ist ein Mensch, der Bestechungsgelder annimmt?",
+   "correct": "korrupt",
+   "wrong": [
+    "korrekt",
+    "kapriziös",
+    "karitativ"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Wie nennt man die Paarungszeit der Hirsche?",
+   "correct": "Brunft",
+   "wrong": [
+    "Bruch",
+    "Brust",
+    "Brunch"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "sport",
+   "text": "Welches der folgenden Worte bezeichnet keine Spielkartenfarbe?",
+   "correct": "Ass",
+   "wrong": [
+    "Karo",
+    "Pik",
+    "Herz"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Was versteht man unter plausibel?",
+   "correct": "einleuchtend",
+   "wrong": [
+    "aufgeblasen",
+    "unterschiedlich",
+    "fachmännisch"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Wie lautet das Fremdwort für „haltbar machen“?",
+   "correct": "konservieren",
+   "wrong": [
+    "konzipieren",
+    "konfiszieren",
+    "komponieren"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Was ist ein Rabatt?",
+   "correct": "Preisnachlass",
+   "wrong": [
+    "Gemüsebeet",
+    "Raufbold",
+    "Rabenvater"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was kann man mit einem Geigerzähler nachweisen?",
+   "correct": "Radioaktive Strahlung",
+   "wrong": [
+    "Alkohol im Blut",
+    "Dopingmittel",
+    "Telefongebühren"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "In welchem Märchen findet ein Prinz einen goldenen Schuh und heiratet am Ende dessen Besitzerin?",
+   "correct": "Aschenputtel",
+   "wrong": [
+    "Hänsel und Gretel",
+    "Dornröschen",
+    "Der goldene Topf"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Wie nennt man in der Natur die feine Eisablagerung nach kalten Nächten?",
+   "correct": "Reif",
+   "wrong": [
+    "Hagel",
+    "Schlidder",
+    "Softeis"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welcher dieser Schmucksteine ist grün?",
+   "correct": "Smaragd",
+   "wrong": [
+    "Rubin",
+    "Onyx",
+    "Amethyst"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "film",
+   "text": "Wie heißt die Nachrichtensendung, die um 20 Uhr in der ARD ausgestrahlt wird?",
+   "correct": "Tagesschau",
+   "wrong": [
+    "Heute",
+    "Top News",
+    "Aktuelle Kamera"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "sport",
+   "text": "Wie nennt man in der Leichtathletik einen Kurzstreckenlauf?",
+   "correct": "Sprint",
+   "wrong": [
+    "Dribbling",
+    "Derby",
+    "Rallye"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was steckt sich der Hausarzt bei Bedarf in die Ohren?",
+   "correct": "Stethoskop",
+   "wrong": [
+    "Horoskop",
+    "Kaleidoskop",
+    "Teleskop"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Welches dieser Tiere ist in Deutschland heimisch?",
+   "correct": "Wildschwein",
+   "wrong": [
+    "Hängebauchschwein",
+    "Warzenschwein",
+    "Wasserschwein"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "essen",
+   "text": "Woraus wird Rum hergestellt?",
+   "correct": "Zuckerrohr",
+   "wrong": [
+    "Pflaumen",
+    "Getreide",
+    "Kartoffeln"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Was du heute kannst besorgen, das …",
+   "correct": "verschiebe nicht auf morgen",
+   "wrong": [
+    "hat Zeit bis übermorgen",
+    "sollst du klauen oder borgen",
+    "ist am Abend längst verdorben"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "musik",
+   "text": "Zu ihrem ganzen Glück brauchten die Comedian Harmonists nichts als „Wochenende und …“?",
+   "correct": "Sonnenschein",
+   "wrong": [
+    "Apfelwein",
+    "Dollarschein",
+    "Herzilein"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "politik",
+   "text": "Durch welches Vergehen macht man sich in Deutschland strafbar?",
+   "correct": "Bigamie",
+   "wrong": [
+    "Bibliphilie",
+    "Bijouterie",
+    "Biochemie"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Wie wird die Flagge der Vereinigten Staaten von Amerika genannt?",
+   "correct": "Stars and Stripes",
+   "wrong": [
+    "Fish and Chips",
+    "Earth, Wind and Fire",
+    "Park and Ride"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "technik",
+   "text": "Hinter welchem dieser Begriffe verbirgt sich ein Fenster?",
+   "correct": "Bullauge",
+   "wrong": [
+    "Hühnerauge",
+    "Pfauenauge",
+    "Tigerauge"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Zu welchem Staat gehören die Kanarischen Inseln?",
+   "correct": "Spanien",
+   "wrong": [
+    "Portugal",
+    "Frankreich",
+    "Tunesien"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "technik",
+   "text": "Wofür steht das Kürzel ABS?",
+   "correct": "Antiblockiersystem",
+   "wrong": [
+    "Airbag-Stopper",
+    "Aktivbremsscheiben",
+    "Auto braucht Sprit"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "politik",
+   "text": "Welche Nummer hat in Deutschland der Polizei-Notruf?",
+   "correct": "110",
+   "wrong": [
+    "111",
+    "112",
+    "120"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "essen",
+   "text": "Wie nennt man den Wein, dessen Trauben vor der Lese Minustemperaturen ausgesetzt waren?",
+   "correct": "Eiswein",
+   "wrong": [
+    "Frostmost",
+    "Winterlese",
+    "Schattenkabinett"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist die Aorta?",
+   "correct": "Hauptschlagader",
+   "wrong": [
+    "Fluss in den Alpen",
+    "Giftschlangen",
+    "Kaiserkrone"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "film",
+   "text": "Wie nennt der Fernseher-Antiheld Al Bundy seine unterbelichtete Tochter Kelly?",
+   "correct": "Dumpfbacke",
+   "wrong": [
+    "Puddinghirn",
+    "Einstein",
+    "Dämlack"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Welche Straße in New York bildet das Zentrum des amerikanischen Theatererlebens?",
+   "correct": "Broadway",
+   "wrong": [
+    "Subway",
+    "Highway",
+    "Getaway"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Welches Fürstentum liegt zwischen Frankreich und Spanien?",
+   "correct": "Andorra",
+   "wrong": [
+    "Monaco",
+    "Liechtenstein",
+    "Luxemburg"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Welche Stadt ist die größte Australiens?",
+   "correct": "Sydney",
+   "wrong": [
+    "Melbourne",
+    "Brisbane",
+    "Perth"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Wie nennt man das Männchen der Enten?",
+   "correct": "Erpel",
+   "wrong": [
+    "Emmchen",
+    "Ester",
+    "Ette"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist eine Fata Morgana?",
+   "correct": "Luftspiegelung",
+   "wrong": [
+    "Alkoholvergiftung",
+    "Haremsdame",
+    "Griechische Käsesuppe"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Welche dieser Inseln gehört zu Japan?",
+   "correct": "Okinawa",
+   "wrong": [
+    "Sylt",
+    "Hawaii",
+    "Madagaskar"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "politik",
+   "text": "Was braucht man bei einer Abstimmung für eine absolute Mehrheit?",
+   "correct": "Mehr als die Hälfte der Stimmen",
+   "wrong": [
+    "Mindestens ein Drittel der Stimmen",
+    "Die meisten Stimmen",
+    "Zwei Drittel der Stimmen"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "musik",
+   "text": "Welche Nationalhymne singen die Franzosen?",
+   "correct": "Marseillaise",
+   "wrong": [
+    "Polonaise",
+    "Bouillabaisse",
+    "Mayonnaise"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Was kommt sprichwörtlich vor dem Fall?",
+   "correct": "Hochmut",
+   "wrong": [
+    "Hochhaus",
+    "Holzbein",
+    "Hossa"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Womit überlisteten die Griechen der Sage nach die Trojaner?",
+   "correct": "Ein hölzernes Pferd",
+   "wrong": [
+    "Ein goldenes Vlies",
+    "Ein bronzener Stier",
+    "Ein steinerner Löwe"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie wird die Zuckerkrankheit noch genannt?",
+   "correct": "Diabetes",
+   "wrong": [
+    "Dialyse",
+    "Diaphragma",
+    "Diaspora"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "technik",
+   "text": "Wofür stehen die drei Buchstaben „www“ zu Beginn einer Internetadresse?",
+   "correct": "world wide web",
+   "wrong": [
+    "wer wie was",
+    "weni wifi wici",
+    "weltweites Warten"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Wie nennt man einen Wissenschaftler für deutsche Sprache und Literatur?",
+   "correct": "Germanist",
+   "wrong": [
+    "Deutschländer",
+    "Arier",
+    "Teutoniker"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was passiert mit Eisen, wenn es oxidiert?",
+   "correct": "es rostet",
+   "wrong": [
+    "es platzt",
+    "es dampft",
+    "es tropft"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Womit erhaschen Chamäleons ihre Beute?",
+   "correct": "Zunge",
+   "wrong": [
+    "Netz",
+    "Angel",
+    "Lasso"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "technik",
+   "text": "Wie wird der innere Durchmesser von Pistolenläufen genannt?",
+   "correct": "Kaliber",
+   "wrong": [
+    "Kandis",
+    "Kaldaune",
+    "Kalscheuren"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "film",
+   "text": "Welche schwarze, lispelnde Comicente tritt häufig zusammen mit Bugs Bunny auf?",
+   "correct": "Daffy Duck",
+   "wrong": [
+    "Donald Duck",
+    "Dagobert Duck",
+    "Daisy Duck"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "musik",
+   "text": "Welches dieser Instrumente gehört nicht zu den Streichern?",
+   "correct": "Gitarre",
+   "wrong": [
+    "Violine",
+    "Bratsche",
+    "Cello"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Welche dieser Tierarten ist ausgestorben?",
+   "correct": "Mammut",
+   "wrong": [
+    "Pottwal",
+    "Albatros",
+    "Rentier"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "politik",
+   "text": "Wer entsandte 1983 erstmals Abgeordnete in den Deutschen Bundestag?",
+   "correct": "Die Grünen",
+   "wrong": [
+    "SPD",
+    "PDS",
+    "SED"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Ein Schwager ist entweder der Bruder des Ehepartners oder der ..?",
+   "correct": "Mann der Schwester",
+   "wrong": [
+    "Sohn der Tante",
+    "Bruder des Vaters",
+    "Sohn des Bruders"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "In welchem Abstand findet eine Biennale statt?",
+   "correct": "alle zwei Jahre",
+   "wrong": [
+    "einmal im Jahr",
+    "alle drei Jahre",
+    "alle vier Jahre"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie nennt man die Blutgefäße, in denen der Stoff- und Gasaustausch mit den Körperzellen erfolgt?",
+   "correct": "Kapillaren",
+   "wrong": [
+    "Balearen",
+    "Balustraden",
+    "Myriaden"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "politik",
+   "text": "Wie heißt das Gebäude des US-Parlaments in Washington?",
+   "correct": "Kapitol",
+   "wrong": [
+    "Kapital",
+    "Kartell",
+    "Kapitell"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Wie wurde der Liberalisierungsprozess in der CSSR im Frühjahr 1968 genannt?",
+   "correct": "Prager Frühling",
+   "wrong": [
+    "Prager Fenstersturz",
+    "Prager Schule",
+    "Prager Neustadt"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "musik",
+   "text": "Wen heiratete John Lennon 1969?",
+   "correct": "Yoko Ono",
+   "wrong": [
+    "Cosma Shiva",
+    "Mata Hari",
+    "Kawa Saki"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "sport",
+   "text": "Welcher dieser Begriffe steht für ein Kartenspiel?",
+   "correct": "Doppelkopf",
+   "wrong": [
+    "Doppelknoten",
+    "Doppelagent",
+    "Doppelpunkt"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Mit Hilfe welcher Zahl wird die Fläche eines Kreises errechnet?",
+   "correct": "Pi",
+   "wrong": [
+    "Rho",
+    "Lambda",
+    "Gamma"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Wie heißt die Lebensabschnittsgefährtin von Robin Hood?",
+   "correct": "Marian",
+   "wrong": [
+    "Mariah",
+    "Martha",
+    "Maggie"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Welches Tier findet sich auf der Flagge Berlins?",
+   "correct": "Bär",
+   "wrong": [
+    "Hamster",
+    "Frosch",
+    "Falke"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Wer wurde an den Iden des Märzes des Jahres 44 v. Chr. ermordet?",
+   "correct": "Caesar",
+   "wrong": [
+    "Nero",
+    "Brutus",
+    "Cassius"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "politik",
+   "text": "Wie bezeichnet man die Verschmelzung zweier Kapitalgesellschaften?",
+   "correct": "Fusion",
+   "wrong": [
+    "Monopol",
+    "Deflation",
+    "Stagnation"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "politik",
+   "text": "Wie kürzt der Student das Bundesausbildungsförderungsgesetz ab?",
+   "correct": "BAföG",
+   "wrong": [
+    "BuBiFö",
+    "BFG",
+    "BauFetz"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "film",
+   "text": "Welcher Bär macht sich im „Dschungelbuch“ für Mowgli zum Affen?",
+   "correct": "Balu",
+   "wrong": [
+    "Shir Khan",
+    "Kaa",
+    "Babar"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Wie nennt man ein islamisches Gotteshaus?",
+   "correct": "Moschee",
+   "wrong": [
+    "Wigwam",
+    "Tempel",
+    "Iglu"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "In welchem Fastenmonat dürfen gläubige Muslime tagsüber weder essen noch trinken?",
+   "correct": "Ramadan",
+   "wrong": [
+    "Koran",
+    "Schador",
+    "Muezzin"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "sport",
+   "text": "Welche Sportart ist eine Mischung aus Ski-Langlauf und Schießen?",
+   "correct": "Biathlon",
+   "wrong": [
+    "Triathlon",
+    "Echnaton",
+    "Marathon"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem Land werden die Ureinwohner Aborigines genannt?",
+   "correct": "Australien",
+   "wrong": [
+    "Afrika",
+    "Asien",
+    "Amerika"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "technik",
+   "text": "Mit welchem Gerät kann man Bilder in einen Computer einlesen?",
+   "correct": "Scanner",
+   "wrong": [
+    "Laserdrucker",
+    "Maus",
+    "Monitor"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Wie heißen die gegensätzlichen weiblichen und männlichen Kräfte in der chinesischen Philosophie?",
+   "correct": "Yin und Yang",
+   "wrong": [
+    "Dick und Doof",
+    "Mao und Tsetung",
+    "Mei und Meimei"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "essen",
+   "text": "Wie heißt der Branntwein, der in Mexiko aus bestimmten Agaven gewonnen wird?",
+   "correct": "Tequila",
+   "wrong": [
+    "Aquavit",
+    "Rum",
+    "Grappa"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "technik",
+   "text": "Wie heißt die Auszeichnungssprache, mit der Webseiten beschrieben werden?",
+   "correct": "HTML",
+   "wrong": [
+    "CSV",
+    "FTP",
+    "PDF"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "sport",
+   "text": "Was wird im Fußball als „englische Woche“ bezeichnet?",
+   "correct": "Zwei Spiele in einer Woche",
+   "wrong": [
+    "nächtliche Randale",
+    "Sperre nach Platzverweis",
+    "Auskurieren einer Blessur"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "essen",
+   "text": "Woraus wird der französische Cidre gemacht?",
+   "correct": "Äpfel",
+   "wrong": [
+    "Weintrauben",
+    "Birnen",
+    "Gerste"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Wann ist Valentinstag?",
+   "correct": "14. Februar",
+   "wrong": [
+    "6. Dezember",
+    "1. März",
+    "3. Oktober"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Wie heißt die höchste Erhebung des Harzes?",
+   "correct": "Brocken",
+   "wrong": [
+    "Wurmberg",
+    "Achtermannshöhe",
+    "Ramberg"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Wie heißt die U-Bahn in Paris?",
+   "correct": "Metro",
+   "wrong": [
+    "Motodrom",
+    "Tram",
+    "Coupé"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Wie nennt man zu Papier gebrachte Lebenserinnerungen?",
+   "correct": "Memoiren",
+   "wrong": [
+    "Legenden",
+    "Egoismen",
+    "Epen"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "essen",
+   "text": "Welche dieser Früchte ist auch ein Hut?",
+   "correct": "Melone",
+   "wrong": [
+    "Banane",
+    "Papaya",
+    "Kiwi"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Welches Pronomen steht grammatikalisch für die zweite Person Singular?",
+   "correct": "du",
+   "wrong": [
+    "ich",
+    "wir",
+    "sie"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Welches japanische Wort bedeutet so viel wie „Baum in der Schale“ und bezeichnet Zwergbäume?",
+   "correct": "Bonsai",
+   "wrong": [
+    "Kamikaze",
+    "Hirohito",
+    "Ikebana"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Welche Stadt liegt am Jadebusen?",
+   "correct": "Wilhelmshaven",
+   "wrong": [
+    "Emden",
+    "Cuxhaven",
+    "Bremerhaven"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Was tat Judas laut dem Matthäusevangelium, nachdem er Jesus verraten hatte?",
+   "correct": "Er erhängte sich",
+   "wrong": [
+    "Er wurde Gladiator",
+    "Er wurde Weinhändler",
+    "Er ging ins Kloster"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "musik",
+   "text": "Wie hieß der erste Nummer-1-Hit von Britney Spears?",
+   "correct": "„Baby, One More Time“",
+   "wrong": [
+    "„Oops … I Did it Again“",
+    "„Genie In A Bottle“",
+    "„All You Need Is Love“"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Welche spätere Nationalheilige Frankreichs wurde 1431 als Ketzerin verbrannt?",
+   "correct": "Jeanne d’Arc",
+   "wrong": [
+    "Maria Stuart",
+    "Anne Boleyn",
+    "Lucrezia Borgia"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Wie nennt man die Endpunkte der gedachten Erdachse?",
+   "correct": "Pole",
+   "wrong": [
+    "Äquator",
+    "Meridiane",
+    "Tangenten"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "In welchem Jahr brannte die Kathedrale Notre-Dame de Paris?",
+   "correct": "2019",
+   "wrong": [
+    "2018",
+    "2020",
+    "2016"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Welcher der folgenden Begriffe bezeichnet keine Verbeugung?",
+   "correct": "Salto",
+   "wrong": [
+    "Diener",
+    "Kotau",
+    "Knicks"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Was bedeutet konfiszieren?",
+   "correct": "beschlagnahmen",
+   "wrong": [
+    "versteuern",
+    "wetteifern",
+    "verzuckern"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Länder existiert nur in der Phantasie?",
+   "correct": "Utopia",
+   "wrong": [
+    "Abessinien",
+    "Etrurien",
+    "Aserbaidschan"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Wie nennen Seeleute die Schiffsküche?",
+   "correct": "Kombüse",
+   "wrong": [
+    "Kabäuschen",
+    "Kabinett",
+    "Kajüte"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Was ist ein Bonmot?",
+   "correct": "witzige Bemerkung",
+   "wrong": [
+    "Gutschein",
+    "süße Erde",
+    "Einwohner Borneos"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welchen Berufsstand symbolisiert der Äskulapstab?",
+   "correct": "Mediziner",
+   "wrong": [
+    "Schäfer",
+    "Seefahrer",
+    "Tischler"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "film",
+   "text": "Welcher Preis wird bei den internationalen Filmfestspielen von Cannes verliehen?",
+   "correct": "Goldene Palme",
+   "wrong": [
+    "Goldener Bär",
+    "Goldener Löwe",
+    "Goldene Himbeere"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "sport",
+   "text": "Welches dieser Spiele ist kein Brettspiel?",
+   "correct": "Canasta",
+   "wrong": [
+    "Halma",
+    "Dame",
+    "Schach"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Welche dieser Affenarten zählt nicht zu den Menschenaffen?",
+   "correct": "Pavian",
+   "wrong": [
+    "Gorilla",
+    "Schimpanse",
+    "Orang-Utan"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "politik",
+   "text": "Wie nennen Politiker einen Einspruch?",
+   "correct": "Veto",
+   "wrong": [
+    "Kontra",
+    "Polarität",
+    "Korrektur"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Wie nennt man den kleinsten Abschnitt der Bibel?",
+   "correct": "Vers",
+   "wrong": [
+    "Sure",
+    "Takt",
+    "Strophe"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Was ist eine Unke?",
+   "correct": "Froschlurch",
+   "wrong": [
+    "Spottdrossel",
+    "Wahrsagerin",
+    "Klatschbase"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Wie nennt man das Arbeitsgestell des Malers?",
+   "correct": "Staffelei",
+   "wrong": [
+    "Regal",
+    "Stellage",
+    "Display"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "sport",
+   "text": "Wie nennt man Rennschuhe mit spitzen Stahldornen an der Sohle?",
+   "correct": "Spikes",
+   "wrong": [
+    "Pickles",
+    "Kipples",
+    "Pumps"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Wie nennt man die Gebiete, die den nordamerikanischen Indianern nach ihrer Vertreibung zugewiesen wurden?",
+   "correct": "Reservate",
+   "wrong": [
+    "Residenzen",
+    "Reservoirs",
+    "Ressorts"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Woraus besteht Torf?",
+   "correct": "Pflanzenreste",
+   "wrong": [
+    "Schwemmsand",
+    "Braunkohle",
+    "Klärrückstände"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "musik",
+   "text": "Was ist ein Fagott?",
+   "correct": "Musikinstrument",
+   "wrong": [
+    "Koreanische Vorspeise",
+    "Haarwuchsmittel",
+    "Nervenfieber"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Zu welcher Inselgruppe gehört Lanzarote?",
+   "correct": "Kanarische Inseln",
+   "wrong": [
+    "Balearen",
+    "Ostfriesische Inseln",
+    "Pityusen"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "film",
+   "text": "Wie heißt der Sketch, in dem Miss Sophie mit ihrem Butler James und vier abwesenden Herren Geburtstag feiert?",
+   "correct": "Dinner for One",
+   "wrong": [
+    "Warten auf Godot",
+    "Das Wunder der Silvesternacht",
+    "Neujahrsspringen"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "technik",
+   "text": "Was bedeutet das Wort Computer wörtlich übersetzt?",
+   "correct": "Rechner",
+   "wrong": [
+    "Schreiber",
+    "Aktenkoffer",
+    "Datenkiste"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Welche Zeitspanne wird in der deutschen Geschichte als Weimarer Republik bezeichnet?",
+   "correct": "1919 bis 1933",
+   "wrong": [
+    "1875 bis 1914",
+    "1933 bis 1945",
+    "1813 bis 1870"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Wie wird China noch bezeichnet?",
+   "correct": "Reich der Mitte",
+   "wrong": [
+    "Land der langen Mauer",
+    "Land der aufgehenden Sonne",
+    "Reich der acht Köstlichkeiten"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "film",
+   "text": "Wie heißt Tarzans Lieblingsaffe?",
+   "correct": "Cheetah",
+   "wrong": [
+    "Jane",
+    "Judy",
+    "Fips"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "sport",
+   "text": "Wie heißt der Internationale Automobilsportverband?",
+   "correct": "FIA",
+   "wrong": [
+    "DFB",
+    "ADAC",
+    "ASV"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "essen",
+   "text": "Was ist das Gummi in den Gummibärchen?",
+   "correct": "Gelatine",
+   "wrong": [
+    "Silikon",
+    "Kautschuk",
+    "Latex"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Für wen tut sich durch die Zauberworte „Sesam, öffne dich!“ der Weg in die Schatzhöhle auf?",
+   "correct": "Ali Baba",
+   "wrong": [
+    "Aladin",
+    "Alberich",
+    "Alighieri"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "technik",
+   "text": "Was ist ein Hovercraft?",
+   "correct": "Luftkissenfahrzeug",
+   "wrong": [
+    "Luftdruckprüfer",
+    "Luftgewehr",
+    "Luftschiff"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Was versteht man unter rekapitulieren?",
+   "correct": "wiederholen",
+   "wrong": [
+    "aufgeben",
+    "nachzahlen",
+    "beanstanden"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Wie nennt man Überreste eines Heiligen, die als Gegenstände religiöser Verehrung dienen?",
+   "correct": "Reliquie",
+   "wrong": [
+    "Sakrileg",
+    "Reservoir",
+    "Fragment"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Welche Stadt liegt nicht am Rhein?",
+   "correct": "Kiel",
+   "wrong": [
+    "Köln",
+    "Duisburg",
+    "Mainz"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "film",
+   "text": "Wer spielt Indiana Jones?",
+   "correct": "Harrison Ford",
+   "wrong": [
+    "Arnold Schwarzenegger",
+    "Robert Redford",
+    "Jack Nicholson"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Welches Symbol steht für die Deutsche Post?",
+   "correct": "Posthorn",
+   "wrong": [
+    "Poststempel",
+    "Postkarte",
+    "Postkutsche"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "essen",
+   "text": "Welche dieser Teigwaren werden nicht gefüllt?",
+   "correct": "Spätzle",
+   "wrong": [
+    "Ravioli",
+    "Maultaschen",
+    "Tortellini"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Welche dieser Wörter bezeichnet keinen Polizisten?",
+   "correct": "Pope",
+   "wrong": [
+    "Wachmann",
+    "Bobby",
+    "Cop"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "essen",
+   "text": "Welche Farbe nehmen Krebse, Garnelen und Hummer an, wenn man sie kocht?",
+   "correct": "Rot",
+   "wrong": [
+    "Gelb",
+    "Grün",
+    "Blau"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "technik",
+   "text": "Welche japanischen „Pocketmonster“ stehen bei Kindern hoch im Kurs?",
+   "correct": "Pokémon",
+   "wrong": [
+    "Potomac",
+    "Posh Spice",
+    "Pocahontas"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Was verarbeitet ein Kürschner?",
+   "correct": "Pelze",
+   "wrong": [
+    "Fallobst",
+    "Edelhölzer",
+    "Alteisen"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist der Paso doble?",
+   "correct": "Gesellschaftstanz",
+   "wrong": [
+    "Cocktail",
+    "Doppelgänger",
+    "Windhund"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist der Hauptbestandteil des Pfefferminzöls?",
+   "correct": "Menthol",
+   "wrong": [
+    "Benzol",
+    "Kampfer",
+    "Terpentin"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "essen",
+   "text": "Woraus wird Lakritze gewonnen?",
+   "correct": "Süßholz",
+   "wrong": [
+    "Zuckerrohr",
+    "Kautschuk",
+    "Raps"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Was gilt in der Geschäftswelt als großzügiges Verhalten?",
+   "correct": "Kulanz",
+   "wrong": [
+    "Assekuranz",
+    "Solvenz",
+    "Impertinenz"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Welcher Fall wird in der Grammatik auch als „Wenfall“ bezeichnet?",
+   "correct": "Akkusativ",
+   "wrong": [
+    "Nominativ",
+    "Dativ",
+    "Genitiv"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Wie nennt man eine Quelle, aus der in rhythmischen Abständen eine Heißwasserfontäne schießt?",
+   "correct": "Geysir",
+   "wrong": [
+    "Lawine",
+    "Strudel",
+    "Vulkan"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "musik",
+   "text": "Wie geht es weiter? „Vor der Kaserne, vor dem großen Tor …“?",
+   "correct": "stand eine Laterne",
+   "wrong": [
+    "leuchten uns die Sterne",
+    "ging der Weg nach Herne",
+    "blick ich in die Ferne"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Wie nannten die alten Griechen den Ort, an dem man unbekleidet Sport trieb?",
+   "correct": "Gymnasion",
+   "wrong": [
+    "Agora",
+    "Akropolis",
+    "Odeon"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Auf welchem Gelände findet das Münchner Oktoberfest statt?",
+   "correct": "Theresienwiese",
+   "wrong": [
+    "Altermarkt",
+    "Olympiastadion",
+    "Englischer Garten"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "essen",
+   "text": "Wie nennt der Koch das Bestecken von magerem Fleisch, um es saftiger zu machen?",
+   "correct": "spicken",
+   "wrong": [
+    "tranchieren",
+    "knebeln",
+    "stagnieren"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "essen",
+   "text": "Welcher Fisch wird zum Rollmops verarbeitet?",
+   "correct": "Hering",
+   "wrong": [
+    "Flunder",
+    "Forelle",
+    "Makrele"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "technik",
+   "text": "Was ist eine Reuse?",
+   "correct": "Fischfanggerät",
+   "wrong": [
+    "Hundekrankheit",
+    "Zeckenfalle",
+    "Legebatterie"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Was kann man in einem Synonymlexikon nachschlagen?",
+   "correct": "Bedeutungsgleiche Wörter",
+   "wrong": [
+    "Kochrezepte aus Israel",
+    "Abfahrtzeiten eines Schnellzuges",
+    "Künstlername"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Wie lautet die deutsche Bezeichnung für Reptilien?",
+   "correct": "Kriechtiere",
+   "wrong": [
+    "Federvieh",
+    "Tausendfüßler",
+    "Krabbelgruppe"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "sport",
+   "text": "Welcher dieser Begriffe wird nicht im Schach verwendet?",
+   "correct": "Trumpf",
+   "wrong": [
+    "Remis",
+    "Matt",
+    "Patt"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "essen",
+   "text": "Welcher dieser Obstsorten ist keine Pflaume?",
+   "correct": "Schattenmorelle",
+   "wrong": [
+    "Zwetschge",
+    "Mirabelle",
+    "Reineclaude"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Was versteht man unter dem Begriff Terrakotta?",
+   "correct": "gebrannte Tonerde",
+   "wrong": [
+    "bissiger Hund",
+    "Vulkanausbruch",
+    "belgische Klöppelspitze"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Welcher König ließ das Schloss Neuschwanstein errichten?",
+   "correct": "Ludwig II.",
+   "wrong": [
+    "Friedrich der Große",
+    "Wilhelm II.",
+    "Karl der Kühne"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "politik",
+   "text": "Wo residiert der britische Premierminister?",
+   "correct": "Downing Street",
+   "wrong": [
+    "Fleet Street",
+    "Baker Street",
+    "Coronation Street"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "politik",
+   "text": "Wo lagert angeblich der größte Teil der US-Goldreserven?",
+   "correct": "Fort Knox",
+   "wrong": [
+    "Fort Lauderdale",
+    "West Point",
+    "Huntsville"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Wofür wurde in der Schifffahrt das „Blaue Band“ verliehen?",
+   "correct": "schnellste Überquerung des Atlantiks",
+   "wrong": [
+    "schnellste Überquerung des Pazifiks",
+    "schnellste Überquerung des Bodensees",
+    "schnellste Überquerung der Nordsee"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie heißt der Farbstoff der roten Blutkörperchen?",
+   "correct": "Hämoglobin",
+   "wrong": [
+    "Adrenalin",
+    "Chlorophyll",
+    "Acetylcystein"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher ist der höchste aktive Vulkan Europas?",
+   "correct": "Ätna",
+   "wrong": [
+    "Vesuv",
+    "Pinatubo",
+    "Stromboli"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Wie heißen die nichtmagischen Menschen in den Harry-Potter-Büchern?",
+   "correct": "Muggel",
+   "wrong": [
+    "Squibs",
+    "Zentauren",
+    "Kobolde"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "technik",
+   "text": "In welchem Jahr flog das Spaceshuttle zum letzten Mal?",
+   "correct": "2011",
+   "wrong": [
+    "2008",
+    "2012",
+    "2005"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches dieser Elemente hat drei Außenelektronen?",
+   "correct": "Aluminium",
+   "wrong": [
+    "Wasserstoff",
+    "Beryllium",
+    "Helium"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie nennt man eine Legierung aus Kupfer und Zinn?",
+   "correct": "Bronze",
+   "wrong": [
+    "Blei",
+    "Platin",
+    "Quecksilber"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "technik",
+   "text": "Was tanken Düsenflugzeuge?",
+   "correct": "Kerosin",
+   "wrong": [
+    "Birkin",
+    "Karotin",
+    "Chinin"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "In welchem Land zahlte man bis 2001 mit Escudos?",
+   "correct": "Portugal",
+   "wrong": [
+    "Spanien",
+    "Griechenland",
+    "Italien"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "musik",
+   "text": "Was bedeutet der Ausdruck „da capo“?",
+   "correct": "Noch einmal von vorn",
+   "wrong": [
+    "Alles kaputt",
+    "Von unten",
+    "Da vorne"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "politik",
+   "text": "Was sagen Politiker häufig, wenn sie „zweiseitig“ meinen?",
+   "correct": "bilateral",
+   "wrong": [
+    "bilingual",
+    "bisexuell",
+    "bipolar"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Zu welcher Tierunterordnung gehört die Blindschleiche?",
+   "correct": "Echsen",
+   "wrong": [
+    "Schlangen",
+    "Kröten",
+    "Würmer"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Was gehört nicht zu den Geschenken der Heiligen Drei Könige?",
+   "correct": "Salbei",
+   "wrong": [
+    "Gold",
+    "Myrrhe",
+    "Weihrauch"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Wo liegen die Appalachen?",
+   "correct": "USA",
+   "wrong": [
+    "Italien",
+    "Frankreich",
+    "Argentinien"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Wer siegte 333 v. Chr. in der Schlacht bei Issos?",
+   "correct": "Alexander der Große",
+   "wrong": [
+    "Napoleon",
+    "Spartacus",
+    "Hannibal"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "politik",
+   "text": "Wie heißt das russische Parlament?",
+   "correct": "Duma",
+   "wrong": [
+    "Datscha",
+    "Borschtsch",
+    "Gulag"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Chromosom haben in der Regel nur Männer?",
+   "correct": "Y-Chromosom",
+   "wrong": [
+    "Beta-Blocker",
+    "Vitamin C",
+    "Gamma-Strahlen"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Ein solventer Mensch ist …?",
+   "correct": "zahlungsfähig",
+   "wrong": [
+    "pleite",
+    "widerborstig",
+    "redegewandt"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "politik",
+   "text": "Was sind Demoskopen?",
+   "correct": "Meinungsforscher",
+   "wrong": [
+    "Kredithaie",
+    "Zahnärzte",
+    "Sternkundige"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Wie lautet der alte deutsche Name für Primaten?",
+   "correct": "Herrentiere",
+   "wrong": [
+    "Erdsatelliten",
+    "Camper",
+    "Oberschüler"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie nennt der Biologe die farbgebenden Substanzen in den Zellen von Pflanzen und Tieren?",
+   "correct": "Pigmente",
+   "wrong": [
+    "Streptokokken",
+    "Allergene",
+    "Mikroskop"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Welchem Staat kauften die USA 1867 Alaska ab?",
+   "correct": "Russland",
+   "wrong": [
+    "Kanada",
+    "England",
+    "Dänemark"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Wie nennt man in der katholischen Kirche die Lossprechung von Sünden?",
+   "correct": "Absolution",
+   "wrong": [
+    "Absonderung",
+    "Absorbation",
+    "Abstoß"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Welche dieser Inseln gehört zu den Kleinen Sundainseln?",
+   "correct": "Bali",
+   "wrong": [
+    "Spiekeroog",
+    "Hawaii",
+    "Korfu"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Um was für ein Kleidungsstück handelt es sich bei einem persischen Tschador?",
+   "correct": "Frauenschleier",
+   "wrong": [
+    "Männerreithose",
+    "Priesterhut",
+    "Soldatenrock"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Was bedeutet im Altgriechischen das Wort Charakter?",
+   "correct": "das Eingeprägte",
+   "wrong": [
+    "Atem",
+    "Bauchnabel",
+    "Ansprechbarkeit"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem US-Bundesstaat liegt Las Vegas?",
+   "correct": "Nevada",
+   "wrong": [
+    "Kalifornien",
+    "Texas",
+    "South Carolina"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Wie lautete der ursprüngliche Name von New York?",
+   "correct": "Neu-Amsterdam",
+   "wrong": [
+    "Neu-Haarlem",
+    "Neu-Rotterdam",
+    "Neu-London"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Was bedeutet der Begriff Diskothek wörtlich übersetzt?",
+   "correct": "Scheibensammlung",
+   "wrong": [
+    "Tanzhalle",
+    "Heiratsmarkt",
+    "Nachtlager"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Zu welchem Staat zählt Tasmanien?",
+   "correct": "Australien",
+   "wrong": [
+    "Madagaskar",
+    "Argentinien",
+    "Indonesien"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Was macht man in der Grammatik mit einem Verb, wenn man es beugt?",
+   "correct": "konjugieren",
+   "wrong": [
+    "deklinieren",
+    "extrahieren",
+    "tranchieren"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist ein Rhombus?",
+   "correct": "Viereck",
+   "wrong": [
+    "männliche Hornisse",
+    "mit Gas betriebener Bus",
+    "bemaltes Kirchenfenster"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Wie nennt man die Lobrede auf einen Preisträger?",
+   "correct": "Laudatio",
+   "wrong": [
+    "Tirade",
+    "Ovation",
+    "Konjugation"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "sport",
+   "text": "Wie nennt man die Kegel beim Bowling?",
+   "correct": "Pins",
+   "wrong": [
+    "Blocks",
+    "Pales",
+    "Posts"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Wie heißt der größte See Südamerikas?",
+   "correct": "Titicacasee",
+   "wrong": [
+    "Humboldtsee",
+    "Platasee",
+    "Chacosee"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist eine Hybride?",
+   "correct": "Kreuzung",
+   "wrong": [
+    "Zapfsäule",
+    "Wasserkur",
+    "Heilpraktikerin"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie heißt die Lehre vom Herzen und den Herzkrankheiten?",
+   "correct": "Kardiologie",
+   "wrong": [
+    "Neurologie",
+    "Karzinologie",
+    "Hämatologie"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "essen",
+   "text": "Welcher Ausdruck ist in Österreich für die Johannisbeere gebräuchlich?",
+   "correct": "Ribisel",
+   "wrong": [
+    "Zwetschke",
+    "Marille",
+    "Preiselbeere"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Wie nennt man die von Greifvögeln und Eulen ausgewürgten Klumpen unverdaulicher Nahrung?",
+   "correct": "Gewölle",
+   "wrong": [
+    "Gewürg",
+    "Gebrechen",
+    "Gespei"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Welcher dieser Preise wird nicht für Filme vergeben?",
+   "correct": "Ingeborg-Bachmann-Preis",
+   "wrong": [
+    "César",
+    "Goldene Palme von Cannes",
+    "Oscar"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "sport",
+   "text": "Wie heißt der Rückschlag nach dem gegnerischen Aufschlag beim Tennis?",
+   "correct": "Return",
+   "wrong": [
+    "Set Point",
+    "Slice",
+    "Net"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "technik",
+   "text": "Woraus wird Biodiesel gewonnen?",
+   "correct": "Raps",
+   "wrong": [
+    "Ginster",
+    "Mais",
+    "Narzisse"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Zu welcher Vogelfamilie gehört die Elster?",
+   "correct": "Rabenvögel",
+   "wrong": [
+    "Drosseln",
+    "Möwen",
+    "Reiher"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "film",
+   "text": "Wie viele Finger hat Micky Maus an einer Hand?",
+   "correct": "4 Finger",
+   "wrong": [
+    "2 Finger",
+    "3 Finger",
+    "5 Finger"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Welches dieser Tiere gehört nicht zu den Lurchen?",
+   "correct": "Sumpfotter",
+   "wrong": [
+    "Grottenolm",
+    "Feuersalamander",
+    "Geburtshelferkröte"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Was bedeutet Film im eigentlichen Wortsinn?",
+   "correct": "Dünne Haut",
+   "wrong": [
+    "Schatten",
+    "Abfolge",
+    "Mondschein"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "In welcher Stadt ruhen die Gebeine der Heiligen Drei Könige?",
+   "correct": "Köln",
+   "wrong": [
+    "Triest",
+    "Rom",
+    "Nantes"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie nennt man die chirurgische Korrektur der Nase?",
+   "correct": "Rhinoplastik",
+   "wrong": [
+    "Otoplastik",
+    "Blepharoplastik",
+    "Mammaplastik"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Wie nennen Seeleute die Nordsee bei Sturm?",
+   "correct": "Blanker Hans",
+   "wrong": [
+    "Blaue Marie",
+    "Grüner Heinrich",
+    "Nasse Ulla"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Disziplin der Leichtathletik werden nacheinander ein „hop“, „step“ und „jump“ ausgeführt?",
+   "correct": "Dreisprung",
+   "wrong": [
+    "Hochsprung",
+    "Weitsprung",
+    "Stabhochsprung"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist eine Anämie?",
+   "correct": "Blutarmut",
+   "wrong": [
+    "Gedächtnislücke",
+    "Freilassung von Gefangenen",
+    "Rhetorisches Mittel"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "sport",
+   "text": "Welche Schachfigur darf ausschließlich diagonal über das Schachbrett geführt werden?",
+   "correct": "Läufer",
+   "wrong": [
+    "Dame",
+    "Turm",
+    "König"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Wo findet die Kunstausstellung „documenta“ statt?",
+   "correct": "Kassel",
+   "wrong": [
+    "München",
+    "Düsseldorf",
+    "Leipzig"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was entdeckte Robert Koch?",
+   "correct": "Tuberkelbazillus",
+   "wrong": [
+    "Penicillin",
+    "Röntgenstrahlen",
+    "Insulin"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Wer von diesen vieren ist kein Vogel?",
+   "correct": "Pfauenauge",
+   "wrong": [
+    "Wellensittich",
+    "Goldammer",
+    "Rotkehlchen"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "essen",
+   "text": "Wie heißt das Getränk, das man sich nach dem Essen gönnt?",
+   "correct": "Digestif",
+   "wrong": [
+    "Amuse-Gueule",
+    "Bombe finale",
+    "Aperitif"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "politik",
+   "text": "Unter welchem Syndrom leidet ein stets müder und gleichgültiger Mitarbeiter?",
+   "correct": "Burnout",
+   "wrong": [
+    "Mobbing",
+    "Key-Account",
+    "Outsourcing"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Was speichern Kamele in ihren Höckern?",
+   "correct": "Fett",
+   "wrong": [
+    "Luft",
+    "Milch",
+    "Urin"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "politik",
+   "text": "Wo entwarfen 12 Staats- und Regierungschefs im Dezember 1991 die Europäische Union?",
+   "correct": "Maastricht",
+   "wrong": [
+    "Wien",
+    "Liverpool",
+    "Hamburg"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was streut man normalerweise auf sein Frühstücksei?",
+   "correct": "Natriumchlorid",
+   "wrong": [
+    "Ammoniumnitrat",
+    "Calciumcarbonat",
+    "Paracetamol"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Welcher dieser Ausdrücke bezeichnet kein Pferd?",
+   "correct": "Bache",
+   "wrong": [
+    "Mähre",
+    "Klepper",
+    "Gaul"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "essen",
+   "text": "Von welchem Begriff leitet sich der Name des Pfifferlings ab?",
+   "correct": "Pfeffer",
+   "wrong": [
+    "Pfeifer",
+    "Pfeiler",
+    "Pfaffe"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "politik",
+   "text": "Wie nennt man den Schlussvortrag von Verteidigung oder Staatsanwaltschaft vor Gericht?",
+   "correct": "Plädoyer",
+   "wrong": [
+    "Predigt",
+    "Prolog",
+    "Referat"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Welche Tiere gehören zur Familie der Felidae?",
+   "correct": "Katzen",
+   "wrong": [
+    "Hunde",
+    "Vögel",
+    "Hamster"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "essen",
+   "text": "Woher kommt die aus der Werbung bekannte Piemont-Kirsche?",
+   "correct": "Italien",
+   "wrong": [
+    "Spanien",
+    "Frankreich",
+    "Kroatien"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser südamerikanischen Länder hat keine Meeresküste?",
+   "correct": "Bolivien",
+   "wrong": [
+    "Kolumbien",
+    "Brasilien",
+    "Ecuador"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Wie hieß Buddha vor seiner Erleuchtung?",
+   "correct": "Siddhartha Gautama",
+   "wrong": [
+    "Ananda",
+    "Ashoka",
+    "Bodhidharma"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Welcher dieser Künstler zählt zu den bildenden Künstlern?",
+   "correct": "Maler",
+   "wrong": [
+    "Schauspieler",
+    "Lyriker",
+    "Komponist"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was untersuchen Petrologen?",
+   "correct": "Gestein",
+   "wrong": [
+    "Darmkrankheiten",
+    "Öltanker",
+    "Russische Geschichte"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "politik",
+   "text": "Wie nennen Kaufleute den letzten Tag des Monats?",
+   "correct": "Ultimo",
+   "wrong": [
+    "Exitus",
+    "Finish",
+    "Finale"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Wem verdankt der Teddybär seinen Namen?",
+   "correct": "Theodore Roosevelt",
+   "wrong": [
+    "Telly Savalas",
+    "Ted Turner",
+    "Prinz Edward"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Welcher Konfession gehörte John F. Kennedy an?",
+   "correct": "römisch-katholisch",
+   "wrong": [
+    "buddhistisch",
+    "jüdisch",
+    "puritanisch"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "technik",
+   "text": "Wer erfand den Blitzableiter?",
+   "correct": "Benjamin Franklin",
+   "wrong": [
+    "Franklin D. Roosevelt",
+    "Henry Ford",
+    "Thomas A. Edison"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Wie nennt man die kulturelle Bewegung in Europa im Übergang vom Mittelalter zur Neuzeit?",
+   "correct": "Renaissance",
+   "wrong": [
+    "Barock",
+    "Klassizismus",
+    "Romantik"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "politik",
+   "text": "Wer war August Bebel?",
+   "correct": "Mitgründer der SPD",
+   "wrong": [
+    "General im 1. Weltkrieg",
+    "Erster Vorsitzender der SED",
+    "Olympiasieger im Dressurreiten"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "technik",
+   "text": "Wer entwickelte 1876 den ersten funktionsfähigen Viertaktmotor?",
+   "correct": "Nikolaus Otto",
+   "wrong": [
+    "Gottlieb Daimler",
+    "Carl Benz",
+    "Rudolf Diesel"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Wie nennt man die im Wasser treibenden pflanzlichen und tierischen Kleinstlebewesen?",
+   "correct": "Plankton",
+   "wrong": [
+    "Krill",
+    "Tang",
+    "Mikrotom"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Wie nennt man ein Bauwerk mit einem achteckigen Grundriss?",
+   "correct": "Oktogon",
+   "wrong": [
+    "Pentagon",
+    "Octopus",
+    "Pantaleon"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Metall wird mit Kupfer legiert, um Messing zu erhalten?",
+   "correct": "Zink",
+   "wrong": [
+    "Eisen",
+    "Silber",
+    "Blei"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Wie lautet der deutsche Begriff für Konsonant?",
+   "correct": "Mitlaut",
+   "wrong": [
+    "Umlaut",
+    "Vorlaut",
+    "Selbstlaut"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "essen",
+   "text": "Was bekommt man, wenn man in einem Restaurant in Österreich Karfiol bestellt?",
+   "correct": "Blumenkohl",
+   "wrong": [
+    "Spitzkohl",
+    "Weißkohl",
+    "Rotkohl"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "musik",
+   "text": "Welche dieser Personen wurde nicht in Wien geboren?",
+   "correct": "Wolfgang Amadeus Mozart",
+   "wrong": [
+    "Romy Schneider",
+    "Niki Lauda",
+    "Peter Alexander"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Welches Gewand gehörte nicht zur Kleidung der alten Römer?",
+   "correct": "Burnus",
+   "wrong": [
+    "Stola",
+    "Tunika",
+    "Toga"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "musik",
+   "text": "Zu welcher Band gehört der ehemalige Friseur Thomas D.?",
+   "correct": "Die Fantastischen 4",
+   "wrong": [
+    "Rödelheim Hartreim",
+    "Rammstein",
+    "Wolfsheim"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "politik",
+   "text": "Welcher Begriff aus dem Kasino-Jargon steht für besonders bedeutende Aktiengesellschaften?",
+   "correct": "Blue Chips",
+   "wrong": [
+    "Rouge ou noir",
+    "Zero-Bounds",
+    "Jetons"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Wie nennt man Nadelhölzer noch?",
+   "correct": "Koniferen",
+   "wrong": [
+    "Koryphäen",
+    "Korinthen",
+    "Koriander"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie nennt man die längste Seite eines rechtwinkligen Dreiecks?",
+   "correct": "Hypotenuse",
+   "wrong": [
+    "Tangente",
+    "Sekante",
+    "Kathete"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Was sind die Salomonen?",
+   "correct": "Inselgruppe",
+   "wrong": [
+    "Virenstamm",
+    "Forellen",
+    "Satanisten"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "technik",
+   "text": "Wie bezeichnet man in der Informatik eine Sicherungskopie auf einem zweiten Datenträger?",
+   "correct": "Backup",
+   "wrong": [
+    "Download",
+    "Plug In",
+    "Scroll"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "essen",
+   "text": "Woraus wird Safran gewonnen?",
+   "correct": "Krokus",
+   "wrong": [
+    "Tulpe",
+    "Rose",
+    "Orchidee"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "sport",
+   "text": "Wie nennt man in der Schifffahrt die dem Wind zugewandte Seite des Schiffes?",
+   "correct": "Luv",
+   "wrong": [
+    "Lee",
+    "Backbord",
+    "Steuerbord"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was versteht man unter Ökotrophologie?",
+   "correct": "Ernährungswissenschaft",
+   "wrong": [
+    "Umweltschutz",
+    "Heimlichtuerei",
+    "biologische Düngung"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "essen",
+   "text": "Welches Gemüse bezeichnet man auch als Spargelkohl?",
+   "correct": "Brokkoli",
+   "wrong": [
+    "Radieschen",
+    "Kohlrabi",
+    "Wirsing"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was bezeichnet man als Aurora borealis?",
+   "correct": "Polarlicht",
+   "wrong": [
+    "Schwarze Orchidee",
+    "Tiefseebeben",
+    "Kinderhochzeit"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Welches Satzzeichen wird auch Kolon genannt?",
+   "correct": "Doppelpunkt",
+   "wrong": [
+    "Punkt",
+    "Komma",
+    "Fragezeichen"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist ein Labradorit?",
+   "correct": "Schmuckstein",
+   "wrong": [
+    "Hunderasse",
+    "Himmelskörper",
+    "Klugschwätzer"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Was liebt der Philanthrop?",
+   "correct": "Menschen",
+   "wrong": [
+    "Tiere",
+    "Pflanzen",
+    "Pilze"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "essen",
+   "text": "Welche der folgenden Kulturpflanzen ist kein Getreide?",
+   "correct": "Buchweizen",
+   "wrong": [
+    "Roggen",
+    "Dinkel",
+    "Hafer"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "technik",
+   "text": "In welchem Jahr erschien das Computerspiel Tetris erstmals?",
+   "correct": "1984",
+   "wrong": [
+    "1978",
+    "1989",
+    "1994"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Was für ein Tier ist die Kellerassel?",
+   "correct": "Krebstier",
+   "wrong": [
+    "Zecke",
+    "Insekt",
+    "Spinne"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Wörter ist kein Palindrom?",
+   "correct": "Pascha",
+   "wrong": [
+    "Reliefpfeiler",
+    "Rentner",
+    "Anna"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "musik",
+   "text": "Was bedeutet Rock ’n’ Roll wörtlich übersetzt?",
+   "correct": "wiegen und rollen",
+   "wrong": [
+    "tanzen und rollen",
+    "singen und rollen",
+    "klatschen und rollen"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Auf welcher Insel liegt Tokio?",
+   "correct": "Honshu",
+   "wrong": [
+    "Borneo",
+    "Luzon",
+    "Hokkaido"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "technik",
+   "text": "Wie hieß das erste Spaceshuttle, das ins All flog?",
+   "correct": "Columbia",
+   "wrong": [
+    "Enterprise",
+    "Atlantis",
+    "Voyager"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Zu welcher Tierklasse gehören die Skorpione?",
+   "correct": "Spinnentiere",
+   "wrong": [
+    "Insekten",
+    "Säugetiere",
+    "Reptilien"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie viele Nullen hat eine Trillion im deutschen Zahlensystem?",
+   "correct": "18",
+   "wrong": [
+    "12",
+    "15",
+    "21"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "film",
+   "text": "Wie heißt der kleine Roboter mit Glühbirnenkopf, der Daniel Düsentrieb hilft?",
+   "correct": "Helferlein",
+   "wrong": [
+    "Kleine Leuchte",
+    "Funkenmännchen",
+    "Abraxas"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Welchem Gott widmeten die Germanen den Donnerstag?",
+   "correct": "Thor",
+   "wrong": [
+    "Wotan",
+    "Tyr",
+    "Baldr"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "film",
+   "text": "Wer erfand den dicken Comic-Kater Garfield?",
+   "correct": "Jim Davis",
+   "wrong": [
+    "Carl Barks",
+    "Dik Browne",
+    "Matt Groening"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "essen",
+   "text": "Was bedeutete das Wort Biskuit ursprünglich?",
+   "correct": "zweimal gebacken",
+   "wrong": [
+    "mit Honig gefüllt",
+    "schaumig geschlagen",
+    "Weizenmantel"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Welches dieser Schiffe gehörte nicht zur Expedition von Kolumbus im Jahr 1492?",
+   "correct": "Mayflower",
+   "wrong": [
+    "Pinta",
+    "Niña",
+    "Santa María"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Für welche Berufsgruppe wurde der Trenchcoat ursprünglich gefertigt?",
+   "correct": "Soldaten",
+   "wrong": [
+    "Torfstecher",
+    "Förster",
+    "Detektive"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist Genealogie?",
+   "correct": "Ahnenforschung",
+   "wrong": [
+    "Vererbungslehre",
+    "Gesteinskunde",
+    "Erziehungswissenschaft"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Welche Kunstepoche folgte in Europa auf das Barock?",
+   "correct": "Rokoko",
+   "wrong": [
+    "Jugendstil",
+    "Kubismus",
+    "Gotik"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Was bedeutete ursprünglich das Wort Zeitung?",
+   "correct": "Nachricht",
+   "wrong": [
+    "Morgen",
+    "Todesfall",
+    "Marktplatz"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Worunter leidet ein Patient, dem Adipositas bescheinigt wird?",
+   "correct": "Fettsucht",
+   "wrong": [
+    "Magersucht",
+    "Alkoholsucht",
+    "Spielsucht"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "sport",
+   "text": "Aus welchem Land stammt ursprünglich das Rugby?",
+   "correct": "England",
+   "wrong": [
+    "Australien",
+    "Schottland",
+    "USA"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Was soll bei einem Theaterbrand die Ausbreitung des Feuers verhindern?",
+   "correct": "eiserner Vorhang",
+   "wrong": [
+    "eiserne Lunge",
+    "eiserne Jungfrau",
+    "eiserne Maske"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Was bedeutet das Wort „Christus“?",
+   "correct": "Gesalbter",
+   "wrong": [
+    "König",
+    "Gekreuzigter",
+    "Herr"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Aus welchem chemischen Element besteht Ozon?",
+   "correct": "Sauerstoff",
+   "wrong": [
+    "Wasserstoff",
+    "Stickstoff",
+    "Kohlenstoff"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Wie lautet der geläufigere Name der Insel Kalaallit Nunaat?",
+   "correct": "Grönland",
+   "wrong": [
+    "Madagaskar",
+    "Borneo",
+    "Java"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Welche Großkatze kann als einzige ihre Krallen nicht vollständig einziehen?",
+   "correct": "Gepard",
+   "wrong": [
+    "Löwe",
+    "Leopard",
+    "Jaguar"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist eine Glyptothek?",
+   "correct": "Skulpturensammlung",
+   "wrong": [
+    "Wachsfigurenkabinett",
+    "Museumsrestaurant",
+    "Kupfersticharchiv"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Wie lautet der frühere Name von Taiwan?",
+   "correct": "Formosa",
+   "wrong": [
+    "Ceylon",
+    "Mandschurei",
+    "Macao"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Welche der folgenden Pflanzen gibt es tatsächlich?",
+   "correct": "Pestwurz",
+   "wrong": [
+    "Cholerawurz",
+    "Syphiliswurz",
+    "Mumpswurz"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Was versteht man unter einem Piktogramm?",
+   "correct": "Bildsymbol",
+   "wrong": [
+    "Eilbrief",
+    "Werbeplakat",
+    "Sportzeitung"
+   ],
+   "difficulty": "easy",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Was gehört zur Familie der Korbblütler?",
+   "correct": "Sonnenblume",
+   "wrong": [
+    "Tulpe",
+    "Veilchen",
+    "Rose"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "essen",
+   "text": "Welches japanische Kugelfischgericht ist bei unsachgemäßer Zubereitung hochgiftig?",
+   "correct": "Fugu",
+   "wrong": [
+    "Takeshi",
+    "Galma",
+    "Surimi"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Was ist die Amtssprache von Angola?",
+   "correct": "Portugiesisch",
+   "wrong": [
+    "Englisch",
+    "Spanisch",
+    "Französisch"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "sport",
+   "text": "Bei welchem europäischen Verein spielte der brasilianische Stürmer Ronaldo als Erstes?",
+   "correct": "PSV Eindhoven",
+   "wrong": [
+    "FC Barcelona",
+    "Standard Lüttich",
+    "FC Zürich"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "essen",
+   "text": "Was bekommt man, wenn man in Ostdeutschland Plinsen bestellt?",
+   "correct": "Eierkuchen",
+   "wrong": [
+    "Bratklopse",
+    "Linsenbratlinge",
+    "Butterkekse"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist ein Mezzanin?",
+   "correct": "Zwischengeschoss",
+   "wrong": [
+    "Vorsänger",
+    "Pausenclown",
+    "Gebetsrufer"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Welchen Schmetterling gibt es tatsächlich?",
+   "correct": "Kommafalter",
+   "wrong": [
+    "Punktfalter",
+    "Doppelpunktfalter",
+    "Semikolonfalter"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Welcher dieser Farbtöne ist ein Rot?",
+   "correct": "Karmin",
+   "wrong": [
+    "Ocker",
+    "Umbra",
+    "Azur"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Gift können Kartoffeln bilden, wenn sie zu viel Licht abbekommen?",
+   "correct": "Solanin",
+   "wrong": [
+    "Leptinoin",
+    "Sacchalin",
+    "Patatin"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Welche Insel gehört nicht zu den Ostfriesischen Inseln?",
+   "correct": "Amrum",
+   "wrong": [
+    "Norderney",
+    "Wangerooge",
+    "Juist"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "musik",
+   "text": "In welcher Stadt starb Richard Wagner?",
+   "correct": "Venedig",
+   "wrong": [
+    "Paris",
+    "Bayreuth",
+    "Augsburg"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Was bedeutete das Wort katholisch ursprünglich?",
+   "correct": "allgemein",
+   "wrong": [
+    "heilig",
+    "geistlich",
+    "erlösend"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Wie wird in der griechischen Mythologie der Zustand der Welt bezeichnet, bevor die Erde entstand?",
+   "correct": "Chaos",
+   "wrong": [
+    "Babel",
+    "Universum",
+    "Nirvana"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "musik",
+   "text": "Was versteht man unter einem Madrigal?",
+   "correct": "gesungenes Liebesgedicht",
+   "wrong": [
+    "Bürgermeister",
+    "Hochschulabschluss",
+    "spanisches Schloss"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Wie heißen die Gefäße, in denen die alten Ägypter die Eingeweide von Verstorbenen beisetzten?",
+   "correct": "Kanopen",
+   "wrong": [
+    "Kanonaden",
+    "Kanonissen",
+    "Kantaten"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Welcher dieser US-Präsidenten war am längsten im Amt?",
+   "correct": "Franklin D. Roosevelt",
+   "wrong": [
+    "John F. Kennedy",
+    "Richard Nixon",
+    "George Washington"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "politik",
+   "text": "Welche Internet-Adresse muss man eingeben, um die offizielle Homepage des Weißen Hauses zu erreichen?",
+   "correct": "www.whitehouse.gov",
+   "wrong": [
+    "www.whitehouse.de",
+    "www.whitehouse.com",
+    "www.whitehouse.uk"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Wozu dient das Züngeln einer Schlange hauptsächlich?",
+   "correct": "riechen",
+   "wrong": [
+    "schwitzen",
+    "tasten",
+    "Sauerstoff aufnehmen"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Zu welcher Pflanzenfamilie gehört die Erdnuss?",
+   "correct": "Schmetterlingsblütler",
+   "wrong": [
+    "Orchideen",
+    "Rosengewächse",
+    "Kreuzdorngewächse"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie lautete der Vorname des Arztes, nach dem die Alzheimer-Krankheit benannt ist?",
+   "correct": "Alois",
+   "wrong": [
+    "Bernhard",
+    "Werner",
+    "Hartmut"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Hefegebäck wird durch nochmaliges Backen Zwieback hergestellt?",
+   "correct": "Einback",
+   "wrong": [
+    "Mürbeteig",
+    "Spekulatius",
+    "Hefezopf"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "In welchem Land erschienen 1840 die ersten Briefmarken der Welt?",
+   "correct": "Großbritannien",
+   "wrong": [
+    "Deutschland",
+    "Frankreich",
+    "Spanien"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Wie heißt der größte See Europas?",
+   "correct": "Ladogasee",
+   "wrong": [
+    "Vänersee",
+    "Aralsee",
+    "Bodensee"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Welches Tier besitzt kein Elfenbein?",
+   "correct": "Nashorn",
+   "wrong": [
+    "Elefant",
+    "Walross",
+    "Flusspferd"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "essen",
+   "text": "Welche dieser Biersorten ist obergärig?",
+   "correct": "Kölsch",
+   "wrong": [
+    "Pils",
+    "Lager",
+    "Export"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was wurde mit dem foucaultschen Pendel nachgewiesen?",
+   "correct": "Erdrotation",
+   "wrong": [
+    "Sonnenzentrismus",
+    "Kontinentaldrift",
+    "Magnetismus"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Womit beschäftigt sich ein Androloge?",
+   "correct": "Männerheilkunde",
+   "wrong": [
+    "Tierheilkunde",
+    "Sprachheilkunde",
+    "Ohrenheilkunde"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "politik",
+   "text": "Wie alt muss ein Deutscher mindestens sein, um für das Bundespräsidentenamt kandidieren zu dürfen?",
+   "correct": "40",
+   "wrong": [
+    "30",
+    "16",
+    "18"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welcher Planet umkreist die Sonne in nur 88 Tagen?",
+   "correct": "Merkur",
+   "wrong": [
+    "Mars",
+    "Venus",
+    "Uranus"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "film",
+   "text": "In welchem Film will Woody Allen alias Jimmy Bond alle Männer töten, die größer als 1,40 Meter sind?",
+   "correct": "Casino Royale",
+   "wrong": [
+    "Der Stadtneurotiker",
+    "Ice Age",
+    "Bananas"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Was ist eine Eloge?",
+   "correct": "Lobrede",
+   "wrong": [
+    "Ehrenplatz",
+    "Hochsitz",
+    "Spannungsprüfer"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Wie nennen die Jäger einen Tierkadaver?",
+   "correct": "Luder",
+   "wrong": [
+    "Morchel",
+    "Losung",
+    "Balg"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Welches Land hat eine Staatsflagge mit rotem Kreis auf grünem Grund?",
+   "correct": "Bangladesch",
+   "wrong": [
+    "Griechenland",
+    "Japan",
+    "Südkorea"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Was ist nach der ursprünglichen Wortbedeutung der einzige Besitz von Proletariern?",
+   "correct": "Kinder",
+   "wrong": [
+    "Kraft",
+    "Lohn",
+    "Bett"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher der Großen Seen Nordamerikas gehört als einziger komplett zum Staatsgebiet der USA?",
+   "correct": "Michigansee",
+   "wrong": [
+    "Huronsee",
+    "Ontariosee",
+    "Eriesee"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Was bedeutet der vietnamesische Name Ho Chi Minh wörtlich übersetzt?",
+   "correct": "der Erleuchtete",
+   "wrong": [
+    "der Gütige",
+    "der Tiger",
+    "der Standhafte"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "musik",
+   "text": "Wer war Herbert von Karajans Vorgänger als Chefdirigent der Berliner Philharmoniker?",
+   "correct": "Wilhelm Furtwängler",
+   "wrong": [
+    "Leonard Bernstein",
+    "Paul Hindemith",
+    "Yehudi Menuhin"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Was bedeutet das griechische Wort „sarx“, von dem sich der Begriff Sarkasmus ableitet?",
+   "correct": "Fleisch",
+   "wrong": [
+    "Teufel",
+    "Fluch",
+    "Messer"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welcher Begründer der physikalischen Chemie erhielt 1909 den Chemie-Nobelpreis?",
+   "correct": "Wilhelm Ostwald",
+   "wrong": [
+    "Fritz Haber",
+    "Walther Nernst",
+    "Emil Fischer"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "film",
+   "text": "Welche Fernsehsendung wurde erstmals am 8. Mai 1954 ausgestrahlt?",
+   "correct": "Das Wort zum Sonntag",
+   "wrong": [
+    "Tagesschau",
+    "Plusminus",
+    "Tatort"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Laut Immanuel Kant ist Aufklärung der Ausgang des Menschen aus seiner selbstverschuldeten …?",
+   "correct": "Unmündigkeit",
+   "wrong": [
+    "Schlaflosigkeit",
+    "Transzendalität",
+    "Überbevölkerung"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "natur",
+   "text": "Was ist ein Dugong?",
+   "correct": "Seekuh",
+   "wrong": [
+    "Meditationswerkzeug",
+    "Tischtennisplatte",
+    "Klingel"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "technik",
+   "text": "Wo und wann wurde der erste Geldautomat aufgestellt?",
+   "correct": "London, 1967",
+   "wrong": [
+    "New York, 1970",
+    "Mailand, 1972",
+    "Tokyo, 1975"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Was war Katharina von Bora, bevor sie den Reformator Martin Luther heiratete?",
+   "correct": "Nonne",
+   "wrong": [
+    "Pastorin",
+    "Krankenschwester",
+    "Organistin"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "sport",
+   "text": "Wer gewann 1950 die erste Formel-1-Weltmeisterschaft?",
+   "correct": "Nino Farina",
+   "wrong": [
+    "Juan Manuel Fangio",
+    "Alberto Ascari",
+    "Jack Brabham"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "literatur",
+   "text": "Aus welchem Goethe-Drama stammt die Redewendung „Himmelhoch jauchzend, zum Tode betrübt“?",
+   "correct": "Egmont",
+   "wrong": [
+    "Faust",
+    "Clavigo",
+    "Stella"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "technik",
+   "text": "Wer gründete 1883 die Rheinische Gasmotorenfabrik in Mannheim?",
+   "correct": "Carl Friedrich Benz",
+   "wrong": [
+    "Gottlieb Daimler",
+    "Nikolaus August Otto",
+    "Rudolf Diesel"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "kunst",
+   "text": "Um was für ein Tier handelt es sich beim Zwietracht säenden Ratatöskr aus der nordischen Mythologie?",
+   "correct": "Eichhörnchen",
+   "wrong": [
+    "Drache",
+    "Rabe",
+    "Schlange"
+   ],
+   "difficulty": "hard",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  },
+  {
+   "category": "geschichte",
+   "text": "Wer flog am 16. Juni 1963 als erste Frau ins Weltall?",
+   "correct": "Walentina Tereschkowa",
+   "wrong": [
+    "Tatjana Vinnik",
+    "Nancy Akers",
+    "Jo-Berth Williams"
+   ],
+   "difficulty": "medium",
+   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
+  }
+ ]
+}
