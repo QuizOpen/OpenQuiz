@@ -1,0 +1,150 @@
+import type { GameRuleMessage } from '@openquiz/core';
+
+/**
+ * Meldungskatalog: jeder Text, den ein Spieler vom Server sieht, auf Deutsch und Englisch.
+ *
+ * Schlüssel ist der deutsche Text (wie bei gettext), Werte werden als `{name}` eingesetzt.
+ * Fehlerklassen und Benachrichtigungen nehmen nur Schlüssel dieses Katalogs an: Eine neue oder
+ * umformulierte Meldung ohne englische Fassung kompiliert nicht.
+ */
+const CATALOG = {
+  // --- Allgemein (HTTP) ---------------------------------------------------------
+  'Bitte melde dich an': 'Please sign in',
+  'Ungültige Eingabe': 'Invalid input',
+  'Interner Fehler': 'Internal error',
+  'Nicht gefunden': 'Not found',
+
+  // --- Konten und Anmeldung -----------------------------------------------------
+  'Bitte gib eine gültige E-Mail-Adresse ein': 'Please enter a valid email address',
+  'Der Code ist abgelaufen': 'The code has expired',
+  'Der Code ist ungültig': 'The code is invalid',
+  'Dieser Link ist abgelaufen': 'This link has expired',
+  'Dieser Link ist ungültig oder wurde schon benutzt': 'This link is invalid or has already been used',
+  'Ungültiges Token': 'Invalid token',
+  'Zu viele falsche Versuche. Fordere einen neuen Code an.': 'Too many wrong attempts. Request a new code.',
+  'Zu viele Versuche. Bitte warte etwas und versuche es erneut.': 'Too many attempts. Please wait a moment and try again.',
+  'Der Spitzname braucht mindestens einen Buchstaben': 'The nickname needs at least one letter',
+  'Der Spitzname muss 3 bis 24 Zeichen lang sein': 'The nickname must be 3 to 24 characters long',
+  'Dieser Spitzname ist nicht erlaubt': 'This nickname is not allowed',
+  'Dieser Spitzname ist reserviert': 'This nickname is reserved',
+  'Dieser Spitzname ist schon vergeben': 'This nickname is already taken',
+  'Erlaubt sind Buchstaben, Ziffern, Leerzeichen, Punkt, Bindestrich und Unterstrich':
+    'Allowed are letters, digits, spaces, period, hyphen and underscore',
+  'Konto nicht gefunden': 'Account not found',
+
+  // --- Partien ------------------------------------------------------------------
+  'Partie nicht gefunden': 'Game not found',
+  'Du gehörst nicht zu dieser Partie': 'You are not part of this game',
+  'Die Partie hat noch nicht begonnen': 'The game has not started yet',
+  'Die Partie läuft bereits': 'The game is already running',
+  'Diese Partie ist nicht möglich': 'This game is not possible',
+  'Diese Einladung gibt es nicht mehr': 'This invitation no longer exists',
+  'Diese Einladung ist abgelaufen': 'This invitation has expired',
+  'Nur der Einladende kann die Einladung zurückziehen': 'Only the inviting player can withdraw the invitation',
+  'Du kannst nicht gegen dich selbst spielen': 'You cannot play against yourself',
+  'Du kannst dich nicht selbst blockieren': 'You cannot block yourself',
+  'Als Gast kannst du höchstens {limit} Partien gleichzeitig spielen. Sichere dein Konto per E-Mail für mehr.':
+    'As a guest you can play at most {limit} games at once. Secure your account by email for more.',
+  'Du kannst höchstens {limit} Partien gleichzeitig spielen.': 'You can play at most {limit} games at once.',
+  'Es sind noch nicht genug Fragen für eine Partie vorhanden': 'There are not enough questions for a game yet',
+  'In dieser Kategorie sind nicht genug Fragen vorhanden': 'There are not enough questions in this category',
+  'Runde nicht gefunden': 'Round not found',
+  'Du kannst Fragen erst nach deiner abgeschlossenen Runde prüfen': 'You can only review questions after finishing your round',
+
+  // Spielregeln (aus @openquiz/core, siehe GameRuleMessage)
+  'Ein Spieler kann nicht gegen sich selbst spielen': 'A player cannot play against themselves',
+  'Falsche Zahl an Kategorie-Angeboten': 'Wrong number of category offers',
+  'Jede Runde braucht verschiedene Kategorien in richtiger Zahl': 'Each round needs the right number of different categories',
+  'Spieler gehört nicht zu dieser Partie': 'Player is not part of this game',
+  'Die Partie ist bereits beendet': 'The game is already over',
+  'Es ist kein Zug mehr offen': 'There is no open move left',
+  'Du bist nicht am Zug': 'It is not your turn',
+  'Du musst gerade keine Kategorie wählen': 'You do not need to choose a category right now',
+  'Zuerst muss eine Kategorie gewählt werden': 'A category must be chosen first',
+  'Diese Kategorie steht in dieser Runde nicht zur Wahl': 'This category is not available in this round',
+  'Falsche Zahl an Fragen': 'Wrong number of questions',
+  'Frage passt nicht zur Kategorie': 'Question does not match the category',
+  'Frage wurde in dieser Partie bereits verwendet': 'Question has already been used in this game',
+  'Ungültiger Index der richtigen Antwort': 'Invalid index of the correct answer',
+  'Fragen innerhalb einer Runde müssen verschieden sein': 'Questions within a round must be different',
+  'Gerade ist keine Frage für dich offen': 'There is no open question for you right now',
+  'Die Frage wurde noch nicht gestartet': 'The question has not been started yet',
+  'Ungültige Antwort': 'Invalid answer',
+
+  // --- Fragen, Meldungen, Beiträge ------------------------------------------------
+  'Frage nicht gefunden': 'Question not found',
+  'Version nicht gefunden': 'Version not found',
+  'Beitrag nicht gefunden': 'Contribution not found',
+  'Unbekannte Kategorie': 'Unknown category',
+  'Unbekannte Kategorie "{category}"': 'Unknown category "{category}"',
+  'Unbekannte Sprache': 'Unknown language',
+  'Unbekannter Status': 'Unknown status',
+  'Ungültige Schwierigkeit': 'Invalid difficulty',
+  'Ungültiger Meldegrund': 'Invalid report reason',
+  'Die Frage muss 10 bis 300 Zeichen lang sein': 'The question must be 10 to 300 characters long',
+  'Die Frage sollte mit einem Fragezeichen enden': 'The question should end with a question mark',
+  'Es werden genau 4 Antworten benötigt': 'Exactly 4 answers are required',
+  'Es werden genau 3 falsche Antworten benötigt': 'Exactly 3 wrong answers are required',
+  'Jede Antwort muss 1 bis 100 Zeichen lang sein': 'Each answer must be 1 to 100 characters long',
+  'Die Antworten müssen verschieden sein': 'The answers must be different',
+  'Die richtige Antwort muss einer der vier Antworten sein': 'The correct answer must be one of the four answers',
+  'Diese Frage kann nicht gemeldet werden': 'This question cannot be reported',
+  'Du kannst nur Fragen melden, die du im Spiel gesehen hast': 'You can only report questions you have seen in a game',
+  'Diese Frage kann nicht korrigiert werden': 'This question cannot be corrected',
+  'Du hast für diese Frage schon eine Korrektur eingereicht': 'You have already submitted a correction for this question',
+  'Die Korrektur ändert nichts': 'The correction does not change anything',
+  'Du hast schon {limit} Beiträge in Prüfung. Bitte warte, bis einige bearbeitet sind.':
+    'You already have {limit} contributions in review. Please wait until some have been processed.',
+  'Dieser Beitrag wurde schon entschieden': 'This contribution has already been decided',
+  'Eigene Beiträge darfst du nicht selbst freigeben': 'You cannot approve your own contributions',
+  'Die Frage hat keine offenen Meldungen': 'The question has no open reports',
+  '„In Prüfung“ ist nur für eingereichte Fragen mit offenem Beitrag möglich':
+    '“In review” is only possible for submitted questions with an open contribution',
+  'Gäste können keine Admins sein': 'Guests cannot be admins',
+  'Es muss mindestens ein Admin bleiben': 'At least one admin must remain',
+
+  // Berechtigungen (Schwellen kommen aus den Einstellungen)
+  'Fragen einreichen darfst du ab {games} Partien mit einem gesicherten Konto, das mindestens {days} Tage alt ist.':
+    'You can submit questions after {games} games with a secured account that is at least {days} days old.',
+  'Korrekturen darfst du ab {games} Partien mit einem gesicherten Konto, das mindestens {days} Tage alt ist.':
+    'You can propose corrections after {games} games with a secured account that is at least {days} days old.',
+  'Beiträge prüfen dürfen Reviewer.': 'Only reviewers can review contributions.',
+  'Das dürfen nur Admins.': 'Only admins can do that.',
+  'Dazu fehlt dir die Berechtigung': 'You do not have permission to do that',
+
+  // --- Benachrichtigungen -----------------------------------------------------------
+  'Höchstens {limit} Geräte pro Konto': 'At most {limit} devices per account',
+  'Unbekannter Kanal': 'Unknown channel',
+  'Diese Adresse ist für Benachrichtigungen nicht erlaubt': 'This address is not allowed for notifications',
+  'Schlüssel für Web-Push fehlen': 'Web push keys are missing',
+  'Es geht los!': "Let's go!",
+  '{name} hat deine Herausforderung angenommen. Wähle die erste Kategorie.':
+    '{name} accepted your challenge. Choose the first category.',
+  'Du bist dran': 'Your turn',
+  '{name} hat gespielt.': '{name} has played.',
+  'Erinnerung': 'Reminder',
+  '{name} wartet auf deinen Zug.': '{name} is waiting for your move.',
+  'Partie beendet': 'Game over',
+  'Sieh dir das Ergebnis gegen {name} an.': 'See your result against {name}.',
+} as const satisfies Record<string, string>;
+
+export type Language = 'de' | 'en';
+export const LANGUAGES: readonly Language[] = ['de', 'en'];
+
+export type Message = keyof typeof CATALOG;
+export type MessageParams = Readonly<Record<string, string | number>>;
+
+// Jede Regelmeldung aus core muss im Katalog stehen (sonst Typfehler hier).
+type Covered<T extends Message> = T;
+export type CoreRuleMessage = Covered<GameRuleMessage>;
+
+/** Setzt die Meldung in der gewünschten Sprache zusammen. Fehlende Werte bleiben als `{name}` stehen. */
+export function renderMessage(message: Message, language: Language, params: MessageParams = {}): string {
+  const template: string = language === 'en' ? CATALOG[message] : message;
+  return template.replace(/\{(\w+)\}/g, (whole, name: string) => (name in params ? String(params[name]) : whole));
+}
+
+/** Alle Einträge, für die Vollständigkeitsprüfung in den Tests. */
+export function catalogEntries(): { de: Message; en: string }[] {
+  return (Object.keys(CATALOG) as Message[]).map((de) => ({ de, en: CATALOG[de] }));
+}

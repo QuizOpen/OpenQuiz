@@ -1,3 +1,6 @@
+import { DomainError } from '../errors';
+import type { Message, MessageParams } from '../messages';
+
 export type AuthErrorCode =
   | 'invalid_email'
   | 'invalid_nickname'
@@ -8,12 +11,9 @@ export type AuthErrorCode =
   | 'expired'
   | 'unauthenticated';
 
-export class AuthError extends Error {
-  constructor(
-    public readonly code: AuthErrorCode,
-    message: string,
-  ) {
-    super(message);
+export class AuthError extends DomainError<AuthErrorCode> {
+  constructor(code: AuthErrorCode, message: Message, params?: MessageParams) {
+    super(code, message, params);
     this.name = 'AuthError';
   }
 }

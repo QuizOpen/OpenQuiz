@@ -1,4 +1,5 @@
 import type { Db } from '../db/types';
+import { renderMessage, type Language, type Message } from '../messages';
 import type { NotificationKind, Notifier } from '../games/types';
 import { listSubscriptions } from './subscriptions';
 import type { ChannelSenders, PushPayload, Subscription } from './types';
@@ -10,12 +11,14 @@ export interface NotifierOptions {
   onError?: (err: unknown, sub: Subscription) => void;
 }
 
-const TEXTS: Record<NotificationKind, (nick: string) => { title: string; body: string }> = {
-  game_started: (n) => ({ title: 'Es geht los!', body: `${n} hat deine Herausforderung angenommen. Wähle die erste Kategorie.` }),
-  your_turn: (n) => ({ title: 'Du bist dran', body: `${n} hat gespielt.` }),
-  reminder: (n) => ({ title: 'Erinnerung', body: `${n} wartet auf deinen Zug.` }),
-  game_finished: (n) => ({ title: 'Partie beendet', body: `Sieh dir das Ergebnis gegen ${n} an.` }),
+const TEXTS: Record<NotificationKind, { title: Message; body: Message }> = {
+  game_started: { title: 'Es geht los!', body: '{name} hat deine Herausforderung angenommen. Wähle die erste Kategorie.' },
+  your_turn: { title: 'Du bist dran', body: '{name} hat gespielt.' },
+  reminder: { title: 'Erinnerung', body: '{name} wartet auf deinen Zug.' },
+  game_finished: { title: 'Partie beendet', body: 'Sieh dir das Ergebnis gegen {name} an.' },
 };
+
+const FALLBACK_NAME: Record<Language, string> = { de: 'Dein Gegner', en: 'Your opponent' };
 
 /**
  * Verteilt Benachrichtigungen: erst ins Postfach (für Polling), dann an alle Geräte des Kontos.
@@ -37,13 +40,23 @@ export function createNotifier(opts: NotifierOptions): Notifier {
       const subs = await listSubscriptions(db, accountId);
       if (subs.length === 0) return;
 
-      const opponent = await db.query<{ nickname: string }>(
-        `SELECT a.nickname FROM games g JOIN accounts a ON a.id = CASE WHEN g.player0_id = $2 THEN g.player1_id ELSE g.player0_id END
+      // Konten haben keine Sprache; die Partie hat eine, und in ihr spielt der Empfänger gerade.
+      const game = await db.query<{ language: string; nickname: string | null }>(
+        `SELECT g.language, a.nickname FROM games g
+           LEFT JOIN accounts a ON a.id = CASE WHEN g.player0_id = $2 THEN g.player1_id ELSE g.player0_id END
           WHERE g.id = $1`,
         [gameId, accountId],
       );
-      const text = TEXTS[kind](opponent.rows[0]?.nickname ?? 'Dein Gegner');
-      const payload: PushPayload = { kind, gameId, url: `/game/${gameId}`, ...text };
+      const language: Language = game.rows[0]?.language === 'en' ? 'en' : 'de';
+      const name = game.rows[0]?.nickname ?? FALLBACK_NAME[language];
+      const { title, body } = TEXTS[kind];
+      const payload: PushPayload = {
+        kind,
+        gameId,
+        url: `/game/${gameId}`,
+        title: renderMessage(title, language),
+        body: renderMessage(body, language, { name }),
+      };
 
       await Promise.all(
         subs.map(async (sub) => {

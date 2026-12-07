@@ -81,13 +81,13 @@
             </div>
           </form>
         {:else}
-          {#if session.role === 'reviewer' || session.role === 'admin'}
+          {#if session.can('review_submission')}
             <a role="menuitem" class="item" href="/review" onclick={close}>Review</a>
           {/if}
-          {#if session.role === 'admin'}
+          {#if session.can('manage_questions')}
             <a role="menuitem" class="item" href="/admin" onclick={close}>{t('menu.admin')}</a>
           {/if}
-          {#if session.role === 'reviewer' || session.role === 'admin'}<hr />{/if}
+          {#if session.can('review_submission')}<hr />{/if}
           <button role="menuitem" class="item" onclick={startEdit}>{t('menu.changeNickname')}</button>
           {#if session.account.isGuest}
             <a role="menuitem" class="item" href="/login" onclick={close}>{t('menu.login')}</a>

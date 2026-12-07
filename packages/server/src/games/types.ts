@@ -1,5 +1,7 @@
 import type { PlayerView } from '@openquiz/core';
 import type { Db } from '../db/types';
+import { DomainError } from '../errors';
+import type { Message, MessageParams } from '../messages';
 
 export type GameErrorCode =
   | 'not_found'
@@ -12,12 +14,9 @@ export type GameErrorCode =
   | 'expired'
   | 'rule_violation';
 
-export class GameError extends Error {
-  constructor(
-    public readonly code: GameErrorCode,
-    message: string,
-  ) {
-    super(message);
+export class GameError extends DomainError<GameErrorCode> {
+  constructor(code: GameErrorCode, message: Message, params?: MessageParams) {
+    super(code, message, params);
     this.name = 'GameError';
   }
 }

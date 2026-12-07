@@ -11,8 +11,10 @@ import {
   currentActor,
   forfeit,
   markReminderSent,
+  questionTimeLeft,
   scoreForSlot0,
   scores,
+  startQuestion,
   toPlayerView,
   type GameState,
   type PoolQuestion,
@@ -47,6 +49,11 @@ function newGame(overrides: { starter?: Slot; mode?: 'friend' | 'random' } = {})
   });
 }
 
+/** Startet die offene Frage `elapsedMs` vor `now` und beantwortet sie zu `now`. */
+function answer(state: GameState, slot: Slot, choice: number | null, now: number, elapsedMs = 1) {
+  return answerQuestion(startQuestion(state, slot, now - elapsedMs), slot, choice, now);
+}
+
 /** Spielt eine Runde: Chooser wählt, beide beantworten alle Fragen. */
 function playRound(state: GameState, correctFor: [boolean, boolean], now = 1): GameState {
   let s = state;
@@ -57,7 +64,7 @@ function playRound(state: GameState, correctFor: [boolean, boolean], now = 1): G
   for (let i = 0; i < GAME_CONFIG.questionsPerRound * 2; i++) {
     const a = currentActor(s)!;
     const wantCorrect = correctFor[a.slot];
-    ({ state: s } = answerQuestion(s, a.slot, { choice: wantCorrect ? 1 : 0, elapsedMs: 1000 }, now));
+    ({ state: s } = answer(s, a.slot, wantCorrect ? 1 : 0, now, 1000));
   }
   return s;
 }
@@ -94,7 +101,7 @@ describe('Spielablauf', () => {
     for (let i = 0; i < 6; i++) {
       const a = currentActor(g)!;
       order.push(a.slot);
-      ({ state: g } = answerQuestion(g, a.slot, { choice: 1, elapsedMs: 100 }, 2));
+      ({ state: g } = answer(g, a.slot, 1, 2, 100));
     }
     expect(order).toEqual([0, 0, 0, 1, 1, 1]);
     // Die nächste Runde wählt der Gegner, der zuletzt gespielt hat.
@@ -120,9 +127,9 @@ describe('Spielablauf', () => {
   it('meldet richtige/falsche Antwort samt richtigem Index zurück', () => {
     let g = newGame();
     g = chooseCategory(g, 0, 'geo', questionsFor('geo', 2), 1);
-    const right = answerQuestion(g, 0, { choice: 2, elapsedMs: 500 }, 2);
+    const right = answer(g, 0, 2, 2, 500);
     expect(right.result).toEqual({ correct: true, timedOut: false, correctIndex: 2 });
-    const wrong = answerQuestion(g, 0, { choice: 3, elapsedMs: 500 }, 2);
+    const wrong = answer(g, 0, 3, 2, 500);
     expect(wrong.result).toEqual({ correct: false, timedOut: false, correctIndex: 2 });
   });
 });
@@ -135,7 +142,7 @@ describe('Regelverstöße', () => {
 
   it('verbietet Antworten vor der Kategorie-Wahl', () => {
     const g = newGame();
-    expect(() => answerQuestion(g, 0, { choice: 0, elapsedMs: 1 }, 1)).toThrow('Zuerst muss eine Kategorie');
+    expect(() => answer(g, 0, 0, 1, 1)).toThrow('Zuerst muss eine Kategorie');
   });
 
   it('verbietet eine Kategorie, die nicht angeboten wurde', () => {
@@ -155,7 +162,7 @@ describe('Regelverstöße', () => {
     g = chooseCategory(g, 0, 'geo', first, 1);
     for (let i = 0; i < 6; i++) {
       const a = currentActor(g)!;
-      ({ state: g } = answerQuestion(g, a.slot, { choice: 1, elapsedMs: 1 }, 2));
+      ({ state: g } = answer(g, a.slot, 1, 2, 1));
     }
     // Runde 2 (Chooser 1) darf keine Frage aus Runde 1 wiederverwenden.
     const reused = [first[0]!, ...questionsFor('history').slice(0, 2)].map((q, i) =>
@@ -164,13 +171,11 @@ describe('Regelverstöße', () => {
     expect(() => chooseCategory(g, 1, 'history', reused, 3)).toThrow('bereits verwendet');
   });
 
-  it('weist ungültige Antworten und Zeiten zurück', () => {
+  it('weist ungültige Antworten zurück', () => {
     let g = newGame();
     g = chooseCategory(g, 0, 'geo', questionsFor('geo'), 1);
-    expect(() => answerQuestion(g, 0, { choice: 4, elapsedMs: 1 }, 2)).toThrow('Ungültige Antwort');
-    expect(() => answerQuestion(g, 0, { choice: 1.5, elapsedMs: 1 }, 2)).toThrow('Ungültige Antwort');
-    expect(() => answerQuestion(g, 0, { choice: 1, elapsedMs: -5 }, 2)).toThrow('Zeitangabe');
-    expect(() => answerQuestion(g, 0, { choice: 1, elapsedMs: NaN }, 2)).toThrow('Zeitangabe');
+    expect(() => answer(g, 0, 4, 2)).toThrow('Ungültige Antwort');
+    expect(() => answer(g, 0, 1.5, 2)).toThrow('Ungültige Antwort');
   });
 
   it('verändert den Eingabezustand nicht (unveränderlich)', () => {
@@ -183,7 +188,7 @@ describe('Regelverstöße', () => {
   it('erlaubt nach Spielende keine Züge mehr', () => {
     let g = newGame();
     for (let r = 0; r < GAME_CONFIG.rounds; r++) g = playRound(g, [true, true]);
-    expect(() => answerQuestion(g, 0, { choice: 1, elapsedMs: 1 }, 9)).toThrow('beendet');
+    expect(() => answer(g, 0, 1, 9, 1)).toThrow('beendet');
     expect(() => forfeit(g, 0, 9)).toThrow('beendet');
   });
 });
@@ -192,7 +197,7 @@ describe('Zeitlimit', () => {
   it('zählt Zeitablauf (keine Antwort) als falsch', () => {
     let g = newGame();
     g = chooseCategory(g, 0, 'geo', questionsFor('geo'), 1);
-    const { result, state } = answerQuestion(g, 0, { choice: null, elapsedMs: 20_000 }, 2);
+    const { result, state } = answer(g, 0, null, 2, 20_000);
     expect(result.correct).toBe(false);
     expect(result.timedOut).toBe(true);
     expect(state.rounds[0]!.answers[0][0]!.choice).toBeNull();
@@ -202,8 +207,40 @@ describe('Zeitlimit', () => {
     let g = newGame();
     g = chooseCategory(g, 0, 'geo', questionsFor('geo'), 1);
     const limit = GAME_CONFIG.secondsPerQuestion * 1000 + GAME_CONFIG.graceMs;
-    expect(answerQuestion(g, 0, { choice: 1, elapsedMs: limit }, 2).result.correct).toBe(true);
-    expect(answerQuestion(g, 0, { choice: 1, elapsedMs: limit + 1 }, 2).result.correct).toBe(false);
+    expect(answer(g, 0, 1, 2, limit).result.correct).toBe(true);
+    expect(answer(g, 0, 1, 2, limit + 1).result.correct).toBe(false);
+  });
+
+  it('verlangt eine gestartete Frage, bevor geantwortet wird', () => {
+    let g = newGame();
+    g = chooseCategory(g, 0, 'geo', questionsFor('geo'), 1);
+    expect(() => answerQuestion(g, 0, 1, 2)).toThrow('noch nicht gestartet');
+  });
+
+  it('lässt die Uhr beim erneuten Start weiterlaufen und meldet die Restzeit', () => {
+    let g = newGame();
+    g = chooseCategory(g, 0, 'geo', questionsFor('geo'), 1);
+    g = startQuestion(g, 0, 1_000);
+    const again = startQuestion(g, 0, 6_000);
+    expect(again).toBe(g);
+    expect(questionTimeLeft(again, 6_000)).toBe(15_000);
+    expect(questionTimeLeft(again, 60_000)).toBe(0);
+  });
+
+  it('startet die Uhr nur für den Spieler am Zug', () => {
+    let g = newGame();
+    expect(() => startQuestion(g, 0, 1)).toThrow('Zuerst muss eine Kategorie');
+    g = chooseCategory(g, 0, 'geo', questionsFor('geo'), 1);
+    expect(() => startQuestion(g, 1, 1)).toThrow(GameRuleError);
+    expect(questionTimeLeft(g, 1)).toBeNull();
+  });
+
+  it('setzt die Uhr nach jeder Antwort zurück', () => {
+    let g = newGame();
+    g = chooseCategory(g, 0, 'geo', questionsFor('geo'), 1);
+    ({ state: g } = answer(g, 0, 1, 5_000, 2_000));
+    expect(g.questionStartedAt).toBeNull();
+    expect(() => answerQuestion(g, 0, 1, 6_000)).toThrow('noch nicht gestartet');
   });
 });
 
@@ -219,7 +256,7 @@ describe('Inaktivität', () => {
     let g = newGame();
     g = chooseCategory(g, 0, 'geo', questionsFor('geo'), 0);
     // Slot 0 spielt seine drei Fragen, dann ist Slot 1 am Zug und lässt die Zeit verstreichen.
-    for (let i = 0; i < 3; i++) ({ state: g } = answerQuestion(g, 0, { choice: 1, elapsedMs: 1 }, 10 * HOUR));
+    for (let i = 0; i < 3; i++) ({ state: g } = answer(g, 0, 1, 10 * HOUR, 1));
     expect(checkInactivity(g, 10 * HOUR + 71 * HOUR).kind).not.toBe('expired');
     const expired = applyExpiry(g, 10 * HOUR + 72 * HOUR);
     expect(expired.status).toBe('forfeited');
@@ -266,7 +303,7 @@ describe('Spieleransicht', () => {
     expect(view.rounds[0]!.myAnswers).toEqual([]);
     expect(JSON.stringify(view)).not.toContain('correctIndex');
 
-    ({ state: g } = answerQuestion(g, 0, { choice: 0, elapsedMs: 10 }, 2));
+    ({ state: g } = answer(g, 0, 0, 2, 10));
     view = toPlayerView(g, 0);
     expect(view.rounds[0]!.myAnswers).toHaveLength(1);
     expect(view.rounds[0]!.myAnswers[0]!.correctIndex).toBe(3);
@@ -275,20 +312,20 @@ describe('Spieleransicht', () => {
   it('zeigt die Antworten des Gegners erst nach der eigenen Runde', () => {
     let g = newGame();
     g = chooseCategory(g, 0, 'geo', questionsFor('geo'), 1);
-    for (let i = 0; i < 3; i++) ({ state: g } = answerQuestion(g, 0, { choice: 1, elapsedMs: 1 }, 2));
+    for (let i = 0; i < 3; i++) ({ state: g } = answer(g, 0, 1, 2, 1));
     // Slot 1 hat noch nicht gespielt: Slot 0 sieht noch nichts vom Gegner.
     // Slot 0 hat seine Runde beendet und sieht daher (leere) Gegner-Antworten.
     expect(toPlayerView(g, 1).rounds[0]!.opponentAnswers).toBeNull();
     expect(toPlayerView(g, 0).rounds[0]!.opponentAnswers).toEqual([]);
 
-    for (let i = 0; i < 3; i++) ({ state: g } = answerQuestion(g, 1, { choice: 1, elapsedMs: 1 }, 3));
+    for (let i = 0; i < 3; i++) ({ state: g } = answer(g, 1, 1, 3, 1));
     expect(toPlayerView(g, 1).rounds[0]!.opponentAnswers).toHaveLength(3);
   });
 
   it('zeigt einen Punktestand nur aus sichtbaren Antworten', () => {
     let g = newGame();
     g = chooseCategory(g, 0, 'geo', questionsFor('geo'), 1);
-    for (let i = 0; i < 3; i++) ({ state: g } = answerQuestion(g, 0, { choice: 1, elapsedMs: 1 }, 2));
+    for (let i = 0; i < 3; i++) ({ state: g } = answer(g, 0, 1, 2, 1));
     expect(toPlayerView(g, 1).scores).toEqual([0, 0]);
     expect(toPlayerView(g, 0).scores).toEqual([3, 0]);
   });

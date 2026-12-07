@@ -14,6 +14,9 @@ import {
   requestLogin,
   validateNickname,
 } from '../src/auth';
+import { ACCOUNT_TRANSFERS } from '../src/auth/merge';
+import { awardXp } from '../src/progression/xp';
+import { getLeaderboard } from '../src/progression/leaderboard';
 import { DAY, HOUR, MINUTE } from '../src/auth/config';
 import { MIGRATIONS_DIR, createTestEnv, lastLogin, type TestEnv } from './helpers';
 
@@ -332,6 +335,40 @@ describe('Gast sichern', () => {
     expect(reports.rowCount).toBe(1);
     const blocks = await db.query('SELECT 1 FROM blocks WHERE blocker_id = $1 AND blocked_id = $2', [existing.id, opponent.id]);
     expect(blocks.rowCount).toBe(1);
+  });
+
+  // Fehler: Die XP-Ereignisse des Gastes verschwanden mit ihm (ON DELETE CASCADE), nur die Summe
+  // kam an. Die Wochenrangliste (Summe der Ereignisse) passte danach nicht mehr zum XP-Stand.
+  it('übernimmt die XP-Ereignisse, damit die Wochenrangliste zum XP-Stand passt', async () => {
+    const db = env.deps.db;
+    await requestLogin(env.deps, { email: 'alt@example.com', ip: '6.3.0.1' });
+    const existing = (await redeemLink(env.deps, { token: lastLogin(env.mailer).token })).account;
+    const { account: guest } = await createGuest(env.deps, { ip: '6.3.0.2' });
+    const now = env.clock.now;
+    await awardXp(db, existing.id, 30, 'game', now);
+    await awardXp(db, guest.id, 45, 'game', now);
+    await db.query('UPDATE accounts SET games_played = 20 WHERE id = $1', [existing.id]);
+
+    await requestLogin(env.deps, { email: 'alt@example.com', ip: '6.3.0.2', guestAccountId: guest.id });
+    const merged = (await redeemLink(env.deps, { token: lastLogin(env.mailer).token })).account;
+
+    expect(merged.xp).toBe(75);
+    const board = await getLeaderboard(db, 'weekly', { viewerId: existing.id, now });
+    expect(board.me?.value).toBe(75);
+  });
+
+  it('ordnet jeden Fremdschlüssel auf accounts genau einem Modul zu, das ihn beim Zusammenführen überträgt', async () => {
+    const { rows } = await env.deps.db.query<{ col: string }>(
+      `SELECT c.conrelid::regclass::text || '.' || a.attname AS col
+         FROM pg_constraint c
+         JOIN pg_attribute a ON a.attrelid = c.conrelid AND a.attnum = ANY (c.conkey)
+        WHERE c.contype = 'f' AND c.confrelid = 'accounts'::regclass`,
+    );
+    const owned = ACCOUNT_TRANSFERS.flatMap((t) => t.columns);
+    expect(new Set(owned).size, 'eine Spalte gehört zwei Modulen').toBe(owned.length);
+    expect([...owned].sort(), 'neue Spalte mit Verweis auf accounts? In ihrem Modul übertragen (AccountTransfer)').toEqual(
+      rows.map((r) => r.col).sort(),
+    );
   });
 
   it('vermeidet eine Partie des Kontos gegen sich selbst beim Zusammenführen', async () => {

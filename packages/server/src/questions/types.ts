@@ -1,5 +1,7 @@
 import type { Role, ReportReason } from '@openquiz/core';
 import type { Db } from '../db/types';
+import { DomainError } from '../errors';
+import type { Message, MessageParams } from '../messages';
 
 export type QuestionErrorCode =
   | 'forbidden'
@@ -9,12 +11,9 @@ export type QuestionErrorCode =
   | 'limit_reached'
   | 'not_seen';
 
-export class QuestionError extends Error {
-  constructor(
-    public readonly code: QuestionErrorCode,
-    message: string,
-  ) {
-    super(message);
+export class QuestionError extends DomainError<QuestionErrorCode> {
+  constructor(code: QuestionErrorCode, message: Message, params?: MessageParams) {
+    super(code, message, params);
     this.name = 'QuestionError';
   }
 }
@@ -42,7 +41,8 @@ export interface QuestionInput extends Partial<Pick<QuestionContent, 'difficulty
   correctIndex: number;
 }
 
-export type QuestionStatus = 'unverified' | 'pending' | 'approved' | 'locked' | 'removed';
+export { QUESTION_STATUSES, type QuestionStatus } from '@openquiz/core';
+import type { ContributionStatus, QuestionStatus } from '@openquiz/core';
 
 export interface ContributionItem {
   id: string;
@@ -79,7 +79,7 @@ export interface ReviewQueue {
 export interface MyContribution {
   id: string;
   kind: 'new_question' | 'correction';
-  status: 'pending' | 'accepted' | 'rejected';
+  status: ContributionStatus;
   questionId: string;
   text: string;
   reviewNote: string | null;

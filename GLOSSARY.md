@@ -64,6 +64,14 @@ _Avoid_: Einreichung, Contribution, Vorschlag
 Ein **Beitrag**, der eine bestehende Frage ändern will.
 _Avoid_: Edit, Änderungsvorschlag
 
+**Fassung**:
+Ein Stand von Text, Antworten und richtiger Antwort einer Frage; jede angenommene **Korrektur** ergibt eine neue. In einer **Runde** gilt die Fassung vom Zeitpunkt der **Kategorie**-Wahl, auch wenn danach eine **Korrektur** angenommen wird.
+_Avoid_: Revision (im Text für Nutzer)
+
+**Zurückgezogen**:
+Der Ausgang eines **Beitrags**, den sein Autor (als Admin) selbst entfernt hat; das ist keine Ablehnung und zählt nicht zur **Annahmequote**.
+_Avoid_: abgelehnt (für diesen Fall)
+
 **Annahmequote**:
 Der Anteil angenommener an allen entschiedenen **Beiträgen** eines **Spielers**; zurückgezogene zählen nicht.
 _Avoid_: Erfolgsquote

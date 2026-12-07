@@ -6,7 +6,7 @@ import {
   chooseCategory,
   createFriendGame,
   forfeitGame,
-  getCurrentQuestion,
+  startQuestion,
   getGame,
   getInvite,
   getRoundReview,
@@ -68,7 +68,7 @@ async function playTurn(gameId: string, ids: [string, string], correct: boolean)
     await chooseCategory(deps, gameId, account, state.rounds[actor.roundIndex]!.categoryChoices[0]!);
     return;
   }
-  await getCurrentQuestion(deps, gameId, account);
+  await startQuestion(deps, gameId, account);
   const q = state.rounds[actor.roundIndex]!.questions[actor.questionIndex]!;
   await submitAnswer(deps, gameId, account, shownIndex(gameId, actor.slot, actor.roundIndex, actor.questionIndex, correct ? q.correctIndex : (q.correctIndex + 1) % 4));
 }
@@ -196,12 +196,12 @@ describe('Spielzüge', () => {
     expect(detail.view?.rounds[0]?.categoryId).toBe(choice);
     expect(JSON.stringify(detail.view)).not.toContain('correctIndex');
 
-    const q = await getCurrentQuestion(deps, gameId, a);
+    const q = await startQuestion(deps, gameId, a);
     expect(q.answers).toHaveLength(4);
     expect(q.text).toContain(choice);
     expect(q.secondsLimit).toBe(20);
     expect(JSON.stringify(q)).not.toContain('correct');
-    await expectGameError(getCurrentQuestion(deps, gameId, b), 'invalid_state');
+    await expectGameError(startQuestion(deps, gameId, b), 'invalid_state');
   });
 
   it('verlangt das Abrufen der Frage vor der Antwort', async () => {
@@ -217,9 +217,9 @@ describe('Spielzüge', () => {
     await chooseCategory(deps, gameId, a, state.rounds[0]!.categoryChoices[0]!);
     const correct = shownIndex(gameId, 0, 0, 0, (await readState(gameId)).rounds[0]!.questions[0]!.correctIndex);
 
-    await getCurrentQuestion(deps, gameId, a);
+    await startQuestion(deps, gameId, a);
     env.clock.advance(5_000);
-    const mid = await getCurrentQuestion(deps, gameId, a);
+    const mid = await startQuestion(deps, gameId, a);
     expect(mid.secondsLeft).toBe(15); // der erneute Abruf startet die Uhr nicht neu
 
     env.clock.advance(17_000); // insgesamt 22 s, über Limit plus Toleranz
@@ -233,7 +233,7 @@ describe('Spielzüge', () => {
     const state = await readState(gameId);
     await chooseCategory(deps, gameId, a, state.rounds[0]!.categoryChoices[0]!);
     const correct = shownIndex(gameId, 0, 0, 0, (await readState(gameId)).rounds[0]!.questions[0]!.correctIndex);
-    await getCurrentQuestion(deps, gameId, a);
+    await startQuestion(deps, gameId, a);
     env.clock.advance(3_000);
     const res = await submitAnswer(deps, gameId, a, correct);
     expect(res).toMatchObject({ correct: true, timedOut: false, correctIndex: correct });
@@ -244,7 +244,7 @@ describe('Spielzüge', () => {
     const { gameId, a } = await startedGame();
     const state = await readState(gameId);
     await chooseCategory(deps, gameId, a, state.rounds[0]!.categoryChoices[0]!);
-    await getCurrentQuestion(deps, gameId, a);
+    await startQuestion(deps, gameId, a);
     await submitAnswer(deps, gameId, a, 0);
     // Die nächste Frage wurde noch nicht gestartet, ein Replay schlägt fehl.
     await expectGameError(submitAnswer(deps, gameId, a, 0), 'invalid_state');
@@ -283,7 +283,7 @@ describe('Spielzüge', () => {
     expect(game.winner).toBe('0');
     expect(game.finished_at).not.toBeNull();
     // Beendete Partien lassen keine Züge mehr zu.
-    await expectGameError(getCurrentQuestion(deps, gameId, a), 'invalid_state');
+    await expectGameError(startQuestion(deps, gameId, a), 'invalid_state');
   });
 
   it('verwendet in einer Partie keine Frage doppelt und vermeidet bereits gesehene Fragen', async () => {
@@ -300,6 +300,25 @@ describe('Spielzüge', () => {
 
     const seen = await deps.db.query('SELECT count(*)::int AS n FROM seen_questions WHERE account_id = $1', [a]);
     expect(seen.rows[0]!.n).toBe(18);
+  });
+
+  it('stellt und wertet eine Frage in der Fassung vom Rundenbeginn, auch nach einer Korrektur', async () => {
+    const { gameId, a } = await startedGame();
+    await chooseCategory(deps, gameId, a, (await readState(gameId)).rounds[0]!.categoryChoices[0]!);
+    const q = (await readState(gameId)).rounds[0]!.questions[0]!;
+    // Während der Runde wird eine Korrektur angenommen: neuer Text, andere richtige Antwort.
+    await deps.db.query(
+      `INSERT INTO question_versions (question_id, version, text, answers, correct_index)
+       VALUES ($1, 2, 'Korrigierte Frage?', ARRAY['W','X','Y','Z'], $2)`,
+      [q.id, (q.correctIndex + 1) % 4],
+    );
+    await deps.db.query('UPDATE questions SET current_version = 2 WHERE id = $1', [q.id]);
+
+    const shown = await startQuestion(deps, gameId, a);
+    expect(shown.text).not.toBe('Korrigierte Frage?');
+    expect(shown.answers).not.toContain('W');
+    const res = await submitAnswer(deps, gameId, a, shownIndex(gameId, 0, 0, 0, q.correctIndex));
+    expect(res.correct).toBe(true);
   });
 
   it('lässt Aufgabe zu und wertet sie als Niederlage', async () => {
@@ -397,7 +416,7 @@ describe('Prüfung einer abgeschlossenen Runde', () => {
     await chooseCategory(deps, gameId, a, (await load(gameId)).rounds[0]!.categoryChoices[0]!);
     const st = await load(gameId);
     for (let i = 0; i < 3; i++) {
-      await getCurrentQuestion(deps, gameId, a);
+      await startQuestion(deps, gameId, a);
       await expect(getRoundReview(deps, gameId, a, 0)).rejects.toMatchObject({ code: 'invalid_state' });
       await submitAnswer(deps, gameId, a, i === 0 ? null : shownIndex(gameId, 0, 0, i, st.rounds[0]!.questions[i]!.correctIndex));
     }
@@ -423,11 +442,11 @@ describe('Gemischte Antworten', () => {
   it('zeigt die Antworten gemischt, wertet die angezeigte Position und nennt die richtige in Anzeige-Reihenfolge', async () => {
     const { gameId, a } = await startedGame();
     await chooseCategory(deps, gameId, a, (await readState(gameId)).rounds[0]!.categoryChoices[0]!);
-    const shown = await getCurrentQuestion(deps, gameId, a);
+    const shown = await startQuestion(deps, gameId, a);
     const db = await stored(shown.questionId);
     expect([...shown.answers].sort()).toEqual([...db.answers].sort());
     // Erneutes Laden (z. B. Seite neu geladen) zeigt dieselbe Reihenfolge.
-    expect((await getCurrentQuestion(deps, gameId, a)).answers).toEqual(shown.answers);
+    expect((await startQuestion(deps, gameId, a)).answers).toEqual(shown.answers);
 
     const choice = shown.answers.indexOf(db.answers[db.correct_index]!);
     const res = await submitAnswer(deps, gameId, a, choice);
@@ -440,7 +459,7 @@ describe('Gemischte Antworten', () => {
   it('wertet eine falsche angezeigte Antwort als falsch und gibt die richtige Position zurück', async () => {
     const { gameId, a } = await startedGame();
     await chooseCategory(deps, gameId, a, (await readState(gameId)).rounds[0]!.categoryChoices[0]!);
-    const shown = await getCurrentQuestion(deps, gameId, a);
+    const shown = await startQuestion(deps, gameId, a);
     const db = await stored(shown.questionId);
     const right = shown.answers.indexOf(db.answers[db.correct_index]!);
     const res = await submitAnswer(deps, gameId, a, (right + 1) % 4);
@@ -459,7 +478,7 @@ describe('Gemischte Antworten', () => {
         await chooseCategory(deps, gameId, ids[actor.slot], st.rounds[actor.roundIndex]!.categoryChoices[0]!);
         continue;
       }
-      const shown = await getCurrentQuestion(deps, gameId, ids[actor.slot]);
+      const shown = await startQuestion(deps, gameId, ids[actor.slot]);
       orders[actor.slot].push(shown.answers.join('|'));
       await submitAnswer(deps, gameId, ids[actor.slot], 0);
     }
@@ -476,7 +495,7 @@ describe('Gemischte Antworten', () => {
     const { gameId, a } = await startedGame();
     await chooseCategory(deps, gameId, a, (await readState(gameId)).rounds[0]!.categoryChoices[0]!);
     for (let i = 0; i < 3; i++) {
-      await getCurrentQuestion(deps, gameId, a);
+      await startQuestion(deps, gameId, a);
       await submitAnswer(deps, gameId, a, 0);
     }
     const review = await getRoundReview(deps, gameId, a, 0);
@@ -517,7 +536,7 @@ describe('Sprache der Partie', () => {
         expect(['geografie', 'sport', 'musik', 'film']).toEqual(expect.arrayContaining(choices));
         await chooseCategory(deps, gameId, account, choices[0]!);
       } else {
-        const q = await getCurrentQuestion(deps, gameId, account);
+        const q = await startQuestion(deps, gameId, account);
         expect(q.text).toMatch(/^Question en /);
         await submitAnswer(deps, gameId, account, 0);
       }

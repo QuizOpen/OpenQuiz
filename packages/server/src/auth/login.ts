@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import type { Queryable } from '../db/types';
+import { mergeGuestInto } from './merge';
 import { ACCOUNT_COLUMNS, mapAccount, type Account } from './account-model';
 import { insertAccountWithGeneratedNickname } from './accounts';
 import { HOUR, MINUTE, nowOf, type AuthDeps } from './config';
@@ -200,57 +201,3 @@ async function complete(
   const sessionToken = await createSession(tx, account.id, now, config.sessionTtlDays, userAgent);
   return { account, sessionToken, created, mergedGuest };
 }
-
-/**
- * Übernimmt den Fortschritt eines Gastes in ein bestehendes Konto und löscht den Gast.
- * Partien, in denen beide Konten gegeneinander gespielt haben, bleiben beim Gast und
- * erscheinen danach als „Gelöschter Spieler".
- */
-export async function mergeGuestInto(tx: Queryable, guestId: string, targetId: string): Promise<void> {
-  // Partien umhängen; der Spielzustand (JSON) enthält die Spieler-IDs, UUIDs sind eindeutig genug zum Ersetzen.
-  for (const [col, other] of [['player0_id', 'player1_id'], ['player1_id', 'player0_id']] as const) {
-    await tx.query(
-      `UPDATE games
-          SET ${col} = $2, state = replace(state::text, $1::text, $2::text)::jsonb
-        WHERE ${col} = $1 AND ${other} IS DISTINCT FROM $2`,
-      [guestId, targetId],
-    );
-  }
-  await tx.query(
-    `INSERT INTO seen_questions (account_id, question_id, seen_at)
-     SELECT $2, question_id, seen_at FROM seen_questions WHERE account_id = $1
-     ON CONFLICT DO NOTHING`,
-    [guestId, targetId],
-  );
-  await tx.query(
-    `INSERT INTO question_reports (question_id, reporter_id, reason, created_at)
-     SELECT question_id, $2, reason, created_at FROM question_reports WHERE reporter_id = $1
-     ON CONFLICT DO NOTHING`,
-    [guestId, targetId],
-  );
-  await tx.query(
-    `INSERT INTO blocks (blocker_id, blocked_id, created_at)
-     SELECT $2, blocked_id, created_at FROM blocks WHERE blocker_id = $1 AND blocked_id <> $2
-     ON CONFLICT DO NOTHING`,
-    [guestId, targetId],
-  );
-  await tx.query(
-    `INSERT INTO blocks (blocker_id, blocked_id, created_at)
-     SELECT blocker_id, $2, created_at FROM blocks WHERE blocked_id = $1 AND blocker_id <> $2
-     ON CONFLICT DO NOTHING`,
-    [guestId, targetId],
-  );
-  await tx.query(
-    `UPDATE accounts t
-        SET xp = t.xp + g.xp,
-            games_played = t.games_played + g.games_played,
-            streak_days = GREATEST(t.streak_days, g.streak_days),
-            last_played_on = GREATEST(t.last_played_on, g.last_played_on)
-       FROM accounts g
-      WHERE t.id = $2 AND g.id = $1`,
-    [guestId, targetId],
-  );
-  // Verbleibende Verweise (Partien gegeneinander) setzt der Fremdschlüssel auf NULL.
-  await tx.query('DELETE FROM accounts WHERE id = $1', [guestId]);
-}
-

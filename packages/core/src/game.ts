@@ -34,15 +34,50 @@ export interface GameState {
   reminderSent: boolean;
   winner: Winner;
   forfeitedBy: Slot | null;
+  /**
+   * Seit wann die offene Frage des Spielers am Zug läuft (ms); `null`, solange er sie nicht
+   * gestartet hat. Jeder andere Zug setzt die Uhr zurück.
+   */
+  questionStartedAt: number | null;
 }
 
 export type Actor =
   | { slot: Slot; action: 'choose_category'; roundIndex: number }
   | { slot: Slot; action: 'answer'; roundIndex: number; questionIndex: number };
 
+/** Alle Meldungen, mit denen die Spielregeln einen Zug ablehnen (der Server übersetzt sie). */
+export const GAME_RULE_MESSAGES = [
+  'Ein Spieler kann nicht gegen sich selbst spielen',
+  'Falsche Zahl an Kategorie-Angeboten',
+  'Jede Runde braucht verschiedene Kategorien in richtiger Zahl',
+  'Spieler gehört nicht zu dieser Partie',
+  'Die Partie ist bereits beendet',
+  'Es ist kein Zug mehr offen',
+  'Du bist nicht am Zug',
+  'Du musst gerade keine Kategorie wählen',
+  'Zuerst muss eine Kategorie gewählt werden',
+  'Diese Kategorie steht in dieser Runde nicht zur Wahl',
+  'Falsche Zahl an Fragen',
+  'Frage passt nicht zur Kategorie',
+  'Frage wurde in dieser Partie bereits verwendet',
+  'Ungültiger Index der richtigen Antwort',
+  'Fragen innerhalb einer Runde müssen verschieden sein',
+  'Die Frage wurde noch nicht gestartet',
+  'Ungültige Antwort',
+] as const;
+
+export type GameRuleMessage = (typeof GAME_RULE_MESSAGES)[number];
+
+/**
+ * Ein Zug verstößt gegen die Regeln (`rule_violation`) oder passt nicht zum Stand der Partie
+ * (`invalid_state`, etwa eine Antwort ohne offene Frage).
+ */
 export class GameRuleError extends Error {
-  constructor(message: string) {
-    super(message);
+  constructor(
+    public readonly rule: GameRuleMessage,
+    public readonly kind: 'rule_violation' | 'invalid_state' = 'rule_violation',
+  ) {
+    super(rule);
     this.name = 'GameRuleError';
   }
 }
@@ -68,11 +103,11 @@ export function createGame(input: CreateGameInput): GameState {
     throw new GameRuleError('Ein Spieler kann nicht gegen sich selbst spielen');
   }
   if (input.categoryChoices.length !== GAME_CONFIG.rounds) {
-    throw new GameRuleError(`Es werden ${GAME_CONFIG.rounds} Kategorie-Angebote benötigt`);
+    throw new GameRuleError('Falsche Zahl an Kategorie-Angeboten');
   }
   for (const choices of input.categoryChoices) {
     if (choices.length !== GAME_CONFIG.categoryChoices || new Set(choices).size !== choices.length) {
-      throw new GameRuleError(`Jede Runde braucht ${GAME_CONFIG.categoryChoices} verschiedene Kategorien`);
+      throw new GameRuleError('Jede Runde braucht verschiedene Kategorien in richtiger Zahl');
     }
   }
   const rounds: RoundState[] = input.categoryChoices.map((choices, index) => ({
@@ -93,6 +128,7 @@ export function createGame(input: CreateGameInput): GameState {
     reminderSent: false,
     winner: null,
     forfeitedBy: null,
+    questionStartedAt: null,
   };
 }
 
@@ -134,17 +170,31 @@ export function scores(state: GameState): [number, number] {
   return [total(0), total(1)];
 }
 
+/** Ein Antwort-Zug, der nicht passt, ist ein Zustandsfehler (keine offene Frage), keine Regelverletzung. */
 function assertActor(state: GameState, slot: Slot, action: Actor['action']): Actor {
-  if (state.status !== 'active') throw new GameRuleError('Die Partie ist bereits beendet');
+  const kind = action === 'answer' ? 'invalid_state' : 'rule_violation';
+  if (state.status !== 'active') throw new GameRuleError('Die Partie ist bereits beendet', 'invalid_state');
   const actor = currentActor(state);
-  if (!actor) throw new GameRuleError('Es ist kein Zug mehr offen');
-  if (actor.slot !== slot) throw new GameRuleError('Du bist nicht am Zug');
+  if (!actor) throw new GameRuleError('Es ist kein Zug mehr offen', 'invalid_state');
+  if (actor.slot !== slot) throw new GameRuleError('Du bist nicht am Zug', kind);
   if (actor.action !== action) {
     throw new GameRuleError(
-      action === 'choose_category' ? 'Es muss keine Kategorie gewählt werden' : 'Zuerst muss eine Kategorie gewählt werden',
+      action === 'choose_category' ? 'Du musst gerade keine Kategorie wählen' : 'Zuerst muss eine Kategorie gewählt werden',
+      kind,
     );
   }
   return actor;
+}
+
+/**
+ * Prüft, ob der Spieler jetzt diese Kategorie wählen darf, ohne schon Fragen zu brauchen.
+ * Der Server ruft das vor dem Laden des Fragenpools auf.
+ */
+export function checkCategoryChoice(state: GameState, slot: Slot, categoryId: string): void {
+  const actor = assertActor(state, slot, 'choose_category');
+  if (!state.rounds[actor.roundIndex]!.categoryChoices.includes(categoryId)) {
+    throw new GameRuleError('Diese Kategorie steht in dieser Runde nicht zur Wahl');
+  }
 }
 
 /** Der Spieler am Zug wählt eine der angebotenen Kategorien; der Server liefert die Fragen. */
@@ -155,13 +205,10 @@ export function chooseCategory(
   questions: readonly PoolQuestion[],
   now: number,
 ): GameState {
-  const actor = assertActor(state, slot, 'choose_category');
-  const round = state.rounds[actor.roundIndex]!;
-  if (!round.categoryChoices.includes(categoryId)) {
-    throw new GameRuleError('Diese Kategorie steht in dieser Runde nicht zur Wahl');
-  }
+  checkCategoryChoice(state, slot, categoryId);
+  const actor = currentActor(state)!;
   if (questions.length !== GAME_CONFIG.questionsPerRound) {
-    throw new GameRuleError(`Es werden ${GAME_CONFIG.questionsPerRound} Fragen benötigt`);
+    throw new GameRuleError('Falsche Zahl an Fragen');
   }
   const used = new Set(state.rounds.flatMap((r) => r.questions.map((q) => q.id)));
   for (const q of questions) {
@@ -180,14 +227,32 @@ export function chooseCategory(
   nextRound.questions = questions.map((q) => ({ ...q }));
   next.lastActivityAt = now;
   next.reminderSent = false;
+  next.questionStartedAt = null;
   return next;
 }
 
-export interface AnswerInput {
-  /** Index 0..3 oder null, wenn der Spieler keine Antwort gegeben hat. */
-  choice: number | null;
-  /** Vom Server gemessene Zeit seit der Auslieferung der Frage. */
-  elapsedMs: number;
+/** Die Frage, die der Spieler gerade beantworten muss. */
+export function openQuestion(state: GameState, slot: Slot): { roundIndex: number; questionIndex: number; question: PoolQuestion } {
+  const actor = assertActor(state, slot, 'answer');
+  if (actor.action !== 'answer') throw new GameRuleError('Zuerst muss eine Kategorie gewählt werden', 'invalid_state');
+  const question = state.rounds[actor.roundIndex]!.questions[actor.questionIndex]!;
+  return { roundIndex: actor.roundIndex, questionIndex: actor.questionIndex, question };
+}
+
+/**
+ * Der Spieler sieht die Frage: Ab jetzt läuft seine Zeit. Ein erneuter Aufruf (Neuladen)
+ * lässt die Uhr weiterlaufen, statt sie neu zu starten.
+ */
+export function startQuestion(state: GameState, slot: Slot, now: number): GameState {
+  openQuestion(state, slot);
+  if (state.questionStartedAt !== null) return state;
+  return { ...clone(state), questionStartedAt: now };
+}
+
+/** Verbleibende Anzeigezeit der gestarteten Frage in ms (ohne Netzwerk-Toleranz); `null`, wenn keine läuft. */
+export function questionTimeLeft(state: GameState, now: number): number | null {
+  if (state.questionStartedAt === null) return null;
+  return Math.max(0, GAME_CONFIG.secondsPerQuestion * 1000 - (now - state.questionStartedAt));
 }
 
 export interface AnswerResult {
@@ -196,23 +261,27 @@ export interface AnswerResult {
   correctIndex: number;
 }
 
+/**
+ * Beantwortet die gestartete Frage. `choice` ist der gespeicherte Antwort-Index (0..3) oder `null`
+ * ohne Antwort. Die Zeit misst die Partie selbst seit `startQuestion`; nach Limit plus Toleranz zählt
+ * die Antwort als falsch.
+ */
 export function answerQuestion(
   state: GameState,
   slot: Slot,
-  input: AnswerInput,
+  choice: number | null,
   now: number,
 ): { state: GameState; result: AnswerResult } {
-  const actor = assertActor(state, slot, 'answer');
-  if (actor.action !== 'answer') throw new GameRuleError('Kein Antwort-Zug');
-  const { choice, elapsedMs } = input;
+  const { roundIndex, questionIndex } = openQuestion(state, slot);
+  if (state.questionStartedAt === null) throw new GameRuleError('Die Frage wurde noch nicht gestartet', 'invalid_state');
   if (choice !== null && (!Number.isInteger(choice) || choice < 0 || choice >= GAME_CONFIG.answersPerQuestion)) {
     throw new GameRuleError('Ungültige Antwort');
   }
-  if (!Number.isFinite(elapsedMs) || elapsedMs < 0) throw new GameRuleError('Ungültige Zeitangabe');
+  const elapsedMs = Math.max(0, now - state.questionStartedAt);
 
   const next = clone(state);
-  const round = next.rounds[actor.roundIndex]!;
-  const question = round.questions[actor.questionIndex]!;
+  const round = next.rounds[roundIndex]!;
+  const question = round.questions[questionIndex]!;
   const limit = GAME_CONFIG.secondsPerQuestion * 1000 + GAME_CONFIG.graceMs;
   const timedOut = choice === null || elapsedMs > limit;
   const correct = !timedOut && choice === question.correctIndex;
@@ -225,6 +294,7 @@ export function answerQuestion(
   });
   next.lastActivityAt = now;
   next.reminderSent = false;
+  next.questionStartedAt = null;
 
   if (next.rounds.every(roundComplete)) finish(next);
   return { state: next, result: { correct, timedOut, correctIndex: question.correctIndex } };
@@ -238,12 +308,13 @@ function finish(state: GameState): void {
 
 /** Aufgabe: der aufgebende Spieler verliert, der andere gewinnt. */
 export function forfeit(state: GameState, slot: Slot, now: number): GameState {
-  if (state.status !== 'active') throw new GameRuleError('Die Partie ist bereits beendet');
+  if (state.status !== 'active') throw new GameRuleError('Die Partie ist bereits beendet', 'invalid_state');
   const next = clone(state);
   next.status = 'forfeited';
   next.forfeitedBy = slot;
   next.winner = other(slot);
   next.lastActivityAt = now;
+  next.questionStartedAt = null;
   return next;
 }
 

@@ -1,0 +1,126 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import type { AnswerOutcome, GameDetail, Question } from '../src/lib/api';
+import { createTurn, emptyTurnView, type Turn, type TurnClock, type TurnView } from '../src/lib/turn';
+
+/** Partie, in der Slot 0 die Frage `answered` der Runde 0 beantworten muss (oder der Gegner am Zug ist). */
+function game(opts: { turn: 'mine' | 'theirs' | 'choose'; answered?: number }): GameDetail {
+  const turn =
+    opts.turn === 'choose'
+      ? { slot: 0, action: 'choose_category', roundIndex: 0 }
+      : { slot: opts.turn === 'mine' ? 0 : 1, action: 'answer', roundIndex: 0, questionIndex: opts.answered ?? 0 };
+  const myAnswers = Array.from({ length: opts.answered ?? 0 }, () => ({ questionId: 'q', choice: 0, correct: true, elapsedMs: 1, correctIndex: 0 }));
+  return {
+    status: 'active',
+    view: { mySlot: 0, turn, rounds: [{ categoryId: opts.turn === 'choose' ? null : 'geo', myAnswers }] },
+  } as unknown as GameDetail;
+}
+
+const question = (secondsLeft = 20) => ({ questionId: 'q', secondsLeft, secondsLimit: 20 }) as unknown as Question;
+
+let view: TurnView;
+let turn: Turn;
+let calls: string[];
+let next: { load: GameDetail; answer: GameDetail; category: GameDetail };
+let now: number;
+let tick: (() => void) | null;
+
+const clock: TurnClock = {
+  now: () => now,
+  sleep: async () => {},
+  every: (_ms, fn) => {
+    tick = fn;
+    return () => (tick = null);
+  },
+};
+
+beforeEach(() => {
+  view = emptyTurnView();
+  calls = [];
+  now = 0;
+  tick = null;
+  next = { load: game({ turn: 'mine' }), answer: game({ turn: 'mine', answered: 1 }), category: game({ turn: 'mine' }) };
+  turn = createTurn(
+    view,
+    {
+      load: async () => (calls.push('load'), next.load),
+      startQuestion: async () => (calls.push('question'), question()),
+      answer: async (choice) => (calls.push(`answer:${choice}`), { correct: true, correctIndex: 1, timedOut: false, game: next.answer } as unknown as AnswerOutcome),
+      chooseCategory: async (id) => (calls.push(`category:${id}`), next.category),
+    },
+    clock,
+    { errorText: (e) => String(e) },
+  );
+});
+
+describe('Zug auf der Spielseite', () => {
+  // Fehler: Das Polling der Spielseite hat die Frage geholt und so die Uhr gestartet,
+  // ohne dass der Spieler seinen Zug angenommen hatte (siehe CODING_STANDARDS.md).
+  it('holt beim Nachladen keine Frage, solange der Spieler seinen Zug nicht gestartet hat', async () => {
+    await turn.load();
+    await turn.load();
+    expect(calls).toEqual(['load', 'load']);
+    expect(view.question).toBeNull();
+  });
+
+  it('holt die Frage erst nach dem Start und startet den Countdown mit der Restzeit des Servers', async () => {
+    await turn.load();
+    await turn.start();
+    expect(calls).toEqual(['load', 'question']);
+    expect(view.question).not.toBeNull();
+    expect(view.timeLeft).toBe(20);
+    expect(tick).not.toBeNull();
+  });
+
+  it('holt die laufende Frage beim Nachladen nicht ein zweites Mal', async () => {
+    await turn.load();
+    await turn.start();
+    await turn.load();
+    expect(calls.filter((c) => c === 'question')).toHaveLength(1);
+  });
+
+  it('beantwortet die Frage ohne Wahl, wenn der Countdown abläuft', async () => {
+    await turn.load();
+    await turn.start();
+    now = 20_000;
+    tick!();
+    await Promise.resolve();
+    expect(calls).toContain('answer:null');
+  });
+
+  it('zeigt nach der Antwort die nächste Frage, ohne einen neuen Start zu verlangen', async () => {
+    await turn.load();
+    await turn.start();
+    await turn.answer(2);
+    expect(calls).toEqual(['load', 'question', 'answer:2', 'question']);
+    expect(view.feedback).toBeNull();
+    expect(view.busy).toBe(false);
+  });
+
+  it('beendet den Zug, wenn danach der Gegner dran ist', async () => {
+    next.answer = game({ turn: 'theirs' });
+    await turn.load();
+    await turn.start();
+    await turn.answer(0);
+    expect(view.started).toBe(false);
+    expect(view.question).toBeNull();
+    expect(tick).toBeNull();
+  });
+
+  it('startet nach der Kategoriewahl direkt die erste Frage', async () => {
+    next.load = game({ turn: 'choose' });
+    await turn.load();
+    await turn.chooseCategory('geo');
+    expect(calls).toEqual(['load', 'category:geo', 'question']);
+    expect(view.busy).toBe(false);
+  });
+
+  it('kündigt vor der ersten Frage einer Runde die Kategorie an', async () => {
+    const intros: (string | null)[] = [];
+    const watching: TurnClock = { ...clock, sleep: async () => void intros.push(view.intro) };
+    turn = createTurn(view, { load: async () => next.load, startQuestion: async () => question(), answer: async () => ({}) as AnswerOutcome, chooseCategory: async () => next.category }, watching, { errorText: String });
+    await turn.load();
+    await turn.start();
+    expect(intros).toEqual(['geo']);
+    expect(view.intro).toBeNull();
+  });
+});

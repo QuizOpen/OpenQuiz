@@ -4,6 +4,7 @@ export * from './config';
 export * from './errors';
 export * from './login';
 export * from './mailer';
+export { ACCOUNT_TRANSFERS, mergeGuestInto } from './merge';
 export * from './nickname';
 export * from './rate-limit';
 export * from './sessions';

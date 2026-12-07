@@ -9,6 +9,7 @@ import {
   type RoleThresholds,
 } from '@openquiz/core';
 import type { Queryable } from '../db/types';
+import type { Message } from '../messages';
 import { QuestionError, type QuestionDeps, type RoleInfo } from './types';
 
 export const nowOf = (deps: Pick<QuestionDeps, 'now'>): Date => (deps.now ?? (() => new Date()))();
@@ -58,18 +59,25 @@ export async function getRoleInfo(deps: QuestionDeps, accountId: string): Promis
   };
 }
 
-const MESSAGES: Partial<Record<Action, string>> = {
-  submit_question: 'Fragen einreichen darfst du ab 15 Partien mit einem gesicherten Konto, das mindestens 7 Tage alt ist.',
-  propose_correction: 'Korrekturen darfst du ab 15 Partien mit einem gesicherten Konto, das mindestens 7 Tage alt ist.',
+const MESSAGES: Partial<Record<Action, Message>> = {
+  submit_question: 'Fragen einreichen darfst du ab {games} Partien mit einem gesicherten Konto, das mindestens {days} Tage alt ist.',
+  propose_correction: 'Korrekturen darfst du ab {games} Partien mit einem gesicherten Konto, das mindestens {days} Tage alt ist.',
   review_submission: 'Beiträge prüfen dürfen Reviewer.',
   manage_questions: 'Das dürfen nur Admins.',
   delete_question: 'Das dürfen nur Admins.',
   manage_users: 'Das dürfen nur Admins.',
 };
 
-/** Prüft die Berechtigung und liefert die Rolle zurück. */
+/** Prüft die Berechtigung und liefert die Rolle zurück. Die Meldung nennt die eingestellten Schwellen. */
 export async function requirePermission(deps: QuestionDeps, accountId: string, action: Action): Promise<Role> {
-  const { role } = await getRoleInfo(deps, accountId);
-  if (!can(role, action)) throw new QuestionError('forbidden', MESSAGES[action] ?? 'Dazu fehlt dir die Berechtigung');
+  const profile = await loadProfile(deps.db, accountId);
+  const thresholds = await loadThresholds(deps.db);
+  const role = computeRole(profile, nowOf(deps).getTime(), thresholds);
+  if (!can(role, action)) {
+    throw new QuestionError('forbidden', MESSAGES[action] ?? 'Dazu fehlt dir die Berechtigung', {
+      games: thresholds.author.minGames,
+      days: thresholds.author.minAccountAgeDays,
+    });
+  }
   return role;
 }

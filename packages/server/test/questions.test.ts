@@ -514,7 +514,7 @@ describe('Administration', () => {
     const { questionId, contributionId } = await submitQuestion(deps, admin, 'sport', good(14));
     await adminSetQuestionStatus(deps, admin, questionId, 'removed');
     expect(await statusOf(questionId)).toBe('removed');
-    expect((await deps.db.query('SELECT status, reviewer_id FROM contributions WHERE id = $1', [contributionId])).rows[0]).toMatchObject({ status: 'rejected', reviewer_id: null });
+    expect((await deps.db.query('SELECT status, reviewer_id FROM contributions WHERE id = $1', [contributionId])).rows[0]).toMatchObject({ status: 'withdrawn', reviewer_id: null });
     expect((await deps.db.query('SELECT rejected_contributions FROM accounts WHERE id = $1', [admin])).rows[0]!.rejected_contributions).toBe(0);
   });
 
@@ -555,6 +555,6 @@ describe('Zusammenspiel mit dem Spiel', () => {
   });
 
   it('QuestionError ist von anderen Fehlern unterscheidbar', () => {
-    expect(new QuestionError('forbidden', 'x')).toBeInstanceOf(Error);
+    expect(new QuestionError('forbidden', 'Das dürfen nur Admins.')).toBeInstanceOf(Error);
   });
 });

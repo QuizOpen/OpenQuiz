@@ -1,10 +1,12 @@
 import { syncNative } from './native';
 import { t } from './i18n.svelte';
-import { ApiError, api, clearToken, currentToken, storeToken, type Account, type Role, type RoleProgress } from './api';
+import { ApiError, api, clearToken, currentToken, storeToken, type Account, type Action, type Role, type RoleProgress } from './api';
 
 class Session {
   account = $state<Account | null>(null);
   role = $state<Role>('player');
+  /** Was der Spieler darf, wie vom Server berechnet (`/me`). */
+  permissions = $state<Action[]>([]);
   progress = $state<RoleProgress | null>(null);
   ready = $state(false);
   error = $state<string | null>(null);
@@ -16,6 +18,7 @@ class Session {
       const me = await api('GET', '/me');
       this.account = me.account;
       this.role = me.role;
+      this.permissions = me.permissions;
       this.progress = me.progress;
     } catch (err) {
       if (!(err instanceof ApiError) || err.status !== 401) {
@@ -45,7 +48,12 @@ class Session {
     const me = await api('GET', '/me');
     this.account = me.account;
     this.role = me.role;
+    this.permissions = me.permissions;
     this.progress = me.progress;
+  }
+
+  can(action: Action): boolean {
+    return this.permissions.includes(action);
   }
 
   async logout() {
@@ -56,6 +64,7 @@ class Session {
       void syncNative(null);
       this.account = null;
       this.role = 'player';
+      this.permissions = [];
       this.progress = null;
       this.ready = false;
     }

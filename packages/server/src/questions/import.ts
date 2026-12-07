@@ -60,7 +60,7 @@ export async function importQuestions(db: Db, file: ImportFile, opts: ImportOpti
 
   for (const [index, q] of file.questions.entries()) {
     try {
-      if (!categories.has(q.category)) throw new QuestionError('invalid_input', `Unbekannte Kategorie "${q.category}"`);
+      if (!categories.has(q.category)) throw new QuestionError('invalid_input', 'Unbekannte Kategorie "{category}"', { category: q.category });
       if (!Array.isArray(q.wrong) || q.wrong.length !== 3) throw new QuestionError('invalid_input', 'Es werden genau 3 falsche Antworten benötigt');
       const mixed = shuffled([q.correct, ...q.wrong], q.text);
       const content = validateContent({

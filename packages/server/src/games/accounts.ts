@@ -1,0 +1,36 @@
+import type { AccountTransfer } from '../db/types';
+
+/**
+ * Partien, Blockierungen und Gegnersuche eines Kontos gehen auf ein anderes über.
+ * Partien beider Konten gegeneinander bleiben beim alten Konto (eine Partie gegen sich selbst
+ * gibt es nicht) und zeigen nach dessen Löschung einen gelöschten Gegner.
+ */
+export const gameAccountTransfer: AccountTransfer = {
+  columns: ['games.player0_id', 'games.player1_id', 'blocks.blocker_id', 'blocks.blocked_id', 'matchmaking_queue.account_id'],
+  async transfer(tx, fromId, toId) {
+    for (const [slot, col, other] of [[0, 'player0_id', 'player1_id'], [1, 'player1_id', 'player0_id']] as const) {
+      await tx.query(
+        `UPDATE games
+            SET ${col} = $2,
+                state = CASE WHEN state ? 'players' THEN jsonb_set(state, '{players,${slot}}', to_jsonb($2::text)) ELSE state END
+          WHERE ${col} = $1 AND ${other} IS DISTINCT FROM $2`,
+        [fromId, toId],
+      );
+    }
+    await tx.query(
+      `INSERT INTO blocks (blocker_id, blocked_id, created_at)
+       SELECT $2, blocked_id, created_at FROM blocks WHERE blocker_id = $1 AND blocked_id <> $2
+       ON CONFLICT DO NOTHING`,
+      [fromId, toId],
+    );
+    await tx.query(
+      `INSERT INTO blocks (blocker_id, blocked_id, created_at)
+       SELECT blocker_id, $2, created_at FROM blocks WHERE blocked_id = $1 AND blocker_id <> $2
+       ON CONFLICT DO NOTHING`,
+      [fromId, toId],
+    );
+    await tx.query('DELETE FROM blocks WHERE blocker_id = $1 OR blocked_id = $1', [fromId]);
+    // Eine laufende Gegnersuche des alten Kontos endet; das neue sucht bei Bedarf selbst.
+    await tx.query('DELETE FROM matchmaking_queue WHERE account_id = $1', [fromId]);
+  },
+};
