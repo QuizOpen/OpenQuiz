@@ -290,17 +290,22 @@ async function applyDecision(
 ): Promise<void> {
   const cleanNote = note?.trim().slice(0, 500) || null;
   const contributionId = c.id as string;
+  // Nur Admins entscheiden über eigene Beiträge (direkte Statusänderung). Dann gibt es keinen Prüfer
+  // (Vier-Augen-Regel der Datenbank) und keine Anerkennung: weder XP noch Zähler.
+  const own = reviewerId === c.author_id;
 
   await tx.query(
     `UPDATE contributions SET status = $2, reviewer_id = $3, review_note = $4, decided_at = $5 WHERE id = $1`,
-    [contributionId, accepted ? 'accepted' : 'rejected', reviewerId, cleanNote, now],
+    [contributionId, accepted ? 'accepted' : 'rejected', own ? null : reviewerId, cleanNote, now],
   );
-  await tx.query(
-    `UPDATE accounts SET ${accepted ? 'accepted_contributions = accepted_contributions + 1' : 'rejected_contributions = rejected_contributions + 1'} WHERE id = $1`,
-    [c.author_id],
-  );
+  if (!own) {
+    await tx.query(
+      `UPDATE accounts SET ${accepted ? 'accepted_contributions = accepted_contributions + 1' : 'rejected_contributions = rejected_contributions + 1'} WHERE id = $1`,
+      [c.author_id],
+    );
+  }
 
-  if (accepted) {
+  if (accepted && !own) {
     const amount = c.kind === 'new_question' ? XP.contributionAccepted : XP.correctionAccepted;
     await awardXp(tx, c.author_id, amount, c.kind === 'new_question' ? 'contribution' : 'correction', now);
   }
@@ -473,7 +478,9 @@ export async function adminSetQuestionStatus(
     }
     if (submission && (status === 'approved' || status === 'removed')) {
       // Setzt auch den Status der Frage (angenommen → approved, abgelehnt → removed).
-      await applyDecision(tx, submission, adminId, status === 'approved', 'Vom Admin direkt entschieden', now);
+      const own = submission.author_id === adminId;
+      const note = own ? (status === 'approved' ? 'Vom Autor (Admin) direkt aktiviert' : 'Vom Autor (Admin) zurückgezogen') : 'Vom Admin direkt entschieden';
+      await applyDecision(tx, submission, adminId, status === 'approved', note, now);
       return;
     }
     if (status === 'approved' && current.status === 'locked') {

@@ -484,6 +484,29 @@ describe('Administration', () => {
     await expectQErr(adminSetQuestionStatus(deps, admin, questionId, 'bogus' as never), 'invalid_input');
   });
 
+  // Fehler: Ein Admin, der die Frage selbst eingereicht hatte, bekam beim Statuswechsel einen 500er,
+  // weil er als Prüfer seines eigenen Beitrags eingetragen wurde (Vier-Augen-Regel der Datenbank).
+  it('aktiviert auch eigene eingereichte Fragen eines Admins, ohne sich selbst als Prüfer oder XP einzutragen', async () => {
+    const admin = await makeUser(deps.db, 'admin');
+    const { questionId, contributionId } = await submitQuestion(deps, admin, 'sport', good(13));
+    const xpBefore = (await deps.db.query('SELECT xp FROM accounts WHERE id = $1', [admin])).rows[0]!.xp;
+    await adminSetQuestionStatus(deps, admin, questionId, 'approved');
+    expect(await statusOf(questionId)).toBe('approved');
+    const c = (await deps.db.query('SELECT status, reviewer_id FROM contributions WHERE id = $1', [contributionId])).rows[0]!;
+    expect(c).toMatchObject({ status: 'accepted', reviewer_id: null });
+    const acc = (await deps.db.query('SELECT xp, accepted_contributions FROM accounts WHERE id = $1', [admin])).rows[0]!;
+    expect(acc).toMatchObject({ xp: xpBefore, accepted_contributions: 0 });
+  });
+
+  it('entfernt eigene eingereichte Fragen eines Admins als Rückzug, nicht als Ablehnung', async () => {
+    const admin = await makeUser(deps.db, 'admin');
+    const { questionId, contributionId } = await submitQuestion(deps, admin, 'sport', good(14));
+    await adminSetQuestionStatus(deps, admin, questionId, 'removed');
+    expect(await statusOf(questionId)).toBe('removed');
+    expect((await deps.db.query('SELECT status, reviewer_id FROM contributions WHERE id = $1', [contributionId])).rows[0]).toMatchObject({ status: 'rejected', reviewer_id: null });
+    expect((await deps.db.query('SELECT rejected_contributions FROM accounts WHERE id = $1', [admin])).rows[0]!.rejected_contributions).toBe(0);
+  });
+
   it('vergibt Admin-Rechte, aber nie an Gäste und lässt den letzten Admin bestehen', async () => {
     const admin = await makeUser(deps.db, 'admin');
     const other = await makeUser(deps.db, 'player');
