@@ -1,0 +1,70 @@
+# Entwicklung
+
+Wie die lokale Umgebung läuft und wie man an Daten, Logs und Logins kommt. Bauen und Testen in Kurzform steht im README.
+
+## Umgebung starten
+
+```bash
+cp .env.example .env      # einmalig, AUTH_SECRET setzen
+scripts/dev.sh start      # Postgres + Mailpit (Docker), API und Web im Hintergrund
+scripts/dev.sh status     # was läuft, antworten die Dienste
+scripts/dev.sh logs       # Ausgabe von API und Web verfolgen
+scripts/dev.sh stop
+```
+
+| Dienst | Adresse | Neu laden |
+| --- | --- | --- |
+| Weboberfläche (Vite) | http://localhost:5173 | Hot Reload |
+| API (Hono, `tsx watch`) | http://localhost:3000/api/health | startet bei Änderungen in `apps/api`, `packages/server`, `packages/core` neu |
+| Mailpit (Login-Mails) | http://localhost:8025 | – |
+| PostgreSQL | `localhost:5432`, Benutzer/Passwort/DB `openquiz` | – |
+
+Logs und Prozess-IDs liegen in `.logs/` (`api.log`, `web.log`). Die API liest die `.env` im Projektordner; Migrationen laufen beim Start.
+
+Neue Spalten oder Antwortfelder kommen erst an, wenn die API neu gestartet hat. Läuft sie nicht über `scripts/dev.sh` oder `npm run dev:api`, liefert sie den alten Stand, und die Oberfläche bricht an fehlenden Feldern ab.
+
+## Datenbank
+
+`psql` gibt es nur im Container:
+
+```bash
+docker exec -it openquiz-postgres-1 psql -U openquiz -d openquiz
+```
+
+Admin-Rechte für ein registriertes Konto: `npm run make-admin -w @openquiz/api -- name@example.org` (mit `DATABASE_URL` aus der `.env`).
+
+## Angemeldet testen
+
+`dev-session` gibt ein Sitzungs-Token aus, ohne Login per E-Mail. Fehlt das Konto, legt es der Befehl an; `--admin` macht es zum Admin. Er läuft nur gegen eine lokale Datenbank.
+
+```bash
+TOKEN=$(npm run -s dev-session -w @openquiz/api -- e2e-admin@openquiz.test --admin)
+curl -H "Authorization: Bearer $TOKEN" http://localhost:3000/api/review/queue
+```
+
+Im Browser (oder in Playwright) ist dasselbe Token das Cookie `oq_session` für `localhost`.
+
+## Prüfen
+
+| Befehl | Was | Wann |
+| --- | --- | --- |
+| `npm run check` | Typprüfung, `svelte-check`, Tests (PGlite) | Pre-Commit-Hook und CI |
+| `npm run test:pg` | Server-Tests gegen echtes Postgres in einer Wegwerf-Datenbank | CI, bei SQL-Änderungen |
+| `npm run e2e` | Jede Seite als Gast und Admin im Browser, ohne JS-Fehler und 5xx | nach Änderungen an der Oberfläche; braucht die laufende Umgebung und Docker |
+
+`npm run e2e -- --grep review` führt nur passende Tests aus. Screenshots fehlgeschlagener Tests landen in `e2e/results/`.
+
+## Weboberfläche und API
+
+Die Oberfläche ruft die API nur über `api()` aus `apps/web/src/lib/api.ts` auf, mit Route und Parametern:
+
+```ts
+const game = await api('GET', '/games/:id', { params: { id } });
+await api('POST', '/games/:id/answer', { params: { id }, body: { choice } });
+```
+
+Routen und Antworttypen kommen aus `AppType` in `apps/api/src/app.ts`. Die Routen dort sind deshalb eine einzige Kette (`app.get(…).post(…)`); eine neue Route wird an die Kette gehängt, sonst kennt die Oberfläche sie nicht. `svelte-check` meldet jede Stelle, die nicht mehr zur Antwort des Servers passt.
+
+## Android
+
+`scripts/android-build.sh` baut die APKs ohne lokales JDK oder Android SDK, Details in [android.md](android.md).

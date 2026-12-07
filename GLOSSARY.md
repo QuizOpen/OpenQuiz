@@ -1,0 +1,89 @@
+# OpenQuiz
+
+Rundenbasiertes Quizduell zwischen zwei Spielern, dessen Fragen die Spieler selbst beisteuern, prüfen und pflegen.
+
+## Spiel
+
+**Partie**:
+Ein Duell zweier **Spieler** über mehrere **Runden**; gewonnen hat, wer am Ende mehr Fragen richtig beantwortet hat.
+_Avoid_: Spiel, Match, Duell (als Datenbegriff)
+
+**Runde**:
+Ein Abschnitt der **Partie** mit einer **Kategorie** und drei Fragen, die beide **Spieler** nacheinander beantworten.
+_Avoid_: Level, Satz
+
+**Zug**:
+Die Handlung, die gerade ein **Spieler** schuldet: eine **Kategorie** wählen oder die Fragen der **Runde** beantworten.
+_Avoid_: Turn, Spielzug (für die ganze Runde)
+
+**Kategorie**:
+Ein Themengebiet, aus dem der wählende **Spieler** einer **Runde** eine von drei angebotenen nimmt.
+_Avoid_: Thema, Rubrik
+
+**Freundespartie**:
+Eine **Partie** über einen Einladungslink; sie verändert kein **Elo**.
+_Avoid_: Privatspiel
+
+**Zufallspartie**:
+Eine **Partie** gegen einen über die Gegnersuche gefundenen **Spieler** gleicher Sprache und ähnlichen **Elos**.
+_Avoid_: Matchmaking-Spiel, öffentliches Spiel
+
+**Aufgabe**:
+Das vorzeitige Ende einer **Partie**, weil ein **Spieler** aufgibt oder zu lange keinen **Zug** macht.
+_Avoid_: Abbruch, Forfeit
+
+## Konten und Fortschritt
+
+**Spieler**:
+Jede Person mit einem Konto, ob **Gast** oder registriert.
+_Avoid_: User, Nutzer, Account
+
+**Gast**:
+Ein **Spieler** ohne E-Mail-Adresse, an ein Gerät gebunden; er bleibt immer in der **Rolle** Spieler.
+_Avoid_: anonymer Nutzer
+
+**Rolle**:
+Die Stufe, die bestimmt, was ein **Spieler** an Fragen tun darf: Spieler, Autor, Reviewer oder Admin. Alle außer Admin ergeben sich automatisch aus Erfahrung und **Annahmequote**.
+_Avoid_: Level (das ist der XP-Fortschritt), Rang
+
+**Elo**:
+Die Spielstärke eines **Spielers**, verändert nur durch **Zufallspartien**.
+_Avoid_: Rating, Punkte
+
+**Serie**:
+Die Zahl aufeinanderfolgender Tage, an denen ein **Spieler** mindestens eine **Partie** gespielt hat.
+_Avoid_: Streak (im Text für Nutzer)
+
+## Fragen pflegen
+
+**Beitrag**:
+Eine eingereichte neue Frage oder **Korrektur**, über die ein Reviewer entscheidet.
+_Avoid_: Einreichung, Contribution, Vorschlag
+
+**Korrektur**:
+Ein **Beitrag**, der eine bestehende Frage ändern will.
+_Avoid_: Edit, Änderungsvorschlag
+
+**Annahmequote**:
+Der Anteil angenommener an allen entschiedenen **Beiträgen** eines **Spielers**; zurückgezogene zählen nicht.
+_Avoid_: Erfolgsquote
+
+**Vier-Augen-Prinzip**:
+Niemand entscheidet als Reviewer über den eigenen **Beitrag**.
+_Avoid_: Selbstfreigabe (als erlaubter Fall)
+
+**Meldung**:
+Der Hinweis eines **Spielers**, dass eine Frage falsch, veraltet, unklar oder anstößig ist; pro **Spieler** und Frage zählt eine.
+_Avoid_: Report, Beschwerde, Flag
+
+**Gewicht**:
+Wie stark eine **Meldung** zählt: registrierte **Spieler** mehr als **Gäste**, **Gäste** mit wenigen **Partien** gar nicht.
+_Avoid_: Punkte, Score
+
+**Gesperrt**:
+Der Zustand einer Frage, deren **Meldungen** zusammen die Sperrschwelle erreicht haben; sie kommt bis zur Prüfung nicht mehr in **Partien**.
+_Avoid_: deaktiviert, blockiert
+
+**Schutzfrist**:
+Die Zeit nach dem Aufheben einer Sperre, in der neue **Meldungen** die Frage nicht erneut **sperren**.
+_Avoid_: Sperrfrist, Karenz
