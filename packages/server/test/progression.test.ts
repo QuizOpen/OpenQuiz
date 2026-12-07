@@ -3,7 +3,7 @@ import { createFriendGame, forfeitGame, joinFriendGame, processInactivity, type 
 import { decideContribution, proposeCorrection, submitQuestion, type QuestionDeps } from '../src/questions';
 import { getLeaderboard } from '../src/progression';
 import { getAccount } from '../src/auth';
-import { createTestEnv, makeAccount, makeUser, playFriendGame, seedQuestions, T0, type TestEnv } from './helpers';
+import { createTestEnv, makeAccount, makeUser, playFriendGame, seedQuestions, type TestEnv } from './helpers';
 
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
@@ -130,21 +130,10 @@ describe('XP für Beiträge', () => {
 });
 
 describe('Ranglisten', () => {
-  let created = 0;
-  beforeEach(() => {
-    created = 0;
-  });
-
-  /**
-   * Legt einen Spieler mit Partienzahl und XP-Ereignis an.
-   * Jeder Spieler bekommt eine eigene, aufsteigende Anlegezeit: Bei Gleichstand sortiert die Rangliste
-   * nach `created_at`, und PGlite löst `now()` nur auf Millisekunden auf. Zwei schnell nacheinander
-   * angelegte Konten hätten sonst dieselbe Zeit, und die zufällige ID würde die Reihenfolge entscheiden.
-   */
+  /** Legt einen Spieler mit Partienzahl und XP-Ereignis an. */
   async function player(nick: string, opts: { games?: number; xp?: number; guest?: boolean; elo?: number; at?: Date } = {}) {
     const id = await makeAccount(deps.db, { nickname: nick, guest: opts.guest, elo: opts.elo });
-    const createdAt = new Date(T0.getTime() - 30 * 86_400_000 + ++created * 1000);
-    await deps.db.query('UPDATE accounts SET games_played = $2, created_at = $3 WHERE id = $1', [id, opts.games ?? 12, createdAt]);
+    await deps.db.query('UPDATE accounts SET games_played = $2 WHERE id = $1', [id, opts.games ?? 12]);
     if (opts.xp) {
       await deps.db.query("INSERT INTO xp_events (account_id, amount, reason, created_at) VALUES ($1, $2, 'game', $3)", [id, opts.xp, opts.at ?? env.clock.now]);
     }

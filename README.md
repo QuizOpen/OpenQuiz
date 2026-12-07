@@ -39,25 +39,21 @@ npm test          # Tests laufen gegen PGlite (Postgres im Prozess), kein Docker
 npm run typecheck
 ```
 
-Gegen ein echtes PostgreSQL testen:
+Gegen ein echtes PostgreSQL testen (legt eine Wegwerf-Datenbank im Dev-Postgres an und löscht sie danach):
 
 ```bash
 docker compose -f docker-compose.dev.yml up -d
-PG_TEST_URL=postgres://openquiz:openquiz@localhost:5432/postgres npx vitest run packages/server
+npm run test:pg
 ```
-
-Achtung: Der Lauf mit `PG_TEST_URL` leert das Schema `public` der angegebenen Datenbank.
-Nimm dafür eine Wegwerf-Datenbank.
 
 Lokal starten (Postgres und Mailpit aus `docker-compose.dev.yml`, Einstellungen in `.env` im Projektordner):
 
 ```bash
-npm run dev:api   # API auf Port 3000, startet bei Codeänderungen automatisch neu
+scripts/dev.sh start   # API auf Port 3000, Weboberfläche auf Port 5173, beide laden Codeänderungen neu
 ```
 
-```bash
-npm run dev:web   # Weboberfläche auf Port 5173 mit Hot Reload
-```
+`scripts/dev.sh stop`, `restart`, `status` und `logs` steuern die Server; ihre Ausgabe liegt in `.logs/`.
+Im Vordergrund geht es auch einzeln mit `npm run dev:api` und `npm run dev:web`.
 
 ## Lizenz
 

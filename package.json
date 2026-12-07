@@ -15,6 +15,7 @@
   "scripts": {
     "dev:api": "npm run dev -w @openquiz/api",
     "dev:web": "npm run dev -w @openquiz/web",
+    "test:pg": "node scripts/test-pg.mjs",
     "check": "npm run typecheck && npm run check -w @openquiz/web && npm test",
     "prepare": "husky",
     "test": "vitest run",

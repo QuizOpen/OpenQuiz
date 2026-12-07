@@ -23,6 +23,10 @@ async function getDb(): Promise<Db> {
   sharedDb ??= (async () => {
     // Mit PG_TEST_URL läuft dieselbe Testsuite gegen ein echtes PostgreSQL.
     const url = process.env.PG_TEST_URL;
+    // Der Lauf löscht das Schema public. Schutz davor, versehentlich die Dev- oder Produktionsdatenbank zu leeren.
+    if (url && !/test/i.test(new URL(url).pathname)) {
+      throw new Error(`PG_TEST_URL muss auf eine Test-Datenbank zeigen (Name mit "test"), nicht ${new URL(url).pathname}. Nimm npm run test:pg.`);
+    }
     const db = url ? createPgDb(url) : await createPgliteDb();
     if (url) await db.exec('DROP SCHEMA public CASCADE; CREATE SCHEMA public;');
     await migrate(db, MIGRATIONS_DIR);
@@ -99,12 +103,16 @@ export async function seedQuestions(db: Queryable, perCategory = 8, categories =
 }
 
 let accountCounter = 0;
-/** Direkt angelegtes Konto; mit `guest: true` ohne E-Mail. */
+/**
+ * Direkt angelegtes Konto; mit `guest: true` ohne E-Mail.
+ * Die Anlegezeit ist fest und steigt mit jedem Konto (PGlite löst `now()` nur auf Millisekunden auf;
+ * gleiche Zeiten machen Sortierungen nach `created_at` zufällig, siehe CODING_STANDARDS.md).
+ */
 export async function makeAccount(db: Queryable, opts: { guest?: boolean; nickname?: string; elo?: number } = {}): Promise<string> {
   const n = ++accountCounter;
   const { rows } = await db.query<{ id: string }>(
-    'INSERT INTO accounts (nickname, email, elo) VALUES ($1, $2, $3) RETURNING id',
-    [opts.nickname ?? `Spieler${n}`, opts.guest ? null : `spieler${n}@example.com`, opts.elo ?? 1000],
+    'INSERT INTO accounts (nickname, email, elo, created_at) VALUES ($1, $2, $3, $4) RETURNING id',
+    [opts.nickname ?? `Spieler${n}`, opts.guest ? null : `spieler${n}@example.com`, opts.elo ?? 1000, new Date(T0.getTime() + n)],
   );
   return rows[0]!.id;
 }
