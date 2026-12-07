@@ -12,25 +12,27 @@
     proposed: QuestionContent;
     current: QuestionContent | null;
   }
-  interface Locked {
+  interface Reported {
     questionId: string;
     categoryId: string;
     content: QuestionContent;
+    locked: boolean;
     reports: { reason: string; count: number }[];
+    reportCount: number;
     weight: number;
   }
 
   let items = $state<Item[]>([]);
-  let locked = $state<Locked[]>([]);
+  let reported = $state<Reported[]>([]);
   let notes = $state<Record<string, string>>({});
   let error = $state('');
   let loading = $state(true);
 
   async function load() {
     try {
-      const q = await api<{ contributions: Item[]; lockedQuestions: Locked[] }>('GET', '/review/queue');
+      const q = await api<{ contributions: Item[]; reportedQuestions: Reported[] }>('GET', '/review/queue');
       items = q.contributions;
-      locked = q.lockedQuestions;
+      reported = q.reportedQuestions;
       error = '';
     } catch (e) {
       error = e instanceof Error ? e.message : 'Fehler';
@@ -103,13 +105,21 @@
     </section>
 
     <section class="stack">
-      <h2>Gemeldete Fragen ({locked.length})</h2>
-      {#each locked as q (q.questionId)}
+      <h2>Gemeldete Fragen ({reported.length})</h2>
+      {#each reported as q (q.questionId)}
         <div class="card stack">
-          <div class="muted">{q.categoryId} · Meldegewicht {q.weight}: {q.reports.map((r) => `${REPORT_REASONS[r.reason] ?? r.reason} ×${r.count}`).join(', ')}</div>
+          <div class="row between wrap">
+            <span class={q.locked ? 'tag locked' : 'tag'}>{q.locked ? 'Gesperrt' : 'Noch im Spiel'}</span>
+            <span class="muted">{q.categoryId} · {q.reportCount} {q.reportCount === 1 ? 'Meldung' : 'Meldungen'} · Gewicht {q.weight}</span>
+          </div>
+          <div class="muted">{q.reports.map((r) => `${REPORT_REASONS[r.reason] ?? r.reason} ×${r.count}`).join(', ')}</div>
           {@render content(q.content)}
-          <p class="muted">Ist die Frage in Ordnung, hebst du die Sperre auf. Sonst reiche über „Fragen beisteuern“ eine Korrektur ein oder bitte einen Admin, sie zu entfernen.</p>
-          <button onclick={() => release(q.questionId)}>Sperre aufheben</button>
+          <p class="muted">
+            {#if q.locked}Ist die Frage in Ordnung, hebst du die Sperre auf (danach 30 Tage Schutz vor erneuter Sperre).
+            {:else}Die Frage wird ab Gewicht 4 automatisch gesperrt. Ist sie in Ordnung, verwirfst du die Meldungen.{/if}
+            Sonst reiche über „Fragen beisteuern“ eine Korrektur ein oder bitte einen Admin, sie zu entfernen.
+          </p>
+          <button onclick={() => release(q.questionId)}>{q.locked ? 'Sperre aufheben' : 'Meldungen verwerfen'}</button>
         </div>
       {:else}
         <p class="muted">Keine gemeldeten Fragen.</p>
@@ -126,4 +136,6 @@
   .correct { font-weight: 700; }
   .changed { background: var(--ok-bg); border-radius: 4px; }
   h3 { font-size: 0.95rem; margin: 0; }
+  .tag { font-size: 0.8rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 999px; background: var(--border); }
+  .tag.locked { background: var(--bad-bg); color: var(--bad); }
 </style>

@@ -56,17 +56,22 @@ export interface ContributionItem {
   current: QuestionContent | null;
 }
 
-export interface LockedQuestionItem {
+/** Frage mit offenen Meldungen (seit der letzten Prüfung), gesperrt oder noch im Spiel. */
+export interface ReportedQuestionItem {
   questionId: string;
   categoryId: string;
   content: QuestionContent;
+  /** Gesperrt, weil die Meldeschwelle erreicht wurde. */
+  locked: boolean;
   reports: { reason: ReportReason; count: number }[];
+  reportCount: number;
+  /** Summe der Meldegewichte; Gäste mit wenigen Partien zählen 0. */
   weight: number;
 }
 
 export interface ReviewQueue {
   contributions: ContributionItem[];
-  lockedQuestions: LockedQuestionItem[];
+  reportedQuestions: ReportedQuestionItem[];
 }
 
 export interface MyContribution {

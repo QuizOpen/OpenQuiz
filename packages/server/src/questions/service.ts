@@ -16,7 +16,7 @@ import {
   QuestionError,
   type AdminQuestion,
   type ContributionItem,
-  type LockedQuestionItem,
+  type ReportedQuestionItem,
   type MyContribution,
   type QuestionDeps,
   type QuestionInput,
@@ -222,23 +222,36 @@ export async function getReviewQueue(deps: QuestionDeps, reviewerId: string): Pr
     });
   }
 
-  const locked = await deps.db.query<Record<string, any>>(
-    "SELECT id, category_id, current_version, reports_reset_at FROM questions WHERE status = 'locked' ORDER BY created_at LIMIT 100",
+  // Gesperrte Fragen und Fragen mit offenen Meldungen unterhalb der Sperrschwelle.
+  const reported = await deps.db.query<Record<string, any>>(
+    `SELECT q.id, q.category_id, q.current_version, q.reports_reset_at, q.status
+       FROM questions q
+      WHERE q.status = 'locked'
+         OR (q.status = 'approved' AND EXISTS (
+              SELECT 1 FROM question_reports r
+               WHERE r.question_id = q.id AND (q.reports_reset_at IS NULL OR r.created_at > q.reports_reset_at)))
+      LIMIT 200`,
   );
-  const lockedQuestions: LockedQuestionItem[] = [];
-  for (const q of locked.rows) {
+  const reportedQuestions: ReportedQuestionItem[] = [];
+  for (const q of reported.rows) {
     const reports = await loadReports(deps.db, q.id, q.reports_reset_at);
     const counts = new Map<ReportReason, number>();
     for (const rep of reports) counts.set(rep.reason, (counts.get(rep.reason) ?? 0) + 1);
-    lockedQuestions.push({
+    reportedQuestions.push({
       questionId: q.id,
       categoryId: q.category_id,
       content: await loadVersion(deps.db, q.id, q.current_version),
+      locked: q.status === 'locked',
       reports: [...counts.entries()].map(([reason, count]) => ({ reason, count })),
+      reportCount: reports.length,
       weight: totalReportWeight(reports),
     });
   }
-  return { contributions, lockedQuestions };
+  // Gesperrte zuerst, dann nach Gewicht und Zahl der Meldungen.
+  reportedQuestions.sort(
+    (x, y) => Number(y.locked) - Number(x.locked) || y.weight - x.weight || y.reportCount - x.reportCount,
+  );
+  return { contributions, reportedQuestions: reportedQuestions.slice(0, 100) };
 }
 
 /** Gibt einen Beitrag frei oder lehnt ihn ab. */
@@ -306,17 +319,31 @@ async function applyVersion(tx: Queryable, questionId: string, version: number, 
 }
 
 /** Ein Reviewer hält die gemeldete Frage für in Ordnung: Sperre aufheben, 30 Tage Schutzfrist. */
+/**
+ * Erledigt die offenen Meldungen einer Frage: Eine gesperrte Frage geht wieder ins Spiel und ist
+ * 30 Tage vor erneuter Sperre geschützt. Bei einer nicht gesperrten Frage werden die Meldungen nur
+ * verworfen (ohne Schutzfrist).
+ */
 export async function releaseLockedQuestion(deps: QuestionDeps, reviewerId: string, questionId: string): Promise<void> {
   await requirePermission(deps, reviewerId, 'review_submission');
   const now = nowOf(deps);
   await deps.db.transaction(async (tx) => {
-    const q = await tx.query<{ status: QuestionStatus }>('SELECT status FROM questions WHERE id = $1 FOR UPDATE', [questionId]);
-    if (!q.rows[0]) throw new QuestionError('not_found', 'Frage nicht gefunden');
-    if (q.rows[0].status !== 'locked') throw new QuestionError('invalid_state', 'Die Frage ist nicht gesperrt');
-    await tx.query(
-      "UPDATE questions SET status = 'approved', protected_until = $2, reports_reset_at = $3 WHERE id = $1",
-      [questionId, new Date(protectionEnd(now.getTime(), DEFAULT_REPORT_CONFIG)), now],
+    const q = await tx.query<{ status: QuestionStatus; reports_reset_at: Date | null }>(
+      'SELECT status, reports_reset_at FROM questions WHERE id = $1 FOR UPDATE',
+      [questionId],
     );
+    const question = q.rows[0];
+    if (!question) throw new QuestionError('not_found', 'Frage nicht gefunden');
+    if (question.status === 'locked') {
+      await tx.query(
+        "UPDATE questions SET status = 'approved', protected_until = $2, reports_reset_at = $3 WHERE id = $1",
+        [questionId, new Date(protectionEnd(now.getTime(), DEFAULT_REPORT_CONFIG)), now],
+      );
+      return;
+    }
+    const open = question.status === 'approved' ? await loadReports(tx, questionId, question.reports_reset_at) : [];
+    if (!open.length) throw new QuestionError('invalid_state', 'Die Frage hat keine offenen Meldungen');
+    await tx.query('UPDATE questions SET reports_reset_at = $2 WHERE id = $1', [questionId, now]);
   });
 }
 

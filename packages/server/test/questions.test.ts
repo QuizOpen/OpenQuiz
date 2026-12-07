@@ -277,14 +277,67 @@ describe('Meldungen und Sperre', () => {
     await reportQuestion(deps, a!, qid, 'wrong_answer');
     await reportQuestion(deps, b!, qid, 'outdated');
     const reviewer = await makeUser(deps.db, 'reviewer');
-    const { lockedQuestions } = await getReviewQueue(deps, reviewer);
-    expect(lockedQuestions).toHaveLength(1);
-    expect(lockedQuestions[0]).toMatchObject({ questionId: qid, weight: 4 });
-    expect(lockedQuestions[0]!.reports).toHaveLength(2);
+    const { reportedQuestions } = await getReviewQueue(deps, reviewer);
+    expect(reportedQuestions).toHaveLength(1);
+    expect(reportedQuestions[0]).toMatchObject({ questionId: qid, weight: 4, locked: true, reportCount: 2 });
+    expect(reportedQuestions[0]!.reports).toHaveLength(2);
 
     // Im Pool für neue Partien ist sie nicht mehr: alle anderen Kategorien-Fragen bleiben.
     const pool = await deps.db.query("SELECT count(*)::int AS n FROM questions WHERE status = 'approved'");
     expect(pool.rows[0]!.n).toBe(23);
+  });
+
+  // Fehler: Meldungen unterhalb der Sperrschwelle (eine Meldung, Gäste) waren für Reviewer unsichtbar.
+  it('zeigt auch einzelne Meldungen unterhalb der Sperrschwelle im Review', async () => {
+    const qid = await oneApprovedQuestion();
+    const [a] = await reporters(1, 'registered', qid);
+    expect((await reportQuestion(deps, a!, qid, 'wrong_answer')).locked).toBe(false);
+    const reviewer = await makeUser(deps.db, 'reviewer');
+    const { reportedQuestions } = await getReviewQueue(deps, reviewer);
+    expect(reportedQuestions).toEqual([
+      expect.objectContaining({ questionId: qid, locked: false, weight: 2, reportCount: 1, reports: [{ reason: 'wrong_answer', count: 1 }] }),
+    ]);
+    // Die Frage bleibt im Spiel, solange die Schwelle nicht erreicht ist.
+    expect(await statusOf(qid)).toBe('approved');
+  });
+
+  it('zeigt Meldungen von Gästen ohne Gewicht, sortiert nach Dringlichkeit', async () => {
+    const lockedQ = await oneApprovedQuestion();
+    const [r1, r2] = await reporters(2, 'registered', lockedQ);
+    await reportQuestion(deps, r1!, lockedQ, 'wrong_answer');
+    await reportQuestion(deps, r2!, lockedQ, 'wrong_answer');
+
+    const guestQ = (await deps.db.query("SELECT id FROM questions WHERE status = 'approved' AND id <> $1 LIMIT 1", [lockedQ])).rows[0]!.id as string;
+    const rookie = await makeAccount(deps.db, { guest: true });
+    await markSeen(rookie, guestQ);
+    await reportQuestion(deps, rookie, guestQ, 'unclear');
+
+    const admin = await makeUser(deps.db, 'admin');
+    const { reportedQuestions } = await getReviewQueue(deps, admin);
+    expect(reportedQuestions.map((q) => [q.questionId, q.locked, q.weight])).toEqual([
+      [lockedQ, true, 4],
+      [guestQ, false, 0],
+    ]);
+  });
+
+  it('verwirft Meldungen einer nicht gesperrten Frage, ohne Schutzfrist', async () => {
+    const qid = await oneApprovedQuestion();
+    const [a, b, c] = await reporters(3, 'registered', qid);
+    await reportQuestion(deps, a!, qid, 'unclear');
+    const reviewer = await makeUser(deps.db, 'reviewer');
+    await releaseLockedQuestion(deps, reviewer, qid);
+    expect((await getReviewQueue(deps, reviewer)).reportedQuestions).toEqual([]);
+    expect(await statusOf(qid)).toBe('approved');
+    // Ohne Schutzfrist: neue Meldungen können die Frage weiterhin sperren.
+    env.clock.advance(60_000);
+    await reportQuestion(deps, b!, qid, 'unclear');
+    await reportQuestion(deps, c!, qid, 'unclear');
+    expect(await statusOf(qid)).toBe('locked');
+  });
+
+  it('lässt nur Reviewer und Admins Meldungen sehen', async () => {
+    const author = await makeUser(deps.db, 'author');
+    await expectQErr(getReviewQueue(deps, author), 'forbidden');
   });
 
   it('hebt die Sperre auf, setzt Meldungen zurück und schützt 30 Tage', async () => {

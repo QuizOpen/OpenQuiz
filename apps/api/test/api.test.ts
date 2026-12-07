@@ -352,7 +352,7 @@ describe('Rollen über die API', () => {
 
     const reviewer = await userWithRole('reviewer');
     const queue = await call('GET', '/api/review/queue', { token: reviewer.token });
-    expect(queue.body.lockedQuestions).toHaveLength(1);
+    expect(queue.body.reportedQuestions).toHaveLength(1);
     expect((await call('POST', `/api/review/questions/${qid}/release`, { token: reviewer.token })).status).toBe(200);
   });
 
