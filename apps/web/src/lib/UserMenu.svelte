@@ -1,0 +1,108 @@
+<script lang="ts">
+  import { api } from '$lib/api';
+  import { session } from '$lib/session.svelte';
+
+  let open = $state(false);
+  let editing = $state(false);
+  let nickname = $state('');
+  let error = $state('');
+  let busy = $state(false);
+  let root: HTMLDivElement | undefined = $state();
+
+  function toggle() {
+    open = !open;
+    editing = false;
+    error = '';
+  }
+
+  function close() {
+    open = false;
+    editing = false;
+  }
+
+  function startEdit() {
+    nickname = session.account?.nickname ?? '';
+    editing = true;
+    error = '';
+  }
+
+  async function saveName(e: SubmitEvent) {
+    e.preventDefault();
+    busy = true;
+    error = '';
+    try {
+      const res = await api('PATCH', '/me', { nickname });
+      session.account = res.account;
+      close();
+    } catch (err) {
+      error = err instanceof Error ? err.message : 'Speichern fehlgeschlagen';
+    } finally {
+      busy = false;
+    }
+  }
+
+  async function logout() {
+    await session.logout();
+    location.href = '/';
+  }
+
+  // Schließen bei Klick außerhalb oder Escape.
+  $effect(() => {
+    if (!open) return;
+    const onClick = (e: MouseEvent) => root && !root.contains(e.target as Node) && close();
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close();
+    document.addEventListener('click', onClick, true);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('click', onClick, true);
+      document.removeEventListener('keydown', onKey);
+    };
+  });
+</script>
+
+{#if session.account}
+  <div class="menu" bind:this={root}>
+    <button class="who" aria-haspopup="menu" aria-expanded={open} onclick={toggle}>
+      {session.account.nickname}
+      {#if session.account.isGuest}<span class="badge">Gast</span>{/if}
+      <span class="caret" aria-hidden="true">▾</span>
+    </button>
+    {#if open}
+      <div class="panel" role="menu">
+        {#if editing}
+          <form class="edit" onsubmit={saveName}>
+            <label for="menu-nick">Spitzname</label>
+            <input id="menu-nick" bind:value={nickname} maxlength="24" autocomplete="nickname" />
+            {#if error}<p class="error">{error}</p>{/if}
+            <div class="row">
+              <button type="submit" disabled={busy}>Speichern</button>
+              <button type="button" class="secondary" onclick={() => (editing = false)}>Abbrechen</button>
+            </div>
+          </form>
+        {:else}
+          <button role="menuitem" class="item" onclick={startEdit}>Spitzname ändern</button>
+          {#if session.account.isGuest}
+            <a role="menuitem" class="item" href="/login" onclick={close}>Anmelden</a>
+          {:else}
+            <span class="item muted email">{session.account.email}</span>
+            <button role="menuitem" class="item" onclick={logout}>Abmelden</button>
+          {/if}
+        {/if}
+      </div>
+    {/if}
+  </div>
+{/if}
+
+<style>
+  .menu { position: relative; }
+  .who { display: flex; gap: 0.4rem; align-items: center; background: transparent; color: var(--text); border: 1px solid transparent; padding: 0.4rem 0.6rem; border-radius: 10px; font-weight: 600; }
+  .who:hover, .who[aria-expanded='true'] { border-color: var(--border); background: var(--card); }
+  .caret { font-size: 0.75rem; color: var(--muted); }
+  .panel { position: absolute; right: 0; top: calc(100% + 0.35rem); z-index: 20; min-width: 14rem; display: grid; padding: 0.35rem; background: var(--card); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.12); }
+  .item { display: block; text-align: left; background: transparent; color: var(--text); border: 0; border-radius: 8px; padding: 0.6rem 0.75rem; font-weight: 500; text-decoration: none; }
+  button.item:hover, a.item:hover { background: var(--bg); }
+  .email { font-size: 0.85rem; overflow: hidden; text-overflow: ellipsis; }
+  .edit { display: grid; gap: 0.5rem; padding: 0.5rem; }
+  .edit .row { display: flex; gap: 0.5rem; }
+  .edit button { padding: 0.5rem 0.75rem; }
+</style>

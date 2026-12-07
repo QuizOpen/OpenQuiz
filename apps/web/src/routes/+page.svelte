@@ -9,8 +9,6 @@
   let loading = $state(true);
   let error = $state('');
   let searching = $state(false);
-  let nicknameInput = $state('');
-  let editingName = $state(false);
   let serverInput = $state(serverUrl());
   let poll: ReturnType<typeof setInterval> | undefined;
 
@@ -28,7 +26,6 @@
     (async () => {
       try {
         await session.ensure();
-        nicknameInput = session.account?.nickname ?? '';
         await load();
         // War eine Suche offen (z. B. Seite neu geladen)?
         const m = await api('GET', '/matchmaking');
@@ -91,17 +88,6 @@
     clearInterval(poll);
     searching = false;
     await api('DELETE', '/matchmaking').catch(fail);
-  }
-
-  async function saveName() {
-    error = '';
-    try {
-      const res = await api('PATCH', '/me', { nickname: nicknameInput });
-      session.account = res.account;
-      editingName = false;
-    } catch (e) {
-      fail(e);
-    }
   }
 
   function saveServer() {
@@ -211,17 +197,8 @@
         {{ player: 'Spieler', author: 'Autor', reviewer: 'Reviewer', admin: 'Admin' }[session.role]} · Elo {session.account.elo} · {session.account.gamesPlayed} Partien
         {#if session.account.streakDays > 0}· 🔥 {session.account.streakDays} {session.account.streakDays === 1 ? 'Tag' : 'Tage'} in Folge{session.account.playedToday ? '' : ' – spiel heute, um sie zu halten'}{/if}
       </p>
-      {#if editingName}
-        <label for="nick">Spitzname</label>
-        <input id="nick" bind:value={nicknameInput} maxlength="24" />
-        <div class="row"><button onclick={saveName}>Speichern</button><button class="secondary" onclick={() => (editingName = false)}>Abbrechen</button></div>
-      {:else}
-        <div class="row wrap">
-          <button class="secondary" onclick={() => (editingName = true)}>Spitznamen ändern</button>
-          {#if session.account.isGuest}<a class="button secondary" href="/login">Anmelden</a>{:else}
-            <button class="secondary" onclick={async () => { await session.logout(); location.href = '/'; }}>Abmelden</button>
-          {/if}
-        </div>
+      {#if session.account.isGuest}
+        <a class="button" href="/login">Anmelden</a>
       {/if}
       {#if !APP_MODE}<div class="row wrap"><NotifyButton /></div>{/if}
       {#if APP_MODE}
