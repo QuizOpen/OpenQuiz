@@ -11,9 +11,11 @@
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
   },
   "devDependencies": {
+    "@openquiz/api": "*",
     "@sveltejs/adapter-static": "^3.0.11",
     "@sveltejs/kit": "^2.70.4",
     "@sveltejs/vite-plugin-svelte": "^5.1.1",
+    "hono": "^4.13.23",
     "svelte": "^5.60.2",
     "svelte-check": "^4.7.9",
     "typescript": "^5.9.3",

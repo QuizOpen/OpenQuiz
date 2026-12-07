@@ -13,7 +13,7 @@ class Session {
   async ensure(): Promise<Account> {
     if (this.account) return this.account;
     try {
-      const me = await api<{ account: Account; role: Role; progress: RoleProgress }>('GET', '/me');
+      const me = await api('GET', '/me');
       this.account = me.account;
       this.role = me.role;
       this.progress = me.progress;
@@ -23,7 +23,7 @@ class Session {
         this.ready = true;
         throw err;
       }
-      const guest = await api<{ account: Account; sessionToken: string }>('POST', '/guest');
+      const guest = await api('POST', '/guest');
       storeToken(guest.sessionToken);
       this.account = guest.account;
     }
@@ -42,7 +42,7 @@ class Session {
   }
 
   async refresh() {
-    const me = await api<{ account: Account; role: Role; progress: RoleProgress }>('GET', '/me');
+    const me = await api('GET', '/me');
     this.account = me.account;
     this.role = me.role;
     this.progress = me.progress;

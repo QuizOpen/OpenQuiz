@@ -23,7 +23,7 @@
   async function load() {
     loading = true;
     try {
-      board = await api<Leaderboard>('GET', `/leaderboards/${kind}${securedOnly ? '?securedOnly=1' : ''}`);
+      board = await api('GET', '/leaderboards/:kind', { params: { kind }, query: { securedOnly: securedOnly ? 1 : undefined } });
       error = '';
     } catch (e) {
       error = e instanceof Error ? e.message : t('common.error');

@@ -15,8 +15,8 @@
   export async function refresh() {
     try {
       const [weekly, elo] = await Promise.all([
-        api<Leaderboard>('GET', '/leaderboards/weekly'),
-        api<Leaderboard>('GET', '/leaderboards/elo'),
+        api('GET', '/leaderboards/:kind', { params: { kind: 'weekly' } }),
+        api('GET', '/leaderboards/:kind', { params: { kind: 'elo' } }),
       ]);
       boards = { weekly, elo };
       failed = false;

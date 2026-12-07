@@ -1,29 +1,12 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { api, type QuestionContent } from '$lib/api';
+  import { api, type ApiOutput, type QuestionContent } from '$lib/api';
   import { session } from '$lib/session.svelte';
   import { categoryName, reportReason, t } from '$lib/i18n.svelte';
 
-  interface Item {
-    id: string;
-    kind: 'new_question' | 'correction';
-    questionId: string;
-    categoryId: string;
-    language: string;
-    author: { nickname: string };
-    proposed: QuestionContent;
-    current: QuestionContent | null;
-  }
-  interface Reported {
-    questionId: string;
-    categoryId: string;
-    language: string;
-    content: QuestionContent;
-    locked: boolean;
-    reports: { reason: string; count: number }[];
-    reportCount: number;
-    weight: number;
-  }
+  type Queue = ApiOutput<'GET', '/review/queue'>;
+  type Item = Queue['contributions'][number];
+  type Reported = Queue['reportedQuestions'][number];
 
   let items = $state<Item[]>([]);
   let reported = $state<Reported[]>([]);
@@ -33,7 +16,7 @@
 
   async function load() {
     try {
-      const q = await api<{ contributions: Item[]; reportedQuestions: Reported[] }>('GET', '/review/queue');
+      const q = await api('GET', '/review/queue');
       items = q.contributions;
       reported = q.reportedQuestions;
       error = '';
@@ -50,7 +33,7 @@
 
   async function decide(id: string, decision: 'accept' | 'reject') {
     try {
-      await api('POST', `/review/contributions/${id}`, { decision, note: notes[id] || undefined });
+      await api('POST', '/review/contributions/:id', { params: { id }, body: { decision, note: notes[id] || undefined } });
       await load();
     } catch (e) {
       error = e instanceof Error ? e.message : t('common.error');
@@ -59,7 +42,7 @@
 
   async function release(questionId: string) {
     try {
-      await api('POST', `/review/questions/${questionId}/release`);
+      await api('POST', '/review/questions/:id/release', { params: { id: questionId } });
       await load();
     } catch (e) {
       error = e instanceof Error ? e.message : t('common.error');

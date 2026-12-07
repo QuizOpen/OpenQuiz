@@ -18,7 +18,7 @@
   onMount(async () => {
     if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) return;
     try {
-      const config = await api<{ webpush: { publicKey: string } | null }>('GET', '/api/push/config');
+      const config = await api('GET', '/push/config');
       if (!config.webpush) return; // Betreiber hat Web-Push nicht eingerichtet
       publicKey = config.webpush.publicKey;
       const reg = await navigator.serviceWorker.register('/sw.js');
@@ -37,7 +37,7 @@
       const reg = await navigator.serviceWorker.ready;
       const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyToBytes(publicKey!) });
       const json = sub.toJSON();
-      await api('POST', '/api/push/subscriptions', { channel: 'webpush', endpoint: sub.endpoint, keys: json.keys });
+      await api('POST', '/push/subscriptions', { body: { channel: 'webpush', endpoint: sub.endpoint, keys: json.keys } });
       enabled = true;
     } catch (e) {
       error = e instanceof Error ? e.message : t('notify.enableFailed');
@@ -53,7 +53,7 @@
       const reg = await navigator.serviceWorker.ready;
       const sub = await reg.pushManager.getSubscription();
       if (sub) {
-        await api('DELETE', '/api/push/subscriptions', { channel: 'webpush', endpoint: sub.endpoint });
+        await api('DELETE', '/push/subscriptions', { body: { channel: 'webpush', endpoint: sub.endpoint } });
         await sub.unsubscribe();
       }
       enabled = false;

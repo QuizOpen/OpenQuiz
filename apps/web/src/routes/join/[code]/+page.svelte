@@ -17,7 +17,7 @@
 
   onMount(async () => {
     try {
-      const info = await api('GET', `/invites/${code}`);
+      const info = await api('GET', '/invites/:code', { params: { code } });
       creator = info.creator.nickname;
       expired = info.expired;
       language = info.language ?? null;
@@ -33,7 +33,7 @@
     try {
       // Ohne Konto wird automatisch ein Gast angelegt: ein Tipp genügt.
       await session.ensure();
-      const res = await api('POST', `/invites/${code}/join`);
+      const res = await api('POST', '/invites/:code/join', { params: { code } });
       await goto(`/game/${res.gameId}`, { replaceState: true });
     } catch (e) {
       error = e instanceof Error ? e.message : t('common.error');

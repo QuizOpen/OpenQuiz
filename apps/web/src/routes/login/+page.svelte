@@ -17,7 +17,7 @@
     try {
       // Als Gast eingeloggte Spieler sichern dabei ihr Konto.
       await session.ensure().catch(() => {});
-      await api('POST', '/auth/request', { email });
+      await api('POST', '/auth/request', { body: { email } });
       step = 'code';
     } catch (err) {
       error = err instanceof Error ? err.message : t('common.error');
@@ -30,7 +30,7 @@
     busy = true;
     error = '';
     try {
-      const res = await api('POST', '/auth/verify-code', { email, code });
+      const res = await api('POST', '/auth/verify-code', { body: { email, code } });
       session.set(res.account, res.sessionToken);
       await goto('/');
     } catch (err) {

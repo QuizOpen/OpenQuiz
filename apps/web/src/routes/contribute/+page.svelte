@@ -1,11 +1,11 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { api, type Category, type QuestionContent } from '$lib/api';
+  import { api, type ApiOutput, type Category, type QuestionContent } from '$lib/api';
   import QuestionForm from '$lib/QuestionForm.svelte';
   import { session } from '$lib/session.svelte';
   import { i18n, languageName, t } from '$lib/i18n.svelte';
 
-  interface Mine { id: string; kind: string; status: 'pending' | 'accepted' | 'rejected'; text: string; reviewNote: string | null }
+  type Mine = ApiOutput<'GET', '/contributions'>['contributions'][number];
   interface Correction { questionId: string; categoryId: string; content: QuestionContent }
 
   let categories = $state<Category[]>([]);
@@ -20,13 +20,13 @@
   const canContribute = $derived(session.role !== 'player');
 
   async function loadMine() {
-    mine = (await api<{ contributions: Mine[] }>('GET', '/contributions')).contributions;
+    mine = (await api('GET', '/contributions')).contributions;
   }
 
   onMount(async () => {
     try {
       await session.ensure();
-      categories = (await api<{ categories: Category[] }>('GET', '/categories')).categories;
+      categories = (await api('GET', '/categories')).categories;
       const stored = sessionStorage.getItem('oq_correction');
       if (stored) correction = JSON.parse(stored);
       if (canContribute) await loadMine();
@@ -42,12 +42,12 @@
     try {
       const { categoryId, ...content } = v;
       if (correction) {
-        await api('POST', `/questions/${correction.questionId}/corrections`, content);
+        await api('POST', '/questions/:id/corrections', { params: { id: correction.questionId }, body: content });
         sessionStorage.removeItem('oq_correction');
         correction = null;
         message = t('contrib.thanksCorrection');
       } else {
-        await api('POST', '/contributions', { categoryId, ...content });
+        await api('POST', '/contributions', { body: { categoryId, ...content } });
         message = t('contrib.thanksQuestion');
       }
       formKey++;

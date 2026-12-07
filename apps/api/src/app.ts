@@ -110,7 +110,7 @@ export function publicAccount(a: Account, now: Date = new Date()) {
   };
 }
 
-export function createApp(ctx: ApiContext): Hono<Env> {
+export function createApp(ctx: ApiContext) {
   const app = new Hono<Env>();
   const now = () => (ctx.auth.now ?? (() => new Date()))();
 
@@ -186,33 +186,6 @@ export function createApp(ctx: ApiContext): Hono<Env> {
 
   app.notFound((c) => c.json({ error: { code: 'not_found', message: msg(c, 'Nicht gefunden') } }, 404));
 
-  app.get('/api/health', (c) => c.json({ ok: true }));
-
-  // --- Konto und Anmeldung -------------------------------------------------
-
-  app.post('/api/guest', async (c) => {
-    const existing = c.get('account');
-    if (existing) return c.json({ account: publicAccount(existing, now()), sessionToken: c.get('token') });
-    const { account, sessionToken } = await createGuest(ctx.auth, {
-      ip: clientIp(c),
-      userAgent: c.req.header('user-agent'),
-    });
-    startSession(c, sessionToken, ctx.auth.config.guestSessionTtlDays);
-    return c.json({ account: publicAccount(account, now()), sessionToken }, 201);
-  });
-
-  app.post('/api/auth/request', async (c) => {
-    const { email } = await json(c, z.object({ email: z.string().max(254) }));
-    const current = c.get('account');
-    await requestLogin(ctx.auth, {
-      email,
-      ip: clientIp(c),
-      guestAccountId: current?.isGuest ? current.id : undefined,
-      language: lang(c),
-    });
-    return c.json({ ok: true });
-  });
-
   const loginResponse = (c: Context, r: Awaited<ReturnType<typeof redeemLink>>) => {
     startSession(c, r.sessionToken, ctx.auth.config.sessionTtlDays);
     return c.json({
@@ -223,170 +196,16 @@ export function createApp(ctx: ApiContext): Hono<Env> {
     });
   };
 
-  app.post('/api/auth/verify-link', async (c) => {
-    const { token } = await json(c, z.object({ token: z.string().min(10).max(200) }));
-    return loginResponse(c, await redeemLink(ctx.auth, { token, userAgent: c.req.header('user-agent') }));
-  });
-
-  app.post('/api/auth/verify-code', async (c) => {
-    const { email, code } = await json(c, z.object({ email: z.string().max(254), code: z.string().max(20) }));
-    return loginResponse(c, await redeemCode(ctx.auth, { email, code, userAgent: c.req.header('user-agent') }));
-  });
-
-  app.post('/api/auth/logout', async (c) => {
-    const token = c.get('token');
-    if (token) await deleteSession(ctx.auth.db, token);
-    deleteCookie(c, SESSION_COOKIE, { path: '/' });
-    return c.json({ ok: true });
-  });
-
-  app.get('/api/me', async (c) => {
-    const account = requireAccount(c);
-    const { role, progress } = await getRoleInfo(ctx.questions, account.id);
-    return c.json({ account: publicAccount(account, now()), role, progress });
-  });
-
-  app.patch('/api/me', async (c) => {
-    const account = requireAccount(c);
-    const { nickname } = await json(c, z.object({ nickname: z.string().max(60) }));
-    const updated = await changeNickname(ctx.auth.db, account.id, nickname, { allowReserved: account.isAdmin });
-    return c.json({ account: publicAccount(updated, now()) });
-  });
-
-  // --- Benachrichtigungen -----------------------------------------------------
-
-  app.get('/api/push/config', (c) =>
-    c.json({ webpush: ctx.push?.vapidPublicKey ? { publicKey: ctx.push.vapidPublicKey } : null, fcm: ctx.push?.fcmEnabled ?? false }),
-  );
-
   const subscribeSchema = z.object({
     channel: z.enum(['webpush', 'unifiedpush', 'fcm']),
     endpoint: z.string().max(4096),
     keys: z.object({ p256dh: z.string().max(200), auth: z.string().max(100) }).nullish(),
   });
 
-  app.post('/api/push/subscriptions', async (c) => {
-    const account = requireAccount(c);
-    const input = await json(c, subscribeSchema);
-    await addSubscription(ctx.auth.db, account.id, input, now(), { allowPrivate: ctx.push?.allowPrivateEndpoints });
-    return c.json({ ok: true }, 201);
-  });
-
-  app.delete('/api/push/subscriptions', async (c) => {
-    const account = requireAccount(c);
-    const input = await json(c, subscribeSchema.pick({ channel: true, endpoint: true }));
-    await removeSubscription(ctx.auth.db, account.id, input.channel, input.endpoint);
-    return c.json({ ok: true });
-  });
-
-  // Postfach zum Abfragen (F-Droid-App ohne Google-Dienste): nur Neues seit der letzten ID.
-  app.get('/api/notifications', async (c) => {
-    const account = requireAccount(c);
-    const after = Math.max(0, Number(c.req.query('after') ?? 0) || 0);
-    return c.json(await listNotifications(ctx.auth.db, account.id, after));
-  });
-
-  // --- Blockieren -------------------------------------------------------------
-
-  app.post('/api/blocks/:accountId', async (c) => {
-    const account = requireAccount(c);
-    const target = z.string().uuid().parse(c.req.param('accountId'));
-    if (target === account.id) throw new GameError('rule_violation', 'Du kannst dich nicht selbst blockieren');
-    await ctx.auth.db.query(
-      'INSERT INTO blocks (blocker_id, blocked_id, created_at) SELECT $1, id, $3 FROM accounts WHERE id = $2 ON CONFLICT DO NOTHING',
-      [account.id, target, now()],
-    );
-    return c.json({ ok: true });
-  });
-
-  app.delete('/api/blocks/:accountId', async (c) => {
-    const account = requireAccount(c);
-    const target = z.string().uuid().parse(c.req.param('accountId'));
-    await ctx.auth.db.query('DELETE FROM blocks WHERE blocker_id = $1 AND blocked_id = $2', [account.id, target]);
-    return c.json({ ok: true });
-  });
-
-  // --- Einladungen -------------------------------------------------------------
-
-  app.get('/api/invites/:code', async (c) => {
-    const info = await getInvite(ctx.games, c.req.param('code'));
-    return c.json({ creator: { nickname: info.creator.nickname, avatar: info.creator.avatar }, expired: info.expired, language: info.language });
-  });
-
-  app.post('/api/invites/:code/join', async (c) => {
-    const account = requireAccount(c);
-    return c.json(await joinFriendGame(ctx.games, c.req.param('code'), account.id));
-  });
-
-  // --- Partien -------------------------------------------------------------
-
-  app.get('/api/games', async (c) => c.json({ games: await listGames(ctx.games, requireAccount(c).id) }));
-
-  app.post('/api/games', async (c) => c.json(await createFriendGame(ctx.games, requireAccount(c).id, lang(c)), 201));
-
   const gameId = (c: Context) => z.string().uuid().parse(c.req.param('id'));
 
-  app.get('/api/games/:id', async (c) => c.json(await getGame(ctx.games, gameId(c), requireAccount(c).id)));
-
-  app.delete('/api/games/:id', async (c) => {
-    await cancelWaitingGame(ctx.games, gameId(c), requireAccount(c).id);
-    return c.json({ ok: true });
-  });
-
-  app.post('/api/games/:id/category', async (c) => {
-    const { categoryId } = await json(c, z.object({ categoryId: z.string().max(60) }));
-    return c.json(await chooseCategory(ctx.games, gameId(c), requireAccount(c).id, categoryId));
-  });
-
-  app.get('/api/games/:id/question', async (c) =>
-    c.json(await getCurrentQuestion(ctx.games, gameId(c), requireAccount(c).id)),
-  );
-
-  app.get('/api/games/:id/rounds/:round/review', async (c) => {
-    const round = Number(c.req.param('round'));
-    if (!Number.isInteger(round) || round < 0 || round > 20) throw new GameError('not_found', 'Runde nicht gefunden');
-    return c.json({ questions: await getRoundReview(ctx.games, gameId(c), requireAccount(c).id, round) });
-  });
-
-  app.post('/api/games/:id/answer', async (c) => {
-    const { choice } = await json(c, z.object({ choice: z.number().int().min(0).max(3).nullable() }));
-    return c.json(await submitAnswer(ctx.games, gameId(c), requireAccount(c).id, choice));
-  });
-
-  app.post('/api/games/:id/forfeit', async (c) =>
-    c.json(await forfeitGame(ctx.games, gameId(c), requireAccount(c).id)),
-  );
-
-  // --- Zufallsgegner ---------------------------------------------------------
-
-  app.post('/api/matchmaking', async (c) => c.json(await findRandomOpponent(ctx.games, requireAccount(c).id, lang(c))));
-  app.get('/api/matchmaking', async (c) => c.json(await pollMatch(ctx.games, requireAccount(c).id)));
-  app.delete('/api/matchmaking', async (c) => {
-    await leaveQueue(ctx.games, requireAccount(c).id);
-    return c.json({ ok: true });
-  });
-
-
-  // --- Ranglisten ---------------------------------------------------------------
-
-  app.get('/api/leaderboards/:kind', async (c) => {
-    const kind = z.enum(['weekly', 'elo', 'authors']).parse(c.req.param('kind'));
-    const board = await getLeaderboard(ctx.auth.db, kind, {
-      viewerId: c.get('account')?.id ?? null,
-      securedOnly: c.req.query('securedOnly') === '1',
-      now: now(),
-    });
-    return c.json(board);
-  });
-
-  // --- Kategorien, Meldungen, Beiträge -----------------------------------------
-
-  app.get('/api/categories', async (c) => {
-    const { rows } = await ctx.auth.db.query('SELECT id, name FROM categories ORDER BY position, name');
-    return c.json({ categories: rows });
-  });
-
   const reasons = z.enum(['wrong_answer', 'outdated', 'unclear', 'offensive']);
+
   const questionInput = z.object({
     text: z.string().max(400),
     answers: z.array(z.string().max(200)).length(4),
@@ -394,80 +213,271 @@ export function createApp(ctx: ApiContext): Hono<Env> {
     difficulty: z.enum(['easy', 'medium', 'hard']).optional(),
     source: z.string().max(300).nullish().transform((v) => v ?? null),
   });
+
   const uuid = (c: Context, name: string) => z.string().uuid().parse(c.req.param(name));
 
-  app.post('/api/questions/:id/report', async (c) => {
-    const { reason } = await json(c, z.object({ reason: reasons }));
-    return c.json(await reportQuestion(ctx.questions, requireAccount(c).id, uuid(c, 'id'), reason));
-  });
+  const routes = app
+    .get('/api/health', (c) => c.json({ ok: true }))
 
-  app.get('/api/contributions', async (c) =>
-    c.json({ contributions: await listMyContributions(ctx.questions, requireAccount(c).id) }),
-  );
+    // --- Konto und Anmeldung -------------------------------------------------
 
-  app.post('/api/contributions', async (c) => {
-    const body = await json(c, questionInput.extend({ categoryId: z.string().max(60) }));
-    const { categoryId, ...input } = body;
-    return c.json(await submitQuestion(ctx.questions, requireAccount(c).id, categoryId, input, lang(c)), 201);
-  });
+    .post('/api/guest', async (c) => {
+      const existing = c.get('account');
+      if (existing) return c.json({ account: publicAccount(existing, now()), sessionToken: c.get('token') });
+      const { account, sessionToken } = await createGuest(ctx.auth, {
+        ip: clientIp(c),
+        userAgent: c.req.header('user-agent'),
+      });
+      startSession(c, sessionToken, ctx.auth.config.guestSessionTtlDays);
+      return c.json({ account: publicAccount(account, now()), sessionToken }, 201);
+    })
 
-  app.post('/api/questions/:id/corrections', async (c) => {
-    const input = await json(c, questionInput);
-    return c.json(await proposeCorrection(ctx.questions, requireAccount(c).id, uuid(c, 'id'), input), 201);
-  });
+    .post('/api/auth/request', async (c) => {
+      const { email } = await json(c, z.object({ email: z.string().max(254) }));
+      const current = c.get('account');
+      await requestLogin(ctx.auth, {
+        email,
+        ip: clientIp(c),
+        guestAccountId: current?.isGuest ? current.id : undefined,
+        language: lang(c),
+      });
+      return c.json({ ok: true });
+    })
 
-  // --- Review ---------------------------------------------------------------------
 
-  app.get('/api/review/queue', async (c) => c.json(await getReviewQueue(ctx.questions, requireAccount(c).id)));
+    .post('/api/auth/verify-link', async (c) => {
+      const { token } = await json(c, z.object({ token: z.string().min(10).max(200) }));
+      return loginResponse(c, await redeemLink(ctx.auth, { token, userAgent: c.req.header('user-agent') }));
+    })
 
-  app.post('/api/review/contributions/:id', async (c) => {
-    const { decision, note } = await json(c, z.object({ decision: z.enum(['accept', 'reject']), note: z.string().max(500).optional() }));
-    await decideContribution(ctx.questions, requireAccount(c).id, uuid(c, 'id'), decision, note);
-    return c.json({ ok: true });
-  });
+    .post('/api/auth/verify-code', async (c) => {
+      const { email, code } = await json(c, z.object({ email: z.string().max(254), code: z.string().max(20) }));
+      return loginResponse(c, await redeemCode(ctx.auth, { email, code, userAgent: c.req.header('user-agent') }));
+    })
 
-  app.post('/api/review/questions/:id/release', async (c) => {
-    await releaseLockedQuestion(ctx.questions, requireAccount(c).id, uuid(c, 'id'));
-    return c.json({ ok: true });
-  });
+    .post('/api/auth/logout', async (c) => {
+      const token = c.get('token');
+      if (token) await deleteSession(ctx.auth.db, token);
+      deleteCookie(c, SESSION_COOKIE, { path: '/' });
+      return c.json({ ok: true });
+    })
 
-  // --- Administration -------------------------------------------------------------
+    .get('/api/me', async (c) => {
+      const account = requireAccount(c);
+      const { role, progress } = await getRoleInfo(ctx.questions, account.id);
+      return c.json({ account: publicAccount(account, now()), role, progress });
+    })
 
-  app.get('/api/admin/questions', async (c) => {
-    const q = c.req.query();
-    const status = q.status ? z.enum(['unverified', 'pending', 'approved', 'locked', 'removed']).parse(q.status) : undefined;
-    return c.json(
-      await adminListQuestions(ctx.questions, requireAccount(c).id, {
-        status,
-        categoryId: q.categoryId || undefined,
-        search: q.search || undefined,
-        limit: q.limit ? Number(q.limit) : undefined,
-        offset: q.offset ? Number(q.offset) : undefined,
-      }),
-    );
-  });
+    .patch('/api/me', async (c) => {
+      const account = requireAccount(c);
+      const { nickname } = await json(c, z.object({ nickname: z.string().max(60) }));
+      const updated = await changeNickname(ctx.auth.db, account.id, nickname, { allowReserved: account.isAdmin });
+      return c.json({ account: publicAccount(updated, now()) });
+    })
 
-  app.put('/api/admin/questions/:id', async (c) => {
-    const input = await json(c, questionInput.extend({ categoryId: z.string().max(60).optional() }));
-    await adminEditQuestion(ctx.questions, requireAccount(c).id, uuid(c, 'id'), input);
-    return c.json({ ok: true });
-  });
+    // --- Benachrichtigungen -----------------------------------------------------
 
-  app.post('/api/admin/questions/:id/status', async (c) => {
-    const { status } = await json(c, z.object({ status: z.enum(['unverified', 'pending', 'approved', 'locked', 'removed']) }));
-    await adminSetQuestionStatus(ctx.questions, requireAccount(c).id, uuid(c, 'id'), status);
-    return c.json({ ok: true });
-  });
+    .get('/api/push/config', (c) =>
+      c.json({ webpush: ctx.push?.vapidPublicKey ? { publicKey: ctx.push.vapidPublicKey } : null, fcm: ctx.push?.fcmEnabled ?? false }),
+    )
 
-  app.get('/api/admin/accounts', async (c) =>
-    c.json({ accounts: await adminSearchAccounts(ctx.questions, requireAccount(c).id, c.req.query('search') ?? '') }),
-  );
 
-  app.post('/api/admin/accounts/:id/admin', async (c) => {
-    const { isAdmin } = await json(c, z.object({ isAdmin: z.boolean() }));
-    await setAdminFlag(ctx.questions, requireAccount(c).id, uuid(c, 'id'), isAdmin);
-    return c.json({ ok: true });
-  });
+    .post('/api/push/subscriptions', async (c) => {
+      const account = requireAccount(c);
+      const input = await json(c, subscribeSchema);
+      await addSubscription(ctx.auth.db, account.id, input, now(), { allowPrivate: ctx.push?.allowPrivateEndpoints });
+      return c.json({ ok: true }, 201);
+    })
 
-  return app;
+    .delete('/api/push/subscriptions', async (c) => {
+      const account = requireAccount(c);
+      const input = await json(c, subscribeSchema.pick({ channel: true, endpoint: true }));
+      await removeSubscription(ctx.auth.db, account.id, input.channel, input.endpoint);
+      return c.json({ ok: true });
+    })
+
+    // Postfach zum Abfragen (F-Droid-App ohne Google-Dienste): nur Neues seit der letzten ID.
+    .get('/api/notifications', async (c) => {
+      const account = requireAccount(c);
+      const after = Math.max(0, Number(c.req.query('after') ?? 0) || 0);
+      return c.json(await listNotifications(ctx.auth.db, account.id, after));
+    })
+
+    // --- Blockieren -------------------------------------------------------------
+
+    .post('/api/blocks/:accountId', async (c) => {
+      const account = requireAccount(c);
+      const target = z.string().uuid().parse(c.req.param('accountId'));
+      if (target === account.id) throw new GameError('rule_violation', 'Du kannst dich nicht selbst blockieren');
+      await ctx.auth.db.query(
+        'INSERT INTO blocks (blocker_id, blocked_id, created_at) SELECT $1, id, $3 FROM accounts WHERE id = $2 ON CONFLICT DO NOTHING',
+        [account.id, target, now()],
+      );
+      return c.json({ ok: true });
+    })
+
+    .delete('/api/blocks/:accountId', async (c) => {
+      const account = requireAccount(c);
+      const target = z.string().uuid().parse(c.req.param('accountId'));
+      await ctx.auth.db.query('DELETE FROM blocks WHERE blocker_id = $1 AND blocked_id = $2', [account.id, target]);
+      return c.json({ ok: true });
+    })
+
+    // --- Einladungen -------------------------------------------------------------
+
+    .get('/api/invites/:code', async (c) => {
+      const info = await getInvite(ctx.games, c.req.param('code'));
+      return c.json({ creator: { nickname: info.creator.nickname, avatar: info.creator.avatar }, expired: info.expired, language: info.language });
+    })
+
+    .post('/api/invites/:code/join', async (c) => {
+      const account = requireAccount(c);
+      return c.json(await joinFriendGame(ctx.games, c.req.param('code'), account.id));
+    })
+
+    // --- Partien -------------------------------------------------------------
+
+    .get('/api/games', async (c) => c.json({ games: await listGames(ctx.games, requireAccount(c).id) }))
+
+    .post('/api/games', async (c) => c.json(await createFriendGame(ctx.games, requireAccount(c).id, lang(c)), 201))
+
+
+    .get('/api/games/:id', async (c) => c.json(await getGame(ctx.games, gameId(c), requireAccount(c).id)))
+
+    .delete('/api/games/:id', async (c) => {
+      await cancelWaitingGame(ctx.games, gameId(c), requireAccount(c).id);
+      return c.json({ ok: true });
+    })
+
+    .post('/api/games/:id/category', async (c) => {
+      const { categoryId } = await json(c, z.object({ categoryId: z.string().max(60) }));
+      return c.json(await chooseCategory(ctx.games, gameId(c), requireAccount(c).id, categoryId));
+    })
+
+    .get('/api/games/:id/question', async (c) =>
+      c.json(await getCurrentQuestion(ctx.games, gameId(c), requireAccount(c).id)),
+    )
+
+    .get('/api/games/:id/rounds/:round/review', async (c) => {
+      const round = Number(c.req.param('round'));
+      if (!Number.isInteger(round) || round < 0 || round > 20) throw new GameError('not_found', 'Runde nicht gefunden');
+      return c.json({ questions: await getRoundReview(ctx.games, gameId(c), requireAccount(c).id, round) });
+    })
+
+    .post('/api/games/:id/answer', async (c) => {
+      const { choice } = await json(c, z.object({ choice: z.number().int().min(0).max(3).nullable() }));
+      return c.json(await submitAnswer(ctx.games, gameId(c), requireAccount(c).id, choice));
+    })
+
+    .post('/api/games/:id/forfeit', async (c) =>
+      c.json(await forfeitGame(ctx.games, gameId(c), requireAccount(c).id)),
+    )
+
+    // --- Zufallsgegner ---------------------------------------------------------
+
+    .post('/api/matchmaking', async (c) => c.json(await findRandomOpponent(ctx.games, requireAccount(c).id, lang(c))))
+    .get('/api/matchmaking', async (c) => c.json(await pollMatch(ctx.games, requireAccount(c).id)))
+    .delete('/api/matchmaking', async (c) => {
+      await leaveQueue(ctx.games, requireAccount(c).id);
+      return c.json({ ok: true });
+    })
+
+
+    // --- Ranglisten ---------------------------------------------------------------
+
+    .get('/api/leaderboards/:kind', async (c) => {
+      const kind = z.enum(['weekly', 'elo', 'authors']).parse(c.req.param('kind'));
+      const board = await getLeaderboard(ctx.auth.db, kind, {
+        viewerId: c.get('account')?.id ?? null,
+        securedOnly: c.req.query('securedOnly') === '1',
+        now: now(),
+      });
+      return c.json(board);
+    })
+
+    // --- Kategorien, Meldungen, Beiträge -----------------------------------------
+
+    .get('/api/categories', async (c) => {
+      const { rows } = await ctx.auth.db.query('SELECT id, name FROM categories ORDER BY position, name');
+      return c.json({ categories: rows });
+    })
+
+
+    .post('/api/questions/:id/report', async (c) => {
+      const { reason } = await json(c, z.object({ reason: reasons }));
+      return c.json(await reportQuestion(ctx.questions, requireAccount(c).id, uuid(c, 'id'), reason));
+    })
+
+    .get('/api/contributions', async (c) =>
+      c.json({ contributions: await listMyContributions(ctx.questions, requireAccount(c).id) }),
+    )
+
+    .post('/api/contributions', async (c) => {
+      const body = await json(c, questionInput.extend({ categoryId: z.string().max(60) }));
+      const { categoryId, ...input } = body;
+      return c.json(await submitQuestion(ctx.questions, requireAccount(c).id, categoryId, input, lang(c)), 201);
+    })
+
+    .post('/api/questions/:id/corrections', async (c) => {
+      const input = await json(c, questionInput);
+      return c.json(await proposeCorrection(ctx.questions, requireAccount(c).id, uuid(c, 'id'), input), 201);
+    })
+
+    // --- Review ---------------------------------------------------------------------
+
+    .get('/api/review/queue', async (c) => c.json(await getReviewQueue(ctx.questions, requireAccount(c).id)))
+
+    .post('/api/review/contributions/:id', async (c) => {
+      const { decision, note } = await json(c, z.object({ decision: z.enum(['accept', 'reject']), note: z.string().max(500).optional() }));
+      await decideContribution(ctx.questions, requireAccount(c).id, uuid(c, 'id'), decision, note);
+      return c.json({ ok: true });
+    })
+
+    .post('/api/review/questions/:id/release', async (c) => {
+      await releaseLockedQuestion(ctx.questions, requireAccount(c).id, uuid(c, 'id'));
+      return c.json({ ok: true });
+    })
+
+    // --- Administration -------------------------------------------------------------
+
+    .get('/api/admin/questions', async (c) => {
+      const q = c.req.query();
+      const status = q.status ? z.enum(['unverified', 'pending', 'approved', 'locked', 'removed']).parse(q.status) : undefined;
+      return c.json(
+        await adminListQuestions(ctx.questions, requireAccount(c).id, {
+          status,
+          categoryId: q.categoryId || undefined,
+          search: q.search || undefined,
+          limit: q.limit ? Number(q.limit) : undefined,
+          offset: q.offset ? Number(q.offset) : undefined,
+        }),
+      );
+    })
+
+    .put('/api/admin/questions/:id', async (c) => {
+      const input = await json(c, questionInput.extend({ categoryId: z.string().max(60).optional() }));
+      await adminEditQuestion(ctx.questions, requireAccount(c).id, uuid(c, 'id'), input);
+      return c.json({ ok: true });
+    })
+
+    .post('/api/admin/questions/:id/status', async (c) => {
+      const { status } = await json(c, z.object({ status: z.enum(['unverified', 'pending', 'approved', 'locked', 'removed']) }));
+      await adminSetQuestionStatus(ctx.questions, requireAccount(c).id, uuid(c, 'id'), status);
+      return c.json({ ok: true });
+    })
+
+    .get('/api/admin/accounts', async (c) =>
+      c.json({ accounts: await adminSearchAccounts(ctx.questions, requireAccount(c).id, c.req.query('search') ?? '') }),
+    )
+
+    .post('/api/admin/accounts/:id/admin', async (c) => {
+      const { isAdmin } = await json(c, z.object({ isAdmin: z.boolean() }));
+      await setAdminFlag(ctx.questions, requireAccount(c).id, uuid(c, 'id'), isAdmin);
+      return c.json({ ok: true });
+    });
+
+  return routes;
 }
+
+/** Typ der API mit allen Routen und Antworten. Die Weboberfläche leitet ihre Antworttypen daraus ab. */
+export type AppType = ReturnType<typeof createApp>;

@@ -15,7 +15,7 @@
       return;
     }
     try {
-      const res = await api('POST', '/auth/verify-link', { token });
+      const res = await api('POST', '/auth/verify-link', { body: { token } });
       session.set(res.account, res.sessionToken);
       await goto('/', { replaceState: true });
     } catch (e) {

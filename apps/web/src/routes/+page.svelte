@@ -18,7 +18,7 @@
 
   async function load() {
     try {
-      games = (await api<{ games: GameSummary[] }>('GET', '/games')).games;
+      games = (await api('GET', '/games')).games;
     } catch (e) {
       fail(e);
     }

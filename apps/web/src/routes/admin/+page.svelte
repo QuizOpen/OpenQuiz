@@ -1,12 +1,12 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { api, type Category, type QuestionContent } from '$lib/api';
+  import { api, type ApiOutput, type Category, type QuestionContent } from '$lib/api';
   import QuestionForm from '$lib/QuestionForm.svelte';
   import { session } from '$lib/session.svelte';
   import { categoryName, t } from '$lib/i18n.svelte';
 
-  interface AQ { id: string; categoryId: string; language: string; status: string; origin: string; content: QuestionContent; reportCount: number }
-  interface AA { id: string; nickname: string; email: string | null; isGuest: boolean; isAdmin: boolean; gamesPlayed: number }
+  type AQ = ApiOutput<'GET', '/admin/questions'>['questions'][number];
+  type AA = ApiOutput<'GET', '/admin/accounts'>['accounts'][number];
 
   let tab = $state<'questions' | 'accounts'>('questions');
   let categories = $state<Category[]>([]);
@@ -31,7 +31,7 @@
     if (categoryId) p.set('categoryId', categoryId);
     if (search) p.set('search', search);
     try {
-      const r = await api<{ questions: AQ[]; total: number }>('GET', `/admin/questions?${p}`);
+      const r = await api('GET', '/admin/questions', { query: Object.fromEntries(p) });
       questions = r.questions;
       total = r.total;
       error = '';
@@ -42,7 +42,7 @@
 
   async function loadAccounts() {
     try {
-      accounts = (await api<{ accounts: AA[] }>('GET', `/admin/accounts?search=${encodeURIComponent(accountSearch)}`)).accounts;
+      accounts = (await api('GET', '/admin/accounts', { query: { search: accountSearch } })).accounts;
       error = '';
     } catch (e) {
       error = e instanceof Error ? e.message : t('common.error');
@@ -51,7 +51,7 @@
 
   onMount(async () => {
     await session.ensure().catch(() => {});
-    categories = (await api<{ categories: Category[] }>('GET', '/categories').catch(() => ({ categories: [] }))).categories;
+    categories = (await api('GET', '/categories').catch(() => ({ categories: [] }))).categories;
     await loadQuestions();
   });
 
@@ -67,7 +67,7 @@
       return;
     }
     try {
-      await api('POST', `/admin/questions/${id}/status`, { status: next });
+      await api('POST', '/admin/questions/:id/status', { params: { id }, body: { status: next } });
       await loadQuestions();
     } catch (e) {
       error = e instanceof Error ? e.message : t('common.error');
@@ -76,7 +76,7 @@
 
   async function save(id: string, v: QuestionContent & { categoryId: string }) {
     try {
-      await api('PUT', `/admin/questions/${id}`, v);
+      await api('PUT', '/admin/questions/:id', { params: { id }, body: v });
       editing = null;
       await loadQuestions();
     } catch (e) {
@@ -86,7 +86,7 @@
 
   async function toggleAdmin(a: AA) {
     try {
-      await api('POST', `/admin/accounts/${a.id}/admin`, { isAdmin: !a.isAdmin });
+      await api('POST', '/admin/accounts/:id/admin', { params: { id: a.id }, body: { isAdmin: !a.isAdmin } });
       await loadAccounts();
     } catch (e) {
       error = e instanceof Error ? e.message : t('common.error');

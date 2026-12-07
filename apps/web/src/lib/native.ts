@@ -22,7 +22,7 @@ export async function syncNative(token: string | null): Promise<void> {
     }
     await Notify.setCredentials({ serverUrl: serverUrl(), token });
     const { token: fcm } = await Notify.getFcmToken();
-    if (fcm) await api('POST', '/push/subscriptions', { channel: 'fcm', endpoint: fcm });
+    if (fcm) await api('POST', '/push/subscriptions', { body: { channel: 'fcm', endpoint: fcm } });
   } catch {
     // Plugin nicht vorhanden (z. B. Browser-Test der App-Variante) oder Server nicht erreichbar: ignorieren.
   }

@@ -2,7 +2,7 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { onMount } from 'svelte';
-  import { api, serverUrl, type AnswerOutcome, type GameDetail, type Question } from '$lib/api';
+  import { api, serverUrl, type AnswerOutcome, type ApiOutput, type GameDetail, type Question } from '$lib/api';
   import { session } from '$lib/session.svelte';
   import { REPORT_REASON_KEYS, categoryName, reportReason as reasonLabel, t } from '$lib/i18n.svelte';
 
@@ -17,7 +17,7 @@
   let copied = $state(false);
 
   /** Fragen abgeschlossener Runden, ohne Zeitdruck meldbar/korrigierbar. */
-  interface ReviewQ { questionId: string; categoryId: string; text: string; answers: string[]; correctIndex: number; myChoice: number | null; correct: boolean }
+  type ReviewQ = ApiOutput<'GET', '/games/:id/rounds/:round/review'>['questions'][number];
   let reviews = $state<Record<number, ReviewQ[]>>({});
   let openRound = $state<number | null>(null);
   let reportReason = $state<Record<string, string>>({});
@@ -50,7 +50,7 @@
 
   async function load() {
     try {
-      detail = await api<GameDetail>('GET', `/games/${id}`);
+      detail = await api('GET', '/games/:id', { params: { id } });
       error = '';
       await syncQuestion();
     } catch (e) {
@@ -77,7 +77,7 @@
         await new Promise((r) => setTimeout(r, reducedMotion() ? 600 : 1900));
         intro = null;
       }
-      question = await api<Question>('GET', `/games/${id}/question`);
+      question = await api('GET', '/games/:id/question', { params: { id } });
       startCountdown(question.secondsLeft);
     } catch (e) {
       fail(e);
@@ -107,7 +107,7 @@
     busy = true;
     stopCountdown();
     try {
-      const out = await api<AnswerOutcome>('POST', `/games/${id}/answer`, { choice });
+      const out = await api('POST', '/games/:id/answer', { params: { id }, body: { choice } });
       feedback = { choice, correct: out.correct, correctIndex: out.correctIndex, timedOut: out.timedOut };
       detail = out.game;
       setTimeout(async () => {
@@ -131,7 +131,7 @@
   async function chooseCategory(categoryId: string) {
     busy = true;
     try {
-      detail = await api<GameDetail>('POST', `/games/${id}/category`, { categoryId });
+      detail = await api('POST', '/games/:id/category', { params: { id }, body: { categoryId } });
       turnStarted = true;
       await syncQuestion();
     } catch (e) {
@@ -143,7 +143,7 @@
   async function forfeit() {
     if (!confirm(t('game.confirmForfeit'))) return;
     try {
-      detail = await api<GameDetail>('POST', `/games/${id}/forfeit`);
+      detail = await api('POST', '/games/:id/forfeit', { params: { id } });
     } catch (e) {
       fail(e);
     }
@@ -151,7 +151,7 @@
 
   async function cancelInvite() {
     try {
-      await api('DELETE', `/games/${id}`);
+      await api('DELETE', '/games/:id', { params: { id } });
       await goto('/');
     } catch (e) {
       fail(e);
@@ -181,7 +181,7 @@
     openRound = i;
     if (reviews[i]) return;
     try {
-      const res = await api<{ questions: ReviewQ[] }>('GET', `/games/${id}/rounds/${i}/review`);
+      const res = await api('GET', '/games/:id/rounds/:round/review', { params: { id, round: i } });
       reviews = { ...reviews, [i]: res.questions };
     } catch (e) {
       fail(e);
@@ -191,7 +191,7 @@
 
   async function report(q: ReviewQ) {
     try {
-      const res = await api<{ locked: boolean }>('POST', `/questions/${q.questionId}/report`, { reason: reportReason[q.questionId] ?? 'wrong_answer' });
+      const res = await api('POST', '/questions/:id/report', { params: { id: q.questionId }, body: { reason: reportReason[q.questionId] ?? 'wrong_answer' } });
       reportState = { ...reportState, [q.questionId]: res.locked ? 'locked' : 'sent' };
     } catch (e) {
       fail(e);

@@ -32,7 +32,7 @@
     busy = true;
     error = '';
     try {
-      const res = await api('PATCH', '/me', { nickname });
+      const res = await api('PATCH', '/me', { body: { nickname } });
       session.account = res.account;
       close();
     } catch (err) {

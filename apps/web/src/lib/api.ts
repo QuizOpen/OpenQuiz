@@ -1,5 +1,7 @@
 /** Dünner Client für die OpenQuiz-API. Funktioniert im Browser (Cookie) und in der App (Bearer-Token). */
 
+import type { Hono } from 'hono';
+import type { AppType } from '@openquiz/api';
 import { i18n, t } from './i18n.svelte';
 
 export const APP_MODE = import.meta.env.VITE_TARGET === 'app';
@@ -39,7 +41,7 @@ export function currentToken(): string | null {
   return APP_MODE ? (storage()?.getItem(TOKEN_KEY) ?? null) : null;
 }
 
-export function storeToken(token: string | undefined): void {
+export function storeToken(token: string | null | undefined): void {
   if (APP_MODE && token) storage()?.setItem(TOKEN_KEY, token);
 }
 
@@ -47,7 +49,69 @@ export function clearToken(): void {
   storage()?.removeItem(TOKEN_KEY);
 }
 
-export async function api<T = any>(method: string, path: string, body?: unknown): Promise<T> {
+// --- Typisierte Routen -----------------------------------------------------
+// Routen und Antworttypen stammen direkt aus den Handlern in apps/api/src/app.ts (AppType).
+// Ändert der Server eine Antwort, meldet svelte-check jede Stelle hier, die nicht mehr passt.
+
+type Schema = AppType extends Hono<any, infer S, any> ? S : never;
+export type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+type MethodKey<M extends Method> = `$${Lowercase<M>}`;
+
+/** Alle Routen (ohne Präfix /api), die die Methode M anbieten, z. B. '/games/:id'. */
+export type Route<M extends Method> = {
+  [K in keyof Schema & string]: MethodKey<M> extends keyof Schema[K] ? (K extends `/api${infer R}` ? R : never) : never;
+}[keyof Schema & string];
+
+type Endpoint<M extends Method, R extends string> = `/api${R}` extends keyof Schema
+  ? MethodKey<M> extends keyof Schema[`/api${R}`]
+    ? Schema[`/api${R}`][MethodKey<M>]
+    : never
+  : never;
+
+/** Antwort einer Route bei Erfolg, so wie sie als JSON ankommt. */
+export type ApiOutput<M extends Method, R extends Route<M>> = Endpoint<M, R> extends { output: infer O } ? O : never;
+
+type ParamNames<R extends string> = R extends `${string}:${infer P}/${infer Rest}`
+  ? P | ParamNames<`/${Rest}`>
+  : R extends `${string}:${infer P}`
+    ? P
+    : never;
+
+interface BaseOptions {
+  body?: unknown;
+  query?: Record<string, string | number | boolean | undefined>;
+}
+type Options<R extends string> = [ParamNames<R>] extends [never]
+  ? BaseOptions
+  : BaseOptions & { params: Record<ParamNames<R>, string | number> };
+type OptionsArg<R extends string> = [ParamNames<R>] extends [never] ? [options?: Options<R>] : [options: Options<R>];
+
+function buildPath(
+  route: string,
+  options?: { params?: Record<string, string | number>; query?: BaseOptions['query'] },
+): string {
+  const path = route.replace(/:([A-Za-z]+)/g, (_, name: string) => {
+    const value = options?.params?.[name];
+    if (value === undefined) throw new Error(`Parameter ${name} fehlt für ${route}`);
+    return encodeURIComponent(String(value));
+  });
+  const query = new URLSearchParams();
+  for (const [k, v] of Object.entries(options?.query ?? {})) if (v !== undefined && v !== '') query.set(k, String(v));
+  const qs = query.toString();
+  return qs ? `${path}?${qs}` : path;
+}
+
+/**
+ * Ruft eine Route der API auf, z. B. `api('GET', '/games/:id', { params: { id } })`.
+ * Route und Antworttyp sind gegen die Handler des Servers geprüft.
+ */
+export async function api<M extends Method, R extends Route<M>>(
+  method: M,
+  route: R,
+  ...[options]: OptionsArg<R>
+): Promise<ApiOutput<M, R>> {
+  const opts = options as (BaseOptions & { params?: Record<string, string | number> }) | undefined;
+  const body = opts?.body;
   const headers: Record<string, string> = { 'accept-language': i18n.lang };
   if (body !== undefined) headers['content-type'] = 'application/json';
   const token = APP_MODE ? storage()?.getItem(TOKEN_KEY) : null;
@@ -55,7 +119,7 @@ export async function api<T = any>(method: string, path: string, body?: unknown)
 
   let res: Response;
   try {
-    res = await fetch(`${serverUrl()}/api${path}`, {
+    res = await fetch(`${serverUrl()}/api${buildPath(route, opts)}`, {
       method,
       headers,
       credentials: APP_MODE ? 'omit' : 'include',
@@ -70,148 +134,19 @@ export async function api<T = any>(method: string, path: string, body?: unknown)
     const e = data?.error;
     throw new ApiError(res.status, e?.code ?? 'error', e?.message ?? t('api.unknown'));
   }
-  return data as T;
+  return data as ApiOutput<M, R>;
 }
 
-// --- Typen der API-Antworten ----------------------------------------------
+// --- Häufig gebrauchte Antworttypen -------------------------------------------
 
-export interface Account {
-  id: string;
-  nickname: string;
-  avatar: string | null;
-  email: string | null;
-  isGuest: boolean;
-  isAdmin: boolean;
-  elo: number;
-  xp: number;
-  gamesPlayed: number;
-  streakDays: number;
-  playedToday: boolean;
-  level: { level: number; xp: number; into: number; span: number; fraction: number };
-}
-
-export interface Opponent {
-  id: string;
-  nickname: string;
-  avatar: string | null;
-  isGuest: boolean;
-}
-
-export interface Answer {
-  questionId: string;
-  choice: number | null;
-  correct: boolean;
-  elapsedMs: number;
-  correctIndex?: number;
-}
-
-export interface RoundView {
-  chooser: 0 | 1;
-  categoryChoices: string[];
-  categoryId: string | null;
-  questionIds: string[];
-  myAnswers: Answer[];
-  opponentAnswers: Answer[] | null;
-}
-
-export interface Turn {
-  slot: 0 | 1;
-  action: 'choose_category' | 'answer';
-  roundIndex: number;
-  questionIndex?: number;
-}
-
-export interface GameView {
-  status: string;
-  mySlot: 0 | 1;
-  winner: 0 | 1 | 'draw' | null;
-  scores: [number, number];
-  rounds: RoundView[];
-  turn: Turn | null;
-}
-
-export interface GameDetail {
-  id: string;
-  status: 'waiting' | 'active' | 'finished' | 'forfeited';
-  mode: 'friend' | 'random';
-  inviteCode: string | null;
-  opponent: Opponent | null;
-  view: GameView | null;
-  categories: Record<string, string>;
-  eloChange: number | null;
-  lastActivityAt: string;
-}
-
-export interface GameSummary {
-  id: string;
-  status: GameDetail['status'];
-  mode: GameDetail['mode'];
-  inviteCode: string | null;
-  opponent: Opponent | null;
-  myTurn: boolean;
-  scores: [number, number] | null;
-  mySlot: 0 | 1;
-  winner: 0 | 1 | 'draw' | null;
-  lastActivityAt: string;
-}
-
-export interface Question {
-  questionId: string;
-  roundIndex: number;
-  questionIndex: number;
-  totalQuestions: number;
-  categoryId: string;
-  text: string;
-  answers: string[];
-  secondsLimit: number;
-  secondsLeft: number;
-}
-
-export interface AnswerOutcome {
-  correct: boolean;
-  timedOut: boolean;
-  correctIndex: number;
-  game: GameDetail;
-}
-
-export type Role = 'player' | 'author' | 'reviewer' | 'admin';
-
-export interface RoleProgress {
-  gamesPlayed: number;
-  accountAgeDays: number;
-  acceptedContributions: number;
-  acceptanceRate: number;
-}
-
-export interface Category {
-  id: string;
-  name: string;
-}
-
-export interface QuestionContent {
-  text: string;
-  answers: [string, string, string, string];
-  correctIndex: number;
-  difficulty: 'easy' | 'medium' | 'hard';
-  source: string | null;
-}
-
-export interface LeaderboardEntry {
-  rank: number;
-  accountId: string;
-  nickname: string;
-  avatar: string | null;
-  isGuest: boolean;
-  value: number;
-  isMe: boolean;
-}
-
-export interface Leaderboard {
-  kind: 'weekly' | 'elo' | 'authors';
-  entries: LeaderboardEntry[];
-  me: LeaderboardEntry | null;
-  total: number;
-  around: LeaderboardEntry[];
-  since: string | null;
-  minGames: number;
-}
+type Me = ApiOutput<'GET', '/me'>;
+export type Account = Me['account'];
+export type Role = Me['role'];
+export type RoleProgress = NonNullable<Me['progress']>;
+export type GameDetail = ApiOutput<'GET', '/games/:id'>;
+export type GameSummary = ApiOutput<'GET', '/games'>['games'][number];
+export type Question = ApiOutput<'GET', '/games/:id/question'>;
+export type AnswerOutcome = ApiOutput<'POST', '/games/:id/answer'>;
+export type Category = ApiOutput<'GET', '/categories'>['categories'][number];
+export type Leaderboard = ApiOutput<'GET', '/leaderboards/:kind'>;
+export type QuestionContent = ApiOutput<'GET', '/admin/questions'>['questions'][number]['content'];
