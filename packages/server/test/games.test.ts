@@ -17,7 +17,7 @@ import {
   type GameDeps,
   type NotificationKind,
 } from '../src/games';
-import { createTestEnv, makeAccount, seedQuestions, type TestEnv } from './helpers';
+import { createTestEnv, makeAccount, seedQuestions, shownIndex, type TestEnv } from './helpers';
 
 const MINUTE = 60_000;
 const HOUR = 3_600_000;
@@ -70,7 +70,7 @@ async function playTurn(gameId: string, ids: [string, string], correct: boolean)
   }
   await getCurrentQuestion(deps, gameId, account);
   const q = state.rounds[actor.roundIndex]!.questions[actor.questionIndex]!;
-  await submitAnswer(deps, gameId, account, correct ? q.correctIndex : (q.correctIndex + 1) % 4);
+  await submitAnswer(deps, gameId, account, shownIndex(gameId, actor.slot, actor.roundIndex, actor.questionIndex, correct ? q.correctIndex : (q.correctIndex + 1) % 4));
 }
 
 describe('Einladung und Beitritt', () => {
@@ -215,7 +215,7 @@ describe('Spielzüge', () => {
     const { gameId, a } = await startedGame();
     const state = await readState(gameId);
     await chooseCategory(deps, gameId, a, state.rounds[0]!.categoryChoices[0]!);
-    const correct = (await readState(gameId)).rounds[0]!.questions[0]!.correctIndex;
+    const correct = shownIndex(gameId, 0, 0, 0, (await readState(gameId)).rounds[0]!.questions[0]!.correctIndex);
 
     await getCurrentQuestion(deps, gameId, a);
     env.clock.advance(5_000);
@@ -232,7 +232,7 @@ describe('Spielzüge', () => {
     const { gameId, a } = await startedGame();
     const state = await readState(gameId);
     await chooseCategory(deps, gameId, a, state.rounds[0]!.categoryChoices[0]!);
-    const correct = (await readState(gameId)).rounds[0]!.questions[0]!.correctIndex;
+    const correct = shownIndex(gameId, 0, 0, 0, (await readState(gameId)).rounds[0]!.questions[0]!.correctIndex);
     await getCurrentQuestion(deps, gameId, a);
     env.clock.advance(3_000);
     const res = await submitAnswer(deps, gameId, a, correct);
@@ -399,7 +399,7 @@ describe('Prüfung einer abgeschlossenen Runde', () => {
     for (let i = 0; i < 3; i++) {
       await getCurrentQuestion(deps, gameId, a);
       await expect(getRoundReview(deps, gameId, a, 0)).rejects.toMatchObject({ code: 'invalid_state' });
-      await submitAnswer(deps, gameId, a, i === 0 ? null : st.rounds[0]!.questions[i]!.correctIndex);
+      await submitAnswer(deps, gameId, a, i === 0 ? null : shownIndex(gameId, 0, 0, i, st.rounds[0]!.questions[i]!.correctIndex));
     }
     env.clock.advance(2 * HOUR); // Zeit spielt keine Rolle mehr
     const review = await getRoundReview(deps, gameId, a, 0);
@@ -410,5 +410,80 @@ describe('Prüfung einer abgeschlossenen Runde', () => {
     // Der Gegner hat die Runde noch nicht gespielt und darf die Fragen nicht sehen.
     await expect(getRoundReview(deps, gameId, b, 0)).rejects.toMatchObject({ code: 'invalid_state' });
     await expect(getRoundReview(deps, gameId, a, 1)).rejects.toMatchObject({ code: 'invalid_state' });
+  });
+});
+
+describe('Gemischte Antworten', () => {
+  const stored = async (questionId: string) =>
+    (await deps.db.query<{ answers: string[]; correct_index: number }>(
+      `SELECT v.answers, v.correct_index FROM questions q JOIN question_versions v ON v.question_id = q.id AND v.version = q.current_version WHERE q.id = $1`,
+      [questionId],
+    )).rows[0]!;
+
+  it('zeigt die Antworten gemischt, wertet die angezeigte Position und nennt die richtige in Anzeige-Reihenfolge', async () => {
+    const { gameId, a } = await startedGame();
+    await chooseCategory(deps, gameId, a, (await readState(gameId)).rounds[0]!.categoryChoices[0]!);
+    const shown = await getCurrentQuestion(deps, gameId, a);
+    const db = await stored(shown.questionId);
+    expect([...shown.answers].sort()).toEqual([...db.answers].sort());
+    // Erneutes Laden (z. B. Seite neu geladen) zeigt dieselbe Reihenfolge.
+    expect((await getCurrentQuestion(deps, gameId, a)).answers).toEqual(shown.answers);
+
+    const choice = shown.answers.indexOf(db.answers[db.correct_index]!);
+    const res = await submitAnswer(deps, gameId, a, choice);
+    expect(res.correct).toBe(true);
+    expect(res.correctIndex).toBe(choice);
+    // Gespeichert wird die Wahl im Original-Index, damit Auswertung und Prüfung stimmen.
+    expect((await readState(gameId)).rounds[0]!.answers[0][0]!.choice).toBe(db.correct_index);
+  });
+
+  it('wertet eine falsche angezeigte Antwort als falsch und gibt die richtige Position zurück', async () => {
+    const { gameId, a } = await startedGame();
+    await chooseCategory(deps, gameId, a, (await readState(gameId)).rounds[0]!.categoryChoices[0]!);
+    const shown = await getCurrentQuestion(deps, gameId, a);
+    const db = await stored(shown.questionId);
+    const right = shown.answers.indexOf(db.answers[db.correct_index]!);
+    const res = await submitAnswer(deps, gameId, a, (right + 1) % 4);
+    expect(res).toMatchObject({ correct: false, correctIndex: right });
+  });
+
+  it('mischt für jeden Spieler und jede Frage anders', async () => {
+    const { gameId, a, b } = await startedGame();
+    const ids: [string, string] = [a, b];
+    const orders: [string[], string[]] = [[], []];
+    for (let guard = 0; guard < 100; guard++) {
+      const st = await readState(gameId);
+      if (st.status !== 'active') break;
+      const actor = currentActor(st)!;
+      if (actor.action === 'choose_category') {
+        await chooseCategory(deps, gameId, ids[actor.slot], st.rounds[actor.roundIndex]!.categoryChoices[0]!);
+        continue;
+      }
+      const shown = await getCurrentQuestion(deps, gameId, ids[actor.slot]);
+      orders[actor.slot].push(shown.answers.join('|'));
+      await submitAnswer(deps, gameId, ids[actor.slot], 0);
+    }
+    expect(orders[0]).toHaveLength(18);
+    // Dieselben Fragen erscheinen bei beiden Spielern meist in anderer Reihenfolge.
+    const same = orders[0].filter((o, i) => o === orders[1][i]).length;
+    expect(same).toBeLessThan(9);
+    // Die richtige Antwort steht nicht immer an derselben Stelle.
+    const firstPositions = new Set(orders[0].map((o) => o.split('|')[0]));
+    expect(firstPositions.size).toBeGreaterThan(1);
+  });
+
+  it('zeigt bei der Rundenprüfung die gespeicherte Reihenfolge (für Meldungen und Korrekturen)', async () => {
+    const { gameId, a } = await startedGame();
+    await chooseCategory(deps, gameId, a, (await readState(gameId)).rounds[0]!.categoryChoices[0]!);
+    for (let i = 0; i < 3; i++) {
+      await getCurrentQuestion(deps, gameId, a);
+      await submitAnswer(deps, gameId, a, 0);
+    }
+    const review = await getRoundReview(deps, gameId, a, 0);
+    for (const q of review) {
+      const db = await stored(q.questionId);
+      expect(q.answers).toEqual(db.answers);
+      expect(q.correctIndex).toBe(db.correct_index);
+    }
   });
 });

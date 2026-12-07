@@ -1,5 +1,6 @@
 import { randomBytes } from 'node:crypto';
 import {
+  answerOrder,
   GAME_CONFIG,
   GameRuleError,
   answerQuestion,
@@ -389,6 +390,14 @@ const turnKey = (roundIndex: number, questionIndex: number, slot: Slot) => `${ro
  * Liefert die aktuelle Frage ohne die richtige Antwort. Beim ersten Abruf startet die
  * serverseitige Uhr; spätere Abrufe liefern die verbleibende Zeit.
  */
+/**
+ * Anzeige-Reihenfolge der Antworten für einen Spieler: `order[angezeigt] = gespeicherter Index`.
+ * Hängt von Partie, Spieler und Frage ab und bleibt stabil, damit ein Neuladen nichts verändert.
+ */
+export function answerDisplayOrder(gameId: string, slot: 0 | 1, roundIndex: number, questionIndex: number): number[] {
+  return answerOrder(`${gameId}:${slot}:${roundIndex}:${questionIndex}`, GAME_CONFIG.answersPerQuestion);
+}
+
 export async function getCurrentQuestion(deps: GameDeps, gameId: string, accountId: string): Promise<QuestionForPlayer> {
   const now = nowOf(deps);
   return deps.db.transaction(async (tx) => {
@@ -416,6 +425,8 @@ export async function getCurrentQuestion(deps: GameDeps, gameId: string, account
     if (!rows[0]) throw new GameError('not_found', 'Frage nicht gefunden');
     const limit = GAME_CONFIG.secondsPerQuestion;
     const elapsed = (now.getTime() - startedAt.getTime()) / 1000;
+    const order = answerDisplayOrder(game.id, slot, actor.roundIndex, actor.questionIndex);
+    const stored = rows[0].answers;
     return {
       questionId: question.id,
       roundIndex: actor.roundIndex,
@@ -423,7 +434,7 @@ export async function getCurrentQuestion(deps: GameDeps, gameId: string, account
       totalQuestions: GAME_CONFIG.questionsPerRound,
       categoryId: round.categoryId!,
       text: rows[0].text,
-      answers: rows[0].answers,
+      answers: order.map((i) => stored[i]!),
       secondsLimit: limit,
       secondsLeft: Math.max(0, Math.round((limit - elapsed) * 10) / 10),
     };
@@ -457,9 +468,15 @@ export async function submitAnswer(
       throw new GameError('invalid_state', 'Die Frage wurde noch nicht gestartet');
     }
     const elapsedMs = now.getTime() - new Date(game.turn_started_at).getTime();
+    // Der Spieler wählt eine angezeigte Position; gespeichert und gewertet wird der Original-Index.
+    const order = answerDisplayOrder(game.id, slot, actor.roundIndex, actor.questionIndex);
+    if (choice !== null && (!Number.isInteger(choice) || choice < 0 || choice >= order.length)) {
+      throw new GameError('rule_violation', 'Ungültige Antwort');
+    }
+    const originalChoice = choice === null ? null : order[choice]!;
     let res;
     try {
-      res = answerQuestion(state, slot, { choice, elapsedMs }, now.getTime());
+      res = answerQuestion(state, slot, { choice: originalChoice, elapsedMs }, now.getTime());
     } catch (err) {
       if (err instanceof GameRuleError) throw new GameError('rule_violation', err.message);
       throw err;
@@ -467,7 +484,8 @@ export async function submitAnswer(
     await saveState(tx, game, res.state, now);
     if (res.state.status !== 'active') await finishGame(deps, tx, game, res.state, now);
     const after = currentActor(res.state);
-    return { game, slot, result: res.result, state: res.state, nextActor: after };
+    const result = { ...res.result, correctIndex: order.indexOf(res.result.correctIndex) };
+    return { game, slot, result, state: res.state, nextActor: after };
   });
 
   const { game, slot, state, nextActor } = outcome;

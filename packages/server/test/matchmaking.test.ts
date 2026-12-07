@@ -13,7 +13,7 @@ import {
   type GameDeps,
   type NotificationKind,
 } from '../src/games';
-import { createTestEnv, makeAccount, seedQuestions, type TestEnv } from './helpers';
+import { createTestEnv, makeAccount, seedQuestions, shownIndex, type TestEnv } from './helpers';
 
 let env: TestEnv;
 let deps: GameDeps;
@@ -44,7 +44,7 @@ async function playOut(gameId: string, ids: [string, string], correct: [boolean,
     } else {
       await getCurrentQuestion(deps, gameId, account);
       const q = state.rounds[actor.roundIndex]!.questions[actor.questionIndex]!;
-      await submitAnswer(deps, gameId, account, correct[actor.slot] ? q.correctIndex : (q.correctIndex + 1) % 4);
+      await submitAnswer(deps, gameId, account, shownIndex(gameId, actor.slot, actor.roundIndex, actor.questionIndex, correct[actor.slot] ? q.correctIndex : (q.correctIndex + 1) % 4));
     }
   }
   throw new Error('Partie endet nicht');

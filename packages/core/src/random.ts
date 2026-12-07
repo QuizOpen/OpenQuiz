@@ -22,3 +22,24 @@ export function shuffle<T>(items: readonly T[], rng: Rng): T[] {
   }
   return result;
 }
+
+/** FNV-1a: schneller, stabiler 32-Bit-Hash für Zeichenketten (nicht kryptografisch). */
+function hashString(text: string): number {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return h >>> 0;
+}
+
+/**
+ * Reihenfolge, in der die Antworten angezeigt werden: `order[anzeigePosition] = gespeicherter Index`.
+ * Gleicher Schlüssel ergibt immer dieselbe Reihenfolge (z. B. nach einem Neuladen der Seite).
+ */
+export function answerOrder(key: string, count = 4): number[] {
+  return shuffle(
+    Array.from({ length: count }, (_, i) => i),
+    seededRng(hashString(key)),
+  );
+}

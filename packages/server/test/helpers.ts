@@ -129,7 +129,7 @@ export async function makeUser(db: Queryable, role: TestRole = 'player', nicknam
 // ---------------------------------------------------------------------------
 
 import { currentActor, type GameState } from '@openquiz/core';
-import { chooseCategory, createFriendGame, getCurrentQuestion, joinFriendGame, submitAnswer, type GameDeps } from '../src/games';
+import { chooseCategory, createFriendGame, getCurrentQuestion, joinFriendGame, submitAnswer, type GameDeps, answerDisplayOrder } from '../src/games';
 
 /** Spielt eine Partie bis zum Ende; `correct[slot]` entscheidet, ob dieser Spieler richtig antwortet. */
 export async function playOut(deps: GameDeps, gameId: string, ids: [string, string], correct: [boolean, boolean]): Promise<void> {
@@ -144,7 +144,8 @@ export async function playOut(deps: GameDeps, gameId: string, ids: [string, stri
     } else {
       await getCurrentQuestion(deps, gameId, account);
       const q = state.rounds[actor.roundIndex]!.questions[actor.questionIndex]!;
-      await submitAnswer(deps, gameId, account, correct[actor.slot] ? q.correctIndex : (q.correctIndex + 1) % 4);
+      const original = correct[actor.slot] ? q.correctIndex : (q.correctIndex + 1) % 4;
+      await submitAnswer(deps, gameId, account, shownIndex(gameId, actor.slot, actor.roundIndex, actor.questionIndex, original));
     }
   }
   throw new Error('Partie endet nicht');
@@ -156,4 +157,9 @@ export async function playFriendGame(deps: GameDeps, a: string, b: string, corre
   const { gameId } = await joinFriendGame(deps, inviteCode, b);
   await playOut(deps, gameId, [a, b], correct);
   return gameId;
+}
+
+/** Position, an der eine gespeicherte Antwort dem Spieler angezeigt wird (Antworten werden gemischt). */
+export function shownIndex(gameId: string, slot: 0 | 1, roundIndex: number, questionIndex: number, original: number): number {
+  return answerDisplayOrder(gameId, slot, roundIndex, questionIndex).indexOf(original);
 }
