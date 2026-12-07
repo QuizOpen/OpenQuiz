@@ -60,7 +60,29 @@ export function createMemoryMailer(): Mailer & { outbox: MailMessage[] } {
   };
 }
 
-export function buildLoginEmail(input: { link: string; code: string; ttlMinutes: number }): Pick<MailMessage, 'subject' | 'text'> {
+export function buildLoginEmail(input: {
+  link: string;
+  code: string;
+  ttlMinutes: number;
+  language?: string;
+}): Pick<MailMessage, 'subject' | 'text'> {
+  if (input.language === 'en') {
+    return {
+      subject: `Your OpenQuiz login: ${input.code}`,
+      text: [
+        'Hello!',
+        '',
+        'Click the link to sign in to OpenQuiz:',
+        input.link,
+        '',
+        'In the app, enter this code instead:',
+        input.code,
+        '',
+        `Link and code are valid for ${input.ttlMinutes} minutes and can only be used once.`,
+        "Didn't request this? Just ignore this email.",
+      ].join('\n'),
+    };
+  }
   return {
     subject: `Dein OpenQuiz-Login: ${input.code}`,
     text: [

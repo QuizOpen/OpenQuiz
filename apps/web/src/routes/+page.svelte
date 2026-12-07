@@ -5,6 +5,7 @@
   import { session } from '$lib/session.svelte';
   import NotifyButton from '$lib/NotifyButton.svelte';
   import RankCard from '$lib/RankCard.svelte';
+  import { t } from '$lib/i18n.svelte';
 
   let games = $state<GameSummary[]>([]);
   let loading = $state(true);
@@ -13,7 +14,7 @@
   let serverInput = $state(serverUrl());
   let poll: ReturnType<typeof setInterval> | undefined;
 
-  const fail = (e: unknown) => (error = e instanceof Error ? e.message : 'Fehler');
+  const fail = (e: unknown) => (error = e instanceof Error ? e.message : t('common.error'));
 
   async function load() {
     try {
@@ -102,49 +103,49 @@
   const finished = $derived(games.filter((g) => g.status === 'finished' || g.status === 'forfeited'));
 
   function resultLabel(g: GameSummary) {
-    if (g.winner === 'draw') return 'Unentschieden';
-    return g.winner === g.mySlot ? 'Gewonnen' : 'Verloren';
+    if (g.winner === 'draw') return t('home.draw');
+    return g.winner === g.mySlot ? t('home.won') : t('home.lost');
   }
 </script>
 
 {#if loading}
-  <p class="muted">Lade …</p>
+  <p class="muted">{t('common.loading')}</p>
 {:else if !session.account}
   <div class="card stack">
-    <h2>Keine Verbindung</h2>
+    <h2>{t('home.noConnection')}</h2>
     <p class="error">{error || session.error}</p>
     {#if APP_MODE}
-      <label for="server">Server-Adresse</label>
+      <label for="server">{t('home.serverAddress')}</label>
       <input id="server" bind:value={serverInput} placeholder="https://quiz.example.org" />
-      <button onclick={saveServer}>Speichern</button>
+      <button onclick={saveServer}>{t('common.save')}</button>
     {/if}
   </div>
 {:else}
   <div class="stack">
     <div class="card stack">
       <div class="row wrap">
-        <button onclick={newFriendGame}>Gegen Freund spielen</button>
+        <button onclick={newFriendGame}>{t('home.playFriend')}</button>
         {#if searching}
-          <button class="secondary" onclick={cancelSearch}>Suche abbrechen …</button>
+          <button class="secondary" onclick={cancelSearch}>{t('home.cancelSearch')}</button>
         {:else}
-          <button class="secondary" onclick={findRandom}>Zufallsgegner</button>
+          <button class="secondary" onclick={findRandom}>{t('common.randomOpponent')}</button>
         {/if}
       </div>
-      {#if searching}<p class="muted">Wir suchen einen Gegner. Du kannst die Seite offen lassen oder später zurückkommen.</p>{/if}
+      {#if searching}<p class="muted">{t('home.searching')}</p>{/if}
       {#if error}<p class="error">{error}</p>{/if}
     </div>
 
     {#if session.account.isGuest && session.account.gamesPlayed >= 1}
       <div class="card stack">
-        <h2>Konto sichern</h2>
-        <p class="muted">Du spielst als Gast. Sichere dein Konto per E-Mail, damit du deinen Fortschritt nicht verlierst.</p>
-        <a class="button secondary" href="/login">Per E-Mail sichern</a>
+        <h2>{t('home.secureTitle')}</h2>
+        <p class="muted">{t('home.secureText')}</p>
+        <a class="button secondary" href="/login">{t('home.secureButton')}</a>
       </div>
     {/if}
 
     {#if myTurn.length}
       <section class="stack">
-        <h2>Du bist dran</h2>
+        <h2>{t('home.yourTurn')}</h2>
         {#each myTurn as g (g.id)}
           {@render gameCard(g)}
         {/each}
@@ -152,7 +153,7 @@
     {/if}
     {#if waitingForOpponent.length}
       <section class="stack">
-        <h2>Warten auf Gegner</h2>
+        <h2>{t('home.waitingForOpponent')}</h2>
         {#each waitingForOpponent as g (g.id)}
           {@render gameCard(g)}
         {/each}
@@ -160,7 +161,7 @@
     {/if}
     {#if invites.length}
       <section class="stack">
-        <h2>Offene Einladungen</h2>
+        <h2>{t('home.openInvites')}</h2>
         {#each invites as g (g.id)}
           {@render gameCard(g)}
         {/each}
@@ -168,57 +169,57 @@
     {/if}
     {#if finished.length}
       <section class="stack">
-        <h2>Beendet</h2>
+        <h2>{t('home.finished')}</h2>
         {#each finished.slice(0, 10) as g (g.id)}
           {@render gameCard(g)}
         {/each}
       </section>
     {/if}
     {#if !games.length}
-      <p class="muted">Noch keine Partien. Starte eine gegen einen Freund oder einen Zufallsgegner.</p>
+      <p class="muted">{t('home.noGames')}</p>
     {/if}
 
     <RankCard />
 
 
     <div class="card stack">
-      <h2>Profil</h2>
+      <h2>{t('home.profile')}</h2>
       <div class="row between">
-        <strong>Level {session.account.level.level}</strong>
+        <strong>{t('home.level', { n: session.account.level.level })}</strong>
         <span class="muted">{session.account.level.into}/{session.account.level.span} XP</span>
       </div>
-      <div class="bar" role="progressbar" aria-label="Fortschritt zum nächsten Level" aria-valuemin="0" aria-valuemax="100" aria-valuenow={Math.round(session.account.level.fraction * 100)}>
+      <div class="bar" role="progressbar" aria-label={t('home.levelProgress')} aria-valuemin="0" aria-valuemax="100" aria-valuenow={Math.round(session.account.level.fraction * 100)}>
         <div class="fill" style="width: {session.account.level.fraction * 100}%"></div>
       </div>
       <p class="muted">
-        {{ player: 'Spieler', author: 'Autor', reviewer: 'Reviewer', admin: 'Admin' }[session.role]} · Elo {session.account.elo} · {session.account.gamesPlayed} Partien
-        {#if session.account.streakDays > 0}· 🔥 {session.account.streakDays} {session.account.streakDays === 1 ? 'Tag' : 'Tage'} in Folge{session.account.playedToday ? '' : ' – spiel heute, um sie zu halten'}{/if}
+        {t(`role.${session.role}` as const)} · Elo {session.account.elo} · {t('common.games', { n: session.account.gamesPlayed })}
+        {#if session.account.streakDays > 0}· {t('home.streak', { n: session.account.streakDays })}{session.account.playedToday ? '' : t('home.streakKeep')}{/if}
       </p>
       {#if session.account.isGuest}
-        <a class="button" href="/login">Anmelden</a>
+        <a class="button" href="/login">{t('menu.login')}</a>
       {/if}
       {#if !APP_MODE}<div class="row wrap"><NotifyButton /></div>{/if}
       {#if APP_MODE}
         <label for="server2">Server</label>
-        <div class="row"><input id="server2" bind:value={serverInput} /><button class="secondary" onclick={saveServer}>Ändern</button></div>
+        <div class="row"><input id="server2" bind:value={serverInput} /><button class="secondary" onclick={saveServer}>{t('home.change')}</button></div>
       {/if}
     </div>
 
-    <a class="button secondary" href="/contribute">Fragen beisteuern</a>
+    <a class="button secondary" href="/contribute">{t('home.contribute')}</a>
   </div>
 {/if}
 
 {#snippet gameCard(g: GameSummary)}
   <a class="card row between game" href={`/game/${g.id}`}>
     <div>
-      <strong>{g.opponent?.nickname ?? (g.status === 'waiting' ? 'Wartet auf Mitspieler' : 'Gelöschter Spieler')}</strong>
+      <strong>{g.opponent?.nickname ?? (g.status === 'waiting' ? t('home.waitingForPlayer') : t('common.deletedPlayer'))}</strong>
       <div class="muted">
-        {#if g.status === 'finished' || g.status === 'forfeited'}{resultLabel(g)}{:else if g.status === 'waiting'}Einladung offen{:else}{g.mode === 'random' ? 'Zufallsgegner' : 'Freund'}{/if}
+        {#if g.status === 'finished' || g.status === 'forfeited'}{resultLabel(g)}{:else if g.status === 'waiting'}{t('home.inviteOpen')}{:else}{g.mode === 'random' ? t('common.randomOpponent') : t('home.friend')}{/if}
       </div>
     </div>
     <div class="row">
       {#if g.scores}<span class="score">{g.scores[g.mySlot]} : {g.scores[g.mySlot === 0 ? 1 : 0]}</span>{/if}
-      {#if g.myTurn && g.status === 'active'}<span class="badge turn">Dran</span>{/if}
+      {#if g.myTurn && g.status === 'active'}<span class="badge turn">{t('home.turnBadge')}</span>{/if}
     </div>
   </a>
 {/snippet}

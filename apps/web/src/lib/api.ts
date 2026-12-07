@@ -1,5 +1,7 @@
 /** Dünner Client für die OpenQuiz-API. Funktioniert im Browser (Cookie) und in der App (Bearer-Token). */
 
+import { i18n, t } from './i18n.svelte';
+
 export const APP_MODE = import.meta.env.VITE_TARGET === 'app';
 
 const SERVER_KEY = 'oq_server';
@@ -43,7 +45,7 @@ export function clearToken(): void {
 }
 
 export async function api<T = any>(method: string, path: string, body?: unknown): Promise<T> {
-  const headers: Record<string, string> = {};
+  const headers: Record<string, string> = { 'accept-language': i18n.lang };
   if (body !== undefined) headers['content-type'] = 'application/json';
   const token = APP_MODE ? storage()?.getItem(TOKEN_KEY) : null;
   if (token) headers.authorization = `Bearer ${token}`;
@@ -57,13 +59,13 @@ export async function api<T = any>(method: string, path: string, body?: unknown)
       body: body === undefined ? undefined : JSON.stringify(body),
     });
   } catch {
-    throw new ApiError(0, 'network', 'Keine Verbindung zum Server');
+    throw new ApiError(0, 'network', t('api.network'));
   }
   const text = await res.text();
   const data = text ? JSON.parse(text) : null;
   if (!res.ok) {
     const e = data?.error;
-    throw new ApiError(res.status, e?.code ?? 'error', e?.message ?? 'Etwas ist schiefgelaufen');
+    throw new ApiError(res.status, e?.code ?? 'error', e?.message ?? t('api.unknown'));
   }
   return data as T;
 }
@@ -190,13 +192,6 @@ export interface QuestionContent {
   difficulty: 'easy' | 'medium' | 'hard';
   source: string | null;
 }
-
-export const REPORT_REASONS: Record<string, string> = {
-  wrong_answer: 'Antwort ist falsch',
-  outdated: 'Veraltet',
-  unclear: 'Unklar formuliert',
-  offensive: 'Anstößig',
-};
 
 export interface LeaderboardEntry {
   rank: number;

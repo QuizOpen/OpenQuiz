@@ -2,8 +2,9 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { onMount } from 'svelte';
-  import { REPORT_REASONS, api, serverUrl, type AnswerOutcome, type GameDetail, type Question } from '$lib/api';
+  import { api, serverUrl, type AnswerOutcome, type GameDetail, type Question } from '$lib/api';
   import { session } from '$lib/session.svelte';
+  import { REPORT_REASON_KEYS, categoryName, reportReason as reasonLabel, t } from '$lib/i18n.svelte';
 
   const id = $derived(page.params.id ?? '');
 
@@ -38,14 +39,14 @@
   const mySlot = $derived(view?.mySlot ?? 0);
   const turn = $derived(view?.turn ?? null);
   const myTurn = $derived(!!turn && turn.slot === mySlot);
-  const catName = (cid: string | null) => (cid && detail?.categories[cid]) || '';
+  const catName = (cid: string | null) => categoryName(cid, (cid && detail?.categories[cid]) || '');
   const inviteLink = $derived(
     detail?.inviteCode ? `${serverUrl() || location.origin}/join/${detail.inviteCode}` : '',
   );
 
   const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
-  const fail = (e: unknown) => (error = e instanceof Error ? e.message : 'Fehler');
+  const fail = (e: unknown) => (error = e instanceof Error ? e.message : t('common.error'));
 
   async function load() {
     try {
@@ -140,7 +141,7 @@
   }
 
   async function forfeit() {
-    if (!confirm('Partie wirklich aufgeben? Sie zählt als verloren.')) return;
+    if (!confirm(t('game.confirmForfeit'))) return;
     try {
       detail = await api<GameDetail>('POST', `/games/${id}/forfeit`);
     } catch (e) {
@@ -158,7 +159,7 @@
   }
 
   async function share() {
-    const text = 'Ich fordere dich bei OpenQuiz heraus!';
+    const text = t('game.shareText');
     if (navigator.share) {
       try {
         await navigator.share({ title: 'OpenQuiz', text, url: inviteLink });
@@ -244,15 +245,15 @@
   // Im Tab-Titel anzeigen, dass man dran ist (hilft, wenn das Fenster im Hintergrund liegt).
   $effect(() => {
     const waiting = myTurn && detail?.status === 'active' && !turnStarted && !question;
-    document.title = waiting ? '● Du bist dran – OpenQuiz' : 'OpenQuiz';
+    document.title = waiting ? t('game.yourTurnTitle') : 'OpenQuiz';
   });
 
   const result = $derived.by(() => {
     if (!view || !(detail?.status === 'finished' || detail?.status === 'forfeited')) return null;
-    if (view.winner === 'draw') return { text: 'Unentschieden', cls: '' };
-    return view.winner === mySlot ? { text: 'Gewonnen! 🎉', cls: 'pill-ok' } : { text: 'Verloren', cls: 'pill-bad' };
+    if (view.winner === 'draw') return { text: t('game.draw'), cls: '' };
+    return view.winner === mySlot ? { text: t('game.won'), cls: 'pill-ok' } : { text: t('game.lost'), cls: 'pill-bad' };
   });
-  const opponentName = $derived(detail?.opponent?.nickname ?? (detail?.status === 'waiting' ? '…' : 'Gelöschter Spieler'));
+  const opponentName = $derived(detail?.opponent?.nickname ?? (detail?.status === 'waiting' ? '…' : t('common.deletedPlayer')));
 </script>
 
 {#snippet roundCells(r: NonNullable<typeof view>['rounds'][number], i: number, reviewable: boolean)}
@@ -261,33 +262,33 @@
     {r.categoryId ? catName(r.categoryId) : '–'}
     {#if reviewable}<span class="chev" aria-hidden="true">›</span>{/if}
   </span>
-  <span class="marks" aria-label="Deine Antworten">
+  <span class="marks" aria-label={t('game.yourAnswers')}>
     {#each [0, 1, 2] as n (n)}{@const a = r.myAnswers[n]}<span class={a ? (a.correct ? 'pill-ok' : 'pill-bad') : 'muted'}>{a ? (a.correct ? '●' : '✕') : '○'}</span>{/each}
   </span>
-  <span class="marks" aria-label="Antworten des Gegners">
+  <span class="marks" aria-label={t('game.opponentAnswers')}>
     {#each [0, 1, 2] as n (n)}{@const a = r.opponentAnswers?.[n]}<span class={a ? (a.correct ? 'pill-ok' : 'pill-bad') : 'muted'}>{a ? (a.correct ? '●' : '✕') : '○'}</span>{/each}
   </span>
 {/snippet}
 
 {#if !detail}
-  {#if error}<div class="card stack"><p class="error">{error}</p><a href="/">Zur Startseite</a></div>{:else}<p class="muted">Lade …</p>{/if}
+  {#if error}<div class="card stack"><p class="error">{error}</p><a href="/">{t('common.home')}</a></div>{:else}<p class="muted">{t('common.loading')}</p>{/if}
 {:else if detail.status === 'waiting'}
   <div class="card stack">
-    <h1>Einladung teilen</h1>
-    <p class="muted">Schicke diesen Link an deinen Freund. Sobald er ihn öffnet, startet die Partie – ganz ohne Konto.</p>
-    <input readonly value={inviteLink} aria-label="Einladungslink" onfocus={(e) => e.currentTarget.select()} />
-    <button onclick={share}>{copied ? 'Link kopiert ✓' : 'Teilen'}</button>
-    <button class="danger" onclick={cancelInvite}>Einladung zurückziehen</button>
+    <h1>{t('game.shareInvite')}</h1>
+    <p class="muted">{t('game.shareInviteText')}</p>
+    <input readonly value={inviteLink} aria-label={t('game.inviteLink')} onfocus={(e) => e.currentTarget.select()} />
+    <button onclick={share}>{copied ? t('game.linkCopied') : t('game.share')}</button>
+    <button class="danger" onclick={cancelInvite}>{t('game.withdrawInvite')}</button>
   </div>
 {:else if view}
   <div class="stack">
     <div class="card row between">
       <div>
-        <div class="muted">{session.account?.nickname ?? 'Du'}</div>
+        <div class="muted">{session.account?.nickname ?? t('game.you')}</div>
         <div class="big">{view.scores[mySlot]}</div>
       </div>
       <div class="muted">
-        {#if detail.mode === 'random'}Zufallsgegner{:else}Freundespartie{/if}
+        {#if detail.mode === 'random'}{t('common.randomOpponent')}{:else}{t('game.friendGame')}{/if}
       </div>
       <div style="text-align:right">
         <div class="muted">{opponentName}</div>
@@ -298,18 +299,18 @@
     {#if result}
       <div class="card stack">
         <h1 class={result.cls}>{result.text}</h1>
-        {#if detail.status === 'forfeited'}<p class="muted">Die Partie wurde aufgegeben oder ist verfallen.</p>{/if}
+        {#if detail.status === 'forfeited'}<p class="muted">{t('game.forfeited')}</p>{/if}
         {#if detail.eloChange !== null}
           <p>Elo: <strong>{detail.eloChange >= 0 ? '+' : ''}{detail.eloChange}</strong></p>
         {/if}
         <div class="row wrap">
-          {#if detail.mode === 'friend'}<button onclick={rematch}>Neue Herausforderung</button>{/if}
-          <a class="button secondary" href="/">Zur Startseite</a>
+          {#if detail.mode === 'friend'}<button onclick={rematch}>{t('game.rematch')}</button>{/if}
+          <a class="button secondary" href="/">{t('common.home')}</a>
         </div>
       </div>
     {:else if myTurn && turn?.action === 'choose_category'}
       <div class="card stack">
-        <h2>Runde {turn.roundIndex + 1}: Wähle eine Kategorie</h2>
+        <h2>{t('game.chooseCategory', { n: turn.roundIndex + 1 })}</h2>
         {#each view.rounds[turn.roundIndex]?.categoryChoices ?? [] as cid (cid)}
           <button class="secondary cat" disabled={busy} onclick={() => chooseCategory(cid)}>{catName(cid)}</button>
         {/each}
@@ -317,7 +318,7 @@
     {:else if myTurn && question}
       <div class="card stack">
         <div class="row between muted">
-          <span>{catName(question.categoryId)} · Frage {question.questionIndex + 1}/{question.totalQuestions}</span>
+          <span>{catName(question.categoryId)} · {t('game.questionOf', { n: question.questionIndex + 1, total: question.totalQuestions })}</span>
           <span aria-live="off">{Math.ceil(timeLeft)} s</span>
         </div>
         <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax={question.secondsLimit} aria-valuenow={Math.ceil(timeLeft)}>
@@ -335,7 +336,7 @@
           {/each}
           {#if feedback}
             <p class={feedback.correct ? 'pill-ok' : 'pill-bad'}>
-              {feedback.correct ? 'Richtig!' : feedback.timedOut ? 'Zeit abgelaufen' : 'Leider falsch'}
+              {feedback.correct ? t('game.correct') : feedback.timedOut ? t('game.timeUp') : t('game.wrong')}
             </p>
           {/if}
         </div>
@@ -343,34 +344,34 @@
     {:else if myTurn && intro}
       <div class="intro card" role="status" aria-live="polite">
         <div class="intro-ring"></div>
-        <div class="intro-label">Runde {(turn?.roundIndex ?? 0) + 1}</div>
+        <div class="intro-label">{t('game.round', { n: (turn?.roundIndex ?? 0) + 1 })}</div>
         <div class="intro-name">{catName(intro)}</div>
       </div>
     {:else if myTurn && turn?.action === 'answer' && !turnStarted}
       <div class="card stack ready">
-        <h2>Du bist wieder dran!</h2>
+        <h2>{t('game.yourTurnAgain')}</h2>
         <p class="muted">
           {#if view.rounds[turn.roundIndex]?.myAnswers.length}
-            Du hast diese Runde schon begonnen. Weiter geht es mit Frage {(view.rounds[turn.roundIndex]?.myAnswers.length ?? 0) + 1} von 3.
+            {t('game.continueRound', { n: (view.rounds[turn.roundIndex]?.myAnswers.length ?? 0) + 1 })}
           {:else}
-            {opponentName} hat gespielt. Runde {turn.roundIndex + 1}: {catName(view.rounds[turn.roundIndex]?.categoryId ?? null)}.
+            {t('game.opponentPlayed', { name: opponentName, n: turn.roundIndex + 1, category: catName(view.rounds[turn.roundIndex]?.categoryId ?? null) })}
           {/if}
-          Pro Frage hast du 20 Sekunden; die Zeit läuft erst, wenn du startest.
+          {t('game.timeInfo')}
         </p>
-        <button onclick={startTurn}>Zug starten</button>
+        <button onclick={startTurn}>{t('game.startTurn')}</button>
       </div>
     {:else if myTurn}
-      <p class="muted">Lade Frage …</p>
+      <p class="muted">{t('game.loadingQuestion')}</p>
     {:else}
       <div class="card stack">
-        <h2>{opponentName} ist dran</h2>
-        <p class="muted">Wir sagen dir Bescheid, sobald du wieder spielen kannst. Du kannst die App schließen.</p>
-        <a class="button secondary" href="/">Zur Startseite</a>
+        <h2>{t('game.opponentsTurn', { name: opponentName })}</h2>
+        <p class="muted">{t('game.notifyLater')}</p>
+        <a class="button secondary" href="/">{t('common.home')}</a>
       </div>
     {/if}
 
     <div class="card stack">
-      <h2>Runden</h2>
+      <h2>{t('game.rounds')}</h2>
       <div class="rounds">
         {#each view.rounds as r, i (i)}
           {@const current = turn?.roundIndex === i && detail.status === 'active'}
@@ -380,7 +381,7 @@
               class:current
               class:open={openRound === i}
               aria-expanded={openRound === i}
-              aria-label={`Runde ${i + 1}, ${catName(r.categoryId)}: Fragen ansehen, melden oder korrigieren`}
+              aria-label={t('game.roundReview', { n: i + 1, category: catName(r.categoryId) })}
               onclick={() => toggleRound(i)}>
               {@render roundCells(r, i, true)}
             </button>
@@ -392,20 +393,20 @@
                     <ul class="ans">
                       {#each q.answers as text, n (n)}
                         <li class:ok={n === q.correctIndex} class:bad={n === q.myChoice && !q.correct}>
-                          {text}{#if n === q.correctIndex}&nbsp;✓{/if}{#if n === q.myChoice}&nbsp;<span class="muted">· du</span>{/if}
+                          {text}{#if n === q.correctIndex}&nbsp;✓{/if}{#if n === q.myChoice}&nbsp;<span class="muted">{t('game.yourChoice')}</span>{/if}
                         </li>
                       {/each}
                     </ul>
-                    {#if q.myChoice === null}<p class="muted small">Zeit abgelaufen</p>{/if}
+                    {#if q.myChoice === null}<p class="muted small">{t('game.timeUp')}</p>{/if}
                     {#if reportState[q.questionId]}
-                      <p class="pill-ok small">Danke für den Hinweis!{reportState[q.questionId] === 'locked' ? ' Die Frage wird geprüft.' : ''}</p>
+                      <p class="pill-ok small">{t('game.thanksReport')}{reportState[q.questionId] === 'locked' ? t('game.underReview') : ''}</p>
                     {:else}
                       <div class="actions">
-                        <select bind:value={reportReason[q.questionId]} aria-label="Grund der Meldung">
-                          {#each Object.entries(REPORT_REASONS) as [k, v] (k)}<option value={k} selected={k === 'wrong_answer'}>{v}</option>{/each}
+                        <select bind:value={reportReason[q.questionId]} aria-label={t('game.reportReason')}>
+                          {#each REPORT_REASON_KEYS as k (k)}<option value={k} selected={k === 'wrong_answer'}>{reasonLabel(k)}</option>{/each}
                         </select>
-                        <button class="mini" onclick={() => report(q)}>Melden</button>
-                        {#if session.role !== 'player'}<button class="mini" onclick={() => suggestCorrection(q)}>Korrigieren</button>{/if}
+                        <button class="mini" onclick={() => report(q)}>{t('game.report')}</button>
+                        {#if session.role !== 'player'}<button class="mini" onclick={() => suggestCorrection(q)}>{t('game.correct.suggest')}</button>{/if}
                       </div>
                     {/if}
                   </div>
@@ -417,7 +418,7 @@
           {/if}
         {/each}
       </div>
-      {#if detail.status === 'active'}<button class="danger" onclick={forfeit}>Aufgeben</button>{/if}
+      {#if detail.status === 'active'}<button class="danger" onclick={forfeit}>{t('game.forfeit')}</button>{/if}
     </div>
     {#if error}<p class="error">{error}</p>{/if}
   </div>

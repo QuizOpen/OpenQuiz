@@ -2,9 +2,9 @@
   import { onMount } from 'svelte';
   import { api, type Leaderboard } from '$lib/api';
   import { session } from '$lib/session.svelte';
+  import { t } from '$lib/i18n.svelte';
 
   type Kind = 'weekly' | 'elo';
-  const LABEL: Record<Kind, string> = { weekly: 'Wochenrang', elo: 'Gesamtrang' };
   const UNIT: Record<Kind, string> = { weekly: 'XP', elo: 'Elo' };
 
   let boards = $state<Partial<Record<Kind, Leaderboard>>>({});
@@ -34,12 +34,12 @@
 </script>
 
 {#if !failed}
-  <section class="card stack rank" aria-label="Deine Platzierung">
+  <section class="card stack rank" aria-label={t('rank.yourRank')}>
     <div class="tiles" role="tablist">
       {#each ['weekly', 'elo'] as const as k (k)}
         {@const b = boards[k]}
         <button role="tab" class="tile" aria-selected={kind === k} onclick={() => (kind = k)}>
-          <span class="tlabel">{LABEL[k]}</span>
+          <span class="tlabel">{t(k === 'weekly' ? 'rank.weekly' : 'rank.elo')}</span>
           <span class="tvalue">
             {#if !b}…{:else if b.me}<strong>{b.me.rank}</strong><span class="muted"> / {b.total}</span>{:else}<span class="muted">– / {b.total}</span>{/if}
           </span>
@@ -47,24 +47,24 @@
       {/each}
     </div>
 
-    <a class="list" href={`/leaderboard?kind=${kind}`} aria-label="Alle Ranglisten öffnen">
+    <a class="list" href={`/leaderboard?kind=${kind}`} aria-label={t('rank.openAll')}>
       {#if board && !board.me}
         <p class="muted hint">
-          {#if gamesLeft > 0}Noch {gamesLeft} {gamesLeft === 1 ? 'Partie' : 'Partien'}, dann erscheinst du in der Rangliste.
-          {:else if kind === 'weekly'}Diese Woche noch keine XP – spiel eine Partie, um einzusteigen.
-          {:else}Du erscheinst bald in der Rangliste.{/if}
+          {#if gamesLeft > 0}{t('rank.gamesLeft', { n: gamesLeft })}
+          {:else if kind === 'weekly'}{t('rank.noXpThisWeek')}
+          {:else}{t('rank.soon')}{/if}
         </p>
       {/if}
       {#each rows as e (e.accountId)}
         <div class="entry" class:me={e.isMe}>
           <span class="pos">{e.rank}.</span>
-          <span class="name">{e.nickname}{#if e.isGuest}<span class="badge">Gast</span>{/if}</span>
+          <span class="name">{e.nickname}{#if e.isGuest}<span class="badge">{t('common.guest')}</span>{/if}</span>
           <span class="val">{e.value} {UNIT[kind]}</span>
         </div>
       {:else}
-        {#if board}<p class="muted hint">Noch niemand in dieser Liste.</p>{/if}
+        {#if board}<p class="muted hint">{t('rank.empty')}</p>{/if}
       {/each}
-      <span class="more">Alle Ranglisten ›</span>
+      <span class="more">{t('rank.all')}</span>
     </a>
   </section>
 {/if}

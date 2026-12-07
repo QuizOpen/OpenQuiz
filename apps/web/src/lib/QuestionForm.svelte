@@ -1,6 +1,7 @@
 <script lang="ts">
   import { untrack } from 'svelte';
   import type { Category, QuestionContent } from './api';
+  import { categoryName, t } from './i18n.svelte';
 
   interface Props {
     categories?: Category[];
@@ -38,37 +39,37 @@
 <form class="stack" onsubmit={submit}>
   {#if !fixedCategory}
     <div>
-      <label for="qf-cat">Kategorie</label>
+      <label for="qf-cat">{t('qf.category')}</label>
       <select id="qf-cat" bind:value={categoryId} required>
-        {#each categories as c (c.id)}<option value={c.id}>{c.name}</option>{/each}
+        {#each categories as c (c.id)}<option value={c.id}>{categoryName(c.id, c.name)}</option>{/each}
       </select>
     </div>
   {/if}
   <div>
-    <label for="qf-text">Frage</label>
-    <input id="qf-text" bind:value={text} maxlength="300" required placeholder="Wie heißt die Hauptstadt von Frankreich?" />
+    <label for="qf-text">{t('qf.question')}</label>
+    <input id="qf-text" bind:value={text} maxlength="300" required placeholder={t('qf.questionPlaceholder')} />
   </div>
   <fieldset>
-    <legend>Antworten (die richtige markieren)</legend>
+    <legend>{t('qf.answers')}</legend>
     {#each answers as _, i (i)}
       <div class="row ans">
-        <input type="radio" name="correct" aria-label={`Antwort ${i + 1} ist richtig`} checked={correctIndex === i} onchange={() => (correctIndex = i)} />
-        <input bind:value={answers[i]} maxlength="100" required aria-label={`Antwort ${i + 1}`} />
+        <input type="radio" name="correct" aria-label={t('qf.answerCorrect', { n: i + 1 })} checked={correctIndex === i} onchange={() => (correctIndex = i)} />
+        <input bind:value={answers[i]} maxlength="100" required aria-label={t('qf.answer', { n: i + 1 })} />
       </div>
     {/each}
   </fieldset>
   <div class="row wrap">
     <div>
-      <label for="qf-diff">Schwierigkeit</label>
+      <label for="qf-diff">{t('qf.difficulty')}</label>
       <select id="qf-diff" bind:value={difficulty}>
-        <option value="easy">leicht</option>
-        <option value="medium">mittel</option>
-        <option value="hard">schwer</option>
+        <option value="easy">{t('qf.easy')}</option>
+        <option value="medium">{t('qf.medium')}</option>
+        <option value="hard">{t('qf.hard')}</option>
       </select>
     </div>
     <div style="flex: 1">
-      <label for="qf-src">Quelle (optional)</label>
-      <input id="qf-src" bind:value={source} maxlength="300" placeholder="z. B. Link oder Buch" />
+      <label for="qf-src">{t('qf.source')}</label>
+      <input id="qf-src" bind:value={source} maxlength="300" placeholder={t('qf.sourcePlaceholder')} />
     </div>
   </div>
   <button disabled={busy}>{submitLabel}</button>

@@ -2,6 +2,7 @@ import { Hono, type Context, type MiddlewareHandler } from 'hono';
 import { cors } from 'hono/cors';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { z, ZodError } from 'zod';
+import { pickLanguage, translateMessage } from './i18n';
 import { activeStreak, dayKey, levelProgress } from '@openquiz/core';
 import {
   AuthError,
@@ -118,7 +119,7 @@ export function createApp(ctx: ApiContext): Hono<Env> {
     cors({
       origin: (origin) => (ctx.corsOrigins.includes(origin) ? origin : null),
       credentials: true,
-      allowHeaders: ['Content-Type', 'Authorization'],
+      allowHeaders: ['Content-Type', 'Authorization', 'Accept-Language'],
       allowMethods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
       maxAge: 600,
     }),
@@ -168,18 +169,20 @@ export function createApp(ctx: ApiContext): Hono<Env> {
     return schema.parse(body);
   };
 
+  const msg = (c: Context, message: string) => translateMessage(message, pickLanguage(c.req.header('accept-language')));
+
   app.onError((err, c) => {
     if (err instanceof ZodError) {
-      return c.json({ error: { code: 'invalid_request', message: 'Ungültige Eingabe', details: err.flatten() } }, 400);
+      return c.json({ error: { code: 'invalid_request', message: msg(c, 'Ungültige Eingabe'), details: err.flatten() } }, 400);
     }
     if (err instanceof AuthError || err instanceof GameError || err instanceof QuestionError || err instanceof PushError) {
-      return c.json({ error: { code: err.code, message: err.message } }, (STATUS[err.code] ?? 400) as 400);
+      return c.json({ error: { code: err.code, message: msg(c, err.message) } }, (STATUS[err.code] ?? 400) as 400);
     }
     console.error(err);
-    return c.json({ error: { code: 'internal', message: 'Interner Fehler' } }, 500);
+    return c.json({ error: { code: 'internal', message: msg(c, 'Interner Fehler') } }, 500);
   });
 
-  app.notFound((c) => c.json({ error: { code: 'not_found', message: 'Nicht gefunden' } }, 404));
+  app.notFound((c) => c.json({ error: { code: 'not_found', message: msg(c, 'Nicht gefunden') } }, 404));
 
   app.get('/api/health', (c) => c.json({ ok: true }));
 
@@ -203,6 +206,7 @@ export function createApp(ctx: ApiContext): Hono<Env> {
       email,
       ip: clientIp(c),
       guestAccountId: current?.isGuest ? current.id : undefined,
+      language: pickLanguage(c.req.header('accept-language')),
     });
     return c.json({ ok: true });
   });

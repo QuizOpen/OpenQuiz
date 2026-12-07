@@ -1,7 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { REPORT_REASONS, api, type QuestionContent } from '$lib/api';
+  import { api, type QuestionContent } from '$lib/api';
   import { session } from '$lib/session.svelte';
+  import { categoryName, reportReason, t } from '$lib/i18n.svelte';
 
   interface Item {
     id: string;
@@ -35,7 +36,7 @@
       reported = q.reportedQuestions;
       error = '';
     } catch (e) {
-      error = e instanceof Error ? e.message : 'Fehler';
+      error = e instanceof Error ? e.message : t('common.error');
     }
     loading = false;
   }
@@ -50,7 +51,7 @@
       await api('POST', `/review/contributions/${id}`, { decision, note: notes[id] || undefined });
       await load();
     } catch (e) {
-      error = e instanceof Error ? e.message : 'Fehler';
+      error = e instanceof Error ? e.message : t('common.error');
     }
   }
 
@@ -59,7 +60,7 @@
       await api('POST', `/review/questions/${questionId}/release`);
       await load();
     } catch (e) {
-      error = e instanceof Error ? e.message : 'Fehler';
+      error = e instanceof Error ? e.message : t('common.error');
     }
   }
 </script>
@@ -72,61 +73,61 @@
         <li class:correct={i === c.correctIndex} class:changed={other && other.answers[i] !== a}>{a}{#if i === c.correctIndex} ✓{/if}</li>
       {/each}
     </ol>
-    {#if c.source}<div class="muted">Quelle: {c.source}</div>{/if}
+    {#if c.source}<div class="muted">{t('review.source', { source: c.source })}</div>{/if}
   </div>
 {/snippet}
 
 <div class="stack">
   <h1>Review</h1>
   {#if error}<p class="error">{error}</p>{/if}
-  {#if loading}<p class="muted">Lade …</p>{:else}
+  {#if loading}<p class="muted">{t('common.loading')}</p>{:else}
     <section class="stack">
-      <h2>Beiträge ({items.length})</h2>
+      <h2>{t('review.contributions', { n: items.length })}</h2>
       {#each items as it (it.id)}
         <div class="card stack">
-          <div class="muted">{it.kind === 'correction' ? 'Korrektur' : 'Neue Frage'} von {it.author.nickname} · {it.categoryId}</div>
+          <div class="muted">{t('review.by', { kind: it.kind === 'correction' ? t('contrib.kind.correction') : t('contrib.kind.new'), name: it.author.nickname })} · {categoryName(it.categoryId)}</div>
           {#if it.current}
             <div class="cols">
-              <div><h3>Bisher</h3>{@render content(it.current)}</div>
-              <div><h3>Vorschlag</h3>{@render content(it.proposed, it.current)}</div>
+              <div><h3>{t('review.before')}</h3>{@render content(it.current)}</div>
+              <div><h3>{t('review.proposal')}</h3>{@render content(it.proposed, it.current)}</div>
             </div>
           {:else}
             {@render content(it.proposed)}
           {/if}
-          <input placeholder="Notiz für den Autor (optional)" maxlength="500" bind:value={notes[it.id]} />
+          <input placeholder={t('review.notePlaceholder')} maxlength="500" bind:value={notes[it.id]} />
           <div class="row">
-            <button onclick={() => decide(it.id, 'accept')}>Freigeben</button>
-            <button class="danger" onclick={() => decide(it.id, 'reject')}>Ablehnen</button>
+            <button onclick={() => decide(it.id, 'accept')}>{t('review.accept')}</button>
+            <button class="danger" onclick={() => decide(it.id, 'reject')}>{t('review.reject')}</button>
           </div>
         </div>
       {:else}
-        <p class="muted">Keine offenen Beiträge. 🎉</p>
+        <p class="muted">{t('review.noContributions')}</p>
       {/each}
     </section>
 
     <section class="stack">
-      <h2>Gemeldete Fragen ({reported.length})</h2>
+      <h2>{t('review.reported', { n: reported.length })}</h2>
       {#each reported as q (q.questionId)}
         <div class="card stack">
           <div class="row between wrap">
-            <span class={q.locked ? 'tag locked' : 'tag'}>{q.locked ? 'Gesperrt' : 'Noch im Spiel'}</span>
-            <span class="muted">{q.categoryId} · {q.reportCount} {q.reportCount === 1 ? 'Meldung' : 'Meldungen'} · Gewicht {q.weight}</span>
+            <span class={q.locked ? 'tag locked' : 'tag'}>{q.locked ? t('review.locked') : t('review.stillInGame')}</span>
+            <span class="muted">{categoryName(q.categoryId)} · {t('review.reports', { n: q.reportCount })} · {t('review.weight', { n: q.weight })}</span>
           </div>
-          <div class="muted">{q.reports.map((r) => `${REPORT_REASONS[r.reason] ?? r.reason} ×${r.count}`).join(', ')}</div>
+          <div class="muted">{q.reports.map((r) => `${reportReason(r.reason)} ×${r.count}`).join(', ')}</div>
           {@render content(q.content)}
           <p class="muted">
-            {#if q.locked}Ist die Frage in Ordnung, hebst du die Sperre auf (danach 30 Tage Schutz vor erneuter Sperre).
-            {:else}Die Frage wird ab Gewicht 4 automatisch gesperrt. Ist sie in Ordnung, verwirfst du die Meldungen.{/if}
-            Sonst reiche über „Fragen beisteuern“ eine Korrektur ein oder bitte einen Admin, sie zu entfernen.
+            {#if q.locked}{t('review.lockedHint')}
+            {:else}{t('review.openHint')}{/if}
+            {t('review.otherwise')}
           </p>
-          <button onclick={() => release(q.questionId)}>{q.locked ? 'Sperre aufheben' : 'Meldungen verwerfen'}</button>
+          <button onclick={() => release(q.questionId)}>{q.locked ? t('review.unlock') : t('review.dismiss')}</button>
         </div>
       {:else}
-        <p class="muted">Keine gemeldeten Fragen.</p>
+        <p class="muted">{t('review.noReported')}</p>
       {/each}
     </section>
   {/if}
-  <a href="/">Zurück</a>
+  <a href="/">{t('common.back')}</a>
 </div>
 
 <style>

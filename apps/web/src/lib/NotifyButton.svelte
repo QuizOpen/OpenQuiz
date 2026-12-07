@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { api } from '$lib/api';
+  import { t } from '$lib/i18n.svelte';
 
   let supported = $state(false);
   let enabled = $state(false);
@@ -32,14 +33,14 @@
     busy = true;
     error = '';
     try {
-      if ((await Notification.requestPermission()) !== 'granted') throw new Error('Benachrichtigungen wurden nicht erlaubt.');
+      if ((await Notification.requestPermission()) !== 'granted') throw new Error(t('notify.denied'));
       const reg = await navigator.serviceWorker.ready;
       const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyToBytes(publicKey!) });
       const json = sub.toJSON();
       await api('POST', '/api/push/subscriptions', { channel: 'webpush', endpoint: sub.endpoint, keys: json.keys });
       enabled = true;
     } catch (e) {
-      error = e instanceof Error ? e.message : 'Aktivieren fehlgeschlagen';
+      error = e instanceof Error ? e.message : t('notify.enableFailed');
     } finally {
       busy = false;
     }
@@ -57,7 +58,7 @@
       }
       enabled = false;
     } catch (e) {
-      error = e instanceof Error ? e.message : 'Deaktivieren fehlgeschlagen';
+      error = e instanceof Error ? e.message : t('notify.disableFailed');
     } finally {
       busy = false;
     }
@@ -66,9 +67,9 @@
 
 {#if supported}
   {#if enabled}
-    <button class="secondary" disabled={busy} onclick={disable}>Benachrichtigungen ausschalten</button>
+    <button class="secondary" disabled={busy} onclick={disable}>{t('notify.disable')}</button>
   {:else}
-    <button class="secondary" disabled={busy} onclick={enable}>Benachrichtigungen aktivieren</button>
+    <button class="secondary" disabled={busy} onclick={enable}>{t('notify.enable')}</button>
   {/if}
   {#if error}<p class="error">{error}</p>{/if}
 {/if}

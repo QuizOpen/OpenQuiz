@@ -171,6 +171,36 @@ describe('Anmeldung per E-Mail', () => {
   });
 });
 
+describe('Sprache', () => {
+  it('meldet Fehler auf Deutsch, wenn nichts anderes verlangt wird', async () => {
+    const res = await call('GET', '/api/me');
+    expect(res.body.error.message).toBe('Bitte melde dich an');
+  });
+
+  it('übersetzt Fehlermeldungen ins Englische', async () => {
+    const headers = { 'accept-language': 'en-US,en;q=0.9,de;q=0.5' };
+    expect((await call('GET', '/api/me', { headers })).body.error.message).toBe('Please sign in');
+    expect((await call('GET', '/api/unbekannt', { headers })).body.error.message).toBe('Not found');
+    const bad = await call('POST', '/api/auth/request', { headers, body: { email: 'kaputt' } });
+    expect(bad.body.error).toMatchObject({ code: 'invalid_email', message: 'Please enter a valid email address' });
+  });
+
+  it('übersetzt Meldungen mit eingesetzten Werten', async () => {
+    const guest = await newGuest();
+    for (let i = 0; i < 3; i++) await call('POST', '/api/games', { token: guest.token });
+    const res = await call('POST', '/api/games', { token: guest.token, headers: { 'accept-language': 'en' } });
+    expect(res.body.error.message).toMatch(/^As a guest you can play at most \d+ games at once\./);
+  });
+
+  it('schickt die Login-Mail in der gewünschten Sprache', async () => {
+    await call('POST', '/api/auth/request', { headers: { 'accept-language': 'en' }, body: { email: 'en@example.org' } });
+    await call('POST', '/api/auth/request', { body: { email: 'de@example.org' } });
+    const [en, de] = env.mailer.outbox;
+    expect(en!.subject).toMatch(/^Your OpenQuiz login/);
+    expect(de!.subject).toMatch(/^Dein OpenQuiz-Login/);
+  });
+});
+
 describe('Freundespartie über die API', () => {
   it('spielt Einladung, Beitritt und mehrere Züge', async () => {
     const alice = await newGuest('Alice');

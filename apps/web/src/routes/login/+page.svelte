@@ -2,6 +2,7 @@
   import { goto } from '$app/navigation';
   import { api } from '$lib/api';
   import { session } from '$lib/session.svelte';
+  import { t } from '$lib/i18n.svelte';
 
   let email = $state('');
   let code = $state('');
@@ -19,7 +20,7 @@
       await api('POST', '/auth/request', { email });
       step = 'code';
     } catch (err) {
-      error = err instanceof Error ? err.message : 'Fehler';
+      error = err instanceof Error ? err.message : t('common.error');
     }
     busy = false;
   }
@@ -33,34 +34,34 @@
       session.set(res.account, res.sessionToken);
       await goto('/');
     } catch (err) {
-      error = err instanceof Error ? err.message : 'Fehler';
+      error = err instanceof Error ? err.message : t('common.error');
     }
     busy = false;
   }
 </script>
 
 <div class="card stack">
-  <h1>Anmelden</h1>
+  <h1>{t('login.title')}</h1>
   {#if step === 'email'}
-    <p class="muted">Wir schicken dir einen Link und einen Code per E-Mail. Ein Passwort brauchst du nicht.</p>
+    <p class="muted">{t('login.intro')}</p>
     <form class="stack" onsubmit={request}>
       <div>
-        <label for="email">E-Mail-Adresse</label>
+        <label for="email">{t('login.email')}</label>
         <input id="email" type="email" autocomplete="email" required bind:value={email} />
       </div>
-      <button disabled={busy}>Link und Code senden</button>
+      <button disabled={busy}>{t('login.send')}</button>
     </form>
   {:else}
-    <p>Wir haben eine E-Mail an <strong>{email}</strong> geschickt. Klicke auf den Link darin, oder gib hier den 6-stelligen Code ein.</p>
+    <p>{t('login.sent', { email })}</p>
     <form class="stack" onsubmit={verify}>
       <div>
-        <label for="code">Code</label>
+        <label for="code">{t('login.code')}</label>
         <input id="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]*" maxlength="7" required bind:value={code} />
       </div>
-      <button disabled={busy}>Anmelden</button>
-      <button type="button" class="secondary" onclick={() => (step = 'email')}>Andere Adresse</button>
+      <button disabled={busy}>{t('login.title')}</button>
+      <button type="button" class="secondary" onclick={() => (step = 'email')}>{t('login.otherAddress')}</button>
     </form>
   {/if}
   {#if error}<p class="error">{error}</p>{/if}
-  <a href="/">Zurück</a>
+  <a href="/">{t('common.back')}</a>
 </div>

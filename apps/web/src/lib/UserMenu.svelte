@@ -1,6 +1,7 @@
 <script lang="ts">
   import { api } from '$lib/api';
   import { session } from '$lib/session.svelte';
+  import { t } from '$lib/i18n.svelte';
 
   let open = $state(false);
   let editing = $state(false);
@@ -35,7 +36,7 @@
       session.account = res.account;
       close();
     } catch (err) {
-      error = err instanceof Error ? err.message : 'Speichern fehlgeschlagen';
+      error = err instanceof Error ? err.message : t('menu.saveFailed');
     } finally {
       busy = false;
     }
@@ -64,19 +65,19 @@
   <div class="menu" bind:this={root}>
     <button class="who" aria-haspopup="menu" aria-expanded={open} onclick={toggle}>
       {session.account.nickname}
-      {#if session.account.isGuest}<span class="badge">Gast</span>{/if}
+      {#if session.account.isGuest}<span class="badge">{t('common.guest')}</span>{/if}
       <span class="caret" aria-hidden="true">▾</span>
     </button>
     {#if open}
       <div class="panel" role="menu">
         {#if editing}
           <form class="edit" onsubmit={saveName}>
-            <label for="menu-nick">Spitzname</label>
+            <label for="menu-nick">{t('menu.nickname')}</label>
             <input id="menu-nick" bind:value={nickname} maxlength="24" autocomplete="nickname" />
             {#if error}<p class="error">{error}</p>{/if}
             <div class="row">
-              <button type="submit" disabled={busy}>Speichern</button>
-              <button type="button" class="secondary" onclick={() => (editing = false)}>Abbrechen</button>
+              <button type="submit" disabled={busy}>{t('common.save')}</button>
+              <button type="button" class="secondary" onclick={() => (editing = false)}>{t('common.cancel')}</button>
             </div>
           </form>
         {:else}
@@ -84,15 +85,15 @@
             <a role="menuitem" class="item" href="/review" onclick={close}>Review</a>
           {/if}
           {#if session.role === 'admin'}
-            <a role="menuitem" class="item" href="/admin" onclick={close}>Administration</a>
+            <a role="menuitem" class="item" href="/admin" onclick={close}>{t('menu.admin')}</a>
           {/if}
           {#if session.role === 'reviewer' || session.role === 'admin'}<hr />{/if}
-          <button role="menuitem" class="item" onclick={startEdit}>Spitzname ändern</button>
+          <button role="menuitem" class="item" onclick={startEdit}>{t('menu.changeNickname')}</button>
           {#if session.account.isGuest}
-            <a role="menuitem" class="item" href="/login" onclick={close}>Anmelden</a>
+            <a role="menuitem" class="item" href="/login" onclick={close}>{t('menu.login')}</a>
           {:else}
             <span class="item muted email">{session.account.email}</span>
-            <button role="menuitem" class="item" onclick={logout}>Abmelden</button>
+            <button role="menuitem" class="item" onclick={logout}>{t('menu.logout')}</button>
           {/if}
         {/if}
       </div>

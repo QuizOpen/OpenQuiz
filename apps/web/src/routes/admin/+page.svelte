@@ -3,6 +3,7 @@
   import { api, type Category, type QuestionContent } from '$lib/api';
   import QuestionForm from '$lib/QuestionForm.svelte';
   import { session } from '$lib/session.svelte';
+  import { categoryName, t } from '$lib/i18n.svelte';
 
   interface AQ { id: string; categoryId: string; status: string; origin: string; content: QuestionContent; reportCount: number }
   interface AA { id: string; nickname: string; email: string | null; isGuest: boolean; isAdmin: boolean; gamesPlayed: number }
@@ -21,7 +22,8 @@
   let offset = $state(0);
   const LIMIT = 25;
 
-  const STATUS: Record<string, string> = { unverified: 'Ungeprüft', pending: 'In Prüfung', approved: 'Im Spiel', locked: 'Gesperrt', removed: 'Entfernt' };
+  const STATUSES = ['unverified', 'pending', 'approved', 'locked', 'removed'] as const;
+  const statusLabel = (s: string) => ((STATUSES as readonly string[]).includes(s) ? t(`admin.status.${s as (typeof STATUSES)[number]}`) : s);
 
   async function loadQuestions() {
     const p = new URLSearchParams({ limit: String(LIMIT), offset: String(offset) });
@@ -34,7 +36,7 @@
       total = r.total;
       error = '';
     } catch (e) {
-      error = e instanceof Error ? e.message : 'Fehler';
+      error = e instanceof Error ? e.message : t('common.error');
     }
   }
 
@@ -43,7 +45,7 @@
       accounts = (await api<{ accounts: AA[] }>('GET', `/admin/accounts?search=${encodeURIComponent(accountSearch)}`)).accounts;
       error = '';
     } catch (e) {
-      error = e instanceof Error ? e.message : 'Fehler';
+      error = e instanceof Error ? e.message : t('common.error');
     }
   }
 
@@ -60,7 +62,7 @@
   }
 
   async function setStatus(id: string, next: string, select?: HTMLSelectElement) {
-    if (next === 'removed' && !confirm('Frage aus dem Spiel entfernen? Sie bleibt mit Verlauf gespeichert.')) {
+    if (next === 'removed' && !confirm(t('admin.confirmRemove'))) {
       if (select) select.value = questions.find((q) => q.id === id)?.status ?? '';
       return;
     }
@@ -68,7 +70,7 @@
       await api('POST', `/admin/questions/${id}/status`, { status: next });
       await loadQuestions();
     } catch (e) {
-      error = e instanceof Error ? e.message : 'Fehler';
+      error = e instanceof Error ? e.message : t('common.error');
     }
   }
 
@@ -78,7 +80,7 @@
       editing = null;
       await loadQuestions();
     } catch (e) {
-      error = e instanceof Error ? e.message : 'Fehler';
+      error = e instanceof Error ? e.message : t('common.error');
     }
   }
 
@@ -87,7 +89,7 @@
       await api('POST', `/admin/accounts/${a.id}/admin`, { isAdmin: !a.isAdmin });
       await loadAccounts();
     } catch (e) {
-      error = e instanceof Error ? e.message : 'Fehler';
+      error = e instanceof Error ? e.message : t('common.error');
     }
   }
 </script>
@@ -95,45 +97,45 @@
 <div class="stack">
   <h1>Administration</h1>
   <div class="row">
-    <button class:secondary={tab !== 'questions'} onclick={() => (tab = 'questions')}>Fragen</button>
-    <button class:secondary={tab !== 'accounts'} onclick={() => { tab = 'accounts'; void loadAccounts(); }}>Konten</button>
+    <button class:secondary={tab !== 'questions'} onclick={() => (tab = 'questions')}>{t('admin.questions')}</button>
+    <button class:secondary={tab !== 'accounts'} onclick={() => { tab = 'accounts'; void loadAccounts(); }}>{t('admin.accounts')}</button>
   </div>
   {#if error}<p class="error">{error}</p>{/if}
 
   {#if tab === 'questions'}
     <form class="card stack" onsubmit={filter}>
       <div class="row wrap">
-        <select bind:value={status} aria-label="Status">
-          <option value="">Alle Status</option>
-          {#each Object.entries(STATUS) as [k, v] (k)}<option value={k}>{v}</option>{/each}
+        <select bind:value={status} aria-label={t('admin.status')}>
+          <option value="">{t('admin.allStatus')}</option>
+          {#each STATUSES as k (k)}<option value={k}>{statusLabel(k)}</option>{/each}
         </select>
-        <select bind:value={categoryId} aria-label="Kategorie">
-          <option value="">Alle Kategorien</option>
-          {#each categories as c (c.id)}<option value={c.id}>{c.name}</option>{/each}
+        <select bind:value={categoryId} aria-label={t('qf.category')}>
+          <option value="">{t('admin.allCategories')}</option>
+          {#each categories as c (c.id)}<option value={c.id}>{categoryName(c.id, c.name)}</option>{/each}
         </select>
       </div>
-      <div class="row"><input bind:value={search} placeholder="Suche im Fragetext" /><button>Suchen</button></div>
+      <div class="row"><input bind:value={search} placeholder={t('admin.searchText')} /><button>{t('common.search')}</button></div>
     </form>
-    <p class="muted">{total} Fragen</p>
+    <p class="muted">{t('admin.questionCount', { n: total })}</p>
     {#each questions as q (q.id)}
       <div class="card stack">
         {#if editing === q.id}
-          <QuestionForm {categories} initial={{ ...q.content, categoryId: q.categoryId }} submitLabel="Speichern" onsubmit={(v) => save(q.id, v)} />
-          <button class="secondary" onclick={() => (editing = null)}>Abbrechen</button>
+          <QuestionForm {categories} initial={{ ...q.content, categoryId: q.categoryId }} submitLabel={t('common.save')} onsubmit={(v) => save(q.id, v)} />
+          <button class="secondary" onclick={() => (editing = null)}>{t('common.cancel')}</button>
         {:else}
           <div class="row between wrap">
-            <span class="muted">{categories.find((c) => c.id === q.categoryId)?.name ?? q.categoryId} · {q.origin}{q.reportCount ? ` · ${q.reportCount} Meldungen` : ''}</span>
-            <span class="badge">{STATUS[q.status] ?? q.status}</span>
+            <span class="muted">{categoryName(q.categoryId, categories.find((c) => c.id === q.categoryId)?.name ?? q.categoryId)} · {q.origin}{q.reportCount ? ` · ${t('admin.reports', { n: q.reportCount })}` : ''}</span>
+            <span class="badge">{statusLabel(q.status)}</span>
           </div>
           <strong>{q.content.text}</strong>
           <div class="muted">{q.content.answers.map((a, i) => (i === q.content.correctIndex ? `✓ ${a}` : a)).join(' · ')}</div>
           <div class="row wrap">
-            <button class="secondary" onclick={() => (editing = q.id)}>Bearbeiten</button>
+            <button class="secondary" onclick={() => (editing = q.id)}>{t('admin.edit')}</button>
             <label class="status">
-              <span class="muted">Status</span>
-              <select value={q.status} aria-label="Status der Frage" onchange={(e) => setStatus(q.id, e.currentTarget.value, e.currentTarget)}>
-                {#each Object.entries(STATUS) as [k, v] (k)}
-                  {#if k !== 'pending' || q.status === 'pending'}<option value={k}>{v}</option>{/if}
+              <span class="muted">{t('admin.status')}</span>
+              <select value={q.status} aria-label={t('admin.questionStatus')} onchange={(e) => setStatus(q.id, e.currentTarget.value, e.currentTarget)}>
+                {#each STATUSES as k (k)}
+                  {#if k !== 'pending' || q.status === 'pending'}<option value={k}>{statusLabel(k)}</option>{/if}
                 {/each}
               </select>
             </label>
@@ -142,24 +144,24 @@
       </div>
     {/each}
     <div class="row between">
-      <button class="secondary" disabled={offset === 0} onclick={() => { offset = Math.max(0, offset - LIMIT); void loadQuestions(); }}>Zurück</button>
-      <button class="secondary" disabled={offset + LIMIT >= total} onclick={() => { offset += LIMIT; void loadQuestions(); }}>Weiter</button>
+      <button class="secondary" disabled={offset === 0} onclick={() => { offset = Math.max(0, offset - LIMIT); void loadQuestions(); }}>{t('common.back')}</button>
+      <button class="secondary" disabled={offset + LIMIT >= total} onclick={() => { offset += LIMIT; void loadQuestions(); }}>{t('admin.next')}</button>
     </div>
   {:else}
     <form class="card row" onsubmit={(e) => { e.preventDefault(); void loadAccounts(); }}>
-      <input bind:value={accountSearch} placeholder="Spitzname oder E-Mail" /><button>Suchen</button>
+      <input bind:value={accountSearch} placeholder={t('admin.accountSearch')} /><button>{t('common.search')}</button>
     </form>
     {#each accounts as a (a.id)}
       <div class="card row between">
         <div>
-          <strong>{a.nickname}</strong> {#if a.isGuest}<span class="badge">Gast</span>{/if}{#if a.isAdmin}<span class="badge turn">Admin</span>{/if}
-          <div class="muted">{a.email ?? 'ohne E-Mail'} · {a.gamesPlayed} Partien</div>
+          <strong>{a.nickname}</strong> {#if a.isGuest}<span class="badge">{t('common.guest')}</span>{/if}{#if a.isAdmin}<span class="badge turn">Admin</span>{/if}
+          <div class="muted">{a.email ?? t('admin.noEmail')} · {t('common.games', { n: a.gamesPlayed })}</div>
         </div>
-        {#if !a.isGuest}<button class="secondary" onclick={() => toggleAdmin(a)}>{a.isAdmin ? 'Admin entziehen' : 'Zum Admin machen'}</button>{/if}
+        {#if !a.isGuest}<button class="secondary" onclick={() => toggleAdmin(a)}>{a.isAdmin ? t('admin.revokeAdmin') : t('admin.makeAdmin')}</button>{/if}
       </div>
     {/each}
   {/if}
-  <a href="/">Zurück</a>
+  <a href="/">{t('common.back')}</a>
 </div>
 
 <style>

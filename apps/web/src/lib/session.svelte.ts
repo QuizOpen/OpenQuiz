@@ -1,4 +1,5 @@
 import { syncNative } from './native';
+import { t } from './i18n.svelte';
 import { ApiError, api, clearToken, currentToken, storeToken, type Account, type Role, type RoleProgress } from './api';
 
 class Session {
@@ -18,7 +19,7 @@ class Session {
       this.progress = me.progress;
     } catch (err) {
       if (!(err instanceof ApiError) || err.status !== 401) {
-        this.error = err instanceof Error ? err.message : 'Fehler';
+        this.error = err instanceof Error ? err.message : t('common.error');
         this.ready = true;
         throw err;
       }

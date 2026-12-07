@@ -4,6 +4,7 @@
   import { onMount } from 'svelte';
   import { api } from '$lib/api';
   import { session } from '$lib/session.svelte';
+  import { t } from '$lib/i18n.svelte';
 
   let creator = $state<string | null>(null);
   let expired = $state(false);
@@ -19,7 +20,7 @@
       creator = info.creator.nickname;
       expired = info.expired;
     } catch (e) {
-      error = e instanceof Error ? e.message : 'Fehler';
+      error = e instanceof Error ? e.message : t('common.error');
     }
     loading = false;
   });
@@ -33,7 +34,7 @@
       const res = await api('POST', `/invites/${code}/join`);
       await goto(`/game/${res.gameId}`, { replaceState: true });
     } catch (e) {
-      error = e instanceof Error ? e.message : 'Fehler';
+      error = e instanceof Error ? e.message : t('common.error');
       joining = false;
     }
   }
@@ -41,18 +42,18 @@
 
 <div class="card stack">
   {#if loading}
-    <p class="muted">Lade Einladung …</p>
+    <p class="muted">{t('join.loading')}</p>
   {:else if creator && !expired}
-    <h1>{creator} fordert dich heraus!</h1>
-    <p class="muted">6 Runden, 3 Fragen pro Runde. Du brauchst kein Konto, ein Tipp reicht.</p>
-    <button onclick={join} disabled={joining}>{joining ? 'Einen Moment …' : 'Herausforderung annehmen'}</button>
+    <h1>{t('join.challenge', { name: creator })}</h1>
+    <p class="muted">{t('join.rules')}</p>
+    <button onclick={join} disabled={joining}>{joining ? t('join.wait') : t('join.accept')}</button>
   {:else if expired}
-    <h1>Einladung abgelaufen</h1>
-    <p class="muted">Bitte {creator} um einen neuen Link.</p>
+    <h1>{t('join.expired')}</h1>
+    <p class="muted">{t('join.askNew', { name: creator ?? '' })}</p>
   {:else}
-    <h1>Einladung nicht gefunden</h1>
-    <p class="muted">Der Link wurde schon benutzt oder zurückgezogen.</p>
+    <h1>{t('join.notFound')}</h1>
+    <p class="muted">{t('join.notFoundText')}</p>
   {/if}
   {#if error && creator}<p class="error">{error}</p>{/if}
-  <a href="/">Zur Startseite</a>
+  <a href="/">{t('common.home')}</a>
 </div>

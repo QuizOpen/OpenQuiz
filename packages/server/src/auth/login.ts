@@ -24,6 +24,8 @@ export interface RequestLoginInput {
   ip: string;
   /** Eingeloggter Gast, dessen Fortschritt gesichert werden soll. */
   guestAccountId?: string;
+  /** Sprache der E-Mail ('de' oder 'en'); Standard Deutsch. */
+  language?: string;
 }
 
 /**
@@ -71,7 +73,7 @@ export async function requestLogin(deps: AuthDeps, input: RequestLoginInput): Pr
   const link = `${config.baseUrl.replace(/\/$/, '')}/login/verify?token=${encodeURIComponent(linkToken)}`;
   await mailer.send({
     to: email,
-    ...buildLoginEmail({ link, code, ttlMinutes: config.loginTokenTtlMin }),
+    ...buildLoginEmail({ link, code, ttlMinutes: config.loginTokenTtlMin, language: input.language }),
   });
 }
 

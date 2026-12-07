@@ -4,13 +4,14 @@
   import { onMount } from 'svelte';
   import { api } from '$lib/api';
   import { session } from '$lib/session.svelte';
+  import { t } from '$lib/i18n.svelte';
 
   let error = $state('');
 
   onMount(async () => {
     const token = page.url.searchParams.get('token');
     if (!token) {
-      error = 'Der Link ist unvollständig.';
+      error = t('login.incomplete');
       return;
     }
     try {
@@ -18,17 +19,17 @@
       session.set(res.account, res.sessionToken);
       await goto('/', { replaceState: true });
     } catch (e) {
-      error = e instanceof Error ? e.message : 'Fehler';
+      error = e instanceof Error ? e.message : t('common.error');
     }
   });
 </script>
 
 <div class="card stack">
   {#if error}
-    <h1>Anmeldung fehlgeschlagen</h1>
+    <h1>{t('login.failed')}</h1>
     <p class="error">{error}</p>
-    <a class="button" href="/login">Neuen Link anfordern</a>
+    <a class="button" href="/login">{t('login.newLink')}</a>
   {:else}
-    <p class="muted">Du wirst angemeldet …</p>
+    <p class="muted">{t('login.signingIn')}</p>
   {/if}
 </div>

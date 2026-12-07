@@ -3,6 +3,7 @@
   import { api, type Category, type QuestionContent } from '$lib/api';
   import QuestionForm from '$lib/QuestionForm.svelte';
   import { session } from '$lib/session.svelte';
+  import { t } from '$lib/i18n.svelte';
 
   interface Mine { id: string; kind: string; status: 'pending' | 'accepted' | 'rejected'; text: string; reviewNote: string | null }
   interface Correction { questionId: string; categoryId: string; content: QuestionContent }
@@ -17,7 +18,6 @@
   let formKey = $state(0);
 
   const canContribute = $derived(session.role !== 'player');
-  const STATUS = { pending: 'In Prüfung', accepted: 'Angenommen', rejected: 'Abgelehnt' } as const;
 
   async function loadMine() {
     mine = (await api<{ contributions: Mine[] }>('GET', '/contributions')).contributions;
@@ -31,7 +31,7 @@
       if (stored) correction = JSON.parse(stored);
       if (canContribute) await loadMine();
     } catch (e) {
-      error = e instanceof Error ? e.message : 'Fehler';
+      error = e instanceof Error ? e.message : t('common.error');
     }
     ready = true;
   });
@@ -45,15 +45,15 @@
         await api('POST', `/questions/${correction.questionId}/corrections`, content);
         sessionStorage.removeItem('oq_correction');
         correction = null;
-        message = 'Danke! Deine Korrektur wird geprüft.';
+        message = t('contrib.thanksCorrection');
       } else {
         await api('POST', '/contributions', { categoryId, ...content });
-        message = 'Danke! Deine Frage wird geprüft.';
+        message = t('contrib.thanksQuestion');
       }
       formKey++;
       await loadMine();
     } catch (e) {
-      error = e instanceof Error ? e.message : 'Fehler';
+      error = e instanceof Error ? e.message : t('common.error');
     }
     busy = false;
   }
@@ -66,35 +66,35 @@
 </script>
 
 <div class="stack">
-  <h1>Fragen beisteuern</h1>
+  <h1>{t('contrib.title')}</h1>
   {#if !ready}
-    <p class="muted">Lade …</p>
+    <p class="muted">{t('common.loading')}</p>
   {:else if !canContribute}
     <div class="card stack">
-      <p>Fragen einreichen und korrigieren dürfen Spieler mit etwas Erfahrung. So stellen wir die Qualität sicher.</p>
+      <p>{t('contrib.requirements')}</p>
       <ul>
-        <li class:done={(session.progress?.gamesPlayed ?? 0) >= 15}>Mindestens 15 Partien gespielt ({session.progress?.gamesPlayed ?? 0}/15)</li>
-        <li class:done={(session.progress?.accountAgeDays ?? 0) >= 7}>Konto mindestens 7 Tage alt ({session.progress?.accountAgeDays ?? 0}/7)</li>
-        <li class:done={!session.account?.isGuest}>Konto per E-Mail gesichert</li>
+        <li class:done={(session.progress?.gamesPlayed ?? 0) >= 15}>{t('contrib.reqGames', { n: session.progress?.gamesPlayed ?? 0 })}</li>
+        <li class:done={(session.progress?.accountAgeDays ?? 0) >= 7}>{t('contrib.reqAge', { n: session.progress?.accountAgeDays ?? 0 })}</li>
+        <li class:done={!session.account?.isGuest}>{t('contrib.reqSecured')}</li>
       </ul>
-      {#if session.account?.isGuest}<a class="button" href="/login">Konto sichern</a>{/if}
-      <p class="muted">Bis dahin kannst du Fragen im Spiel als falsch melden.</p>
+      {#if session.account?.isGuest}<a class="button" href="/login">{t('contrib.secure')}</a>{/if}
+      <p class="muted">{t('contrib.meanwhile')}</p>
     </div>
   {:else}
     <div class="card stack">
       {#if correction}
-        <h2>Korrektur vorschlagen</h2>
-        <p class="muted">Ändere, was falsch oder missverständlich ist. Ein Reviewer prüft deinen Vorschlag.</p>
-        <button class="secondary" onclick={dropCorrection}>Stattdessen eine neue Frage einreichen</button>
+        <h2>{t('contrib.suggestCorrection')}</h2>
+        <p class="muted">{t('contrib.correctionHint')}</p>
+        <button class="secondary" onclick={dropCorrection}>{t('contrib.newInstead')}</button>
       {:else}
-        <h2>Neue Frage einreichen</h2>
+        <h2>{t('contrib.submitNew')}</h2>
       {/if}
       {#key formKey}
         <QuestionForm
           {categories}
           fixedCategory={!!correction}
           initial={correction ? { ...correction.content, categoryId: correction.categoryId } : {}}
-          submitLabel={correction ? 'Korrektur einreichen' : 'Frage einreichen'}
+          submitLabel={correction ? t('contrib.submitCorrection') : t('contrib.submitQuestion')}
           {busy}
           onsubmit={submit}
         />
@@ -105,20 +105,20 @@
 
     {#if mine.length}
       <section class="stack">
-        <h2>Meine Beiträge</h2>
+        <h2>{t('contrib.mine')}</h2>
         {#each mine as c (c.id)}
           <div class="card">
             <div class="row between">
               <strong>{c.text}</strong>
-              <span class="badge" class:turn={c.status === 'accepted'}>{STATUS[c.status]}</span>
+              <span class="badge" class:turn={c.status === 'accepted'}>{t(`contrib.status.${c.status}` as const)}</span>
             </div>
-            <div class="muted">{c.kind === 'correction' ? 'Korrektur' : 'Neue Frage'}{c.reviewNote ? ` · „${c.reviewNote}"` : ''}</div>
+            <div class="muted">{c.kind === 'correction' ? t('contrib.kind.correction') : t('contrib.kind.new')}{c.reviewNote ? ` · „${c.reviewNote}"` : ''}</div>
           </div>
         {/each}
       </section>
     {/if}
   {/if}
-  <a href="/">Zurück</a>
+  <a href="/">{t('common.back')}</a>
 </div>
 
 <style>
