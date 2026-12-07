@@ -10,6 +10,8 @@
     "apps/*"
   ],
   "scripts": {
+    "dev:api": "npm run dev -w @openquiz/api",
+    "dev:web": "npm run dev -w @openquiz/web",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc -p packages/core/tsconfig.json --noEmit && tsc -p packages/server/tsconfig.json --noEmit && tsc -p apps/api/tsconfig.json --noEmit"

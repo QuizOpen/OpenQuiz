@@ -49,6 +49,16 @@ PG_TEST_URL=postgres://openquiz:openquiz@localhost:5432/postgres npx vitest run 
 Achtung: Der Lauf mit `PG_TEST_URL` leert das Schema `public` der angegebenen Datenbank.
 Nimm dafür eine Wegwerf-Datenbank.
 
+Lokal starten (Postgres und Mailpit aus `docker-compose.dev.yml`, Einstellungen in `.env` im Projektordner):
+
+```bash
+npm run dev:api   # API auf Port 3000, startet bei Codeänderungen automatisch neu
+```
+
+```bash
+npm run dev:web   # Weboberfläche auf Port 5173 mit Hot Reload
+```
+
 ## Lizenz
 
 - Code: [AGPL-3.0-or-later](LICENSE)
