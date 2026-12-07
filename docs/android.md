@@ -1,7 +1,8 @@
 # Android-App
 
 Die App ist die gleiche Oberfläche wie die Web-App (Capacitor-Hülle), gebaut mit `VITE_TARGET=app`.
-Der Server ist in der App einstellbar (Standard: die Instanz, die beim Bauen als `VITE_API_BASE` angegeben wurde).
+Der Server ist in der App einstellbar. Standard ist `https://openquiz.majestixx.de`; eine andere Instanz gibst du beim
+Bauen als `VITE_API_BASE` an.
 
 ## Varianten
 
@@ -18,7 +19,7 @@ Voraussetzungen: JDK 21, Android SDK (API 35), Node 20.
 
 ```bash
 npm install
-VITE_API_BASE=https://quiz.example.org npm run sync -w @openquiz/android
+npm run sync -w @openquiz/android   # anderer Standardserver: VITE_API_BASE=https://… davor
 cd apps/android/android
 ./gradlew assembleFdroidDebug      # Debug-APK ohne Signatur
 ./gradlew assembleFdroidRelease    # signiert, wenn OQ_KEYSTORE gesetzt ist

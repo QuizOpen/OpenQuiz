@@ -1,6 +1,6 @@
 # Produktivbetrieb:  cp .env.example .env  (Werte anpassen)  und danach  docker compose up -d
 # Updates mit dem fertigen Image aus der CI:  scripts/deploy.sh  (siehe docs/deploy.md).
-# Ohne Registry baut  docker compose up -d --build  das Image auf dem Server selbst.
+# Eigene Änderungen ohne Registry:  docker compose up -d --build  baut das Image auf dem Server selbst.
 # Die App lauscht auf Port 3000; davor gehört ein Reverse-Proxy mit HTTPS (z. B. Caddy oder nginx).
 services:
   postgres:
@@ -18,8 +18,9 @@ services:
       retries: 5
 
   app:
-    # Fertiges Image aus der CI (OPENQUIZ_IMAGE in .env); OPENQUIZ_TAG=sha-<commit> wählt eine ältere Version.
-    image: ${OPENQUIZ_IMAGE:-openquiz}:${OPENQUIZ_TAG:-latest}
+    # Fertiges Image aus der CI. Für einen eigenen Fork OPENQUIZ_IMAGE in .env setzen;
+    # OPENQUIZ_TAG=sha-<commit> wählt eine bestimmte Version.
+    image: ${OPENQUIZ_IMAGE:-ghcr.io/majestixx/openquiz}:${OPENQUIZ_TAG:-latest}
     build: .
     restart: unless-stopped
     depends_on:

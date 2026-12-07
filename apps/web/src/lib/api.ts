@@ -9,10 +9,13 @@ const TOKEN_KEY = 'oq_token';
 
 const storage = (): Storage | null => (typeof localStorage === 'undefined' ? null : localStorage);
 
+/** Standardserver der App, wenn beim Bauen kein VITE_API_BASE angegeben ist. */
+export const DEFAULT_APP_SERVER = 'https://openquiz.majestixx.de';
+
 /** Basis-URL des Servers. Im Browser leer (gleicher Ursprung); in der App einstellbar. */
 export function serverUrl(): string {
   const stored = storage()?.getItem(SERVER_KEY);
-  const configured = stored ?? import.meta.env.VITE_API_BASE ?? '';
+  const configured = stored ?? import.meta.env.VITE_API_BASE ?? (APP_MODE ? DEFAULT_APP_SERVER : '');
   return String(configured).replace(/\/$/, '');
 }
 

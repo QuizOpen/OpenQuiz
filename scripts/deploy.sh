@@ -5,7 +5,7 @@
 #   scripts/deploy.sh                 neueste Version (Tag aus OPENQUIZ_TAG in .env, sonst latest)
 #   scripts/deploy.sh sha-1a2b3c4     bestimmte Version, z. B. zum Zurückrollen
 #
-# Voraussetzung: OPENQUIZ_IMAGE ist in .env gesetzt (siehe docs/deploy.md).
+# Das Image kommt aus OPENQUIZ_IMAGE in .env (Standard: ghcr.io/majestixx/openquiz, siehe docs/deploy.md).
 set -eu
 cd "$(dirname "$0")/.."
 

@@ -26,8 +26,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
-      - run: npx svelte-check
-        working-directory: apps/web
+      # `check` erzeugt vorher mit `svelte-kit sync` die generierte tsconfig, auf der svelte-check aufbaut.
+      - run: npm run check -w @openquiz/web
       - name: Tests (PGlite)
         run: npm test
       - name: Server-Tests gegen echtes PostgreSQL
@@ -85,7 +85,10 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+      # Das alte SDK-Paket `tools` (Standard der Action) gibt es nicht mehr.
       - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
       - run: npm ci
       - run: npm run sync -w @openquiz/android
       - name: Debug-APK der F-Droid-Variante

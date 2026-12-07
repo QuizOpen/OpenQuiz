@@ -26,7 +26,8 @@ Server das Deploy-Skript startest.
 
 Einmalig einrichten:
 
-1. In `.env` auf dem Server `OPENQUIZ_IMAGE=ghcr.io/<owner>/<repo>` setzen (alles in Kleinbuchstaben).
+1. Standard ist das Image dieses Projekts, `ghcr.io/majestixx/openquiz`. Für einen eigenen Fork in `.env`
+   `OPENQUIZ_IMAGE=ghcr.io/<owner>/<repo>` setzen (alles in Kleinbuchstaben).
 2. Ist das Repository privat, auf dem Server bei der Registry anmelden. Dafür ein Personal Access Token
    (classic) nur mit dem Recht `read:packages` anlegen:
    ```bash
@@ -34,8 +35,7 @@ Einmalig einrichten:
    ```
    Bei einem öffentlichen Repository kannst du das Paket unter „Packages“ → „Package settings“ öffentlich schalten
    und brauchst keine Anmeldung.
-3. Ab jetzt die App mit `scripts/deploy.sh` starten statt mit `docker compose up -d`: Fehlt das Image lokal, würde
-   `up` es sonst auf dem Server bauen, statt es aus der Registry zu holen.
+3. Ab jetzt die App mit `scripts/deploy.sh` starten: Es sichert vorher die Datenbank und prüft danach den Start.
 
 Neue Version einspielen (im Verzeichnis mit der `docker-compose.yml`):
 
