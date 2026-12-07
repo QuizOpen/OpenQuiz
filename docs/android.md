@@ -15,7 +15,7 @@ UnifiedPush ist serverseitig vorbereitet (`channel: "unifiedpush"`), die App nut
 
 ## Bauen
 
-Voraussetzungen: JDK 21, Android SDK (API 35), Node 20.
+Voraussetzungen: JDK 21, Android SDK (API 35), Node 24.
 
 ```bash
 npm install

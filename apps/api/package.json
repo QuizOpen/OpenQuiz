@@ -13,7 +13,7 @@
     "import-questions": "node --import tsx src/cli/import-questions.ts"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
+    "@types/node": "^24.0.0",
     "tsx": "^4.23.15"
   },
   "dependencies": {

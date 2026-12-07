@@ -31,7 +31,7 @@ Weiterführend: [Betrieb](docs/deploy.md), [Android-App und Signieren](docs/andr
 
 ## Entwicklung
 
-Voraussetzung: Node.js 20 oder neuer.
+Voraussetzung: Node.js 24 oder neuer.
 
 ```bash
 npm install
