@@ -1,7 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#4338ca"/>
-  <circle cx="256" cy="230" r="120" fill="none" stroke="#fff" stroke-width="40"/>
-  <path d="M256 350v30" stroke="#fff" stroke-width="40" stroke-linecap="round"/>
-  <circle cx="256" cy="440" r="22" fill="#fbbf24"/>
-  <text x="256" y="262" font-family="sans-serif" font-size="150" font-weight="700" fill="#fff" text-anchor="middle">?</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="OpenQuiz">
+  <rect width="512" height="512" rx="112" fill="#4338ca"/>
+<g transform="translate(-8 -14)">
+<path d="M96 174a64 64 0 0 1 64-64h112a64 64 0 0 1 64 64v62a64 64 0 0 1-64 64H190l-62 52 14-56a64 64 0 0 1-46-60z" fill="#fbbf24"/>
+<path d="M240 264a64 64 0 0 1 64-64h48a64 64 0 0 1 64 64v72a64 64 0 0 1-64 64h-14l-50 54 4-56a64 64 0 0 1-52-62z" fill="#fff"/>
+<path d="M294 268a34 34 0 1 1 54 28c-20 12-26 20-26 38" fill="none" stroke="#4338ca" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="322" cy="370" r="17" fill="#4338ca"/>
+</g>
 </svg>

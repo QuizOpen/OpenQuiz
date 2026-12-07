@@ -1,0 +1,6 @@
+<g transform="translate(-8 -14)">
+<path d="M96 174a64 64 0 0 1 64-64h112a64 64 0 0 1 64 64v62a64 64 0 0 1-64 64H190l-62 52 14-56a64 64 0 0 1-46-60z" fill="#fbbf24"/>
+<path d="M240 264a64 64 0 0 1 64-64h48a64 64 0 0 1 64 64v72a64 64 0 0 1-64 64h-14l-50 54 4-56a64 64 0 0 1-52-62z" fill="#fff"/>
+<path d="M294 268a34 34 0 1 1 54 28c-20 12-26 20-26 38" fill="none" stroke="#4338ca" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="322" cy="370" r="17" fill="#4338ca"/>
+</g>
