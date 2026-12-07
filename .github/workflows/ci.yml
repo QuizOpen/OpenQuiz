@@ -25,11 +25,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run typecheck
-      # `check` erzeugt vorher mit `svelte-kit sync` die generierte tsconfig, auf der svelte-check aufbaut.
-      - run: npm run check -w @openquiz/web
-      - name: Tests (PGlite)
-        run: npm test
+      # Derselbe Befehl wie im Pre-Commit-Hook: Typprüfung, svelte-check, Tests (PGlite).
+      - run: npm run check
       - name: Server-Tests gegen echtes PostgreSQL
         run: npx vitest run packages/server
         env:
