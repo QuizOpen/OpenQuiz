@@ -15,3 +15,7 @@ local.properties
 skills-lock.json
 build-app/
 .svelte-kit/
+
+# Playwright
+e2e/results/
+e2e/report/

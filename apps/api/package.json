@@ -10,7 +10,8 @@
     "dev": "tsx watch --env-file=../../.env src/server.ts",
     "make-admin": "node --import tsx src/cli/make-admin.ts",
     "vapid": "node --import tsx src/cli/vapid.ts",
-    "import-questions": "node --import tsx src/cli/import-questions.ts"
+    "import-questions": "node --import tsx src/cli/import-questions.ts",
+    "dev-session": "node --import tsx --env-file=../../.env src/cli/dev-session.ts"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
