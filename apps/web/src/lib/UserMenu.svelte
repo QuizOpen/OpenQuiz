@@ -80,6 +80,13 @@
             </div>
           </form>
         {:else}
+          {#if session.role === 'reviewer' || session.role === 'admin'}
+            <a role="menuitem" class="item" href="/review" onclick={close}>Review</a>
+          {/if}
+          {#if session.role === 'admin'}
+            <a role="menuitem" class="item" href="/admin" onclick={close}>Administration</a>
+          {/if}
+          {#if session.role === 'reviewer' || session.role === 'admin'}<hr />{/if}
           <button role="menuitem" class="item" onclick={startEdit}>Spitzname ändern</button>
           {#if session.account.isGuest}
             <a role="menuitem" class="item" href="/login" onclick={close}>Anmelden</a>
@@ -101,6 +108,7 @@
   .panel { position: absolute; right: 0; top: calc(100% + 0.35rem); z-index: 20; min-width: 14rem; display: grid; padding: 0.35rem; background: var(--card); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.12); }
   .item { display: block; text-align: left; background: transparent; color: var(--text); border: 0; border-radius: 8px; padding: 0.6rem 0.75rem; font-weight: 500; text-decoration: none; }
   button.item:hover, a.item:hover { background: var(--bg); }
+  hr { border: 0; border-top: 1px solid var(--border); margin: 0.25rem 0.5rem; width: auto; }
   .email { font-size: 0.85rem; overflow: hidden; text-overflow: ellipsis; }
   .edit { display: grid; gap: 0.5rem; padding: 0.5rem; }
   .edit .row { display: flex; gap: 0.5rem; }

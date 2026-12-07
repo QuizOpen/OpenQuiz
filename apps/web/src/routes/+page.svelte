@@ -180,12 +180,6 @@
 
     <RankCard />
 
-    {#if session.role === 'reviewer' || session.role === 'admin'}
-      <div class="card row wrap">
-        <a class="button secondary" href="/review">Review</a>
-        {#if session.role === 'admin'}<a class="button secondary" href="/admin">Administration</a>{/if}
-      </div>
-    {/if}
 
     <div class="card stack">
       <h2>Profil</h2>
