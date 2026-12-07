@@ -17,7 +17,7 @@
   let error = $state('');
   let formKey = $state(0);
 
-  const canContribute = $derived(session.role !== 'player');
+  const canContribute = $derived(session.can('submit_question'));
 
   async function loadMine() {
     mine = (await api('GET', '/contributions')).contributions;

@@ -10,13 +10,13 @@ Warum: Die Tests laufen gegen PGlite, das `now()` nur auf Millisekunden auflöst
 
 ## Fehlermeldungen brauchen eine englische Übersetzung
 
-Wer eine Fehlermeldung mit Code wirft (`new XyzError('code', 'Meldung')`), trägt die Übersetzung in `apps/api/src/i18n.ts` ein: feste Texte in `EN`, Texte mit eingesetzten Werten in `EN_PATTERNS`. Der Test `apps/api/test/i18n.test.ts` findet fehlende Einträge; im Review geht es darum, ob die Übersetzung inhaltlich stimmt.
+Jeder Text, den ein Spieler vom Server sieht (Fehlermeldungen, Push-Texte), steht im Katalog `packages/server/src/messages.ts`: der deutsche Text als Schlüssel, die englische Fassung als Wert, eingesetzte Werte als `{name}` (`new QuestionError('limit_reached', 'Du hast schon {limit} Beiträge …', { limit })`). Fehlerklassen nehmen nur Katalog-Schlüssel an; eine Meldung ohne Eintrag kompiliert nicht, ein neuer Fehlercode braucht seinen HTTP-Status in `ERROR_STATUS` (`packages/server/src/errors.ts`). Im Review geht es darum, ob die Übersetzung inhaltlich stimmt und ob Werte als Platzhalter statt fest im Text stehen ([ADR 0002](docs/adr/0002-meldungskatalog.md)).
 
 ## GET-Routen ändern keinen Zustand, außer das Abrufen ist selbst die Handlung
 
 Was die Oberfläche per `GET` holt, startet, verbraucht oder vergibt nichts: keinen Timer, keinen Spielzug, kein XP. Die Oberfläche fragt per Polling und beim Neuladen ab, oft ohne dass jemand hinsieht. Zustandswechsel gehören in `POST`/`PUT`/`DELETE`. Unsichtbare Nebenwirkungen wie `last_seen_at` sind erlaubt.
 
-Die eine Ausnahme ist `GET /games/:id/question`: Wer den Fragetext sieht, steht ab dann unter Zeitdruck, sonst ließe sich die Antwort nachschlagen. Deshalb startet der Abruf den Timer. Solche Routen ruft die Oberfläche nur nach einer ausdrücklichen Handlung auf (Knopf „Zug starten“), nie aus Polling oder `onMount`. Im Review heißt das: Jeder neue Aufruf dieser Route hängt an einem Klick.
+Die eine Ausnahme ist `GET /games/:id/question`: Wer den Fragetext sieht, steht ab dann unter Zeitdruck, sonst ließe sich die Antwort nachschlagen. Deshalb startet der Abruf den Timer. Solche Routen ruft die Oberfläche nur nach einer ausdrücklichen Handlung auf (Knopf „Zug starten“), nie aus Polling oder `onMount`. Auf der Spielseite wacht darüber `apps/web/src/lib/turn.ts` (getestet in `apps/web/test/turn.test.ts`). Im Review heißt das: Jeder neue Aufruf dieser Route hängt an einem Klick.
 
 Warum: Das Polling der Spielseite hat diese Route aufgerufen. Nachdem der Gegner gezogen hatte, lief die Runde im offenen Tab mit Countdown los, ohne dass der Spieler sie angenommen hatte.
 

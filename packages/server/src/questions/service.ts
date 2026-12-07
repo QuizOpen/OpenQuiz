@@ -1,15 +1,17 @@
 import {
-  DEFAULT_REPORT_CONFIG,
+  REPORT_REASONS,
+  adminStatusChange,
   canReviewSubmission,
-  protectionEnd,
+  decideContribution as decisionEffects,
+  releaseLock,
   shouldLockQuestion,
   totalReportWeight,
+  type ContributionKind,
   type Report,
   type ReportReason,
 } from '@openquiz/core';
 import type { Queryable } from '../db/types';
 import { categoryExists, insertVersion, loadVersion, mapContent, sameContent, validateContent } from './content';
-import { XP } from '@openquiz/core';
 import { awardXp } from '../progression/xp';
 import { getRoleInfo, nowOf, requirePermission } from './roles';
 import {
@@ -22,9 +24,14 @@ import {
   type QuestionInput,
   type QuestionStatus,
   type ReviewQueue,
+  QUESTION_STATUSES,
 } from './types';
 
-const REASONS: ReportReason[] = ['wrong_answer', 'outdated', 'unclear', 'offensive'];
+/** Alle Kategorien in Anzeige-Reihenfolge. */
+export async function listCategories(deps: Pick<QuestionDeps, 'db'>): Promise<{ id: string; name: string }[]> {
+  const { rows } = await deps.db.query<{ id: string; name: string }>('SELECT id, name FROM categories ORDER BY position, name');
+  return rows;
+}
 
 // ---------------------------------------------------------------------------
 // Fragen melden (alle Spieler, auch Gäste)
@@ -40,7 +47,7 @@ export async function reportQuestion(
   questionId: string,
   reason: ReportReason,
 ): Promise<{ locked: boolean }> {
-  if (!REASONS.includes(reason)) throw new QuestionError('invalid_input', 'Ungültiger Meldegrund');
+  if (!(REPORT_REASONS as readonly string[]).includes(reason)) throw new QuestionError('invalid_input', 'Ungültiger Meldegrund');
   const now = nowOf(deps);
   return deps.db.transaction(async (tx) => {
     const q = await tx.query<{ status: QuestionStatus; protected_until: Date | null; reports_reset_at: Date | null }>(
@@ -96,7 +103,7 @@ async function assertPendingLimit(deps: QuestionDeps, tx: Queryable, authorId: s
     [authorId],
   );
   if ((rows[0]?.n ?? 0) >= limit) {
-    throw new QuestionError('limit_reached', `Du hast schon ${limit} Beiträge in Prüfung. Bitte warte, bis einige bearbeitet sind.`);
+    throw new QuestionError('limit_reached', 'Du hast schon {limit} Beiträge in Prüfung. Bitte warte, bis einige bearbeitet sind.', { limit });
   }
 }
 
@@ -270,7 +277,7 @@ export async function decideContribution(
   const role = await requirePermission(deps, reviewerId, 'review_submission');
   const now = nowOf(deps);
   await deps.db.transaction(async (tx) => {
-    const res = await tx.query<Record<string, any>>(
+    const res = await tx.query<ContributionRow>(
       'SELECT id, kind, question_id, version, author_id, status FROM contributions WHERE id = $1 FOR UPDATE',
       [contributionId],
     );
@@ -284,63 +291,71 @@ export async function decideContribution(
   });
 }
 
-/** Schreibt die Entscheidung über einen Beitrag fest (Review oder direkte Admin-Aktion). */
+interface ContributionRow {
+  id: string;
+  kind: ContributionKind;
+  question_id: string;
+  version: number;
+  author_id: string;
+  status: string;
+}
+
+/**
+ * Schreibt die Entscheidung über einen Beitrag fest (Review oder direkte Admin-Aktion).
+ * Was sie bewirkt, berechnet core `decideContribution`; hier wird es nur gespeichert.
+ */
 async function applyDecision(
   tx: Queryable,
-  c: Record<string, any>,
-  reviewerId: string,
+  c: ContributionRow,
+  actorId: string,
   accepted: boolean,
   note: string | undefined,
   now: Date,
 ): Promise<void> {
-  const cleanNote = note?.trim().slice(0, 500) || null;
-  const contributionId = c.id as string;
-  // Nur Admins entscheiden über eigene Beiträge (direkte Statusänderung). Dann gibt es keinen Prüfer
-  // (Vier-Augen-Regel der Datenbank) und keine Anerkennung: weder XP noch Zähler.
-  const own = reviewerId === c.author_id;
-
+  const effects = decisionEffects({ kind: c.kind, authorId: c.author_id, actorId, accepted });
   await tx.query(
     `UPDATE contributions SET status = $2, reviewer_id = $3, review_note = $4, decided_at = $5 WHERE id = $1`,
-    [contributionId, accepted ? 'accepted' : 'rejected', own ? null : reviewerId, cleanNote, now],
+    [c.id, effects.status, effects.reviewerId, note?.trim().slice(0, 500) || null, now],
   );
-  if (!own) {
-    await tx.query(
-      `UPDATE accounts SET ${accepted ? 'accepted_contributions = accepted_contributions + 1' : 'rejected_contributions = rejected_contributions + 1'} WHERE id = $1`,
-      [c.author_id],
-    );
+  if (effects.counts) {
+    const column = effects.counts === 'accepted' ? 'accepted_contributions' : 'rejected_contributions';
+    await tx.query(`UPDATE accounts SET ${column} = ${column} + 1 WHERE id = $1`, [c.author_id]);
   }
-
-  if (accepted && !own) {
-    const amount = c.kind === 'new_question' ? XP.contributionAccepted : XP.correctionAccepted;
-    await awardXp(tx, c.author_id, amount, c.kind === 'new_question' ? 'contribution' : 'correction', now);
+  if (effects.xp) await awardXp(tx, c.author_id, effects.xp.amount, effects.xp.reason, now);
+  if (effects.questionStatus) {
+    await tx.query('UPDATE questions SET status = $2 WHERE id = $1', [c.question_id, effects.questionStatus]);
   }
-
-  if (c.kind === 'new_question') {
-    await tx.query('UPDATE questions SET status = $2 WHERE id = $1', [c.question_id, accepted ? 'approved' : 'removed']);
-  } else if (accepted) {
+  if (effects.appliesCorrection) {
     await applyVersion(tx, c.question_id, c.version, now);
     // Offene Korrekturen auf der alten Fassung sind überholt (zählen nicht gegen die Autoren).
     await tx.query(
       `UPDATE contributions SET status = 'rejected', review_note = 'Durch eine neuere Fassung ersetzt', decided_at = $3
         WHERE question_id = $1 AND status = 'pending' AND kind = 'correction' AND id <> $2`,
-      [c.question_id, contributionId, now],
+      [c.question_id, c.id, now],
     );
   }
 }
 
-/** Setzt eine Version als aktuelle Fassung; eine gesperrte Frage wird dadurch wieder freigegeben. */
-async function applyVersion(tx: Queryable, questionId: string, version: number, now: Date): Promise<void> {
-  await tx.query(
-    `UPDATE questions SET current_version = $2,
-            status = CASE WHEN status = 'locked' THEN 'approved' ELSE status END,
-            protected_until = CASE WHEN status = 'locked' THEN $3::timestamptz ELSE protected_until END,
-            reports_reset_at = CASE WHEN status = 'locked' THEN $4::timestamptz ELSE reports_reset_at END
-      WHERE id = $1`,
-    [questionId, version, new Date(protectionEnd(now.getTime(), DEFAULT_REPORT_CONFIG)), now],
-  );
+/** Hebt die Sperre einer Frage auf: Sie spielt wieder mit, ihre Meldungen sind erledigt, die Schutzfrist beginnt. */
+async function liftLock(tx: Queryable, questionId: string, now: Date): Promise<void> {
+  const release = releaseLock(now.getTime());
+  await tx.query('UPDATE questions SET status = $2, protected_until = $3, reports_reset_at = $4 WHERE id = $1', [
+    questionId,
+    release.status,
+    new Date(release.protectedUntil),
+    new Date(release.reportsResetAt),
+  ]);
 }
 
-/** Ein Reviewer hält die gemeldete Frage für in Ordnung: Sperre aufheben, 30 Tage Schutzfrist. */
+/** Setzt eine Version als aktuelle Fassung; eine gesperrte Frage wird dadurch wieder freigegeben. */
+async function applyVersion(tx: Queryable, questionId: string, version: number, now: Date): Promise<void> {
+  const { rows } = await tx.query<{ status: QuestionStatus }>(
+    'UPDATE questions SET current_version = $2 WHERE id = $1 RETURNING status',
+    [questionId, version],
+  );
+  if (rows[0]?.status === 'locked') await liftLock(tx, questionId, now);
+}
+
 /**
  * Erledigt die offenen Meldungen einer Frage: Eine gesperrte Frage geht wieder ins Spiel und ist
  * 30 Tage vor erneuter Sperre geschützt. Bei einer nicht gesperrten Frage werden die Meldungen nur
@@ -357,10 +372,7 @@ export async function releaseLockedQuestion(deps: QuestionDeps, reviewerId: stri
     const question = q.rows[0];
     if (!question) throw new QuestionError('not_found', 'Frage nicht gefunden');
     if (question.status === 'locked') {
-      await tx.query(
-        "UPDATE questions SET status = 'approved', protected_until = $2, reports_reset_at = $3 WHERE id = $1",
-        [questionId, new Date(protectionEnd(now.getTime(), DEFAULT_REPORT_CONFIG)), now],
-      );
+      await liftLock(tx, questionId, now);
       return;
     }
     const open = question.status === 'approved' ? await loadReports(tx, questionId, question.reports_reset_at) : [];
@@ -453,8 +465,6 @@ export async function adminEditQuestion(
   });
 }
 
-const ALL_STATUSES: QuestionStatus[] = ['unverified', 'pending', 'approved', 'locked', 'removed'];
-
 /**
  * Setzt den Status einer Frage direkt (nur Admins). Hängt an der Frage eine offene Einreichung, wird sie
  * mit entschieden: Freigabe nimmt sie an (mit XP für den Autor), Entfernen lehnt sie ab. „In Prüfung“
@@ -466,38 +476,35 @@ export async function adminSetQuestionStatus(
   questionId: string,
   status: QuestionStatus,
 ): Promise<void> {
-  if (!ALL_STATUSES.includes(status)) throw new QuestionError('invalid_input', 'Unbekannter Status');
+  if (!QUESTION_STATUSES.includes(status)) throw new QuestionError('invalid_input', 'Unbekannter Status');
   await requirePermission(deps, adminId, status === 'removed' ? 'delete_question' : 'manage_questions');
   const now = nowOf(deps);
   await deps.db.transaction(async (tx) => {
     const q = await tx.query<{ status: QuestionStatus }>('SELECT status FROM questions WHERE id = $1 FOR UPDATE', [questionId]);
     const current = q.rows[0];
     if (!current) throw new QuestionError('not_found', 'Frage nicht gefunden');
-    const open = await tx.query<Record<string, any>>(
+    const open = await tx.query<ContributionRow>(
       `SELECT id, kind, question_id, version, author_id, status FROM contributions
         WHERE question_id = $1 AND kind = 'new_question' AND status = 'pending' FOR UPDATE`,
       [questionId],
     );
     const submission = open.rows[0];
-    if (status === 'pending' && !submission) {
-      throw new QuestionError('invalid_state', '„In Prüfung“ ist nur für eingereichte Fragen mit offenem Beitrag möglich');
+    const change = adminStatusChange(current.status, status, Boolean(submission));
+    switch (change.kind) {
+      case 'not_allowed':
+        throw new QuestionError('invalid_state', '„In Prüfung“ ist nur für eingereichte Fragen mit offenem Beitrag möglich');
+      case 'decide_submission': {
+        const own = submission!.author_id === adminId;
+        const note = own ? (change.accepted ? 'Vom Autor (Admin) direkt aktiviert' : 'Vom Autor (Admin) zurückgezogen') : 'Vom Admin direkt entschieden';
+        await applyDecision(tx, submission!, adminId, change.accepted, note, now);
+        return;
+      }
+      case 'release_lock':
+        await liftLock(tx, questionId, now);
+        return;
+      case 'set_status':
+        await tx.query('UPDATE questions SET status = $2 WHERE id = $1', [questionId, change.status]);
     }
-    if (submission && (status === 'approved' || status === 'removed')) {
-      // Setzt auch den Status der Frage (angenommen → approved, abgelehnt → removed).
-      const own = submission.author_id === adminId;
-      const note = own ? (status === 'approved' ? 'Vom Autor (Admin) direkt aktiviert' : 'Vom Autor (Admin) zurückgezogen') : 'Vom Admin direkt entschieden';
-      await applyDecision(tx, submission, adminId, status === 'approved', note, now);
-      return;
-    }
-    if (status === 'approved' && current.status === 'locked') {
-      // Wie „Sperre aufheben“: Meldungen erledigt, Schutzfrist beginnt.
-      await tx.query(
-        "UPDATE questions SET status = 'approved', protected_until = $2, reports_reset_at = $3 WHERE id = $1",
-        [questionId, new Date(protectionEnd(now.getTime(), DEFAULT_REPORT_CONFIG)), now],
-      );
-      return;
-    }
-    await tx.query('UPDATE questions SET status = $2 WHERE id = $1', [questionId, status]);
   });
 }
 

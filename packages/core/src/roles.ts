@@ -77,6 +77,11 @@ export function can(role: Role, action: Action): boolean {
   return PERMISSIONS[role].has(action);
 }
 
+/** Alles, was die Rolle darf; die Oberfläche richtet sich danach statt nach der Rolle. */
+export function permissionsOf(role: Role): Action[] {
+  return [...PERMISSIONS[role]];
+}
+
 /** Vier-Augen-Prinzip: Beiträge dürfen nicht vom eigenen Autor freigegeben werden. */
 export function canReviewSubmission(role: Role, reviewerId: string, authorId: string): boolean {
   return can(role, 'review_submission') && reviewerId !== authorId;

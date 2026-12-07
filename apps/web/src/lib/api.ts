@@ -142,6 +142,7 @@ export async function api<M extends Method, R extends Route<M>>(
 type Me = ApiOutput<'GET', '/me'>;
 export type Account = Me['account'];
 export type Role = Me['role'];
+export type Action = Me['permissions'][number];
 export type RoleProgress = NonNullable<Me['progress']>;
 export type GameDetail = ApiOutput<'GET', '/games/:id'>;
 export type GameSummary = ApiOutput<'GET', '/games'>['games'][number];

@@ -1,13 +1,12 @@
 import type { Queryable } from '../db/types';
+import { DomainError } from '../errors';
+import type { Message, MessageParams } from '../messages';
 import { validateEndpointUrl, type SafeNetOptions } from './net';
 import type { PushChannel, Subscription } from './types';
 
-export class PushError extends Error {
-  constructor(
-    public readonly code: 'invalid_input' | 'limit_reached',
-    message: string,
-  ) {
-    super(message);
+export class PushError extends DomainError<'invalid_input' | 'limit_reached'> {
+  constructor(code: 'invalid_input' | 'limit_reached', message: Message, params?: MessageParams) {
+    super(code, message, params);
     this.name = 'PushError';
   }
 }
@@ -35,8 +34,9 @@ export async function addSubscription(
   } else {
     try {
       validateEndpointUrl(input.endpoint, input.channel === 'unifiedpush' ? net : {});
-    } catch (err) {
-      throw new PushError('invalid_input', err instanceof Error ? err.message : 'Ungültige Adresse');
+    } catch {
+      // Die Einzelheiten (https, private Adresse …) betreffen den Push-Dienst, nicht den Spieler.
+      throw new PushError('invalid_input', 'Diese Adresse ist für Benachrichtigungen nicht erlaubt');
     }
   }
   if (input.channel === 'webpush' && (!input.keys?.p256dh || !input.keys?.auth)) {
@@ -48,7 +48,7 @@ export async function addSubscription(
     [accountId, input.channel, input.endpoint],
   );
   if ((count.rows[0]?.n ?? 0) >= MAX_PER_ACCOUNT) {
-    throw new PushError('limit_reached', `Höchstens ${MAX_PER_ACCOUNT} Geräte pro Konto`);
+    throw new PushError('limit_reached', 'Höchstens {limit} Geräte pro Konto', { limit: MAX_PER_ACCOUNT });
   }
   // Ein Gerät kann nur zu einem Konto gehören: bei neuem Login wechselt die Zuordnung.
   await db.query(

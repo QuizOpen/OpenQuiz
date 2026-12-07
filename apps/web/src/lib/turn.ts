@@ -1,0 +1,191 @@
+/**
+ * Ablauf eines Zugs auf der Spielseite: Kategorie wählen, Zug starten, Kategorie einblenden,
+ * Frage holen, Countdown, Antwort, Rückmeldung, nächste Frage.
+ *
+ * Die eine Regel, die hier wacht: Die Frage (und damit die Uhr auf dem Server) wird nur nach einer
+ * Handlung des Spielers geholt, nie durch Nachladen, Polling oder Sichtbarkeitswechsel.
+ * Netz und Zeit kommen von außen, damit der Ablauf ohne Browser testbar ist.
+ */
+import type { AnswerOutcome, GameDetail, Question } from './api';
+
+export interface Feedback {
+  /** Angezeigte Position der eigenen Wahl; `null` ohne Antwort. */
+  choice: number | null;
+  correct: boolean;
+  correctIndex: number;
+  timedOut: boolean;
+}
+
+/** Was die Seite über den Zug anzeigt. Die Seite übergibt ein `$state`-Objekt, damit Änderungen reaktiv sind. */
+export interface TurnView {
+  detail: GameDetail | null;
+  question: Question | null;
+  feedback: Feedback | null;
+  /** Kategorie, die vor der ersten Frage einer Runde eingeblendet wird. */
+  intro: string | null;
+  timeLeft: number;
+  /** Der Spieler hat seinen Zug selbst gestartet (oder ist in dieser Sitzung mitten im Zug). */
+  started: boolean;
+  busy: boolean;
+  error: string;
+}
+
+export interface TurnApi {
+  load(): Promise<GameDetail>;
+  /** Liefert die offene Frage und startet damit die Uhr auf dem Server. */
+  startQuestion(): Promise<Question>;
+  answer(choice: number | null): Promise<AnswerOutcome>;
+  chooseCategory(categoryId: string): Promise<GameDetail>;
+}
+
+export interface TurnClock {
+  now(): number;
+  sleep(ms: number): Promise<void>;
+  /** Ruft `fn` regelmäßig auf; die Rückgabe beendet das. */
+  every(ms: number, fn: () => void): () => void;
+}
+
+export const TURN_TIMING = { introMs: 1900, introReducedMs: 600, feedbackMs: 1500, tickMs: 100 } as const;
+
+export function emptyTurnView(): TurnView {
+  return { detail: null, question: null, feedback: null, intro: null, timeLeft: 0, started: false, busy: false, error: '' };
+}
+
+export const browserClock: TurnClock = {
+  now: () => Date.now(),
+  sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+  every: (ms, fn) => {
+    const handle = setInterval(fn, ms);
+    return () => clearInterval(handle);
+  },
+};
+
+export interface TurnOptions {
+  errorText: (e: unknown) => string;
+  reducedMotion?: () => boolean;
+}
+
+export interface Turn {
+  /** Lädt die Partie neu (Polling, Sichtbarkeit). Startet nie eine Frage, die der Spieler nicht begonnen hat. */
+  load(): Promise<void>;
+  /** Der Spieler beginnt seinen Antwort-Zug. */
+  start(): Promise<void>;
+  chooseCategory(categoryId: string): Promise<void>;
+  /** Antwort auf die angezeigte Frage; `null`, wenn die Zeit abgelaufen ist. */
+  answer(choice: number | null): Promise<void>;
+  /** Übernimmt eine Partie aus einer anderen Aktion (z. B. Aufgabe). */
+  show(detail: GameDetail): void;
+  dispose(): void;
+}
+
+export function createTurn(view: TurnView, api: TurnApi, clock: TurnClock, opts: TurnOptions): Turn {
+  let stopCountdown: (() => void) | null = null;
+
+  const fail = (e: unknown) => (view.error = opts.errorText(e));
+
+  const stop = () => {
+    stopCountdown?.();
+    stopCountdown = null;
+  };
+
+  const myAnswerTurn = (): { roundIndex: number } | null => {
+    const d = view.detail;
+    const turn = d?.view?.turn;
+    if (d?.status !== 'active' || !turn || turn.slot !== d.view!.mySlot || turn.action !== 'answer') return null;
+    return turn;
+  };
+
+  function countdown(seconds: number) {
+    stop();
+    const deadline = clock.now() + seconds * 1000;
+    view.timeLeft = seconds;
+    stopCountdown = clock.every(TURN_TIMING.tickMs, () => {
+      view.timeLeft = Math.max(0, (deadline - clock.now()) / 1000);
+      if (view.timeLeft <= 0) {
+        stop();
+        void answer(null);
+      }
+    });
+  }
+
+  /** Holt die Frage, wenn der Spieler gerade eine beantworten muss und seinen Zug begonnen hat. */
+  async function sync() {
+    const turn = myAnswerTurn();
+    if (!turn) {
+      view.started = false;
+      view.question = null;
+      stop();
+      return;
+    }
+    if (!view.started || view.question || view.feedback || view.intro) return;
+    try {
+      const round = view.detail!.view!.rounds[turn.roundIndex];
+      // Vor der ersten Frage der Runde die Kategorie ankündigen; die Uhr startet erst danach.
+      if (round && round.myAnswers.length === 0 && round.categoryId) {
+        view.intro = round.categoryId;
+        await clock.sleep(opts.reducedMotion?.() ? TURN_TIMING.introReducedMs : TURN_TIMING.introMs);
+        view.intro = null;
+      }
+      view.question = await api.startQuestion();
+      countdown(view.question.secondsLeft);
+    } catch (e) {
+      fail(e);
+    }
+  }
+
+  async function load() {
+    try {
+      view.detail = await api.load();
+      view.error = '';
+      await sync();
+    } catch (e) {
+      fail(e);
+    }
+  }
+
+  async function answer(choice: number | null) {
+    if (!view.question || view.busy || view.feedback) return;
+    view.busy = true;
+    stop();
+    try {
+      const out = await api.answer(choice);
+      view.feedback = { choice, correct: out.correct, correctIndex: out.correctIndex, timedOut: out.timedOut };
+      view.detail = out.game;
+    } catch (e) {
+      fail(e);
+      view.busy = false;
+      await load();
+      return;
+    }
+    await clock.sleep(TURN_TIMING.feedbackMs);
+    view.feedback = null;
+    view.question = null;
+    view.busy = false;
+    await sync();
+  }
+
+  return {
+    load,
+    answer,
+    async start() {
+      view.started = true;
+      await sync();
+    },
+    async chooseCategory(categoryId) {
+      view.busy = true;
+      try {
+        view.detail = await api.chooseCategory(categoryId);
+        view.started = true;
+        await sync();
+      } catch (e) {
+        fail(e);
+      }
+      view.busy = false;
+    },
+    show(detail) {
+      view.detail = detail;
+      void sync();
+    },
+    dispose: stop,
+  };
+}

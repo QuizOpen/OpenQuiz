@@ -7,6 +7,7 @@ import {
   authConfig,
   cleanupInactiveGuests,
   createPgDb,
+  createServices,
   createFcmSender,
   createNotifier,
   createSmtpMailer,
@@ -42,7 +43,6 @@ async function main() {
 
   const baseUrl = required('PUBLIC_BASE_URL');
   const mailer: Mailer = createSmtpMailer(smtpConfigFromEnv(process.env));
-  const auth = { db, mailer, config: authConfig({ baseUrl, secret: required('AUTH_SECRET') }) };
 
   // Benachrichtigungen: Postfach immer, Push-Kanäle nur wenn konfiguriert.
   const allowPrivate = process.env.PUSH_ALLOW_PRIVATE_ENDPOINTS === 'true';
@@ -57,8 +57,14 @@ async function main() {
     },
     onError: (err) => console.error('Push fehlgeschlagen:', err),
   });
-  const games = { db, notifier };
-  const questions = { db };
+  const services = createServices({
+    db,
+    mailer,
+    auth: authConfig({ baseUrl, secret: required('AUTH_SECRET') }),
+    timeZone: process.env.TIME_ZONE || undefined,
+    notifier,
+  });
+  const { games, auth } = services;
 
   const corsOrigins = [
     new URL(baseUrl).origin,
@@ -70,9 +76,7 @@ async function main() {
   ];
 
   const app = createApp({
-    auth,
-    games,
-    questions,
+    services,
     corsOrigins,
     trustProxy: process.env.TRUST_PROXY === 'true',
     cookieSecure: baseUrl.startsWith('https://'),

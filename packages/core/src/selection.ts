@@ -5,6 +5,11 @@ export interface PoolQuestion {
   id: string;
   categoryId: string;
   correctIndex: number;
+  /**
+   * Fassung der Frage, die in der Partie gilt. Text, Antworten und `correctIndex` stammen aus ihr,
+   * auch wenn während der Partie eine Korrektur angenommen wird. Fehlt in Partien von vor der Umstellung.
+   */
+  version?: number;
 }
 
 /**

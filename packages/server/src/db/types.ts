@@ -14,3 +14,13 @@ export interface Db extends Queryable {
   transaction<T>(fn: (tx: Queryable) => Promise<T>): Promise<T>;
   close(): Promise<void>;
 }
+
+/**
+ * Wie ein Modul seine Zeilen von einem Konto auf ein anderes überträgt (Gast in bestehendes Konto).
+ * `columns` nennt jede Spalte `tabelle.spalte`, die auf `accounts` verweist und dem Modul gehört;
+ * ein Test prüft, dass jeder Fremdschlüssel auf `accounts` genau einem Modul gehört.
+ */
+export interface AccountTransfer {
+  columns: readonly string[];
+  transfer(tx: Queryable, fromId: string, toId: string): Promise<void>;
+}

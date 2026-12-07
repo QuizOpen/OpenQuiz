@@ -4,6 +4,7 @@ import { createPgDb } from '../src/db/pg';
 import { createPgliteDb } from '../src/db/pglite';
 import type { Db } from '../src/db/types';
 import { migrate } from '../src/db/migrate';
+import { createServices, type Services } from '../src/services';
 import { seededRng } from '@openquiz/core';
 
 export const MIGRATIONS_DIR = fileURLToPath(new URL('../../db/migrations', import.meta.url));
@@ -11,6 +12,8 @@ export const MIGRATIONS_DIR = fileURLToPath(new URL('../../db/migrations', impor
 export const T0 = new Date('2026-01-01T12:00:00Z');
 
 export interface TestEnv {
+  /** Alle Module mit Testuhr und festem Zufall, wie im Server über `createServices` verdrahtet. */
+  services: Services;
   deps: AuthDeps;
   mailer: ReturnType<typeof createMemoryMailer>;
   clock: { now: Date; advance(ms: number): void };
@@ -49,14 +52,14 @@ export async function createTestEnv(): Promise<TestEnv> {
       this.now = new Date(this.now.getTime() + ms);
     },
   };
-  const deps: AuthDeps = {
+  const services = createServices({
     db,
     mailer,
-    config: authConfig({ baseUrl: 'https://quiz.example', secret: 'test-secret-0123456789' }),
+    auth: authConfig({ baseUrl: 'https://quiz.example', secret: 'test-secret-0123456789' }),
     now: () => clock.now,
     rng: seededRng(1),
-  };
-  return { deps, mailer, clock };
+  });
+  return { services, deps: services.auth, mailer, clock };
 }
 
 /** Liest Link-Token und Code aus der letzten E-Mail. */
@@ -137,7 +140,7 @@ export async function makeUser(db: Queryable, role: TestRole = 'player', nicknam
 // ---------------------------------------------------------------------------
 
 import { currentActor, type GameState } from '@openquiz/core';
-import { chooseCategory, createFriendGame, getCurrentQuestion, joinFriendGame, submitAnswer, type GameDeps, answerDisplayOrder } from '../src/games';
+import { chooseCategory, createFriendGame, startQuestion, joinFriendGame, submitAnswer, type GameDeps, answerDisplayOrder } from '../src/games';
 
 /** Spielt eine Partie bis zum Ende; `correct[slot]` entscheidet, ob dieser Spieler richtig antwortet. */
 export async function playOut(deps: GameDeps, gameId: string, ids: [string, string], correct: [boolean, boolean]): Promise<void> {
@@ -150,7 +153,7 @@ export async function playOut(deps: GameDeps, gameId: string, ids: [string, stri
     if (actor.action === 'choose_category') {
       await chooseCategory(deps, gameId, account, state.rounds[actor.roundIndex]!.categoryChoices[0]!);
     } else {
-      await getCurrentQuestion(deps, gameId, account);
+      await startQuestion(deps, gameId, account);
       const q = state.rounds[actor.roundIndex]!.questions[actor.questionIndex]!;
       const original = correct[actor.slot] ? q.correctIndex : (q.correctIndex + 1) % 4;
       await submitAnswer(deps, gameId, account, shownIndex(gameId, actor.slot, actor.roundIndex, actor.questionIndex, original));

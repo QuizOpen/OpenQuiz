@@ -1,6 +1,7 @@
 import { DEFAULT_REPORT_CONFIG, type ReportConfig } from './config';
 
-export type ReportReason = 'wrong_answer' | 'outdated' | 'unclear' | 'offensive';
+export const REPORT_REASONS = ['wrong_answer', 'outdated', 'unclear', 'offensive'] as const;
+export type ReportReason = (typeof REPORT_REASONS)[number];
 
 export interface Report {
   reporterId: string;

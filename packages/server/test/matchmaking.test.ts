@@ -4,7 +4,7 @@ import {
   chooseCategory,
   eloWindow,
   findRandomOpponent,
-  getCurrentQuestion,
+  startQuestion,
   getGame,
   leaveQueue,
   pollMatch,
@@ -42,7 +42,7 @@ async function playOut(gameId: string, ids: [string, string], correct: [boolean,
     if (actor.action === 'choose_category') {
       await chooseCategory(deps, gameId, account, state.rounds[actor.roundIndex]!.categoryChoices[0]!);
     } else {
-      await getCurrentQuestion(deps, gameId, account);
+      await startQuestion(deps, gameId, account);
       const q = state.rounds[actor.roundIndex]!.questions[actor.questionIndex]!;
       await submitAnswer(deps, gameId, account, shownIndex(gameId, actor.slot, actor.roundIndex, actor.questionIndex, correct[actor.slot] ? q.correctIndex : (q.correctIndex + 1) % 4));
     }

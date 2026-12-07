@@ -2,18 +2,39 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { onMount } from 'svelte';
-  import { api, serverUrl, type AnswerOutcome, type ApiOutput, type GameDetail, type Question } from '$lib/api';
+  import { api, serverUrl, type ApiOutput } from '$lib/api';
   import { session } from '$lib/session.svelte';
   import { REPORT_REASON_KEYS, categoryName, reportReason as reasonLabel, t } from '$lib/i18n.svelte';
+  import { browserClock, createTurn, emptyTurnView } from '$lib/turn';
 
   const id = $derived(page.params.id ?? '');
 
-  let detail = $state<GameDetail | null>(null);
-  let question = $state<Question | null>(null);
-  let feedback = $state<{ choice: number | null; correct: boolean; correctIndex: number; timedOut: boolean } | null>(null);
-  let timeLeft = $state(0);
-  let error = $state('');
-  let busy = $state(false);
+  /** Zug-Ablauf (Frage holen, Countdown, Antwort): siehe $lib/turn.ts. */
+  const ui = $state(emptyTurnView());
+  const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+  const fail = (e: unknown) => (ui.error = e instanceof Error ? e.message : t('common.error'));
+  const turnFlow = createTurn(
+    ui,
+    {
+      load: () => api('GET', '/games/:id', { params: { id } }),
+      startQuestion: () => api('GET', '/games/:id/question', { params: { id } }),
+      answer: (choice) => api('POST', '/games/:id/answer', { params: { id }, body: { choice } }),
+      chooseCategory: (categoryId) => api('POST', '/games/:id/category', { params: { id }, body: { categoryId } }),
+    },
+    browserClock,
+    { errorText: (e) => (e instanceof Error ? e.message : t('common.error')), reducedMotion },
+  );
+  const load = turnFlow.load;
+  const detail = $derived(ui.detail);
+  const question = $derived(ui.question);
+  const feedback = $derived(ui.feedback);
+  const intro = $derived(ui.intro);
+  const timeLeft = $derived(ui.timeLeft);
+  const busy = $derived(ui.busy);
+  const error = $derived(ui.error);
+
+  let pollTimer: ReturnType<typeof setInterval> | undefined;
+
   let copied = $state(false);
 
   /** Fragen abgeschlossener Runden, ohne Zeitdruck meldbar/korrigierbar. */
@@ -22,18 +43,6 @@
   let openRound = $state<number | null>(null);
   let reportReason = $state<Record<string, string>>({});
   let reportState = $state<Record<string, 'sent' | 'locked'>>({});
-
-  /**
-   * Erst wenn der Spieler seinen Zug selbst startet (oder in dieser Sitzung schon mitten im Zug ist),
-   * wird eine Frage geladen. Sonst würde z. B. das Nachladen im Hintergrund den Zeitgeber starten.
-   */
-  let turnStarted = $state(false);
-
-  /** Kurze Einblendung der Kategorie vor der ersten Frage einer Runde. */
-  let intro = $state<string | null>(null);
-
-  let countdown: ReturnType<typeof setInterval> | undefined;
-  let pollTimer: ReturnType<typeof setInterval> | undefined;
 
   const view = $derived(detail?.view ?? null);
   const mySlot = $derived(view?.mySlot ?? 0);
@@ -44,106 +53,10 @@
     detail?.inviteCode ? `${serverUrl() || location.origin}/join/${detail.inviteCode}` : '',
   );
 
-  const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-
-  const fail = (e: unknown) => (error = e instanceof Error ? e.message : t('common.error'));
-
-  async function load() {
-    try {
-      detail = await api('GET', '/games/:id', { params: { id } });
-      error = '';
-      await syncQuestion();
-    } catch (e) {
-      fail(e);
-    }
-  }
-
-  /** Lädt die Frage, wenn der Spieler gerade eine beantworten muss. */
-  async function syncQuestion() {
-    const t = detail?.view?.turn;
-    const mine = detail?.status === 'active' && t && t.slot === detail.view!.mySlot && t.action === 'answer';
-    if (!mine) {
-      turnStarted = false;
-      question = null;
-      stopCountdown();
-      return;
-    }
-    if (!turnStarted || question || feedback || intro) return;
-    try {
-      const round = detail!.view!.rounds[t.roundIndex];
-      // Vor der ersten Frage der Runde: Kategorie ankündigen. Der Zeitgeber startet erst danach auf dem Server.
-      if (round && round.myAnswers.length === 0 && round.categoryId) {
-        intro = round.categoryId;
-        await new Promise((r) => setTimeout(r, reducedMotion() ? 600 : 1900));
-        intro = null;
-      }
-      question = await api('GET', '/games/:id/question', { params: { id } });
-      startCountdown(question.secondsLeft);
-    } catch (e) {
-      fail(e);
-    }
-  }
-
-  function startCountdown(seconds: number) {
-    stopCountdown();
-    const deadline = Date.now() + seconds * 1000;
-    timeLeft = seconds;
-    countdown = setInterval(() => {
-      timeLeft = Math.max(0, (deadline - Date.now()) / 1000);
-      if (timeLeft <= 0) {
-        stopCountdown();
-        void answer(null);
-      }
-    }, 100);
-  }
-
-  function stopCountdown() {
-    clearInterval(countdown);
-    countdown = undefined;
-  }
-
-  async function answer(choice: number | null) {
-    if (!question || busy || feedback) return;
-    busy = true;
-    stopCountdown();
-    try {
-      const out = await api('POST', '/games/:id/answer', { params: { id }, body: { choice } });
-      feedback = { choice, correct: out.correct, correctIndex: out.correctIndex, timedOut: out.timedOut };
-      detail = out.game;
-      setTimeout(async () => {
-        feedback = null;
-        question = null;
-        busy = false;
-        await syncQuestion();
-      }, 1500);
-    } catch (e) {
-      fail(e);
-      busy = false;
-      await load();
-    }
-  }
-
-  async function startTurn() {
-    turnStarted = true;
-    await syncQuestion();
-  }
-
-  async function chooseCategory(categoryId: string) {
-    busy = true;
-    try {
-      detail = await api('POST', '/games/:id/category', { params: { id }, body: { categoryId } });
-      turnStarted = true;
-      await syncQuestion();
-    } catch (e) {
-      fail(e);
-    }
-    busy = false;
-  }
-
   async function forfeit() {
     if (!confirm(t('game.confirmForfeit'))) return;
     try {
-      detail = await api('POST', '/games/:id/forfeit', { params: { id } });
+      turnFlow.show(await api('POST', '/games/:id/forfeit', { params: { id } }));
     } catch (e) {
       fail(e);
     }
@@ -236,7 +149,7 @@
     const onVisible = () => document.visibilityState === 'visible' && load();
     document.addEventListener('visibilitychange', onVisible);
     return () => {
-      stopCountdown();
+      turnFlow.dispose();
       clearInterval(pollTimer);
       document.removeEventListener('visibilitychange', onVisible);
     };
@@ -244,7 +157,7 @@
 
   // Im Tab-Titel anzeigen, dass man dran ist (hilft, wenn das Fenster im Hintergrund liegt).
   $effect(() => {
-    const waiting = myTurn && detail?.status === 'active' && !turnStarted && !question;
+    const waiting = myTurn && detail?.status === 'active' && !ui.started && !ui.question;
     document.title = waiting ? t('game.yourTurnTitle') : 'OpenQuiz';
   });
 
@@ -312,7 +225,7 @@
       <div class="card stack">
         <h2>{t('game.chooseCategory', { n: turn.roundIndex + 1 })}</h2>
         {#each view.rounds[turn.roundIndex]?.categoryChoices ?? [] as cid (cid)}
-          <button class="secondary cat" disabled={busy} onclick={() => chooseCategory(cid)}>{catName(cid)}</button>
+          <button class="secondary cat" disabled={busy} onclick={() => turnFlow.chooseCategory(cid)}>{catName(cid)}</button>
         {/each}
       </div>
     {:else if myTurn && question}
@@ -332,7 +245,7 @@
               class:ok={feedback && i === feedback.correctIndex}
               class:bad={feedback && i === feedback.choice && !feedback.correct}
               disabled={busy || !!feedback}
-              onclick={() => answer(i)}>{text}</button>
+              onclick={() => turnFlow.answer(i)}>{text}</button>
           {/each}
           {#if feedback}
             <p class={feedback.correct ? 'pill-ok' : 'pill-bad'}>
@@ -347,7 +260,7 @@
         <div class="intro-label">{t('game.round', { n: (turn?.roundIndex ?? 0) + 1 })}</div>
         <div class="intro-name">{catName(intro)}</div>
       </div>
-    {:else if myTurn && turn?.action === 'answer' && !turnStarted}
+    {:else if myTurn && turn?.action === 'answer' && !ui.started}
       <div class="card stack ready">
         <h2>{t('game.yourTurnAgain')}</h2>
         <p class="muted">
@@ -358,7 +271,7 @@
           {/if}
           {t('game.timeInfo')}
         </p>
-        <button onclick={startTurn}>{t('game.startTurn')}</button>
+        <button onclick={turnFlow.start}>{t('game.startTurn')}</button>
       </div>
     {:else if myTurn}
       <p class="muted">{t('game.loadingQuestion')}</p>
@@ -406,7 +319,7 @@
                           {#each REPORT_REASON_KEYS as k (k)}<option value={k} selected={k === 'wrong_answer'}>{reasonLabel(k)}</option>{/each}
                         </select>
                         <button class="mini" onclick={() => report(q)}>{t('game.report')}</button>
-                        {#if session.role !== 'player'}<button class="mini" onclick={() => suggestCorrection(q)}>{t('game.correct.suggest')}</button>{/if}
+                        {#if session.can('propose_correction')}<button class="mini" onclick={() => suggestCorrection(q)}>{t('game.correct.suggest')}</button>{/if}
                       </div>
                     {/if}
                   </div>

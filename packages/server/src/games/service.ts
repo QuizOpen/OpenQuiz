@@ -3,26 +3,31 @@ import {
   answerOrder,
   GAME_CONFIG,
   GameRuleError,
-  answerQuestion,
+  answerQuestion as coreAnswerQuestion,
   applyExpiry,
+  checkCategoryChoice,
   checkInactivity,
   chooseCategory as coreChooseCategory,
-  countsForElo,
   createGame,
   currentActor,
+  dayKey,
   forfeit as coreForfeit,
   markReminderSent,
+  openQuestion,
+  other,
   pickCategoryChoices,
   pickQuestions,
-  scoreForSlot0,
+  questionTimeLeft,
+  settleGame,
+  startQuestion as coreStartQuestion,
   toPlayerView,
-  updateElo,
   type GameState,
+  type PlayerStanding,
   type PoolQuestion,
   type Slot,
 } from '@openquiz/core';
 import type { Queryable } from '../db/types';
-import { settleGameProgress } from '../progression/xp';
+import { awardXp } from '../progression/xp';
 import {
   DEFAULT_GAMES_CONFIG,
   GAME_LANGUAGES,
@@ -53,8 +58,6 @@ export interface GameRow {
   player1_id: string | null;
   invite_code: string | null;
   state: GameState | null;
-  turn_key: string | null;
-  turn_started_at: Date | null;
   language: string;
   elo_before: number[] | null;
   elo_after: number[] | null;
@@ -62,8 +65,8 @@ export interface GameRow {
   created_at: Date;
 }
 
-const GAME_COLUMNS = `id, mode, status, player0_id, player1_id, invite_code, state, turn_key,
-  turn_started_at, language, elo_before, elo_after, last_activity_at, created_at`;
+const GAME_COLUMNS = `id, mode, status, player0_id, player1_id, invite_code, state,
+  language, elo_before, elo_after, last_activity_at, created_at`;
 
 export async function loadGame(tx: Queryable, id: string, lock = false): Promise<GameRow> {
   const { rows } = await tx.query<GameRow>(
@@ -87,12 +90,11 @@ function requireState(game: GameRow): GameState {
   return game.state;
 }
 
-async function saveState(tx: Queryable, game: GameRow, state: GameState, now: Date, extra: { turnKey?: string | null } = {}) {
+/** Speichert den Spielzustand; Status und letzte Aktivität der Zeile folgen ihm. */
+async function saveState(tx: Queryable, gameId: string, state: GameState) {
   await tx.query(
-    `UPDATE games SET state = $2::jsonb, status = $3, last_activity_at = $4, turn_key = $5,
-            turn_started_at = CASE WHEN $5::text IS NULL THEN NULL ELSE turn_started_at END
-      WHERE id = $1`,
-    [game.id, JSON.stringify(state), state.status, now, extra.turnKey ?? null],
+    `UPDATE games SET state = $2::jsonb, status = $3, last_activity_at = $4 WHERE id = $1`,
+    [gameId, JSON.stringify(state), state.status, new Date(state.lastActivityAt)],
   );
 }
 
@@ -122,8 +124,9 @@ export async function assertBelowGameLimit(deps: GameDeps, tx: Queryable, accoun
     throw new GameError(
       'limit_reached',
       rows[0].is_guest
-        ? `Als Gast kannst du höchstens ${limit} Partien gleichzeitig spielen. Sichere dein Konto per E-Mail für mehr.`
-        : `Du kannst höchstens ${limit} Partien gleichzeitig spielen.`,
+        ? 'Als Gast kannst du höchstens {limit} Partien gleichzeitig spielen. Sichere dein Konto per E-Mail für mehr.'
+        : 'Du kannst höchstens {limit} Partien gleichzeitig spielen.',
+      { limit },
     );
   }
 }
@@ -134,6 +137,19 @@ export async function isBlocked(tx: Queryable, a: string, b: string): Promise<bo
     [a, b],
   );
   return rowCount > 0;
+}
+
+/** Ein Spieler blockiert einen anderen: Beide bekommen sich nicht mehr als Gegner. */
+export async function blockAccount(deps: GameDeps, blockerId: string, targetId: string): Promise<void> {
+  if (blockerId === targetId) throw new GameError('rule_violation', 'Du kannst dich nicht selbst blockieren');
+  await deps.db.query(
+    'INSERT INTO blocks (blocker_id, blocked_id, created_at) SELECT $1, id, $3 FROM accounts WHERE id = $2 ON CONFLICT DO NOTHING',
+    [blockerId, targetId, nowOf(deps)],
+  );
+}
+
+export async function unblockAccount(deps: GameDeps, blockerId: string, targetId: string): Promise<void> {
+  await deps.db.query('DELETE FROM blocks WHERE blocker_id = $1 AND blocked_id = $2', [blockerId, targetId]);
 }
 
 /** Legt eine wartende Partie mit Einladungscode an. */
@@ -224,7 +240,7 @@ export async function startGame(
   });
   await tx.query(
     `UPDATE games SET status = 'active', player0_id = $2, player1_id = $3, state = $4::jsonb,
-            invite_code = NULL, last_activity_at = $5, turn_key = NULL, turn_started_at = NULL
+            invite_code = NULL, last_activity_at = $5
       WHERE id = $1`,
     [game.id, player0, player1, JSON.stringify(state), now],
   );
@@ -330,34 +346,102 @@ export async function listGames(deps: GameDeps, accountId: string): Promise<Game
 
 // ---------------------------------------------------------------------------
 // Spielzüge
+//
+// Jeder Zug läuft durch `move`: Partie sperren und laden, Spieler zuordnen, den Zug mit den Regeln
+// aus @openquiz/core ausführen, speichern, bei Spielende abrechnen, danach benachrichtigen.
+// Die Regeln selbst (wer am Zug ist, was erlaubt ist, wie lange eine Frage läuft) stehen nur in core.
 // ---------------------------------------------------------------------------
 
+type Notification = { accountId: string | null; kind: NotificationKind };
+
+interface MoveContext {
+  tx: Queryable;
+  game: GameRow;
+  slot: Slot;
+  state: GameState;
+  now: Date;
+}
+
+const playerId = (game: GameRow, slot: Slot): string | null => (slot === 0 ? game.player0_id : game.player1_id);
+
+async function sendAll(deps: GameDeps, gameId: string, notifications: Notification[]): Promise<void> {
+  for (const n of notifications) await notify(deps, n.accountId, gameId, n.kind);
+}
+
+/**
+ * Schreibt einen Zug fest: speichert den neuen Zustand, rechnet ein Partie-Ende ab und sagt,
+ * wen das betrifft. `mover` ist der Spieler, dessen Zug (oder Verfall) das war.
+ */
+async function commit(
+  deps: GameDeps,
+  tx: Queryable,
+  game: GameRow,
+  mover: Slot,
+  before: GameState,
+  after: GameState,
+  now: Date,
+): Promise<Notification[]> {
+  if (after === before) return [];
+  await saveState(tx, game.id, after);
+  const opponent = playerId(game, other(mover));
+  if (before.status === 'active' && after.status !== 'active') {
+    await finishGame(deps, tx, game, after, now);
+    return [{ accountId: opponent, kind: 'game_finished' }];
+  }
+  const next = currentActor(after);
+  return next && next.slot !== mover ? [{ accountId: opponent, kind: 'your_turn' }] : [];
+}
+
+/** Führt einen Zug des Spielers aus. Regelverstöße aus core kommen als `GameError` heraus. */
+async function move<T>(
+  deps: GameDeps,
+  gameId: string,
+  accountId: string,
+  play: (ctx: MoveContext) => Promise<{ state: GameState; value: T }>,
+): Promise<T> {
+  const now = nowOf(deps);
+  const { value, notifications } = await deps.db.transaction(async (tx) => {
+    const game = await loadGame(tx, gameId, true);
+    const slot = slotFor(game, accountId);
+    const state = requireState(game);
+    let played: { state: GameState; value: T };
+    try {
+      played = await play({ tx, game, slot, state, now });
+    } catch (err) {
+      throw err instanceof GameRuleError ? new GameError(err.kind, err.rule) : err;
+    }
+    return { value: played.value, notifications: await commit(deps, tx, game, slot, state, played.state, now) };
+  });
+  await sendAll(deps, gameId, notifications);
+  return value;
+}
+
 async function loadPoolForCategory(tx: Queryable, language: string, categoryId: string): Promise<PoolQuestion[]> {
-  const { rows } = await tx.query<{ id: string; category_id: string; correct_index: number }>(
-    `SELECT q.id, q.category_id, v.correct_index
+  const { rows } = await tx.query<{ id: string; category_id: string; correct_index: number; version: number }>(
+    `SELECT q.id, q.category_id, v.correct_index, v.version
        FROM questions q JOIN question_versions v ON v.question_id = q.id AND v.version = q.current_version
       WHERE q.status = 'approved' AND q.language = $1 AND q.category_id = $2`,
     [language, categoryId],
   );
-  return rows.map((r) => ({ id: r.id, categoryId: r.category_id, correctIndex: r.correct_index }));
+  return rows.map((r) => ({ id: r.id, categoryId: r.category_id, correctIndex: r.correct_index, version: r.version }));
+}
+
+/** Text und Antworten in der Fassung, die in dieser Partie gilt (ältere Partien: die aktuelle). */
+async function loadPlayedVersion(tx: Queryable, question: PoolQuestion): Promise<{ text: string; answers: string[] }> {
+  const { rows } = await tx.query<{ text: string; answers: string[] }>(
+    `SELECT v.text, v.answers FROM question_versions v
+      WHERE v.question_id = $1
+        AND v.version = COALESCE($2::int, (SELECT current_version FROM questions WHERE id = $1))`,
+    [question.id, question.version ?? null],
+  );
+  if (!rows[0]) throw new GameError('not_found', 'Frage nicht gefunden');
+  return rows[0];
 }
 
 export async function chooseCategory(deps: GameDeps, gameId: string, accountId: string, categoryId: string): Promise<GameDetail> {
-  const now = nowOf(deps);
-  await deps.db.transaction(async (tx) => {
-    const game = await loadGame(tx, gameId, true);
-    const slot = slotFor(game, accountId);
-    const state = requireState(game);
-
-    // Zuerst die Regeln prüfen, damit Unberechtigte keine Frageninfos auslösen.
-    const actor = currentActor(state);
-    if (!actor || actor.slot !== slot || actor.action !== 'choose_category') {
-      throw new GameError('rule_violation', 'Du musst gerade keine Kategorie wählen');
-    }
-    if (!state.rounds[actor.roundIndex]!.categoryChoices.includes(categoryId)) {
-      throw new GameError('rule_violation', 'Diese Kategorie steht in dieser Runde nicht zur Wahl');
-    }
-
+  await move(deps, gameId, accountId, async ({ tx, game, slot, state, now }) => {
+    // Zuerst die Regeln, damit ein unberechtigter Zug keine Fragen auswählt.
+    checkCategoryChoice(state, slot, categoryId);
     const pool = await loadPoolForCategory(tx, game.language, categoryId);
     const used = new Set(state.rounds.flatMap((r) => r.questions.map((q) => q.id)));
     const seenRes = await tx.query<{ question_id: string }>(
@@ -365,21 +449,13 @@ export async function chooseCategory(deps: GameDeps, gameId: string, accountId: 
       [game.player0_id, game.player1_id],
     );
     const seen = new Set(seenRes.rows.map((r) => r.question_id));
-
     let picked: PoolQuestion[];
     try {
       picked = pickQuestions(pool, categoryId, used, seen, rngOf(deps));
     } catch {
       throw new GameError('not_enough_questions', 'In dieser Kategorie sind nicht genug Fragen vorhanden');
     }
-    let next: GameState;
-    try {
-      next = coreChooseCategory(state, slot, categoryId, picked, now.getTime());
-    } catch (err) {
-      if (err instanceof GameRuleError) throw new GameError('rule_violation', err.message);
-      throw err;
-    }
-    await saveState(tx, game, next, now);
+    const next = coreChooseCategory(state, slot, categoryId, picked, now.getTime());
     for (const player of [game.player0_id, game.player1_id]) {
       if (!player) continue;
       for (const q of picked) {
@@ -389,16 +465,11 @@ export async function chooseCategory(deps: GameDeps, gameId: string, accountId: 
         );
       }
     }
+    return { state: next, value: undefined };
   });
   return getGame(deps, gameId, accountId);
 }
 
-const turnKey = (roundIndex: number, questionIndex: number, slot: Slot) => `${roundIndex}:${questionIndex}:${slot}`;
-
-/**
- * Liefert die aktuelle Frage ohne die richtige Antwort. Beim ersten Abruf startet die
- * serverseitige Uhr; spätere Abrufe liefern die verbleibende Zeit.
- */
 /**
  * Anzeige-Reihenfolge der Antworten für einen Spieler: `order[angezeigt] = gespeicherter Index`.
  * Hängt von Partie, Spieler und Frage ab und bleibt stabil, damit ein Neuladen nichts verändert.
@@ -407,45 +478,30 @@ export function answerDisplayOrder(gameId: string, slot: 0 | 1, roundIndex: numb
   return answerOrder(`${gameId}:${slot}:${roundIndex}:${questionIndex}`, GAME_CONFIG.answersPerQuestion);
 }
 
-export async function getCurrentQuestion(deps: GameDeps, gameId: string, accountId: string): Promise<QuestionForPlayer> {
-  const now = nowOf(deps);
-  return deps.db.transaction(async (tx) => {
-    const game = await loadGame(tx, gameId, true);
-    const slot = slotFor(game, accountId);
-    const state = requireState(game);
-    const actor = currentActor(state);
-    if (!actor || actor.slot !== slot || actor.action !== 'answer') {
-      throw new GameError('invalid_state', 'Gerade ist keine Frage für dich offen');
-    }
-    const key = turnKey(actor.roundIndex, actor.questionIndex, slot);
-    let startedAt = game.turn_started_at ? new Date(game.turn_started_at) : null;
-    if (game.turn_key !== key || !startedAt) {
-      startedAt = now;
-      await tx.query('UPDATE games SET turn_key = $2, turn_started_at = $3 WHERE id = $1', [game.id, key, now]);
-    }
-    const round = state.rounds[actor.roundIndex]!;
-    const question = round.questions[actor.questionIndex]!;
-    const { rows } = await tx.query<{ text: string; answers: string[] }>(
-      `SELECT v.text, v.answers FROM questions q
-         JOIN question_versions v ON v.question_id = q.id AND v.version = q.current_version
-        WHERE q.id = $1`,
-      [question.id],
-    );
-    if (!rows[0]) throw new GameError('not_found', 'Frage nicht gefunden');
-    const limit = GAME_CONFIG.secondsPerQuestion;
-    const elapsed = (now.getTime() - startedAt.getTime()) / 1000;
-    const order = answerDisplayOrder(game.id, slot, actor.roundIndex, actor.questionIndex);
-    const stored = rows[0].answers;
+/**
+ * Zeigt dem Spieler seine offene Frage (ohne richtige Antwort) und startet damit seine Zeit.
+ * Ein erneuter Aufruf liefert dieselbe Frage mit der verbleibenden Zeit.
+ */
+export async function startQuestion(deps: GameDeps, gameId: string, accountId: string): Promise<QuestionForPlayer> {
+  return move(deps, gameId, accountId, async ({ tx, game, slot, state, now }) => {
+    const next = coreStartQuestion(state, slot, now.getTime());
+    const { roundIndex, questionIndex, question } = openQuestion(next, slot);
+    const content = await loadPlayedVersion(tx, question);
+    const order = answerDisplayOrder(game.id, slot, roundIndex, questionIndex);
+    const msLeft = questionTimeLeft(next, now.getTime()) ?? 0;
     return {
-      questionId: question.id,
-      roundIndex: actor.roundIndex,
-      questionIndex: actor.questionIndex,
-      totalQuestions: GAME_CONFIG.questionsPerRound,
-      categoryId: round.categoryId!,
-      text: rows[0].text,
-      answers: order.map((i) => stored[i]!),
-      secondsLimit: limit,
-      secondsLeft: Math.max(0, Math.round((limit - elapsed) * 10) / 10),
+      state: next,
+      value: {
+        questionId: question.id,
+        roundIndex,
+        questionIndex,
+        totalQuestions: GAME_CONFIG.questionsPerRound,
+        categoryId: next.rounds[roundIndex]!.categoryId!,
+        text: content.text,
+        answers: order.map((i) => content.answers[i]!),
+        secondsLimit: GAME_CONFIG.secondsPerQuestion,
+        secondsLeft: Math.round(msLeft / 100) / 10,
+      },
     };
   });
 }
@@ -453,110 +509,83 @@ export async function getCurrentQuestion(deps: GameDeps, gameId: string, account
 export interface AnswerOutcome {
   correct: boolean;
   timedOut: boolean;
+  /** Position der richtigen Antwort in der Anzeige-Reihenfolge des Spielers. */
   correctIndex: number;
   game: GameDetail;
 }
 
+/** Beantwortet die gestartete Frage; `choice` ist die angezeigte Position oder `null` ohne Antwort. */
 export async function submitAnswer(
   deps: GameDeps,
   gameId: string,
   accountId: string,
   choice: number | null,
 ): Promise<AnswerOutcome> {
-  const now = nowOf(deps);
-  const outcome = await deps.db.transaction(async (tx) => {
-    const game = await loadGame(tx, gameId, true);
-    const slot = slotFor(game, accountId);
-    const state = requireState(game);
-    const actor = currentActor(state);
-    if (!actor || actor.slot !== slot || actor.action !== 'answer') {
-      throw new GameError('invalid_state', 'Gerade ist keine Frage für dich offen');
-    }
-    const key = turnKey(actor.roundIndex, actor.questionIndex, slot);
-    if (game.turn_key !== key || !game.turn_started_at) {
-      throw new GameError('invalid_state', 'Die Frage wurde noch nicht gestartet');
-    }
-    const elapsedMs = now.getTime() - new Date(game.turn_started_at).getTime();
-    // Der Spieler wählt eine angezeigte Position; gespeichert und gewertet wird der Original-Index.
-    const order = answerDisplayOrder(game.id, slot, actor.roundIndex, actor.questionIndex);
-    if (choice !== null && (!Number.isInteger(choice) || choice < 0 || choice >= order.length)) {
-      throw new GameError('rule_violation', 'Ungültige Antwort');
-    }
-    const originalChoice = choice === null ? null : order[choice]!;
-    let res;
-    try {
-      res = answerQuestion(state, slot, { choice: originalChoice, elapsedMs }, now.getTime());
-    } catch (err) {
-      if (err instanceof GameRuleError) throw new GameError('rule_violation', err.message);
-      throw err;
-    }
-    await saveState(tx, game, res.state, now);
-    if (res.state.status !== 'active') await finishGame(deps, tx, game, res.state, now);
-    const after = currentActor(res.state);
-    const result = { ...res.result, correctIndex: order.indexOf(res.result.correctIndex) };
-    return { game, slot, result, state: res.state, nextActor: after };
+  const result = await move(deps, gameId, accountId, async ({ game, slot, state, now }) => {
+    const { roundIndex, questionIndex } = openQuestion(state, slot);
+    const order = answerDisplayOrder(game.id, slot, roundIndex, questionIndex);
+    // Gewertet wird der gespeicherte Index; eine unbekannte Position lehnt core als ungültig ab.
+    const stored = choice === null ? null : (order[choice] ?? -1);
+    const res = coreAnswerQuestion(state, slot, stored, now.getTime());
+    return { state: res.state, value: { ...res.result, correctIndex: order.indexOf(res.result.correctIndex) } };
   });
-
-  const { game, slot, state, nextActor } = outcome;
-  const otherId = slot === 0 ? game.player1_id : game.player0_id;
-  if (state.status !== 'active') {
-    await notify(deps, otherId, gameId, 'game_finished');
-  } else if (nextActor && nextActor.slot !== slot) {
-    await notify(deps, otherId, gameId, 'your_turn');
-  }
-  return { ...outcome.result, game: await getGame(deps, gameId, accountId) };
+  return { ...result, game: await getGame(deps, gameId, accountId) };
 }
 
 export async function forfeitGame(deps: GameDeps, gameId: string, accountId: string): Promise<GameDetail> {
-  const now = nowOf(deps);
-  const { game, slot } = await deps.db.transaction(async (tx) => {
-    const game = await loadGame(tx, gameId, true);
-    const slot = slotFor(game, accountId);
-    const state = requireState(game);
-    if (state.status !== 'active') throw new GameError('invalid_state', 'Die Partie ist bereits beendet');
-    const next = coreForfeit(state, slot, now.getTime());
-    await saveState(tx, game, next, now);
-    await finishGame(deps, tx, game, next, now);
-    return { game, slot };
-  });
-  await notify(deps, slot === 0 ? game.player1_id : game.player0_id, gameId, 'game_finished');
+  await move(deps, gameId, accountId, async ({ slot, state, now }) => ({
+    state: coreForfeit(state, slot, now.getTime()),
+    value: undefined,
+  }));
   return getGame(deps, gameId, accountId);
 }
 
 // ---------------------------------------------------------------------------
-// Spielende: Statistik und Elo
+// Spielende: Abrechnung (die Regeln stehen in core `settleGame`)
 // ---------------------------------------------------------------------------
 
+async function loadStandings(tx: Queryable, ids: [string | null, string | null]): Promise<[PlayerStanding | null, PlayerStanding | null]> {
+  const { rows } = await tx.query<{ id: string; elo: number; streak_days: number; last_played_on: string | null; deleted: boolean }>(
+    `SELECT id, elo, streak_days, last_played_on::text AS last_played_on, deleted_at IS NOT NULL AS deleted
+       FROM accounts WHERE id IN ($1, $2) FOR UPDATE`,
+    ids,
+  );
+  const byId = new Map(rows.map((r) => [r.id, r]));
+  const standing = (id: string | null): PlayerStanding | null => {
+    const r = id ? byId.get(id) : undefined;
+    return r ? { elo: r.elo, streakDays: r.streak_days, lastPlayedOn: r.last_played_on, deleted: r.deleted } : null;
+  };
+  return [standing(ids[0]), standing(ids[1])];
+}
+
 async function finishGame(deps: GameDeps, tx: Queryable, game: GameRow, state: GameState, now: Date): Promise<void> {
-  const ids = [game.player0_id, game.player1_id];
   const winner = state.winner === null ? null : String(state.winner);
   await tx.query(`UPDATE games SET winner = $2, finished_at = $3 WHERE id = $1`, [game.id, winner, now]);
 
-  for (const id of ids) {
-    if (id) await tx.query('UPDATE accounts SET games_played = games_played + 1 WHERE id = $1', [id]);
-  }
-
-  await settleGameProgress(tx, game.id, state, now, cfg(deps).timeZone);
-
-  // Elo nur für Zufallsgegner und nur, wenn beide Konten noch existieren.
-  const score0 = scoreForSlot0(state);
-  if (countsForElo(state) && score0 !== null && ids[0] && ids[1]) {
-    const { rows } = await tx.query<{ id: string; elo: number }>(
-      'SELECT id, elo FROM accounts WHERE id IN ($1, $2) FOR UPDATE',
-      [ids[0], ids[1]],
-    );
-    const elo = new Map(rows.map((r) => [r.id, r.elo]));
-    const before0 = elo.get(ids[0]);
-    const before1 = elo.get(ids[1]);
-    if (before0 !== undefined && before1 !== undefined) {
-      const [after0, after1] = updateElo(before0, before1, score0);
-      await tx.query('UPDATE accounts SET elo = $2 WHERE id = $1', [ids[0], after0]);
-      await tx.query('UPDATE accounts SET elo = $2 WHERE id = $1', [ids[1], after1]);
-      await tx.query(
-        'UPDATE games SET elo_before = ARRAY[$2::int, $3::int], elo_after = ARRAY[$4::int, $5::int] WHERE id = $1',
-        [game.id, before0, before1, after0, after1],
-      );
+  const ids: [string | null, string | null] = [game.player0_id, game.player1_id];
+  const settlement = settleGame(state, await loadStandings(tx, ids), dayKey(now, cfg(deps).timeZone));
+  for (const slot of [0, 1] as const) {
+    const id = ids[slot];
+    const player = settlement.players[slot];
+    if (!id || !player) continue;
+    await tx.query('UPDATE accounts SET games_played = games_played + $2 WHERE id = $1', [id, player.gamesPlayed]);
+    if (player.streak) {
+      await tx.query('UPDATE accounts SET streak_days = $2, last_played_on = $3 WHERE id = $1', [
+        id,
+        player.streak.streakDays,
+        player.streak.lastPlayedOn,
+      ]);
     }
+    for (const award of player.xp) await awardXp(tx, id, award.amount, award.reason, now, game.id);
+  }
+  if (settlement.elo) {
+    const { before, after } = settlement.elo;
+    await tx.query('UPDATE accounts SET elo = $2 WHERE id = $1', [ids[0], after[0]]);
+    await tx.query('UPDATE accounts SET elo = $2 WHERE id = $1', [ids[1], after[1]]);
+    await tx.query(
+      'UPDATE games SET elo_before = ARRAY[$2::int, $3::int], elo_after = ARRAY[$4::int, $5::int] WHERE id = $1',
+      [game.id, before[0], before[1], after[0], after[1]],
+    );
   }
 }
 
@@ -573,34 +602,28 @@ export async function processInactivity(
 
   const { rows } = await deps.db.query<{ id: string }>(`SELECT id FROM games WHERE status = 'active'`);
   for (const { id } of rows) {
-    const events: { accountId: string | null; kind: NotificationKind }[] = [];
-    await deps.db.transaction(async (tx) => {
+    const notifications = await deps.db.transaction(async (tx): Promise<Notification[]> => {
       const game = await loadGame(tx, id, true);
-      if (game.status !== 'active' || !game.state) return;
+      if (game.status !== 'active' || !game.state) return [];
       const status = checkInactivity(game.state, now.getTime());
       if (status.kind === 'reminder') {
-        await tx.query('UPDATE games SET state = $2::jsonb WHERE id = $1', [
-          game.id,
-          JSON.stringify(markReminderSent(game.state)),
-        ]);
-        events.push({ accountId: status.slot === 0 ? game.player0_id : game.player1_id, kind: 'reminder' });
+        await saveState(tx, game.id, markReminderSent(game.state));
         reminded++;
-      } else if (status.kind === 'expired') {
-        const next = applyExpiry(game.state, now.getTime());
-        await saveState(tx, game, next, now);
-        await finishGame(deps, tx, game, next, now);
-        events.push({ accountId: status.slot === 0 ? game.player1_id : game.player0_id, kind: 'game_finished' });
-        expired++;
+        return [{ accountId: playerId(game, status.slot), kind: 'reminder' }];
       }
+      if (status.kind === 'expired') {
+        expired++;
+        return commit(deps, tx, game, status.slot, game.state, applyExpiry(game.state, now.getTime()), now);
+      }
+      return [];
     });
-    for (const e of events) await notify(deps, e.accountId, id, e.kind);
+    await sendAll(deps, id, notifications);
   }
 
   const cutoff = new Date(now.getTime() - cfg(deps).inviteTtlDays * DAY);
   const removed = await deps.db.query(`DELETE FROM games WHERE status = 'waiting' AND created_at < $1`, [cutoff]);
   return { reminded, expired, invitesRemoved: removed.rowCount };
 }
-
 
 export interface ReviewedQuestion {
   questionId: string;
@@ -615,6 +638,7 @@ export interface ReviewedQuestion {
 /**
  * Alle Fragen einer eigenen, abgeschlossenen Runde samt richtiger Antwort, damit man sie ohne Zeitdruck
  * melden oder korrigieren kann. Erst verfügbar, wenn man die ganze Runde selbst beantwortet hat.
+ * Text und Antworten stammen aus der Fassung, die in der Partie galt, passend zu `correctIndex`.
  */
 export async function getRoundReview(deps: GameDeps, gameId: string, accountId: string, roundIndex: number): Promise<ReviewedQuestion[]> {
   return deps.db.transaction(async (tx) => {
@@ -627,19 +651,13 @@ export async function getRoundReview(deps: GameDeps, gameId: string, accountId: 
     }
     const result: ReviewedQuestion[] = [];
     for (const [i, q] of round.questions.entries()) {
-      const { rows } = await tx.query<{ text: string; answers: string[] }>(
-        `SELECT v.text, v.answers FROM questions qq
-           JOIN question_versions v ON v.question_id = qq.id AND v.version = qq.current_version
-          WHERE qq.id = $1`,
-        [q.id],
-      );
-      if (!rows[0]) continue;
+      const content = await loadPlayedVersion(tx, q);
       const a = round.answers[slot][i]!;
       result.push({
         questionId: q.id,
         categoryId: round.categoryId!,
-        text: rows[0].text,
-        answers: rows[0].answers,
+        text: content.text,
+        answers: content.answers,
         correctIndex: q.correctIndex,
         myChoice: a.choice,
         correct: a.correct,

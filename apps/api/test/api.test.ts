@@ -10,9 +10,7 @@ beforeEach(async () => {
   env = await createTestEnv();
   await seedQuestions(env.deps.db);
   app = createApp({
-    auth: env.deps,
-    games: { db: env.deps.db, now: env.deps.now, rng: env.deps.rng },
-    questions: { db: env.deps.db, now: env.deps.now },
+    services: env.services,
     corsOrigins: ['https://app.example'],
     trustProxy: true,
     cookieSecure: false,
@@ -185,6 +183,18 @@ describe('Sprache', () => {
     expect(bad.body.error).toMatchObject({ code: 'invalid_email', message: 'Please enter a valid email address' });
   });
 
+  // Fehler: Die Berechtigungsmeldungen kamen als Variable statt als Literal und blieben deutsch.
+  it('übersetzt fehlende Berechtigungen und nennt die eingestellten Schwellen', async () => {
+    const guest = await newGuest();
+    const res = await call('POST', '/api/contributions', {
+      token: guest.token,
+      headers: { 'accept-language': 'en' },
+      body: { categoryId: 'geografie', text: 'Wie heißt die Hauptstadt?', answers: ['a', 'b', 'c', 'd'], correctIndex: 0 },
+    });
+    expect(res.status).toBe(403);
+    expect(res.body.error.message).toBe('You can submit questions after 15 games with a secured account that is at least 7 days old.');
+  });
+
   it('übersetzt Meldungen mit eingesetzten Werten', async () => {
     const guest = await newGuest();
     for (let i = 0; i < 3; i++) await call('POST', '/api/games', { token: guest.token });
@@ -329,8 +339,12 @@ describe('Rollen über die API', () => {
     const me = await call('GET', '/api/me', { token: author.token });
     expect(me.body.role).toBe('author');
     expect(me.body.progress).toMatchObject({ gamesPlayed: 20 });
+    expect(me.body.permissions).toEqual(expect.arrayContaining(['submit_question', 'propose_correction']));
+    expect(me.body.permissions).not.toContain('review_submission');
     const guest = await newGuest();
-    expect((await call('GET', '/api/me', { token: guest.token })).body.role).toBe('player');
+    const guestMe = (await call('GET', '/api/me', { token: guest.token })).body;
+    expect(guestMe.role).toBe('player');
+    expect(guestMe.permissions).not.toContain('submit_question');
   });
 
   it('liefert die Kategorien öffentlich', async () => {
