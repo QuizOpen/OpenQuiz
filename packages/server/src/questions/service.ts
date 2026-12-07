@@ -275,35 +275,47 @@ export async function decideContribution(
     if (!canReviewSubmission(role, reviewerId, c.author_id)) {
       throw new QuestionError('forbidden', 'Eigene Beiträge darfst du nicht selbst freigeben');
     }
-    const cleanNote = note?.trim().slice(0, 500) || null;
-    const accepted = decision === 'accept';
-
-    await tx.query(
-      `UPDATE contributions SET status = $2, reviewer_id = $3, review_note = $4, decided_at = $5 WHERE id = $1`,
-      [contributionId, accepted ? 'accepted' : 'rejected', reviewerId, cleanNote, now],
-    );
-    await tx.query(
-      `UPDATE accounts SET ${accepted ? 'accepted_contributions = accepted_contributions + 1' : 'rejected_contributions = rejected_contributions + 1'} WHERE id = $1`,
-      [c.author_id],
-    );
-
-    if (accepted) {
-      const amount = c.kind === 'new_question' ? XP.contributionAccepted : XP.correctionAccepted;
-      await awardXp(tx, c.author_id, amount, c.kind === 'new_question' ? 'contribution' : 'correction', now);
-    }
-
-    if (c.kind === 'new_question') {
-      await tx.query('UPDATE questions SET status = $2 WHERE id = $1', [c.question_id, accepted ? 'approved' : 'removed']);
-    } else if (accepted) {
-      await applyVersion(tx, c.question_id, c.version, now);
-      // Offene Korrekturen auf der alten Fassung sind überholt (zählen nicht gegen die Autoren).
-      await tx.query(
-        `UPDATE contributions SET status = 'rejected', review_note = 'Durch eine neuere Fassung ersetzt', decided_at = $3
-          WHERE question_id = $1 AND status = 'pending' AND kind = 'correction' AND id <> $2`,
-        [c.question_id, contributionId, now],
-      );
-    }
+    await applyDecision(tx, c, reviewerId, decision === 'accept', note, now);
   });
+}
+
+/** Schreibt die Entscheidung über einen Beitrag fest (Review oder direkte Admin-Aktion). */
+async function applyDecision(
+  tx: Queryable,
+  c: Record<string, any>,
+  reviewerId: string,
+  accepted: boolean,
+  note: string | undefined,
+  now: Date,
+): Promise<void> {
+  const cleanNote = note?.trim().slice(0, 500) || null;
+  const contributionId = c.id as string;
+
+  await tx.query(
+    `UPDATE contributions SET status = $2, reviewer_id = $3, review_note = $4, decided_at = $5 WHERE id = $1`,
+    [contributionId, accepted ? 'accepted' : 'rejected', reviewerId, cleanNote, now],
+  );
+  await tx.query(
+    `UPDATE accounts SET ${accepted ? 'accepted_contributions = accepted_contributions + 1' : 'rejected_contributions = rejected_contributions + 1'} WHERE id = $1`,
+    [c.author_id],
+  );
+
+  if (accepted) {
+    const amount = c.kind === 'new_question' ? XP.contributionAccepted : XP.correctionAccepted;
+    await awardXp(tx, c.author_id, amount, c.kind === 'new_question' ? 'contribution' : 'correction', now);
+  }
+
+  if (c.kind === 'new_question') {
+    await tx.query('UPDATE questions SET status = $2 WHERE id = $1', [c.question_id, accepted ? 'approved' : 'removed']);
+  } else if (accepted) {
+    await applyVersion(tx, c.question_id, c.version, now);
+    // Offene Korrekturen auf der alten Fassung sind überholt (zählen nicht gegen die Autoren).
+    await tx.query(
+      `UPDATE contributions SET status = 'rejected', review_note = 'Durch eine neuere Fassung ersetzt', decided_at = $3
+        WHERE question_id = $1 AND status = 'pending' AND kind = 'correction' AND id <> $2`,
+      [c.question_id, contributionId, now],
+    );
+  }
 }
 
 /** Setzt eine Version als aktuelle Fassung; eine gesperrte Frage wird dadurch wieder freigegeben. */
@@ -405,14 +417,24 @@ export async function adminEditQuestion(
   deps: QuestionDeps,
   adminId: string,
   questionId: string,
-  input: QuestionInput,
+  input: QuestionInput & { categoryId?: string },
 ): Promise<void> {
   await requirePermission(deps, adminId, 'manage_questions');
   const content = validateContent(input);
   const now = nowOf(deps);
   await deps.db.transaction(async (tx) => {
-    const q = await tx.query('SELECT id FROM questions WHERE id = $1 FOR UPDATE', [questionId]);
-    if (!q.rowCount) throw new QuestionError('not_found', 'Frage nicht gefunden');
+    const q = await tx.query<{ category_id: string; current_version: number }>(
+      'SELECT category_id, current_version FROM questions WHERE id = $1 FOR UPDATE',
+      [questionId],
+    );
+    const question = q.rows[0];
+    if (!question) throw new QuestionError('not_found', 'Frage nicht gefunden');
+    if (input.categoryId && input.categoryId !== question.category_id) {
+      if (!(await categoryExists(tx, input.categoryId))) throw new QuestionError('invalid_input', 'Unbekannte Kategorie');
+      await tx.query('UPDATE questions SET category_id = $2 WHERE id = $1', [questionId, input.categoryId]);
+    }
+    // Neue Version nur, wenn sich der Inhalt wirklich ändert.
+    if (sameContent(await loadVersion(tx, questionId, question.current_version), content)) return;
     const next = await tx.query<{ v: number }>('SELECT max(version) + 1 AS v FROM question_versions WHERE question_id = $1', [questionId]);
     const version = Number(next.rows[0]!.v);
     await insertVersion(tx, questionId, version, content, adminId, now);
@@ -420,16 +442,50 @@ export async function adminEditQuestion(
   });
 }
 
-/** Entfernt eine Frage aus dem Spiel (bleibt mit Verlauf gespeichert) oder gibt sie wieder frei. */
+const ALL_STATUSES: QuestionStatus[] = ['unverified', 'pending', 'approved', 'locked', 'removed'];
+
+/**
+ * Setzt den Status einer Frage direkt (nur Admins). Hängt an der Frage eine offene Einreichung, wird sie
+ * mit entschieden: Freigabe nimmt sie an (mit XP für den Autor), Entfernen lehnt sie ab. „In Prüfung“
+ * geht nur, solange eine Einreichung offen ist – sonst taucht die Frage in keiner Liste auf.
+ */
 export async function adminSetQuestionStatus(
   deps: QuestionDeps,
   adminId: string,
   questionId: string,
-  status: 'approved' | 'removed',
+  status: QuestionStatus,
 ): Promise<void> {
+  if (!ALL_STATUSES.includes(status)) throw new QuestionError('invalid_input', 'Unbekannter Status');
   await requirePermission(deps, adminId, status === 'removed' ? 'delete_question' : 'manage_questions');
-  const res = await deps.db.query('UPDATE questions SET status = $2 WHERE id = $1', [questionId, status]);
-  if (!res.rowCount) throw new QuestionError('not_found', 'Frage nicht gefunden');
+  const now = nowOf(deps);
+  await deps.db.transaction(async (tx) => {
+    const q = await tx.query<{ status: QuestionStatus }>('SELECT status FROM questions WHERE id = $1 FOR UPDATE', [questionId]);
+    const current = q.rows[0];
+    if (!current) throw new QuestionError('not_found', 'Frage nicht gefunden');
+    const open = await tx.query<Record<string, any>>(
+      `SELECT id, kind, question_id, version, author_id, status FROM contributions
+        WHERE question_id = $1 AND kind = 'new_question' AND status = 'pending' FOR UPDATE`,
+      [questionId],
+    );
+    const submission = open.rows[0];
+    if (status === 'pending' && !submission) {
+      throw new QuestionError('invalid_state', '„In Prüfung“ ist nur für eingereichte Fragen mit offenem Beitrag möglich');
+    }
+    if (submission && (status === 'approved' || status === 'removed')) {
+      // Setzt auch den Status der Frage (angenommen → approved, abgelehnt → removed).
+      await applyDecision(tx, submission, adminId, status === 'approved', 'Vom Admin direkt entschieden', now);
+      return;
+    }
+    if (status === 'approved' && current.status === 'locked') {
+      // Wie „Sperre aufheben“: Meldungen erledigt, Schutzfrist beginnt.
+      await tx.query(
+        "UPDATE questions SET status = 'approved', protected_until = $2, reports_reset_at = $3 WHERE id = $1",
+        [questionId, new Date(protectionEnd(now.getTime(), DEFAULT_REPORT_CONFIG)), now],
+      );
+      return;
+    }
+    await tx.query('UPDATE questions SET status = $2 WHERE id = $1', [questionId, status]);
+  });
 }
 
 /** Admin-Rechte vergeben oder entziehen. Der letzte Admin kann sich nicht selbst entmachten. */

@@ -59,8 +59,11 @@
     void loadQuestions();
   }
 
-  async function setStatus(id: string, next: 'approved' | 'removed') {
-    if (next === 'removed' && !confirm('Frage aus dem Spiel entfernen? Sie bleibt mit Verlauf gespeichert.')) return;
+  async function setStatus(id: string, next: string, select?: HTMLSelectElement) {
+    if (next === 'removed' && !confirm('Frage aus dem Spiel entfernen? Sie bleibt mit Verlauf gespeichert.')) {
+      if (select) select.value = questions.find((q) => q.id === id)?.status ?? '';
+      return;
+    }
     try {
       await api('POST', `/admin/questions/${id}/status`, { status: next });
       await loadQuestions();
@@ -70,9 +73,8 @@
   }
 
   async function save(id: string, v: QuestionContent & { categoryId: string }) {
-    const { categoryId: _c, ...content } = v;
     try {
-      await api('PUT', `/admin/questions/${id}`, content);
+      await api('PUT', `/admin/questions/${id}`, v);
       editing = null;
       await loadQuestions();
     } catch (e) {
@@ -116,22 +118,25 @@
     {#each questions as q (q.id)}
       <div class="card stack">
         {#if editing === q.id}
-          <QuestionForm fixedCategory initial={q.content} submitLabel="Speichern (sofort aktiv)" onsubmit={(v) => save(q.id, v)} />
+          <QuestionForm {categories} initial={{ ...q.content, categoryId: q.categoryId }} submitLabel="Speichern" onsubmit={(v) => save(q.id, v)} />
           <button class="secondary" onclick={() => (editing = null)}>Abbrechen</button>
         {:else}
           <div class="row between wrap">
-            <span class="muted">{q.categoryId} · {q.origin}{q.reportCount ? ` · ${q.reportCount} Meldungen` : ''}</span>
+            <span class="muted">{categories.find((c) => c.id === q.categoryId)?.name ?? q.categoryId} · {q.origin}{q.reportCount ? ` · ${q.reportCount} Meldungen` : ''}</span>
             <span class="badge">{STATUS[q.status] ?? q.status}</span>
           </div>
           <strong>{q.content.text}</strong>
           <div class="muted">{q.content.answers.map((a, i) => (i === q.content.correctIndex ? `✓ ${a}` : a)).join(' · ')}</div>
           <div class="row wrap">
             <button class="secondary" onclick={() => (editing = q.id)}>Bearbeiten</button>
-            {#if q.status === 'removed'}
-              <button class="secondary" onclick={() => setStatus(q.id, 'approved')}>Wiederherstellen</button>
-            {:else}
-              <button class="danger" onclick={() => setStatus(q.id, 'removed')}>Entfernen</button>
-            {/if}
+            <label class="status">
+              <span class="muted">Status</span>
+              <select value={q.status} aria-label="Status der Frage" onchange={(e) => setStatus(q.id, e.currentTarget.value, e.currentTarget)}>
+                {#each Object.entries(STATUS) as [k, v] (k)}
+                  {#if k !== 'pending' || q.status === 'pending'}<option value={k}>{v}</option>{/if}
+                {/each}
+              </select>
+            </label>
           </div>
         {/if}
       </div>
@@ -159,4 +164,6 @@
 
 <style>
   select { font: inherit; padding: 0.7rem; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); flex: 1; min-width: 0; }
+  .status { display: flex; align-items: center; gap: 0.5rem; margin: 0; font-weight: 400; flex: 1; }
+  .status select { padding: 0.5rem; }
 </style>

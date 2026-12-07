@@ -442,13 +442,13 @@ export function createApp(ctx: ApiContext): Hono<Env> {
   });
 
   app.put('/api/admin/questions/:id', async (c) => {
-    const input = await json(c, questionInput);
+    const input = await json(c, questionInput.extend({ categoryId: z.string().max(60).optional() }));
     await adminEditQuestion(ctx.questions, requireAccount(c).id, uuid(c, 'id'), input);
     return c.json({ ok: true });
   });
 
   app.post('/api/admin/questions/:id/status', async (c) => {
-    const { status } = await json(c, z.object({ status: z.enum(['approved', 'removed']) }));
+    const { status } = await json(c, z.object({ status: z.enum(['unverified', 'pending', 'approved', 'locked', 'removed']) }));
     await adminSetQuestionStatus(ctx.questions, requireAccount(c).id, uuid(c, 'id'), status);
     return c.json({ ok: true });
   });

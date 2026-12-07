@@ -431,6 +431,59 @@ describe('Administration', () => {
     expect(row.text).toContain('Nummer 7');
   });
 
+  it('ändert beim Bearbeiten auch die Kategorie, ohne neue Version, wenn nur sie sich ändert', async () => {
+    const admin = await makeUser(deps.db, 'admin');
+    const qid = await oneApprovedQuestion();
+    const current = (await adminListQuestions(deps, admin, { limit: 100 })).questions.find((q) => q.id === qid)!;
+    const target = current.categoryId === 'sport' ? 'geografie' : 'sport';
+    await adminEditQuestion(deps, admin, qid, { ...current.content, categoryId: target });
+    const row = (await deps.db.query('SELECT category_id, current_version FROM questions WHERE id = $1', [qid])).rows[0]!;
+    expect(row).toMatchObject({ category_id: target, current_version: 1 });
+    // Inhalt und Kategorie zugleich.
+    await adminEditQuestion(deps, admin, qid, { ...good(9), categoryId: current.categoryId });
+    const after = (await deps.db.query('SELECT category_id, current_version FROM questions WHERE id = $1', [qid])).rows[0]!;
+    expect(after).toMatchObject({ category_id: current.categoryId, current_version: 2 });
+    await expectQErr(adminEditQuestion(deps, admin, qid, { ...good(9), categoryId: 'gibtsnicht' }), 'invalid_input');
+  });
+
+  it('setzt jeden Status direkt, auch ungeprüfte und gesperrte Fragen', async () => {
+    const admin = await makeUser(deps.db, 'admin');
+    const qid = await oneApprovedQuestion();
+    for (const status of ['unverified', 'locked', 'approved', 'removed', 'approved'] as const) {
+      await adminSetQuestionStatus(deps, admin, qid, status);
+      expect(await statusOf(qid)).toBe(status);
+    }
+    // Ein manuell gesperrte Frage erscheint im Review.
+    await adminSetQuestionStatus(deps, admin, qid, 'locked');
+    expect((await getReviewQueue(deps, admin)).reportedQuestions.map((q) => q.questionId)).toContain(qid);
+  });
+
+  it('aktiviert eine eingereichte Frage in Prüfung und schließt den offenen Beitrag ab', async () => {
+    const admin = await makeUser(deps.db, 'admin');
+    const author = await makeUser(deps.db, 'author');
+    const { questionId, contributionId } = await submitQuestion(deps, author, 'sport', good(11));
+    expect(await statusOf(questionId)).toBe('pending');
+    await adminSetQuestionStatus(deps, admin, questionId, 'approved');
+    expect(await statusOf(questionId)).toBe('approved');
+    const c = (await deps.db.query('SELECT status, reviewer_id FROM contributions WHERE id = $1', [contributionId])).rows[0]!;
+    expect(c).toMatchObject({ status: 'accepted', reviewer_id: admin });
+    // Der Autor bekommt die Anerkennung wie bei einer Freigabe im Review.
+    const acc = (await deps.db.query('SELECT accepted_contributions, xp FROM accounts WHERE id = $1', [author])).rows[0]!;
+    expect(acc.accepted_contributions).toBe(1);
+    expect(acc.xp).toBeGreaterThan(0);
+    expect((await getReviewQueue(deps, admin)).contributions).toEqual([]);
+  });
+
+  it('lehnt beim Entfernen einer Frage in Prüfung den Beitrag ab und lässt "in Prüfung" nur mit offenem Beitrag zu', async () => {
+    const admin = await makeUser(deps.db, 'admin');
+    const author = await makeUser(deps.db, 'author');
+    const { questionId, contributionId } = await submitQuestion(deps, author, 'sport', good(12));
+    await adminSetQuestionStatus(deps, admin, questionId, 'removed');
+    expect((await deps.db.query('SELECT status FROM contributions WHERE id = $1', [contributionId])).rows[0]!.status).toBe('rejected');
+    await expectQErr(adminSetQuestionStatus(deps, admin, questionId, 'pending'), 'invalid_state');
+    await expectQErr(adminSetQuestionStatus(deps, admin, questionId, 'bogus' as never), 'invalid_input');
+  });
+
   it('vergibt Admin-Rechte, aber nie an Gäste und lässt den letzten Admin bestehen', async () => {
     const admin = await makeUser(deps.db, 'admin');
     const other = await makeUser(deps.db, 'player');
