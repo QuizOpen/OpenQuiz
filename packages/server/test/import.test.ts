@@ -54,4 +54,18 @@ describe('Fragen-Import', () => {
     expect(rows).toHaveLength(12);
     expect(rows.every((r) => r.n === 10)).toBe(true);
   });
+
+  it('akzeptiert die englische Startdatei vollständig, getrennt von der deutschen', async () => {
+    const load = (name: string) =>
+      JSON.parse(readFileSync(new URL(`../../../data/questions/${name}`, import.meta.url), 'utf8')) as ImportFile;
+    await importQuestions(env.deps.db, load('de-seed.json'), { status: 'approved' });
+    const r = await importQuestions(env.deps.db, load('en-seed.json'), { status: 'approved' });
+    expect(r.invalid).toEqual([]);
+    expect(r.imported).toBe(120);
+    const { rows } = await env.deps.db.query(
+      "SELECT category_id, count(*)::int AS n FROM questions WHERE language = 'en' GROUP BY category_id",
+    );
+    expect(rows).toHaveLength(12);
+    expect(rows.every((r) => r.n === 10)).toBe(true);
+  });
 });

@@ -5,9 +5,13 @@
 2. `docker compose up -d` baut das Image und startet Datenbank, App (Port 3000, nur lokal erreichbar) und die tägliche Sicherung.
    Die Migrationen laufen beim Start automatisch.
 3. Davor einen Reverse-Proxy mit HTTPS setzen (z. B. Caddy: `quiz.example.org { reverse_proxy 127.0.0.1:3000 }`).
-4. Startfragen laden (sofort freigegeben, weil von Hand geprüft):
+4. Startfragen laden (sofort freigegeben, weil von Hand geprüft), je eine Datei für Deutsch und Englisch.
+   Partien und Gegnersuche sind nach Sprache getrennt; ohne Fragen einer Sprache kann in ihr nicht gespielt werden.
    ```bash
    docker compose run --rm --no-deps app sh -c 'cd apps/api && node --import tsx src/cli/import-questions.ts ../../data/questions/de-seed.json --approve'
+   ```
+   ```bash
+   docker compose run --rm --no-deps app sh -c 'cd apps/api && node --import tsx src/cli/import-questions.ts ../../data/questions/en-seed.json --approve'
    ```
 5. Dich selbst zum Admin machen (vorher einmal per E-Mail anmelden):
    ```bash
