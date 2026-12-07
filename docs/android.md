@@ -15,7 +15,20 @@ UnifiedPush ist serverseitig vorbereitet (`channel: "unifiedpush"`), die App nut
 
 ## Bauen
 
-Voraussetzungen: JDK 21, Android SDK (API 35), Node 24.
+Ohne lokales JDK und Android SDK, nur mit Node 24 und Docker:
+
+```bash
+scripts/android-build.sh                         # Debug-APKs beider Varianten
+scripts/android-build.sh assembleFdroidRelease   # beliebige Gradle-Tasks, OQ_KEYSTORE* werden durchgereicht
+```
+
+Das Skript baut das Image `oq-androidbox:<hash>` aus `apps/android/build.Dockerfile` (JDK 21, SDK 35), aber nur,
+wenn es zu diesem Dockerfile noch keins gibt (der Tag ist der Hash der Datei). Den Gradle-Cache hält es in
+`~/.cache/openquiz-gradle`. Der erste Lauf lädt SDK und Gradle (über 1 GB), danach dauert ein Build unter einer Minute. Der Container nutzt das Host-Netz, weil Downloads aus dem
+Docker-Standardnetz unter WSL hängen bleiben können. Die APKs liegen danach unter
+`apps/android/android/app/build/outputs/apk/<variante>/<typ>/`.
+
+Mit eigener Toolchain: JDK 21, Android SDK (API 35), Node 24.
 
 ```bash
 npm install
