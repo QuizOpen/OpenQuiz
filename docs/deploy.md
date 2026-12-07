@@ -18,6 +18,44 @@
    docker compose run --rm --no-deps app sh -c 'cd apps/api && node --import tsx src/cli/make-admin.ts name@example.org'
    ```
 
+## Updates (Image aus der CI)
+
+Nach jedem Push auf `main` mit grünen Tests baut die CI das Image und legt es in der GitHub Container Registry ab:
+`ghcr.io/<owner>/<repo>:latest` und zusätzlich `:sha-<commit>` für jede Version. Live geht es erst, wenn du auf dem
+Server das Deploy-Skript startest.
+
+Einmalig einrichten:
+
+1. In `.env` auf dem Server `OPENQUIZ_IMAGE=ghcr.io/<owner>/<repo>` setzen (alles in Kleinbuchstaben).
+2. Ist das Repository privat, auf dem Server bei der Registry anmelden. Dafür ein Personal Access Token
+   (classic) nur mit dem Recht `read:packages` anlegen:
+   ```bash
+   docker login ghcr.io -u <github-name>
+   ```
+   Bei einem öffentlichen Repository kannst du das Paket unter „Packages“ → „Package settings“ öffentlich schalten
+   und brauchst keine Anmeldung.
+3. Ab jetzt die App mit `scripts/deploy.sh` starten statt mit `docker compose up -d`: Fehlt das Image lokal, würde
+   `up` es sonst auf dem Server bauen, statt es aus der Registry zu holen.
+
+Neue Version einspielen (im Verzeichnis mit der `docker-compose.yml`):
+
+```bash
+scripts/deploy.sh
+```
+
+Das Skript sichert zuerst die Datenbank nach `./backups`, holt das Image, startet die App neu (die Migrationen laufen
+dabei automatisch) und prüft `/api/health`. Schlägt die Prüfung fehl, zeigt es die Logs und den Befehl zum
+Zurückrollen. Eine bestimmte Version spielst du so ein:
+
+```bash
+scripts/deploy.sh sha-1a2b3c4
+```
+
+Ein späteres `scripts/deploy.sh` ohne Angabe geht wieder auf `latest`. Ändern sich `docker-compose.yml` oder die
+Skripte selbst, vorher im Server-Verzeichnis `git pull` ausführen.
+
+Ohne Registry geht es weiterhin direkt auf dem Server: `git pull && docker compose up -d --build`.
+
 ## Benachrichtigungen (optional)
 
 - **Web-Push:** `docker compose run --rm --no-deps app npm run vapid -w @openquiz/api` und die Ausgabe in `.env` eintragen.
