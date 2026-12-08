@@ -29,6 +29,8 @@ jobs:
       - run: npm ci
       # Derselbe Befehl wie im Pre-Commit-Hook: Typprüfung, svelte-check, Tests (PGlite).
       - run: npm run check
+      # Shellcheck in fester Version per Docker, wie lokal.
+      - run: npm run lint:sh
       # Wie lokal: legt eine Wegwerf-Datenbank im Postgres-Dienst an und löscht sie danach.
       - name: Server-Tests gegen echtes PostgreSQL
         run: npm run test:pg

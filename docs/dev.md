@@ -31,24 +31,25 @@ Jede Aufgabe mit Änderungen bekommt einen eigenen Branch in einem eigenen Workt
 scripts/feature.sh feature/fragetyp-schaetzen   # Branch von origin/main, Worktree, .env, npm ci
 ```
 
-Präfixe: `feature/`, `fix/`, `refactor/`, `docs/`, `chore/`. In Claude Code wechselt die Session danach mit EnterWorktree (Pfad aus der Ausgabe) in den Worktree. Startest du eine Session in der App direkt mit Worktree, legt Claude Code ihn selbst an (Branch `claude/…`) und kopiert die Dateien aus `.worktreeinclude`; `npm ci` läuft dann noch nicht.
+Präfixe: `feature/`, `fix/`, `refactor/`, `docs/`, `chore/`. In Claude Code wechselt die Session danach mit EnterWorktree (Pfad aus der Ausgabe) in den Worktree. Startest du eine Session in der App direkt mit Worktree, legt Claude Code ihn selbst an (Branch `claude/…`) und kopiert die Dateien aus `.worktreeinclude`; `npm ci` läuft dann noch nicht. Den Branch benennt die Session vor dem ersten Push nach den Präfixen oben um (`git branch -m feature/<name>`), damit alle Branches einem Schema folgen.
 
 Hooks in `.claude/settings.json` (`.claude/hooks/parallel-sessions.mjs`) halten das durch:
 
-- Beim Start erfährt jede Session, ob sie im Hauptordner oder in einem Worktree steht und welche anderen Worktrees es gibt.
+- Beim Start erfährt jede Session, ob sie im Hauptordner oder in einem Worktree steht, welche anderen Worktrees es gibt und ob ihr `claude/…`-Branch noch umzubenennen ist.
 - Im Hauptordner blockt der Hook Änderungen an versionierten Dateien und Git-Befehle, die Branch, Index, Stash oder Arbeitsdateien ändern (`checkout`, `switch`, `commit`, `add`, `stash`, `reset` …). Lesen, `git fetch` und `git worktree` gehen.
 - In keinem Checkout wird auf `main` committet oder nach `main` gepusht; Änderungen kommen per Pull Request.
 
-Die Hooks gelten nur für Claude. Im Terminal arbeitest du im Hauptordner wie gewohnt.
+Die Hooks gelten nur für Claude. Im Terminal arbeitest du im Hauptordner wie gewohnt; er bleibt auf `main`. Die Tests des Hooks liegen in `.claude/hooks/test/` und laufen mit `npm test`.
 
 `scripts/dev.sh start` richtet einen Worktree beim ersten Start ein: freie Ports ab 3001 (API) und 5174 (Web) und eine eigene Datenbank `openquiz_<ordner>` im gemeinsamen Postgres, eingetragen in die `.env` des Worktrees. Postgres und Mailpit laufen für alle Checkouts nur einmal. Die eigenen Adressen zeigt `scripts/dev.sh status`; `npm run e2e` und `dev-session` nehmen sie aus der `.env`.
 
-Fertig (Branch gemergt):
+Fertig (Pull Request gemergt):
 
 ```bash
-git worktree remove .claude/worktrees/<name>
-docker exec openquiz-postgres-1 dropdb -U openquiz openquiz_<name>
+scripts/feature-remove.sh <name>   # Dev-Server beenden, Datenbank openquiz_<ordner> löschen, Worktree entfernen
 ```
+
+Das Script bricht ab, solange der Worktree nicht committete oder neue Dateien hat. Den Branch löscht es nur, wenn `gh` den Pull Request als gemergt meldet.
 
 ## Datenbank
 
@@ -77,6 +78,7 @@ Im Browser (oder in Playwright) ist dasselbe Token das Cookie `oq_session` für 
 | --- | --- | --- |
 | `npm run check` | Typprüfung, `svelte-check`, Tests (PGlite) | Pre-Commit-Hook und CI |
 | `npm run test:pg` | Server-Tests gegen echtes Postgres in einer Wegwerf-Datenbank | CI, bei SQL-Änderungen |
+| `npm run lint:sh` | Shellcheck über alle Shell-Scripte, feste Version per Docker | CI; nach Änderungen an Scripten |
 | `npm run e2e` | Jede Seite als Gast und Admin im Browser, ohne JS-Fehler und 5xx | CI (Job `e2e`, startet die Umgebung mit `scripts/dev.sh`); lokal nach Änderungen an der Oberfläche, braucht die laufende Umgebung und Docker |
 
 `npm run e2e -- --grep review` führt nur passende Tests aus. Screenshots fehlgeschlagener Tests landen in `e2e/results/`.
