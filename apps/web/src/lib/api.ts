@@ -155,4 +155,5 @@ export type Question = ApiOutput<'GET', '/games/:id/question'>;
 export type AnswerOutcome = ApiOutput<'POST', '/games/:id/answer'>;
 export type Category = ApiOutput<'GET', '/categories'>['categories'][number];
 export type Leaderboard = ApiOutput<'GET', '/leaderboards/:kind'>;
+export type PlayerStats = ApiOutput<'GET', '/me/stats'>;
 export type QuestionContent = ApiOutput<'GET', '/admin/questions'>['questions'][number]['content'];

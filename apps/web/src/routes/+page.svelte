@@ -217,6 +217,7 @@
         {t(`role.${session.role}` as const)} · Elo {session.account.elo} · {t('common.games', { n: session.account.gamesPlayed })}
         {#if session.account.streakDays > 0}· {t('home.streak', { n: session.account.streakDays })}{session.account.playedToday ? '' : t('home.streakKeep')}{/if}
       </p>
+      <a href="/stats">{t('ps.open')}</a>
       {#if session.account.isGuest}
         <a class="button" href="/login">{t('menu.login')}</a>
       {/if}

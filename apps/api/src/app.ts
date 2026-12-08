@@ -46,6 +46,7 @@ import {
   removeSubscription,
   listNotifications,
   getLeaderboard,
+  getPlayerStats,
   adminEditQuestion,
   adminListQuestions,
   adminSearchAccounts,
@@ -287,6 +288,8 @@ export function createApp(ctx: ApiContext) {
       const { role, progress } = await getRoleInfo(services.questions, account.id);
       return c.json({ account: view(account), role, permissions: permissionsOf(role), progress });
     })
+
+    .get('/api/me/stats', async (c) => c.json(await getPlayerStats(services.db, requireAccount(c).id)))
 
     .patch('/api/me', async (c) => {
       const account = requireAccount(c);
