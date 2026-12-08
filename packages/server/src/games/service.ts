@@ -45,7 +45,8 @@ import {
   type QuestionForPlayer,
 } from './types';
 
-const DAY = 86_400_000;
+const HOUR = 3_600_000;
+const DAY = 24 * HOUR;
 
 export const cfg = (deps: GameDeps): GamesConfig => ({ ...DEFAULT_GAMES_CONFIG, ...deps.config });
 /** Sprache einer neuen Partie: die gewünschte, wenn unterstützt, sonst die Voreinstellung. */
@@ -69,8 +70,11 @@ export interface GameRow {
   created_at: Date;
 }
 
-const GAME_COLUMNS = `id, mode, status, player0_id, player1_id, invite_code, state,
-  language, elo_before, elo_after, last_activity_at, created_at`;
+const GAME_COLUMN_NAMES = [
+  'id', 'mode', 'status', 'player0_id', 'player1_id', 'invite_code', 'state',
+  'language', 'elo_before', 'elo_after', 'last_activity_at', 'created_at',
+] as const;
+const GAME_COLUMNS = GAME_COLUMN_NAMES.join(', ');
 
 export async function loadGame(tx: Queryable, id: string, lock = false): Promise<GameRow> {
   const { rows } = await tx.query<GameRow>(
@@ -464,32 +468,42 @@ export async function getGame(deps: GameDeps, gameId: string, accountId: string)
   };
 }
 
+/**
+ * Die eigenen Partien für die Startseite, die sie regelmäßig abfragt. Gegner kommen per JOIN in
+ * derselben Abfrage, nicht einzeln pro Partie: Die Liste hat bis zu 100 Einträge.
+ */
 export async function listGames(deps: GameDeps, accountId: string): Promise<GameSummary[]> {
-  const { rows } = await deps.db.query<GameRow>(
-    `SELECT ${GAME_COLUMNS} FROM games
-      WHERE player0_id = $1 OR player1_id = $1
-      ORDER BY (status IN ('waiting','active')) DESC, last_activity_at DESC LIMIT 100`,
+  const { rows } = await deps.db.query<
+    GameRow & { opp_id: string | null; opp_nickname: string; opp_avatar: string | null; opp_is_guest: boolean }
+  >(
+    `SELECT ${GAME_COLUMN_NAMES.map((c) => `g.${c}`).join(', ')},
+            o.id AS opp_id, o.nickname AS opp_nickname, o.avatar AS opp_avatar, o.is_guest AS opp_is_guest
+       FROM games g
+       LEFT JOIN accounts o ON o.deleted_at IS NULL
+                           AND o.id = CASE WHEN g.player0_id = $1 THEN g.player1_id ELSE g.player0_id END
+      WHERE g.player0_id = $1 OR g.player1_id = $1
+      ORDER BY (g.status IN ('waiting','active')) DESC, g.last_activity_at DESC, g.id LIMIT 100`,
     [accountId],
   );
-  const out: GameSummary[] = [];
-  for (const game of rows) {
+  return rows.map((game) => {
     const slot = slotFor(game, accountId);
     const state = game.state;
     const actor = state ? currentActor(state) : null;
-    out.push({
+    return {
       id: game.id,
       status: game.status,
       mode: game.mode,
       inviteCode: game.status === 'waiting' ? game.invite_code : null,
-      opponent: await loadOpponent(deps.db, slot === 0 ? game.player1_id : game.player0_id),
+      opponent: game.opp_id
+        ? { id: game.opp_id, nickname: game.opp_nickname, avatar: game.opp_avatar, isGuest: game.opp_is_guest }
+        : null,
       myTurn: actor?.slot === slot,
       scores: state ? toPlayerView(state, slot).scores : null,
       mySlot: slot,
       winner: state?.winner ?? null,
       lastActivityAt: new Date(game.last_activity_at),
-    });
-  }
-  return out;
+    };
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -770,7 +784,19 @@ export async function processInactivity(
   let reminded = 0;
   let expired = 0;
 
-  const { rows } = await deps.db.query<{ id: string }>(`SELECT id FROM games WHERE status = 'active'`);
+  // Nur Partien, bei denen `checkInactivity` etwas tun kann: lange genug ohne Zug und noch nicht erinnert,
+  // oder schon verfallen. `last_activity_at` folgt dem Zustand (`saveState`), der Index deckt die Bedingung.
+  // Alle aktiven Partien einzeln zu sperren und zu laden, kostete mit vielen Spielern jeden Lauf viel Zeit.
+  const { rows } = await deps.db.query<{ id: string }>(
+    `SELECT id FROM games
+      WHERE status = 'active' AND last_activity_at <= $1
+        AND (last_activity_at <= $2 OR NOT coalesce((state->>'reminderSent')::boolean, false))
+      ORDER BY last_activity_at, id`,
+    [
+      new Date(now.getTime() - Math.min(GAME_CONFIG.reminderAfterHours, GAME_CONFIG.forfeitAfterHours) * HOUR),
+      new Date(now.getTime() - GAME_CONFIG.forfeitAfterHours * HOUR),
+    ],
+  );
   for (const { id } of rows) {
     const notifications = await deps.db.transaction(async (tx): Promise<Notification[]> => {
       const game = await loadGame(tx, id, true);

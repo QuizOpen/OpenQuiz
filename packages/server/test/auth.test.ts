@@ -135,6 +135,21 @@ describe('Sitzungen', () => {
     expect(rows.map((r) => r.token_hash)).not.toContain(sessionToken);
   });
 
+  it('vermerken die letzte Aktivität höchstens einmal pro Stunde', async () => {
+    const { account, sessionToken } = await createGuest(env.deps, { ip: '5.5.5.8' });
+    const lastSeen = async () =>
+      (await env.deps.db.query<{ t: Date }>('SELECT last_seen_at AS t FROM accounts WHERE id = $1', [account.id])).rows[0]!.t.getTime();
+    const created = await lastSeen();
+
+    env.clock.advance(30 * MINUTE);
+    await getSessionAccount(env.deps.db, sessionToken, env.clock.now);
+    expect(await lastSeen()).toBe(created);
+
+    env.clock.advance(31 * MINUTE);
+    await getSessionAccount(env.deps.db, sessionToken, env.clock.now);
+    expect(await lastSeen()).toBe(env.clock.now.getTime());
+  });
+
   it('kennen keine erfundenen Token', async () => {
     expect(await getSessionAccount(env.deps.db, 'nope', env.clock.now)).toBeNull();
   });

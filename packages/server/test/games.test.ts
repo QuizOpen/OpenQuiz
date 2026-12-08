@@ -587,6 +587,21 @@ describe('Übersicht', () => {
     const detail = await getGame(deps, gameId, a);
     expect(detail.opponent).toBeNull();
   });
+
+  it('nennt in der Liste den Gegner jeder Partie, gelöschte nicht', async () => {
+    const { a, b } = await startedGame();
+    const second = await startedGame();
+    await forfeitGame(deps, second.gameId, second.a);
+
+    const [forA] = await listGames(deps, a);
+    expect(forA!.opponent).toMatchObject({ id: b, nickname: 'Bob', isGuest: false });
+    const [forB] = await listGames(deps, b);
+    expect(forB!.opponent).toMatchObject({ id: a, nickname: 'Alice' });
+
+    await deps.db.query('UPDATE accounts SET deleted_at = $2 WHERE id = $1', [second.b, env.clock.now]);
+    const [forSecondA] = await listGames(deps, second.a);
+    expect(forSecondA!.opponent).toBeNull();
+  });
 });
 
 describe('Inaktivität', () => {
@@ -609,6 +624,24 @@ describe('Inaktivität', () => {
     expect(detail.status).toBe('forfeited');
     expect(detail.view?.winner).toBe(1); // Bob gewinnt, Alice war am Zug und hat nicht gespielt
     expect(events.at(-1)).toEqual({ accountId: b, gameId, kind: 'game_finished' });
+  });
+
+  it('nimmt sich nur Partien vor, bei denen etwas fällig ist', async () => {
+    const quiet = await startedGame();
+    env.clock.advance(25 * HOUR);
+    const fresh = await startedGame();
+    events.length = 0;
+
+    // Die frische Partie ist noch nicht dran; ihr Zustand bleibt unberührt.
+    const before = await readState(fresh.gameId);
+    expect(await processInactivity(deps)).toMatchObject({ reminded: 1, expired: 0 });
+    expect(events).toEqual([{ accountId: quiet.a, gameId: quiet.gameId, kind: 'reminder' }]);
+    expect(await readState(fresh.gameId)).toEqual(before);
+
+    // Erinnert und noch nicht verfallen: nichts zu tun. Danach verfallen beide nacheinander.
+    expect(await processInactivity(deps)).toMatchObject({ reminded: 0, expired: 0 });
+    env.clock.advance(48 * HOUR);
+    expect(await processInactivity(deps)).toMatchObject({ reminded: 1, expired: 1 });
   });
 
   it('setzt die Uhr bei jedem Zug zurück', async () => {

@@ -20,7 +20,13 @@ export async function createSession(
   return token;
 }
 
-/** Liefert das Konto zur Sitzung oder `null`. Vermerkt nebenbei die letzte Aktivität. */
+/**
+ * Wie genau `last_seen_at` stimmt. Es dient nur dem Aufräumen inaktiver Gäste (Tage), deshalb wird es
+ * höchstens so oft geschrieben: Sonst würde jede Anfrage, auch jedes Polling, zu einem UPDATE auf `accounts`.
+ */
+export const LAST_SEEN_RESOLUTION_MS = 60 * 60_000;
+
+/** Liefert das Konto zur Sitzung oder `null`. Vermerkt nebenbei die letzte Aktivität (gedrosselt). */
 export async function getSessionAccount(
   db: Queryable,
   token: string,
@@ -34,8 +40,10 @@ export async function getSessionAccount(
   );
   const row = rows[0];
   if (!row) return null;
+  const account = mapAccount(row);
+  if (now.getTime() - account.lastSeenAt.getTime() < LAST_SEEN_RESOLUTION_MS) return account;
   await db.query('UPDATE accounts SET last_seen_at = $2 WHERE id = $1', [row.id, now]);
-  return { ...mapAccount(row), lastSeenAt: now };
+  return { ...account, lastSeenAt: now };
 }
 
 export async function deleteSession(db: Queryable, token: string): Promise<void> {

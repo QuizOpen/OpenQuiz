@@ -94,9 +94,17 @@ async function main() {
 
   const run = (name: string, fn: () => Promise<unknown>) =>
     fn().catch((err) => console.error(`Hintergrundjob ${name} fehlgeschlagen:`, err));
+  // Ein Lauf, der länger dauert als sein Abstand, wird nicht von einem zweiten überholt.
   const every = (ms: number, name: string, fn: () => Promise<unknown>) => {
-    void run(name, fn);
-    setInterval(() => void run(name, fn), ms).unref();
+    let running = false;
+    const tick = async () => {
+      if (running) return;
+      running = true;
+      await run(name, fn);
+      running = false;
+    };
+    void tick();
+    setInterval(() => void tick(), ms).unref();
   };
   every(10 * 60_000, 'Inaktivität', async () => {
     const r = await processInactivity(games);
