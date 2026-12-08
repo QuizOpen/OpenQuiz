@@ -1,4 +1,5 @@
 import { GAME_CONFIG } from './config';
+import { ROUND_BANDS, fallbackOrder, type BalancingConfig, type Band } from './balancing';
 import { shuffle, type Rng } from './random';
 
 export interface PoolQuestion {
@@ -39,9 +40,19 @@ export function pickCategoryChoices(
   return result;
 }
 
+/** Reihenfolge, in der die Plätze einer Runde besetzt werden: knappe Bänder (schwer, leicht) zuerst. */
+const FILL_ORDER: Record<Band, number> = { hard: 0, easy: 1, medium: 2 };
+
+export interface PickOptions {
+  /** Band jeder Frage; ohne Angabe sind alle mittel, und die Auswahl ist rein zufällig. */
+  bandOf?: (question: PoolQuestion) => Band;
+  balancing?: BalancingConfig;
+}
+
 /**
- * Wählt Fragen für eine Runde. Fragen, die einer der beiden Spieler schon
- * gesehen hat, werden gemieden, solange der Pool groß genug ist.
+ * Wählt Fragen für eine Runde: je eine aus jedem Band (leicht, mittel, schwer), in zufälliger Reihenfolge.
+ * Jeder Platz nimmt zuerst eine Frage, die keiner der beiden Spieler gesehen hat, aus seinem Band, dann
+ * eine ungesehene aus dem Nachbarband (Richtung 2/3), erst danach eine schon gesehene.
  * Der Pool darf nur freigegebene, nicht gesperrte Fragen enthalten.
  */
 export function pickQuestions(
@@ -51,19 +62,33 @@ export function pickQuestions(
   seenIds: ReadonlySet<string>,
   rng: Rng,
   count: number = GAME_CONFIG.questionsPerRound,
+  options: PickOptions = {},
 ): PoolQuestion[] {
-  const inCategory = pool.filter((q) => q.categoryId === categoryId && !excludeIds.has(q.id));
-  const unseen = shuffle(
-    inCategory.filter((q) => !seenIds.has(q.id)),
+  const band = options.bandOf ?? (() => 'medium' as const);
+  const inCategory = shuffle(
+    pool.filter((q) => q.categoryId === categoryId && !excludeIds.has(q.id)),
     rng,
   );
-  const seen = shuffle(
-    inCategory.filter((q) => seenIds.has(q.id)),
-    rng,
-  );
-  const picked = [...unseen, ...seen].slice(0, count);
-  if (picked.length < count) {
-    throw new Error(`Kategorie ${categoryId}: nur ${picked.length} von ${count} Fragen verfügbar`);
+  if (inCategory.length < count) {
+    throw new Error(`Kategorie ${categoryId}: nur ${inCategory.length} von ${count} Fragen verfügbar`);
   }
-  return picked;
+  const buckets = new Map<Band, { unseen: PoolQuestion[]; seen: PoolQuestion[] }>(
+    ROUND_BANDS.map((b) => [b, { unseen: [], seen: [] }]),
+  );
+  for (const q of inCategory) buckets.get(band(q))![seenIds.has(q.id) ? 'seen' : 'unseen'].push(q);
+
+  const targets = Array.from({ length: count }, (_, i) => ROUND_BANDS[i % ROUND_BANDS.length]!).sort(
+    (a, b) => FILL_ORDER[a] - FILL_ORDER[b],
+  );
+  const picked = targets.map((target) => {
+    const order = fallbackOrder(target, options.balancing);
+    for (const kind of ['unseen', 'seen'] as const) {
+      for (const b of order) {
+        const q = buckets.get(b)![kind].pop();
+        if (q) return q;
+      }
+    }
+    throw new Error(`Kategorie ${categoryId}: zu wenige Fragen`);
+  });
+  return shuffle(picked, rng);
 }

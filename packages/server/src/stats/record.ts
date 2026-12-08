@@ -24,12 +24,19 @@ export async function recordProgress(tx: Queryable, game: RecordedGame, before: 
   for (const a of answers) {
     const accountId = a.slot === 0 ? game.player0_id : game.player1_id;
     await tx.query(
-      `INSERT INTO answer_log (game_id, round_index, question_index, slot, question_id, version, category_id,
-                               account_id, mode, elo, choice, correct, elapsed_ms, answered_at)
-       SELECT $1, $2, $3, $4, q.id, COALESCE($6::int, q.current_version), $7,
-              $8::uuid, $9, (SELECT elo FROM accounts WHERE id = $8::uuid), $10, $11, $12, $13
-         FROM questions q WHERE q.id = $5
-       ON CONFLICT DO NOTHING`,
+      `WITH logged AS (
+         INSERT INTO answer_log (game_id, round_index, question_index, slot, question_id, version, category_id,
+                                 account_id, mode, elo, choice, correct, elapsed_ms, answered_at)
+         SELECT $1, $2, $3, $4, q.id, COALESCE($6::int, q.current_version), $7,
+                $8::uuid, $9, (SELECT elo FROM accounts WHERE id = $8::uuid), $10, $11, $12, $13
+           FROM questions q WHERE q.id = $5
+         ON CONFLICT DO NOTHING
+         RETURNING question_id, version, correct)
+       -- Zähler für das Band der Frage (Balancing), nur wenn die Antwort wirklich neu ist.
+       INSERT INTO answer_tallies (question_id, version, answers, correct)
+       SELECT question_id, version, 1, correct::int FROM logged
+       ON CONFLICT (question_id, version) DO UPDATE
+          SET answers = answer_tallies.answers + 1, correct = answer_tallies.correct + EXCLUDED.correct`,
       [
         game.id,
         a.roundIndex,

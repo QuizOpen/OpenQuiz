@@ -1,3 +1,4 @@
+import { DEFAULT_BALANCING_CONFIG, type BalancingConfig } from '@openquiz/core';
 import type { Queryable } from '../db/types';
 import { nowOf, requirePermission } from '../questions/roles';
 import {
@@ -18,6 +19,16 @@ export async function loadStatsConfig(db: Queryable): Promise<StatsConfig> {
   const { rows } = await db.query<{ value: Partial<StatsConfig> }>("SELECT value FROM settings WHERE key = 'stats'");
   const v = rows[0]?.value ?? {};
   return { ...DEFAULT_STATS_CONFIG, ...v, target: { ...DEFAULT_STATS_CONFIG.target, ...v.target } };
+}
+
+/**
+ * Grenzen der Bänder (Tabelle `settings`, Schlüssel `balancing`) und die Mindestmenge an Antworten,
+ * ab der eine Frage überhaupt eingeordnet wird (dieselbe wie für die Bewertung in der Statistik).
+ */
+export async function loadBalancing(db: Queryable): Promise<{ config: BalancingConfig; minAnswers: number }> {
+  const { rows } = await db.query<{ value: Partial<BalancingConfig> }>("SELECT value FROM settings WHERE key = 'balancing'");
+  const stats = await loadStatsConfig(db);
+  return { config: { ...DEFAULT_BALANCING_CONFIG, ...rows[0]?.value }, minAnswers: stats.minAnswers };
 }
 
 const rate = (correct: number, answers: number): number | null => (answers > 0 ? correct / answers : null);

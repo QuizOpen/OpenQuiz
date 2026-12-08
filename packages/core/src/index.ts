@@ -9,3 +9,4 @@ export * from './progression';
 export * from './settlement';
 export * from './lifecycle';
 export * from './record';
+export * from './balancing';

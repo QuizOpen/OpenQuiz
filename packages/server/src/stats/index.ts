@@ -1,2 +1,2 @@
 export * from './types';
-export { adminQuestionStats, adminStatsOverview, loadQuestionStats, loadStatsConfig } from './service';
+export { adminQuestionStats, adminStatsOverview, loadBalancing, loadQuestionStats, loadStatsConfig } from './service';
