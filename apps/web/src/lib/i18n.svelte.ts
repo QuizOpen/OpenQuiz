@@ -96,6 +96,13 @@ const de = {
   'notify.disableFailed': 'Deaktivieren fehlgeschlagen',
   'notify.disable': 'Benachrichtigungen ausschalten',
   'notify.enable': 'Benachrichtigungen aktivieren',
+  'notify.tabOnly': 'Benachrichtigungen kommen, solange OpenQuiz in einem Tab geöffnet ist.',
+  'notify.askTitle': 'Bescheid geben, wenn du dran bist?',
+  'notify.askText': 'OpenQuiz schickt dir eine Benachrichtigung, sobald du wieder spielen kannst.',
+  'notify.askYes': 'Ja, benachrichtigen',
+  'notify.askNo': 'Nicht jetzt',
+  'notify.turnTitle': 'Du bist dran',
+  'notify.turnBody': '{name} hat gespielt.',
 
   // Fragenformular
   'qf.category': 'Kategorie',
@@ -126,12 +133,13 @@ const de = {
   'game.shareInviteText': 'Schicke diesen Link an deinen Freund. Sobald er ihn öffnet, startet die Partie – ganz ohne Konto.',
   'game.inviteLink': 'Einladungslink',
   'game.linkCopied': 'Link kopiert ✓',
+  'game.copyLink': 'Link kopieren',
   'game.share': 'Teilen',
   'game.withdrawInvite': 'Einladung zurückziehen',
   'game.you': 'Du',
   'game.friendGame': 'Freundespartie',
   'game.forfeited': 'Die Partie wurde aufgegeben oder ist verfallen.',
-  'game.rematch': 'Neue Herausforderung',
+  'game.rematch': 'Revanche',
   'game.chooseCategory': 'Runde {n}: Wähle eine Kategorie',
   'game.questionOf': 'Frage {n}/{total}',
   'game.correct': 'Richtig!',
@@ -308,6 +316,7 @@ const de = {
   'join.notFound': 'Einladung nicht gefunden',
   'join.notFoundText': 'Der Link wurde schon benutzt oder zurückgezogen.',
   'join.otherLanguage': 'Die Fragen dieser Partie sind auf {language}.',
+  'invite.text': 'Das ist dein persönlicher Link. Er läuft nicht ab: Jeder, der ihn öffnet, startet eine neue Partie gegen dich – ganz ohne Konto.',
 } satisfies Record<string, Msg>;
 
 export type Key = keyof typeof de;
@@ -386,6 +395,13 @@ const en: Record<Key, Msg> = {
   'notify.disableFailed': 'Disabling failed',
   'notify.disable': 'Turn off notifications',
   'notify.enable': 'Turn on notifications',
+  'notify.tabOnly': 'Notifications arrive while OpenQuiz is open in a tab.',
+  'notify.askTitle': "Let you know when it's your turn?",
+  'notify.askText': 'OpenQuiz sends you a notification as soon as you can play again.',
+  'notify.askYes': 'Yes, notify me',
+  'notify.askNo': 'Not now',
+  'notify.turnTitle': 'Your turn',
+  'notify.turnBody': '{name} has played.',
 
   'qf.category': 'Category',
   'qf.question': 'Question',
@@ -413,12 +429,13 @@ const en: Record<Key, Msg> = {
   'game.shareInviteText': 'Send this link to your friend. As soon as they open it, the game starts – no account needed.',
   'game.inviteLink': 'Invitation link',
   'game.linkCopied': 'Link copied ✓',
+  'game.copyLink': 'Copy link',
   'game.share': 'Share',
   'game.withdrawInvite': 'Withdraw invitation',
   'game.you': 'You',
   'game.friendGame': 'Friend game',
   'game.forfeited': 'The game was forfeited or expired.',
-  'game.rematch': 'New challenge',
+  'game.rematch': 'Rematch',
   'game.chooseCategory': 'Round {n}: Choose a category',
   'game.questionOf': 'Question {n}/{total}',
   'game.correct': 'Correct!',
@@ -589,6 +606,7 @@ const en: Record<Key, Msg> = {
   'join.notFound': 'Invitation not found',
   'join.notFoundText': 'The link has already been used or was withdrawn.',
   'join.otherLanguage': 'The questions in this game are in {language}.',
+  'invite.text': 'This is your personal link. It never expires: anyone who opens it starts a new game against you – no account needed.',
 };
 
 /** Englische Namen der fest eingebauten Kategorien (siehe Migration 0004). */

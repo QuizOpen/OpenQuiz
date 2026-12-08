@@ -7,12 +7,13 @@
 # Branch-Präfixe: feature, fix, refactor, docs, chore. Kopiert die Dateien aus .worktreeinclude (z. B. .env)
 # und installiert die Abhängigkeiten. Eigene Ports und Datenbank vergibt scripts/dev.sh beim ersten Start.
 # Danach in Claude Code: EnterWorktree mit dem ausgegebenen Pfad; im Terminal: cd dorthin.
+# Aufräumen nach dem Merge: scripts/feature-remove.sh <name>.
 set -euo pipefail
 
 branch=${1:-}
 base=${2:-origin/main}
 if [[ ! "$branch" =~ ^(feature|fix|refactor|docs|chore)/[a-z0-9][a-z0-9._-]*$ ]]; then
-  sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//' >&2
+  sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//' >&2
   exit 1
 fi
 

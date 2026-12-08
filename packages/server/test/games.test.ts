@@ -9,15 +9,17 @@ import {
   startQuestion,
   getGame,
   getInvite,
+  getInviteLink,
   getRoundReview,
   joinFriendGame,
   listGames,
   processInactivity,
+  startRematch,
   submitAnswer,
   type GameDeps,
   type NotificationKind,
 } from '../src/games';
-import { createTestEnv, makeAccount, seedQuestions, shownIndex, type TestEnv } from './helpers';
+import { createTestEnv, makeAccount, playFriendGame, seedQuestions, shownIndex, type TestEnv } from './helpers';
 
 const MINUTE = 60_000;
 const HOUR = 3_600_000;
@@ -72,6 +74,143 @@ async function playTurn(gameId: string, ids: [string, string], correct: boolean)
   const q = state.rounds[actor.roundIndex]!.questions[actor.questionIndex]!;
   await submitAnswer(deps, gameId, account, shownIndex(gameId, actor.slot, actor.roundIndex, actor.questionIndex, correct ? q.correctIndex : (q.correctIndex + 1) % 4));
 }
+
+describe('Persönlicher Einladungslink', () => {
+  it('bleibt für jeden Spieler derselbe und läuft nie ab', async () => {
+    const a = await makeAccount(deps.db, { nickname: 'Alice' });
+    const { inviteCode } = await getInviteLink(deps, a);
+    expect(inviteCode.length).toBeGreaterThanOrEqual(12);
+    expect((await getInviteLink(deps, a)).inviteCode).toBe(inviteCode);
+    env.clock.advance(400 * DAY);
+    await processInactivity(deps);
+    const invite = await getInvite(deps, inviteCode);
+    expect(invite).toMatchObject({ gameId: null, expired: false, creator: { nickname: 'Alice' } });
+  });
+
+  it('startet bei jedem Beitritt eine neue Partie gegen den Besitzer, der zuerst dran ist', async () => {
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db);
+    const c = await makeAccount(deps.db);
+    const { inviteCode } = await getInviteLink(deps, a);
+    const first = await joinFriendGame(deps, inviteCode, b);
+    const second = await joinFriendGame(deps, inviteCode, c);
+    expect(first.gameId).not.toBe(second.gameId);
+    for (const { gameId } of [first, second]) {
+      const detail = await getGame(deps, gameId, a);
+      expect(detail).toMatchObject({ status: 'active', mode: 'friend', inviteCode: null });
+      expect(detail.view?.turn).toMatchObject({ slot: 0, action: 'choose_category' });
+    }
+    expect(events.map((e) => [e.accountId, e.kind])).toEqual([[a, 'game_started'], [a, 'game_started']]);
+  });
+
+  it('führt in die laufende Partie, statt eine zweite gegen denselben Spieler anzulegen', async () => {
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db);
+    const { inviteCode } = await getInviteLink(deps, a);
+    const { gameId } = await joinFriendGame(deps, inviteCode, b);
+    expect((await joinFriendGame(deps, inviteCode, b)).gameId).toBe(gameId);
+    expect(events).toHaveLength(1);
+
+    await forfeitGame(deps, gameId, b);
+    const next = await joinFriendGame(deps, inviteCode, b);
+    expect(next.gameId).not.toBe(gameId);
+  });
+
+  it('verbietet den eigenen Link und respektiert Blockierungen', async () => {
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db);
+    const { inviteCode } = await getInviteLink(deps, a);
+    await expectGameError(joinFriendGame(deps, inviteCode, a), 'self_join');
+    await deps.db.query('INSERT INTO blocks (blocker_id, blocked_id) VALUES ($1, $2)', [a, b]);
+    await expectGameError(joinFriendGame(deps, inviteCode, b), 'blocked');
+  });
+
+  it('achtet auf das Partie-Limit des Beitretenden und des Besitzers', async () => {
+    const host = await makeAccount(deps.db, { guest: true, nickname: 'Hosty' });
+    const { inviteCode } = await getInviteLink(deps, host);
+    for (let i = 0; i < 3; i++) await createFriendGame(deps, host);
+    const b = await makeAccount(deps.db);
+    await expect(joinFriendGame(deps, inviteCode, b)).rejects.toMatchObject({ code: 'limit_reached', params: { name: 'Hosty' } });
+
+    const guest = await makeAccount(deps.db, { guest: true });
+    for (let i = 0; i < 3; i++) await createFriendGame(deps, guest);
+    const other = await makeAccount(deps.db);
+    const link = await getInviteLink(deps, other);
+    await expectGameError(joinFriendGame(deps, link.inviteCode, guest), 'limit_reached');
+  });
+
+  it('spielt in der Sprache, die der Besitzer zuletzt hatte', async () => {
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db);
+    const { inviteCode } = await getInviteLink(deps, a, 'de');
+    await getInviteLink(deps, a, 'en');
+    expect((await getInvite(deps, inviteCode)).language).toBe('en');
+    await seedQuestions(deps.db, 20, ['geografie', 'sport', 'musik', 'film'], 'en');
+    const { gameId } = await joinFriendGame(deps, inviteCode, b);
+    const { rows } = await deps.db.query<{ language: string }>('SELECT language FROM games WHERE id = $1', [gameId]);
+    expect(rows[0]!.language).toBe('en');
+  });
+
+  it('gilt nicht mehr, wenn das Konto des Besitzers gelöscht ist', async () => {
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db);
+    const { inviteCode } = await getInviteLink(deps, a);
+    await deps.db.query('UPDATE accounts SET deleted_at = $2 WHERE id = $1', [a, env.clock.now]);
+    await expectGameError(getInvite(deps, inviteCode), 'not_found');
+    await expectGameError(joinFriendGame(deps, inviteCode, b), 'not_found');
+  });
+});
+
+describe('Revanche', () => {
+  it('startet sofort eine neue Partie gegen denselben Gegner, wer sie fordert, ist zuerst dran', async () => {
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db, { nickname: 'Bob' });
+    const old = await playFriendGame(deps, a, b, [true, false]);
+    events.length = 0;
+    const { gameId } = await startRematch(deps, old, b);
+    expect(gameId).not.toBe(old);
+    const detail = await getGame(deps, gameId, b);
+    expect(detail).toMatchObject({ status: 'active', mode: 'friend', inviteCode: null });
+    expect(detail.view?.turn).toMatchObject({ slot: detail.view?.mySlot, action: 'choose_category' });
+    expect((await getGame(deps, gameId, a)).opponent?.nickname).toBe('Bob');
+    // Der Gegner hört davon erst, wenn er dran ist.
+    expect(events).toEqual([]);
+  });
+
+  it('führt in die laufende Partie, wenn beide gleichzeitig Revanche fordern', async () => {
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db);
+    const old = await playFriendGame(deps, a, b, [true, false]);
+    const first = await startRematch(deps, old, a);
+    expect((await startRematch(deps, old, b)).gameId).toBe(first.gameId);
+  });
+
+  it('gibt es nur nach einer beendeten Partie, nur für Beteiligte und nicht bei Blockierung', async () => {
+    const { gameId, a, b } = await startedGame();
+    await expectGameError(startRematch(deps, gameId, a), 'invalid_state');
+    const stranger = await makeAccount(deps.db);
+    await forfeitGame(deps, gameId, b);
+    await expectGameError(startRematch(deps, gameId, stranger), 'forbidden');
+    await deps.db.query('INSERT INTO blocks (blocker_id, blocked_id) VALUES ($1, $2)', [b, a]);
+    await expectGameError(startRematch(deps, gameId, a), 'blocked');
+  });
+
+  it('achtet auf das Partie-Limit des Gegners', async () => {
+    const a = await makeAccount(deps.db);
+    const guest = await makeAccount(deps.db, { guest: true, nickname: 'Gasti' });
+    const old = await playFriendGame(deps, a, guest, [true, false]);
+    for (let i = 0; i < 3; i++) await createFriendGame(deps, guest);
+    await expect(startRematch(deps, old, a)).rejects.toMatchObject({ code: 'limit_reached', params: { name: 'Gasti' } });
+  });
+
+  it('scheitert, wenn das Konto des Gegners gelöscht ist', async () => {
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db);
+    const old = await playFriendGame(deps, a, b, [true, false]);
+    await deps.db.query('UPDATE accounts SET deleted_at = $2 WHERE id = $1', [b, env.clock.now]);
+    await expectGameError(startRematch(deps, old, a), 'not_found');
+  });
+});
 
 describe('Einladung und Beitritt', () => {
   it('erzeugt eine wartende Partie mit Einladungscode', async () => {

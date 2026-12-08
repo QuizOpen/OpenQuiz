@@ -1,75 +1,17 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { api } from '#lib/api.ts';
+  import { notifications } from '#lib/notifications.svelte.ts';
   import { t } from '#lib/i18n.svelte.ts';
 
-  let supported = $state(false);
-  let enabled = $state(false);
-  let busy = $state(false);
-  let error = $state('');
-  let publicKey = $state<string | null>(null);
-
-  function keyToBytes(base64url: string): Uint8Array<ArrayBuffer> {
-    const pad = '='.repeat((4 - (base64url.length % 4)) % 4);
-    const raw = atob((base64url + pad).replace(/-/g, '+').replace(/_/g, '/'));
-    return Uint8Array.from(raw, (c) => c.charCodeAt(0)) as Uint8Array<ArrayBuffer>;
-  }
-
-  onMount(async () => {
-    if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) return;
-    try {
-      const config = await api('GET', '/push/config');
-      if (!config.webpush) return; // Betreiber hat Web-Push nicht eingerichtet
-      publicKey = config.webpush.publicKey;
-      const reg = await navigator.serviceWorker.register('/sw.js');
-      enabled = Boolean(await reg.pushManager.getSubscription());
-      supported = true;
-    } catch {
-      /* Push nicht verfügbar */
-    }
-  });
-
-  async function enable() {
-    busy = true;
-    error = '';
-    try {
-      if ((await Notification.requestPermission()) !== 'granted') throw new Error(t('notify.denied'));
-      const reg = await navigator.serviceWorker.ready;
-      const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyToBytes(publicKey!) });
-      const json = sub.toJSON();
-      await api('POST', '/push/subscriptions', { body: { channel: 'webpush', endpoint: sub.endpoint, keys: json.keys } });
-      enabled = true;
-    } catch (e) {
-      error = e instanceof Error ? e.message : t('notify.enableFailed');
-    } finally {
-      busy = false;
-    }
-  }
-
-  async function disable() {
-    busy = true;
-    error = '';
-    try {
-      const reg = await navigator.serviceWorker.ready;
-      const sub = await reg.pushManager.getSubscription();
-      if (sub) {
-        await api('DELETE', '/push/subscriptions', { body: { channel: 'webpush', endpoint: sub.endpoint } });
-        await sub.unsubscribe();
-      }
-      enabled = false;
-    } catch (e) {
-      error = e instanceof Error ? e.message : t('notify.disableFailed');
-    } finally {
-      busy = false;
-    }
-  }
+  onMount(() => void notifications.init());
 </script>
 
-{#if supported}
-  {#if enabled}
-    <button class="secondary" disabled={busy} onclick={disable}>{t('notify.disable')}</button>
+{#if notifications.supported && notifications.permission !== 'denied'}
+  {#if notifications.enabled}
+    <button class="secondary" disabled={notifications.busy} onclick={() => notifications.disable()}>{t('notify.disable')}</button>
+    {#if !notifications.push}<p class="muted">{t('notify.tabOnly')}</p>{/if}
   {:else}
-    <button class="secondary" disabled={busy} onclick={enable}>{t('notify.enable')}</button>
+    <button class="secondary" disabled={notifications.busy} onclick={() => notifications.enable()}>{t('notify.enable')}</button>
   {/if}
-  {#if error}<p class="error">{error}</p>{/if}
+  {#if notifications.error}<p class="error">{notifications.error}</p>{/if}
 {/if}

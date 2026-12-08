@@ -115,19 +115,29 @@ export async function notify(deps: GameDeps, accountId: string | null | undefine
 // Einladungen und Beitritt
 // ---------------------------------------------------------------------------
 
-export async function assertBelowGameLimit(deps: GameDeps, tx: Queryable, accountId: string): Promise<void> {
+/** Wie viele laufende oder wartende Partien ein Konto hat und wie viele es haben darf. */
+async function gameLoad(deps: GameDeps, tx: Queryable, accountId: string): Promise<{ isGuest: boolean; count: number; limit: number }> {
   const { rows } = await tx.query<{ is_guest: boolean }>('SELECT is_guest FROM accounts WHERE id = $1', [accountId]);
   if (!rows[0]) throw new GameError('forbidden', 'Konto nicht gefunden');
-  const limit = rows[0].is_guest ? cfg(deps).maxActiveGamesGuest : cfg(deps).maxActiveGamesRegistered;
+  const isGuest = rows[0].is_guest;
   const count = await tx.query<{ n: number }>(
     `SELECT count(*)::int AS n FROM games
       WHERE status IN ('waiting', 'active') AND (player0_id = $1 OR player1_id = $1)`,
     [accountId],
   );
-  if ((count.rows[0]?.n ?? 0) >= limit) {
+  return {
+    isGuest,
+    count: count.rows[0]?.n ?? 0,
+    limit: isGuest ? cfg(deps).maxActiveGamesGuest : cfg(deps).maxActiveGamesRegistered,
+  };
+}
+
+export async function assertBelowGameLimit(deps: GameDeps, tx: Queryable, accountId: string): Promise<void> {
+  const { isGuest, count, limit } = await gameLoad(deps, tx, accountId);
+  if (count >= limit) {
     throw new GameError(
       'limit_reached',
-      rows[0].is_guest
+      isGuest
         ? 'Als Gast kannst du höchstens {limit} Partien gleichzeitig spielen. Sichere dein Konto per E-Mail für mehr.'
         : 'Du kannst höchstens {limit} Partien gleichzeitig spielen.',
       { limit },
@@ -175,8 +185,118 @@ export async function createFriendGame(
   });
 }
 
+// Persönlicher Einladungslink: gehört einem Spieler, läuft nie ab, beliebig oft nutzbar.
+// Jeder Beitritt startet eine neue Freundespartie gegen den Besitzer. Codes einzelner wartender
+// Partien (`games.invite_code`, siehe `createFriendGame`) gelten daneben weiter, bis sie verfallen.
+
+/**
+ * Liefert den persönlichen Einladungscode des Spielers und legt ihn beim ersten Mal an.
+ * `language` ist die Sprache der Fragen für Partien über den Link; sie folgt dem Besitzer.
+ */
+export async function getInviteLink(deps: GameDeps, accountId: string, language?: string | null): Promise<{ inviteCode: string }> {
+  const lang = gameLanguage(deps, language);
+  return deps.db.transaction(async (tx) => {
+    const { rows } = await tx.query<{ code: string }>(
+      `SELECT code FROM invite_links WHERE account_id = $1 ORDER BY created_at, code LIMIT 1`,
+      [accountId],
+    );
+    if (rows[0]) {
+      await tx.query('UPDATE invite_links SET language = $2 WHERE account_id = $1', [accountId, lang]);
+      return { inviteCode: rows[0].code };
+    }
+    const inviteCode = randomBytes(9).toString('base64url');
+    await tx.query(
+      'INSERT INTO invite_links (code, account_id, language, created_at) VALUES ($1, $2, $3, $4)',
+      [inviteCode, accountId, lang, nowOf(deps)],
+    );
+    return { inviteCode };
+  });
+}
+
+interface PersonalInvite {
+  owner: OpponentInfo;
+  language: string;
+}
+
+async function findPersonalInvite(tx: Queryable, code: string): Promise<PersonalInvite | null> {
+  const { rows } = await tx.query<{ language: string; id: string; nickname: string; avatar: string | null; is_guest: boolean }>(
+    `SELECT l.language, a.id, a.nickname, a.avatar, a.is_guest
+       FROM invite_links l JOIN accounts a ON a.id = l.account_id
+      WHERE l.code = $1 AND a.deleted_at IS NULL`,
+    [code],
+  );
+  const r = rows[0];
+  return r ? { language: r.language, owner: { id: r.id, nickname: r.nickname, avatar: r.avatar, isGuest: r.is_guest } } : null;
+}
+
+interface Player {
+  id: string;
+  nickname: string;
+}
+
+/**
+ * Startet sofort eine Freundespartie: `starter` ist zuerst dran, `actor` hat sie ausgelöst (einer der beiden).
+ * Läuft zwischen beiden schon eine Freundespartie, geht es dorthin statt in eine zweite (`started: false`).
+ */
+async function startFriendGameNow(
+  deps: GameDeps,
+  starter: Player,
+  second: Player,
+  actor: string,
+  language: string,
+): Promise<{ gameId: string; started: boolean }> {
+  const now = nowOf(deps);
+  if (starter.id === second.id) throw new GameError('self_join', 'Du kannst nicht gegen dich selbst spielen');
+  const other = actor === starter.id ? second : starter;
+  return deps.db.transaction(async (tx) => {
+    // Beide Konten sperren, damit zwei gleichzeitige Klicks nicht zwei Partien anlegen.
+    await tx.query('SELECT id FROM accounts WHERE id IN ($1, $2) ORDER BY id FOR UPDATE', [starter.id, second.id]);
+    if (await isBlocked(tx, starter.id, second.id)) throw new GameError('blocked', 'Diese Partie ist nicht möglich');
+    const running = await tx.query<{ id: string }>(
+      `SELECT id FROM games
+        WHERE mode = 'friend' AND status = 'active'
+          AND ((player0_id = $1 AND player1_id = $2) OR (player0_id = $2 AND player1_id = $1))
+        ORDER BY created_at DESC, id LIMIT 1`,
+      [starter.id, second.id],
+    );
+    if (running.rows[0]) return { gameId: running.rows[0].id, started: false };
+    await assertBelowGameLimit(deps, tx, actor);
+    const otherLoad = await gameLoad(deps, tx, other.id);
+    if (otherLoad.count >= otherLoad.limit) {
+      throw new GameError('limit_reached', '{name} spielt gerade zu viele Partien gleichzeitig. Versuche es später noch einmal.', {
+        name: other.nickname,
+      });
+    }
+    const { rows } = await tx.query<{ id: string }>(
+      `INSERT INTO games (mode, status, player0_id, language, last_activity_at, created_at)
+       VALUES ('friend', 'waiting', $1, $2, $3, $3) RETURNING id`,
+      [starter.id, language, now],
+    );
+    const game = await loadGame(tx, rows[0]!.id, true);
+    await startGame(deps, tx, game, starter.id, second.id, now);
+    return { gameId: game.id, started: true };
+  });
+}
+
+/**
+ * Revanche: startet sofort eine neue Freundespartie gegen den Gegner einer beendeten Partie, in derselben
+ * Sprache. Wer sie auslöst, ist zuerst dran; der Gegner erfährt es mit „Du bist dran“, sobald er spielen kann.
+ */
+export async function startRematch(deps: GameDeps, gameId: string, accountId: string): Promise<{ gameId: string }> {
+  const game = await loadGame(deps.db, gameId);
+  const slot = slotFor(game, accountId);
+  if (game.status === 'waiting') throw new GameError('invalid_state', 'Die Partie hat noch nicht begonnen');
+  if (game.status === 'active') throw new GameError('invalid_state', 'Die Partie läuft bereits');
+  const me = await loadOpponent(deps.db, accountId);
+  const opponent = await loadOpponent(deps.db, slot === 0 ? game.player1_id : game.player0_id);
+  if (!me || !opponent) throw new GameError('not_found', 'Dein Gegner hat kein Konto mehr');
+  const { gameId: next } = await startFriendGameNow(deps, me, opponent, accountId, game.language);
+  return { gameId: next };
+}
+
 export interface InviteInfo {
-  gameId: string;
+  /** Wartende Partie hinter dem Link; `null` beim persönlichen Link, der erst beim Beitritt eine anlegt. */
+  gameId: string | null;
   creator: OpponentInfo;
   expired: boolean;
   /** Sprache der Fragen in dieser Partie. */
@@ -185,6 +305,8 @@ export interface InviteInfo {
 
 /** Vorschau für den Einladungslink; verlangt kein Konto. */
 export async function getInvite(deps: GameDeps, inviteCode: string): Promise<InviteInfo> {
+  const personal = await findPersonalInvite(deps.db, inviteCode);
+  if (personal) return { gameId: null, creator: personal.owner, expired: false, language: personal.language };
   const { rows } = await deps.db.query<{
     id: string;
     created_at: Date;
@@ -251,8 +373,17 @@ export async function startGame(
   return state;
 }
 
-/** Nimmt eine Einladung an. Nach dem Beitritt ist der Einladende zuerst dran. */
+/** Nimmt eine Einladung an (persönlicher Link oder wartende Partie). Nach dem Beitritt ist der Einladende zuerst dran. */
 export async function joinFriendGame(deps: GameDeps, inviteCode: string, accountId: string): Promise<{ gameId: string }> {
+  const personal = await findPersonalInvite(deps.db, inviteCode);
+  if (personal) {
+    // Der Besitzer ist zuerst dran.
+    const joiner = await loadOpponent(deps.db, accountId);
+    if (!joiner) throw new GameError('forbidden', 'Konto nicht gefunden');
+    const joined = await startFriendGameNow(deps, personal.owner, joiner, accountId, personal.language);
+    if (joined.started) await notify(deps, personal.owner.id, joined.gameId, 'game_started');
+    return { gameId: joined.gameId };
+  }
   const now = nowOf(deps);
   const result = await deps.db.transaction(async (tx) => {
     const found = await tx.query<{ id: string }>(

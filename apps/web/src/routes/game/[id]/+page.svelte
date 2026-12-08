@@ -1,8 +1,11 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
-  import { onMount } from 'svelte';
-  import { api, serverUrl, type ApiOutput } from '#lib/api.ts';
+  import { onMount, untrack } from 'svelte';
+  import { APP_MODE, api, inviteUrl, type ApiOutput } from '#lib/api.ts';
+  import InviteShare from '#lib/InviteShare.svelte';
+  import NotifyPrompt from '#lib/NotifyPrompt.svelte';
+  import { notifications, watchTurns } from '#lib/notifications.svelte.ts';
   import { session } from '#lib/session.svelte.ts';
   import { REPORT_REASON_KEYS, categoryName, reportReason as reasonLabel, t } from '#lib/i18n.svelte.ts';
   import { browserClock, createTurn, emptyTurnView } from '#lib/turn.ts';
@@ -35,8 +38,6 @@
 
   let pollTimer: ReturnType<typeof setInterval> | undefined;
 
-  let copied = $state(false);
-
   /** Fragen abgeschlossener Runden, ohne Zeitdruck meldbar/korrigierbar. */
   type ReviewQ = ApiOutput<'GET', '/games/:id/rounds/:round/review'>['questions'][number];
   let reviews = $state<Record<number, ReviewQ[]>>({});
@@ -49,9 +50,7 @@
   const turn = $derived(view?.turn ?? null);
   const myTurn = $derived(!!turn && turn.slot === mySlot);
   const catName = (cid: string | null) => categoryName(cid, (cid && detail?.categories[cid]) || '');
-  const inviteLink = $derived(
-    detail?.inviteCode ? `${serverUrl() || location.origin}/join/${detail.inviteCode}` : '',
-  );
+  const inviteLink = $derived(detail?.inviteCode ? inviteUrl(detail.inviteCode) : '');
 
   async function forfeit() {
     if (!confirm(t('game.confirmForfeit'))) return;
@@ -69,21 +68,6 @@
     } catch (e) {
       fail(e);
     }
-  }
-
-  async function share() {
-    const text = t('game.shareText');
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: 'OpenQuiz', text, url: inviteLink });
-        return;
-      } catch {
-        /* abgebrochen: Link wird kopiert */
-      }
-    }
-    await navigator.clipboard?.writeText(inviteLink);
-    copied = true;
-    setTimeout(() => (copied = false), 2000);
   }
 
   async function toggleRound(i: number) {
@@ -123,9 +107,10 @@
     void goto('/contribute');
   }
 
+  /** Startet sofort eine neue Partie gegen denselben Gegner. */
   async function rematch() {
     try {
-      const g = await api('POST', '/games');
+      const g = await api('POST', '/games/:id/rematch', { params: { id } });
       await goto(`/game/${g.gameId}`);
     } catch (e) {
       fail(e);
@@ -153,6 +138,25 @@
       clearInterval(pollTimer);
       document.removeEventListener('visibilitychange', onVisible);
     };
+  });
+
+  // Wechsel auf eine andere Partie (Revanche): SvelteKit behält die Seite, also den Stand der alten verwerfen.
+  let shownId = untrack(() => id);
+  $effect(() => {
+    if (id === shownId) return;
+    shownId = id;
+    turnFlow.dispose();
+    Object.assign(ui, emptyTurnView());
+    reviews = {};
+    openRound = null;
+    reportReason = {};
+    reportState = {};
+    void load();
+  });
+
+  // Wird man beim Nachladen wieder dran, Bescheid geben (nur wenn der Tab im Hintergrund liegt).
+  $effect(() => {
+    if (detail?.status === 'active') watchTurns([{ id: detail.id, myTurn, opponent: detail.opponent?.nickname ?? null }], false);
   });
 
   // Im Tab-Titel anzeigen, dass man dran ist (hilft, wenn das Fenster im Hintergrund liegt).
@@ -189,8 +193,7 @@
   <div class="card stack">
     <h1>{t('game.shareInvite')}</h1>
     <p class="muted">{t('game.shareInviteText')}</p>
-    <input readonly value={inviteLink} aria-label={t('game.inviteLink')} onfocus={(e) => e.currentTarget.select()} />
-    <button onclick={share}>{copied ? t('game.linkCopied') : t('game.share')}</button>
+    <InviteShare link={inviteLink} />
     <button class="danger" onclick={cancelInvite}>{t('game.withdrawInvite')}</button>
   </div>
 {:else if view}
@@ -209,26 +212,8 @@
       </div>
     </div>
 
-    {#if result}
-      <div class="card stack">
-        <h1 class={result.cls}>{result.text}</h1>
-        {#if detail.status === 'forfeited'}<p class="muted">{t('game.forfeited')}</p>{/if}
-        {#if detail.eloChange !== null}
-          <p>Elo: <strong>{detail.eloChange >= 0 ? '+' : ''}{detail.eloChange}</strong></p>
-        {/if}
-        <div class="row wrap">
-          {#if detail.mode === 'friend'}<button onclick={rematch}>{t('game.rematch')}</button>{/if}
-          <a class="button secondary" href="/">{t('common.home')}</a>
-        </div>
-      </div>
-    {:else if myTurn && turn?.action === 'choose_category'}
-      <div class="card stack">
-        <h2>{t('game.chooseCategory', { n: turn.roundIndex + 1 })}</h2>
-        {#each view.rounds[turn.roundIndex]?.categoryChoices ?? [] as cid (cid)}
-          <button class="secondary cat" disabled={busy} onclick={() => turnFlow.chooseCategory(cid)}>{catName(cid)}</button>
-        {/each}
-      </div>
-    {:else if myTurn && question}
+    {#if question}
+      <!-- Vor dem Ergebnis: Die Auflösung der letzten Frage bleibt stehen, auch wenn die Partie schon vorbei ist. -->
       <div class="card stack">
         <div class="row between muted">
           <span>{catName(question.categoryId)} · {t('game.questionOf', { n: question.questionIndex + 1, total: question.totalQuestions })}</span>
@@ -254,6 +239,25 @@
           {/if}
         </div>
       </div>
+    {:else if result}
+      <div class="card stack">
+        <h1 class={result.cls}>{result.text}</h1>
+        {#if detail.status === 'forfeited'}<p class="muted">{t('game.forfeited')}</p>{/if}
+        {#if detail.eloChange !== null}
+          <p>Elo: <strong>{detail.eloChange >= 0 ? '+' : ''}{detail.eloChange}</strong></p>
+        {/if}
+        <div class="row wrap">
+          {#if detail.mode === 'friend' && detail.opponent}<button onclick={rematch}>{t('game.rematch')}</button>{/if}
+          <a class="button secondary" href="/">{t('common.home')}</a>
+        </div>
+      </div>
+    {:else if myTurn && turn?.action === 'choose_category'}
+      <div class="card stack">
+        <h2>{t('game.chooseCategory', { n: turn.roundIndex + 1 })}</h2>
+        {#each view.rounds[turn.roundIndex]?.categoryChoices ?? [] as cid (cid)}
+          <button class="secondary cat" disabled={busy} onclick={() => turnFlow.chooseCategory(cid)}>{catName(cid)}</button>
+        {/each}
+      </div>
     {:else if myTurn && intro}
       <div class="intro card" role="status" aria-live="polite">
         <div class="intro-ring"></div>
@@ -278,7 +282,13 @@
     {:else}
       <div class="card stack">
         <h2>{t('game.opponentsTurn', { name: opponentName })}</h2>
-        <p class="muted">{t('game.notifyLater')}</p>
+        {#if APP_MODE || (notifications.enabled && notifications.push)}
+          <p class="muted">{t('game.notifyLater')}</p>
+        {:else if notifications.enabled}
+          <p class="muted">{t('notify.tabOnly')}</p>
+        {:else}
+          <NotifyPrompt />
+        {/if}
         <a class="button secondary" href="/">{t('common.home')}</a>
       </div>
     {/if}

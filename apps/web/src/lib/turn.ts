@@ -45,7 +45,11 @@ export interface TurnClock {
   every(ms: number, fn: () => void): () => void;
 }
 
-export const TURN_TIMING = { introMs: 1900, introReducedMs: 600, feedbackMs: 1500, tickMs: 100 } as const;
+/**
+ * `feedbackLastMs`: Auflösung der letzten Frage eines Zugs. Danach wechselt die Seite zum Gegner oder
+ * zum Ergebnis; ohne eigene, längere Pause verschwindet die richtige Antwort sofort.
+ */
+export const TURN_TIMING = { introMs: 1900, introReducedMs: 600, feedbackMs: 1500, feedbackLastMs: 2500, tickMs: 100 } as const;
 
 export function emptyTurnView(): TurnView {
   return { detail: null, question: null, feedback: null, intro: null, timeLeft: 0, started: false, busy: false, error: '' };
@@ -112,6 +116,8 @@ export function createTurn(view: TurnView, api: TurnApi, clock: TurnClock, opts:
   async function sync() {
     const turn = myAnswerTurn();
     if (!turn) {
+      // Die Auflösung der letzten Frage bleibt stehen, auch wenn Polling den neuen Stand schon geladen hat.
+      if (view.feedback) return;
       view.started = false;
       view.question = null;
       stop();
@@ -157,7 +163,8 @@ export function createTurn(view: TurnView, api: TurnApi, clock: TurnClock, opts:
       await load();
       return;
     }
-    await clock.sleep(TURN_TIMING.feedbackMs);
+    // Endet mit dieser Antwort der Zug (Gegner dran oder Partie vorbei), bleibt die Auflösung länger stehen.
+    await clock.sleep(myAnswerTurn() ? TURN_TIMING.feedbackMs : TURN_TIMING.feedbackLastMs);
     view.feedback = null;
     view.question = null;
     view.busy = false;

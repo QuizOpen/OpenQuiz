@@ -24,6 +24,10 @@ _Avoid_: Thema, Rubrik
 Eine **Partie** über einen Einladungslink; sie verändert kein **Elo**.
 _Avoid_: Privatspiel
 
+**Einladungslink**:
+Der persönliche Link eines **Spielers**. Er läuft nie ab; jeder, der ihn öffnet, startet eine neue **Freundespartie** gegen ihn (läuft zwischen beiden schon eine, geht es dorthin).
+_Avoid_: Einladungscode (das ist nur der Teil im Link)
+
 **Zufallspartie**:
 Eine **Partie** gegen einen über die Gegnersuche gefundenen **Spieler** gleicher Sprache und ähnlichen **Elos**.
 _Avoid_: Matchmaking-Spiel, öffentliches Spiel
