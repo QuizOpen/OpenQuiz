@@ -44,6 +44,10 @@ const CATALOG = {
   'Nur der Einladende kann die Einladung zurückziehen': 'Only the inviting player can withdraw the invitation',
   'Du kannst nicht gegen dich selbst spielen': 'You cannot play against yourself',
   'Du kannst dich nicht selbst blockieren': 'You cannot block yourself',
+  'Du kannst dich nicht selbst als Freund hinzufügen': 'You cannot add yourself as a friend',
+  'Als Freund hinzufügen kannst du nur Spieler, gegen die du schon gespielt hast': 'You can only add players you have already played against as friends',
+  'Diesen Spieler kannst du nicht als Freund hinzufügen': 'You cannot add this player as a friend',
+  'Dieser Spieler ist nicht in deiner Freundesliste': 'This player is not on your friends list',
   'Dein Gegner hat kein Konto mehr': 'Your opponent no longer has an account',
   'Als Gast kannst du höchstens {limit} Partien gleichzeitig spielen. Sichere dein Konto per E-Mail für mehr.':
     'As a guest you can play at most {limit} games at once. Secure your account by email for more.',

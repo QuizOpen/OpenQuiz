@@ -37,6 +37,10 @@ import {
   QUESTION_STATUSES,
   blockAccount,
   unblockAccount,
+  addFriend,
+  challengeFriend,
+  listFriends,
+  removeFriend,
   listCategories,
   addSubscription,
   removeSubscription,
@@ -330,6 +334,26 @@ export function createApp(ctx: ApiContext) {
       await unblockAccount(services.games, requireAccount(c).id, uuid(c, 'accountId'));
       return c.json({ ok: true });
     })
+
+    // --- Freunde ----------------------------------------------------------------
+
+    .get('/api/friends', async (c) => c.json({ friends: await listFriends(services.games, requireAccount(c).id) }))
+
+    // Nur Gegner aus einer gemeinsamen Partie; die Oberfläche bietet es am Ende einer Partie an.
+    .post('/api/friends/:accountId', async (c) => {
+      await addFriend(services.games, requireAccount(c).id, uuid(c, 'accountId'));
+      return c.json({ ok: true });
+    })
+
+    .delete('/api/friends/:accountId', async (c) => {
+      await removeFriend(services.games, requireAccount(c).id, uuid(c, 'accountId'));
+      return c.json({ ok: true });
+    })
+
+    // Startet sofort eine Freundespartie gegen den Freund (oder führt in die laufende).
+    .post('/api/friends/:accountId/game', async (c) =>
+      c.json(await challengeFriend(services.games, requireAccount(c).id, uuid(c, 'accountId'), lang(c)), 201),
+    )
 
     // --- Einladungen -------------------------------------------------------------
 

@@ -197,6 +197,27 @@ export function checkCategoryChoice(state: GameState, slot: Slot, categoryId: st
   }
 }
 
+/**
+ * Eine gespielte Kategorie kommt in der Partie nicht noch einmal: In den Angeboten der späteren Runden
+ * tritt an ihre Stelle eine noch nicht gespielte. Ersatz kommt aus den Kategorien, die die Partie ohnehin
+ * anbietet (beim Start ausgewürfelt), bevorzugt eine, die in den späteren Runden am seltensten steht.
+ * Reicht der Vorrat nicht (sehr wenige Kategorien), bleibt das Angebot, wie es ist.
+ */
+function replacePlayedOffers(rounds: RoundState[]): void {
+  const played = new Set(rounds.flatMap((r) => (r.categoryId === null ? [] : [r.categoryId])));
+  const pool = [...new Set(rounds.flatMap((r) => r.categoryChoices))];
+  const open = rounds.filter((r) => r.categoryId === null);
+  const count = (id: string) => open.reduce((n, r) => n + (r.categoryChoices.includes(id) ? 1 : 0), 0);
+  for (const round of open) {
+    const offer = round.categoryChoices;
+    offer.forEach((id, i) => {
+      if (!played.has(id)) return;
+      const spare = pool.filter((c) => !played.has(c) && !offer.includes(c)).sort((a, b) => count(a) - count(b))[0];
+      if (spare) offer[i] = spare;
+    });
+  }
+}
+
 /** Der Spieler am Zug wählt eine der angebotenen Kategorien; der Server liefert die Fragen. */
 export function chooseCategory(
   state: GameState,
@@ -225,6 +246,7 @@ export function chooseCategory(
   const nextRound = next.rounds[actor.roundIndex]!;
   nextRound.categoryId = categoryId;
   nextRound.questions = questions.map((q) => ({ ...q }));
+  replacePlayedOffers(next.rounds);
   next.lastActivityAt = now;
   next.reminderSent = false;
   next.questionStartedAt = null;

@@ -316,7 +316,15 @@ const de = {
   'join.notFound': 'Einladung nicht gefunden',
   'join.notFoundText': 'Der Link wurde schon benutzt oder zurückgezogen.',
   'join.otherLanguage': 'Die Fragen dieser Partie sind auf {language}.',
-  'invite.text': 'Das ist dein persönlicher Link. Er läuft nicht ab: Jeder, der ihn öffnet, startet eine neue Partie gegen dich – ganz ohne Konto.',
+  'invite.text': 'Das ist dein persönlicher Link. Er läuft nicht ab: Jeder, der ihn öffnet, startet eine neue Partie gegen dich und beginnt sofort – ganz ohne Konto.',
+  'friends.title': 'Deine Freunde',
+  'friends.empty': 'Noch keine Freunde gespeichert. Am Ende einer Partie kannst du deinen Gegner als Freund speichern und ihn danach hier direkt herausfordern.',
+  'friends.play': 'Spielen',
+  'friends.toGame': 'Zur Partie',
+  'friends.remove': '{name} entfernen',
+  'friends.confirmRemove': '{name} aus deinen Freunden entfernen?',
+  'friends.add': 'Als Freund speichern',
+  'friends.added': 'In deinen Freunden ✓',
 } satisfies Record<string, Msg>;
 
 export type Key = keyof typeof de;
@@ -606,7 +614,15 @@ const en: Record<Key, Msg> = {
   'join.notFound': 'Invitation not found',
   'join.notFoundText': 'The link has already been used or was withdrawn.',
   'join.otherLanguage': 'The questions in this game are in {language}.',
-  'invite.text': 'This is your personal link. It never expires: anyone who opens it starts a new game against you – no account needed.',
+  'invite.text': 'This is your personal link. It never expires: anyone who opens it starts a new game against you and plays first – no account needed.',
+  'friends.title': 'Your friends',
+  'friends.empty': 'No friends saved yet. At the end of a game you can save your opponent as a friend and then challenge them directly here.',
+  'friends.play': 'Play',
+  'friends.toGame': 'Go to game',
+  'friends.remove': 'Remove {name}',
+  'friends.confirmRemove': 'Remove {name} from your friends?',
+  'friends.add': 'Save as friend',
+  'friends.added': 'In your friends ✓',
 };
 
 /** Englische Namen der fest eingebauten Kategorien (siehe Migration 0004). */

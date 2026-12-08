@@ -1,32 +1,98 @@
 <script lang="ts">
+  import { goto } from '$app/navigation';
   import { onMount } from 'svelte';
-  import { api, inviteUrl } from '$lib/api';
+  import { api, inviteUrl, type ApiOutput } from '$lib/api';
   import { session } from '$lib/session.svelte';
   import InviteShare from '$lib/InviteShare.svelte';
   import { t } from '$lib/i18n.svelte';
 
+  type Friend = ApiOutput<'GET', '/friends'>['friends'][number];
+
   let link = $state('');
+  let friends = $state<Friend[] | null>(null);
+  let busy = $state<string | null>(null);
   let error = $state('');
+
+  const fail = (e: unknown) => (error = e instanceof Error ? e.message : t('common.error'));
 
   onMount(async () => {
     try {
       await session.ensure();
       // Legt den persönlichen Link beim ersten Mal an; die Sprache der Fragen folgt der eigenen.
-      link = inviteUrl((await api('POST', '/invite-link')).inviteCode);
+      const [invite, list] = await Promise.all([api('POST', '/invite-link'), api('GET', '/friends')]);
+      link = inviteUrl(invite.inviteCode);
+      friends = list.friends;
     } catch (e) {
-      error = e instanceof Error ? e.message : t('common.error');
+      fail(e);
     }
   });
+
+  /** Startet sofort eine Partie gegen den Freund (läuft schon eine, geht es dorthin). */
+  async function play(friend: Friend) {
+    if (friend.gameId) return goto(`/game/${friend.gameId}`);
+    error = '';
+    busy = friend.id;
+    try {
+      const { gameId } = await api('POST', '/friends/:accountId/game', { params: { accountId: friend.id } });
+      await goto(`/game/${gameId}`);
+    } catch (e) {
+      fail(e);
+    } finally {
+      busy = null;
+    }
+  }
+
+  async function remove(friend: Friend) {
+    if (!confirm(t('friends.confirmRemove', { name: friend.nickname }))) return;
+    try {
+      await api('DELETE', '/friends/:accountId', { params: { accountId: friend.id } });
+      friends = (friends ?? []).filter((f) => f.id !== friend.id);
+    } catch (e) {
+      fail(e);
+    }
+  }
 </script>
 
-<div class="card stack">
-  <h1>{t('game.shareInvite')}</h1>
-  <p class="muted">{t('invite.text')}</p>
-  {#if link}
-    <InviteShare {link} />
-  {:else if !error}
-    <p class="muted">{t('common.loading')}</p>
+<div class="stack">
+  {#if friends?.length}
+    <div class="card stack">
+      <h1>{t('friends.title')}</h1>
+      <ul class="friends">
+        {#each friends as f (f.id)}
+          <li class="row between">
+            <strong class="name">{f.nickname}</strong>
+            <div class="row">
+              <button class:secondary={!!f.gameId} disabled={busy !== null} onclick={() => play(f)}>
+                {f.gameId ? t('friends.toGame') : t('friends.play')}
+              </button>
+              <button class="secondary icon" onclick={() => remove(f)} aria-label={t('friends.remove', { name: f.nickname })} title={t('friends.remove', { name: f.nickname })}>
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+              </button>
+            </div>
+          </li>
+        {/each}
+      </ul>
+    </div>
   {/if}
-  {#if error}<p class="error">{error}</p>{/if}
-  <a href="/">{t('common.home')}</a>
+
+  <div class="card stack">
+    <h1>{t('game.shareInvite')}</h1>
+    <p class="muted">{t('invite.text')}</p>
+    {#if link}
+      <InviteShare {link} />
+    {:else if !error}
+      <p class="muted">{t('common.loading')}</p>
+    {/if}
+    {#if friends && !friends.length}<p class="muted">{t('friends.empty')}</p>{/if}
+    {#if error}<p class="error">{error}</p>{/if}
+    <a href="/">{t('common.home')}</a>
+  </div>
 </div>
+
+<style>
+  .friends { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  .friends li { gap: 0.75rem; }
+  .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .icon { display: grid; place-items: center; padding: 0 0.7rem; align-self: stretch; }
+  svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+</style>

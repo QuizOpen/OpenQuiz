@@ -108,6 +108,33 @@ describe('Spielablauf', () => {
     expect(currentActor(g)).toEqual({ slot: 1, action: 'choose_category', roundIndex: 1 });
   });
 
+  it('bietet eine gespielte Kategorie in späteren Runden nicht mehr an', () => {
+    const cats = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l'];
+    // Jede Runde bietet „a“ an, dazu wechselnde andere.
+    const offers = Array.from({ length: GAME_CONFIG.rounds }, (_, i) => ['a', cats[1 + 2 * (i % 5)]!, cats[2 + 2 * (i % 5)]!]);
+    let g = createGame({ id: 'g', players: ['p0', 'p1'], mode: 'friend', starter: 0, categoryChoices: offers, now: 0 });
+    const chosen: string[] = [];
+    for (let r = 0; r < GAME_CONFIG.rounds; r++) {
+      const actor = currentActor(g)!;
+      const offer = g.rounds[r]!.categoryChoices;
+      expect(new Set(offer).size).toBe(offer.length);
+      for (const c of chosen) expect(offer).not.toContain(c);
+      // Immer die erste angebotene nehmen: ohne Ersatz wäre das in jeder Runde „a“.
+      chosen.push(offer[0]!);
+      g = chooseCategory(g, actor.slot, offer[0]!, questionsFor(offer[0]!), 1);
+      for (let i = 0; i < GAME_CONFIG.questionsPerRound * 2; i++) ({ state: g } = answer(g, currentActor(g)!.slot, 1, 2, 100));
+    }
+    expect(new Set(chosen).size).toBe(GAME_CONFIG.rounds);
+    expect(g.status).toBe('finished');
+  });
+
+  it('lässt das Angebot stehen, wenn es keine ungespielte Kategorie mehr gibt', () => {
+    const offers = Array.from({ length: GAME_CONFIG.rounds }, () => ['a', 'b', 'c']);
+    let g = createGame({ id: 'g', players: ['p0', 'p1'], mode: 'friend', starter: 0, categoryChoices: offers, now: 0 });
+    g = chooseCategory(g, 0, 'a', questionsFor('a'), 1);
+    expect(g.rounds[1]!.categoryChoices).toEqual(['a', 'b', 'c']);
+  });
+
   it('beendet die Partie nach sechs Runden und ermittelt den Sieger', () => {
     let g = newGame();
     for (let r = 0; r < GAME_CONFIG.rounds; r++) g = playRound(g, [true, false]);
