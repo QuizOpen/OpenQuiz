@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Lokale Entwicklungsumgebung im Hintergrund: Postgres und Mailpit (Docker), API (Port 3000), Web (Port 5173).
+# In einem Worktree vergibt start beim ersten Mal eigene Ports und eine eigene Datenbank (in der .env des Worktrees).
 #
 #   scripts/dev.sh start     alles starten, wartet bis API und Web antworten
 #   scripts/dev.sh stop      API und Web beenden (Postgres und Mailpit laufen weiter)
@@ -14,13 +15,25 @@ cd "$(dirname "$0")/.."
 LOGS=.logs
 mkdir -p "$LOGS"
 
-# name|Port|Prüf-URL|Befehl
-SERVICES=(
-  "api|3000|http://127.0.0.1:3000/api/health|npm run dev -w @openquiz/api"
-  "web|5173|http://localhost:5173/|npm run dev -w @openquiz/web -- --strictPort"
-)
+env_get() { [ -f .env ] && sed -n "s/^$1=//p" .env | tail -1 || true; }
+env_set() {
+  if grep -q "^$1=" .env; then sed -i "s|^$1=.*|$1=$2|" .env; else echo "$1=$2" >>.env; fi
+}
+
+# name|Port|Prüf-URL|Befehl; die Ports kommen aus der .env (PORT, WEB_PORT).
+load_services() {
+  local api web
+  api=$(env_get PORT); api=${api:-3000}
+  web=$(env_get WEB_PORT); web=${web:-5173}
+  SERVICES=(
+    "api|$api|http://127.0.0.1:$api/api/health|npm run dev -w @openquiz/api"
+    "web|$web|http://localhost:$web/|npm run dev -w @openquiz/web -- --strictPort"
+  )
+}
 
 field() { cut -d'|' -f"$2" <<<"$1"; }
+
+in_worktree() { [ "$(git rev-parse --path-format=absolute --git-dir)" != "$(git rev-parse --path-format=absolute --git-common-dir)" ]; }
 
 running_pid() {
   local pidfile="$LOGS/$1.pid"
@@ -32,8 +45,54 @@ running_pid() {
 
 port_busy() { ss -ltn "sport = :$1" | grep -q LISTEN; }
 
+# Ein Worktree bekommt einmalig eigene Ports (3000+n, 5173+n) und eine eigene Datenbank openquiz_<ordner>,
+# damit er neben dem Hauptordner und anderen Worktrees laufen kann.
+prepare_worktree() {
+  in_worktree || return 0
+  local main
+  main=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
+  if [ ! -f .env ]; then
+    [ -f "$main/.env" ] || { echo "Keine .env, weder hier noch in $main. Erst .env.example kopieren." >&2; exit 1; }
+    cp "$main/.env" .env
+  fi
+  [ -n "$(env_get WEB_PORT)" ] && return 0
+  local taken slot api web db
+  taken=$(git worktree list --porcelain | sed -n 's/^worktree //p' | while read -r wt; do
+    [ -f "$wt/.env" ] && sed -n 's/^\(PORT\|WEB_PORT\)=//p' "$wt/.env"
+  done || true)
+  for slot in $(seq 1 50); do
+    api=$((3000 + slot)); web=$((5173 + slot))
+    grep -qxE "$api|$web" <<<"$taken" && continue
+    port_busy "$api" && continue
+    port_busy "$web" && continue
+    break
+  done
+  db=openquiz_$(basename "$PWD" | tr 'A-Z' 'a-z' | tr -c 'a-z0-9\n' '_')
+  env_set PORT "$api"
+  env_set WEB_PORT "$web"
+  env_set PUBLIC_BASE_URL "http://localhost:$web"
+  env_set DATABASE_URL "postgres://openquiz:openquiz@localhost:5432/$db"
+  echo "Worktree eingerichtet: API auf Port $api, Web auf $web, Datenbank $db (in .env)"
+}
+
+# Legt die Datenbank aus DATABASE_URL an, falls sie fehlt (nur in Worktrees; der Hauptordner nutzt openquiz).
+ensure_database() {
+  in_worktree || return 0
+  local db
+  db=$(env_get DATABASE_URL); db=${db##*/}; db=${db%%\?*}
+  local psql=(docker compose -f docker-compose.dev.yml exec -T postgres)
+  for _ in $(seq 1 30); do "${psql[@]}" pg_isready -q -U openquiz && break; sleep 1; done
+  if [ "$("${psql[@]}" psql -U openquiz -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname = '$db'")" != 1 ]; then
+    "${psql[@]}" createdb -U openquiz "$db"
+    echo "Datenbank $db angelegt"
+  fi
+}
+
 start() {
+  prepare_worktree
+  load_services
   docker compose -f docker-compose.dev.yml up -d --wait
+  ensure_database
   for svc in "${SERVICES[@]}"; do
     local name port cmd
     name=$(field "$svc" 1); port=$(field "$svc" 2); cmd=$(field "$svc" 4)
@@ -69,6 +128,7 @@ start() {
 }
 
 stop() {
+  load_services
   for svc in "${SERVICES[@]}"; do
     local name
     name=$(field "$svc" 1)
@@ -85,6 +145,7 @@ stop() {
 }
 
 status() {
+  load_services
   for svc in "${SERVICES[@]}"; do
     local name url state
     name=$(field "$svc" 1); url=$(field "$svc" 3)
@@ -101,5 +162,5 @@ case "${1:-}" in
   restart) stop; start ;;
   status) status ;;
   logs) tail -n 50 -F "$LOGS/api.log" "$LOGS/web.log" ;;
-  *) sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+  *) sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
 esac

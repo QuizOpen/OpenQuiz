@@ -1,0 +1,5 @@
+# Nicht versionierte Dateien, die ein neuer Worktree aus dem Hauptordner mitbekommt
+# (Claude Code beim Anlegen von Worktrees, scripts/feature.sh). Ports und Datenbank in der .env
+# stellt scripts/dev.sh im Worktree beim ersten Start um.
+.env
+.claude/skills/
