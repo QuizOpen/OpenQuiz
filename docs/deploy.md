@@ -19,6 +19,8 @@
    docker compose run --rm --no-deps app sh -c 'cd apps/api && node --import tsx src/cli/make-admin.ts name@example.org'
    ```
 
+Wie viele Spieler eine Instanz trägt und was mehr ermöglicht: [performance.md](performance.md).
+
 ## Standardserver
 
 Die öffentliche Instanz des Projekts ist `https://www.openquiz.de`. Die Android-App verbindet sich ohne eigene
