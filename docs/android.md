@@ -26,13 +26,17 @@ scripts/android-build.sh                         # Debug-APKs beider Varianten
 scripts/android-build.sh assembleFdroidRelease   # beliebige Gradle-Tasks, OQ_KEYSTORE* werden durchgereicht
 ```
 
-Das Skript baut das Image `oq-androidbox:<hash>` aus `apps/android/build.Dockerfile` (JDK 21, SDK 35), aber nur,
+Das Skript baut das Image `oq-androidbox:<hash>` aus `apps/android/build.Dockerfile` (JDK 21, SDK 37), aber nur,
 wenn es zu diesem Dockerfile noch keins gibt (der Tag ist der Hash der Datei). Den Gradle-Cache hält es in
 `~/.cache/openquiz-gradle`. Der erste Lauf lädt SDK und Gradle (über 1 GB), danach dauert ein Build unter einer Minute. Der Container nutzt das Host-Netz, weil Downloads aus dem
 Docker-Standardnetz unter WSL hängen bleiben können. Die APKs liegen danach unter
 `apps/android/android/app/build/outputs/apk/<variante>/<typ>/`.
 
-Mit eigener Toolchain: JDK 21, Android SDK (API 35), Node 24.
+Mit eigener Toolchain: JDK 21, Android SDK (API 37), Node 24.
+
+Die App läuft ab Android 8.0 (`minSdkVersion` 26, Vorgabe von Capacitor 9). Die Gradle-Dateien unter
+`apps/android/android/` hebt Renovate nicht; sie folgen den Migrationsanleitungen von Capacitor
+(capacitorjs.com/docs/updating), zusammen mit dem Update der Capacitor-Pakete.
 
 ```bash
 npm install

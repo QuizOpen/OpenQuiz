@@ -1,36 +1,44 @@
 apply plugin: 'com.android.application'
 
+// Werte aus variables.gradle ausdrücklich holen; Gradle 10 sucht sie nicht mehr implizit im Root-Projekt.
+def androidxAppCompatVersion = rootProject.ext.androidxAppCompatVersion
+def androidxCoordinatorLayoutVersion = rootProject.ext.androidxCoordinatorLayoutVersion
+def coreSplashScreenVersion = rootProject.ext.coreSplashScreenVersion
+def junitVersion = rootProject.ext.junitVersion
+def androidxJunitVersion = rootProject.ext.androidxJunitVersion
+def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
+
 android {
-    namespace "de.openquiz.app"
-    compileSdk rootProject.ext.compileSdkVersion
+    namespace = "de.openquiz.app"
+    compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "de.openquiz.app"
-        minSdkVersion rootProject.ext.minSdkVersion
-        targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "0.1.0"
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
-        aaptOptions {
-             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
-             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
-            ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
-        }
+        applicationId = "de.openquiz.app"
+        minSdk = rootProject.ext.minSdkVersion
+        // targetSdk leitet AGP 9 aus compileSdk ab.
+        versionCode = 1
+        versionName = "0.1.0"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+    androidResources {
+        // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+        // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+        ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
     }
     buildFeatures {
-        buildConfig true
+        buildConfig = true
     }
 
     // Zwei Varianten: `fdroid` ohne Google-Bibliotheken (Abruf im Hintergrund), `play` mit FCM.
-    flavorDimensions "dist"
+    flavorDimensions = ["dist"]
     productFlavors {
         fdroid {
-            dimension "dist"
+            dimension = "dist"
             buildConfigField "boolean", "USE_POLLING", "true"
         }
         play {
-            dimension "dist"
-            applicationIdSuffix ".play"
-            versionNameSuffix "-play"
+            dimension = "dist"
+            applicationIdSuffix = ".play"
+            versionNameSuffix = "-play"
             buildConfigField "boolean", "USE_POLLING", "false"
         }
     }
@@ -41,10 +49,10 @@ android {
     if (ksFile) {
         signingConfigs {
             release {
-                storeFile file(ksFile)
-                storePassword findProperty('OQ_KEYSTORE_PASSWORD') ?: System.getenv('OQ_KEYSTORE_PASSWORD')
-                keyAlias findProperty('OQ_KEY_ALIAS') ?: System.getenv('OQ_KEY_ALIAS')
-                keyPassword findProperty('OQ_KEY_PASSWORD') ?: System.getenv('OQ_KEY_PASSWORD')
+                storeFile = file(ksFile)
+                storePassword = findProperty('OQ_KEYSTORE_PASSWORD') ?: System.getenv('OQ_KEYSTORE_PASSWORD')
+                keyAlias = findProperty('OQ_KEY_ALIAS') ?: System.getenv('OQ_KEY_ALIAS')
+                keyPassword = findProperty('OQ_KEY_PASSWORD') ?: System.getenv('OQ_KEY_PASSWORD')
             }
         }
     }
@@ -57,16 +65,10 @@ android {
 
     buildTypes {
         release {
-            if (ksFile) signingConfig signingConfigs.release
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            if (ksFile) signingConfig = signingConfigs.release
+            minifyEnabled = false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
-    }
-}
-
-repositories {
-    flatDir{
-        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
     }
 }
 
@@ -79,7 +81,6 @@ dependencies {
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
-    implementation project(':capacitor-cordova-android-plugins')
     implementation "androidx.work:work-runtime:2.10.0"
     // Nur die Play-Variante; die F-Droid-Variante enthält keine Google-Bibliotheken.
     playImplementation "com.google.firebase:firebase-messaging:24.1.0"
