@@ -35,6 +35,33 @@ jobs:
       - run: npm run build -w @openquiz/web
       - run: npm run build:app -w @openquiz/web
 
+  # Smoke-Tests im Browser gegen die echte Umgebung, gestartet wie lokal mit scripts/dev.sh
+  # (Postgres und Mailpit per Docker Compose, API und Vite im Hintergrund).
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: .env aus der Vorlage
+        run: |
+          cp .env.example .env
+          sed -i "s/^AUTH_SECRET=.*/AUTH_SECRET=$(openssl rand -hex 32)/" .env
+      - name: Umgebung starten
+        run: scripts/dev.sh start
+      - run: npm run e2e
+      - name: Logs von API und Web
+        if: failure()
+        run: tail -n 100 .logs/api.log .logs/web.log
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: e2e-results
+          path: e2e/results/
+
   # Baut das Image. Nach einem Push auf main mit grünen Tests wird es zusätzlich in der GitHub
   # Container Registry veröffentlicht (ghcr.io/<owner>/<repo>, Tags: latest und sha-<commit>).
   # Auf dem Server holt `scripts/deploy.sh` es dann ab.
