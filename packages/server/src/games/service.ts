@@ -1,6 +1,7 @@
 import { randomBytes } from 'node:crypto';
 import {
   answerOrder,
+  bandOf,
   GAME_CONFIG,
   GameRuleError,
   answerQuestion as coreAnswerQuestion,
@@ -25,10 +26,12 @@ import {
   type PlayerStanding,
   type PoolQuestion,
   type Slot,
+  type Tally,
 } from '@openquiz/core';
 import type { Queryable } from '../db/types';
 import { awardXp } from '../progression/xp';
 import { recordProgress } from '../stats/record';
+import { loadBalancing } from '../stats/service';
 import {
   DEFAULT_GAMES_CONFIG,
   GAME_LANGUAGES,
@@ -418,14 +421,31 @@ async function move<T>(
   return value;
 }
 
-async function loadPoolForCategory(tx: Queryable, language: string, categoryId: string): Promise<PoolQuestion[]> {
-  const { rows } = await tx.query<{ id: string; category_id: string; correct_index: number; version: number }>(
-    `SELECT q.id, q.category_id, v.correct_index, v.version
-       FROM questions q JOIN question_versions v ON v.question_id = q.id AND v.version = q.current_version
+/** Freigegebene Fragen der Kategorie in der aktuellen Fassung, mit deren Zählern für das Band. */
+async function loadPoolForCategory(
+  tx: Queryable,
+  language: string,
+  categoryId: string,
+): Promise<{ pool: PoolQuestion[]; tallies: Map<string, Tally> }> {
+  const { rows } = await tx.query<{
+    id: string;
+    category_id: string;
+    correct_index: number;
+    version: number;
+    answers: number | null;
+    correct: number | null;
+  }>(
+    `SELECT q.id, q.category_id, v.correct_index, v.version, t.answers, t.correct
+       FROM questions q
+       JOIN question_versions v ON v.question_id = q.id AND v.version = q.current_version
+       LEFT JOIN answer_tallies t ON t.question_id = q.id AND t.version = q.current_version
       WHERE q.status = 'approved' AND q.language = $1 AND q.category_id = $2`,
     [language, categoryId],
   );
-  return rows.map((r) => ({ id: r.id, categoryId: r.category_id, correctIndex: r.correct_index, version: r.version }));
+  return {
+    pool: rows.map((r) => ({ id: r.id, categoryId: r.category_id, correctIndex: r.correct_index, version: r.version })),
+    tallies: new Map(rows.map((r) => [r.id, { answers: r.answers ?? 0, correct: r.correct ?? 0 }])),
+  };
 }
 
 /** Text und Antworten in der Fassung, die in dieser Partie gilt (ältere Partien: die aktuelle). */
@@ -444,7 +464,8 @@ export async function chooseCategory(deps: GameDeps, gameId: string, accountId: 
   await move(deps, gameId, accountId, async ({ tx, game, slot, state, now }) => {
     // Zuerst die Regeln, damit ein unberechtigter Zug keine Fragen auswählt.
     checkCategoryChoice(state, slot, categoryId);
-    const pool = await loadPoolForCategory(tx, game.language, categoryId);
+    const { pool, tallies } = await loadPoolForCategory(tx, game.language, categoryId);
+    const balancing = await loadBalancing(tx);
     const used = new Set(state.rounds.flatMap((r) => r.questions.map((q) => q.id)));
     const seenRes = await tx.query<{ question_id: string }>(
       `SELECT question_id FROM seen_questions WHERE account_id IN ($1, $2)`,
@@ -453,7 +474,10 @@ export async function chooseCategory(deps: GameDeps, gameId: string, accountId: 
     const seen = new Set(seenRes.rows.map((r) => r.question_id));
     let picked: PoolQuestion[];
     try {
-      picked = pickQuestions(pool, categoryId, used, seen, rngOf(deps));
+      picked = pickQuestions(pool, categoryId, used, seen, rngOf(deps), GAME_CONFIG.questionsPerRound, {
+        bandOf: (q) => bandOf(tallies.get(q.id), balancing.minAnswers, balancing.config),
+        balancing: balancing.config,
+      });
     } catch {
       throw new GameError('not_enough_questions', 'In dieser Kategorie sind nicht genug Fragen vorhanden');
     }

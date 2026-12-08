@@ -106,3 +106,7 @@ _Avoid_: Erfolgsquote, Lösungsquote, Korrektquote, Schwierigkeitsgrad
 **Trennschärfe**:
 Wie deutlich **Spieler** mit hohem **Elo** eine Frage öfter richtig beantworten als **Spieler** mit niedrigem; eine Frage ohne Trennschärfe prüft eher Glück als Wissen.
 _Avoid_: Diskriminierung, Güte
+
+**Band**:
+Die Einordnung einer Frage nach der **Trefferquote** ihrer aktuellen **Fassung**: leicht, mittel oder schwer; Fragen mit zu wenigen Antworten sind mittel. Jede **Runde** bekommt eine Frage aus jedem Band.
+_Avoid_: Schwierigkeit, Stufe, Level, Fach

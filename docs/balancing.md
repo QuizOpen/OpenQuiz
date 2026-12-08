@@ -1,6 +1,6 @@
 # Balancing: Trefferquote auf etwa 2/3
 
-Status: **Vorschlag**, Grundsatz entschieden (siehe „Entscheidungen“), Umsetzung offen. Entschiedenes wandert als ADR nach [adr/](adr/), neue Begriffe ins [Glossar](../GLOSSARY.md).
+Status: **Weg A umgesetzt** (siehe „Entscheidungen“ und „Umsetzung“). Die Wege B und C bleiben Optionen für später. Begriffe: [Glossar](../GLOSSARY.md) (Trefferquote, Band).
 
 ## Ziel und Kennzahl
 
@@ -72,7 +72,7 @@ Was die Ergebnisse bedeuten:
 
 ## Wege
 
-### A. Auswahl nach gemessener Trefferquote (empfohlen als erster Umbau)
+### A. Auswahl nach gemessener Trefferquote (umgesetzt)
 
 `pickQuestions` zieht nicht mehr gleichverteilt, sondern gewichtet nach der Trefferquote der aktuellen **Fassung**, so dass eine Runde im Mittel 2/3 erwarten lässt. Ein Vorschlag für die drei Fragen einer Runde: eine aus dem Band „leicht“ (über 80 %), eine aus „mittel“ (55 bis 80 %), eine aus „schwer“ (unter 55 %). Fragen mit weniger als 20 Antworten gelten als „mittel“, damit neue Fragen weiter gespielt und gemessen werden.
 
@@ -80,7 +80,7 @@ Was die Ergebnisse bedeuten:
 - Kleine Änderung: `pickQuestions` bekommt die Trefferquote je Frage aus dem Pool (eine Abfrage mehr beim Wählen der Kategorie), die Regeln bleiben in core und lassen sich mit festem Zufall testen.
 - Schwierigkeit pro Runde bleibt abwechslungsreich, keine Runde besteht nur aus schweren Fragen.
 - Grenze: Hat eine Kategorie kaum schwere Fragen, fällt der Platz auf das nächstleichtere Band zurück. Abfrage 4 zeigt, wie oft das passiert.
-- Die Bänder (Grenzen und Mischung) gehören in `settings`, damit sie sich nach den ersten Wochen nachjustieren lassen, ohne neu zu deployen.
+- Die Grenzen der Bänder gehören in `settings`, damit sie sich nach den ersten Wochen nachjustieren lassen, ohne neu zu deployen.
 
 ### B. Regeln und Inhalt (einzeln, je nach Messung)
 
@@ -117,3 +117,11 @@ Für P = 2/3 muss die Frage etwa 40 Punkte unter der Wertung des Paares liegen. 
 - **Mischung einer Runde:** eine leichte, eine mittlere, eine schwere Frage.
 - **Freundespartien** werden genauso zusammengestellt wie **Zufallspartien**.
 - **Sehr leichte Fragen bleiben** im Spiel mit normalem Gewicht im Band „leicht“; B4 heißt damit nur noch, schwere Fragen hinzuzufügen.
+
+## Umsetzung
+
+- `bandOf` und `fallbackOrder` in `packages/core/src/balancing.ts`, die Auswahl in `pickQuestions` (`packages/core/src/selection.ts`): Plätze schwer und leicht werden zuerst besetzt, weil diese Bänder knapp sind; jeder Platz nimmt eine ungesehene Frage aus seinem Band, dann eine ungesehene aus dem Nachbarband Richtung 2/3, erst danach eine gesehene. Die drei Fragen kommen in zufälliger Reihenfolge.
+- Grenzen: `settings`, Schlüssel `balancing`, Standard `{"easyAbove": 0.8, "hardBelow": 0.55}`. Mindestmenge an Antworten: `minAnswers` aus dem Schlüssel `stats` (Standard 20), dieselbe wie für die Bewertung im Admin-Bereich.
+- Damit die Auswahl beim Wählen der Kategorie nicht das ganze Antwortprotokoll zählen muss, führt `answer_tallies` (Migration 0015) je Fassung die Zahl der Antworten und richtigen Antworten. Das Statement, das eine Antwort ins Protokoll schreibt, zählt sie im selben Zug mit.
+- Solange kaum Fragen genug Antworten haben, sind fast alle mittel, und die Auswahl verhält sich wie vorher (zufällig, ungesehene zuerst). Die Steuerung setzt mit den Daten schrittweise ein.
+- Nachjustieren: Liegt die mittlere Trefferquote im Admin-Bereich nach einigen Wochen noch über dem Ziel, die Grenzen in `balancing` senken (z. B. `hardBelow` 0,5); fehlen schwere Fragen, zeigt das Abfrage 4.

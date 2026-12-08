@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { pickCategoryChoices, pickQuestions, seededRng, shuffle, type PoolQuestion } from '../src';
+import {
+  ROUND_BANDS,
+  bandOf,
+  fallbackOrder,
+  pickCategoryChoices,
+  pickQuestions,
+  seededRng,
+  shuffle,
+  type Band,
+  type PoolQuestion,
+} from '../src';
 
 const pool = (category: string, n: number): PoolQuestion[] =>
   Array.from({ length: n }, (_, i) => ({ id: `${category}-${i}`, categoryId: category, correctIndex: i % 4 }));
@@ -78,5 +88,56 @@ describe('pickQuestions', () => {
 
   it('wirft einen Fehler, wenn zu wenige Fragen da sind', () => {
     expect(() => pickQuestions(pool('geo', 2), 'geo', new Set(), new Set(), seededRng(1))).toThrow('nur 2 von 3');
+  });
+});
+
+describe('pickQuestions mit Bändern', () => {
+  const bands = (spec: Record<string, Band>) => (q: PoolQuestion) => spec[q.id] ?? 'medium';
+
+  it('nimmt je eine Frage aus jedem Band', () => {
+    const questions = pool('geo', 9);
+    const spec = Object.fromEntries(questions.map((q, i) => [q.id, ROUND_BANDS[i % 3]!]));
+    for (let seed = 0; seed < 20; seed++) {
+      const picked = pickQuestions(questions, 'geo', new Set(), new Set(), seededRng(seed), 3, { bandOf: bands(spec) });
+      expect(picked.map((q) => spec[q.id]).sort()).toEqual(['easy', 'hard', 'medium']);
+    }
+  });
+
+  it('mischt die Reihenfolge der Bänder', () => {
+    const questions = pool('geo', 3);
+    const spec: Record<string, Band> = { 'geo-0': 'easy', 'geo-1': 'medium', 'geo-2': 'hard' };
+    const firsts = new Set<string>();
+    for (let seed = 0; seed < 30; seed++) {
+      firsts.add(pickQuestions(questions, 'geo', new Set(), new Set(), seededRng(seed), 3, { bandOf: bands(spec) })[0]!.id);
+    }
+    expect(firsts.size).toBe(3);
+  });
+
+  it('weicht bei leerem Band erst auf ungesehene Fragen des Nachbarbands aus, dann auf gesehene', () => {
+    // Kein schweres Band. Mittel: eine ungesehene, zwei gesehene; leicht: eine gesehene.
+    const questions = pool('geo', 4);
+    const spec: Record<string, Band> = { 'geo-0': 'easy', 'geo-1': 'medium', 'geo-2': 'medium', 'geo-3': 'medium' };
+    const seen = new Set(['geo-0', 'geo-2', 'geo-3']);
+    for (let seed = 0; seed < 10; seed++) {
+      const picked = pickQuestions(questions, 'geo', new Set(), seen, seededRng(seed), 3, { bandOf: bands(spec) }).map((q) => q.id);
+      // Die ungesehene Frage wird immer genommen, leicht behält seine (gesehene) Frage.
+      expect(picked).toContain('geo-1');
+      expect(picked).toContain('geo-0');
+    }
+  });
+
+  it('ordnet Fragen nach Trefferquote ein, unterhalb der Mindestmenge als mittel', () => {
+    expect(bandOf({ answers: 19, correct: 19 }, 20)).toBe('medium');
+    expect(bandOf(undefined, 20)).toBe('medium');
+    expect(bandOf({ answers: 20, correct: 17 }, 20)).toBe('easy');
+    expect(bandOf({ answers: 20, correct: 16 }, 20)).toBe('medium');
+    expect(bandOf({ answers: 20, correct: 11 }, 20)).toBe('medium');
+    expect(bandOf({ answers: 20, correct: 10 }, 20)).toBe('hard');
+  });
+
+  it('lässt mittel in das Band ausweichen, dessen Grenze näher an 2/3 liegt', () => {
+    expect(fallbackOrder('medium')).toEqual(['medium', 'hard', 'easy']);
+    expect(fallbackOrder('medium', { easyAbove: 0.7, hardBelow: 0.4 })).toEqual(['medium', 'easy', 'hard']);
+    expect(fallbackOrder('hard')).toEqual(['hard', 'medium', 'easy']);
   });
 });
