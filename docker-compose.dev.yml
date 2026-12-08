@@ -1,6 +1,9 @@
 # Lokale Entwicklungsumgebung: PostgreSQL und Mailpit (fängt Login-E-Mails ab).
 #   docker compose -f docker-compose.dev.yml up -d
 # Mails ansehen: http://localhost:8025
+# Fester Projektname: alle Worktrees teilen sich einen Postgres und ein Mailpit (statt je Ordnername ein eigenes).
+name: openquiz
+
 services:
   postgres:
     image: postgres:16-alpine

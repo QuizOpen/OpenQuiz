@@ -5,7 +5,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-base="${E2E_BASE_URL:-http://localhost:5173}"
+web_port=$(sed -n 's/^WEB_PORT=//p' .env 2>/dev/null | tail -1 || true)
+base="${E2E_BASE_URL:-http://localhost:${web_port:-5173}}"
 if ! curl -sf -o /dev/null "$base"; then
   echo "Weboberfläche unter $base nicht erreichbar. Erst npm run dev:api und npm run dev:web starten." >&2
   exit 1
