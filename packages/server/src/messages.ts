@@ -13,6 +13,7 @@ const CATALOG = {
   'Ungültige Eingabe': 'Invalid input',
   'Interner Fehler': 'Internal error',
   'Nicht gefunden': 'Not found',
+  'Anfrage von einer fremden Seite abgelehnt': 'Request from a foreign site rejected',
 
   // --- Konten und Anmeldung -----------------------------------------------------
   'Bitte gib eine gültige E-Mail-Adresse ein': 'Please enter a valid email address',

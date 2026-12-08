@@ -70,6 +70,8 @@ export interface ApiContext {
 
 export const SESSION_COOKIE = 'oq_session';
 
+const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
+
 type Env = { Variables: { account: Account | null; token: string | null } };
 
 /** Öffentliche Sicht auf das eigene Konto. „Heute“ ist der Kalendertag in der Zeitzone der Instanz. */
@@ -108,6 +110,17 @@ export function createApp(ctx: ApiContext) {
     }),
   );
 
+  // CSRF-Schutz: CORS verbirgt nur die Antwort, ein fremdes Formular-POST würde trotzdem ausgeführt.
+  // Browser schicken bei POST, PATCH und DELETE immer einen Origin-Header mit; Anfragen ohne Origin
+  // (curl, Skripte) kommen nicht aus einem Browser und tragen kein Cookie eines Opfers.
+  app.use('/api/*', async (c, next) => {
+    const origin = c.req.header('origin');
+    if (!SAFE_METHODS.has(c.req.method) && origin !== undefined && !ctx.corsOrigins.includes(origin)) {
+      throw new DomainError('forbidden', 'Anfrage von einer fremden Seite abgelehnt');
+    }
+    await next();
+  });
+
   const clientIp = (c: Context): string => {
     if (ctx.trustProxy) {
       const forwarded = c.req.header('x-forwarded-for')?.split(',')[0]?.trim();
@@ -133,11 +146,13 @@ export function createApp(ctx: ApiContext) {
     return account;
   };
 
+  // Lax: Nur die Weboberfläche nutzt das Cookie, und sie läuft auf demselben Ursprung wie die API.
+  // Die App schickt ein Bearer-Token. Mit 'None' ginge das Cookie auch bei Formular-POSTs fremder Seiten mit.
   const startSession = (c: Context, token: string, ttlDays: number) =>
     setCookie(c, SESSION_COOKIE, token, {
       httpOnly: true,
       secure: ctx.cookieSecure,
-      sameSite: ctx.cookieSecure ? 'None' : 'Lax',
+      sameSite: 'Lax',
       path: '/',
       maxAge: ttlDays * 86_400,
     });
@@ -230,12 +245,27 @@ export function createApp(ctx: ApiContext) {
 
     .post('/api/auth/verify-link', async (c) => {
       const { token } = await json(c, z.object({ token: z.string().min(10).max(200) }));
-      return loginResponse(c, await redeemLink(services.auth, { token, userAgent: c.req.header('user-agent') }));
+      return loginResponse(
+        c,
+        await redeemLink(services.auth, {
+          token,
+          currentAccountId: c.get('account')?.id,
+          userAgent: c.req.header('user-agent'),
+        }),
+      );
     })
 
     .post('/api/auth/verify-code', async (c) => {
       const { email, code } = await json(c, z.object({ email: z.string().max(254), code: z.string().max(20) }));
-      return loginResponse(c, await redeemCode(services.auth, { email, code, userAgent: c.req.header('user-agent') }));
+      return loginResponse(
+        c,
+        await redeemCode(services.auth, {
+          email,
+          code,
+          currentAccountId: c.get('account')?.id,
+          userAgent: c.req.header('user-agent'),
+        }),
+      );
     })
 
     .post('/api/auth/logout', async (c) => {

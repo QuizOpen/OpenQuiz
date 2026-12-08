@@ -97,10 +97,21 @@ interface TokenRow {
   used_at: Date | null;
 }
 
+/** Wer einen Link oder Code einlöst. */
+interface Redeemer {
+  /**
+   * Konto der Sitzung, die einlöst. Ein beim Anfordern gemerkter Gast wird nur gesichert oder
+   * übernommen, wenn er selbst einlöst. Sonst könnte ein Angreifer seinen Gast an eine fremde
+   * Adresse hängen und das Konto weiter mitbenutzen, sobald das Opfer auf den Link klickt.
+   */
+  currentAccountId?: string;
+  userAgent?: string;
+}
+
 /** Löst den Link aus der E-Mail ein (PWA / Browser). */
 export async function redeemLink(
   deps: AuthDeps,
-  input: { token: string; userAgent?: string },
+  input: { token: string } & Redeemer,
 ): Promise<LoginResult> {
   const now = nowOf(deps);
   return deps.db.transaction(async (tx) => {
@@ -111,14 +122,14 @@ export async function redeemLink(
     const row = rows[0];
     if (!row || row.used_at) throw new AuthError('invalid_token', 'Dieser Link ist ungültig oder wurde schon benutzt');
     if (new Date(row.expires_at) <= now) throw new AuthError('expired', 'Dieser Link ist abgelaufen');
-    return complete(tx, deps, row, now, input.userAgent);
+    return complete(tx, deps, row, now, input);
   });
 }
 
 /** Löst den 6-stelligen Code ein (APK). Es zählt immer der neueste Code der Adresse. */
 export async function redeemCode(
   deps: AuthDeps,
-  input: { email: string; code: string; userAgent?: string },
+  input: { email: string; code: string } & Redeemer,
 ): Promise<LoginResult> {
   const now = nowOf(deps);
   const email = normalizeEmail(input.email);
@@ -145,7 +156,7 @@ export async function redeemCode(
       await tx.query('UPDATE login_tokens SET attempts = attempts + 1 WHERE id = $1', [row.id]);
       return { error: new AuthError('invalid_code', 'Der Code ist ungültig') } as const;
     }
-    return { result: await complete(tx, deps, row, now, input.userAgent) } as const;
+    return { result: await complete(tx, deps, row, now, input) } as const;
   });
   if ('error' in outcome) throw outcome.error;
   return outcome.result;
@@ -156,7 +167,7 @@ async function complete(
   deps: AuthDeps,
   token: TokenRow,
   now: Date,
-  userAgent?: string,
+  redeemer: Redeemer,
 ): Promise<LoginResult> {
   const { config } = deps;
   await tx.query('UPDATE login_tokens SET used_at = $2 WHERE id = $1', [token.id, now]);
@@ -165,10 +176,11 @@ async function complete(
     `SELECT ${ACCOUNT_COLUMNS} FROM accounts WHERE email = $1 AND deleted_at IS NULL`,
     [token.email],
   );
-  const guestRes = token.merge_guest_id
+  const guestId = token.merge_guest_id === redeemer.currentAccountId ? token.merge_guest_id : null;
+  const guestRes = guestId
     ? await tx.query(
         `SELECT ${ACCOUNT_COLUMNS} FROM accounts WHERE id = $1 AND email IS NULL AND deleted_at IS NULL`,
-        [token.merge_guest_id],
+        [guestId],
       )
     : { rows: [] as Record<string, any>[] };
 
@@ -198,6 +210,6 @@ async function complete(
     created = true;
   }
 
-  const sessionToken = await createSession(tx, account.id, now, config.sessionTtlDays, userAgent);
+  const sessionToken = await createSession(tx, account.id, now, config.sessionTtlDays, redeemer.userAgent);
   return { account, sessionToken, created, mergedGuest };
 }
