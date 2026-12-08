@@ -10,3 +10,4 @@ export * from './settlement';
 export * from './lifecycle';
 export * from './record';
 export * from './balancing';
+export * from './avatar';

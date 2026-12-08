@@ -143,6 +143,18 @@ describe('Zug auf der Spielseite', () => {
     expect(view.started).toBe(false);
   });
 
+  it('zeigt die Wahl des Gegners mit der Auflösung und lässt sie länger stehen', async () => {
+    const pauses: { ms: number; opponent: unknown }[] = [];
+    const watching: TurnClock = { ...clock, sleep: async (ms) => void pauses.push({ ms, opponent: view.feedback?.opponent }) };
+    const outcome = { correct: true, correctIndex: 1, timedOut: false, opponentAnswer: { choice: 2 }, game: next.answer } as unknown as AnswerOutcome;
+    turn = createTurn(view, { load: async () => next.load, startQuestion: async () => question(), answer: async () => outcome, chooseCategory: async () => next.category }, watching, { errorText: String });
+    await turn.load();
+    await turn.start();
+    pauses.length = 0;
+    await turn.answer(1);
+    expect(pauses[0]).toEqual({ ms: TURN_TIMING.feedbackMs + TURN_TIMING.opponentMs, opponent: { choice: 2 } });
+  });
+
   it('startet nach der Kategoriewahl direkt die erste Frage', async () => {
     next.load = game({ turn: 'choose' });
     await turn.load();

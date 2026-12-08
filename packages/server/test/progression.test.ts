@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { createFriendGame, forfeitGame, joinFriendGame, processInactivity, type GameDeps } from '../src/games';
 import { decideContribution, proposeCorrection, submitQuestion, type QuestionDeps } from '../src/questions';
-import { getLeaderboard } from '../src/progression';
+import { createLeaderboards, getLeaderboard } from '../src/progression';
 import { getAccount } from '../src/auth';
 import { createTestEnv, makeAccount, makeUser, playFriendGame, seedQuestions, type TestEnv } from './helpers';
 
@@ -80,8 +80,9 @@ describe('XP und Serie nach Partien', () => {
   it('behandelt Verfall wie Aufgabe', async () => {
     const a = await makeAccount(deps.db);
     const b = await makeAccount(deps.db);
-    const { inviteCode } = await createFriendGame(deps, a);
-    await joinFriendGame(deps, inviteCode, b);
+    // b lädt ein, a nimmt an und ist zuerst dran.
+    const { inviteCode } = await createFriendGame(deps, b);
+    await joinFriendGame(deps, inviteCode, a);
     env.clock.advance(73 * HOUR);
     await processInactivity(deps);
     // a war am Zug und ist verfallen: b gewinnt.
@@ -152,6 +153,33 @@ describe('Ranglisten', () => {
       [2, 'ZweiteB', 200],
       [4, 'Letzte', 10],
     ]);
+  });
+
+  it('verwendet die Reihenfolge eine Weile wieder und zeigt jedem Betrachter seinen Platz', async () => {
+    const boards = createLeaderboards({ db: deps.db, now: () => env.clock.now, ttlMs: 30_000 });
+    const first = await player('Erste', { xp: 300 });
+    const second = await player('Zweite', { xp: 200 });
+    expect((await boards.get('weekly', { viewerId: second })).me).toMatchObject({ rank: 2, isMe: true });
+    expect((await boards.get('weekly', { viewerId: first })).me).toMatchObject({ rank: 1, isMe: true });
+
+    // Neue XP erscheinen erst nach Ablauf des Caches.
+    await deps.db.query("INSERT INTO xp_events (account_id, amount, reason, created_at) VALUES ($1, 500, 'game', $2)", [second, env.clock.now]);
+    env.clock.advance(29_000);
+    expect((await boards.get('weekly')).entries.map((e) => e.nickname)).toEqual(['Erste', 'Zweite']);
+    env.clock.advance(1_000);
+    expect((await boards.get('weekly')).entries.map((e) => e.nickname)).toEqual(['Zweite', 'Erste']);
+  });
+
+  it('liefert gecacht dasselbe wie ungecacht', async () => {
+    const ids = [];
+    for (let i = 0; i < 8; i++) ids.push(await player(`Spieler${i}`,{ xp: 10 * (i % 3) + 5, elo: 1000 + i }));
+    const boards = createLeaderboards({ db: deps.db, now: () => env.clock.now });
+    for (const kind of ['weekly', 'elo', 'authors'] as const) {
+      for (const viewerId of [null, ids[0]!, ids[5]!]) {
+        const view = { viewerId, limit: 3 };
+        expect(await boards.get(kind, view)).toEqual(await getLeaderboard(deps.db, kind, { ...view, now: env.clock.now }));
+      }
+    }
   });
 
   it('zeigt erst ab 10 Partien und nur Spieler mit XP in der Woche', async () => {

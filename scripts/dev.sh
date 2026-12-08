@@ -88,9 +88,21 @@ ensure_database() {
   fi
 }
 
+# Liegen die Daten noch im Volume von PostgreSQL 16, käme Postgres 19 leer hoch und ersetzte den gemeinsamen
+# Container, während andere Checkouts noch auf 16 laufen.
+check_postgres_volume() {
+  docker volume inspect openquiz_pgdata >/dev/null 2>&1 || return 0
+  docker volume inspect openquiz_postgres-data >/dev/null 2>&1 && return 0
+  echo "Die Dev-Datenbanken liegen noch im Volume openquiz_pgdata (PostgreSQL 16)." >&2
+  echo "Übernehmen: scripts/postgres-upgrade.sh --dev. Verwerfen: docker volume rm openquiz_pgdata." >&2
+  echo "Vorher sollten alle Worktrees auf dem Stand mit PostgreSQL 19 sein, siehe docs/dev.md." >&2
+  exit 1
+}
+
 start() {
   prepare_worktree
   load_services
+  check_postgres_volume
   docker compose -f docker-compose.dev.yml up -d --wait
   ensure_database
   for svc in "${SERVICES[@]}"; do

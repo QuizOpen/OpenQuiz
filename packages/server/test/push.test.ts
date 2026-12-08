@@ -251,6 +251,7 @@ describe('Benachrichtigungsdienst', () => {
     const notifier = createNotifier({ db: env.deps.db, now: env.deps.now, senders: { unifiedpush: sender('up'), fcm: sender('fcm') } });
 
     await notifier.notify({ accountId: a, gameId, kind: 'your_turn' });
+    await notifier.settled();
     expect(sent.map((s) => s.channel).sort()).toEqual(['fcm', 'up']);
     expect(sent[0]!.payload).toMatchObject({ kind: 'your_turn', url: `/game/${gameId}`, title: 'Du bist dran', body: 'Bob hat gespielt.' });
     const inbox = await listNotifications(env.deps.db, a, 0);
@@ -262,7 +263,47 @@ describe('Benachrichtigungsdienst', () => {
     const { a, sent } = await setup();
     const notifier = createNotifier({ db: env.deps.db, senders: {} });
     await notifier.notify({ accountId: a, gameId: '00000000-0000-0000-0000-000000000000', kind: 'reminder' }).catch(() => {});
+    await notifier.settled();
     expect(sent).toHaveLength(0);
+  });
+
+  it('wartet nicht auf die Zustellung an die Geräte', async () => {
+    const { a, b } = await setup();
+    const g: GameDeps = { db: env.deps.db, now: env.deps.now, rng: env.deps.rng };
+    const { inviteCode } = await createFriendGame(g, a);
+    const { gameId } = await joinFriendGame(g, inviteCode, b);
+    await addSubscription(env.deps.db, a, { channel: 'fcm', endpoint: 'tok' }, env.clock.now);
+    let release!: () => void;
+    const slow = new Promise<void>((resolve) => (release = resolve));
+    let delivered = false;
+    const notifier = createNotifier({
+      db: env.deps.db,
+      senders: { fcm: async () => { await slow; delivered = true; return 'ok'; } },
+    });
+
+    await notifier.notify({ accountId: a, gameId, kind: 'your_turn' });
+    expect(delivered).toBe(false);
+    expect((await listNotifications(env.deps.db, a, 0)).items).toHaveLength(1);
+    release();
+    await notifier.settled();
+    expect(delivered).toBe(true);
+  });
+
+  it('meldet Fehler vor dem Senden, statt sie zu verschlucken', async () => {
+    const { a, b } = await setup();
+    const g: GameDeps = { db: env.deps.db, now: env.deps.now, rng: env.deps.rng };
+    const { inviteCode } = await createFriendGame(g, a);
+    const { gameId } = await joinFriendGame(g, inviteCode, b);
+    const errors: unknown[] = [];
+    const db = { ...env.deps.db, query: env.deps.db.query.bind(env.deps.db) };
+    const notifier = createNotifier({ db, senders: {}, onError: (e) => errors.push(e) });
+    db.query = (async (sql: string, params?: unknown[]) => {
+      if (sql.includes('push_subscriptions')) throw new Error('DB weg');
+      return env.deps.db.query(sql, params);
+    }) as typeof db.query;
+    await notifier.notify({ accountId: a, gameId, kind: 'reminder' });
+    await notifier.settled();
+    expect(errors).toEqual([expect.objectContaining({ message: 'DB weg' })]);
   });
 
   it('löscht ungültige Abos und übersteht Fehler einzelner Kanäle', async () => {
@@ -279,23 +320,31 @@ describe('Benachrichtigungsdienst', () => {
       onError: (e) => errors.push(e),
     });
     await expect(notifier.notify({ accountId: a, gameId, kind: 'your_turn' })).resolves.toBeUndefined();
+    await notifier.settled();
     const left = await listSubscriptions(env.deps.db, a);
     expect(left.map((s) => s.channel)).toEqual(['fcm']); // tot entfernt, fehlerhafter bleibt
     expect(errors).toHaveLength(1);
   });
 
-  it('wird vom Spiel genutzt: Beitritt, Zug und Ende landen im Postfach', async () => {
+  it('wird vom Spiel genutzt: Zug und Ende landen im Postfach', async () => {
     const { a, b, sent, sender } = await setup();
     await addSubscription(env.deps.db, a, { channel: 'unifiedpush', endpoint: 'https://push.example/up/1' }, env.clock.now);
     const notifier = createNotifier({ db: env.deps.db, now: env.deps.now, senders: { unifiedpush: sender('up') } });
     const g: GameDeps = { db: env.deps.db, now: env.deps.now, rng: env.deps.rng, notifier };
     const { inviteCode } = await createFriendGame(g, a);
     const { gameId } = await joinFriendGame(g, inviteCode, b);
-    const { forfeitGame } = await import('../src/games');
+    const { chooseCategory, forfeitGame, getGame, startQuestion, submitAnswer } = await import('../src/games');
+    // Der Beitretende beginnt; nach seiner Runde ist der Einladende dran.
+    await chooseCategory(g, gameId, b, (await getGame(g, gameId, b)).view!.rounds[0]!.categoryChoices[0]!);
+    for (let i = 0; i < 3; i++) {
+      await startQuestion(g, gameId, b);
+      await submitAnswer(g, gameId, b, 0);
+    }
     await forfeitGame(g, gameId, b);
+    await notifier.settled();
     const kinds = (await listNotifications(env.deps.db, a, 0)).items.map((i) => i.kind);
-    expect(kinds).toEqual(['game_started', 'game_finished']);
-    expect(sent.map((s) => s.payload.kind)).toEqual(['game_started', 'game_finished']);
+    expect(kinds).toEqual(['your_turn', 'game_finished']);
+    expect(sent.map((s) => s.payload.kind)).toEqual(['your_turn', 'game_finished']);
     expect(sent[0]!.payload.body).toContain('Bob');
   });
 });

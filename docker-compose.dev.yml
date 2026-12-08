@@ -6,15 +6,17 @@ name: openquiz
 
 services:
   postgres:
-    image: postgres:16-alpine
+    image: postgres:19-alpine
     environment:
       POSTGRES_USER: openquiz
       POSTGRES_PASSWORD: openquiz
       POSTGRES_DB: openquiz
     ports:
       - '5432:5432'
+    # Ab PostgreSQL 18 liegen die Daten unter /var/lib/postgresql/<Version>/docker. Das Volume pgdata
+    # (PostgreSQL 16) übernimmt scripts/postgres-upgrade.sh, siehe docs/deploy.md.
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - postgres-data:/var/lib/postgresql
     # Damit `docker compose up --wait` (scripts/dev.sh) erst zurückkehrt, wenn Postgres Verbindungen annimmt.
     healthcheck:
       test: ['CMD-SHELL', 'pg_isready -U openquiz -d openquiz']
@@ -29,4 +31,4 @@ services:
       - '8025:8025' # Weboberfläche
 
 volumes:
-  pgdata:
+  postgres-data:

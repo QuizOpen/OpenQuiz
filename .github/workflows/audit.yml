@@ -1,0 +1,28 @@
+name: Abhängigkeiten
+
+# Eigener Workflow statt eines Jobs in ci.yml: Neue Schwachstellen werden gemeldet, ohne dass
+# sich am Code etwas ändert. Deshalb läuft der Check zusätzlich täglich, und dafür sollen nicht
+# jedes Mal Tests, E2E, Docker und Android mitlaufen.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # Der ganze Baum aus package-lock.json, auch Werkzeuge wie die Capacitor-CLI.
+  # Ab Schweregrad high schlägt der Check fehl; low und moderate stehen nur im Log.
+  npm-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      # Liest nur das Lockfile, braucht kein npm ci.
+      - run: npm audit --audit-level=high

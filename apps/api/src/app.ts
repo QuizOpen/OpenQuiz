@@ -3,7 +3,7 @@ import { cors } from 'hono/cors';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { z, ZodError } from 'zod';
 import { pickLanguage } from './i18n';
-import { REPORT_REASONS, activeStreak, dayKey, levelProgress, permissionsOf } from '@openquiz/core';
+import { REPORT_REASONS, activeStreak, avatarOf, dayKey, formatAvatar, levelProgress, permissionsOf } from '@openquiz/core';
 import {
   AuthError,
   DomainError,
@@ -11,6 +11,7 @@ import {
   renderMessage,
   type Message,
   cancelWaitingGame,
+  changeAvatar,
   changeNickname,
   chooseCategory,
   createFriendGame,
@@ -37,11 +38,15 @@ import {
   QUESTION_STATUSES,
   blockAccount,
   unblockAccount,
+  addFriend,
+  challengeFriend,
+  listFriends,
+  removeFriend,
   listCategories,
   addSubscription,
   removeSubscription,
   listNotifications,
-  getLeaderboard,
+  getPlayerStats,
   adminEditQuestion,
   adminListQuestions,
   adminSearchAccounts,
@@ -284,10 +289,14 @@ export function createApp(ctx: ApiContext) {
       return c.json({ account: view(account), role, permissions: permissionsOf(role), progress });
     })
 
+    .get('/api/me/stats', async (c) => c.json(await getPlayerStats(services.db, requireAccount(c).id)))
+
     .patch('/api/me', async (c) => {
       const account = requireAccount(c);
-      const { nickname } = await json(c, z.object({ nickname: z.string().max(60) }));
-      const updated = await changeNickname(services.db, account.id, nickname, { allowReserved: account.isAdmin });
+      const body = await json(c, z.object({ nickname: z.string().max(60).optional(), avatar: z.string().max(40).nullable().optional() }));
+      let updated = account;
+      if (body.nickname !== undefined) updated = await changeNickname(services.db, account.id, body.nickname, { allowReserved: account.isAdmin });
+      if (body.avatar !== undefined) updated = await changeAvatar(services.db, account.id, body.avatar);
       return c.json({ account: view(updated) });
     })
 
@@ -331,6 +340,26 @@ export function createApp(ctx: ApiContext) {
       return c.json({ ok: true });
     })
 
+    // --- Freunde ----------------------------------------------------------------
+
+    .get('/api/friends', async (c) => c.json({ friends: await listFriends(services.games, requireAccount(c).id) }))
+
+    // Nur Gegner aus einer gemeinsamen Partie; die Oberfläche bietet es am Ende einer Partie an.
+    .post('/api/friends/:accountId', async (c) => {
+      await addFriend(services.games, requireAccount(c).id, uuid(c, 'accountId'));
+      return c.json({ ok: true });
+    })
+
+    .delete('/api/friends/:accountId', async (c) => {
+      await removeFriend(services.games, requireAccount(c).id, uuid(c, 'accountId'));
+      return c.json({ ok: true });
+    })
+
+    // Startet sofort eine Freundespartie gegen den Freund (oder führt in die laufende).
+    .post('/api/friends/:accountId/game', async (c) =>
+      c.json(await challengeFriend(services.games, requireAccount(c).id, uuid(c, 'accountId'), lang(c)), 201),
+    )
+
     // --- Einladungen -------------------------------------------------------------
 
     // Persönlicher Einladungslink (dauerhaft, beliebig oft nutzbar); legt ihn beim ersten Mal an.
@@ -339,7 +368,9 @@ export function createApp(ctx: ApiContext) {
 
     .get('/api/invites/:code', async (c) => {
       const info = await getInvite(services.games, c.req.param('code'));
-      return c.json({ creator: { nickname: info.creator.nickname, avatar: info.creator.avatar }, expired: info.expired, language: info.language });
+      // Ohne Konto-ID: der Avatar kommt fertig aufgelöst, auch wenn der Einladende keinen gewählt hat.
+      const avatar = formatAvatar(avatarOf(info.creator.id, info.creator.avatar));
+      return c.json({ creator: { nickname: info.creator.nickname, avatar }, expired: info.expired, language: info.language });
     })
 
     .post('/api/invites/:code/join', async (c) => {
@@ -402,11 +433,9 @@ export function createApp(ctx: ApiContext) {
 
     .get('/api/leaderboards/:kind', async (c) => {
       const kind = z.enum(['weekly', 'elo', 'authors']).parse(c.req.param('kind'));
-      const board = await getLeaderboard(services.db, kind, {
+      const board = await services.leaderboards.get(kind, {
         viewerId: c.get('account')?.id ?? null,
         securedOnly: c.req.query('securedOnly') === '1',
-        now: now(),
-        timeZone: services.timeZone,
       });
       return c.json(board);
     })

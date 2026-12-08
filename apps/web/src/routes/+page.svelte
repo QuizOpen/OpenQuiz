@@ -7,28 +7,47 @@
   import NotifyPrompt from '#lib/NotifyPrompt.svelte';
   import { watchTurns } from '#lib/notifications.svelte.ts';
   import RankCard from '#lib/RankCard.svelte';
+  import Avatar from '#lib/Avatar.svelte';
   import { i18n, languageName, t } from '#lib/i18n.svelte.ts';
 
   let games = $state<GameSummary[]>([]);
   let loading = $state(true);
   let error = $state('');
+  /** Fehler beim Nachladen der Liste; verschwindet mit dem nächsten erfolgreichen Abruf. */
+  let loadError = $state('');
+  let networkFailures = 0;
+  let retry: ReturnType<typeof setTimeout> | undefined;
   let searching = $state(false);
   let serverInput = $state(serverUrl());
   let poll: ReturnType<typeof setInterval> | undefined;
 
   const fail = (e: unknown) => (error = e instanceof Error ? e.message : t('common.error'));
 
+  /**
+   * Holt die Partien. Kommt die Seite aus dem Hintergrund (Handy, installierte Web-App), ist das Netz oft
+   * noch nicht wieder da und die erste Anfrage scheitert. Solange die Liste schon einmal geladen war, versucht
+   * die Seite es dann kurz darauf still noch einmal und zeigt den Fehler erst, wenn er sich wiederholt.
+   */
   async function load() {
+    clearTimeout(retry);
     try {
       games = (await api('GET', '/games')).games;
+      loadError = '';
+      networkFailures = 0;
       watchTurns(
         games.filter((g) => g.status === 'active').map((g) => ({ id: g.id, myTurn: g.myTurn, opponent: g.opponent?.nickname ?? null })),
         true,
       );
     } catch (e) {
-      fail(e);
+      if (isNetworkError(e) && !loading && ++networkFailures < 3) {
+        retry = setTimeout(load, 2000 * networkFailures);
+        return;
+      }
+      loadError = e instanceof Error ? e.message : t('common.error');
     }
   }
+
+  const isNetworkError = (e: unknown) => e instanceof ApiError && e.code === 'network';
 
   onMount(() => {
     (async () => {
@@ -45,10 +64,15 @@
         loading = false;
       }
     })();
-    const refresh = setInterval(load, 15000);
+    // Im Hintergrund nicht abfragen; beim Zurückkommen sofort.
+    const refresh = setInterval(() => document.visibilityState === 'visible' && load(), 15000);
+    const onVisible = () => document.visibilityState === 'visible' && !loading && load();
+    document.addEventListener('visibilitychange', onVisible);
     return () => {
       clearInterval(refresh);
       clearInterval(poll);
+      clearTimeout(retry);
+      document.removeEventListener('visibilitychange', onVisible);
     };
   });
 
@@ -66,7 +90,8 @@
           clearInterval(poll);
         }
       } catch (e) {
-        fail(e);
+        // Ein Aussetzer des Netzes (etwa im Hintergrund) erledigt der nächste Abruf in drei Sekunden.
+        if (!isNetworkError(e)) fail(e);
       }
     }, 3000);
   }
@@ -127,8 +152,15 @@
           <button class="secondary" onclick={findRandom}>{t('common.randomOpponent')}</button>
         {/if}
       </div>
-      {#if searching}<p class="muted">{t('home.searching', { language: languageName(i18n.lang) })}</p>{/if}
-      {#if error}<p class="error">{error}</p>{/if}
+      {#if searching}
+        <div class="search" aria-hidden="true">
+          <span class="me"><Avatar id={session.account.id} avatar={session.account.avatar} size={56} /></span>
+          <span class="vs">VS</span>
+          <span class="unknown">?</span>
+        </div>
+        <p class="muted">{t('home.searching', { language: languageName(i18n.lang) })}</p>
+      {/if}
+      {#if error || loadError}<p class="error">{error || loadError}</p>{/if}
     </div>
 
     {#if session.account.isGuest && session.account.gamesPlayed >= 1}
@@ -181,7 +213,15 @@
 
 
     <div class="card stack">
-      <h2>{t('home.profile')}</h2>
+      <div class="row profile-head">
+        <a class="avatar-link" href="/avatar" aria-label={t('menu.changeAvatar')} title={t('menu.changeAvatar')}>
+          <Avatar id={session.account.id} avatar={session.account.avatar} size={56} />
+        </a>
+        <div>
+          <h2>{t('home.profile')}</h2>
+          <a class="small" href="/avatar">{t('menu.changeAvatar')}</a>
+        </div>
+      </div>
       <div class="row between">
         <strong>{t('home.level', { n: session.account.level.level })}</strong>
         <span class="muted">{session.account.level.into}/{session.account.level.span} XP</span>
@@ -193,6 +233,7 @@
         {t(`role.${session.role}` as const)} · Elo {session.account.elo} · {t('common.games', { n: session.account.gamesPlayed })}
         {#if session.account.streakDays > 0}· {t('home.streak', { n: session.account.streakDays })}{session.account.playedToday ? '' : t('home.streakKeep')}{/if}
       </p>
+      <a href="/stats">{t('ps.open')}</a>
       {#if session.account.isGuest}
         <a class="button" href="/login">{t('menu.login')}</a>
       {/if}
@@ -209,10 +250,13 @@
 
 {#snippet gameCard(g: GameSummary)}
   <a class="card row between game" href={`/game/${g.id}`}>
-    <div>
+    <div class="row who">
+      <Avatar id={g.opponent?.id ?? null} avatar={g.opponent?.avatar ?? null} size={44} />
+      <div class="who-text">
       <strong>{g.opponent?.nickname ?? (g.status === 'waiting' ? t('home.waitingForPlayer') : t('common.deletedPlayer'))}</strong>
       <div class="muted">
         {#if g.status === 'finished' || g.status === 'forfeited'}{resultLabel(g)}{:else if g.status === 'waiting'}{t('home.inviteOpen')}{:else}{g.mode === 'random' ? t('common.randomOpponent') : t('home.friend')}{/if}
+      </div>
       </div>
     </div>
     <div class="row">
@@ -226,5 +270,20 @@
   .bar { height: 8px; border-radius: 99px; background: var(--border); overflow: hidden; }
   .fill { height: 100%; background: var(--primary); }
   .game { text-decoration: none; color: var(--text); }
+  .who { gap: 0.75rem; min-width: 0; }
+  .who-text { min-width: 0; }
+  .profile-head { gap: 0.75rem; }
+  .profile-head h2 { margin: 0; }
+  .avatar-link { line-height: 0; border-radius: 50%; }
+  .small { font-size: 0.85rem; }
+  .search { display: flex; align-items: center; justify-content: center; gap: 1.25rem; padding: 0.5rem 0; }
+  .search .me { line-height: 0; animation: search-bob 2.4s ease-in-out infinite; }
+  .search .vs { font-weight: 900; color: var(--primary); }
+  .unknown { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--border); color: var(--muted); font-size: 1.7rem; font-weight: 900; animation: search-pulse 1.6s ease-in-out infinite; }
+  @keyframes search-bob { 0%, 100% { transform: none; } 50% { transform: translateY(-5px); } }
+  @keyframes search-pulse { 0%, 100% { transform: scale(1); opacity: 0.75; } 50% { transform: scale(1.08); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .search .me, .unknown { animation: none; }
+  }
   .score { font-weight: 800; font-variant-numeric: tabular-nums; }
 </style>

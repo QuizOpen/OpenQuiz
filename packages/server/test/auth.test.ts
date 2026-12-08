@@ -9,6 +9,7 @@ import {
   getAccount,
   getSessionAccount,
   normalizeEmail,
+  purgeExpiredLogins,
   redeemCode,
   redeemLink,
   requestLogin,
@@ -133,6 +134,34 @@ describe('Sitzungen', () => {
     const { sessionToken } = await createGuest(env.deps, { ip: '5.5.5.7' });
     const { rows } = await env.deps.db.query('SELECT token_hash FROM sessions');
     expect(rows.map((r) => r.token_hash)).not.toContain(sessionToken);
+  });
+
+  it('vermerken die letzte Aktivität höchstens einmal pro Stunde', async () => {
+    const { account, sessionToken } = await createGuest(env.deps, { ip: '5.5.5.8' });
+    const lastSeen = async () =>
+      (await env.deps.db.query<{ t: Date }>('SELECT last_seen_at AS t FROM accounts WHERE id = $1', [account.id])).rows[0]!.t.getTime();
+    const created = await lastSeen();
+
+    env.clock.advance(30 * MINUTE);
+    await getSessionAccount(env.deps.db, sessionToken, env.clock.now);
+    expect(await lastSeen()).toBe(created);
+
+    env.clock.advance(31 * MINUTE);
+    await getSessionAccount(env.deps.db, sessionToken, env.clock.now);
+    expect(await lastSeen()).toBe(env.clock.now.getTime());
+  });
+
+  it('werden nach Ablauf gelöscht, Login-Token einen Tag später', async () => {
+    const { sessionToken } = await createGuest(env.deps, { ip: '5.5.5.9' });
+    await requestLogin(env.deps, { email: 'weg@example.com', ip: '5.5.5.9' });
+    const count = async (table: string) => (await env.deps.db.query<{ n: number }>(`SELECT count(*)::int AS n FROM ${table}`)).rows[0]!.n;
+    const sessionsBefore = await count('sessions');
+    expect(await purgeExpiredLogins(env.deps.db, env.clock.now)).toEqual({ sessions: 0, loginTokens: 0 });
+
+    env.clock.advance(366 * DAY);
+    expect(await purgeExpiredLogins(env.deps.db, env.clock.now)).toEqual({ sessions: sessionsBefore, loginTokens: 1 });
+    expect(await getSessionAccount(env.deps.db, sessionToken, env.clock.now)).toBeNull();
+    expect(await count('login_tokens')).toBe(0);
   });
 
   it('kennen keine erfundenen Token', async () => {
@@ -308,6 +337,13 @@ describe('Gast sichern', () => {
     await db.query('INSERT INTO seen_questions (account_id, question_id) VALUES ($1, $2)', [guest.id, qid]);
     await db.query("INSERT INTO question_reports (question_id, reporter_id, reason) VALUES ($1, $2, 'unclear')", [qid, guest.id]);
     await db.query('INSERT INTO blocks (blocker_id, blocked_id) VALUES ($1, $2)', [guest.id, opponent.id]);
+    const { account: buddy } = await createGuest(env.deps, { ip: '6.0.0.4' });
+    await db.query('INSERT INTO friends (account_id, friend_id, created_at) VALUES ($1, $2, $3), ($2, $1, $3), ($1, $4, $3)', [
+      guest.id,
+      buddy.id,
+      env.clock.now,
+      existing.id,
+    ]);
 
     const state = JSON.stringify({ players: [guest.id, opponent.id] });
     const game = await db.query<{ id: string }>(
@@ -335,6 +371,15 @@ describe('Gast sichern', () => {
     expect(reports.rowCount).toBe(1);
     const blocks = await db.query('SELECT 1 FROM blocks WHERE blocker_id = $1 AND blocked_id = $2', [existing.id, opponent.id]);
     expect(blocks.rowCount).toBe(1);
+    // Freunde in beide Richtungen; das Konto wird nicht sein eigener Freund.
+    const friends = await db.query<{ account_id: string; friend_id: string }>('SELECT account_id, friend_id FROM friends ORDER BY 1, 2');
+    expect(friends.rows).toEqual(
+      expect.arrayContaining([
+        { account_id: existing.id, friend_id: buddy.id },
+        { account_id: buddy.id, friend_id: existing.id },
+      ]),
+    );
+    expect(friends.rows).toHaveLength(2);
   });
 
   // Fehler: Die XP-Ereignisse des Gastes verschwanden mit ihm (ON DELETE CASCADE), nur die Summe

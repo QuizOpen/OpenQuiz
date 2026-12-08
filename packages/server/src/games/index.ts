@@ -3,4 +3,5 @@ export {
   blockAccount, unblockAccount, cancelWaitingGame, chooseCategory, createFriendGame, forfeitGame, startQuestion, getGame, getInvite, getInviteLink, getRoundReview, answerDisplayOrder, type ReviewedQuestion,
   joinFriendGame, listGames, startRematch, processInactivity, submitAnswer, type AnswerOutcome, type InviteInfo,
 } from './service';
+export { addFriend, challengeFriend, listFriends, removeFriend, type Friend } from './friends';
 export * from './types';

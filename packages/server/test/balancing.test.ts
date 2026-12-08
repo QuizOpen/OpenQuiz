@@ -33,8 +33,9 @@ async function questionsOf(categoryId: string): Promise<string[]> {
 async function firstRound(): Promise<{ state: GameState; categoryId: string }> {
   const a = await makeAccount(db());
   const b = await makeAccount(db());
-  const { inviteCode } = await createFriendGame(games, a);
-  const { gameId } = await joinFriendGame(games, inviteCode, b);
+  // b lädt ein, a nimmt an und wählt zuerst.
+  const { inviteCode } = await createFriendGame(games, b);
+  const { gameId } = await joinFriendGame(games, inviteCode, a);
   const { rows } = await db().query<{ state: GameState }>('SELECT state FROM games WHERE id = $1', [gameId]);
   const categoryId = rows[0]!.state.rounds[0]!.categoryChoices[0]!;
   await chooseCategory(games, gameId, a, categoryId);

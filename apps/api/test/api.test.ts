@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { Hono } from 'hono';
 import { createApp } from '../src/app';
+import { defaultAvatar, formatAvatar } from '@openquiz/core';
 import { createTestEnv, lastLogin, seedQuestions, type TestEnv } from '../../../packages/server/test/helpers';
 
 let env: TestEnv;
@@ -87,6 +88,19 @@ describe('Grundlagen', () => {
     const filtered = await call('PATCH', '/api/me', { token: guest.token, body: { nickname: 'Nazi123' } });
     expect(filtered.status).toBe(400);
     expect(filtered.body.error.code).toBe('invalid_nickname');
+  });
+
+  it('speichert den gewählten Avatar und nimmt ihn mit null zurück', async () => {
+    const guest = await newGuest();
+    const set = await call('PATCH', '/api/me', { token: guest.token, body: { avatar: 'fuchs-3-1' } });
+    expect(set.status).toBe(200);
+    expect(set.body.account).toMatchObject({ avatar: 'fuchs-3-1' });
+    const bad = await call('PATCH', '/api/me', { token: guest.token, body: { avatar: 'fuchs-3-9' } });
+    expect(bad.status).toBe(400);
+    expect(bad.body.error.code).toBe('invalid_avatar');
+    expect((await call('GET', '/api/me', { token: guest.token })).body.account.avatar).toBe('fuchs-3-1');
+    const reset = await call('PATCH', '/api/me', { token: guest.token, body: { avatar: null } });
+    expect(reset.body.account.avatar).toBeNull();
   });
 });
 
@@ -273,7 +287,7 @@ describe('Freundespartie über die API', () => {
 
     // Einladungsvorschau braucht kein Konto und verrät keine IDs.
     const preview = await call('GET', `/api/invites/${inviteCode}`);
-    expect(preview.body).toEqual({ creator: { nickname: 'Alice', avatar: null }, expired: false, language: 'de' });
+    expect(preview.body).toEqual({ creator: { nickname: 'Alice', avatar: formatAvatar(defaultAvatar(alice.id)) }, expired: false, language: 'de' });
 
     expect((await call('POST', `/api/invites/${inviteCode}/join`)).status).toBe(401);
     expect((await call('POST', `/api/invites/${inviteCode}/join`, { token: alice.token })).body.error.code).toBe('self_join');
@@ -285,27 +299,27 @@ describe('Freundespartie über die API', () => {
     expect(detail.body.opponent.nickname).toBe('Bob');
     const choice = detail.body.view.rounds[0].categoryChoices[0];
 
-    // Bob ist nicht dran.
-    expect((await call('POST', `/api/games/${gameId}/category`, { token: bob.token, body: { categoryId: choice } })).status).toBe(400);
-    expect((await call('GET', `/api/games/${gameId}/question`, { token: bob.token })).status).toBe(409);
+    // Der Eingeladene (Bob) beginnt, Alice ist nicht dran.
+    expect((await call('POST', `/api/games/${gameId}/category`, { token: alice.token, body: { categoryId: choice } })).status).toBe(400);
+    expect((await call('GET', `/api/games/${gameId}/question`, { token: alice.token })).status).toBe(409);
 
-    const chosen = await call('POST', `/api/games/${gameId}/category`, { token: alice.token, body: { categoryId: choice } });
+    const chosen = await call('POST', `/api/games/${gameId}/category`, { token: bob.token, body: { categoryId: choice } });
     expect(chosen.status).toBe(200);
     expect(chosen.body.view.rounds[0].categoryId).toBe(choice);
 
-    const q = await call('GET', `/api/games/${gameId}/question`, { token: alice.token });
+    const q = await call('GET', `/api/games/${gameId}/question`, { token: bob.token });
     expect(q.status).toBe(200);
     expect(q.body.answers).toHaveLength(4);
     expect(JSON.stringify(q.body)).not.toMatch(/correct/i);
 
-    const answer = await call('POST', `/api/games/${gameId}/answer`, { token: alice.token, body: { choice: 2 } });
+    const answer = await call('POST', `/api/games/${gameId}/answer`, { token: bob.token, body: { choice: 2 } });
     expect(answer.status).toBe(200);
     expect(typeof answer.body.correct).toBe('boolean');
     expect(answer.body.correctIndex).toBeGreaterThanOrEqual(0);
 
-    expect((await call('POST', `/api/games/${gameId}/answer`, { token: alice.token, body: { choice: 7 } })).status).toBe(400);
+    expect((await call('POST', `/api/games/${gameId}/answer`, { token: bob.token, body: { choice: 7 } })).status).toBe(400);
 
-    const list = await call('GET', '/api/games', { token: bob.token });
+    const list = await call('GET', '/api/games', { token: alice.token });
     expect(list.body.games).toHaveLength(1);
     expect(list.body.games[0]).toMatchObject({ id: gameId, myTurn: false });
 
@@ -319,6 +333,31 @@ describe('Freundespartie über die API', () => {
     expect(next.body).toMatchObject({ status: 'active', mode: 'friend', opponent: { nickname: 'Bob' } });
   });
 
+  it('speichert Gegner als Freunde und fordert sie direkt heraus', async () => {
+    const alice = await newGuest('Alice');
+    const bob = await newGuest('Bob');
+    const link = (await call('POST', '/api/invite-link', { token: alice.token })).body;
+    const { gameId } = (await call('POST', `/api/invites/${link.inviteCode}/join`, { token: bob.token })).body;
+    const bobId = (await call('GET', `/api/games/${gameId}`, { token: alice.token })).body.opponent.id;
+    await call('POST', `/api/games/${gameId}/forfeit`, { token: bob.token });
+
+    expect((await call('POST', `/api/friends/${bobId}`)).status).toBe(401);
+    expect((await call('POST', '/api/friends/kein-uuid', { token: alice.token })).status).toBe(400);
+    expect((await call('POST', `/api/friends/${bobId}`, { token: alice.token })).status).toBe(200);
+    expect((await call('GET', `/api/games/${gameId}`, { token: alice.token })).body.opponentIsFriend).toBe(true);
+    expect((await call('GET', '/api/friends', { token: alice.token })).body.friends).toEqual([
+      { id: bobId, nickname: 'Bob', avatar: null, isGuest: true, gameId: null },
+    ]);
+
+    const challenge = await call('POST', `/api/friends/${bobId}/game`, { token: alice.token });
+    expect(challenge.status).toBe(201);
+    expect((await call('GET', '/api/friends', { token: alice.token })).body.friends[0].gameId).toBe(challenge.body.gameId);
+
+    expect((await call('DELETE', `/api/friends/${bobId}`, { token: alice.token })).status).toBe(200);
+    expect((await call('GET', '/api/friends', { token: alice.token })).body.friends).toEqual([]);
+    expect((await call('POST', `/api/friends/${bobId}/game`, { token: alice.token })).status).toBe(404);
+  });
+
   it('startet Partien über den persönlichen Einladungslink', async () => {
     const alice = await newGuest('Alice');
     const bob = await newGuest('Bob');
@@ -329,7 +368,7 @@ describe('Freundespartie über die API', () => {
     expect((await call('POST', '/api/invite-link', { token: alice.token })).body.inviteCode).toBe(inviteCode);
 
     const preview = await call('GET', `/api/invites/${inviteCode}`);
-    expect(preview.body).toEqual({ creator: { nickname: 'Alice', avatar: null }, expired: false, language: 'de' });
+    expect(preview.body).toEqual({ creator: { nickname: 'Alice', avatar: formatAvatar(defaultAvatar(alice.id)) }, expired: false, language: 'de' });
 
     const joined = await call('POST', `/api/invites/${inviteCode}/join`, { token: bob.token });
     expect(joined.status).toBe(200);
@@ -504,8 +543,9 @@ describe('Rollen über die API', () => {
   it('gibt die Frage-ID im Spiel heraus, damit Spieler sie melden können', async () => {
     const alice = await newGuest();
     const bob = await newGuest();
-    const { inviteCode, gameId } = (await call('POST', '/api/games', { token: alice.token })).body;
-    await call('POST', `/api/invites/${inviteCode}/join`, { token: bob.token });
+    // Bob lädt ein, Alice nimmt an und beginnt.
+    const { inviteCode, gameId } = (await call('POST', '/api/games', { token: bob.token })).body;
+    await call('POST', `/api/invites/${inviteCode}/join`, { token: alice.token });
     const detail = await call('GET', `/api/games/${gameId}`, { token: alice.token });
     await call('POST', `/api/games/${gameId}/category`, { token: alice.token, body: { categoryId: detail.body.view.rounds[0].categoryChoices[0] } });
     const q = await call('GET', `/api/games/${gameId}/question`, { token: alice.token });
@@ -536,6 +576,20 @@ describe('Ranglisten und Fortschritt über die API', () => {
     const elo = await call('GET', '/api/leaderboards/elo?securedOnly=1');
     expect(elo.body.entries.every((e: { isGuest: boolean }) => !e.isGuest)).toBe(true);
     expect((await call('GET', '/api/leaderboards/unbekannt')).status).toBe(400);
+  });
+
+  it('liefert die eigene Statistik nur angemeldet', async () => {
+    expect((await call('GET', '/api/me/stats')).status).toBe(401);
+    const alice = await newGuest('Alice');
+    const bob = await newGuest('Bob');
+    const { inviteCode, gameId } = (await call('POST', '/api/games', { token: alice.token })).body;
+    await call('POST', `/api/invites/${inviteCode}/join`, { token: bob.token });
+    await call('POST', `/api/games/${gameId}/forfeit`, { token: bob.token });
+
+    const stats = await call('GET', '/api/me/stats', { token: alice.token });
+    expect(stats.status).toBe(200);
+    expect(stats.body).toMatchObject({ played: 1, won: 1, lost: 0, drawn: 0, mostLostAgainst: [] });
+    expect(stats.body.mostWonAgainst).toEqual([expect.objectContaining({ accountId: bob.id, nickname: 'Bob', won: 1 })]);
   });
 });
 

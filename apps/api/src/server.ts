@@ -14,6 +14,7 @@ import {
   createUnifiedPushSender,
   createWebPushSender,
   parseServiceAccount,
+  purgeExpiredLogins,
   purgeNotifications,
   vapidFromEnv,
   importInitialQuestions,
@@ -37,7 +38,7 @@ const MIGRATIONS_DIR = process.env.MIGRATIONS_DIR ?? fileURLToPath(new URL('../.
 const QUESTIONS_DIR = process.env.QUESTIONS_DIR || fileURLToPath(new URL('../../../data/questions', import.meta.url));
 
 async function main() {
-  const db = createPgDb(required('DATABASE_URL'));
+  const db = createPgDb(required('DATABASE_URL'), { maxConnections: Number(process.env.DATABASE_POOL_SIZE) || undefined });
   const applied = await migrate(db, MIGRATIONS_DIR);
   if (applied.length) console.log(`Migrationen angewendet: ${applied.join(', ')}`);
 
@@ -94,9 +95,17 @@ async function main() {
 
   const run = (name: string, fn: () => Promise<unknown>) =>
     fn().catch((err) => console.error(`Hintergrundjob ${name} fehlgeschlagen:`, err));
+  // Ein Lauf, der länger dauert als sein Abstand, wird nicht von einem zweiten überholt.
   const every = (ms: number, name: string, fn: () => Promise<unknown>) => {
-    void run(name, fn);
-    setInterval(() => void run(name, fn), ms).unref();
+    let running = false;
+    const tick = async () => {
+      if (running) return;
+      running = true;
+      await run(name, fn);
+      running = false;
+    };
+    void tick();
+    setInterval(() => void tick(), ms).unref();
   };
   every(10 * 60_000, 'Inaktivität', async () => {
     const r = await processInactivity(games);
@@ -106,6 +115,7 @@ async function main() {
   every(60 * 60_000, 'Rate-Limits', () => purgeRateLimitEvents(db, new Date(Date.now() - 2 * 86_400_000)));
   every(6 * 60 * 60_000, 'Postfach', () => purgeNotifications(db, new Date(Date.now() - 14 * 86_400_000)));
   every(24 * 60 * 60_000, 'Gäste', () => cleanupInactiveGuests(auth));
+  every(24 * 60 * 60_000, 'Sitzungen', () => purgeExpiredLogins(db, new Date()));
 
   // Neue Datenbank: alle mitgelieferten Fragen laden. Läuft im Hintergrund, damit die App sofort antwortet.
   if (QUESTIONS_DIR !== 'off' && existsSync(QUESTIONS_DIR)) {
