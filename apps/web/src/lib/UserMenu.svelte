@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { api } from '$lib/api';
-  import { session } from '$lib/session.svelte';
-  import { t } from '$lib/i18n.svelte';
+  import { api } from '#lib/api.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { t } from '#lib/i18n.svelte.ts';
 
   let open = $state(false);
   let editing = $state(false);
