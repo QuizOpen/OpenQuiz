@@ -1,5 +1,6 @@
 <script lang="ts">
   import { api } from '$lib/api';
+  import { notifications } from '$lib/notifications.svelte';
   import { session } from '$lib/session.svelte';
   import { t } from '$lib/i18n.svelte';
 
@@ -12,6 +13,7 @@
 
   function toggle() {
     open = !open;
+    if (open) void notifications.init(); // Erst hier: dann steht das Konto fest.
     editing = false;
     error = '';
   }
@@ -89,6 +91,14 @@
           {/if}
           {#if session.can('review_submission')}<hr />{/if}
           <button role="menuitem" class="item" onclick={startEdit}>{t('menu.changeNickname')}</button>
+          {#if notifications.supported && notifications.permission !== 'denied'}
+            {#if notifications.enabled}
+              <button role="menuitem" class="item" disabled={notifications.busy} onclick={() => notifications.disable()}>{t('notify.disable')}</button>
+            {:else}
+              <button role="menuitem" class="item" disabled={notifications.busy} onclick={() => notifications.enable()}>{t('notify.enable')}</button>
+            {/if}
+          {/if}
+          {#if notifications.error}<p class="error note">{notifications.error}</p>{/if}
           {#if session.account.isGuest}
             <a role="menuitem" class="item" href="/login" onclick={close}>{t('menu.login')}</a>
           {:else}
@@ -110,6 +120,7 @@
   .item { display: block; text-align: left; background: transparent; color: var(--text); border: 0; border-radius: 8px; padding: 0.6rem 0.75rem; font-weight: 500; text-decoration: none; }
   button.item:hover, a.item:hover { background: var(--bg); }
   hr { border: 0; border-top: 1px solid var(--border); margin: 0.25rem 0.5rem; width: auto; }
+  .note { margin: 0; padding: 0 0.75rem 0.4rem; font-size: 0.85rem; }
   .email { font-size: 0.85rem; overflow: hidden; text-overflow: ellipsis; }
   .edit { display: grid; gap: 0.5rem; padding: 0.5rem; }
   .edit .row { display: flex; gap: 0.5rem; }
