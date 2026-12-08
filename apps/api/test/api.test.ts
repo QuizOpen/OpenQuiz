@@ -565,7 +565,7 @@ describe('Ranglisten und Fortschritt über die API', () => {
 
     const empty = await call('GET', '/api/leaderboards/weekly');
     expect(empty.status).toBe(200);
-    expect(empty.body).toMatchObject({ kind: 'weekly', entries: [], me: null, minGames: 10 });
+    expect(empty.body).toMatchObject({ kind: 'weekly', entries: [], me: null, minGames: 3 });
 
     const author = await userWithRole('author');
     await env.deps.db.query('UPDATE accounts SET accepted_contributions = 4 WHERE id = $1', [author.id]);
