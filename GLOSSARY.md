@@ -95,3 +95,17 @@ _Avoid_: deaktiviert, blockiert
 **Schutzfrist**:
 Die Zeit nach dem Aufheben einer Sperre, in der neue **Meldungen** die Frage nicht erneut **sperren**.
 _Avoid_: Sperrfrist, Karenz
+
+## Auswertung
+
+**Trefferquote**:
+Der Anteil richtiger an allen gegebenen Antworten, für eine **Fassung**, eine Frage, eine **Kategorie** oder einen **Spieler**; ein Zeitablauf zählt als falsche Antwort.
+_Avoid_: Erfolgsquote, Lösungsquote, Korrektquote
+
+**Schwierigkeit**:
+Die beim Anlegen einer Frage angegebene Einstufung (leicht, mittel, schwer); wie schwer eine Frage tatsächlich ist, zeigt ihre **Trefferquote**.
+_Avoid_: Level, Stufe
+
+**Trennschärfe**:
+Wie deutlich **Spieler** mit hohem **Elo** eine Frage öfter richtig beantworten als **Spieler** mit niedrigem; eine Frage ohne Trennschärfe prüft eher Glück als Wissen.
+_Avoid_: Diskriminierung, Güte
