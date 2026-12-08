@@ -11,8 +11,7 @@
     "Sydney",
     "Melbourne",
     "Perth"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "geografie",
@@ -22,8 +21,7 @@
     "Donau",
     "Rhein",
     "Dnepr"
-   ],
-   "difficulty": "hard"
+   ]
   },
   {
    "category": "geografie",
@@ -33,8 +31,7 @@
     "Niger",
     "Marokko",
     "Ägypten"
-   ],
-   "difficulty": "hard"
+   ]
   },
   {
    "category": "geografie",
@@ -44,8 +41,7 @@
     "Atlantik",
     "Indischer Ozean",
     "Arktischer Ozean"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "geografie",
@@ -55,8 +51,7 @@
     "Zürich",
     "Genf",
     "Basel"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "geografie",
@@ -66,8 +61,7 @@
     "K2",
     "Kangchendzönga",
     "Mont Blanc"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "geografie",
@@ -77,8 +71,7 @@
     "China",
     "USA",
     "Indonesien"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "geografie",
@@ -88,8 +81,7 @@
     "Kaspisches Meer",
     "Mittelmeer",
     "Ostsee"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "geografie",
@@ -99,8 +91,7 @@
     "Neuguinea",
     "Borneo",
     "Madagaskar"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "geografie",
@@ -110,8 +101,7 @@
     "London",
     "Lyon",
     "Brüssel"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "geschichte",
@@ -121,8 +111,7 @@
     "1961",
     "1987",
     "1991"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "geschichte",
@@ -132,8 +121,7 @@
     "Willy Brandt",
     "Ludwig Erhard",
     "Helmut Schmidt"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "geschichte",
@@ -143,8 +131,7 @@
     "1912",
     "1916",
     "1939"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "geschichte",
@@ -154,8 +141,7 @@
     "Die Römer",
     "Die Babylonier",
     "Die Maya"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "geschichte",
@@ -165,8 +151,7 @@
     "Vasco da Gama",
     "Fernando Magellan",
     "James Cook"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "geschichte",
@@ -176,8 +161,7 @@
     "Neil Armstrong",
     "Alexei Leonow",
     "John Glenn"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "geschichte",
@@ -187,8 +171,7 @@
     "1965",
     "1972",
     "1957"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "geschichte",
@@ -198,8 +181,7 @@
     "Rom",
     "Athen",
     "Karthago"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "geschichte",
@@ -209,8 +191,7 @@
     "Julius Caesar",
     "Nero",
     "Konstantin"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "geschichte",
@@ -220,8 +201,7 @@
     "1945",
     "1955",
     "1961"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "wissenschaft",
@@ -231,8 +211,7 @@
     "Ag",
     "Go",
     "Gd"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "wissenschaft",
@@ -242,8 +221,7 @@
     "Venus",
     "Mars",
     "Erde"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "wissenschaft",
@@ -253,8 +231,7 @@
     "106",
     "306",
     "412"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "wissenschaft",
@@ -264,8 +241,7 @@
     "Sauerstoff",
     "Stickstoff",
     "Wasserstoff"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "wissenschaft",
@@ -275,8 +251,7 @@
     "Isaac Newton",
     "Niels Bohr",
     "Max Planck"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "wissenschaft",
@@ -286,8 +261,7 @@
     "4 Grad",
     "−10 Grad",
     "32 Grad"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "wissenschaft",
@@ -297,8 +271,7 @@
     "Helium",
     "Sauerstoff",
     "Kohlenstoff"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "wissenschaft",
@@ -308,8 +281,7 @@
     "Ampere",
     "Watt",
     "Ohm"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "wissenschaft",
@@ -319,8 +291,7 @@
     "Die Leber",
     "Die Lunge",
     "Die Niere"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "wissenschaft",
@@ -330,8 +301,7 @@
     "Sieben",
     "Neun",
     "Zehn"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "natur",
@@ -341,8 +311,7 @@
     "Nashorn",
     "Giraffe",
     "Flusspferd"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "natur",
@@ -352,8 +321,7 @@
     "Sechs",
     "Zehn",
     "Zwölf"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "natur",
@@ -363,8 +331,7 @@
     "Löwe",
     "Antilope",
     "Pferd"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "natur",
@@ -374,8 +341,7 @@
     "Albatros",
     "Kormoran",
     "Möwe"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "natur",
@@ -385,8 +351,7 @@
     "Raupe",
     "Made",
     "Puppe"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "natur",
@@ -396,8 +361,7 @@
     "Igel",
     "Känguru",
     "Fledermaus"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "natur",
@@ -407,8 +371,7 @@
     "Kalb",
     "Ferkel",
     "Lamm"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "natur",
@@ -418,8 +381,7 @@
     "Buche",
     "Kastanie",
     "Birke"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "natur",
@@ -429,8 +391,7 @@
     "Pottwal",
     "Walhai",
     "Elefant"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "natur",
@@ -440,8 +401,7 @@
     "Eins",
     "Zwei",
     "Acht"
-   ],
-   "difficulty": "hard"
+   ]
   },
   {
    "category": "sport",
@@ -451,8 +411,7 @@
     "Zehn",
     "Zwölf",
     "Neun"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "sport",
@@ -462,8 +421,7 @@
     "Frankreich",
     "England",
     "Italien"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "sport",
@@ -473,8 +431,7 @@
     "21,1 km",
     "10 km",
     "50 km"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "sport",
@@ -484,8 +441,7 @@
     "Golf",
     "Cricket",
     "Badminton"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "sport",
@@ -495,8 +451,7 @@
     "Vier",
     "Sechs",
     "Sieben"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "sport",
@@ -506,8 +461,7 @@
     "Argentinien",
     "Brasilien",
     "Spanien"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "sport",
@@ -517,8 +471,7 @@
     "Drei",
     "Sieben",
     "Zwei"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "sport",
@@ -528,8 +481,7 @@
     "Basketball",
     "Bowling",
     "Billard"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "sport",
@@ -539,8 +491,7 @@
     "Fünf",
     "Sieben",
     "Acht"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "sport",
@@ -550,8 +501,7 @@
     "Grün",
     "Rot",
     "Weiß"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "kunst",
@@ -561,8 +511,7 @@
     "Michelangelo",
     "Raffael",
     "Rembrandt"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "kunst",
@@ -572,8 +521,7 @@
     "Paul Gauguin",
     "Claude Monet",
     "Edvard Munch"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "kunst",
@@ -583,8 +531,7 @@
     "Bonn",
     "Düsseldorf",
     "Aachen"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "kunst",
@@ -594,8 +541,7 @@
     "Le Corbusier",
     "Frank Gehry",
     "Walter Gropius"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "kunst",
@@ -605,8 +551,7 @@
     "Der Kuss",
     "Die Sterne",
     "Das Mädchen"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "kunst",
@@ -616,8 +561,7 @@
     "Orsay",
     "Centre Pompidou",
     "Rodin"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "kunst",
@@ -627,8 +571,7 @@
     "Roy Lichtenstein",
     "Jackson Pollock",
     "Keith Haring"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "kunst",
@@ -638,8 +581,7 @@
     "Orange",
     "Violett",
     "Braun"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "kunst",
@@ -649,8 +591,7 @@
     "Donatello",
     "Bernini",
     "Rodin"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "kunst",
@@ -660,8 +601,7 @@
     "Pakistan",
     "Iran",
     "Nepal"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "musik",
@@ -671,8 +611,7 @@
     "Vier",
     "Fünf",
     "Acht"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "musik",
@@ -682,8 +621,7 @@
     "Wolfgang Amadeus Mozart",
     "Johann Sebastian Bach",
     "Johannes Brahms"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "musik",
@@ -693,8 +631,7 @@
     "London",
     "Manchester",
     "Birmingham"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "musik",
@@ -704,8 +641,7 @@
     "Harfe",
     "Cembalo",
     "Akkordeon"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "musik",
@@ -715,8 +651,7 @@
     "Sopran",
     "Mezzosopran",
     "Falsett"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "musik",
@@ -726,8 +661,7 @@
     "Led Zeppelin",
     "The Who",
     "Queen"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "musik",
@@ -737,8 +671,7 @@
     "Deutschland",
     "Ungarn",
     "Italien"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "musik",
@@ -748,8 +681,7 @@
     "76",
     "92",
     "100"
-   ],
-   "difficulty": "hard"
+   ]
   },
   {
    "category": "musik",
@@ -759,8 +691,7 @@
     "Georg Friedrich Händel",
     "Joseph Haydn",
     "Frédéric Chopin"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "musik",
@@ -770,8 +701,7 @@
     "David Bowie",
     "Elton John",
     "Mick Jagger"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "film",
@@ -781,8 +711,7 @@
     "Steven Spielberg",
     "Ridley Scott",
     "Christopher Nolan"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "film",
@@ -792,8 +721,7 @@
     "Percy Jackson",
     "Tim Struppi",
     "Bastian Balthasar Bux"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "film",
@@ -803,8 +731,7 @@
     "Rain Man",
     "Der Pate",
     "Das Schweigen der Lämmer"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "film",
@@ -814,8 +741,7 @@
     "Goofy",
     "Idefix",
     "Odie"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "film",
@@ -825,8 +751,7 @@
     "New York",
     "Las Vegas",
     "San Francisco"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "film",
@@ -836,8 +761,7 @@
     "Fiona",
     "Esel",
     "Fred"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "film",
@@ -847,8 +771,7 @@
     "Brad Pitt",
     "Johnny Depp",
     "Tom Cruise"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "film",
@@ -858,8 +781,7 @@
     "Jesse Pinkman",
     "Saul Goodman",
     "Hank Schrader"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "film",
@@ -869,8 +791,7 @@
     "Die Chroniken von Narnia",
     "Eragon",
     "Der Goldene Kompass"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "film",
@@ -880,8 +801,7 @@
     "Heidi",
     "Momo",
     "Ronja"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "literatur",
@@ -891,8 +811,7 @@
     "Friedrich Schiller",
     "Thomas Mann",
     "Heinrich Heine"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "literatur",
@@ -902,8 +821,7 @@
     "Hermann Hesse",
     "Bertolt Brecht",
     "Robert Musil"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "literatur",
@@ -913,8 +831,7 @@
     "Hercule Poirot",
     "Miss Marple",
     "Philip Marlowe"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "literatur",
@@ -924,8 +841,7 @@
     "Die Brüder Humboldt",
     "Die Brüder Mann",
     "Die Brüder Schlegel"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "literatur",
@@ -935,8 +851,7 @@
     "Christopher Marlowe",
     "Molière",
     "Oscar Wilde"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "literatur",
@@ -946,8 +861,7 @@
     "Der Staat",
     "Vom Kriege",
     "Der Prozess"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "literatur",
@@ -957,8 +871,7 @@
     "Heinrich Böll",
     "Max Frisch",
     "Siegfried Lenz"
-   ],
-   "difficulty": "hard"
+   ]
   },
   {
    "category": "literatur",
@@ -968,8 +881,7 @@
     "Der kleine Däumling",
     "Der kleine Hobbit",
     "Der kleine Vampir"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "literatur",
@@ -979,8 +891,7 @@
     "Johann Wolfgang von Goethe",
     "Gotthold Ephraim Lessing",
     "Georg Büchner"
-   ],
-   "difficulty": "hard"
+   ]
   },
   {
    "category": "literatur",
@@ -990,8 +901,7 @@
     "Aldous Huxley",
     "Ray Bradbury",
     "Franz Kafka"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "essen",
@@ -1001,8 +911,7 @@
     "Frankreich",
     "Griechenland",
     "Spanien"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "essen",
@@ -1012,8 +921,7 @@
     "Mais",
     "Reis",
     "Hafer"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "essen",
@@ -1023,8 +931,7 @@
     "Vanille",
     "Pfeffer",
     "Zimt"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "essen",
@@ -1034,8 +941,7 @@
     "Ramen",
     "Tempura",
     "Miso"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "essen",
@@ -1045,8 +951,7 @@
     "Tomate",
     "Mango",
     "Gurke"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "essen",
@@ -1056,8 +961,7 @@
     "Zuckerrohr",
     "Mais",
     "Ahorn"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "essen",
@@ -1067,8 +971,7 @@
     "Farfalle",
     "Penne",
     "Fusilli"
-   ],
-   "difficulty": "hard"
+   ]
   },
   {
    "category": "essen",
@@ -1078,8 +981,7 @@
     "Whisky",
     "Sake",
     "Cidre"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "essen",
@@ -1089,8 +991,7 @@
     "Kuhmilch",
     "Ziegenmilch",
     "Schafsmilch"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "essen",
@@ -1100,8 +1001,7 @@
     "Portugal",
     "Mexiko",
     "Italien"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "technik",
@@ -1111,8 +1011,7 @@
     "Unified System Bridge",
     "Ultra Speed Board",
     "Universal Storage Block"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "technik",
@@ -1122,8 +1021,7 @@
     "Bill Gates",
     "Steve Jobs",
     "Vint Cerf"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "technik",
@@ -1133,8 +1031,7 @@
     "Grafikkarte",
     "Arbeitsspeicher",
     "Netzteil"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "technik",
@@ -1144,8 +1041,7 @@
     "iOS",
     "Windows Phone",
     "Symbian"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "technik",
@@ -1155,8 +1051,7 @@
     "Vier",
     "Sechzehn",
     "Zehn"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "technik",
@@ -1166,8 +1061,7 @@
     "Wide Line Access Node",
     "Wireless Long Antenna Net",
     "World Link Area Network"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "technik",
@@ -1177,8 +1071,7 @@
     "Samsung",
     "Nokia",
     "Microsoft"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "technik",
@@ -1188,8 +1081,7 @@
     "Ruby",
     "Java",
     "Swift"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "technik",
@@ -1199,8 +1091,7 @@
     "Kernel-Interface",
     "Kabellose Internetverbindung",
     "Kompakte Installation"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "technik",
@@ -1210,8 +1101,7 @@
     "Polare Bahn",
     "Mondbahn",
     "Sonnensynchrone Bahn"
-   ],
-   "difficulty": "hard"
+   ]
   },
   {
    "category": "politik",
@@ -1221,8 +1111,7 @@
     "25",
     "28",
     "30"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "politik",
@@ -1232,8 +1121,7 @@
     "Bundesrat",
     "Landtag",
     "Reichstag"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "politik",
@@ -1243,8 +1131,7 @@
     "Genf",
     "Brüssel",
     "Washington"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "politik",
@@ -1254,8 +1141,7 @@
     "Drei Jahre",
     "Fünf Jahre",
     "Sechs Jahre"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "politik",
@@ -1265,8 +1151,7 @@
     "Straßburg",
     "Brüssel",
     "Den Haag"
-   ],
-   "difficulty": "hard"
+   ]
   },
   {
    "category": "politik",
@@ -1276,8 +1161,7 @@
     "Dollar",
     "Franken",
     "Krone"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "politik",
@@ -1287,8 +1171,7 @@
     "Der Bundeskanzler",
     "Der Bundestagspräsident",
     "Der Bundesratspräsident"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "politik",
@@ -1298,8 +1181,7 @@
     "Berlin",
     "Leipzig",
     "Frankfurt"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "politik",
@@ -1309,8 +1191,7 @@
     "14",
     "15",
     "17"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "politik",
@@ -1320,8 +1201,7 @@
     "Paris",
     "London",
     "Washington"
-   ],
-   "difficulty": "medium"
+   ]
   }
  ]
 }

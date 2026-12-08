@@ -1,7 +1,6 @@
 import type { Queryable } from '../db/types';
-import { QuestionError, type Difficulty, type QuestionContent, type QuestionInput } from './types';
+import { QuestionError, type QuestionContent, type QuestionInput } from './types';
 
-const DIFFICULTIES: Difficulty[] = ['easy', 'medium', 'hard'];
 const clean = (s: string) => s.normalize('NFC').trim().replace(/\s+/g, ' ');
 
 /** Prüft und bereinigt den Inhalt einer Frage. */
@@ -27,14 +26,11 @@ export function validateContent(input: QuestionInput): QuestionContent {
   if (!Number.isInteger(input.correctIndex) || input.correctIndex < 0 || input.correctIndex > 3) {
     throw new QuestionError('invalid_input', 'Die richtige Antwort muss einer der vier Antworten sein');
   }
-  const difficulty = input.difficulty ?? 'medium';
-  if (!DIFFICULTIES.includes(difficulty)) throw new QuestionError('invalid_input', 'Ungültige Schwierigkeit');
   const source = input.source ? clean(String(input.source)).slice(0, 300) : null;
   return {
     text,
     answers: answers as QuestionContent['answers'],
     correctIndex: input.correctIndex,
-    difficulty,
     source: source || null,
   };
 }
@@ -44,7 +40,6 @@ export function mapContent(row: Record<string, any>): QuestionContent {
     text: row.text,
     answers: row.answers,
     correctIndex: row.correct_index,
-    difficulty: row.difficulty,
     source: row.source ?? null,
   };
 }
@@ -58,15 +53,15 @@ export async function insertVersion(
   now: Date,
 ): Promise<void> {
   await tx.query(
-    `INSERT INTO question_versions (question_id, version, text, answers, correct_index, difficulty, source, authored_by, created_at)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
-    [questionId, version, content.text, content.answers, content.correctIndex, content.difficulty, content.source, authorId, now],
+    `INSERT INTO question_versions (question_id, version, text, answers, correct_index, source, authored_by, created_at)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
+    [questionId, version, content.text, content.answers, content.correctIndex, content.source, authorId, now],
   );
 }
 
 export async function loadVersion(tx: Queryable, questionId: string, version: number): Promise<QuestionContent> {
   const { rows } = await tx.query(
-    'SELECT text, answers, correct_index, difficulty, source FROM question_versions WHERE question_id = $1 AND version = $2',
+    'SELECT text, answers, correct_index, source FROM question_versions WHERE question_id = $1 AND version = $2',
     [questionId, version],
   );
   if (!rows[0]) throw new QuestionError('not_found', 'Version nicht gefunden');
@@ -82,7 +77,6 @@ export function sameContent(a: QuestionContent, b: QuestionContent): boolean {
   return (
     a.text === b.text &&
     a.correctIndex === b.correctIndex &&
-    a.difficulty === b.difficulty &&
     (a.source ?? null) === (b.source ?? null) &&
     a.answers.every((answer, i) => answer === b.answers[i])
   );

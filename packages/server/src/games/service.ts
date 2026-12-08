@@ -28,6 +28,7 @@ import {
 } from '@openquiz/core';
 import type { Queryable } from '../db/types';
 import { awardXp } from '../progression/xp';
+import { recordProgress } from '../stats/record';
 import {
   DEFAULT_GAMES_CONFIG,
   GAME_LANGUAGES,
@@ -383,6 +384,7 @@ async function commit(
 ): Promise<Notification[]> {
   if (after === before) return [];
   await saveState(tx, game.id, after);
+  await recordProgress(tx, game, before, after, now);
   const opponent = playerId(game, other(mover));
   if (before.status === 'active' && after.status !== 'active') {
     await finishGame(deps, tx, game, after, now);

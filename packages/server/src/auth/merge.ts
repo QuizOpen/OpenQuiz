@@ -3,6 +3,7 @@ import { gameAccountTransfer } from '../games/accounts';
 import { progressAccountTransfer } from '../progression/accounts';
 import { pushAccountTransfer } from '../push/accounts';
 import { questionAccountTransfer } from '../questions/accounts';
+import { statsAccountTransfer } from '../stats/accounts';
 
 /** Sitzungen des Gastes enden mit ihm; das Gerät meldet sich gerade mit dem Ziel-Konto an. */
 const authAccountTransfer: AccountTransfer = {
@@ -20,6 +21,7 @@ export const ACCOUNT_TRANSFERS: readonly AccountTransfer[] = [
   questionAccountTransfer,
   progressAccountTransfer,
   pushAccountTransfer,
+  statsAccountTransfer,
 ];
 
 /** Übernimmt alles eines Gastes in ein bestehendes Konto und löscht den Gast. */

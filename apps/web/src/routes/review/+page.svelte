@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import { api, type ApiOutput, type QuestionContent } from '$lib/api';
   import { session } from '$lib/session.svelte';
+  import StatsLine from '$lib/StatsLine.svelte';
   import { categoryName, reportReason, t } from '$lib/i18n.svelte';
 
   type Queue = ApiOutput<'GET', '/review/queue'>;
@@ -73,7 +74,7 @@
           <div class="muted">{t('review.by', { kind: it.kind === 'correction' ? t('contrib.kind.correction') : t('contrib.kind.new'), name: it.author.nickname })} · {categoryName(it.categoryId)} · {it.language.toUpperCase()}</div>
           {#if it.current}
             <div class="cols">
-              <div><h3>{t('review.before')}</h3>{@render content(it.current)}</div>
+              <div><h3>{t('review.before')}</h3>{@render content(it.current)}<StatsLine stats={it.stats} /></div>
               <div><h3>{t('review.proposal')}</h3>{@render content(it.proposed, it.current)}</div>
             </div>
           {:else}
@@ -100,6 +101,7 @@
           </div>
           <div class="muted">{q.reports.map((r) => `${reportReason(r.reason)} ×${r.count}`).join(', ')}</div>
           {@render content(q.content)}
+          <StatsLine stats={q.stats} answers={q.content.answers} correctIndex={q.content.correctIndex} />
           <p class="muted">
             {#if q.locked}{t('review.lockedHint')}
             {:else}{t('review.openHint')}{/if}

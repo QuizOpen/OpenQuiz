@@ -43,6 +43,8 @@ import {
   adminEditQuestion,
   adminListQuestions,
   adminSearchAccounts,
+  adminQuestionStats,
+  adminStatsOverview,
   adminSetQuestionStatus,
   decideContribution,
   getReviewQueue,
@@ -208,7 +210,6 @@ export function createApp(ctx: ApiContext) {
     text: z.string().max(400),
     answers: z.array(z.string().max(200)).length(4),
     correctIndex: z.number().int().min(0).max(3),
-    difficulty: z.enum(['easy', 'medium', 'hard']).optional(),
     source: z.string().max(300).nullish().transform((v) => v ?? null),
   });
 
@@ -477,6 +478,37 @@ export function createApp(ctx: ApiContext) {
       const { isAdmin } = await json(c, z.object({ isAdmin: z.boolean() }));
       await setAdminFlag(services.questions, requireAccount(c).id, uuid(c, 'id'), isAdmin);
       return c.json({ ok: true });
+    })
+
+    // --- Auswertung -----------------------------------------------------------------
+
+    .get('/api/admin/stats/overview', async (c) => {
+      const q = z
+        .object({ days: z.coerce.number().int().min(1).max(3650).optional(), language: z.string().max(10).optional() })
+        .parse(c.req.query());
+      return c.json(await adminStatsOverview(services.stats, requireAccount(c).id, { days: q.days, language: q.language || undefined }));
+    })
+
+    .get('/api/admin/stats/questions', async (c) => {
+      const q = z
+        .object({
+          language: z.string().max(10).optional(),
+          categoryId: z.string().max(60).optional(),
+          flag: z.enum(['suspicious', 'negative_discrimination']).optional(),
+          sort: z.enum(['rate_asc', 'rate_desc', 'answers', 'discrimination', 'timeouts']).optional(),
+          includeFew: z.enum(['0', '1']).optional(),
+          limit: z.coerce.number().int().optional(),
+          offset: z.coerce.number().int().optional(),
+        })
+        .parse(c.req.query());
+      return c.json(
+        await adminQuestionStats(services.stats, requireAccount(c).id, {
+          ...q,
+          language: q.language || undefined,
+          categoryId: q.categoryId || undefined,
+          includeFew: q.includeFew === '1',
+        }),
+      );
     });
 
   return routes;

@@ -26,7 +26,7 @@ for f in sorted(glob.glob(os.path.join(src, 'c*_*.json'))):
         k = CAT[cat]
         if cat == 17 and NATURE.search(t + ' ' + c): k = 'natur'
         seen.add(t.lower())
-        qs.append({'category': k, 'text': t, 'correct': c, 'wrong': w, 'difficulty': r['difficulty'],
+        qs.append({'category': k, 'text': t, 'correct': c, 'wrong': w,
                    'source': 'Open Trivia DB (opentdb.com), Kategorie ' + unquote(r['category'])})
 print(len(qs), drop)
 from collections import Counter; print(Counter(q['category'] for q in qs))

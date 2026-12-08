@@ -4,6 +4,7 @@ import type { Mailer } from './auth/mailer';
 import type { Db } from './db/types';
 import type { GameDeps, GamesConfig, Notifier } from './games/types';
 import type { QuestionDeps } from './questions/types';
+import type { StatsDeps } from './stats/types';
 
 export interface ServicesInput {
   db: Db;
@@ -27,6 +28,7 @@ export interface Services {
   auth: AuthDeps;
   games: GameDeps;
   questions: QuestionDeps;
+  stats: StatsDeps;
 }
 
 /**
@@ -44,5 +46,6 @@ export function createServices(input: ServicesInput): Services {
     auth: { db, mailer: input.mailer, config: input.auth, now, rng },
     games: { db, now, rng, notifier: input.notifier, config: { ...input.games, timeZone } },
     questions: { db, now, maxPendingPerAuthor: input.maxPendingPerAuthor },
+    stats: { db, now },
   };
 }

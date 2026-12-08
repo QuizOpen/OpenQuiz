@@ -10,7 +10,7 @@ for line in open(os.path.join(DATA, 'opentdb-de.txt'), encoding='utf8'):
     if not line.strip(): continue
     idx, cat, diff, text, correct, wrong = line.split('|')
     qs.append({'category': cat, 'text': text.strip(), 'correct': correct.strip(),
-               'wrong': [w.strip() for w in wrong.split(';')], 'difficulty': D[diff]})
+               'wrong': [w.strip() for w in wrong.split(';')]})
 out = {'language': 'de',
        'source': 'Open Trivia Database (https://opentdb.com), ins Deutsche übersetzt und für ein deutsches Publikum geprüft',
        'license': 'CC BY-SA 4.0', 'questions': qs}

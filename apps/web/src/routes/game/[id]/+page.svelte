@@ -117,7 +117,7 @@
       JSON.stringify({
         questionId: q.questionId,
         categoryId: q.categoryId,
-        content: { text: q.text, answers: q.answers, correctIndex: q.correctIndex, difficulty: 'medium', source: null },
+        content: { text: q.text, answers: q.answers, correctIndex: q.correctIndex, source: null },
       }),
     );
     void goto('/contribute');

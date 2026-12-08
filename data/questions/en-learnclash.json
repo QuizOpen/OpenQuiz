@@ -11,8 +11,7 @@
     "Mercury",
     "Mars",
     "Jupiter"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "wissenschaft",
@@ -22,8 +21,7 @@
     "Oxygen",
     "Carbon dioxide",
     "Argon"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "wissenschaft",
@@ -33,8 +31,7 @@
     "Malleus",
     "Incus",
     "Coccyx"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "wissenschaft",
@@ -44,8 +41,7 @@
     "Magnetism",
     "Centrifugal force",
     "Electrostatic force"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "wissenschaft",
@@ -55,8 +51,7 @@
     "23",
     "44",
     "48"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "wissenschaft",
@@ -66,8 +61,7 @@
     "Liver",
     "Kidney",
     "Spleen"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "wissenschaft",
@@ -77,8 +71,7 @@
     "KCl",
     "NaOH",
     "CaCO₃"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "wissenschaft",
@@ -88,8 +81,7 @@
     "About 30,000 km/s",
     "About 3,000,000 km/s",
     "About 343 m/s"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "wissenschaft",
@@ -99,8 +91,7 @@
     "P",
     "Po",
     "Pt"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "geografie",
@@ -110,8 +101,7 @@
     "Sahara",
     "Gobi",
     "Arabian Desert"
-   ],
-   "difficulty": "hard"
+   ]
   },
   {
    "category": "geografie",
@@ -121,8 +111,7 @@
     "Tonga Trench",
     "Puerto Rico Trench",
     "Kuril Trench"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "geografie",
@@ -132,8 +121,7 @@
     "Asia",
     "Europe",
     "South America"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "geografie",
@@ -143,8 +131,7 @@
     "Lake Tanganyika",
     "Caspian Sea",
     "Lake Superior"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "geografie",
@@ -154,8 +141,7 @@
     "Rocky Mountains",
     "Himalayas",
     "Urals"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "geografie",
@@ -165,8 +151,7 @@
     "Monaco",
     "San Marino",
     "Liechtenstein"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "geografie",
@@ -176,8 +161,7 @@
     "Bosphorus",
     "Strait of Messina",
     "English Channel"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "geografie",
@@ -187,8 +171,7 @@
     "Africa",
     "South America",
     "Asia"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "geschichte",
@@ -198,8 +181,7 @@
     "The Maya",
     "The Aztecs",
     "The Olmecs"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "geschichte",
@@ -209,8 +191,7 @@
     "Thirty Years' War",
     "Wars of the Roses",
     "Eighty Years' War"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "kunst",
@@ -220,8 +201,7 @@
     "Raphael",
     "Leonardo da Vinci",
     "Botticelli"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "geschichte",
@@ -231,8 +211,7 @@
     "Ottoman Empire",
     "Persian Empire",
     "Chinese Empire"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "geschichte",
@@ -242,8 +221,7 @@
     "Football War",
     "Six-Day War",
     "Falklands War"
-   ],
-   "difficulty": "hard"
+   ]
   },
   {
    "category": "geschichte",
@@ -253,8 +231,7 @@
     "Congress of Vienna",
     "Treaty of Trianon",
     "Peace of Westphalia"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "geschichte",
@@ -264,8 +241,7 @@
     "Santa María",
     "Endeavour",
     "Bounty"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "geschichte",
@@ -275,8 +251,7 @@
     "Malcolm X",
     "John F. Kennedy",
     "Nelson Mandela"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "geschichte",
@@ -286,8 +261,7 @@
     "Colossus of Rhodes",
     "Hanging Gardens of Babylon",
     "Mausoleum at Halicarnassus"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "wissenschaft",
@@ -297,8 +271,7 @@
     "Liver",
     "Lungs",
     "Intestine"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "sport",
@@ -308,8 +281,7 @@
     "49",
     "81",
     "100"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "kunst",
@@ -319,8 +291,7 @@
     "English",
     "Spanish",
     "Hindi"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "wissenschaft",
@@ -330,8 +301,7 @@
     "1",
     "3",
     "0"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "wissenschaft",
@@ -341,8 +311,7 @@
     "Diaminonucleic acid",
     "Deoxyribonitrate",
     "Dinucleotide amine"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "geografie",
@@ -352,8 +321,7 @@
     "J",
     "X",
     "Z"
-   ],
-   "difficulty": "hard"
+   ]
   },
   {
    "category": "technik",
@@ -363,8 +331,7 @@
     "Thomas Edison",
     "Nikola Tesla",
     "Guglielmo Marconi"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "kunst",
@@ -374,8 +341,7 @@
     "Greek",
     "Latin",
     "Arabic"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "sport",
@@ -385,8 +351,7 @@
     "Golf",
     "Cricket",
     "Badminton"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "sport",
@@ -396,8 +361,7 @@
     "9",
     "12",
     "24"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "sport",
@@ -407,8 +371,7 @@
     "Wimbledon",
     "US Open",
     "Australian Open"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "sport",
@@ -418,8 +381,7 @@
     "50",
     "10",
     "1,000"
-   ],
-   "difficulty": "hard"
+   ]
   },
   {
    "category": "sport",
@@ -429,8 +391,7 @@
     "Usain Bolt",
     "Carl Lewis",
     "Mark Spitz"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "essen",
@@ -440,8 +401,7 @@
     "Lentils",
     "White beans",
     "Peas"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "essen",
@@ -451,8 +411,7 @@
     "Colombia",
     "Vietnam",
     "Ethiopia"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "essen",
@@ -462,8 +421,7 @@
     "Farfalle",
     "Fusilli",
     "Rigatoni"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "essen",
@@ -473,8 +431,7 @@
     "Coffee",
     "Beer",
     "Milk"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "essen",
@@ -484,8 +441,7 @@
     "Hazelnuts",
     "Walnuts",
     "Cashews"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "essen",
@@ -495,8 +451,7 @@
     "Rice",
     "Chickpeas",
     "Wheat"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "essen",
@@ -506,8 +461,7 @@
     "Saffron",
     "Paprika",
     "Cumin"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "kunst",
@@ -517,8 +471,7 @@
     "Gungnir",
     "Gram",
     "Draupnir"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "kunst",
@@ -528,8 +481,7 @@
     "Circe",
     "Hydra",
     "Echidna"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "kunst",
@@ -539,8 +491,7 @@
     "Odin",
     "Baldr",
     "Heimdall"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "kunst",
@@ -550,8 +501,7 @@
     "His shoulder",
     "His knee",
     "His neck"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "kunst",
@@ -561,8 +511,7 @@
     "Styx",
     "Acheron",
     "Cocytus"
-   ],
-   "difficulty": "hard"
+   ]
   },
   {
    "category": "kunst",
@@ -572,8 +521,7 @@
     "Jupiter",
     "Mercury",
     "Neptune"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "kunst",
@@ -583,8 +531,7 @@
     "Daedalus",
     "Phaethon",
     "Perseus"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "kunst",
@@ -594,8 +541,7 @@
     "Griffin",
     "Basilisk",
     "Pegasus"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "kunst",
@@ -605,8 +551,7 @@
     "Asgard",
     "Bifröst",
     "Valhalla"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "kunst",
@@ -616,8 +561,7 @@
     "Hera",
     "Aphrodite",
     "Artemis"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "kunst",
@@ -627,8 +571,7 @@
     "Poseidon",
     "Hades",
     "Apollo"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "kunst",
@@ -638,8 +581,7 @@
     "Chimera",
     "Manticore",
     "Griffin"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "film",
@@ -649,8 +591,7 @@
     "Adamantium",
     "Mithril",
     "Kryptonite"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "literatur",
@@ -660,8 +601,7 @@
     "Keeper",
     "Beater",
     "Chaser"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "film",
@@ -671,8 +611,7 @@
     "Middle-earth",
     "Narnia",
     "Tamriel"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "film",
@@ -682,8 +621,7 @@
     "Green",
     "Blue",
     "Red"
-   ],
-   "difficulty": "hard"
+   ]
   },
   {
    "category": "literatur",
@@ -693,8 +631,7 @@
     "Brego",
     "Asfaloth",
     "Bill"
-   ],
-   "difficulty": "medium"
+   ]
   },
   {
    "category": "musik",
@@ -704,8 +641,7 @@
     "The Rolling Stones",
     "The Who",
     "The Kinks"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "technik",
@@ -715,8 +651,7 @@
     "Wario",
     "Toad",
     "Yoshi"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "film",
@@ -726,8 +661,7 @@
     "Jarvis",
     "James",
     "Lucius"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "literatur",
@@ -737,8 +671,7 @@
     "Durmstrang",
     "Beauxbatons",
     "Ilvermorny"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "film",
@@ -748,8 +681,7 @@
     "Buzz Cola",
     "Fudd",
     "Krusty"
-   ],
-   "difficulty": "easy"
+   ]
   },
   {
    "category": "technik",
@@ -759,8 +691,7 @@
     "1981",
     "1989",
     "1991"
-   ],
-   "difficulty": "medium"
+   ]
   }
  ]
 }

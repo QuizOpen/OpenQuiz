@@ -100,11 +100,8 @@ _Avoid_: Sperrfrist, Karenz
 
 **Trefferquote**:
 Der Anteil richtiger an allen gegebenen Antworten, für eine **Fassung**, eine Frage, eine **Kategorie** oder einen **Spieler**; ein Zeitablauf zählt als falsche Antwort.
-_Avoid_: Erfolgsquote, Lösungsquote, Korrektquote
-
-**Schwierigkeit**:
-Die beim Anlegen einer Frage angegebene Einstufung (leicht, mittel, schwer); wie schwer eine Frage tatsächlich ist, zeigt ihre **Trefferquote**.
-_Avoid_: Level, Stufe
+Wie schwer eine Frage ist, zeigt allein ihre Trefferquote; eine angegebene Schwierigkeit gibt es nicht.
+_Avoid_: Erfolgsquote, Lösungsquote, Korrektquote, Schwierigkeitsgrad
 
 **Trennschärfe**:
 Wie deutlich **Spieler** mit hohem **Elo** eine Frage öfter richtig beantworten als **Spieler** mit niedrigem; eine Frage ohne Trennschärfe prüft eher Glück als Wissen.

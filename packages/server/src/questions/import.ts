@@ -16,7 +16,6 @@ export interface ImportQuestion {
   /** Die richtige Antwort; die Reihenfolge der vier Antworten wird beim Import gemischt. */
   correct: string;
   wrong: string[];
-  difficulty?: 'easy' | 'medium' | 'hard';
   source?: string;
 }
 
@@ -67,7 +66,6 @@ export async function importQuestions(db: Db, file: ImportFile, opts: ImportOpti
         text: q.text,
         answers: mixed.answers,
         correctIndex: mixed.correctIndex,
-        difficulty: q.difficulty,
         source: q.source ?? file.source,
       });
       if (seen.has(content.text.toLowerCase())) {
@@ -81,9 +79,9 @@ export async function importQuestions(db: Db, file: ImportFile, opts: ImportOpti
           [q.category, language, status, origin, now],
         );
         await tx.query(
-          `INSERT INTO question_versions (question_id, version, text, answers, correct_index, difficulty, source, license_note, created_at)
-           VALUES ($1, 1, $2, $3, $4, $5, $6, $7, $8)`,
-          [rows[0]!.id, content.text, content.answers, content.correctIndex, content.difficulty, content.source, licenseNote, now],
+          `INSERT INTO question_versions (question_id, version, text, answers, correct_index, source, license_note, created_at)
+           VALUES ($1, 1, $2, $3, $4, $5, $6, $7)`,
+          [rows[0]!.id, content.text, content.answers, content.correctIndex, content.source, licenseNote, now],
         );
       });
       result.imported++;

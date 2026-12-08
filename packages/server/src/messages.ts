@@ -80,7 +80,6 @@ const CATALOG = {
   'Unbekannte Kategorie "{category}"': 'Unknown category "{category}"',
   'Unbekannte Sprache': 'Unknown language',
   'Unbekannter Status': 'Unknown status',
-  'Ungültige Schwierigkeit': 'Invalid difficulty',
   'Ungültiger Meldegrund': 'Invalid report reason',
   'Die Frage muss 10 bis 300 Zeichen lang sein': 'The question must be 10 to 300 characters long',
   'Die Frage sollte mit einem Fragezeichen enden': 'The question should end with a question mark',

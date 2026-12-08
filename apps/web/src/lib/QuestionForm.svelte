@@ -20,7 +20,6 @@
   let text = $state(start.initial.text ?? '');
   let answers = $state<string[]>([...(start.initial.answers ?? ['', '', '', ''])]);
   let correctIndex = $state(start.initial.correctIndex ?? 0);
-  let difficulty = $state<QuestionContent['difficulty']>(start.initial.difficulty ?? 'medium');
   let source = $state(start.initial.source ?? '');
 
   function submit(e: Event) {
@@ -30,7 +29,6 @@
       text,
       answers: answers as QuestionContent['answers'],
       correctIndex,
-      difficulty,
       source: source.trim() || null,
     });
   }
@@ -58,19 +56,9 @@
       </div>
     {/each}
   </fieldset>
-  <div class="row wrap">
-    <div>
-      <label for="qf-diff">{t('qf.difficulty')}</label>
-      <select id="qf-diff" bind:value={difficulty}>
-        <option value="easy">{t('qf.easy')}</option>
-        <option value="medium">{t('qf.medium')}</option>
-        <option value="hard">{t('qf.hard')}</option>
-      </select>
-    </div>
-    <div style="flex: 1">
-      <label for="qf-src">{t('qf.source')}</label>
-      <input id="qf-src" bind:value={source} maxlength="300" placeholder={t('qf.sourcePlaceholder')} />
-    </div>
+  <div>
+    <label for="qf-src">{t('qf.source')}</label>
+    <input id="qf-src" bind:value={source} maxlength="300" placeholder={t('qf.sourcePlaceholder')} />
   </div>
   <button disabled={busy}>{submitLabel}</button>
 </form>

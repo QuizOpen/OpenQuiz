@@ -2,6 +2,7 @@ import type { Role, ReportReason } from '@openquiz/core';
 import type { Db } from '../db/types';
 import { DomainError } from '../errors';
 import type { Message, MessageParams } from '../messages';
+import type { QuestionStats } from '../stats/types';
 
 export type QuestionErrorCode =
   | 'forbidden'
@@ -25,17 +26,14 @@ export interface QuestionDeps {
   maxPendingPerAuthor?: number;
 }
 
-export type Difficulty = 'easy' | 'medium' | 'hard';
-
 export interface QuestionContent {
   text: string;
   answers: [string, string, string, string];
   correctIndex: number;
-  difficulty: Difficulty;
   source: string | null;
 }
 
-export interface QuestionInput extends Partial<Pick<QuestionContent, 'difficulty' | 'source'>> {
+export interface QuestionInput extends Partial<Pick<QuestionContent, 'source'>> {
   text: string;
   answers: string[];
   correctIndex: number;
@@ -55,6 +53,8 @@ export interface ContributionItem {
   proposed: QuestionContent;
   /** Aktuelle Fassung bei Korrekturen, sonst `null`. */
   current: QuestionContent | null;
+  /** Wie die aktuelle Fassung bisher beantwortet wurde (Korrekturen), sonst `null`. */
+  stats: QuestionStats | null;
 }
 
 /** Frage mit offenen Meldungen (seit der letzten Prüfung), gesperrt oder noch im Spiel. */
@@ -69,6 +69,7 @@ export interface ReportedQuestionItem {
   reportCount: number;
   /** Summe der Meldegewichte; Gäste mit wenigen Partien zählen 0. */
   weight: number;
+  stats: QuestionStats | null;
 }
 
 export interface ReviewQueue {
@@ -94,6 +95,7 @@ export interface AdminQuestion {
   origin: string;
   content: QuestionContent;
   reportCount: number;
+  stats: QuestionStats | null;
   createdAt: Date;
 }
 

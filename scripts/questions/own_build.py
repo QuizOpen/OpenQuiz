@@ -1,7 +1,7 @@
 # Eigene, von Hand geschriebene Fragen (vor allem zu Deutschland/DACH), Fakten gegen Wikipedia geprüft.
 import json, sys
 out = sys.argv[1]
-# (kategorie, schwierigkeit, de_frage, de_richtig, de_falsch, en_frage, en_richtig, en_falsch)
+# (kategorie, schwierigkeit (nicht mehr verwendet), de_frage, de_richtig, de_falsch, en_frage, en_richtig, en_falsch)
 Q = [
 ('geografie','easy','Welcher ist der höchste Berg Deutschlands?','Zugspitze',['Watzmann','Feldberg','Brocken'],"What is Germany's highest mountain?",'Zugspitze',['Watzmann','Feldberg','Brocken']),
 ('geografie','medium','Welcher ist der größte See, der vollständig in Deutschland liegt?','Müritz',['Chiemsee','Bodensee','Starnberger See'],'What is the largest lake lying entirely within Germany?','Müritz',['Chiemsee','Lake Constance','Lake Starnberg']),
@@ -188,7 +188,7 @@ for lang, who in LANGS:
               [p[1] for p in w], f'Who created the programming language {lang}?', who, [p[2] for p in w]))
 
 for lang, (iq, ia, iw) in (('de', (2, 3, 4)), ('en', (5, 6, 7))):
-    qs = [{'category': q[0], 'difficulty': q[1], 'text': q[iq], 'correct': q[ia], 'wrong': q[iw]} for q in Q if q[iq]]
+    qs = [{'category': q[0], 'text': q[iq], 'correct': q[ia], 'wrong': q[iw]} for q in Q if q[iq]]
     json.dump({'language': lang, 'source': 'OpenQuiz-Projekt (eigene Fragen, Fakten anhand Wikipedia geprüft)', 'license': 'CC BY-SA 4.0', 'questions': qs},
               open(f'{out}/{lang}-extra.json', 'w'), ensure_ascii=False, indent=1)
 print(len(Q))
