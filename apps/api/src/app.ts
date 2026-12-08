@@ -3,7 +3,7 @@ import { cors } from 'hono/cors';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { z, ZodError } from 'zod';
 import { pickLanguage } from './i18n';
-import { REPORT_REASONS, activeStreak, dayKey, levelProgress, permissionsOf } from '@openquiz/core';
+import { REPORT_REASONS, activeStreak, avatarOf, dayKey, formatAvatar, levelProgress, permissionsOf } from '@openquiz/core';
 import {
   AuthError,
   DomainError,
@@ -369,7 +369,9 @@ export function createApp(ctx: ApiContext) {
 
     .get('/api/invites/:code', async (c) => {
       const info = await getInvite(services.games, c.req.param('code'));
-      return c.json({ creator: { nickname: info.creator.nickname, avatar: info.creator.avatar }, expired: info.expired, language: info.language });
+      // Ohne Konto-ID: der Avatar kommt fertig aufgelöst, auch wenn der Einladende keinen gewählt hat.
+      const avatar = formatAvatar(avatarOf(info.creator.id, info.creator.avatar));
+      return c.json({ creator: { nickname: info.creator.nickname, avatar }, expired: info.expired, language: info.language });
     })
 
     .post('/api/invites/:code/join', async (c) => {

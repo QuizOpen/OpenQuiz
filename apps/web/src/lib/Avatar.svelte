@@ -1,9 +1,10 @@
 <script lang="ts">
-  import { avatarOf, type AvatarSpec } from '@openquiz/core';
+  import { avatarOf, parseAvatar, type AvatarSpec } from '@openquiz/core';
   import { AVATAR_PLACEHOLDER, avatarSvg } from './avatarArt';
 
   /**
-   * Avatar eines Spielers. Ohne `id` (Einladung offen, Konto gelöscht) erscheint ein Platzhalter.
+   * Avatar eines Spielers. Ohne `id` zählt nur ein gültiger `avatar` (z. B. aufgelöst vom Server),
+   * sonst (Einladung offen, Konto gelöscht) erscheint ein Platzhalter.
    * Neben einem Namen ist er Schmuck und bleibt für Screenreader stumm; ohne Namen `label` setzen.
    */
   let {
@@ -14,7 +15,8 @@
     label = '',
   }: { id?: string | null; avatar?: string | null; spec?: AvatarSpec | null; size?: number; label?: string } = $props();
 
-  const svg = $derived(spec ? avatarSvg(spec) : id ? avatarSvg(avatarOf(id, avatar)) : AVATAR_PLACEHOLDER);
+  const resolved = $derived(spec ?? (id ? avatarOf(id, avatar) : parseAvatar(avatar)));
+  const svg = $derived(resolved ? avatarSvg(resolved) : AVATAR_PLACEHOLDER);
 </script>
 
 <span

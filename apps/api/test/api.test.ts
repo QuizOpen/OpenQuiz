@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { Hono } from 'hono';
 import { createApp } from '../src/app';
+import { defaultAvatar, formatAvatar } from '@openquiz/core';
 import { createTestEnv, lastLogin, seedQuestions, type TestEnv } from '../../../packages/server/test/helpers';
 
 let env: TestEnv;
@@ -286,7 +287,7 @@ describe('Freundespartie über die API', () => {
 
     // Einladungsvorschau braucht kein Konto und verrät keine IDs.
     const preview = await call('GET', `/api/invites/${inviteCode}`);
-    expect(preview.body).toEqual({ creator: { nickname: 'Alice', avatar: null }, expired: false, language: 'de' });
+    expect(preview.body).toEqual({ creator: { nickname: 'Alice', avatar: formatAvatar(defaultAvatar(alice.id)) }, expired: false, language: 'de' });
 
     expect((await call('POST', `/api/invites/${inviteCode}/join`)).status).toBe(401);
     expect((await call('POST', `/api/invites/${inviteCode}/join`, { token: alice.token })).body.error.code).toBe('self_join');
@@ -367,7 +368,7 @@ describe('Freundespartie über die API', () => {
     expect((await call('POST', '/api/invite-link', { token: alice.token })).body.inviteCode).toBe(inviteCode);
 
     const preview = await call('GET', `/api/invites/${inviteCode}`);
-    expect(preview.body).toEqual({ creator: { nickname: 'Alice', avatar: null }, expired: false, language: 'de' });
+    expect(preview.body).toEqual({ creator: { nickname: 'Alice', avatar: formatAvatar(defaultAvatar(alice.id)) }, expired: false, language: 'de' });
 
     const joined = await call('POST', `/api/invites/${inviteCode}/join`, { token: bob.token });
     expect(joined.status).toBe(200);
