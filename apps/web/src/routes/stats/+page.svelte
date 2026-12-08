@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { api, type PlayerStats } from '#lib/api.ts';
+  import Avatar from '#lib/Avatar.svelte';
   import { session } from '#lib/session.svelte.ts';
   import { t } from '#lib/i18n.svelte.ts';
   import { pct } from '#lib/stats.ts';
@@ -35,7 +36,10 @@
 </script>
 
 <div class="stack">
-  <h1>{t('ps.title')}</h1>
+  <div class="head">
+    {#if session.account}<Avatar id={session.account.id} avatar={session.account.avatar} size={56} />{/if}
+    <h1>{t('ps.title')}</h1>
+  </div>
   {#if error}<p class="error">{error}</p>{/if}
   {#if loading}
     <p class="muted">{t('common.loading')}</p>
@@ -83,6 +87,7 @@
     <ol class="list">
       {#each list as o (o.accountId)}
         <li class="entry">
+          <span class="face"><Avatar id={o.accountId} avatar={o.avatar} size={40} /></span>
           <span class="name">{o.nickname}{#if o.isGuest}<span class="badge">{t('common.guest')}</span>{/if}</span>
           <span class="count {key}">{o[key]}×</span>
           <span class="muted small record" title={t('ps.recordLabel', { won: o.won, lost: o.lost, drawn: o.drawn })}>
@@ -97,6 +102,8 @@
 {/snippet}
 
 <style>
+  .head { display: flex; align-items: center; gap: 0.75rem; }
+  .head h1 { margin: 0; }
   .played { display: flex; align-items: baseline; gap: 0.5rem; }
   .big { font-size: 2.25rem; font-weight: 800; font-variant-numeric: tabular-nums; }
   .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
@@ -112,9 +119,10 @@
   .split .drawn { background: var(--muted); }
   .small { font-size: 0.85rem; }
   .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15rem; }
-  .entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 0.75rem; align-items: center; padding: 0.4rem 0.5rem; border-radius: 8px; }
+  .entry { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 0.75rem; align-items: center; padding: 0.4rem 0.5rem; border-radius: 8px; }
   .entry:nth-child(odd) { background: var(--bg); }
   .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: flex; gap: 0.35rem; align-items: center; font-weight: 600; }
   .count { font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; }
-  .record { grid-column: 1 / -1; font-variant-numeric: tabular-nums; }
+  .face { grid-row: span 2; line-height: 0; }
+  .record { grid-column: 2 / -1; font-variant-numeric: tabular-nums; }
 </style>
