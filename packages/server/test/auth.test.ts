@@ -9,6 +9,7 @@ import {
   getAccount,
   getSessionAccount,
   normalizeEmail,
+  purgeExpiredLogins,
   redeemCode,
   redeemLink,
   requestLogin,
@@ -148,6 +149,19 @@ describe('Sitzungen', () => {
     env.clock.advance(31 * MINUTE);
     await getSessionAccount(env.deps.db, sessionToken, env.clock.now);
     expect(await lastSeen()).toBe(env.clock.now.getTime());
+  });
+
+  it('werden nach Ablauf gelöscht, Login-Token einen Tag später', async () => {
+    const { sessionToken } = await createGuest(env.deps, { ip: '5.5.5.9' });
+    await requestLogin(env.deps, { email: 'weg@example.com', ip: '5.5.5.9' });
+    const count = async (table: string) => (await env.deps.db.query<{ n: number }>(`SELECT count(*)::int AS n FROM ${table}`)).rows[0]!.n;
+    const sessionsBefore = await count('sessions');
+    expect(await purgeExpiredLogins(env.deps.db, env.clock.now)).toEqual({ sessions: 0, loginTokens: 0 });
+
+    env.clock.advance(366 * DAY);
+    expect(await purgeExpiredLogins(env.deps.db, env.clock.now)).toEqual({ sessions: sessionsBefore, loginTokens: 1 });
+    expect(await getSessionAccount(env.deps.db, sessionToken, env.clock.now)).toBeNull();
+    expect(await count('login_tokens')).toBe(0);
   });
 
   it('kennen keine erfundenen Token', async () => {

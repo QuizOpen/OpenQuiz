@@ -46,9 +46,57 @@ export async function getLeaderboard(
   kind: LeaderboardKind,
   opts: LeaderboardOptions = {},
 ): Promise<Leaderboard> {
-  const limit = Math.min(Math.max(opts.limit ?? 50, 1), 100);
-  const since = kind === 'weekly' ? weekStart(opts.now ?? new Date(), opts.timeZone ?? DEFAULT_TIME_ZONE) : null;
+  const since = sinceFor(kind, opts);
+  return assemble(kind, since, await loadRanking(db, kind, since, opts.securedOnly ?? false), opts);
+}
 
+/**
+ * Ranglisten mit kurzem Cache: Die Startseite lädt bei jedem Aufruf Wochen- und Elo-Liste, und die
+ * Wochenliste summiert dafür alle XP-Ereignisse der Woche. Die vollständige Reihenfolge jeder Liste wird
+ * `ttlMs` lang wiederverwendet; Top-Plätze, eigener Platz und Umgebung entstehen daraus pro Betrachter.
+ * Ein eigener Fortschritt erscheint deshalb bis zu `ttlMs` später.
+ */
+export function createLeaderboards(opts: { db: Db; now?: () => Date; ttlMs?: number; timeZone?: string }) {
+  const now = opts.now ?? (() => new Date());
+  const ttlMs = opts.ttlMs ?? 30_000;
+  const cache = new Map<string, { loadedAt: number; ranking: Promise<RankedRow[]> }>();
+  return {
+    async get(kind: LeaderboardKind, view: Omit<LeaderboardOptions, 'now' | 'timeZone'> = {}): Promise<Leaderboard> {
+      const at = now();
+      const full = { ...view, now: at, timeZone: opts.timeZone };
+      const since = sinceFor(kind, full);
+      const securedOnly = view.securedOnly ?? false;
+      const key = `${kind}:${securedOnly}:${since?.getTime() ?? ''}`;
+      let hit = cache.get(key);
+      if (!hit || at.getTime() - hit.loadedAt >= ttlMs) {
+        // Alte Wochen fallen weg; gleichzeitige Anfragen teilen sich eine Abfrage.
+        for (const [k, v] of cache) if (at.getTime() - v.loadedAt >= ttlMs) cache.delete(k);
+        const ranking = loadRanking(opts.db, kind, since, securedOnly);
+        hit = { loadedAt: at.getTime(), ranking };
+        cache.set(key, hit);
+        ranking.catch(() => cache.get(key) === hit && cache.delete(key));
+      }
+      return assemble(kind, since, await hit.ranking, full);
+    },
+  };
+}
+
+export type Leaderboards = ReturnType<typeof createLeaderboards>;
+
+const sinceFor = (kind: LeaderboardKind, opts: LeaderboardOptions): Date | null =>
+  kind === 'weekly' ? weekStart(opts.now ?? new Date(), opts.timeZone ?? DEFAULT_TIME_ZONE) : null;
+
+interface RankedRow {
+  id: string;
+  nickname: string;
+  avatar: string | null;
+  isGuest: boolean;
+  value: number;
+  rank: number;
+}
+
+/** Die ganze Liste in Platzierungsreihenfolge (bei Gleichstand: wer zuerst da war, dann `id`). */
+async function loadRanking(db: Db, kind: LeaderboardKind, since: Date | null, securedOnly: boolean): Promise<RankedRow[]> {
   const base: Record<LeaderboardKind, string> = {
     weekly: `SELECT a.id, a.nickname, a.avatar, a.is_guest, a.created_at, SUM(e.amount)::int AS value
                FROM accounts a JOIN xp_events e ON e.account_id = a.id AND e.created_at >= $1
@@ -65,43 +113,39 @@ export async function getLeaderboard(
   };
 
   const { rows } = await db.query<Record<string, any>>(
-    `WITH scores AS (${base[kind]}),
-          ranked AS (
-            SELECT scores.*, rank() OVER (ORDER BY value DESC)::int AS rank,
-                   row_number() OVER (ORDER BY value DESC, created_at, id)::int AS pos,
-                   count(*) OVER ()::int AS total
-              FROM scores),
-          me AS (SELECT pos FROM ranked WHERE id = $5::uuid)
-     SELECT ranked.*, (ranked.pos BETWEEN me.pos - 2 AND me.pos + 2) AS near
-       FROM ranked LEFT JOIN me ON true
-      WHERE ranked.rank <= $4 OR ranked.pos BETWEEN me.pos - 2 AND me.pos + 2
-      ORDER BY ranked.pos`,
-    [since, LEADERBOARD_MIN_GAMES, opts.securedOnly ?? false, limit, opts.viewerId ?? null],
+    `SELECT id, nickname, avatar, is_guest, value, rank() OVER (ORDER BY value DESC)::int AS rank
+       FROM (${base[kind]}) scores
+      ORDER BY value DESC, created_at, id`,
+    [since, LEADERBOARD_MIN_GAMES, securedOnly],
   );
+  return rows.map((r) => ({ id: r.id, nickname: r.nickname, avatar: r.avatar ?? null, isGuest: r.is_guest, value: r.value, rank: r.rank }));
+}
 
-  const map = (r: Record<string, any>): LeaderboardEntry => ({
+/** Sicht eines Betrachters auf eine Liste: Top-Plätze, sein Platz und bis zu zwei Plätze darüber und darunter. */
+function assemble(kind: LeaderboardKind, since: Date | null, ranking: RankedRow[], opts: LeaderboardOptions): Leaderboard {
+  const limit = Math.min(Math.max(opts.limit ?? 50, 1), 100);
+  const entry = (r: RankedRow): LeaderboardEntry => ({
     rank: r.rank,
     accountId: r.id,
     nickname: r.nickname,
-    avatar: r.avatar ?? null,
-    isGuest: r.is_guest,
+    avatar: r.avatar,
+    isGuest: r.isGuest,
     value: r.value,
     isMe: r.id === opts.viewerId,
   });
-  const all = rows.map(map);
-  const me = all.find((e) => e.isMe) ?? null;
+  const entries: LeaderboardEntry[] = [];
+  for (const r of ranking) {
+    if (r.rank > limit) break;
+    entries.push(entry(r));
+  }
+  const pos = opts.viewerId ? ranking.findIndex((r) => r.id === opts.viewerId) : -1;
   return {
     kind,
-    entries: all.filter((e) => e.rank <= limit),
-    me,
-    total: rows[0]?.total ?? (await countRanked(db, base[kind], since, opts.securedOnly ?? false)),
-    around: me ? rows.filter((r) => r.near).map(map) : [],
+    entries,
+    me: pos >= 0 ? entry(ranking[pos]!) : null,
+    total: ranking.length,
+    around: pos >= 0 ? ranking.slice(Math.max(0, pos - 2), pos + 3).map(entry) : [],
     since,
     minGames: LEADERBOARD_MIN_GAMES,
   };
-}
-
-async function countRanked(db: Db, base: string, since: Date | null, securedOnly: boolean): Promise<number> {
-  const { rows } = await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM (${base}) s`, [since, LEADERBOARD_MIN_GAMES, securedOnly]);
-  return rows[0]?.n ?? 0;
 }
