@@ -9,6 +9,7 @@
   import { session } from '#lib/session.svelte.ts';
   import { REPORT_REASON_KEYS, categoryName, reportReason as reasonLabel, t } from '#lib/i18n.svelte.ts';
   import { browserClock, createTurn, emptyTurnView } from '#lib/turn.ts';
+  import { waitPollDelay } from '#lib/poll.ts';
 
   const id = $derived(page.params.id ?? '');
 
@@ -36,7 +37,28 @@
   const busy = $derived(ui.busy);
   const error = $derived(ui.error);
 
-  let pollTimer: ReturnType<typeof setInterval> | undefined;
+  let pollTimer: ReturnType<typeof setTimeout> | undefined;
+  /** Abfragen in Folge, nach denen die Partie unverändert war; bestimmt den nächsten Abstand. */
+  let unchangedPolls = 0;
+  const pollKey = () => (ui.detail ? `${ui.detail.status}:${ui.detail.lastActivityAt}` : '');
+
+  /**
+   * Wartet man auf den Gegner oder eine Einladung, regelmäßig nachsehen: nur bei sichtbarem Tab
+   * (beim Zurückkommen lädt `onVisible` sofort) und mit wachsendem Abstand, solange sich nichts tut.
+   */
+  function schedulePoll() {
+    clearTimeout(pollTimer);
+    pollTimer = setTimeout(async () => {
+      const waiting = detail && (detail.status === 'waiting' || (detail.status === 'active' && !myTurn));
+      if (!waiting) unchangedPolls = 0;
+      else if (document.visibilityState === 'visible') {
+        const before = pollKey();
+        await load();
+        unchangedPolls = pollKey() === before ? unchangedPolls + 1 : 0;
+      }
+      schedulePoll();
+    }, waitPollDelay(unchangedPolls));
+  }
 
   /** Fragen abgeschlossener Runden, ohne Zeitdruck meldbar/korrigierbar. */
   type ReviewQ = ApiOutput<'GET', '/games/:id/rounds/:round/review'>['questions'][number];
@@ -138,16 +160,17 @@
       }
       await load();
     })();
-    // Wartet man auf den Gegner oder eine Einladung, regelmäßig nachsehen.
-    pollTimer = setInterval(() => {
-      if (!detail || detail.status === 'finished' || detail.status === 'forfeited') return;
-      if (detail.status === 'waiting' || !myTurn) void load();
-    }, 4000);
-    const onVisible = () => document.visibilityState === 'visible' && load();
+    schedulePoll();
+    const onVisible = () => {
+      if (document.visibilityState !== 'visible') return;
+      unchangedPolls = 0;
+      void load();
+      schedulePoll();
+    };
     document.addEventListener('visibilitychange', onVisible);
     return () => {
       turnFlow.dispose();
-      clearInterval(pollTimer);
+      clearTimeout(pollTimer);
       document.removeEventListener('visibilitychange', onVisible);
     };
   });
@@ -163,6 +186,7 @@
     openRound = null;
     reportReason = {};
     reportState = {};
+    unchangedPolls = 0;
     void load();
   });
 
