@@ -1,0 +1,37 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "timezone": "Europe/Berlin",
+  "labels": [
+    "abhängigkeiten"
+  ],
+  "minimumReleaseAge": "48 hours",
+  "ignorePaths": [
+    "apps/android/android/**"
+  ],
+  "packageRules": [
+    {
+      "description": "Node.js in .nvmrc, Dockerfile und CI zusammen mit @types/node heben.",
+      "matchDepNames": [
+        "node",
+        "@types/node"
+      ],
+      "groupName": "Node.js"
+    },
+    {
+      "description": "Ein Postgres-Major braucht Dump und Restore der Daten, das geht nicht per PR.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "postgres"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
+    }
+  ]
+}

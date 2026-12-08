@@ -13,23 +13,41 @@
   let games = $state<GameSummary[]>([]);
   let loading = $state(true);
   let error = $state('');
+  /** Fehler beim Nachladen der Liste; verschwindet mit dem nächsten erfolgreichen Abruf. */
+  let loadError = $state('');
+  let networkFailures = 0;
+  let retry: ReturnType<typeof setTimeout> | undefined;
   let searching = $state(false);
   let serverInput = $state(serverUrl());
   let poll: ReturnType<typeof setInterval> | undefined;
 
   const fail = (e: unknown) => (error = e instanceof Error ? e.message : t('common.error'));
 
+  /**
+   * Holt die Partien. Kommt die Seite aus dem Hintergrund (Handy, installierte Web-App), ist das Netz oft
+   * noch nicht wieder da und die erste Anfrage scheitert. Solange die Liste schon einmal geladen war, versucht
+   * die Seite es dann kurz darauf still noch einmal und zeigt den Fehler erst, wenn er sich wiederholt.
+   */
   async function load() {
+    clearTimeout(retry);
     try {
       games = (await api('GET', '/games')).games;
+      loadError = '';
+      networkFailures = 0;
       watchTurns(
         games.filter((g) => g.status === 'active').map((g) => ({ id: g.id, myTurn: g.myTurn, opponent: g.opponent?.nickname ?? null })),
         true,
       );
     } catch (e) {
-      fail(e);
+      if (isNetworkError(e) && !loading && ++networkFailures < 3) {
+        retry = setTimeout(load, 2000 * networkFailures);
+        return;
+      }
+      loadError = e instanceof Error ? e.message : t('common.error');
     }
   }
+
+  const isNetworkError = (e: unknown) => e instanceof ApiError && e.code === 'network';
 
   onMount(() => {
     (async () => {
@@ -46,10 +64,15 @@
         loading = false;
       }
     })();
-    const refresh = setInterval(load, 15000);
+    // Im Hintergrund nicht abfragen; beim Zurückkommen sofort.
+    const refresh = setInterval(() => document.visibilityState === 'visible' && load(), 15000);
+    const onVisible = () => document.visibilityState === 'visible' && !loading && load();
+    document.addEventListener('visibilitychange', onVisible);
     return () => {
       clearInterval(refresh);
       clearInterval(poll);
+      clearTimeout(retry);
+      document.removeEventListener('visibilitychange', onVisible);
     };
   });
 
@@ -67,7 +90,8 @@
           clearInterval(poll);
         }
       } catch (e) {
-        fail(e);
+        // Ein Aussetzer des Netzes (etwa im Hintergrund) erledigt der nächste Abruf in drei Sekunden.
+        if (!isNetworkError(e)) fail(e);
       }
     }, 3000);
   }
@@ -129,7 +153,7 @@
         {/if}
       </div>
       {#if searching}<p class="muted">{t('home.searching', { language: languageName(i18n.lang) })}</p>{/if}
-      {#if error}<p class="error">{error}</p>{/if}
+      {#if error || loadError}<p class="error">{error || loadError}</p>{/if}
     </div>
 
     {#if session.account.isGuest && session.account.gamesPlayed >= 1}
@@ -202,6 +226,7 @@
         {t(`role.${session.role}` as const)} · Elo {session.account.elo} · {t('common.games', { n: session.account.gamesPlayed })}
         {#if session.account.streakDays > 0}· {t('home.streak', { n: session.account.streakDays })}{session.account.playedToday ? '' : t('home.streakKeep')}{/if}
       </p>
+      <a href="/stats">{t('ps.open')}</a>
       {#if session.account.isGuest}
         <a class="button" href="/login">{t('menu.login')}</a>
       {/if}

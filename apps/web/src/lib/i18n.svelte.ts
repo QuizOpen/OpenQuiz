@@ -216,6 +216,23 @@ const de = {
   'lb.minGames': 'Du erscheinst nach {n} gespielten Partien.',
   'lb.empty': 'Noch niemand in dieser Liste. Spiel ein paar Partien!',
 
+  // Eigene Statistik
+  'ps.title': 'Deine Statistik',
+  'ps.open': 'Statistik ansehen ›',
+  'ps.played': 'Partien',
+  'ps.won': 'Siege',
+  'ps.lost': 'Niederlagen',
+  'ps.drawn': 'Unentschieden',
+  'ps.rate': (p: Params) => `${p.rate} der Partien`,
+  'ps.hint': 'Zählt alle beendeten Partien, auch aufgegebene und verfallene.',
+  'ps.empty': 'Noch keine beendete Partie. Spiel eine, dann siehst du hier deine Bilanz.',
+  'ps.mostWon': 'Am häufigsten besiegt',
+  'ps.mostLost': 'Am häufigsten verloren gegen',
+  'ps.noneWon': 'Noch gegen niemanden gewonnen.',
+  'ps.noneLost': 'Noch gegen niemanden verloren.',
+  'ps.record': (p: Params) => `${p.won} S · ${p.lost} N · ${p.drawn} U`,
+  'ps.recordLabel': (p: Params) => `${p.won} ${plural(p.won, 'Sieg', 'Siege')}, ${p.lost} ${plural(p.lost, 'Niederlage', 'Niederlagen')}, ${p.drawn} Unentschieden`,
+
   // Review
   'review.source': 'Quelle: {source}',
   'review.contributions': 'Beiträge ({n})',
@@ -330,7 +347,15 @@ const de = {
   'join.notFound': 'Einladung nicht gefunden',
   'join.notFoundText': 'Der Link wurde schon benutzt oder zurückgezogen.',
   'join.otherLanguage': 'Die Fragen dieser Partie sind auf {language}.',
-  'invite.text': 'Das ist dein persönlicher Link. Er läuft nicht ab: Jeder, der ihn öffnet, startet eine neue Partie gegen dich – ganz ohne Konto.',
+  'invite.text': 'Das ist dein persönlicher Link. Er läuft nicht ab: Jeder, der ihn öffnet, startet eine neue Partie gegen dich und beginnt sofort – ganz ohne Konto.',
+  'friends.title': 'Deine Freunde',
+  'friends.empty': 'Noch keine Freunde gespeichert. Am Ende einer Partie kannst du deinen Gegner als Freund speichern und ihn danach hier direkt herausfordern.',
+  'friends.play': 'Spielen',
+  'friends.toGame': 'Zur Partie',
+  'friends.remove': '{name} entfernen',
+  'friends.confirmRemove': '{name} aus deinen Freunden entfernen?',
+  'friends.add': 'Als Freund speichern',
+  'friends.added': 'In deinen Freunden ✓',
 } satisfies Record<string, Msg>;
 
 export type Key = keyof typeof de;
@@ -524,6 +549,22 @@ const en: Record<Key, Msg> = {
   'lb.minGames': "You'll appear after {n} games played.",
   'lb.empty': 'Nobody on this list yet. Play a few games!',
 
+  'ps.title': 'Your statistics',
+  'ps.open': 'View statistics ›',
+  'ps.played': 'Games',
+  'ps.won': 'Wins',
+  'ps.lost': 'Losses',
+  'ps.drawn': 'Draws',
+  'ps.rate': (p) => `${p.rate} of games`,
+  'ps.hint': 'Counts every finished game, including resigned and expired ones.',
+  'ps.empty': 'No finished game yet. Play one to see your record here.',
+  'ps.mostWon': 'Most often beaten',
+  'ps.mostLost': 'Most often lost to',
+  'ps.noneWon': "You haven't beaten anyone yet.",
+  'ps.noneLost': "You haven't lost to anyone yet.",
+  'ps.record': (p) => `${p.won} W · ${p.lost} L · ${p.drawn} D`,
+  'ps.recordLabel': (p) => `${p.won} ${plural(p.won, 'win', 'wins')}, ${p.lost} ${plural(p.lost, 'loss', 'losses')}, ${p.drawn} ${plural(p.drawn, 'draw', 'draws')}`,
+
   'review.source': 'Source: {source}',
   'review.contributions': 'Contributions ({n})',
   'review.by': '{kind} by {name}',
@@ -634,7 +675,15 @@ const en: Record<Key, Msg> = {
   'join.notFound': 'Invitation not found',
   'join.notFoundText': 'The link has already been used or was withdrawn.',
   'join.otherLanguage': 'The questions in this game are in {language}.',
-  'invite.text': 'This is your personal link. It never expires: anyone who opens it starts a new game against you – no account needed.',
+  'invite.text': 'This is your personal link. It never expires: anyone who opens it starts a new game against you and plays first – no account needed.',
+  'friends.title': 'Your friends',
+  'friends.empty': 'No friends saved yet. At the end of a game you can save your opponent as a friend and then challenge them directly here.',
+  'friends.play': 'Play',
+  'friends.toGame': 'Go to game',
+  'friends.remove': 'Remove {name}',
+  'friends.confirmRemove': 'Remove {name} from your friends?',
+  'friends.add': 'Save as friend',
+  'friends.added': 'In your friends ✓',
 };
 
 /** Englische Namen der fest eingebauten Kategorien (siehe Migration 0004). */

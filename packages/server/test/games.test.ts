@@ -2,7 +2,12 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { currentActor, type GameState } from '@openquiz/core';
 import {
   GameError,
+  addFriend,
+  blockAccount,
   cancelWaitingGame,
+  challengeFriend,
+  listFriends,
+  removeFriend,
   chooseCategory,
   createFriendGame,
   forfeitGame,
@@ -51,8 +56,9 @@ async function startedGame(): Promise<{ gameId: string; a: string; b: string }> 
   const n = ++gameCounter;
   const a = await makeAccount(deps.db, { nickname: n === 1 ? 'Alice' : `Alice${n}` });
   const b = await makeAccount(deps.db, { nickname: n === 1 ? 'Bob' : `Bob${n}` });
-  const { inviteCode } = await createFriendGame(deps, a);
-  const { gameId } = await joinFriendGame(deps, inviteCode, b);
+  // b lädt ein, a nimmt an und beginnt (Spieler 0).
+  const { inviteCode } = await createFriendGame(deps, b);
+  const { gameId } = await joinFriendGame(deps, inviteCode, a);
   return { gameId, a, b };
 }
 
@@ -87,7 +93,7 @@ describe('Persönlicher Einladungslink', () => {
     expect(invite).toMatchObject({ gameId: null, expired: false, creator: { nickname: 'Alice' } });
   });
 
-  it('startet bei jedem Beitritt eine neue Partie gegen den Besitzer, der zuerst dran ist', async () => {
+  it('startet bei jedem Beitritt eine neue Partie gegen den Besitzer, der Beitretende ist zuerst dran', async () => {
     const a = await makeAccount(deps.db);
     const b = await makeAccount(deps.db);
     const c = await makeAccount(deps.db);
@@ -95,12 +101,16 @@ describe('Persönlicher Einladungslink', () => {
     const first = await joinFriendGame(deps, inviteCode, b);
     const second = await joinFriendGame(deps, inviteCode, c);
     expect(first.gameId).not.toBe(second.gameId);
-    for (const { gameId } of [first, second]) {
-      const detail = await getGame(deps, gameId, a);
+    for (const [joiner, { gameId }] of [[b, first], [c, second]] as const) {
+      const detail = await getGame(deps, gameId, joiner);
       expect(detail).toMatchObject({ status: 'active', mode: 'friend', inviteCode: null });
-      expect(detail.view?.turn).toMatchObject({ slot: 0, action: 'choose_category' });
+      expect(detail.view?.turn).toMatchObject({ slot: detail.view?.mySlot, action: 'choose_category' });
     }
-    expect(events.map((e) => [e.accountId, e.kind])).toEqual([[a, 'game_started'], [a, 'game_started']]);
+    // Der Besitzer hört davon erst, wenn er dran ist.
+    expect(events).toEqual([]);
+    // Kategorie wählen und drei Fragen beantworten.
+    for (let i = 0; i < 4; i++) await playTurn(first.gameId, [b, a], true);
+    expect(events).toEqual([{ accountId: a, gameId: first.gameId, kind: 'your_turn' }]);
   });
 
   it('führt in die laufende Partie, statt eine zweite gegen denselben Spieler anzulegen', async () => {
@@ -109,7 +119,6 @@ describe('Persönlicher Einladungslink', () => {
     const { inviteCode } = await getInviteLink(deps, a);
     const { gameId } = await joinFriendGame(deps, inviteCode, b);
     expect((await joinFriendGame(deps, inviteCode, b)).gameId).toBe(gameId);
-    expect(events).toHaveLength(1);
 
     await forfeitGame(deps, gameId, b);
     const next = await joinFriendGame(deps, inviteCode, b);
@@ -212,6 +221,80 @@ describe('Revanche', () => {
   });
 });
 
+describe('Freunde', () => {
+  it('nimmt einen Gegner nach der Partie auf und zeigt ihn in der Partie als Freund', async () => {
+    const a = await makeAccount(deps.db, { nickname: 'Alice' });
+    const b = await makeAccount(deps.db, { nickname: 'Bob' });
+    const gameId = await playFriendGame(deps, a, b, [true, false]);
+    expect((await getGame(deps, gameId, a)).opponentIsFriend).toBe(false);
+    await addFriend(deps, a, b);
+    await addFriend(deps, a, b); // doppelt ist kein Fehler
+    expect((await getGame(deps, gameId, a)).opponentIsFriend).toBe(true);
+    // Die Liste gehört dem, der sie anlegt.
+    expect((await getGame(deps, gameId, b)).opponentIsFriend).toBe(false);
+    expect(await listFriends(deps, a)).toEqual([{ id: b, nickname: 'Bob', avatar: null, isGuest: false, gameId: null }]);
+    expect(await listFriends(deps, b)).toEqual([]);
+  });
+
+  it('nimmt nur Spieler auf, gegen die man gespielt hat, nicht sich selbst und keine Blockierten', async () => {
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db);
+    await expectGameError(addFriend(deps, a, a), 'rule_violation');
+    await expectGameError(addFriend(deps, a, b), 'forbidden');
+    // Eine offene Einladung ist noch keine gemeinsame Partie.
+    await createFriendGame(deps, b);
+    await expectGameError(addFriend(deps, a, b), 'forbidden');
+    await expectGameError(addFriend(deps, a, '00000000-0000-4000-8000-000000000000'), 'not_found');
+    await playFriendGame(deps, a, b, [true, false]);
+    await deps.db.query('INSERT INTO blocks (blocker_id, blocked_id) VALUES ($1, $2)', [b, a]);
+    await expectGameError(addFriend(deps, a, b), 'blocked');
+  });
+
+  it('fordert einen Freund heraus: sofort eine Partie, der Herausforderer ist zuerst dran', async () => {
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db, { nickname: 'Bob' });
+    await playFriendGame(deps, a, b, [true, false]);
+    await addFriend(deps, a, b);
+    events.length = 0;
+    const { gameId } = await challengeFriend(deps, a, b);
+    const detail = await getGame(deps, gameId, a);
+    expect(detail).toMatchObject({ status: 'active', mode: 'friend', opponent: { nickname: 'Bob' } });
+    expect(detail.view?.turn).toMatchObject({ slot: detail.view?.mySlot, action: 'choose_category' });
+    expect(events).toEqual([]);
+    // Läuft schon eine, geht es dorthin, und die Liste zeigt sie.
+    expect((await challengeFriend(deps, a, b)).gameId).toBe(gameId);
+    expect((await listFriends(deps, a))[0]?.gameId).toBe(gameId);
+  });
+
+  it('fordert nur Freunde heraus und achtet auf Blockierung und Limit', async () => {
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db, { guest: true, nickname: 'Gasti' });
+    await expectGameError(challengeFriend(deps, a, b), 'not_found');
+    await playFriendGame(deps, a, b, [true, false]);
+    await addFriend(deps, a, b);
+    for (let i = 0; i < 3; i++) await createFriendGame(deps, b);
+    await expect(challengeFriend(deps, a, b)).rejects.toMatchObject({ code: 'limit_reached', params: { name: 'Gasti' } });
+    await deps.db.query('INSERT INTO blocks (blocker_id, blocked_id) VALUES ($1, $2)', [b, a]);
+    await expectGameError(challengeFriend(deps, a, b), 'blocked');
+  });
+
+  it('entfernt Freunde beim Entfernen, beim Blockieren und blendet gelöschte Konten aus', async () => {
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db);
+    const c = await makeAccount(deps.db);
+    const d = await makeAccount(deps.db);
+    for (const other of [b, c, d]) {
+      await playFriendGame(deps, a, other, [true, false]);
+      await addFriend(deps, a, other);
+    }
+    await removeFriend(deps, a, b);
+    await blockAccount(deps, c, a);
+    await deps.db.query('UPDATE accounts SET deleted_at = $2 WHERE id = $1', [d, env.clock.now]);
+    expect(await listFriends(deps, a)).toEqual([]);
+    await expectGameError(challengeFriend(deps, a, b), 'not_found');
+  });
+});
+
 describe('Einladung und Beitritt', () => {
   it('erzeugt eine wartende Partie mit Einladungscode', async () => {
     const a = await makeAccount(deps.db, { nickname: 'Alice' });
@@ -226,15 +309,15 @@ describe('Einladung und Beitritt', () => {
     expect(invite.expired).toBe(false);
   });
 
-  it('startet die Partie beim Beitritt, der Einladende ist zuerst dran', async () => {
+  it('startet die Partie beim Beitritt, der Beitretende ist zuerst dran', async () => {
     const { gameId, a, b } = await startedGame();
     const detail = await getGame(deps, gameId, a);
     expect(detail.status).toBe('active');
     expect(detail.opponent?.nickname).toBe('Bob');
-    expect(detail.view?.turn).toMatchObject({ slot: 0, action: 'choose_category' });
+    expect(detail.view?.turn).toMatchObject({ slot: detail.view?.mySlot, action: 'choose_category' });
     expect(detail.view?.rounds).toHaveLength(6);
     expect((await getGame(deps, gameId, b)).opponent?.nickname).toBe('Alice');
-    expect(events).toEqual([{ accountId: a, gameId, kind: 'game_started' }]);
+    expect(events).toEqual([]);
   });
 
   it('verwendet den Code nur einmal', async () => {
@@ -444,7 +527,7 @@ describe('Spielzüge', () => {
     await expectGameError(startQuestion(deps, gameId, a), 'invalid_state');
   });
 
-  it('verwendet in einer Partie keine Frage doppelt und vermeidet bereits gesehene Fragen', async () => {
+  it('verwendet in einer Partie keine Frage und keine Kategorie doppelt und vermeidet bereits gesehene Fragen', async () => {
     const { gameId, a, b } = await startedGame();
     let guard = 0;
     while ((await getGame(deps, gameId, a)).status === 'active') {
@@ -455,6 +538,9 @@ describe('Spielzüge', () => {
     const ids = state.rounds.flatMap((r) => r.questions.map((q) => q.id));
     expect(ids).toHaveLength(18);
     expect(new Set(ids).size).toBe(18);
+    // Auch jede Kategorie nur einmal, obwohl immer die erste angebotene gewählt wird.
+    const categories = state.rounds.map((r) => r.categoryId);
+    expect(new Set(categories).size).toBe(6);
 
     const seen = await deps.db.query('SELECT count(*)::int AS n FROM seen_questions WHERE account_id = $1', [a]);
     expect(seen.rows[0]!.n).toBe(18);
@@ -669,8 +755,8 @@ describe('Sprache der Partie', () => {
   async function englishGame(): Promise<{ gameId: string; a: string; b: string }> {
     const a = await makeAccount(deps.db);
     const b = await makeAccount(deps.db);
-    const { inviteCode } = await createFriendGame(deps, a, 'en');
-    const { gameId } = await joinFriendGame(deps, inviteCode, b);
+    const { inviteCode } = await createFriendGame(deps, b, 'en');
+    const { gameId } = await joinFriendGame(deps, inviteCode, a);
     return { gameId, a, b };
   }
 

@@ -308,6 +308,13 @@ describe('Gast sichern', () => {
     await db.query('INSERT INTO seen_questions (account_id, question_id) VALUES ($1, $2)', [guest.id, qid]);
     await db.query("INSERT INTO question_reports (question_id, reporter_id, reason) VALUES ($1, $2, 'unclear')", [qid, guest.id]);
     await db.query('INSERT INTO blocks (blocker_id, blocked_id) VALUES ($1, $2)', [guest.id, opponent.id]);
+    const { account: buddy } = await createGuest(env.deps, { ip: '6.0.0.4' });
+    await db.query('INSERT INTO friends (account_id, friend_id, created_at) VALUES ($1, $2, $3), ($2, $1, $3), ($1, $4, $3)', [
+      guest.id,
+      buddy.id,
+      env.clock.now,
+      existing.id,
+    ]);
 
     const state = JSON.stringify({ players: [guest.id, opponent.id] });
     const game = await db.query<{ id: string }>(
@@ -335,6 +342,15 @@ describe('Gast sichern', () => {
     expect(reports.rowCount).toBe(1);
     const blocks = await db.query('SELECT 1 FROM blocks WHERE blocker_id = $1 AND blocked_id = $2', [existing.id, opponent.id]);
     expect(blocks.rowCount).toBe(1);
+    // Freunde in beide Richtungen; das Konto wird nicht sein eigener Freund.
+    const friends = await db.query<{ account_id: string; friend_id: string }>('SELECT account_id, friend_id FROM friends ORDER BY 1, 2');
+    expect(friends.rows).toEqual(
+      expect.arrayContaining([
+        { account_id: existing.id, friend_id: buddy.id },
+        { account_id: buddy.id, friend_id: existing.id },
+      ]),
+    );
+    expect(friends.rows).toHaveLength(2);
   });
 
   // Fehler: Die XP-Ereignisse des Gastes verschwanden mit ihm (ON DELETE CASCADE), nur die Summe

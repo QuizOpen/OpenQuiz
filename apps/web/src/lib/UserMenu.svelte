@@ -90,6 +90,7 @@
             <a role="menuitem" class="item" href="/admin" onclick={close}>{t('menu.admin')}</a>
           {/if}
           {#if session.can('review_submission')}<hr />{/if}
+          <a role="menuitem" class="item" href="/stats" onclick={close}>{t('ps.title')}</a>
           <button role="menuitem" class="item" onclick={startEdit}>{t('menu.changeNickname')}</button>
           <a role="menuitem" class="item" href="/avatar" onclick={close}>{t('menu.changeAvatar')}</a>
           {#if session.account.isGuest}

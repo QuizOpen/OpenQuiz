@@ -80,8 +80,9 @@ describe('XP und Serie nach Partien', () => {
   it('behandelt Verfall wie Aufgabe', async () => {
     const a = await makeAccount(deps.db);
     const b = await makeAccount(deps.db);
-    const { inviteCode } = await createFriendGame(deps, a);
-    await joinFriendGame(deps, inviteCode, b);
+    // b lädt ein, a nimmt an und ist zuerst dran.
+    const { inviteCode } = await createFriendGame(deps, b);
+    await joinFriendGame(deps, inviteCode, a);
     env.clock.advance(73 * HOUR);
     await processInactivity(deps);
     // a war am Zug und ist verfallen: b gewinnt.
