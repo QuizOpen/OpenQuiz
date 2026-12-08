@@ -311,6 +311,12 @@ describe('Freundespartie über die API', () => {
 
     const forfeit = await call('POST', `/api/games/${gameId}/forfeit`, { token: bob.token });
     expect(forfeit.body.status).toBe('forfeited');
+
+    const rematch = await call('POST', `/api/games/${gameId}/rematch`, { token: bob.token });
+    expect(rematch.status).toBe(201);
+    expect(rematch.body.gameId).not.toBe(gameId);
+    const next = await call('GET', `/api/games/${rematch.body.gameId}`, { token: alice.token });
+    expect(next.body).toMatchObject({ status: 'active', mode: 'friend', opponent: { nickname: 'Bob' } });
   });
 
   it('startet Partien über den persönlichen Einladungslink', async () => {

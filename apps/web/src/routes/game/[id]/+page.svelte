@@ -1,7 +1,7 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
-  import { onMount } from 'svelte';
+  import { onMount, untrack } from 'svelte';
   import { APP_MODE, api, inviteUrl, type ApiOutput } from '$lib/api';
   import InviteShare from '$lib/InviteShare.svelte';
   import NotifyPrompt from '$lib/NotifyPrompt.svelte';
@@ -107,9 +107,10 @@
     void goto('/contribute');
   }
 
+  /** Startet sofort eine neue Partie gegen denselben Gegner. */
   async function rematch() {
     try {
-      const g = await api('POST', '/games');
+      const g = await api('POST', '/games/:id/rematch', { params: { id } });
       await goto(`/game/${g.gameId}`);
     } catch (e) {
       fail(e);
@@ -137,6 +138,20 @@
       clearInterval(pollTimer);
       document.removeEventListener('visibilitychange', onVisible);
     };
+  });
+
+  // Wechsel auf eine andere Partie (Revanche): SvelteKit behält die Seite, also den Stand der alten verwerfen.
+  let shownId = untrack(() => id);
+  $effect(() => {
+    if (id === shownId) return;
+    shownId = id;
+    turnFlow.dispose();
+    Object.assign(ui, emptyTurnView());
+    reviews = {};
+    openRound = null;
+    reportReason = {};
+    reportState = {};
+    void load();
   });
 
   // Wird man beim Nachladen wieder dran, Bescheid geben (nur wenn der Tab im Hintergrund liegt).
@@ -232,7 +247,7 @@
           <p>Elo: <strong>{detail.eloChange >= 0 ? '+' : ''}{detail.eloChange}</strong></p>
         {/if}
         <div class="row wrap">
-          {#if detail.mode === 'friend'}<button onclick={rematch}>{t('game.rematch')}</button>{/if}
+          {#if detail.mode === 'friend' && detail.opponent}<button onclick={rematch}>{t('game.rematch')}</button>{/if}
           <a class="button secondary" href="/">{t('common.home')}</a>
         </div>
       </div>

@@ -44,6 +44,7 @@ const CATALOG = {
   'Nur der Einladende kann die Einladung zurückziehen': 'Only the inviting player can withdraw the invitation',
   'Du kannst nicht gegen dich selbst spielen': 'You cannot play against yourself',
   'Du kannst dich nicht selbst blockieren': 'You cannot block yourself',
+  'Dein Gegner hat kein Konto mehr': 'Your opponent no longer has an account',
   'Als Gast kannst du höchstens {limit} Partien gleichzeitig spielen. Sichere dein Konto per E-Mail für mehr.':
     'As a guest you can play at most {limit} games at once. Secure your account by email for more.',
   'Du kannst höchstens {limit} Partien gleichzeitig spielen.': 'You can play at most {limit} games at once.',

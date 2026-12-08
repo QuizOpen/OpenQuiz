@@ -19,6 +19,7 @@ import {
   findRandomOpponent,
   forfeitGame,
   startQuestion,
+  startRematch,
   getGame,
   getInvite,
   getInviteLink,
@@ -383,6 +384,9 @@ export function createApp(ctx: ApiContext) {
     .post('/api/games/:id/forfeit', async (c) =>
       c.json(await forfeitGame(services.games, gameId(c), requireAccount(c).id)),
     )
+
+    // Revanche: startet sofort eine neue Freundespartie gegen denselben Gegner.
+    .post('/api/games/:id/rematch', async (c) => c.json(await startRematch(services.games, gameId(c), requireAccount(c).id), 201))
 
     // --- Zufallsgegner ---------------------------------------------------------
 

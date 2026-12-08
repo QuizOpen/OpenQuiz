@@ -14,11 +14,12 @@ import {
   joinFriendGame,
   listGames,
   processInactivity,
+  startRematch,
   submitAnswer,
   type GameDeps,
   type NotificationKind,
 } from '../src/games';
-import { createTestEnv, makeAccount, seedQuestions, shownIndex, type TestEnv } from './helpers';
+import { createTestEnv, makeAccount, playFriendGame, seedQuestions, shownIndex, type TestEnv } from './helpers';
 
 const MINUTE = 60_000;
 const HOUR = 3_600_000;
@@ -157,6 +158,57 @@ describe('Persönlicher Einladungslink', () => {
     await deps.db.query('UPDATE accounts SET deleted_at = $2 WHERE id = $1', [a, env.clock.now]);
     await expectGameError(getInvite(deps, inviteCode), 'not_found');
     await expectGameError(joinFriendGame(deps, inviteCode, b), 'not_found');
+  });
+});
+
+describe('Revanche', () => {
+  it('startet sofort eine neue Partie gegen denselben Gegner, wer sie fordert, ist zuerst dran', async () => {
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db, { nickname: 'Bob' });
+    const old = await playFriendGame(deps, a, b, [true, false]);
+    events.length = 0;
+    const { gameId } = await startRematch(deps, old, b);
+    expect(gameId).not.toBe(old);
+    const detail = await getGame(deps, gameId, b);
+    expect(detail).toMatchObject({ status: 'active', mode: 'friend', inviteCode: null });
+    expect(detail.view?.turn).toMatchObject({ slot: detail.view?.mySlot, action: 'choose_category' });
+    expect((await getGame(deps, gameId, a)).opponent?.nickname).toBe('Bob');
+    // Der Gegner hört davon erst, wenn er dran ist.
+    expect(events).toEqual([]);
+  });
+
+  it('führt in die laufende Partie, wenn beide gleichzeitig Revanche fordern', async () => {
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db);
+    const old = await playFriendGame(deps, a, b, [true, false]);
+    const first = await startRematch(deps, old, a);
+    expect((await startRematch(deps, old, b)).gameId).toBe(first.gameId);
+  });
+
+  it('gibt es nur nach einer beendeten Partie, nur für Beteiligte und nicht bei Blockierung', async () => {
+    const { gameId, a, b } = await startedGame();
+    await expectGameError(startRematch(deps, gameId, a), 'invalid_state');
+    const stranger = await makeAccount(deps.db);
+    await forfeitGame(deps, gameId, b);
+    await expectGameError(startRematch(deps, gameId, stranger), 'forbidden');
+    await deps.db.query('INSERT INTO blocks (blocker_id, blocked_id) VALUES ($1, $2)', [b, a]);
+    await expectGameError(startRematch(deps, gameId, a), 'blocked');
+  });
+
+  it('achtet auf das Partie-Limit des Gegners', async () => {
+    const a = await makeAccount(deps.db);
+    const guest = await makeAccount(deps.db, { guest: true, nickname: 'Gasti' });
+    const old = await playFriendGame(deps, a, guest, [true, false]);
+    for (let i = 0; i < 3; i++) await createFriendGame(deps, guest);
+    await expect(startRematch(deps, old, a)).rejects.toMatchObject({ code: 'limit_reached', params: { name: 'Gasti' } });
+  });
+
+  it('scheitert, wenn das Konto des Gegners gelöscht ist', async () => {
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db);
+    const old = await playFriendGame(deps, a, b, [true, false]);
+    await deps.db.query('UPDATE accounts SET deleted_at = $2 WHERE id = $1', [b, env.clock.now]);
+    await expectGameError(startRematch(deps, old, a), 'not_found');
   });
 });
 
