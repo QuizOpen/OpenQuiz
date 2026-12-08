@@ -279,7 +279,7 @@ describe('Gast sichern', () => {
     await env.deps.db.query('UPDATE accounts SET xp = 120, games_played = 7, elo = 1042 WHERE id = $1', [guest.id]);
 
     await requestLogin(env.deps, { email: 'sicher@example.com', ip: '6.6.6.6', guestAccountId: guest.id });
-    const result = await redeemLink(env.deps, { token: lastLogin(env.mailer).token });
+    const result = await redeemLink(env.deps, { token: lastLogin(env.mailer).token, currentAccountId: guest.id });
 
     expect(result.created).toBe(true);
     expect(result.account.id).toBe(guest.id);
@@ -316,7 +316,7 @@ describe('Gast sichern', () => {
     );
 
     await requestLogin(env.deps, { email: 'alt@example.com', ip: '6.0.0.2', guestAccountId: guest.id });
-    const result = await redeemLink(env.deps, { token: lastLogin(env.mailer).token });
+    const result = await redeemLink(env.deps, { token: lastLogin(env.mailer).token, currentAccountId: guest.id });
 
     expect(result.mergedGuest).toBe(true);
     expect(result.created).toBe(false);
@@ -350,7 +350,7 @@ describe('Gast sichern', () => {
     await db.query('UPDATE accounts SET games_played = 20 WHERE id = $1', [existing.id]);
 
     await requestLogin(env.deps, { email: 'alt@example.com', ip: '6.3.0.2', guestAccountId: guest.id });
-    const merged = (await redeemLink(env.deps, { token: lastLogin(env.mailer).token })).account;
+    const merged = (await redeemLink(env.deps, { token: lastLogin(env.mailer).token, currentAccountId: guest.id })).account;
 
     expect(merged.xp).toBe(75);
     const board = await getLeaderboard(db, 'weekly', { viewerId: existing.id, now });
@@ -382,12 +382,62 @@ describe('Gast sichern', () => {
     );
 
     await requestLogin(env.deps, { email: 'alt@example.com', ip: '6.1.0.2', guestAccountId: guest.id });
-    await redeemLink(env.deps, { token: lastLogin(env.mailer).token });
+    await redeemLink(env.deps, { token: lastLogin(env.mailer).token, currentAccountId: guest.id });
 
     const { rows } = await db.query('SELECT player0_id, player1_id FROM games');
     expect(rows).toHaveLength(1);
     // Die Partie bleibt für das bestehende Konto sichtbar; der Gast ist nur noch „Gelöschter Spieler".
     expect(rows[0]).toEqual({ player0_id: null, player1_id: existing.id });
+  });
+
+  it('sichert den Gast auch per Code, wenn er selbst einlöst', async () => {
+    const { account: guest } = await createGuest(env.deps, { ip: '6.4.0.1' });
+    await requestLogin(env.deps, { email: 'app-gast@example.com', ip: '6.4.0.1', guestAccountId: guest.id });
+    const { code } = lastLogin(env.mailer);
+    const result = await redeemCode(env.deps, { email: 'app-gast@example.com', code, currentAccountId: guest.id });
+    expect(result.account).toMatchObject({ id: guest.id, isGuest: false, email: 'app-gast@example.com' });
+  });
+
+  // Lücke: Ein Angreifer forderte als Gast einen Link für eine fremde Adresse an. Klickte das Opfer,
+  // bekam der Gast des Angreifers dessen Adresse, und die Gast-Sitzung des Angreifers galt weiter.
+  it('hängt den Gast nicht an die Adresse, wenn eine andere Sitzung einlöst', async () => {
+    const { account: attacker, sessionToken: attackerSession } = await createGuest(env.deps, { ip: '6.5.0.1' });
+    await requestLogin(env.deps, { email: 'opfer@example.com', ip: '6.5.0.1', guestAccountId: attacker.id });
+    const { token } = lastLogin(env.mailer);
+
+    const victim = await redeemLink(env.deps, { token });
+
+    expect(victim.account.id).not.toBe(attacker.id);
+    expect(victim.created).toBe(true);
+    expect(victim.mergedGuest).toBe(false);
+    const stillGuest = await getSessionAccount(env.deps.db, attackerSession, env.clock.now);
+    expect(stillGuest).toMatchObject({ id: attacker.id, isGuest: true, email: null });
+
+    // Mit dem Code gilt dasselbe, auch wenn ein anderes Konto einlöst.
+    const { account: other } = await createGuest(env.deps, { ip: '6.5.0.2' });
+    await requestLogin(env.deps, { email: 'opfer2@example.com', ip: '6.5.0.1', guestAccountId: attacker.id });
+    const second = await redeemCode(env.deps, {
+      email: 'opfer2@example.com',
+      code: lastLogin(env.mailer).code,
+      currentAccountId: other.id,
+    });
+    expect(second.account.id).not.toBe(attacker.id);
+    expect(second.account.id).not.toBe(other.id);
+  });
+
+  it('übernimmt keinen fremden Gast in ein bestehendes Konto', async () => {
+    const db = env.deps.db;
+    await requestLogin(env.deps, { email: 'bestand@example.com', ip: '6.6.0.1' });
+    const existing = (await redeemLink(env.deps, { token: lastLogin(env.mailer).token })).account;
+    const { account: attacker } = await createGuest(env.deps, { ip: '6.6.0.2' });
+    await db.query('UPDATE accounts SET xp = 500 WHERE id = $1', [attacker.id]);
+
+    await requestLogin(env.deps, { email: 'bestand@example.com', ip: '6.6.0.2', guestAccountId: attacker.id });
+    const result = await redeemLink(env.deps, { token: lastLogin(env.mailer).token, currentAccountId: existing.id });
+
+    expect(result.mergedGuest).toBe(false);
+    expect(result.account).toMatchObject({ id: existing.id, xp: existing.xp });
+    expect(await getAccount(db, attacker.id)).not.toBeNull();
   });
 
   it('ignoriert eine fremde oder nicht-Gast-ID als Merge-Ziel', async () => {
