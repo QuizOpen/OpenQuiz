@@ -58,7 +58,7 @@
     <input type="checkbox" bind:checked={securedOnly} onchange={load} disabled={kind === 'authors'} />
     <span>{t('lb.securedOnly')}</span>
   </label>
-  <p class="muted">{resetInfo} {#if kind !== 'authors'}{t('lb.minGames', { n: board?.minGames ?? 10 })}{/if}</p>
+  <p class="muted">{resetInfo} {#if kind !== 'authors'}{t('lb.minGames', { n: board?.minGames ?? 3 })}{/if}</p>
 
   {#if error}<p class="error">{error}</p>{/if}
   {#if loading}<p class="muted">{t('common.loading')}</p>

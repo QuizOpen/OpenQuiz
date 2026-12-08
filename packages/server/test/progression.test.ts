@@ -182,13 +182,13 @@ describe('Ranglisten', () => {
     }
   });
 
-  it('zeigt erst ab 10 Partien und nur Spieler mit XP in der Woche', async () => {
-    await player('Neuling', { games: 9, xp: 500 });
+  it('zeigt erst ab 3 Partien und nur Spieler mit XP in der Woche', async () => {
+    await player('Neuling', { games: 2, xp: 500 });
     await player('Faul', { games: 50, xp: 0 });
-    await player('Aktiv', { games: 10, xp: 5 });
+    await player('Aktiv', { games: 3, xp: 5 });
     const board = await getLeaderboard(deps.db, 'weekly', { now: env.clock.now });
     expect(board.entries.map((e) => e.nickname)).toEqual(['Aktiv']);
-    expect(board.minGames).toBe(10);
+    expect(board.minGames).toBe(3);
   });
 
   it('setzt die Wochenliste montags um 0 Uhr (Berlin) zurück', async () => {
@@ -237,7 +237,7 @@ describe('Ranglisten', () => {
     await player('Stark', { elo: 1300 });
     await player('Mittel', { elo: 1100 });
     await player('Schwach', { elo: 900 });
-    await player('Neuling', { elo: 2000, games: 3 });
+    await player('Neuling', { elo: 2000, games: 2 });
     const board = await getLeaderboard(deps.db, 'elo');
     expect(board.entries.map((e) => [e.nickname, e.value])).toEqual([['Stark', 1300], ['Mittel', 1100], ['Schwach', 900]]);
   });

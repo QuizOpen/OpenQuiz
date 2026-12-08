@@ -31,7 +31,7 @@
   const board = $derived(boards[kind]);
   // Eigene Umgebung (±2), sonst als Vorschau die Spitze der Liste.
   const rows = $derived(board ? (board.around.length ? board.around : board.entries.slice(0, 5)) : []);
-  const gamesLeft = $derived(Math.max(0, (board?.minGames ?? 10) - (session.account?.gamesPlayed ?? 0)));
+  const gamesLeft = $derived(Math.max(0, (board?.minGames ?? 3) - (session.account?.gamesPlayed ?? 0)));
 </script>
 
 {#if !failed}
