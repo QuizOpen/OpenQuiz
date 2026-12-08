@@ -1,7 +1,7 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
   import { onMount } from 'svelte';
-  import { ApiError, api, APP_MODE, serverUrl, setServerUrl, type GameSummary } from '$lib/api';
+  import { ApiError, api, APP_MODE, DEFAULT_APP_SERVER, serverUrl, setServerUrl, type GameSummary } from '$lib/api';
   import { session } from '$lib/session.svelte';
   import NotifyButton from '$lib/NotifyButton.svelte';
   import RankCard from '$lib/RankCard.svelte';
@@ -116,7 +116,7 @@
     <p class="error">{error || session.error}</p>
     {#if APP_MODE}
       <label for="server">{t('home.serverAddress')}</label>
-      <input id="server" bind:value={serverInput} placeholder="https://quiz.example.org" />
+      <input id="server" bind:value={serverInput} placeholder={DEFAULT_APP_SERVER} />
       <button onclick={saveServer}>{t('common.save')}</button>
     {/if}
   </div>

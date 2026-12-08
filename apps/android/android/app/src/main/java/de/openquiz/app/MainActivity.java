@@ -1,4 +1,4 @@
-package org.openquiz.app;
+package de.openquiz.app;
 
 import android.os.Bundle;
 import com.getcapacitor.BridgeActivity;

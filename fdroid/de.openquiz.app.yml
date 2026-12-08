@@ -1,15 +1,15 @@
 # Vorlage für den F-Droid-Metadateneintrag (eigenes Repository oder Merge Request an fdroiddata).
-# `Repo` und `commit` vor der Veröffentlichung anpassen.
+# `commit` und die Versionen vor der Veröffentlichung anpassen.
 Categories:
   - Games
 License: AGPL-3.0-or-later
-SourceCode: https://example.org/openquiz/openquiz   # anpassen
-IssueTracker: https://example.org/openquiz/openquiz/issues   # anpassen
+SourceCode: https://github.com/QuizOpen/OpenQuiz
+IssueTracker: https://github.com/QuizOpen/OpenQuiz/issues
 
 AutoName: OpenQuiz
 
 RepoType: git
-Repo: https://example.org/openquiz/openquiz.git   # anpassen
+Repo: https://github.com/QuizOpen/OpenQuiz.git
 
 Builds:
   - versionName: 0.1.0

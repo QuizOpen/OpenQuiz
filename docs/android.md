@@ -1,15 +1,19 @@
 # Android-App
 
 Die App ist die gleiche Oberfläche wie die Web-App (Capacitor-Hülle), gebaut mit `VITE_TARGET=app`.
-Der Server ist in der App einstellbar. Standard ist `https://openquiz.majestixx.de`; eine andere Instanz gibst du beim
-Bauen als `VITE_API_BASE` an.
+Der Server ist in der App einstellbar. Standardserver ist `https://www.openquiz.de` (`DEFAULT_APP_SERVER` in
+`apps/web/src/lib/api.ts`); eine andere Instanz gibst du beim Bauen als `VITE_API_BASE` an.
 
 ## Varianten
 
 | Variante | applicationId | Benachrichtigungen | Google-Bibliotheken |
 | --- | --- | --- | --- |
-| `fdroid` | `org.openquiz.app` | Abruf im Hintergrund (WorkManager, ca. alle 15 Minuten) über `GET /api/notifications` | keine |
-| `play` | `org.openquiz.app.play` | Firebase Cloud Messaging (nur Art und Partie, kein Klartext) | ja (`firebase-messaging`) |
+| `fdroid` | `de.openquiz.app` | Abruf im Hintergrund (WorkManager, ca. alle 15 Minuten) über `GET /api/notifications` | keine |
+| `play` | `de.openquiz.app.play` | Firebase Cloud Messaging (nur Art und Partie, kein Klartext) | ja (`firebase-messaging`) |
+
+Die applicationId folgt der Domain des Standardservers in umgekehrter Schreibweise (`openquiz.de` → `de.openquiz`).
+Nach der ersten Veröffentlichung bleibt sie fest: Mit einer neuen ID gilt die App für Android, Play und F-Droid als
+eine andere App, bestehende Installationen bekommen keine Updates mehr.
 
 UnifiedPush ist serverseitig vorbereitet (`channel: "unifiedpush"`), die App nutzt es noch nicht.
 
@@ -38,7 +42,7 @@ cd apps/android/android
 ./gradlew assembleFdroidRelease    # signiert, wenn OQ_KEYSTORE gesetzt ist
 ```
 
-Play-Variante mit FCM: `google-services.json` (Paketname `org.openquiz.app.play`) nach
+Play-Variante mit FCM: `google-services.json` (Paketname `de.openquiz.app.play`) nach
 `apps/android/android/app/src/play/` legen (wird nie committet) und mit `-PwithFirebase=true` bauen:
 
 ```bash

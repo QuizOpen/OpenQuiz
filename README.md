@@ -29,6 +29,12 @@ data/questions   Startfragen und Importformat
 
 Weiterführend: [Betrieb](docs/deploy.md), [Android-App und Signieren](docs/android.md).
 
+## Standardserver
+
+Die öffentliche Instanz läuft unter [www.openquiz.de](https://www.openquiz.de). Die Android-App verbindet sich
+ohne weitere Einstellung mit ihr; eine eigene Instanz lässt sich in der App eintragen oder beim Bauen festlegen
+(siehe [docs/android.md](docs/android.md)).
+
 ## Entwicklung
 
 Voraussetzung: Node.js 24 oder neuer.

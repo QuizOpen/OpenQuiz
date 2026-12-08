@@ -1,4 +1,4 @@
-package org.openquiz.app;
+package de.openquiz.app;
 
 import android.content.Context;
 import androidx.annotation.NonNull;
