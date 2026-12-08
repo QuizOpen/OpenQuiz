@@ -139,11 +139,14 @@ describe('Anmeldung per E-Mail', () => {
     expect(env.mailer.outbox).toHaveLength(1);
     const { code } = lastLogin(env.mailer);
 
-    const wrong = await call('POST', '/api/auth/verify-code', { body: { email: 'gast@example.com', code: '000000' } });
+    const wrong = await call('POST', '/api/auth/verify-code', {
+      token: guest.token,
+      body: { email: 'gast@example.com', code: '000000' },
+    });
     expect(wrong.status).toBe(400);
     expect(wrong.body.error.code).toBe('invalid_code');
 
-    const ok = await call('POST', '/api/auth/verify-code', { body: { email: 'gast@example.com', code } });
+    const ok = await call('POST', '/api/auth/verify-code', { token: guest.token, body: { email: 'gast@example.com', code } });
     expect(ok.status).toBe(200);
     expect(ok.body.account).toMatchObject({ id: guest.id, isGuest: false, email: 'gast@example.com' });
     expect(ok.body.created).toBe(true);
@@ -162,10 +165,58 @@ describe('Anmeldung per E-Mail', () => {
     expect(again.body.error.code).toBe('invalid_token');
   });
 
+  it('sichert den Gast nicht, wenn eine andere Sitzung den Code einlöst', async () => {
+    const attacker = await newGuest();
+    await call('POST', '/api/auth/request', { token: attacker.token, body: { email: 'opfer@example.com' } });
+    const res = await call('POST', '/api/auth/verify-code', { body: { email: 'opfer@example.com', code: lastLogin(env.mailer).code } });
+    expect(res.status).toBe(200);
+    expect(res.body.account.id).not.toBe(attacker.id);
+    const me = await call('GET', '/api/me', { token: attacker.token });
+    expect(me.body.account).toMatchObject({ id: attacker.id, isGuest: true, email: null });
+  });
+
   it('lehnt ungültige Adressen ab', async () => {
     const res = await call('POST', '/api/auth/request', { body: { email: 'kaputt' } });
     expect(res.status).toBe(400);
     expect(res.body.error.code).toBe('invalid_email');
+  });
+});
+
+describe('Schutz vor CSRF', () => {
+  it('setzt das Cookie auch unter HTTPS mit SameSite=Lax', async () => {
+    const secure = createApp({ services: env.services, corsOrigins: ['https://app.example'], trustProxy: false, cookieSecure: true });
+    const res = await secure.request('/api/guest', { method: 'POST' });
+    const cookie = res.headers.get('set-cookie')!;
+    expect(cookie).toContain('Secure');
+    expect(cookie).toContain('SameSite=Lax');
+  });
+
+  // Lücke: Ein Formular einer fremden Seite (text/plain, Cookie des Admins) machte ein Konto zum Admin.
+  it('lehnt schreibende Anfragen fremder Ursprünge ab, auch als text/plain', async () => {
+    const guest = await newGuest();
+    const cookie = guest.cookie!.split(';')[0]!;
+    const forged = await app.request('/api/me', {
+      method: 'PATCH',
+      headers: { cookie, origin: 'https://evil.example', 'content-type': 'text/plain' },
+      body: JSON.stringify({ nickname: 'Gekapert' }),
+    });
+    expect(forged.status).toBe(403);
+    expect(((await forged.json()) as { error: { code: string } }).error.code).toBe('forbidden');
+    const loginRequest = await call('POST', '/api/auth/request', {
+      cookie,
+      headers: { origin: 'null' },
+      body: { email: 'csrf@example.com' },
+    });
+    expect(loginRequest.status).toBe(403);
+    expect(env.mailer.outbox).toHaveLength(0);
+  });
+
+  it('lässt erlaubte Ursprünge, Lesezugriffe und Anfragen ohne Origin durch', async () => {
+    const guest = await newGuest();
+    const ok = await call('PATCH', '/api/me', { token: guest.token, headers: { origin: 'https://app.example' }, body: { nickname: 'Erlaubt' } });
+    expect(ok.status).toBe(200);
+    expect((await call('GET', '/api/me', { token: guest.token, headers: { origin: 'https://evil.example' } })).status).toBe(200);
+    expect((await call('PATCH', '/api/me', { token: guest.token, body: { nickname: 'OhneOrigin' } })).status).toBe(200);
   });
 });
 
