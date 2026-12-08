@@ -1,6 +1,6 @@
 # Balancing: Trefferquote auf etwa 2/3
 
-Status: **Vorschlag**, noch nicht entschieden. Entschiedenes wandert als ADR nach [adr/](adr/), neue Begriffe ins [Glossar](../GLOSSARY.md).
+Status: **Vorschlag**, Grundsatz entschieden (siehe „Entscheidungen“), Umsetzung offen. Entschiedenes wandert als ADR nach [adr/](adr/), neue Begriffe ins [Glossar](../GLOSSARY.md).
 
 ## Ziel und Kennzahl
 
@@ -64,8 +64,8 @@ SELECT count(*) FILTER (WHERE min_falsch < 0.03) AS mit_toter_antwort, count(*) 
 
 Was die Ergebnisse bedeuten:
 
-- **1** zeigt, wie viel die Kategoriewahl ausmacht. Liegen selbst gewählte Runden 10 Punkte höher, ist Weg B1 lohnend.
-- **2** zeigt, ob das Zeitlimit greift. Antwortet die Mehrheit im ersten Viertel und steigt die Trefferquote im letzten Viertel, wird nachgeschlagen; dann hilft B2.
+- **1** zeigt, wie viel die Kategoriewahl ausmacht. Da die Kategoriewahl bleibt, muss Weg A diesen Vorteil mit ausgleichen: Er zeigt, wie weit die Bänder unter 2/3 liegen müssen.
+- **2** zeigt, ob das Zeitlimit greift. Steigt die Trefferquote im letzten Viertel, wird nachgeschlagen; das Zeitlimit bleibt trotzdem (Spielgefühl), Fragen mit kurzer Antwortzeit und hoher Trefferquote landen dann im Band „leicht“.
 - **3** zeigt den Gedächtniseffekt. Ein großer Abstand spricht für mehr Fragen in kleinen Kategorien.
 - **4** zeigt, ob der Pool das Ziel überhaupt hergibt. Liegt fast alles über 80 %, kann keine Auswahl 2/3 erreichen; dann braucht es schwerere Fragen (B4), bevor A oder C greifen.
 - **5** zeigt, wie viele Fragen durch Ausschluss leicht werden (B3).
@@ -84,10 +84,10 @@ Was die Ergebnisse bedeuten:
 
 ### B. Regeln und Inhalt (einzeln, je nach Messung)
 
-1. **Kategoriewahl entschärfen.** Statt drei nur zwei Kategorien anbieten (`categoryChoices = 2`), oder der Gegner stellt das Angebot. Wirkt sofort und für alle, verändert aber das Spielgefühl. Nur wenn Abfrage 1 einen deutlichen Wählervorteil zeigt.
-2. **Zeitlimit 20 s → 15 s.** Nur wenn Abfrage 2 Nachschlagen nahelegt. Bestraft sonst langsame Leser und Spieler am Handy, ohne die Fragen schwerer zu machen.
+1. ~~**Kategoriewahl entschärfen.**~~ Verworfen, ändert das Spielgefühl. Statt drei nur zwei Kategorien anbieten (`categoryChoices = 2`), oder der Gegner stellt das Angebot. Wirkt sofort und für alle, verändert aber das Spielgefühl. Nur wenn Abfrage 1 einen deutlichen Wählervorteil zeigt.
+2. ~~**Zeitlimit 20 s → 15 s.**~~ Verworfen, ändert das Spielgefühl. Nur wenn Abfrage 2 Nachschlagen nahelegt. Bestraft sonst langsame Leser und Spieler am Handy, ohne die Fragen schwerer zu machen.
 3. **Tote falsche Antworten ersetzen.** Fassungen mit einer falschen Antwort unter 3 % im Admin-Bereich markieren (wie „falsche Antwort beliebter“) und als **Korrektur** überarbeiten lassen. Macht Fragen echt schwerer, kostet aber redaktionelle Arbeit.
-4. **Schwerere Fragen in den Pool.** Wenn Abfrage 4 einen zu leichten Pool zeigt: gezielt schwere Fragen importieren oder einreichen lassen, die Fragen mit über 95 % Trefferquote seltener spielen (Gewicht in A) statt sie zu entfernen.
+4. **Schwerere Fragen in den Pool.** Wenn Abfrage 4 einen zu leichten Pool zeigt: gezielt schwere Fragen importieren oder einreichen lassen.
 5. **Kleine Kategorien auffüllen.** Deutsch Essen (94), Politik (150) und Film (184) wiederholen sich für Vielspieler zuerst. Nur wenn Abfrage 3 einen spürbaren Gedächtniseffekt zeigt.
 
 ### C. Anpassen an die Spielstärke (später, falls nötig)
@@ -108,12 +108,12 @@ Für P = 2/3 muss die Frage etwa 40 Punkte unter der Wertung des Paares liegen. 
 
 1. **Jetzt:** nichts am Spiel ändern, ein bis zwei Wochen messen (Kennzahl im Admin-Bereich, Abfragen oben).
 2. **Danach:** Weg A umsetzen, mit Bändern in `settings`. Zielt direkt auf den durchschnittlichen Spieler und ist in kleinen Schritten nachjustierbar.
-3. **Parallel, je nach Messung:** B1 bei deutlichem Wählervorteil, B3 und B4, wenn der Pool zu leicht ist.
+3. **Parallel, je nach Messung:** B3 und B4, wenn der Pool zu leicht ist; B5 bei deutlichem Gedächtniseffekt.
 4. **Später, falls die Streuung groß ist:** Weg C.
 
-## Offene Entscheidungen
+## Entscheidungen
 
-- Mischung einer Runde in Weg A: ein leicht, ein mittel, ein schwer, oder alle drei nahe 2/3?
-- Gilt das Ziel auch für **Freundespartien**, oder dürfen die leichter sein?
-- Sollen sehr leichte Fragen (über 95 %) seltener kommen oder bleiben, weil sie Erfolgserlebnisse liefern?
-- Darf sich das Spielgefühl ändern (B1, B2), oder soll nur die Fragenauswahl steuern?
+- **Nur die Fragenauswahl steuert** (Weg A). Das Spielgefühl bleibt: keine Änderung an Kategoriewahl, Zeitlimit oder Antwortzahl, also kein B1 und kein B2.
+- **Mischung einer Runde:** eine leichte, eine mittlere, eine schwere Frage.
+- **Freundespartien** werden genauso zusammengestellt wie **Zufallspartien**.
+- **Sehr leichte Fragen bleiben** im Spiel mit normalem Gewicht im Band „leicht“; B4 heißt damit nur noch, schwere Fragen hinzuzufügen.
