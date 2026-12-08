@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { notifications } from '$lib/notifications.svelte';
-  import { t } from '$lib/i18n.svelte';
+  import { notifications } from '#lib/notifications.svelte.ts';
+  import { t } from '#lib/i18n.svelte.ts';
 
   onMount(() => void notifications.init());
 </script>

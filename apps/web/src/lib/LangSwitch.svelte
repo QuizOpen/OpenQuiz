@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { LANGS, i18n, t, type Lang } from '$lib/i18n.svelte';
-  import flagDe from '$lib/assets/flag-de.svg';
-  import flagGb from '$lib/assets/flag-gb.svg';
+  import { LANGS, i18n, t, type Lang } from '#lib/i18n.svelte.ts';
+  import flagDe from '#lib/assets/flag-de.svg';
+  import flagGb from '#lib/assets/flag-gb.svg';
 
   const FLAGS: Record<Lang, string> = { de: flagDe, en: flagGb };
 
