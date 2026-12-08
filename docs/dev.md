@@ -83,6 +83,17 @@ Im Browser (oder in Playwright) ist dasselbe Token das Cookie `oq_session` für 
 
 `npm run e2e -- --grep review` führt nur passende Tests aus. Screenshots fehlgeschlagener Tests landen in `e2e/results/`.
 
+## Abhängigkeiten
+
+Renovate (GitHub-App, Konfiguration in [`renovate.json`](../renovate.json)) öffnet PRs für npm-Pakete, GitHub Actions, Docker-Images und Node.js. Eine neue Version muss mindestens 48 Stunden veröffentlicht sein, bevor ein PR kommt; Sicherheitsupdates kommen sofort. Die Übersicht steht im Issue „Dependency Dashboard“.
+
+- Gruppiert: Capacitor-Pakete; Node.js in `.nvmrc`, `Dockerfile`, CI und `@types/node`.
+- Kein PR für einen Postgres-Major: der braucht Dump und Restore, das geht nur von Hand.
+- `apps/android/android/` ist ausgenommen, die Gradle-Dateien folgen der Capacitor-Version.
+- Nichts wird automatisch gemergt.
+
+Die Konfiguration lokal prüfen: `npx --package renovate renovate-config-validator`.
+
 ## Weboberfläche und API
 
 Die Oberfläche ruft die API nur über `api()` aus `apps/web/src/lib/api.ts` auf, mit Route und Parametern:
