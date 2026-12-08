@@ -59,6 +59,16 @@ Das Script bricht ab, solange der Worktree nicht committete oder neue Dateien ha
 docker exec -it openquiz-postgres-1 psql -U openquiz -d openquiz
 ```
 
+### Umstieg von PostgreSQL 16 auf 19
+
+Das Dev-Postgres liegt seit PostgreSQL 19 im Volume `openquiz_postgres-data` statt `openquiz_pgdata`. Solange das alte Volume da ist und das neue fehlt, bricht `scripts/dev.sh start` ab. Weil sich alle Checkouts einen Container teilen, erst alle Worktrees auf einen Stand mit PostgreSQL 19 bringen (ein Checkout auf altem Stand würde beim Start wieder Postgres 16 hochfahren), dann einmal:
+
+```bash
+scripts/postgres-upgrade.sh --dev   # übernimmt die Datenbanken aller Worktrees; Dumps in postgres-upgrade-<Zeit>/
+```
+
+Wer die alten Dev-Daten nicht braucht, löscht stattdessen das alte Volume: `docker volume rm openquiz_pgdata`.
+
 Admin-Rechte für ein registriertes Konto: `npm run make-admin -w @openquiz/api -- name@example.org` (mit `DATABASE_URL` aus der `.env`).
 
 ## Angemeldet testen

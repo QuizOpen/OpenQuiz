@@ -23,3 +23,7 @@ e2e/report/
 
 # Worktrees paralleler Sessions (scripts/feature.sh, Claude Code)
 .claude/worktrees/
+
+# Datenbank-Sicherungen (docker-compose.yml) und Dumps von scripts/postgres-upgrade.sh
+backups/
+postgres-upgrade-*/
