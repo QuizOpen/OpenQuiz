@@ -15,6 +15,12 @@ services:
       - '5432:5432'
     volumes:
       - pgdata:/var/lib/postgresql/data
+    # Damit `docker compose up --wait` (scripts/dev.sh) erst zurückkehrt, wenn Postgres Verbindungen annimmt.
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U openquiz -d openquiz']
+      interval: 2s
+      timeout: 5s
+      retries: 30
 
   mailpit:
     image: axllent/mailpit:latest
