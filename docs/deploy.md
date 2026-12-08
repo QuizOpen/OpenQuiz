@@ -5,6 +5,7 @@
 2. `docker compose up -d` baut das Image und startet Datenbank, App (Port 3000, nur lokal erreichbar) und die tägliche Sicherung.
    Die Migrationen laufen beim Start automatisch.
 3. Davor einen Reverse-Proxy mit HTTPS setzen (z. B. Caddy: `quiz.example.org { reverse_proxy 127.0.0.1:3000 }`).
+   Für den Standardserver siehe unten.
 4. Beim ersten Start mit leerer Datenbank lädt die App alle Fragen aus `data/questions` (Deutsch und Englisch,
    sofort freigegeben). Das läuft im Hintergrund und dauert etwa eine Minute; der Fortschritt steht im Log
    (`docker compose logs -f app`). Wird die App dabei gestoppt, setzt sie beim nächsten Start fort. Bestehende
@@ -17,6 +18,22 @@
    ```bash
    docker compose run --rm --no-deps app sh -c 'cd apps/api && node --import tsx src/cli/make-admin.ts name@example.org'
    ```
+
+## Standardserver
+
+Die öffentliche Instanz des Projekts ist `https://www.openquiz.de`. Die Android-App verbindet sich ohne eigene
+Einstellung dorthin (`DEFAULT_APP_SERVER` in `apps/web/src/lib/api.ts`, siehe [android.md](android.md)).
+
+- In ihrer `.env` steht `PUBLIC_BASE_URL=https://www.openquiz.de`. Daraus entstehen die Links in den Login-E-Mails
+  und der erlaubte Ursprung für Anfragen aus dem Browser.
+- Die Adresse ohne `www` leitet der Reverse-Proxy weiter. Sonst lehnt die API Anfragen von `https://openquiz.de` als
+  fremde Seite ab. Mit Caddy:
+  ```
+  www.openquiz.de { reverse_proxy 127.0.0.1:3000 }
+  openquiz.de { redir https://www.openquiz.de{uri} permanent }
+  ```
+- Ändert sich die Domain, müssen `PUBLIC_BASE_URL`, `DEFAULT_APP_SERVER` und diese Dokumentation zusammen angepasst
+  werden; bereits installierte Apps behalten die alte Adresse, bis sie aktualisiert sind.
 
 ## Updates (Image aus der CI)
 

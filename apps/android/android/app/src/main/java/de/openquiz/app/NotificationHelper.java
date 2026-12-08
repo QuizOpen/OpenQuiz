@@ -1,4 +1,4 @@
-package org.openquiz.app;
+package de.openquiz.app;
 
 import android.app.NotificationChannel;
 import android.app.NotificationManager;

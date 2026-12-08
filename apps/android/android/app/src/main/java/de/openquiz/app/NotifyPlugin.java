@@ -1,4 +1,4 @@
-package org.openquiz.app;
+package de.openquiz.app;
 
 import android.Manifest;
 import android.content.Context;
