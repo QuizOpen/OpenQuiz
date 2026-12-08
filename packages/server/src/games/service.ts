@@ -811,6 +811,8 @@ export interface ReviewedQuestion {
   correctIndex: number;
   myChoice: number | null;
   correct: boolean;
+  /** Wahl des Gegners in derselben (gespeicherten) Reihenfolge wie `answers`; `null`, solange er die Frage nicht gespielt hat. */
+  opponentAnswer: { choice: number | null } | null;
 }
 
 /**
@@ -831,6 +833,7 @@ export async function getRoundReview(deps: GameDeps, gameId: string, accountId: 
     for (const [i, q] of round.questions.entries()) {
       const content = await loadPlayedVersion(tx, q);
       const a = round.answers[slot][i]!;
+      const theirs = round.answers[other(slot)][i];
       result.push({
         questionId: q.id,
         categoryId: round.categoryId!,
@@ -839,6 +842,7 @@ export async function getRoundReview(deps: GameDeps, gameId: string, accountId: 
         correctIndex: q.correctIndex,
         myChoice: a.choice,
         correct: a.correct,
+        opponentAnswer: theirs ? { choice: theirs.choice } : null,
       });
     }
     return result;

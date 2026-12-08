@@ -152,7 +152,14 @@
           <button class="secondary" onclick={findRandom}>{t('common.randomOpponent')}</button>
         {/if}
       </div>
-      {#if searching}<p class="muted">{t('home.searching', { language: languageName(i18n.lang) })}</p>{/if}
+      {#if searching}
+        <div class="search" aria-hidden="true">
+          <span class="me"><Avatar id={session.account.id} avatar={session.account.avatar} size={56} /></span>
+          <span class="vs">VS</span>
+          <span class="unknown">?</span>
+        </div>
+        <p class="muted">{t('home.searching', { language: languageName(i18n.lang) })}</p>
+      {/if}
       {#if error || loadError}<p class="error">{error || loadError}</p>{/if}
     </div>
 
@@ -269,5 +276,14 @@
   .profile-head h2 { margin: 0; }
   .avatar-link { line-height: 0; border-radius: 50%; }
   .small { font-size: 0.85rem; }
+  .search { display: flex; align-items: center; justify-content: center; gap: 1.25rem; padding: 0.5rem 0; }
+  .search .me { line-height: 0; animation: search-bob 2.4s ease-in-out infinite; }
+  .search .vs { font-weight: 900; color: var(--primary); }
+  .unknown { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--border); color: var(--muted); font-size: 1.7rem; font-weight: 900; animation: search-pulse 1.6s ease-in-out infinite; }
+  @keyframes search-bob { 0%, 100% { transform: none; } 50% { transform: translateY(-5px); } }
+  @keyframes search-pulse { 0%, 100% { transform: scale(1); opacity: 0.75; } 50% { transform: scale(1.08); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .search .me, .unknown { animation: none; }
+  }
   .score { font-weight: 800; font-variant-numeric: tabular-nums; }
 </style>
