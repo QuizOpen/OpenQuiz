@@ -1,9 +1,9 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { api, type PlayerStats } from '$lib/api';
-  import { session } from '$lib/session.svelte';
-  import { t } from '$lib/i18n.svelte';
-  import { pct } from '$lib/stats';
+  import { api, type PlayerStats } from '#lib/api.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { t } from '#lib/i18n.svelte.ts';
+  import { pct } from '#lib/stats.ts';
 
   type Opponent = PlayerStats['mostWonAgainst'][number];
 
