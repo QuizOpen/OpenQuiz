@@ -1,11 +1,11 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
   import { onMount } from 'svelte';
-  import { ApiError, api, APP_MODE, DEFAULT_APP_SERVER, serverUrl, setServerUrl, type GameSummary } from '$lib/api';
-  import { session } from '$lib/session.svelte';
-  import NotifyButton from '$lib/NotifyButton.svelte';
-  import RankCard from '$lib/RankCard.svelte';
-  import { i18n, languageName, t } from '$lib/i18n.svelte';
+  import { ApiError, api, APP_MODE, DEFAULT_APP_SERVER, serverUrl, setServerUrl, type GameSummary } from '#lib/api.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import NotifyButton from '#lib/NotifyButton.svelte';
+  import RankCard from '#lib/RankCard.svelte';
+  import { i18n, languageName, t } from '#lib/i18n.svelte.ts';
 
   let games = $state<GameSummary[]>([]);
   let loading = $state(true);

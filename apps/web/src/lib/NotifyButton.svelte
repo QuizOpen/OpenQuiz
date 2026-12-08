@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { api } from '$lib/api';
-  import { t } from '$lib/i18n.svelte';
+  import { api } from '#lib/api.ts';
+  import { t } from '#lib/i18n.svelte.ts';
 
   let supported = $state(false);
   let enabled = $state(false);

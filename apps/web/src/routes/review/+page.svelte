@@ -1,9 +1,9 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { api, type ApiOutput, type QuestionContent } from '$lib/api';
-  import { session } from '$lib/session.svelte';
-  import StatsLine from '$lib/StatsLine.svelte';
-  import { categoryName, reportReason, t } from '$lib/i18n.svelte';
+  import { api, type ApiOutput, type QuestionContent } from '#lib/api.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import StatsLine from '#lib/StatsLine.svelte';
+  import { categoryName, reportReason, t } from '#lib/i18n.svelte.ts';
 
   type Queue = ApiOutput<'GET', '/review/queue'>;
   type Item = Queue['contributions'][number];
