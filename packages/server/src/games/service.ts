@@ -579,12 +579,17 @@ async function move<T>(
   return value;
 }
 
-/** Freigegebene Fragen der Kategorie in der aktuellen Fassung, mit deren Zählern für das Band. */
+/**
+ * Freigegebene Fragen der Kategorie in der aktuellen Fassung, mit deren Zählern für das Band und ob einer
+ * der Spieler sie schon gesehen hat. Gesehene Fragen werden nur für diese Kategorie geprüft: Alle gesehenen
+ * Fragen eines Vielspielers zu laden, wären zehntausende Zeilen pro Kategoriewahl.
+ */
 async function loadPoolForCategory(
   tx: Queryable,
   language: string,
   categoryId: string,
-): Promise<{ pool: PoolQuestion[]; tallies: Map<string, Tally> }> {
+  players: [string | null, string | null],
+): Promise<{ pool: PoolQuestion[]; tallies: Map<string, Tally>; seen: Set<string> }> {
   const { rows } = await tx.query<{
     id: string;
     category_id: string;
@@ -592,17 +597,21 @@ async function loadPoolForCategory(
     version: number;
     answers: number | null;
     correct: number | null;
+    seen: boolean;
   }>(
-    `SELECT q.id, q.category_id, v.correct_index, v.version, t.answers, t.correct
+    `SELECT q.id, q.category_id, v.correct_index, v.version, t.answers, t.correct,
+            EXISTS (SELECT 1 FROM seen_questions s
+                     WHERE s.question_id = q.id AND s.account_id IN ($3::uuid, $4::uuid)) AS seen
        FROM questions q
        JOIN question_versions v ON v.question_id = q.id AND v.version = q.current_version
        LEFT JOIN answer_tallies t ON t.question_id = q.id AND t.version = q.current_version
       WHERE q.status = 'approved' AND q.language = $1 AND q.category_id = $2`,
-    [language, categoryId],
+    [language, categoryId, players[0], players[1]],
   );
   return {
     pool: rows.map((r) => ({ id: r.id, categoryId: r.category_id, correctIndex: r.correct_index, version: r.version })),
     tallies: new Map(rows.map((r) => [r.id, { answers: r.answers ?? 0, correct: r.correct ?? 0 }])),
+    seen: new Set(rows.filter((r) => r.seen).map((r) => r.id)),
   };
 }
 
@@ -622,14 +631,10 @@ export async function chooseCategory(deps: GameDeps, gameId: string, accountId: 
   await move(deps, gameId, accountId, async ({ tx, game, slot, state, now }) => {
     // Zuerst die Regeln, damit ein unberechtigter Zug keine Fragen auswählt.
     checkCategoryChoice(state, slot, categoryId);
-    const { pool, tallies } = await loadPoolForCategory(tx, game.language, categoryId);
+    const players: [string | null, string | null] = [game.player0_id, game.player1_id];
+    const { pool, tallies, seen } = await loadPoolForCategory(tx, game.language, categoryId, players);
     const balancing = await loadBalancing(tx);
     const used = new Set(state.rounds.flatMap((r) => r.questions.map((q) => q.id)));
-    const seenRes = await tx.query<{ question_id: string }>(
-      `SELECT question_id FROM seen_questions WHERE account_id IN ($1, $2)`,
-      [game.player0_id, game.player1_id],
-    );
-    const seen = new Set(seenRes.rows.map((r) => r.question_id));
     let picked: PoolQuestion[];
     try {
       picked = pickQuestions(pool, categoryId, used, seen, rngOf(deps), GAME_CONFIG.questionsPerRound, {
@@ -640,15 +645,12 @@ export async function chooseCategory(deps: GameDeps, gameId: string, accountId: 
       throw new GameError('not_enough_questions', 'In dieser Kategorie sind nicht genug Fragen vorhanden');
     }
     const next = coreChooseCategory(state, slot, categoryId, picked, now.getTime());
-    for (const player of [game.player0_id, game.player1_id]) {
-      if (!player) continue;
-      for (const q of picked) {
-        await tx.query(
-          'INSERT INTO seen_questions (account_id, question_id, seen_at) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING',
-          [player, q.id, now],
-        );
-      }
-    }
+    await tx.query(
+      `INSERT INTO seen_questions (account_id, question_id, seen_at)
+       SELECT p, q, $3 FROM unnest($1::uuid[]) AS p, unnest($2::uuid[]) AS q
+       ON CONFLICT DO NOTHING`,
+      [players.filter((p) => p !== null), picked.map((q) => q.id), now],
+    );
     return { state: next, value: undefined };
   });
   return getGame(deps, gameId, accountId);

@@ -4,8 +4,15 @@ import type { Db, Queryable } from './types';
 // Zeitstempel als Date, bigint als Zahl; so verhalten sich pg und PGlite gleich.
 pg.types.setTypeParser(20, (v) => Number(v));
 
-export function createPgDb(connectionString: string): Db {
-  const pool = new pg.Pool({ connectionString });
+/**
+ * Gleichzeitige Verbindungen zur Datenbank. Jede Anfrage hält während ihrer Abfragen oder ihrer Transaktion
+ * eine; mit dem Standard von `pg` (10) stauen sich Anfragen schon bei mäßiger Last. Postgres erlaubt
+ * standardmäßig 100 Verbindungen, das lässt Platz für Sicherung, psql und eine zweite Instanz.
+ */
+export const DEFAULT_POOL_SIZE = 20;
+
+export function createPgDb(connectionString: string, opts: { maxConnections?: number } = {}): Db {
+  const pool = new pg.Pool({ connectionString, max: opts.maxConnections ?? DEFAULT_POOL_SIZE });
   const wrap = (client: pg.Pool | pg.PoolClient): Queryable => ({
     async query(sql, params) {
       const res = await client.query(sql, params as unknown[]);

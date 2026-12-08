@@ -527,6 +527,28 @@ describe('Spielzüge', () => {
     expect(seen.rows[0]!.n).toBe(18);
   });
 
+  it('nimmt ungesehene Fragen, auch wenn der Gegner die anderen gesehen hat und in anderen Kategorien viel gesehen ist', async () => {
+    const { gameId, a, b } = await startedGame();
+    const category = (await readState(gameId)).rounds[0]!.categoryChoices[0]!;
+    // Der Gegner kennt alle Fragen der Kategorie bis auf drei, Alice alle Fragen der anderen Kategorien.
+    const { rows } = await deps.db.query<{ id: string; category_id: string }>('SELECT id, category_id FROM questions ORDER BY id');
+    const inCategory = rows.filter((r) => r.category_id === category).map((r) => r.id);
+    const unseen = inCategory.slice(0, 3);
+    for (const r of rows) {
+      const viewer = r.category_id === category ? (unseen.includes(r.id) ? null : b) : a;
+      if (viewer) await deps.db.query('INSERT INTO seen_questions (account_id, question_id, seen_at) VALUES ($1, $2, $3)', [viewer, r.id, env.clock.now]);
+    }
+
+    await chooseCategory(deps, gameId, a, category);
+    const picked = (await readState(gameId)).rounds[0]!.questions.map((q) => q.id);
+    expect(picked.sort()).toEqual([...unseen].sort());
+    const seenByBoth = await deps.db.query(
+      'SELECT count(DISTINCT account_id)::int AS n FROM seen_questions WHERE question_id = ANY($1::uuid[])',
+      [picked],
+    );
+    expect(seenByBoth.rows[0]!.n).toBe(2);
+  });
+
   it('stellt und wertet eine Frage in der Fassung vom Rundenbeginn, auch nach einer Korrektur', async () => {
     const { gameId, a } = await startedGame();
     await chooseCategory(deps, gameId, a, (await readState(gameId)).rounds[0]!.categoryChoices[0]!);
