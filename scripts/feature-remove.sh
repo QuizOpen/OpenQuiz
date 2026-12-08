@@ -36,7 +36,7 @@ while read -r key value; do
 done < <(git worktree list --porcelain)
 
 if [ -z "$dir" ]; then
-  echo "Keinen Worktree zu „$target“ gefunden. Vorhandene: git worktree list" >&2
+  echo "Keinen Worktree zu $target gefunden. Vorhandene: git worktree list" >&2
   exit 1
 fi
 if [ "$dir" = "$main" ]; then
