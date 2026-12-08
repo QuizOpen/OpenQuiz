@@ -32,7 +32,7 @@ for n, line in enumerate(open(os.path.join(DATA, 'opentriviaqa-de.txt'), encodin
     if not 10 <= len(text) <= 300 or text[-1] not in '?.:…': errors.append(f'Zeile {n}: Fragetext')
     if len(wrong) != 3 or len(set(answers)) != 4 or not all(1 <= len(a) <= 100 for a in answers):
         errors.append(f'Zeile {n}: Antworten')
-    qs.append({'category': cat, 'text': text, 'correct': correct, 'wrong': wrong, 'difficulty': D.get(diff)})
+    qs.append({'category': cat, 'text': text, 'correct': correct, 'wrong': wrong})
 if errors:
     sys.exit('\n'.join(errors))
 print(len(qs), 'Fragen')

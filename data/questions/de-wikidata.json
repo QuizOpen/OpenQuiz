@@ -12,7 +12,6 @@
     "Chartum",
     "Monrovia"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3825)"
   },
   {
@@ -24,7 +23,6 @@
     "Libreville",
     "Nairobi"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3726)"
   },
   {
@@ -36,7 +34,6 @@
     "Banjul",
     "Moroni"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3733)"
   },
   {
@@ -48,7 +45,6 @@
     "Lusaka",
     "Mogadischu"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3739)"
   },
   {
@@ -60,7 +56,6 @@
     "Victoria",
     "Libreville"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q3768)"
   },
   {
@@ -72,7 +67,6 @@
     "Luanda",
     "Chartum"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3808)"
   },
   {
@@ -84,7 +78,6 @@
     "Ouagadougou",
     "Monrovia"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3751)"
   },
   {
@@ -96,7 +89,6 @@
     "Juba",
     "Freetown"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q3909)"
   },
   {
@@ -108,7 +100,6 @@
     "Praia",
     "Dschibuti"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3748)"
   },
   {
@@ -120,7 +111,6 @@
     "Libreville",
     "São Tomé"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3579)"
   },
   {
@@ -132,7 +122,6 @@
     "Freetown",
     "Dakar"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3915)"
   },
   {
@@ -144,7 +133,6 @@
     "Port Louis",
     "Kampala"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3876)"
   },
   {
@@ -156,7 +144,6 @@
     "Lilongwe",
     "Dakar"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3688)"
   },
   {
@@ -168,7 +155,6 @@
     "Harare",
     "Addis Abeba"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q3929)"
   },
   {
@@ -180,7 +166,6 @@
     "Moroni",
     "Kairo"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3551)"
   },
   {
@@ -192,7 +177,6 @@
     "Dodoma",
     "Victoria"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3889)"
   },
   {
@@ -204,7 +188,6 @@
     "Yamoussoukro",
     "Conakry"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3935)"
   },
   {
@@ -216,7 +199,6 @@
     "Maputo",
     "Bamako"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3674)"
   },
   {
@@ -228,7 +210,6 @@
     "Moroni",
     "Conakry"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3894)"
   },
   {
@@ -240,7 +221,6 @@
     "Harare",
     "Rabat"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3859)"
   },
   {
@@ -252,7 +232,6 @@
     "Bangui",
     "Libreville"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3718)"
   },
   {
@@ -264,7 +243,6 @@
     "Gitega",
     "Dschibuti"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q3940)"
   },
   {
@@ -276,7 +254,6 @@
     "Bangui",
     "Kigali"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3780)"
   },
   {
@@ -288,7 +265,6 @@
     "Dschibuti",
     "Libreville"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q2449)"
   },
   {
@@ -300,7 +276,6 @@
     "Conakry",
     "Kinshasa"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1963)"
   },
   {
@@ -312,7 +287,6 @@
     "Praia",
     "Algier"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3870)"
   },
   {
@@ -324,7 +298,6 @@
     "Maseru",
     "Lilongwe"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q3624)"
   },
   {
@@ -336,7 +309,6 @@
     "Praia",
     "Maseru"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3761)"
   },
   {
@@ -348,7 +320,6 @@
     "Luxemburg",
     "Bukarest"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q25270)"
   },
   {
@@ -360,7 +331,6 @@
     "Pristina",
     "Reykjavík"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q90)"
   },
   {
@@ -372,7 +342,6 @@
     "Ankara",
     "Nikosia"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q84)"
   },
   {
@@ -384,7 +353,6 @@
     "Naypyidaw",
     "Kathmandu"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q956)"
   },
   {
@@ -396,7 +364,6 @@
     "Vaduz",
     "Skopje"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q649)"
   },
   {
@@ -408,7 +375,6 @@
     "Washington, D.C.",
     "Basseterre"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1930)"
   },
   {
@@ -420,7 +386,6 @@
     "Abu Dhabi",
     "Jerewan"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q1490)"
   },
   {
@@ -432,7 +397,6 @@
     "Reykjavík",
     "Tiflis"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q64)"
   },
   {
@@ -444,7 +408,6 @@
     "Podgorica",
     "Budapest"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q2280)"
   },
   {
@@ -456,7 +419,6 @@
     "London",
     "Vaduz"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q1764)"
   },
   {
@@ -468,7 +430,6 @@
     "Andorra la Vella",
     "Sofia"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1770)"
   },
   {
@@ -480,7 +441,6 @@
     "London",
     "Belgrad"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1773)"
   },
   {
@@ -492,7 +452,6 @@
     "Skopje",
     "Paris"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q1899)"
   },
   {
@@ -504,7 +463,6 @@
     "Ljubljana",
     "Vatikanstadt"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q1085)"
   },
   {
@@ -516,7 +474,6 @@
     "Tallinn",
     "Ljubljana"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1780)"
   },
   {
@@ -528,7 +485,6 @@
     "Belgrad",
     "Stockholm"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q437)"
   },
   {
@@ -540,7 +496,6 @@
     "Reykjavík",
     "Ankara"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q21197)"
   },
   {
@@ -552,7 +507,6 @@
     "Sarajevo",
     "Luxemburg"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q19660)"
   },
   {
@@ -564,7 +518,6 @@
     "Athen",
     "Bratislava"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q472)"
   },
   {
@@ -576,7 +529,6 @@
     "Kiew",
     "Madrid"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q384)"
   },
   {
@@ -588,7 +540,6 @@
     "Kischinau",
     "Zagreb"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q19689)"
   },
   {
@@ -600,7 +551,6 @@
     "Bern",
     "Andorra la Vella"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q1435)"
   },
   {
@@ -612,7 +562,6 @@
     "Ankara",
     "Valletta"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q11194)"
   },
   {
@@ -624,7 +573,6 @@
     "Neu-Delhi",
     "Malé"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q9248)"
   },
   {
@@ -636,7 +584,6 @@
     "Helsinki",
     "Paris"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3856)"
   },
   {
@@ -648,7 +595,6 @@
     "London",
     "Kischinau"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q994)"
   },
   {
@@ -660,7 +606,6 @@
     "Budapest",
     "Riga"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1520)"
   },
   {
@@ -672,7 +617,6 @@
     "Brüssel",
     "Ljubljana"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q23800)"
   },
   {
@@ -684,7 +628,6 @@
     "Monaco",
     "Reykjavík"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q23564)"
   },
   {
@@ -696,7 +639,6 @@
     "Ottawa",
     "Bridgetown"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1563)"
   },
   {
@@ -708,7 +650,6 @@
     "Kingstown",
     "Roseau"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q3043)"
   },
   {
@@ -720,7 +661,6 @@
     "San José",
     "Washington, D.C."
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q36168)"
   },
   {
@@ -732,7 +672,6 @@
     "Moroni",
     "Lomé"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q3561)"
   },
   {
@@ -744,7 +683,6 @@
     "Pjöngjang",
     "Peking"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q269)"
   },
   {
@@ -756,7 +694,6 @@
     "Nikosia",
     "Monaco"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q1761)"
   },
   {
@@ -768,7 +705,6 @@
     "Wien",
     "Tiflis"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q1781)"
   },
   {
@@ -780,7 +716,6 @@
     "Kischinau",
     "Valletta"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q2807)"
   },
   {
@@ -792,7 +727,6 @@
     "Pristina",
     "Valletta"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q727)"
   },
   {
@@ -804,7 +738,6 @@
     "Castries",
     "Managua"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q61)"
   },
   {
@@ -816,7 +749,6 @@
     "Moskau",
     "Dublin"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q239)"
   },
   {
@@ -828,7 +760,6 @@
     "Kiew",
     "Vaduz"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q1757)"
   },
   {
@@ -840,7 +771,6 @@
     "Helsinki",
     "Madrid"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q1754)"
   },
   {
@@ -852,7 +782,6 @@
     "Vatikanstadt",
     "Wien"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1844)"
   },
   {
@@ -864,7 +793,6 @@
     "Berlin",
     "Skopje"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q270)"
   },
   {
@@ -876,7 +804,6 @@
     "Bratislava",
     "Belgrad"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q216)"
   },
   {
@@ -888,7 +815,6 @@
     "Valletta",
     "Prag"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q220)"
   },
   {
@@ -900,7 +826,6 @@
     "Astana",
     "Riad"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3882)"
   },
   {
@@ -912,7 +837,6 @@
     "Ulan-Bator",
     "Naypyidaw"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1953)"
   },
   {
@@ -924,7 +848,6 @@
     "Skopje",
     "Pristina"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q1741)"
   },
   {
@@ -936,7 +859,6 @@
     "Kischinau",
     "Berlin"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q3711)"
   },
   {
@@ -948,7 +870,6 @@
     "Podgorica",
     "Kiew"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q1524)"
   },
   {
@@ -960,7 +881,6 @@
     "Bogotá",
     "Lima"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q1486)"
   },
   {
@@ -972,7 +892,6 @@
     "Montevideo",
     "Bogotá"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q2868)"
   },
   {
@@ -984,7 +903,6 @@
     "Bagdad",
     "Vientiane"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q18808)"
   },
   {
@@ -996,7 +914,6 @@
     "Doha",
     "Naypyidaw"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1850)"
   },
   {
@@ -1008,7 +925,6 @@
     "Warschau",
     "Athen"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q3640)"
   },
   {
@@ -1020,7 +936,6 @@
     "Brüssel",
     "Amsterdam"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q597)"
   },
   {
@@ -1032,7 +947,6 @@
     "Pjöngjang",
     "Duschanbe"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q9310)"
   },
   {
@@ -1044,7 +958,6 @@
     "Antananarivo",
     "Asmara"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3659)"
   },
   {
@@ -1056,7 +969,6 @@
     "Palikir",
     "Nukuʻalofa"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q23661)"
   },
   {
@@ -1068,7 +980,6 @@
     "Astana",
     "Amman"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q987)"
   },
   {
@@ -1080,7 +991,6 @@
     "Canberra",
     "Yaren"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q38834)"
   },
   {
@@ -1092,7 +1002,6 @@
     "Majuro",
     "Honiara"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q36260)"
   },
   {
@@ -1104,7 +1013,6 @@
     "Funafuti",
     "Wellington"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q36526)"
   },
   {
@@ -1116,7 +1024,6 @@
     "Manila",
     "Maskat"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q23430)"
   },
   {
@@ -1128,7 +1035,6 @@
     "Honiara",
     "Port Vila"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q38807)"
   },
   {
@@ -1140,7 +1046,6 @@
     "Brasília",
     "Paramaribo"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1533)"
   },
   {
@@ -1152,7 +1057,6 @@
     "Santiago de Chile",
     "Georgetown"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q3001)"
   },
   {
@@ -1164,7 +1068,6 @@
     "Brasília",
     "Montevideo"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q2933)"
   },
   {
@@ -1176,7 +1079,6 @@
     "Buenos Aires",
     "Bogotá"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q10717)"
   },
   {
@@ -1188,7 +1090,6 @@
     "Santiago de Chile",
     "Paramaribo"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q2900)"
   },
   {
@@ -1200,7 +1101,6 @@
     "Santiago de Chile",
     "Lima"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q2841)"
   },
   {
@@ -1212,7 +1112,6 @@
     "Managua",
     "San José"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q39178)"
   },
   {
@@ -1224,7 +1123,6 @@
     "Minsk",
     "London"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q1748)"
   },
   {
@@ -1236,7 +1134,6 @@
     "Castries",
     "Guatemala-Stadt"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q34692)"
   },
   {
@@ -1248,7 +1145,6 @@
     "Bogotá",
     "Brasília"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1335)"
   },
   {
@@ -1260,7 +1156,6 @@
     "Havanna",
     "Tegucigalpa"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q2467)"
   },
   {
@@ -1272,7 +1167,6 @@
     "Basseterre",
     "St. George’s"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3238)"
   },
   {
@@ -1284,7 +1178,6 @@
     "Asmara",
     "Rabat"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q85)"
   },
   {
@@ -1296,7 +1189,6 @@
     "Santo Domingo",
     "Managua"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q34261)"
   },
   {
@@ -1308,7 +1200,6 @@
     "San José",
     "Mexiko-Stadt"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q3110)"
   },
   {
@@ -1320,7 +1211,6 @@
     "Abu Dhabi",
     "Manila"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q3616)"
   },
   {
@@ -1332,7 +1222,6 @@
     "Riad",
     "Teheran"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q1530)"
   },
   {
@@ -1344,7 +1233,6 @@
     "San Salvador",
     "Panama-Stadt"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3070)"
   },
   {
@@ -1356,7 +1244,6 @@
     "Astana",
     "Naypyidaw"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3805)"
   },
   {
@@ -1368,7 +1255,6 @@
     "Bridgetown",
     "Roseau"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q131546626)"
   },
   {
@@ -1380,7 +1266,6 @@
     "Kuala Lumpur",
     "Peking"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q9361)"
   },
   {
@@ -1392,7 +1277,6 @@
     "Phnom Penh",
     "Islamabad"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q9326)"
   },
   {
@@ -1404,7 +1288,6 @@
     "Doha",
     "Peking"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3820)"
   },
   {
@@ -1416,7 +1299,6 @@
     "Amman",
     "Dhaka"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q9347)"
   },
   {
@@ -1428,7 +1310,6 @@
     "Pjöngjang",
     "Singapur"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q1865)"
   },
   {
@@ -1440,7 +1321,6 @@
     "Islamabad",
     "Vientiane"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q37400)"
   },
   {
@@ -1452,7 +1332,6 @@
     "Taschkent",
     "Riad"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3037)"
   },
   {
@@ -1464,7 +1343,6 @@
     "Taschkent",
     "Jerusalem"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3826)"
   },
   {
@@ -1476,7 +1354,6 @@
     "Pjöngjang",
     "Kabul"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1362)"
   },
   {
@@ -1488,7 +1365,6 @@
     "Baku",
     "Duschanbe"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3861)"
   },
   {
@@ -1500,7 +1376,6 @@
     "Bischkek",
     "Jakarta"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q3692)"
   },
   {
@@ -1512,7 +1387,6 @@
     "Dhaka",
     "Neu-Delhi"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3766)"
   },
   {
@@ -1524,7 +1398,6 @@
     "Jakarta",
     "Moskau"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q9365)"
   },
   {
@@ -1536,7 +1409,6 @@
     "Bangkok",
     "Doha"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1867)"
   },
   {
@@ -1548,7 +1420,6 @@
     "Ulan-Bator",
     "Kuweit-Stadt"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q1861)"
   },
   {
@@ -1560,7 +1431,6 @@
     "Singapur",
     "Baku"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q23438)"
   },
   {
@@ -1572,7 +1442,6 @@
     "Taschkent",
     "Thimphu"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1519)"
   },
   {
@@ -1584,7 +1453,6 @@
     "Aschgabat",
     "Dili"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q1858)"
   },
   {
@@ -1596,7 +1464,6 @@
     "Taipeh",
     "Thimphu"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q8684)"
   },
   {
@@ -1608,7 +1475,6 @@
     "Jerusalem",
     "Hanoi"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q5838)"
   },
   {
@@ -1620,7 +1486,6 @@
     "Teheran",
     "Abu Dhabi"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1354)"
   },
   {
@@ -1632,7 +1497,6 @@
     "Monrovia",
     "Lilongwe"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3703)"
   },
   {
@@ -1644,7 +1508,6 @@
     "Chartum",
     "Addis Abeba"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3897)"
   },
   {
@@ -1656,7 +1519,6 @@
     "Tokio",
     "Manama"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q9270)"
   },
   {
@@ -1668,7 +1530,6 @@
     "Manila",
     "Malé"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q9279)"
   },
   {
@@ -1680,7 +1541,6 @@
     "Bangui",
     "Ouagadougou"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q3866)"
   },
   {
@@ -1692,7 +1552,6 @@
     "Damaskus",
     "Aschgabat"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1461)"
   },
   {
@@ -1704,7 +1563,6 @@
     "Luanda",
     "Dakar"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3832)"
   },
   {
@@ -1716,7 +1574,6 @@
     "Harare",
     "Lusaka"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3792)"
   },
   {
@@ -1728,7 +1585,6 @@
     "Dodoma",
     "Nairobi"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3881)"
   },
   {
@@ -1740,7 +1596,6 @@
     "Moroni",
     "Gaborone"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3921)"
   },
   {
@@ -1752,7 +1607,6 @@
     "Dakar",
     "Dodoma"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q1947)"
   },
   {
@@ -1764,7 +1618,6 @@
     "Brazzaville",
     "Bangui"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q3799)"
   },
   {
@@ -1776,7 +1629,6 @@
     "Kigali",
     "Moroni"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3919)"
   },
   {
@@ -1788,7 +1640,6 @@
     "Antananarivo",
     "Moroni"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3777)"
   },
   {
@@ -1800,7 +1651,6 @@
     "Monrovia",
     "Praia"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q167551)"
   },
   {
@@ -1812,7 +1662,6 @@
     "Dschibuti",
     "Dakar"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3844)"
   },
   {
@@ -1824,7 +1673,6 @@
     "Lusaka",
     "Harare"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3838)"
   },
   {
@@ -1836,7 +1684,6 @@
     "Yamoussoukro",
     "Yaoundé"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3642)"
   },
   {
@@ -1848,7 +1695,6 @@
     "CFA-Franc BCEAO",
     "Malawi-Kwacha"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q203567)"
   },
   {
@@ -1860,7 +1706,6 @@
     "Georgischer Lari",
     "Schweizer Franken"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q25224)"
   },
   {
@@ -1872,7 +1717,6 @@
     "Bahrain-Dinar",
     "Nepalesische Rupie"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q39099)"
   },
   {
@@ -1884,7 +1728,6 @@
     "Iranischer Rial",
     "Tenge"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q8146)"
   },
   {
@@ -1896,7 +1739,6 @@
     "CFP-Franc",
     "Schweizer Franken"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q81893)"
   },
   {
@@ -1908,7 +1750,6 @@
     "Türkische Lira",
     "Rumänischer Leu"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q177875)"
   },
   {
@@ -1920,7 +1761,6 @@
     "Schweizer Franken",
     "Mazedonischer Denar"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q179620)"
   },
   {
@@ -1932,7 +1772,6 @@
     "Złoty",
     "CFP-Franc"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q47190)"
   },
   {
@@ -1944,7 +1783,6 @@
     "Euro",
     "Moldauischer Leu"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q25344)"
   },
   {
@@ -1956,7 +1794,6 @@
     "Euro",
     "Moldauischer Leu"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q123213)"
   },
   {
@@ -1968,7 +1805,6 @@
     "Boliviano",
     "Brasilianischer Real"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q4917)"
   },
   {
@@ -1980,7 +1816,6 @@
     "Kubanischer Peso",
     "Córdoba Oro"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q4917)"
   },
   {
@@ -1992,7 +1827,6 @@
     "Philippinischer Peso",
     "Vietnamesischer Đồng"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q131309)"
   },
   {
@@ -2004,7 +1838,6 @@
     "Russischer Rubel",
     "Bahrain-Dinar"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q177882)"
   },
   {
@@ -2016,7 +1849,6 @@
     "São-toméischer Dobra",
     "Lilangeni"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q4734)"
   },
   {
@@ -2028,7 +1860,6 @@
     "Holmium",
     "Helium"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q556)"
   },
   {
@@ -2040,7 +1871,6 @@
     "Hafnium",
     "Wasserstoff"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q560)"
   },
   {
@@ -2052,7 +1882,6 @@
     "Blei",
     "Lutetium"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q568)"
   },
   {
@@ -2064,7 +1893,6 @@
     "Bismut",
     "Bor"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q569)"
   },
   {
@@ -2076,7 +1904,6 @@
     "Blei",
     "Brom"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q618)"
   },
   {
@@ -2088,7 +1915,6 @@
     "Chrom",
     "Kupfer"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q623)"
   },
   {
@@ -2100,7 +1926,6 @@
     "Neon",
     "Neodym"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q627)"
   },
   {
@@ -2112,7 +1937,6 @@
     "Molybdän",
     "Cadmium"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q629)"
   },
   {
@@ -2124,7 +1948,6 @@
     "Aluminium",
     "Antimon"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q650)"
   },
   {
@@ -2136,7 +1959,6 @@
     "Natrium",
     "Nickel"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q654)"
   },
   {
@@ -2148,7 +1970,6 @@
     "Neon",
     "Stickstoff"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q658)"
   },
   {
@@ -2160,7 +1981,6 @@
     "Mangan",
     "Quecksilber"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q660)"
   },
   {
@@ -2172,7 +1992,6 @@
     "Argon",
     "Antimon"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q663)"
   },
   {
@@ -2184,7 +2003,6 @@
     "Silber",
     "Schwefel"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q670)"
   },
   {
@@ -2196,7 +2014,6 @@
     "Protactinium",
     "Platin"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q674)"
   },
   {
@@ -2208,7 +2025,6 @@
     "Scandium",
     "Sauerstoff"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q682)"
   },
   {
@@ -2220,7 +2036,6 @@
     "Chrom",
     "Kupfer"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q688)"
   },
   {
@@ -2232,7 +2047,6 @@
     "Actinium",
     "Antimon"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q696)"
   },
   {
@@ -2244,7 +2058,6 @@
     "Kohlenstoff",
     "Kobalt"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q706)"
   },
   {
@@ -2256,7 +2069,6 @@
     "Samarium",
     "Silizium"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q713)"
   },
   {
@@ -2268,7 +2080,6 @@
     "Terbium",
     "Tantal"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q716)"
   },
   {
@@ -2280,7 +2091,6 @@
     "Chlor",
     "Kohlenstoff"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q722)"
   },
   {
@@ -2292,7 +2102,6 @@
     "Calcium",
     "Kobalt"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q725)"
   },
   {
@@ -2304,7 +2113,6 @@
     "Magnesium",
     "Molybdän"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q731)"
   },
   {
@@ -2316,7 +2124,6 @@
     "Francium",
     "Caesium"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q677)"
   },
   {
@@ -2328,7 +2135,6 @@
     "Calcium",
     "Chrom"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q740)"
   },
   {
@@ -2340,7 +2146,6 @@
     "Stickstoff",
     "Neodym"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q744)"
   },
   {
@@ -2352,7 +2157,6 @@
     "Cer",
     "Chrom"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q753)"
   },
   {
@@ -2364,7 +2168,6 @@
     "Zinn",
     "Krypton"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q758)"
   },
   {
@@ -2376,7 +2179,6 @@
     "Antimon",
     "Argon"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1090)"
   },
   {
@@ -2388,7 +2190,6 @@
     "Selen",
     "Strontium"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1096)"
   },
   {
@@ -2400,7 +2201,6 @@
     "Indium",
     "Iridium"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1103)"
   },
   {
@@ -2412,7 +2212,6 @@
     "Indium",
     "Phosphor"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q743)"
   },
   {
@@ -2424,7 +2223,6 @@
     "Promethium",
     "Phosphor"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q880)"
   },
   {
@@ -2436,7 +2234,6 @@
     "Hafnium",
     "Helium"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q925)"
   },
   {
@@ -2448,7 +2245,6 @@
     "Promethium",
     "Praseodym"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q708)"
   },
   {
@@ -2460,7 +2256,6 @@
     "Rhodium",
     "Rhenium"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1133)"
   },
   {
@@ -2472,7 +2267,6 @@
     "Rhodium",
     "Rubidium"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1128)"
   },
   {
@@ -2484,7 +2278,6 @@
     "Chrom",
     "Magnesium"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1098)"
   },
   {
@@ -2496,7 +2289,6 @@
     "Emily Brontë",
     "James Fenimore Cooper"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q5682)"
   },
   {
@@ -2508,7 +2300,6 @@
     "Alexandre Dumas der Jüngere",
     "Michail Bulgakow"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q38082)"
   },
   {
@@ -2520,7 +2311,6 @@
     "Fjodor Dostojewski",
     "Fernando de Rojas"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q3335)"
   },
   {
@@ -2532,7 +2322,6 @@
     "Henryk Sienkiewicz",
     "Marcel Proust"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q892)"
   },
   {
@@ -2544,7 +2333,6 @@
     "Gaston Leroux",
     "L. Frank Baum"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q7243)"
   },
   {
@@ -2556,7 +2344,6 @@
     "Suzanne Collins",
     "Mary Shelley"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q991)"
   },
   {
@@ -2568,7 +2355,6 @@
     "John Green",
     "Victor Hugo"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q34660)"
   },
   {
@@ -2580,7 +2366,6 @@
     "Jack Kerouac",
     "Rick Riordan"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q5878)"
   },
   {
@@ -2592,7 +2377,6 @@
     "Harriet Beecher Stowe",
     "Walter Scott"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q36322)"
   },
   {
@@ -2604,7 +2388,6 @@
     "Rick Riordan",
     "Marcel Proust"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q40946)"
   },
   {
@@ -2616,7 +2399,6 @@
     "F. Scott Fitzgerald",
     "Emily Brontë"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q535)"
   },
   {
@@ -2628,7 +2410,6 @@
     "Wu Cheng’en",
     "Honoré de Balzac"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q12881)"
   },
   {
@@ -2640,7 +2421,6 @@
     "Stephen King",
     "Aldous Huxley"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q4985)"
   },
   {
@@ -2652,7 +2432,6 @@
     "Suzanne Collins",
     "Walter Scott"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q38337)"
   },
   {
@@ -2664,7 +2443,6 @@
     "Thomas Mann",
     "Lewis Carroll"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q47152)"
   },
   {
@@ -2676,7 +2454,6 @@
     "Stephenie Meyer",
     "L. Frank Baum"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q34670)"
   },
   {
@@ -2688,7 +2465,6 @@
     "Lewis Carroll",
     "Maxim Gorki"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q79904)"
   },
   {
@@ -2700,7 +2476,6 @@
     "Virginia Woolf",
     "Honoré de Balzac"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q41166)"
   },
   {
@@ -2712,7 +2487,6 @@
     "William Makepeace Thackeray",
     "John Green"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1512)"
   },
   {
@@ -2724,7 +2498,6 @@
     "D. H. Lawrence",
     "Jostein Gaarder"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q7345)"
   },
   {
@@ -2736,7 +2509,6 @@
     "Dan Brown",
     "J. K. Rowling"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q93354)"
   },
   {
@@ -2748,7 +2520,6 @@
     "Albert Camus",
     "Margaret Mitchell"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q6882)"
   },
   {
@@ -2760,7 +2531,6 @@
     "Paulo Coelho",
     "James Fenimore Cooper"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q5686)"
   },
   {
@@ -2772,7 +2542,6 @@
     "J. R. R. Tolkien",
     "Alexander Puschkin"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q30875)"
   },
   {
@@ -2784,7 +2553,6 @@
     "Émile Zola",
     "George R. R. Martin"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q80137)"
   },
   {
@@ -2796,7 +2564,6 @@
     "F. Scott Fitzgerald",
     "Patrick Süskind"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q33977)"
   },
   {
@@ -2808,7 +2575,6 @@
     "Boris Pasternak",
     "Stanisław Lem"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q835)"
   },
   {
@@ -2820,7 +2586,6 @@
     "Stephenie Meyer",
     "Gustave Flaubert"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q36591)"
   },
   {
@@ -2832,7 +2597,6 @@
     "Patrick Süskind",
     "Ayn Rand"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q7934)"
   },
   {
@@ -2844,7 +2608,6 @@
     "Dan Brown",
     "Lewis Carroll"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q7245)"
   },
   {
@@ -2856,7 +2619,6 @@
     "Paulo Coelho",
     "D. H. Lawrence"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q36184)"
   },
   {
@@ -2868,7 +2630,6 @@
     "George Orwell",
     "Bram Stoker"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q81447)"
   },
   {
@@ -2880,7 +2641,6 @@
     "Alexander Puschkin",
     "Michail Bulgakow"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q43444)"
   },
   {
@@ -2892,7 +2652,6 @@
     "Marcel Proust",
     "Nikolai Gogol"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q905)"
   },
   {
@@ -2904,7 +2663,6 @@
     "Stephenie Meyer",
     "C. S. Lewis"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q102513)"
   },
   {
@@ -2916,7 +2674,6 @@
     "Rick Riordan",
     "Dan Brown"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q7200)"
   },
   {
@@ -2928,7 +2685,6 @@
     "Umberto Eco",
     "William Makepeace Thackeray"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q127332)"
   },
   {
@@ -2940,7 +2696,6 @@
     "Rick Riordan",
     "Michael Ende"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q182658)"
   },
   {
@@ -2952,7 +2707,6 @@
     "Herman Melville",
     "Alexandre Dumas der Jüngere"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q207544)"
   },
   {
@@ -2964,7 +2718,6 @@
     "Khaled Hosseini",
     "Louisa May Alcott"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q40640)"
   },
   {
@@ -2976,7 +2729,6 @@
     "George R. R. Martin",
     "Wu Cheng’en"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q47293)"
   },
   {
@@ -2988,7 +2740,6 @@
     "Fjodor Dostojewski",
     "Yann Martel"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q12807)"
   },
   {
@@ -3000,7 +2751,6 @@
     "Nikolai Gogol",
     "Mario Puzo"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q23434)"
   },
   {
@@ -3012,7 +2762,6 @@
     "Iwan Sergejewitsch Turgenew",
     "William Golding"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q42511)"
   },
   {
@@ -3024,7 +2773,6 @@
     "Maxim Gorki",
     "Apuleius"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q39212)"
   },
   {
@@ -3036,7 +2784,6 @@
     "D. H. Lawrence",
     "Stephenie Meyer"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q173540)"
   },
   {
@@ -3048,7 +2795,6 @@
     "James Joyce",
     "Alexander Puschkin"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q181677)"
   },
   {
@@ -3060,7 +2806,6 @@
     "Jack London",
     "Frank Herbert"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q44183)"
   },
   {
@@ -3072,7 +2817,6 @@
     "J. K. Rowling",
     "Rick Riordan"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q43718)"
   },
   {
@@ -3084,7 +2828,6 @@
     "Gabriel García Márquez",
     "Mary Shelley"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q160219)"
   },
   {
@@ -3096,7 +2839,6 @@
     "Iwan Sergejewitsch Turgenew",
     "William Faulkner"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q9711)"
   },
   {
@@ -3108,7 +2850,6 @@
     "Henryk Sienkiewicz",
     "Kurt Vonnegut"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q193116)"
   },
   {
@@ -3120,7 +2861,6 @@
     "Ray Bradbury",
     "Patrick Süskind"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q25973)"
   },
   {
@@ -3132,7 +2872,6 @@
     "Luo Guanzhong",
     "Oscar Wilde"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q7199)"
   },
   {
@@ -3144,7 +2883,6 @@
     "Louis-Ferdinand Céline",
     "Daniel Defoe"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q9204)"
   },
   {
@@ -3156,7 +2894,6 @@
     "Stephen King",
     "Mary Shelley"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q41223)"
   },
   {
@@ -3168,7 +2905,6 @@
     "Oscar Wilde",
     "H. G. Wells"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q93166)"
   },
   {
@@ -3180,7 +2916,6 @@
     "Selma Lagerlöf",
     "Stephenie Meyer"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q228624)"
   },
   {
@@ -3192,7 +2927,6 @@
     "Stephenie Meyer",
     "Louis-Ferdinand Céline"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q2754)"
   },
   {
@@ -3204,7 +2938,6 @@
     "Harper Lee",
     "Christopher Paolini"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q45765)"
   },
   {
@@ -3216,7 +2949,6 @@
     "Cao Xueqin",
     "Paulo Coelho"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q185548)"
   },
   {
@@ -3228,7 +2960,6 @@
     "Michail Alexandrowitsch Scholochow",
     "Ray Bradbury"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q6530)"
   },
   {
@@ -3240,7 +2971,6 @@
     "Patrick Süskind",
     "Aldous Huxley"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q208101)"
   },
   {
@@ -3252,7 +2982,6 @@
     "George R. R. Martin",
     "Alexandre Dumas der Ältere"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q93620)"
   },
   {
@@ -3264,7 +2993,6 @@
     "Apuleius",
     "Jonathan Swift"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q502)"
   },
   {
@@ -3276,7 +3004,6 @@
     "Gustav Klimt",
     "Paolo Veronese"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q5582)"
   },
   {
@@ -3288,7 +3015,6 @@
     "Paul Gauguin",
     "Ilja Repin"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q41264)"
   },
   {
@@ -3300,7 +3026,6 @@
     "Jean-Auguste-Dominique Ingres",
     "Thomas Gainsborough"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q33477)"
   },
   {
@@ -3312,7 +3037,6 @@
     "Raffael",
     "El Greco"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q5598)"
   },
   {
@@ -3324,7 +3048,6 @@
     "Caspar David Friedrich",
     "Vincent van Gogh"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q5669)"
   },
   {
@@ -3336,7 +3059,6 @@
     "Andy Warhol",
     "Caravaggio"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q297)"
   },
   {
@@ -3348,7 +3070,6 @@
     "Joseph Wright of Derby",
     "Sandro Botticelli"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q83155)"
   },
   {
@@ -3360,7 +3081,6 @@
     "Iwan Aiwasowski",
     "Paolo Veronese"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q296)"
   },
   {
@@ -3372,7 +3092,6 @@
     "Georges Seurat",
     "Andrea Mantegna"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q34661)"
   },
   {
@@ -3384,7 +3103,6 @@
     "Jean-Paul Balze",
     "Sandro Botticelli"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q762)"
   },
   {
@@ -3396,7 +3114,6 @@
     "Michelangelo",
     "El Greco"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q130531)"
   },
   {
@@ -3408,7 +3125,6 @@
     "Pierre-Auguste Renoir",
     "Edgar Degas"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q5577)"
   },
   {
@@ -3420,7 +3136,6 @@
     "Pieter Bruegel der Ältere",
     "Joseph Wright of Derby"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q104884)"
   },
   {
@@ -3432,7 +3147,6 @@
     "Salvador Dalí",
     "James McNeill Whistler"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q184212)"
   },
   {
@@ -3444,7 +3158,6 @@
     "Édouard Manet",
     "Jean-François Millet"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q5432)"
   },
   {
@@ -3456,7 +3169,6 @@
     "Henri Rousseau",
     "Iwan Iwanowitsch Schischkin"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q40599)"
   },
   {
@@ -3468,7 +3180,6 @@
     "Pieter Bruegel der Ältere",
     "Caspar David Friedrich"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q217434)"
   },
   {
@@ -3480,7 +3191,6 @@
     "Rembrandt van Rijn",
     "Andrea Mantegna"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q39931)"
   },
   {
@@ -3492,7 +3202,6 @@
     "Grant Wood",
     "Tizian"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q102272)"
   },
   {
@@ -3504,7 +3213,6 @@
     "Hans Holbein der Jüngere",
     "William Turner"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q47551)"
   },
   {
@@ -3516,7 +3224,6 @@
     "Konstantin Apollonowitsch Sawizki",
     "Paul Gauguin"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q43270)"
   },
   {
@@ -3528,7 +3235,6 @@
     "Eugène Delacroix",
     "Paolo Veronese"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q192720)"
   },
   {
@@ -3540,7 +3246,6 @@
     "El Greco",
     "Gustave Courbet"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q5597)"
   },
   {
@@ -3552,7 +3257,6 @@
     "Gustav Klimt",
     "Théodore Géricault"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q203401)"
   },
   {
@@ -3564,7 +3268,6 @@
     "Jan Vermeer",
     "Edward Hopper"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q181568)"
   },
   {
@@ -3576,7 +3279,6 @@
     "Raffael",
     "Pierre-Auguste Renoir"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q130777)"
   },
   {
@@ -3588,7 +3290,6 @@
     "Giorgione",
     "Rogier van der Weyden"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q34013)"
   },
   {
@@ -3600,7 +3301,6 @@
     "Andy Warhol",
     "Henri Rousseau"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q48319)"
   },
   {
@@ -3612,7 +3312,6 @@
     "Thomas Gainsborough",
     "Alexandre Desgoffe"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q23380)"
   },
   {
@@ -3624,7 +3323,6 @@
     "Sandro Botticelli",
     "Gustave Courbet"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q127171)"
   },
   {
@@ -3636,7 +3334,6 @@
     "William Adolphe Bouguereau",
     "Jan van Eyck"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q34618)"
   },
   {
@@ -3648,7 +3345,6 @@
     "Francesco Hayez",
     "Raffael"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q159606)"
   },
   {
@@ -3660,7 +3356,6 @@
     "El Greco",
     "Edward Hopper"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q37693)"
   },
   {
@@ -3672,7 +3367,6 @@
     "Jean-François Millet",
     "Jean-Honoré Fragonard"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q42207)"
   },
   {
@@ -3684,7 +3378,6 @@
     "John Everett Millais",
     "William Turner"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q46373)"
   },
   {
@@ -3696,7 +3389,6 @@
     "Jan Vermeer",
     "Salvador Dalí"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q159297)"
   },
   {
@@ -3708,7 +3400,6 @@
     "Sandro Botticelli",
     "Rogier van der Weyden"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q301)"
   },
   {
@@ -3720,7 +3411,6 @@
     "Alexandre Desgoffe",
     "Pierre-Auguste Renoir"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q156386)"
   },
   {
@@ -3732,7 +3422,6 @@
     "Jacques-Louis David",
     "Thomas Gainsborough"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q68631)"
   },
   {
@@ -3744,7 +3433,6 @@
     "Rogier van der Weyden",
     "Gustave Courbet"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q148458)"
   },
   {
@@ -3756,7 +3444,6 @@
     "Hugo Simberg",
     "Claude Monet"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q159758)"
   },
   {
@@ -3768,7 +3455,6 @@
     "John Constable",
     "Alexandre Desgoffe"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q5603)"
   },
   {
@@ -3780,7 +3466,6 @@
     "Alexander Borodin",
     "Gaetano Donizetti"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q56158)"
   },
   {
@@ -3792,7 +3477,6 @@
     "Franz Lehár",
     "Jacques Offenbach"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q254)"
   },
   {
@@ -3804,7 +3488,6 @@
     "Giovanni Battista Pergolesi",
     "Jules Massenet"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q7311)"
   },
   {
@@ -3816,7 +3499,6 @@
     "Giacomo Puccini",
     "Dmitri Schostakowitsch"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q7317)"
   },
   {
@@ -3828,7 +3510,6 @@
     "Richard Strauss",
     "Dmitri Schostakowitsch"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q1511)"
   },
   {
@@ -3840,7 +3521,6 @@
     "Nikolai Andrejewitsch Rimski-Korsakow",
     "Ruggero Leoncavallo"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q9726)"
   },
   {
@@ -3852,7 +3532,6 @@
     "Alexander Borodin",
     "Béla Bartók"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q255)"
   },
   {
@@ -3864,7 +3543,6 @@
     "George Gershwin",
     "Johann Strauss (Sohn)"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q181894)"
   },
   {
@@ -3876,7 +3554,6 @@
     "Richard Strauss",
     "Wolfgang Amadeus Mozart"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q180975)"
   },
   {
@@ -3888,7 +3565,6 @@
     "Vincenzo Bellini",
     "Antonín Dvořák"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q189015)"
   },
   {
@@ -3900,7 +3576,6 @@
     "Ludwig van Beethoven",
     "Alexander Borodin"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q7315)"
   },
   {
@@ -3912,7 +3587,6 @@
     "Umberto Giordano",
     "Jules Massenet"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q154812)"
   },
   {
@@ -3924,7 +3598,6 @@
     "Carl Maria von Weber",
     "Nikolai Andrejewitsch Rimski-Korsakow"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q101698)"
   },
   {
@@ -3936,7 +3609,6 @@
     "Georges Bizet",
     "Umberto Giordano"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q170209)"
   },
   {
@@ -3948,7 +3620,6 @@
     "Engelbert Humperdinck",
     "Claudio Monteverdi"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q13894)"
   },
   {
@@ -3960,7 +3631,6 @@
     "Pietro Mascagni",
     "Andrew Lloyd Webber"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q41555)"
   },
   {
@@ -3972,7 +3642,6 @@
     "Henry Purcell",
     "Johann Christoph Pepusch"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q83309)"
   },
   {
@@ -3984,7 +3653,6 @@
     "Pietro Mascagni",
     "Nikolai Andrejewitsch Rimski-Korsakow"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q191917)"
   },
   {
@@ -3996,7 +3664,6 @@
     "Johann Christoph Pepusch",
     "Dmitri Schostakowitsch"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q130759)"
   },
   {
@@ -4008,7 +3675,6 @@
     "Bedřich Smetana",
     "Franz Lehár"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q7302)"
   },
   {
@@ -4020,7 +3686,6 @@
     "Franz Lehár",
     "Camille Saint-Saëns"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q48173)"
   },
   {
@@ -4032,7 +3697,6 @@
     "Johann Strauss (Sohn)",
     "Modest Mussorgski"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q53068)"
   },
   {
@@ -4044,7 +3708,6 @@
     "Georg Friedrich Händel",
     "Vincenzo Bellini"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q132682)"
   },
   {
@@ -4056,7 +3719,6 @@
     "Modest Mussorgski",
     "Umberto Giordano"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q9695)"
   },
   {
@@ -4068,7 +3730,6 @@
     "Jacques Offenbach",
     "Henry Purcell"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q164004)"
   },
   {
@@ -4080,7 +3741,6 @@
     "Bedřich Smetana",
     "Ruggero Leoncavallo"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q150445)"
   },
   {
@@ -4092,7 +3752,6 @@
     "Alexander Borodin",
     "Ruggero Leoncavallo"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q207951)"
   },
   {
@@ -4104,7 +3763,6 @@
     "Ludwig van Beethoven",
     "Dmitri Schostakowitsch"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q7298)"
   },
   {
@@ -4116,7 +3774,6 @@
     "Johann Strauss (Sohn)",
     "Giovanni Battista Pergolesi"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q123829)"
   },
   {
@@ -4128,7 +3785,6 @@
     "Alexander Borodin",
     "Georges Bizet"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q194436)"
   },
   {
@@ -4140,7 +3796,6 @@
     "Béla Bartók",
     "Vincenzo Bellini"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q78475)"
   },
   {
@@ -4152,7 +3807,6 @@
     "Umberto Giordano",
     "Richard Wagner"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q80135)"
   },
   {
@@ -4164,7 +3818,6 @@
     "Johann Strauss (Sohn)",
     "Dmitri Schostakowitsch"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q55010)"
   },
   {
@@ -4176,7 +3829,6 @@
     "Henry Purcell",
     "Pietro Mascagni"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q83326)"
   },
   {
@@ -4188,7 +3840,6 @@
     "Wolfgang Amadeus Mozart",
     "Johann Strauss (Sohn)"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q49481)"
   },
   {
@@ -4200,7 +3851,6 @@
     "Sam Raimi",
     "Zack Snyder"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q51491)"
   },
   {
@@ -4212,7 +3862,6 @@
     "David Fincher",
     "Jean-Pierre Jeunet"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q48987)"
   },
   {
@@ -4224,7 +3873,6 @@
     "David Fincher",
     "Ang Lee"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q8877)"
   },
   {
@@ -4236,7 +3884,6 @@
     "Jean-Pierre Jeunet",
     "Luc Besson"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q456008)"
   },
   {
@@ -4248,7 +3895,6 @@
     "Wilfred Jackson",
     "Jonathan Demme"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q164562)"
   },
   {
@@ -4260,7 +3906,6 @@
     "Todd Phillips",
     "Anthony Russo"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q38222)"
   },
   {
@@ -4272,7 +3917,6 @@
     "Jack Kinney",
     "Jon Favreau"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q2001)"
   },
   {
@@ -4284,7 +3928,6 @@
     "Norman Ferguson",
     "Steven Spielberg"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q160726)"
   },
   {
@@ -4296,7 +3939,6 @@
     "Wilfred Jackson",
     "Ang Lee"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q56005)"
   },
   {
@@ -4308,7 +3950,6 @@
     "Akira Kurosawa",
     "Jonathan Demme"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q275402)"
   },
   {
@@ -4320,7 +3961,6 @@
     "Wilfred Jackson",
     "Catherine Hardwicke"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q139890)"
   },
   {
@@ -4332,7 +3972,6 @@
     "Clyde Geronimi",
     "Michael Curtiz"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q495980)"
   },
   {
@@ -4344,7 +3983,6 @@
     "Sam Mendes",
     "Joe Russo"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q882)"
   },
   {
@@ -4356,7 +3994,6 @@
     "Terence Young",
     "Catherine Hardwicke"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q23301)"
   },
   {
@@ -4368,7 +4005,6 @@
     "Catherine Hardwicke",
     "Jean-Pierre Jeunet"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q51552)"
   },
   {
@@ -4380,7 +4016,6 @@
     "Ang Lee",
     "Roberto Benigni"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q7374)"
   },
   {
@@ -4392,7 +4027,6 @@
     "Norman Ferguson",
     "Jonathan Demme"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q55260)"
   },
   {
@@ -4404,7 +4038,6 @@
     "Stanley Kubrick",
     "Hamilton Luske"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q217324)"
   },
   {
@@ -4416,7 +4049,6 @@
     "Tim Miller",
     "Bill Roberts"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q362824)"
   },
   {
@@ -4428,7 +4060,6 @@
     "Sam Raimi",
     "Darren Aronofsky"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q314882)"
   },
   {
@@ -4440,7 +4071,6 @@
     "Wilfred Jackson",
     "Norman Ferguson"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q229598)"
   },
   {
@@ -4452,7 +4082,6 @@
     "Sam Raimi",
     "Jack Kinney"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q192762)"
   },
   {
@@ -4464,7 +4093,6 @@
     "Ridley Scott",
     "Luc Besson"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q184903)"
   },
   {
@@ -4476,7 +4104,6 @@
     "Ang Lee",
     "Michael Curtiz"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q8006)"
   },
   {
@@ -4488,7 +4115,6 @@
     "Steven Spielberg",
     "Roberto Benigni"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q295964)"
   },
   {
@@ -4500,7 +4126,6 @@
     "Sergei Eisenstein",
     "Greta Gerwig"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q484779)"
   },
   {
@@ -4512,7 +4137,6 @@
     "Robert Wise",
     "Sam Raimi"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q189526)"
   },
   {
@@ -4524,7 +4148,6 @@
     "Wilfred Jackson",
     "Harold Young"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q282033)"
   },
   {
@@ -4536,7 +4159,6 @@
     "Akira Kurosawa",
     "Jack Kinney"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q8003)"
   },
   {
@@ -4548,7 +4170,6 @@
     "Bill Roberts",
     "George Lucas"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q223233)"
   },
   {
@@ -4560,7 +4181,6 @@
     "Catherine Hardwicke",
     "Todd Phillips"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q271967)"
   },
   {
@@ -4572,7 +4192,6 @@
     "Jonathan Demme",
     "Tim Miller"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q59821)"
   },
   {
@@ -4584,7 +4203,6 @@
     "Neptun",
     "Mars"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q193)"
   },
   {
@@ -4596,7 +4214,6 @@
     "Saturn",
     "Jupiter"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q111)"
   },
   {
@@ -4608,7 +4225,6 @@
     "Neptun",
     "Uranus"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q319)"
   },
   {
@@ -4620,7 +4236,6 @@
     "Neptun",
     "Uranus"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q319)"
   },
   {
@@ -4632,7 +4247,6 @@
     "Jupiter",
     "Neptun"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q111)"
   },
   {
@@ -4644,7 +4258,6 @@
     "Uranus",
     "Mars"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q319)"
   },
   {
@@ -4656,7 +4269,6 @@
     "Jupiter",
     "Mars"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q332)"
   },
   {
@@ -4668,7 +4280,6 @@
     "Mars",
     "Uranus"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q193)"
   },
   {
@@ -4680,7 +4291,6 @@
     "Mars",
     "Jupiter"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q193)"
   },
   {
@@ -4692,7 +4302,6 @@
     "Neptun",
     "Uranus"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q193)"
   },
   {
@@ -4704,7 +4313,6 @@
     "Kasachstan",
     "Pakistan"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q17)"
   },
   {
@@ -4716,7 +4324,6 @@
     "Vatikanstadt",
     "Lettland"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q38)"
   },
   {
@@ -4728,7 +4335,6 @@
     "Guyana",
     "Brasilien"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q414)"
   },
   {
@@ -4740,7 +4346,6 @@
     "Frankreich",
     "Kroatien"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q159)"
   },
   {
@@ -4752,7 +4357,6 @@
     "Irland",
     "Ungarn"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q43)"
   },
   {
@@ -4764,7 +4368,6 @@
     "Zypern",
     "Belarus"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q41)"
   },
   {
@@ -4776,7 +4379,6 @@
     "Kanada",
     "Kuba"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q30)"
   },
   {
@@ -4788,7 +4390,6 @@
     "Thailand",
     "Philippinen"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q148)"
   },
   {
@@ -4800,7 +4401,6 @@
     "Philippinen",
     "Bangladesch"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q843)"
   },
   {
@@ -4812,7 +4412,6 @@
     "Bhutan",
     "Myanmar"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q837)"
   },
   {
@@ -4824,7 +4423,6 @@
     "Äquatorialguinea",
     "Ruanda"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q79)"
   },
   {
@@ -4836,7 +4434,6 @@
     "Ruanda",
     "Guinea-Bissau"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q114)"
   },
   {
@@ -4848,7 +4445,6 @@
     "Finnland",
     "Spanien"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q41)"
   },
   {
@@ -4860,7 +4456,6 @@
     "Panama",
     "St. Vincent und die Grenadinen"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q30)"
   },
   {
@@ -4872,7 +4467,6 @@
     "Samoa",
     "Papua-Neuguinea"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q408)"
   },
   {
@@ -4884,7 +4478,6 @@
     "Uruguay",
     "Brasilien"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q736)"
   },
   {
@@ -4896,7 +4489,6 @@
     "Pakistan",
     "Turkmenistan"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q837)"
   },
   {
@@ -4908,7 +4500,6 @@
     "St. Vincent und die Grenadinen",
     "El Salvador"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q30)"
   },
   {
@@ -4920,7 +4511,6 @@
     "Nordkorea",
     "Laos"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q794)"
   },
   {
@@ -4932,7 +4522,6 @@
     "Litauen",
     "Spanien"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q145)"
   },
   {
@@ -4944,7 +4533,6 @@
     "Indonesien",
     "Osttimor"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q148)"
   },
   {
@@ -4956,7 +4544,6 @@
     "Vietnam",
     "Irak"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q252)"
   },
   {
@@ -4968,7 +4555,6 @@
     "Armenien",
     "Nepal"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q252)"
   },
   {
@@ -4980,7 +4566,6 @@
     "Malawi",
     "Tunesien"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q258)"
   },
   {
@@ -4992,7 +4577,6 @@
     "Malediven",
     "Oman"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q148)"
   },
   {
@@ -5004,7 +4588,6 @@
     "Myanmar",
     "Türkei"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q928)"
   },
   {
@@ -5016,7 +4599,6 @@
     "Iran",
     "Nepal"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q833)"
   },
   {
@@ -5028,7 +4610,6 @@
     "Armenien",
     "Turkmenistan"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q928)"
   },
   {
@@ -5040,7 +4621,6 @@
     "Jamaika",
     "Dominica"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q30)"
   },
   {
@@ -5052,7 +4632,6 @@
     "Australien",
     "Palau"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q664)"
   },
   {
@@ -5064,7 +4643,6 @@
     "Jordanien",
     "Südkorea"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q801)"
   },
   {
@@ -5076,7 +4654,6 @@
     "Andorra",
     "Portugal"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q41)"
   },
   {
@@ -5088,7 +4665,6 @@
     "Dominica",
     "Kanada"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q96)"
   },
   {
@@ -5100,7 +4676,6 @@
     "Finnland",
     "Russland"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q215)"
   },
   {
@@ -5112,7 +4687,6 @@
     "Uruguay",
     "Argentinien"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q736)"
   },
   {
@@ -5124,7 +4698,6 @@
     "Türkei",
     "Frankreich"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q40)"
   },
   {
@@ -5136,7 +4709,6 @@
     "Singapur",
     "Portugal"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q43)"
   },
   {
@@ -5148,7 +4720,6 @@
     "Haiti",
     "Belize"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q30)"
   },
   {
@@ -5160,7 +4731,6 @@
     "Südkorea",
     "Moldau"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q159)"
   },
   {
@@ -5172,7 +4742,6 @@
     "St. Lucia",
     "Panama"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q30)"
   },
   {
@@ -5184,7 +4753,6 @@
     "Marshallinseln",
     "Neuseeland"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q408)"
   },
   {
@@ -5196,7 +4764,6 @@
     "Sri Lanka",
     "Brunei"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q668)"
   },
   {
@@ -5208,7 +4775,6 @@
     "Serbien",
     "Andorra"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q38)"
   },
   {
@@ -5220,7 +4786,6 @@
     "Slowenien",
     "Irland"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q145)"
   },
   {
@@ -5232,7 +4797,6 @@
     "Guyana",
     "Chile"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q736)"
   },
   {
@@ -5244,7 +4808,6 @@
     "Mauretanien",
     "Kenia"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q912)"
   },
   {
@@ -5256,7 +4819,6 @@
     "Polen",
     "Nordkorea"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q43)"
   },
   {
@@ -5268,7 +4830,6 @@
     "Kuba",
     "Trinidad und Tobago"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q30)"
   },
   {
@@ -5280,7 +4841,6 @@
     "Guyana",
     "Kolumbien"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q419)"
   },
   {
@@ -5292,7 +4852,6 @@
     "Palästina",
     "Bhutan"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q810)"
   },
   {
@@ -5304,7 +4863,6 @@
     "Belgien",
     "Ukraine"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q145)"
   },
   {
@@ -5316,7 +4874,6 @@
     "Russland",
     "Albanien"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q29)"
   },
   {
@@ -5328,7 +4885,6 @@
     "Panama",
     "Costa Rica"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q96)"
   },
   {
@@ -5340,7 +4896,6 @@
     "Rumänien",
     "Kasachstan"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q142)"
   },
   {
@@ -5352,7 +4907,6 @@
     "Aserbaidschan",
     "Südkorea"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q858)"
   },
   {
@@ -5364,7 +4918,6 @@
     "Libanon",
     "Mongolei"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q17)"
   },
   {
@@ -5376,7 +4929,6 @@
     "Turkmenistan",
     "Bangladesch"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q794)"
   },
   {
@@ -5388,7 +4940,6 @@
     "Iran",
     "Indien"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q801)"
   },
   {
@@ -5400,7 +4951,6 @@
     "Föderierte Staaten von Mikronesien",
     "Tonga"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q408)"
   },
   {
@@ -5412,7 +4962,6 @@
     "Armenien",
     "Oman"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q843)"
   },
   {
@@ -5424,7 +4973,6 @@
     "Österreich",
     "Monaco"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q41)"
   },
   {
@@ -5436,7 +4984,6 @@
     "Israel",
     "Malaysia"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q796)"
   },
   {
@@ -5448,7 +4995,6 @@
     "Malediven",
     "Kambodscha"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q819)"
   },
   {
@@ -5460,7 +5006,6 @@
     "Litauen",
     "Belgien"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q41)"
   },
   {
@@ -5472,7 +5017,6 @@
     "Tschad",
     "Zentralafrikanische Republik"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q115)"
   },
   {
@@ -5484,7 +5028,6 @@
     "Israel",
     "Kirgisistan"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q822)"
   },
   {
@@ -5496,7 +5039,6 @@
     "Malaysia",
     "Oman"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q854)"
   },
   {
@@ -5508,7 +5050,6 @@
     "Litauen",
     "Andorra"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q145)"
   },
   {
@@ -5520,7 +5061,6 @@
     "St. Kitts und Nevis",
     "Nicaragua"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q30)"
   },
   {
@@ -5532,7 +5072,6 @@
     "Myanmar",
     "Oman"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q881)"
   },
   {
@@ -5544,7 +5083,6 @@
     "Slowenien",
     "Türkei"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q29)"
   },
   {
@@ -5556,7 +5094,6 @@
     "Malta",
     "Bosnien und Herzegowina"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q142)"
   },
   {
@@ -5568,7 +5105,6 @@
     "Malediven",
     "Bangladesch"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q668)"
   },
   {
@@ -5580,7 +5116,6 @@
     "Venezuela",
     "Chile"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q750)"
   },
   {
@@ -5592,7 +5127,6 @@
     "Kuwait",
     "Indien"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q822)"
   },
   {
@@ -5604,7 +5138,6 @@
     "Israel",
     "China"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q668)"
   },
   {
@@ -5616,7 +5149,6 @@
     "Iran",
     "Brunei"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q668)"
   },
   {
@@ -5628,7 +5160,6 @@
     "Spanien",
     "Estland"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q145)"
   },
   {
@@ -5640,7 +5171,6 @@
     "Guinea-Bissau",
     "Ruanda"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q948)"
   },
   {
@@ -5652,7 +5182,6 @@
     "Armenien",
     "Japan"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q836)"
   },
   {
@@ -5664,7 +5193,6 @@
     "Kambodscha",
     "Armenien"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q854)"
   },
   {
@@ -5676,7 +5204,6 @@
     "Frankreich",
     "Vereinigtes Königreich"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q41)"
   },
   {
@@ -5688,7 +5215,6 @@
     "Thailand",
     "Mongolei"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q794)"
   },
   {
@@ -5700,7 +5226,6 @@
     "Monaco",
     "Nordmazedonien"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q43)"
   },
   {
@@ -5712,7 +5237,6 @@
     "St. Vincent und die Grenadinen",
     "Barbados"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q96)"
   },
   {
@@ -5724,7 +5248,6 @@
     "Laos",
     "Tadschikistan"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q17)"
   },
   {
@@ -5736,7 +5259,6 @@
     "Burundi",
     "Mosambik"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q974)"
   },
   {
@@ -5748,7 +5270,6 @@
     "Pakistan",
     "Vereinigte Arabische Emirate"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q668)"
   },
   {
@@ -5760,7 +5281,6 @@
     "Malawi",
     "Komoren"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q924)"
   },
   {
@@ -5772,7 +5292,6 @@
     "Mongolei",
     "China"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q837)"
   },
   {
@@ -5784,7 +5303,6 @@
     "Albert Camus",
     "Alice Munro"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q25351)"
   },
   {
@@ -5796,7 +5314,6 @@
     "Winston Churchill",
     "Doris Lessing"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q44519)"
   },
   {
@@ -5808,7 +5325,6 @@
     "Hermann Hesse",
     "Thomas Mann"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q43523)"
   },
   {
@@ -5820,7 +5336,6 @@
     "Günter Grass",
     "T. S. Eliot"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q7241)"
   },
   {
@@ -5832,7 +5347,6 @@
     "Jon Fosse",
     "Alice Munro"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q40826)"
   },
   {
@@ -5844,7 +5358,6 @@
     "Orhan Pamuk",
     "William Faulkner"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q19185)"
   },
   {
@@ -5856,7 +5369,6 @@
     "T. S. Eliot",
     "Peter Handke"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q37030)"
   },
   {
@@ -5868,7 +5380,6 @@
     "Günter Grass",
     "Herta Müller"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q25973)"
   },
   {
@@ -5880,7 +5391,6 @@
     "Rabindranath Tagore",
     "William Faulkner"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q37767)"
   },
   {
@@ -5892,7 +5402,6 @@
     "Theodor Mommsen",
     "Nelly Sachs"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q38392)"
   },
   {
@@ -5904,7 +5413,6 @@
     "Kazuo Ishiguro",
     "Toni Morrison"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q8016)"
   },
   {
@@ -5916,7 +5424,6 @@
     "Peter Handke",
     "Knut Hamsun"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q23434)"
   },
   {
@@ -5928,7 +5435,6 @@
     "Thomas Mann",
     "John Steinbeck"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q34670)"
   },
   {
@@ -5940,7 +5446,6 @@
     "Jon Fosse",
     "Selma Lagerlöf"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q39212)"
   },
   {
@@ -5952,7 +5457,6 @@
     "Gabriel García Márquez",
     "Kazuo Ishiguro"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q37327)"
   },
   {
@@ -5964,7 +5468,6 @@
     "Theodor Mommsen",
     "Elfriede Jelinek"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q34189)"
   },
   {
@@ -5976,7 +5479,6 @@
     "Thomas Mann",
     "Rabindranath Tagore"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q42747)"
   },
   {
@@ -5988,7 +5490,6 @@
     "Herta Müller",
     "Nelly Sachs"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q5878)"
   },
   {
@@ -6000,7 +5501,6 @@
     "Wisława Szymborska",
     "George Bernard Shaw"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q72334)"
   },
   {
@@ -6012,7 +5512,6 @@
     "Gerhart Hauptmann",
     "Jon Fosse"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q42552)"
   },
   {
@@ -6024,7 +5523,6 @@
     "Knut Hamsun",
     "Ernest Hemingway"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q37060)"
   },
   {
@@ -6036,7 +5534,6 @@
     "Annie Ernaux",
     "Ernest Hemingway"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q6538)"
   },
   {
@@ -6048,7 +5545,6 @@
     "Samuel Beckett",
     "Peter Handke"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q47243)"
   },
   {
@@ -6060,7 +5556,6 @@
     "Herta Müller",
     "T. S. Eliot"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q241248)"
   },
   {
@@ -6072,7 +5567,6 @@
     "Alice Munro",
     "Winston Churchill"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q40874)"
   },
   {
@@ -6084,7 +5578,6 @@
     "Nelly Sachs",
     "Thomas Mann"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q38049)"
   },
   {
@@ -6096,7 +5589,6 @@
     "Orhan Pamuk",
     "Kazuo Ishiguro"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q39803)"
   },
   {
@@ -6108,7 +5600,6 @@
     "Hermann Hesse",
     "Jon Fosse"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q234819)"
   },
   {
@@ -6120,7 +5611,6 @@
     "William Faulkner",
     "Herta Müller"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q272855)"
   },
   {
@@ -6132,7 +5622,6 @@
     "Günter Grass",
     "Gerhart Hauptmann"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q254032)"
   },
   {
@@ -6144,7 +5633,6 @@
     "Herta Müller",
     "Wisława Szymborska"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q44107)"
   },
   {
@@ -6156,7 +5644,6 @@
     "Paul Heyse",
     "Herta Müller"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q1153825)"
   },
   {
@@ -6168,7 +5655,6 @@
     "Han Kang",
     "Mario Vargas Llosa"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q443868)"
   },
   {
@@ -6180,7 +5666,6 @@
     "Günter Grass",
     "Mario Vargas Llosa"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q5646626)"
   },
   {
@@ -6192,7 +5677,6 @@
     "Erfurt",
     "Stuttgart"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1707)"
   },
   {
@@ -6204,7 +5688,6 @@
     "Hannover",
     "Erfurt"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1709)"
   },
   {
@@ -6216,7 +5699,6 @@
     "Potsdam",
     "Kiel"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1715)"
   },
   {
@@ -6228,7 +5710,6 @@
     "Potsdam",
     "Mainz"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1718)"
   },
   {
@@ -6240,7 +5721,6 @@
     "Erfurt",
     "München"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1721)"
   },
   {
@@ -6252,7 +5732,6 @@
     "Schwerin",
     "Magdeburg"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1720)"
   },
   {
@@ -6264,7 +5743,6 @@
     "Bremen",
     "Stuttgart"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1724)"
   },
   {
@@ -6276,7 +5754,6 @@
     "Hannover",
     "München"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q1731)"
   },
   {
@@ -6288,7 +5765,6 @@
     "München",
     "Saarbrücken"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1729)"
   },
   {
@@ -6300,7 +5776,6 @@
     "Saarbrücken",
     "Wiesbaden"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1733)"
   },
   {
@@ -6312,7 +5787,6 @@
     "Bremen",
     "Hannover"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1711)"
   },
   {
@@ -6324,7 +5798,6 @@
     "Düsseldorf",
     "Saarbrücken"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q1726)"
   },
   {
@@ -6336,7 +5809,6 @@
     "Mainz",
     "Düsseldorf"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q1022)"
   },
   {
@@ -6348,7 +5820,6 @@
     "Innsbruck",
     "St. Pölten"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q41753)"
   },
   {
@@ -6360,7 +5831,6 @@
     "Innsbruck",
     "Eisenstadt"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q21882134)"
   },
   {
@@ -6372,7 +5842,6 @@
     "Bregenz",
     "Klagenfurt am Wörthersee"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q13298)"
   },
   {
@@ -6384,7 +5853,6 @@
     "Innsbruck",
     "Salzburg"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q41329)"
   },
   {
@@ -6396,7 +5864,6 @@
     "Bregenz",
     "Klagenfurt am Wörthersee"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q82500)"
   },
   {
@@ -6408,7 +5875,6 @@
     "Eisenstadt",
     "Graz"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q1735)"
   },
   {
@@ -6420,7 +5886,6 @@
     "Bregenz",
     "Graz"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q126321)"
   },
   {
@@ -6432,7 +5897,6 @@
     "Wupper",
     "Warnow"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q584)"
   },
   {
@@ -6444,7 +5908,6 @@
     "Aller",
     "Weiße Elster"
    ],
-   "difficulty": "easy",
    "source": "Wikidata (Q1650)"
   },
   {
@@ -6456,7 +5919,6 @@
     "Neckar",
     "Lech"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1664)"
   },
   {
@@ -6468,7 +5930,6 @@
     "Havel",
     "Neckar"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q204040)"
   },
   {
@@ -6480,7 +5941,6 @@
     "Lech",
     "Elbe"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q584)"
   },
   {
@@ -6492,7 +5952,6 @@
     "Fulda",
     "Aller"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1653)"
   },
   {
@@ -6504,7 +5963,6 @@
     "Aller",
     "Havel"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q3280)"
   },
   {
@@ -6516,7 +5974,6 @@
     "Mur",
     "Pleiße"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q639374)"
   },
   {
@@ -6528,7 +5985,6 @@
     "Ruhr",
     "Saar"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1673)"
   },
   {
@@ -6540,7 +5996,6 @@
     "Mur",
     "Main"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1675)"
   },
   {
@@ -6552,7 +6007,6 @@
     "Salzach",
     "Aare"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1670)"
   },
   {
@@ -6564,7 +6018,6 @@
     "Aller",
     "Leine"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q1673)"
   },
   {
@@ -6576,7 +6029,6 @@
     "Leine",
     "Rhein"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q1967803)"
   },
   {
@@ -6588,7 +6040,6 @@
     "Saale",
     "Elbe"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q639374)"
   },
   {
@@ -6600,7 +6051,6 @@
     "Lech",
     "Warnow"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1667)"
   },
   {
@@ -6612,7 +6062,6 @@
     "Rhone",
     "Fulda"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q1670)"
   },
   {
@@ -6624,7 +6073,6 @@
     "Elbe",
     "Ruhr"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q1684)"
   },
   {
@@ -6636,7 +6084,6 @@
     "Rhein",
     "Pleiße"
    ],
-   "difficulty": "medium",
    "source": "Wikidata (Q1673)"
   },
   {
@@ -6648,7 +6095,6 @@
     "Ems",
     "Inn"
    ],
-   "difficulty": "hard",
    "source": "Wikidata (Q1664)"
   }
  ]

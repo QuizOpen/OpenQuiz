@@ -8,7 +8,7 @@ Fragen werden als JSON importiert (`npm run import-questions -w @openquiz/api --
   "source": "Name der Quelle",
   "license": "CC BY-SA 4.0",
   "questions": [
-    { "category": "geografie", "text": "Frage?", "correct": "Richtig", "wrong": ["A", "B", "C"], "difficulty": "easy" }
+    { "category": "geografie", "text": "Frage?", "correct": "Richtig", "wrong": ["A", "B", "C"] }
   ]
 }
 ```
@@ -52,8 +52,7 @@ Die Dateien werden mit den Skripten in `scripts/questions/` erzeugt (Ablauf sieh
 Die deutschen Dateien sind darauf geprüft, ob sie für Menschen in Deutschland verständlich und beantwortbar sind:
 Fragen zu US-Sport, US-Fernsehen, US-Politik und sehr spezieller Popkultur sind entfernt, ebenso zeitabhängige,
 mehrdeutige und Scherzfragen. Wikidata-Fragen zu Hauptstädten und Währungen von Kleinststaaten, entlegenen
-Monden, Opern und Welterbestätten sind entfernt; die Schwierigkeit ist für ein deutsches Publikum neu eingestuft
-(z. B. „Im Westen nichts Neues“ leicht, Großglockner leicht, Dodoma schwer); Namen stehen in gebräuchlicher Form
+Monden, Opern und Welterbestätten sind entfernt; Namen stehen in gebräuchlicher Form
 („Leo Tolstoi“ statt „Lew Nikolajewitsch Tolstoi“). Bei den übersetzten OpenTriviaQA-Fragen sind
 zusätzlich Fragen zu US-Bundesstaaten, Wortspiele, die nur auf Englisch funktionieren, und veraltete Angaben
 entfernt; fehlerhafte Angaben der Vorlage sind korrigiert oder die Frage ist entfernt.

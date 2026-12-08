@@ -4,7 +4,7 @@ import json, sys
 src = sys.argv[1]; outdir = sys.argv[2]
 de = {x['id']: x for x in json.load(open(f'{src}/de.json'))}
 en = {x['id']: x for x in json.load(open(f'{src}/en.json'))}
-# id: (kategorie, schwierigkeit, de_richtig, de_falsch, en_richtig, en_falsch)
+# id: (kategorie, schwierigkeit (nicht mehr verwendet), de_richtig, de_falsch, en_richtig, en_falsch)
 C = {
  1: ('wissenschaft','medium','Venus',['Merkur','Mars','Jupiter'],'Venus',['Mercury','Mars','Jupiter']),
  3: ('wissenschaft','medium','Stickstoff',['Sauerstoff','Kohlendioxid','Argon'],'Nitrogen',['Oxygen','Carbon dioxide','Argon']),
@@ -83,7 +83,7 @@ FIX_DE[47] = 'Wer erhielt 1876 das US-Patent auf das Telefon?'; FIX_EN[47] = 'Wh
 for lang, base, fix, ia, iw in (('de', de, FIX_DE, 2, 3), ('en', en, FIX_EN, 4, 5)):
     qs = []
     for i, c in C.items():
-        qs.append({'category': c[0], 'text': fix.get(i, base[i]['q']), 'correct': c[ia], 'wrong': c[iw], 'difficulty': c[1]})
+        qs.append({'category': c[0], 'text': fix.get(i, base[i]['q']), 'correct': c[ia], 'wrong': c[iw]})
     f = {'language': lang, 'source': 'LearnClash Open Trivia (https://github.com/Pluxia-GmbH/learnclash-open-trivia), Antworten gekürzt und falsche Antworten ergänzt',
          'license': 'CC BY 4.0', 'questions': qs}
     json.dump(f, open(f'{outdir}/{lang}-learnclash.json', 'w'), ensure_ascii=False, indent=1)

@@ -36,8 +36,8 @@ def emit(gen, cat, diff, q_de, q_en, correct, pools, exclude=()):
         cde, cen = cde[:1].upper() + cde[1:], cen[:1].upper() + cen[1:]
         picks = [(p[0], p[1][:1].upper() + p[1][1:], p[2][:1].upper() + p[2][1:]) for p in picks]
     src_note = f'Wikidata ({cid})' if cid.startswith('Q') else 'Wikidata'
-    DE.append({'category': cat, 'text': q_de, 'correct': cde, 'wrong': [p[1] for p in picks], 'difficulty': diff, 'source': src_note})
-    EN.append({'category': cat, 'text': q_en, 'correct': cen, 'wrong': [p[2] for p in picks], 'difficulty': diff, 'source': src_note})
+    DE.append({'category': cat, 'text': q_de, 'correct': cde, 'wrong': [p[1] for p in picks], 'source': src_note})
+    EN.append({'category': cat, 'text': q_en, 'correct': cen, 'wrong': [p[2] for p in picks], 'source': src_note})
     stats[gen] += 1
     return True
 

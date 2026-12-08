@@ -2,13 +2,15 @@
   import { onMount } from 'svelte';
   import { api, type ApiOutput, type Category, type QuestionContent } from '$lib/api';
   import QuestionForm from '$lib/QuestionForm.svelte';
+  import StatsLine from '$lib/StatsLine.svelte';
+  import StatsPanel from '$lib/StatsPanel.svelte';
   import { session } from '$lib/session.svelte';
   import { categoryName, t } from '$lib/i18n.svelte';
 
   type AQ = ApiOutput<'GET', '/admin/questions'>['questions'][number];
   type AA = ApiOutput<'GET', '/admin/accounts'>['accounts'][number];
 
-  let tab = $state<'questions' | 'accounts'>('questions');
+  let tab = $state<'questions' | 'stats' | 'accounts'>('questions');
   let categories = $state<Category[]>([]);
   let questions = $state<AQ[]>([]);
   let total = $state(0);
@@ -98,6 +100,7 @@
   <h1>Administration</h1>
   <div class="row">
     <button class:secondary={tab !== 'questions'} onclick={() => (tab = 'questions')}>{t('admin.questions')}</button>
+    <button class:secondary={tab !== 'stats'} onclick={() => (tab = 'stats')}>{t('stats.tab')}</button>
     <button class:secondary={tab !== 'accounts'} onclick={() => { tab = 'accounts'; void loadAccounts(); }}>{t('admin.accounts')}</button>
   </div>
   {#if error}<p class="error">{error}</p>{/if}
@@ -129,6 +132,7 @@
           </div>
           <strong>{q.content.text}</strong>
           <div class="muted">{q.content.answers.map((a, i) => (i === q.content.correctIndex ? `✓ ${a}` : a)).join(' · ')}</div>
+          <StatsLine stats={q.stats} />
           <div class="row wrap">
             <button class="secondary" onclick={() => (editing = q.id)}>{t('admin.edit')}</button>
             <label class="status">
@@ -147,6 +151,8 @@
       <button class="secondary" disabled={offset === 0} onclick={() => { offset = Math.max(0, offset - LIMIT); void loadQuestions(); }}>{t('common.back')}</button>
       <button class="secondary" disabled={offset + LIMIT >= total} onclick={() => { offset += LIMIT; void loadQuestions(); }}>{t('admin.next')}</button>
     </div>
+  {:else if tab === 'stats'}
+    <StatsPanel {categories} />
   {:else}
     <form class="card row" onsubmit={(e) => { e.preventDefault(); void loadAccounts(); }}>
       <input bind:value={accountSearch} placeholder={t('admin.accountSearch')} /><button>{t('common.search')}</button>

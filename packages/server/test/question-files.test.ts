@@ -19,7 +19,7 @@ describe('Mitgelieferte Fragendateien', () => {
       try {
         if (!CATEGORIES.has(q.category)) throw new Error(`Unbekannte Kategorie ${q.category}`);
         if (q.wrong.length !== 3) throw new Error('Nicht genau 3 falsche Antworten');
-        validateContent({ text: q.text, answers: [q.correct, ...q.wrong], correctIndex: 0, difficulty: q.difficulty, source: q.source });
+        validateContent({ text: q.text, answers: [q.correct, ...q.wrong], correctIndex: 0, source: q.source });
       } catch (err) {
         problems.push(`#${i} ${q.text}: ${(err as Error).message}`);
       }

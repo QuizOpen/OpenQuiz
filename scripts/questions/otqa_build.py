@@ -29,7 +29,7 @@ for name, cat in CAT.items():
         seen.add(q.lower())
         k = cat
         if name == 'science-technology' and TECH.search(q): k = 'technik'
-        qs.append({'category': k, 'text': q, 'correct': c, 'wrong': w, 'difficulty': 'medium', 'source': f'OpenTriviaQA, Kategorie {name}'})
+        qs.append({'category': k, 'text': q, 'correct': c, 'wrong': w, 'source': f'OpenTriviaQA, Kategorie {name}'})
 print(len(qs), dict(drop)); print(Counter(q['category'] for q in qs))
 json.dump({'language': 'en', 'source': 'OpenTriviaQA (https://github.com/uberspot/OpenTriviaQA)', 'license': 'CC BY-SA 4.0 laut Repository, Herkunft der Fragen unklar',
            'questions': qs}, open(os.path.join(out, 'en-opentriviaqa.json'), 'w'), ensure_ascii=False, indent=1)

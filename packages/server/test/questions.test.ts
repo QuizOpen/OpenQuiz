@@ -110,7 +110,6 @@ describe('Einreichen', () => {
       { ...good(), answers: ['A', 'a', 'C', 'D'] },
       { ...good(), answers: ['A', 'B', 'C', ''] },
       { ...good(), correctIndex: 4 },
-      { ...good(), difficulty: 'extrem' as never },
     ];
     for (const input of bad) await expectQErr(submitQuestion(deps, author, 'sport', input), 'invalid_input');
     await expectQErr(submitQuestion(deps, author, 'gibtsnicht', good()), 'invalid_input');

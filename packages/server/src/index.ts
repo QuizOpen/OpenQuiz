@@ -9,3 +9,4 @@ export * from './questions';
 export * from './progression';
 export * from './push';
 export * from './services';
+export * from './stats';

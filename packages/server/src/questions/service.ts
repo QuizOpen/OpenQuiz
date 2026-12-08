@@ -13,6 +13,7 @@ import {
 import type { Queryable } from '../db/types';
 import { categoryExists, insertVersion, loadVersion, mapContent, sameContent, validateContent } from './content';
 import { awardXp } from '../progression/xp';
+import { loadQuestionStats } from '../stats/service';
 import { getRoleInfo, nowOf, requirePermission } from './roles';
 import {
   QuestionError,
@@ -230,6 +231,7 @@ export async function getReviewQueue(deps: QuestionDeps, reviewerId: string): Pr
       createdAt: new Date(r.created_at),
       proposed: await loadVersion(deps.db, r.question_id, r.version),
       current: r.kind === 'correction' ? await loadVersion(deps.db, r.question_id, r.current_version) : null,
+      stats: null,
     });
   }
 
@@ -257,13 +259,22 @@ export async function getReviewQueue(deps: QuestionDeps, reviewerId: string): Pr
       reports: [...counts.entries()].map(([reason, count]) => ({ reason, count })),
       reportCount: reports.length,
       weight: totalReportWeight(reports),
+      stats: null,
     });
   }
   // Gesperrte zuerst, dann nach Gewicht und Zahl der Meldungen.
   reportedQuestions.sort(
     (x, y) => Number(y.locked) - Number(x.locked) || y.weight - x.weight || y.reportCount - x.reportCount,
   );
-  return { contributions, reportedQuestions: reportedQuestions.slice(0, 100) };
+  const shown = reportedQuestions.slice(0, 100);
+  // Bei Korrekturen und Meldungen hilft, wie die Frage bisher beantwortet wurde.
+  const stats = await loadQuestionStats(deps.db, [
+    ...contributions.filter((c) => c.kind === 'correction').map((c) => c.questionId),
+    ...shown.map((q) => q.questionId),
+  ]);
+  for (const c of contributions) if (c.kind === 'correction') c.stats = stats.get(c.questionId) ?? null;
+  for (const q of shown) q.stats = stats.get(q.questionId) ?? null;
+  return { contributions, reportedQuestions: shown };
 }
 
 /** Gibt einen Beitrag frei oder lehnt ihn ab. */
@@ -415,11 +426,12 @@ export async function adminListQuestions(
   const limit = Math.min(Math.max(filter.limit ?? 50, 1), 200);
   const offset = Math.max(filter.offset ?? 0, 0);
   const { rows } = await deps.db.query<Record<string, any>>(
-    `SELECT q.id, q.category_id, q.language, q.status, q.origin, q.created_at, v.text, v.answers, v.correct_index, v.difficulty, v.source,
+    `SELECT q.id, q.category_id, q.language, q.status, q.origin, q.created_at, v.text, v.answers, v.correct_index, v.source,
             (SELECT count(*)::int FROM question_reports r WHERE r.question_id = q.id) AS report_count
        ${from} ORDER BY q.created_at DESC, q.id LIMIT ${limit} OFFSET ${offset}`,
     params,
   );
+  const stats = await loadQuestionStats(deps.db, rows.map((r) => r.id));
   return {
     total: total.rows[0]!.n,
     questions: rows.map((r) => ({
@@ -430,6 +442,7 @@ export async function adminListQuestions(
       origin: r.origin,
       content: mapContent(r),
       reportCount: r.report_count,
+      stats: stats.get(r.id) ?? null,
       createdAt: new Date(r.created_at),
     })),
   };
