@@ -43,7 +43,7 @@ Server das Deploy-Skript startest.
 
 Einmalig einrichten:
 
-1. Standard ist das Image dieses Projekts, `ghcr.io/majestixx/openquiz`. Für einen eigenen Fork in `.env`
+1. Standard ist das Image dieses Projekts, `ghcr.io/quizopen/openquiz`. Für einen eigenen Fork in `.env`
    `OPENQUIZ_IMAGE=ghcr.io/<owner>/<repo>` setzen (alles in Kleinbuchstaben).
 2. Ist das Repository privat, auf dem Server bei der Registry anmelden. Dafür ein Personal Access Token
    (classic) nur mit dem Recht `read:packages` anlegen:

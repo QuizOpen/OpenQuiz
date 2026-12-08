@@ -20,7 +20,7 @@ services:
   app:
     # Fertiges Image aus der CI. Für einen eigenen Fork OPENQUIZ_IMAGE in .env setzen;
     # OPENQUIZ_TAG=sha-<commit> wählt eine bestimmte Version.
-    image: ${OPENQUIZ_IMAGE:-ghcr.io/majestixx/openquiz}:${OPENQUIZ_TAG:-latest}
+    image: ${OPENQUIZ_IMAGE:-ghcr.io/quizopen/openquiz}:${OPENQUIZ_TAG:-latest}
     build: .
     restart: unless-stopped
     depends_on:
