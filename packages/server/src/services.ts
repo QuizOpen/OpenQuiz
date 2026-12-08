@@ -3,6 +3,7 @@ import type { AuthConfig, AuthDeps } from './auth/config';
 import type { Mailer } from './auth/mailer';
 import type { Db } from './db/types';
 import type { GameDeps, GamesConfig, Notifier } from './games/types';
+import { createLeaderboards, type Leaderboards } from './progression/leaderboard';
 import type { QuestionDeps } from './questions/types';
 import type { StatsDeps } from './stats/types';
 
@@ -29,6 +30,8 @@ export interface Services {
   games: GameDeps;
   questions: QuestionDeps;
   stats: StatsDeps;
+  /** Ranglisten mit kurzem Cache (siehe `createLeaderboards`). */
+  leaderboards: Leaderboards;
 }
 
 /**
@@ -47,5 +50,6 @@ export function createServices(input: ServicesInput): Services {
     games: { db, now, rng, notifier: input.notifier, config: { ...input.games, timeZone } },
     questions: { db, now, maxPendingPerAuthor: input.maxPendingPerAuthor },
     stats: { db, now },
+    leaderboards: createLeaderboards({ db, now, timeZone }),
   };
 }

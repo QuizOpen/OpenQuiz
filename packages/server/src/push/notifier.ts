@@ -8,7 +8,13 @@ export interface NotifierOptions {
   db: Db;
   senders: ChannelSenders;
   now?: () => Date;
-  onError?: (err: unknown, sub: Subscription) => void;
+  /** Fehler einer Zustellung; `sub` fehlt, wenn es vor dem Senden scheiterte (etwa beim Lesen der Abos). */
+  onError?: (err: unknown, sub?: Subscription) => void;
+}
+
+export interface BackgroundNotifier extends Notifier {
+  /** Wartet, bis alle bisher angestoßenen Zustellungen an die Geräte durch sind (Tests, Herunterfahren). */
+  settled(): Promise<void>;
 }
 
 const TEXTS: Record<NotificationKind, { title: Message; body: Message }> = {
@@ -22,11 +28,51 @@ const FALLBACK_NAME: Record<Language, string> = { de: 'Dein Gegner', en: 'Your o
 
 /**
  * Verteilt Benachrichtigungen: erst ins Postfach (für Polling), dann an alle Geräte des Kontos.
+ * `notify` wartet nur auf das Postfach; die Zustellung an die Geräte läuft danach im Hintergrund, denn
+ * ein Push-Dienst kann bis zum Timeout (10 s) brauchen, und so lange soll kein Spielzug auf seine Antwort warten.
  * Fehlgeschlagene Zustellungen werfen nie; ungültige Abos (`gone`) werden gelöscht.
  */
-export function createNotifier(opts: NotifierOptions): Notifier {
+export function createNotifier(opts: NotifierOptions): BackgroundNotifier {
   const { db, senders } = opts;
   const now = opts.now ?? (() => new Date());
+  const pending = new Set<Promise<void>>();
+
+  async function deliver(accountId: string, gameId: string, kind: NotificationKind): Promise<void> {
+    const subs = await listSubscriptions(db, accountId);
+    if (subs.length === 0) return;
+
+    // Konten haben keine Sprache; die Partie hat eine, und in ihr spielt der Empfänger gerade.
+    const game = await db.query<{ language: string; nickname: string | null }>(
+      `SELECT g.language, a.nickname FROM games g
+         LEFT JOIN accounts a ON a.id = CASE WHEN g.player0_id = $2 THEN g.player1_id ELSE g.player0_id END
+        WHERE g.id = $1`,
+      [gameId, accountId],
+    );
+    const language: Language = game.rows[0]?.language === 'en' ? 'en' : 'de';
+    const name = game.rows[0]?.nickname ?? FALLBACK_NAME[language];
+    const { title, body } = TEXTS[kind];
+    const payload: PushPayload = {
+      kind,
+      gameId,
+      url: `/game/${gameId}`,
+      title: renderMessage(title, language),
+      body: renderMessage(body, language, { name }),
+    };
+
+    await Promise.all(
+      subs.map(async (sub) => {
+        const send = senders[sub.channel];
+        if (!send) return; // Kanal auf dieser Instanz nicht eingerichtet
+        try {
+          if ((await send(sub, payload)) === 'gone') {
+            await db.query('DELETE FROM push_subscriptions WHERE id = $1', [sub.id]);
+          }
+        } catch (err) {
+          opts.onError?.(err, sub);
+        }
+      }),
+    );
+  }
 
   return {
     async notify({ accountId, gameId, kind }) {
@@ -36,41 +82,12 @@ export function createNotifier(opts: NotifierOptions): Notifier {
         gameId,
         now(),
       ]);
-
-      const subs = await listSubscriptions(db, accountId);
-      if (subs.length === 0) return;
-
-      // Konten haben keine Sprache; die Partie hat eine, und in ihr spielt der Empfänger gerade.
-      const game = await db.query<{ language: string; nickname: string | null }>(
-        `SELECT g.language, a.nickname FROM games g
-           LEFT JOIN accounts a ON a.id = CASE WHEN g.player0_id = $2 THEN g.player1_id ELSE g.player0_id END
-          WHERE g.id = $1`,
-        [gameId, accountId],
-      );
-      const language: Language = game.rows[0]?.language === 'en' ? 'en' : 'de';
-      const name = game.rows[0]?.nickname ?? FALLBACK_NAME[language];
-      const { title, body } = TEXTS[kind];
-      const payload: PushPayload = {
-        kind,
-        gameId,
-        url: `/game/${gameId}`,
-        title: renderMessage(title, language),
-        body: renderMessage(body, language, { name }),
-      };
-
-      await Promise.all(
-        subs.map(async (sub) => {
-          const send = senders[sub.channel];
-          if (!send) return; // Kanal auf dieser Instanz nicht eingerichtet
-          try {
-            if ((await send(sub, payload)) === 'gone') {
-              await db.query('DELETE FROM push_subscriptions WHERE id = $1', [sub.id]);
-            }
-          } catch (err) {
-            opts.onError?.(err, sub);
-          }
-        }),
-      );
+      const delivery = deliver(accountId, gameId, kind).catch((err) => opts.onError?.(err));
+      pending.add(delivery);
+      void delivery.finally(() => pending.delete(delivery));
+    },
+    async settled() {
+      while (pending.size) await Promise.all(pending);
     },
   };
 }

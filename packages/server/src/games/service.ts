@@ -45,7 +45,8 @@ import {
   type QuestionForPlayer,
 } from './types';
 
-const DAY = 86_400_000;
+const HOUR = 3_600_000;
+const DAY = 24 * HOUR;
 
 export const cfg = (deps: GameDeps): GamesConfig => ({ ...DEFAULT_GAMES_CONFIG, ...deps.config });
 /** Sprache einer neuen Partie: die gewünschte, wenn unterstützt, sonst die Voreinstellung. */
@@ -69,8 +70,11 @@ export interface GameRow {
   created_at: Date;
 }
 
-const GAME_COLUMNS = `id, mode, status, player0_id, player1_id, invite_code, state,
-  language, elo_before, elo_after, last_activity_at, created_at`;
+const GAME_COLUMN_NAMES = [
+  'id', 'mode', 'status', 'player0_id', 'player1_id', 'invite_code', 'state',
+  'language', 'elo_before', 'elo_after', 'last_activity_at', 'created_at',
+] as const;
+const GAME_COLUMNS = GAME_COLUMN_NAMES.join(', ');
 
 export async function loadGame(tx: Queryable, id: string, lock = false): Promise<GameRow> {
   const { rows } = await tx.query<GameRow>(
@@ -464,32 +468,42 @@ export async function getGame(deps: GameDeps, gameId: string, accountId: string)
   };
 }
 
+/**
+ * Die eigenen Partien für die Startseite, die sie regelmäßig abfragt. Gegner kommen per JOIN in
+ * derselben Abfrage, nicht einzeln pro Partie: Die Liste hat bis zu 100 Einträge.
+ */
 export async function listGames(deps: GameDeps, accountId: string): Promise<GameSummary[]> {
-  const { rows } = await deps.db.query<GameRow>(
-    `SELECT ${GAME_COLUMNS} FROM games
-      WHERE player0_id = $1 OR player1_id = $1
-      ORDER BY (status IN ('waiting','active')) DESC, last_activity_at DESC LIMIT 100`,
+  const { rows } = await deps.db.query<
+    GameRow & { opp_id: string | null; opp_nickname: string; opp_avatar: string | null; opp_is_guest: boolean }
+  >(
+    `SELECT ${GAME_COLUMN_NAMES.map((c) => `g.${c}`).join(', ')},
+            o.id AS opp_id, o.nickname AS opp_nickname, o.avatar AS opp_avatar, o.is_guest AS opp_is_guest
+       FROM games g
+       LEFT JOIN accounts o ON o.deleted_at IS NULL
+                           AND o.id = CASE WHEN g.player0_id = $1 THEN g.player1_id ELSE g.player0_id END
+      WHERE g.player0_id = $1 OR g.player1_id = $1
+      ORDER BY (g.status IN ('waiting','active')) DESC, g.last_activity_at DESC, g.id LIMIT 100`,
     [accountId],
   );
-  const out: GameSummary[] = [];
-  for (const game of rows) {
+  return rows.map((game) => {
     const slot = slotFor(game, accountId);
     const state = game.state;
     const actor = state ? currentActor(state) : null;
-    out.push({
+    return {
       id: game.id,
       status: game.status,
       mode: game.mode,
       inviteCode: game.status === 'waiting' ? game.invite_code : null,
-      opponent: await loadOpponent(deps.db, slot === 0 ? game.player1_id : game.player0_id),
+      opponent: game.opp_id
+        ? { id: game.opp_id, nickname: game.opp_nickname, avatar: game.opp_avatar, isGuest: game.opp_is_guest }
+        : null,
       myTurn: actor?.slot === slot,
       scores: state ? toPlayerView(state, slot).scores : null,
       mySlot: slot,
       winner: state?.winner ?? null,
       lastActivityAt: new Date(game.last_activity_at),
-    });
-  }
-  return out;
+    };
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -565,12 +579,17 @@ async function move<T>(
   return value;
 }
 
-/** Freigegebene Fragen der Kategorie in der aktuellen Fassung, mit deren Zählern für das Band. */
+/**
+ * Freigegebene Fragen der Kategorie in der aktuellen Fassung, mit deren Zählern für das Band und ob einer
+ * der Spieler sie schon gesehen hat. Gesehene Fragen werden nur für diese Kategorie geprüft: Alle gesehenen
+ * Fragen eines Vielspielers zu laden, wären zehntausende Zeilen pro Kategoriewahl.
+ */
 async function loadPoolForCategory(
   tx: Queryable,
   language: string,
   categoryId: string,
-): Promise<{ pool: PoolQuestion[]; tallies: Map<string, Tally> }> {
+  players: [string | null, string | null],
+): Promise<{ pool: PoolQuestion[]; tallies: Map<string, Tally>; seen: Set<string> }> {
   const { rows } = await tx.query<{
     id: string;
     category_id: string;
@@ -578,17 +597,21 @@ async function loadPoolForCategory(
     version: number;
     answers: number | null;
     correct: number | null;
+    seen: boolean;
   }>(
-    `SELECT q.id, q.category_id, v.correct_index, v.version, t.answers, t.correct
+    `SELECT q.id, q.category_id, v.correct_index, v.version, t.answers, t.correct,
+            EXISTS (SELECT 1 FROM seen_questions s
+                     WHERE s.question_id = q.id AND s.account_id IN ($3::uuid, $4::uuid)) AS seen
        FROM questions q
        JOIN question_versions v ON v.question_id = q.id AND v.version = q.current_version
        LEFT JOIN answer_tallies t ON t.question_id = q.id AND t.version = q.current_version
       WHERE q.status = 'approved' AND q.language = $1 AND q.category_id = $2`,
-    [language, categoryId],
+    [language, categoryId, players[0], players[1]],
   );
   return {
     pool: rows.map((r) => ({ id: r.id, categoryId: r.category_id, correctIndex: r.correct_index, version: r.version })),
     tallies: new Map(rows.map((r) => [r.id, { answers: r.answers ?? 0, correct: r.correct ?? 0 }])),
+    seen: new Set(rows.filter((r) => r.seen).map((r) => r.id)),
   };
 }
 
@@ -608,14 +631,10 @@ export async function chooseCategory(deps: GameDeps, gameId: string, accountId: 
   await move(deps, gameId, accountId, async ({ tx, game, slot, state, now }) => {
     // Zuerst die Regeln, damit ein unberechtigter Zug keine Fragen auswählt.
     checkCategoryChoice(state, slot, categoryId);
-    const { pool, tallies } = await loadPoolForCategory(tx, game.language, categoryId);
+    const players: [string | null, string | null] = [game.player0_id, game.player1_id];
+    const { pool, tallies, seen } = await loadPoolForCategory(tx, game.language, categoryId, players);
     const balancing = await loadBalancing(tx);
     const used = new Set(state.rounds.flatMap((r) => r.questions.map((q) => q.id)));
-    const seenRes = await tx.query<{ question_id: string }>(
-      `SELECT question_id FROM seen_questions WHERE account_id IN ($1, $2)`,
-      [game.player0_id, game.player1_id],
-    );
-    const seen = new Set(seenRes.rows.map((r) => r.question_id));
     let picked: PoolQuestion[];
     try {
       picked = pickQuestions(pool, categoryId, used, seen, rngOf(deps), GAME_CONFIG.questionsPerRound, {
@@ -626,15 +645,12 @@ export async function chooseCategory(deps: GameDeps, gameId: string, accountId: 
       throw new GameError('not_enough_questions', 'In dieser Kategorie sind nicht genug Fragen vorhanden');
     }
     const next = coreChooseCategory(state, slot, categoryId, picked, now.getTime());
-    for (const player of [game.player0_id, game.player1_id]) {
-      if (!player) continue;
-      for (const q of picked) {
-        await tx.query(
-          'INSERT INTO seen_questions (account_id, question_id, seen_at) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING',
-          [player, q.id, now],
-        );
-      }
-    }
+    await tx.query(
+      `INSERT INTO seen_questions (account_id, question_id, seen_at)
+       SELECT p, q, $3 FROM unnest($1::uuid[]) AS p, unnest($2::uuid[]) AS q
+       ON CONFLICT DO NOTHING`,
+      [players.filter((p) => p !== null), picked.map((q) => q.id), now],
+    );
     return { state: next, value: undefined };
   });
   return getGame(deps, gameId, accountId);
@@ -778,7 +794,19 @@ export async function processInactivity(
   let reminded = 0;
   let expired = 0;
 
-  const { rows } = await deps.db.query<{ id: string }>(`SELECT id FROM games WHERE status = 'active'`);
+  // Nur Partien, bei denen `checkInactivity` etwas tun kann: lange genug ohne Zug und noch nicht erinnert,
+  // oder schon verfallen. `last_activity_at` folgt dem Zustand (`saveState`), der Index deckt die Bedingung.
+  // Alle aktiven Partien einzeln zu sperren und zu laden, kostete mit vielen Spielern jeden Lauf viel Zeit.
+  const { rows } = await deps.db.query<{ id: string }>(
+    `SELECT id FROM games
+      WHERE status = 'active' AND last_activity_at <= $1
+        AND (last_activity_at <= $2 OR NOT coalesce((state->>'reminderSent')::boolean, false))
+      ORDER BY last_activity_at, id`,
+    [
+      new Date(now.getTime() - Math.min(GAME_CONFIG.reminderAfterHours, GAME_CONFIG.forfeitAfterHours) * HOUR),
+      new Date(now.getTime() - GAME_CONFIG.forfeitAfterHours * HOUR),
+    ],
+  );
   for (const { id } of rows) {
     const notifications = await deps.db.transaction(async (tx): Promise<Notification[]> => {
       const game = await loadGame(tx, id, true);

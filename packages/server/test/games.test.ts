@@ -546,6 +546,28 @@ describe('Spielzüge', () => {
     expect(seen.rows[0]!.n).toBe(18);
   });
 
+  it('nimmt ungesehene Fragen, auch wenn der Gegner die anderen gesehen hat und in anderen Kategorien viel gesehen ist', async () => {
+    const { gameId, a, b } = await startedGame();
+    const category = (await readState(gameId)).rounds[0]!.categoryChoices[0]!;
+    // Der Gegner kennt alle Fragen der Kategorie bis auf drei, Alice alle Fragen der anderen Kategorien.
+    const { rows } = await deps.db.query<{ id: string; category_id: string }>('SELECT id, category_id FROM questions ORDER BY id');
+    const inCategory = rows.filter((r) => r.category_id === category).map((r) => r.id);
+    const unseen = inCategory.slice(0, 3);
+    for (const r of rows) {
+      const viewer = r.category_id === category ? (unseen.includes(r.id) ? null : b) : a;
+      if (viewer) await deps.db.query('INSERT INTO seen_questions (account_id, question_id, seen_at) VALUES ($1, $2, $3)', [viewer, r.id, env.clock.now]);
+    }
+
+    await chooseCategory(deps, gameId, a, category);
+    const picked = (await readState(gameId)).rounds[0]!.questions.map((q) => q.id);
+    expect(picked.sort()).toEqual([...unseen].sort());
+    const seenByBoth = await deps.db.query(
+      'SELECT count(DISTINCT account_id)::int AS n FROM seen_questions WHERE question_id = ANY($1::uuid[])',
+      [picked],
+    );
+    expect(seenByBoth.rows[0]!.n).toBe(2);
+  });
+
   it('stellt und wertet eine Frage in der Fassung vom Rundenbeginn, auch nach einer Korrektur', async () => {
     const { gameId, a } = await startedGame();
     await chooseCategory(deps, gameId, a, (await readState(gameId)).rounds[0]!.categoryChoices[0]!);
@@ -606,6 +628,21 @@ describe('Übersicht', () => {
     const detail = await getGame(deps, gameId, a);
     expect(detail.opponent).toBeNull();
   });
+
+  it('nennt in der Liste den Gegner jeder Partie, gelöschte nicht', async () => {
+    const { a, b } = await startedGame();
+    const second = await startedGame();
+    await forfeitGame(deps, second.gameId, second.a);
+
+    const [forA] = await listGames(deps, a);
+    expect(forA!.opponent).toMatchObject({ id: b, nickname: 'Bob', isGuest: false });
+    const [forB] = await listGames(deps, b);
+    expect(forB!.opponent).toMatchObject({ id: a, nickname: 'Alice' });
+
+    await deps.db.query('UPDATE accounts SET deleted_at = $2 WHERE id = $1', [second.b, env.clock.now]);
+    const [forSecondA] = await listGames(deps, second.a);
+    expect(forSecondA!.opponent).toBeNull();
+  });
 });
 
 describe('Inaktivität', () => {
@@ -628,6 +665,24 @@ describe('Inaktivität', () => {
     expect(detail.status).toBe('forfeited');
     expect(detail.view?.winner).toBe(1); // Bob gewinnt, Alice war am Zug und hat nicht gespielt
     expect(events.at(-1)).toEqual({ accountId: b, gameId, kind: 'game_finished' });
+  });
+
+  it('nimmt sich nur Partien vor, bei denen etwas fällig ist', async () => {
+    const quiet = await startedGame();
+    env.clock.advance(25 * HOUR);
+    const fresh = await startedGame();
+    events.length = 0;
+
+    // Die frische Partie ist noch nicht dran; ihr Zustand bleibt unberührt.
+    const before = await readState(fresh.gameId);
+    expect(await processInactivity(deps)).toMatchObject({ reminded: 1, expired: 0 });
+    expect(events).toEqual([{ accountId: quiet.a, gameId: quiet.gameId, kind: 'reminder' }]);
+    expect(await readState(fresh.gameId)).toEqual(before);
+
+    // Erinnert und noch nicht verfallen: nichts zu tun. Danach verfallen beide nacheinander.
+    expect(await processInactivity(deps)).toMatchObject({ reminded: 0, expired: 0 });
+    env.clock.advance(48 * HOUR);
+    expect(await processInactivity(deps)).toMatchObject({ reminded: 1, expired: 1 });
   });
 
   it('setzt die Uhr bei jedem Zug zurück', async () => {

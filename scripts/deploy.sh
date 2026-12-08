@@ -34,6 +34,14 @@ if [ "$RUNNING" ]; then
   esac
 fi
 
+# Liegen die Daten noch im Volume von PostgreSQL 16, würde Postgres 19 mit leerer Datenbank starten.
+PROJECT=$(docker compose config | sed -n 's/^name: //p' | head -n 1)
+if docker volume inspect "${PROJECT}_pgdata" >/dev/null 2>&1 && ! docker volume inspect "${PROJECT}_postgres-data" >/dev/null 2>&1; then
+  echo "Die Datenbank liegt noch im Volume ${PROJECT}_pgdata (PostgreSQL 16)." >&2
+  echo "Erst scripts/postgres-upgrade.sh ausführen, siehe docs/deploy.md, Abschnitt PostgreSQL 19." >&2
+  exit 1
+fi
+
 echo "==> Sichere die Datenbank"
 docker compose up -d postgres
 docker compose run --rm --no-deps --entrypoint /bin/sh backup /backup.sh

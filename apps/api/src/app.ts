@@ -46,7 +46,6 @@ import {
   addSubscription,
   removeSubscription,
   listNotifications,
-  getLeaderboard,
   getPlayerStats,
   adminEditQuestion,
   adminListQuestions,
@@ -434,11 +433,9 @@ export function createApp(ctx: ApiContext) {
 
     .get('/api/leaderboards/:kind', async (c) => {
       const kind = z.enum(['weekly', 'elo', 'authors']).parse(c.req.param('kind'));
-      const board = await getLeaderboard(services.db, kind, {
+      const board = await services.leaderboards.get(kind, {
         viewerId: c.get('account')?.id ?? null,
         securedOnly: c.req.query('securedOnly') === '1',
-        now: now(),
-        timeZone: services.timeZone,
       });
       return c.json(board);
     })

@@ -9,6 +9,7 @@ import {
   getAccount,
   getSessionAccount,
   normalizeEmail,
+  purgeExpiredLogins,
   redeemCode,
   redeemLink,
   requestLogin,
@@ -133,6 +134,34 @@ describe('Sitzungen', () => {
     const { sessionToken } = await createGuest(env.deps, { ip: '5.5.5.7' });
     const { rows } = await env.deps.db.query('SELECT token_hash FROM sessions');
     expect(rows.map((r) => r.token_hash)).not.toContain(sessionToken);
+  });
+
+  it('vermerken die letzte Aktivität höchstens einmal pro Stunde', async () => {
+    const { account, sessionToken } = await createGuest(env.deps, { ip: '5.5.5.8' });
+    const lastSeen = async () =>
+      (await env.deps.db.query<{ t: Date }>('SELECT last_seen_at AS t FROM accounts WHERE id = $1', [account.id])).rows[0]!.t.getTime();
+    const created = await lastSeen();
+
+    env.clock.advance(30 * MINUTE);
+    await getSessionAccount(env.deps.db, sessionToken, env.clock.now);
+    expect(await lastSeen()).toBe(created);
+
+    env.clock.advance(31 * MINUTE);
+    await getSessionAccount(env.deps.db, sessionToken, env.clock.now);
+    expect(await lastSeen()).toBe(env.clock.now.getTime());
+  });
+
+  it('werden nach Ablauf gelöscht, Login-Token einen Tag später', async () => {
+    const { sessionToken } = await createGuest(env.deps, { ip: '5.5.5.9' });
+    await requestLogin(env.deps, { email: 'weg@example.com', ip: '5.5.5.9' });
+    const count = async (table: string) => (await env.deps.db.query<{ n: number }>(`SELECT count(*)::int AS n FROM ${table}`)).rows[0]!.n;
+    const sessionsBefore = await count('sessions');
+    expect(await purgeExpiredLogins(env.deps.db, env.clock.now)).toEqual({ sessions: 0, loginTokens: 0 });
+
+    env.clock.advance(366 * DAY);
+    expect(await purgeExpiredLogins(env.deps.db, env.clock.now)).toEqual({ sessions: sessionsBefore, loginTokens: 1 });
+    expect(await getSessionAccount(env.deps.db, sessionToken, env.clock.now)).toBeNull();
+    expect(await count('login_tokens')).toBe(0);
   });
 
   it('kennen keine erfundenen Token', async () => {

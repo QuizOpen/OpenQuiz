@@ -4,14 +4,16 @@
 # Die App lauscht auf Port 3000; davor gehört ein Reverse-Proxy mit HTTPS (z. B. Caddy oder nginx).
 services:
   postgres:
-    image: postgres:16-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_USER: openquiz
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD in .env setzen}
       POSTGRES_DB: openquiz
+    # Ab PostgreSQL 18 liegen die Daten unter /var/lib/postgresql/<Version>/docker. Das Volume pgdata
+    # (PostgreSQL 16) übernimmt scripts/postgres-upgrade.sh, siehe docs/deploy.md.
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - postgres-data:/var/lib/postgresql
     healthcheck:
       test: ['CMD-SHELL', 'pg_isready -U openquiz']
       interval: 10s
@@ -35,7 +37,7 @@ services:
 
   # Tägliche Sicherung der Datenbank nach ./backups, die letzten 14 Tage bleiben erhalten.
   backup:
-    image: postgres:16-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     depends_on:
       postgres:
@@ -52,4 +54,4 @@ services:
     entrypoint: ['/bin/sh', '-c', 'while true; do /bin/sh /backup.sh; sleep 86400; done']
 
 volumes:
-  pgdata:
+  postgres-data:
