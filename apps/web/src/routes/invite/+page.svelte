@@ -1,10 +1,10 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
   import { onMount } from 'svelte';
-  import { api, inviteUrl, type ApiOutput } from '$lib/api';
-  import { session } from '$lib/session.svelte';
-  import InviteShare from '$lib/InviteShare.svelte';
-  import { t } from '$lib/i18n.svelte';
+  import { api, inviteUrl, type ApiOutput } from '#lib/api.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import InviteShare from '#lib/InviteShare.svelte';
+  import { t } from '#lib/i18n.svelte.ts';
 
   type Friend = ApiOutput<'GET', '/friends'>['friends'][number];
 

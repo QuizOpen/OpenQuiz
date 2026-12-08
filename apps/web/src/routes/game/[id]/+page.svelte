@@ -2,17 +2,17 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { onMount, untrack } from 'svelte';
-  import { APP_MODE, api, inviteUrl, type ApiOutput } from '$lib/api';
-  import InviteShare from '$lib/InviteShare.svelte';
-  import NotifyPrompt from '$lib/NotifyPrompt.svelte';
-  import { notifications, watchTurns } from '$lib/notifications.svelte';
-  import { session } from '$lib/session.svelte';
-  import { REPORT_REASON_KEYS, categoryName, reportReason as reasonLabel, t } from '$lib/i18n.svelte';
-  import { browserClock, createTurn, emptyTurnView } from '$lib/turn';
+  import { APP_MODE, api, inviteUrl, type ApiOutput } from '#lib/api.ts';
+  import InviteShare from '#lib/InviteShare.svelte';
+  import NotifyPrompt from '#lib/NotifyPrompt.svelte';
+  import { notifications, watchTurns } from '#lib/notifications.svelte.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { REPORT_REASON_KEYS, categoryName, reportReason as reasonLabel, t } from '#lib/i18n.svelte.ts';
+  import { browserClock, createTurn, emptyTurnView } from '#lib/turn.ts';
 
   const id = $derived(page.params.id ?? '');
 
-  /** Zug-Ablauf (Frage holen, Countdown, Antwort): siehe $lib/turn.ts. */
+  /** Zug-Ablauf (Frage holen, Countdown, Antwort): siehe #lib/turn.ts. */
   const ui = $state(emptyTurnView());
   const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
   const fail = (e: unknown) => (ui.error = e instanceof Error ? e.message : t('common.error'));

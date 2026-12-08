@@ -2,9 +2,9 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { onMount } from 'svelte';
-  import { api } from '$lib/api';
-  import { session } from '$lib/session.svelte';
-  import { i18n, languageName, t } from '$lib/i18n.svelte';
+  import { api } from '#lib/api.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { i18n, languageName, t } from '#lib/i18n.svelte.ts';
 
   let creator = $state<string | null>(null);
   let expired = $state(false);
@@ -34,7 +34,7 @@
       // Ohne Konto wird automatisch ein Gast angelegt: ein Tipp genügt.
       await session.ensure();
       const res = await api('POST', '/invites/:code/join', { params: { code } });
-      await goto(`/game/${res.gameId}`, { replaceState: true });
+      await goto(`/game/${res.gameId}`, { replace: true });
     } catch (e) {
       error = e instanceof Error ? e.message : t('common.error');
       joining = false;
