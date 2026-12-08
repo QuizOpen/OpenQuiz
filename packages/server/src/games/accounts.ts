@@ -1,12 +1,13 @@
 import type { AccountTransfer } from '../db/types';
 
 /**
- * Partien, Blockierungen und Gegnersuche eines Kontos gehen auf ein anderes über.
+ * Partien, Blockierungen, Gegnersuche und persönliche Einladungslinks eines Kontos gehen auf ein anderes über.
+ * Die Links des alten Kontos bleiben so gültig und führen zum neuen.
  * Partien beider Konten gegeneinander bleiben beim alten Konto (eine Partie gegen sich selbst
  * gibt es nicht) und zeigen nach dessen Löschung einen gelöschten Gegner.
  */
 export const gameAccountTransfer: AccountTransfer = {
-  columns: ['games.player0_id', 'games.player1_id', 'blocks.blocker_id', 'blocks.blocked_id', 'matchmaking_queue.account_id'],
+  columns: ['games.player0_id', 'games.player1_id', 'blocks.blocker_id', 'blocks.blocked_id', 'matchmaking_queue.account_id', 'invite_links.account_id'],
   async transfer(tx, fromId, toId) {
     for (const [slot, col, other] of [[0, 'player0_id', 'player1_id'], [1, 'player1_id', 'player0_id']] as const) {
       await tx.query(
@@ -32,5 +33,6 @@ export const gameAccountTransfer: AccountTransfer = {
     await tx.query('DELETE FROM blocks WHERE blocker_id = $1 OR blocked_id = $1', [fromId]);
     // Eine laufende Gegnersuche des alten Kontos endet; das neue sucht bei Bedarf selbst.
     await tx.query('DELETE FROM matchmaking_queue WHERE account_id = $1', [fromId]);
+    await tx.query('UPDATE invite_links SET account_id = $2 WHERE account_id = $1', [fromId, toId]);
   },
 };

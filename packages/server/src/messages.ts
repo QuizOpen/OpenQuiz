@@ -47,6 +47,8 @@ const CATALOG = {
   'Als Gast kannst du höchstens {limit} Partien gleichzeitig spielen. Sichere dein Konto per E-Mail für mehr.':
     'As a guest you can play at most {limit} games at once. Secure your account by email for more.',
   'Du kannst höchstens {limit} Partien gleichzeitig spielen.': 'You can play at most {limit} games at once.',
+  '{name} spielt gerade zu viele Partien gleichzeitig. Versuche es später noch einmal.':
+    '{name} is playing too many games at once right now. Please try again later.',
   'Es sind noch nicht genug Fragen für eine Partie vorhanden': 'There are not enough questions for a game yet',
   'In dieser Kategorie sind nicht genug Fragen vorhanden': 'There are not enough questions in this category',
   'Runde nicht gefunden': 'Round not found',

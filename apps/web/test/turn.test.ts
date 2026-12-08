@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { AnswerOutcome, GameDetail, Question } from '../src/lib/api';
-import { createTurn, emptyTurnView, type Turn, type TurnClock, type TurnView } from '../src/lib/turn';
+import { TURN_TIMING, createTurn, emptyTurnView, type Turn, type TurnClock, type TurnView } from '../src/lib/turn';
 
 /** Partie, in der Slot 0 die Frage `answered` der Runde 0 beantworten muss (oder der Gegner am Zug ist). */
 function game(opts: { turn: 'mine' | 'theirs' | 'choose'; answered?: number }): GameDetail {
@@ -104,6 +104,43 @@ describe('Zug auf der Spielseite', () => {
     expect(view.started).toBe(false);
     expect(view.question).toBeNull();
     expect(tick).toBeNull();
+  });
+
+  // Fehler: Nach der letzten Frage eines Zugs zeigte die Seite sofort den Gegner oder das Ergebnis,
+  // die richtige Antwort war nicht zu sehen.
+  it('zeigt die Auflösung der letzten Frage länger, auch wenn Polling währenddessen nachlädt', async () => {
+    next.answer = game({ turn: 'theirs' });
+    next.load = game({ turn: 'mine' });
+    const seen: { ms: number; feedback: boolean; question: boolean }[] = [];
+    const watching: TurnClock = {
+      ...clock,
+      sleep: async (ms) => {
+        if (view.feedback) {
+          next.load = game({ turn: 'theirs' });
+          await turn.load();
+        }
+        seen.push({ ms, feedback: !!view.feedback, question: !!view.question });
+      },
+    };
+    turn = createTurn(
+      view,
+      {
+        load: async () => next.load,
+        startQuestion: async () => question(),
+        answer: async () => ({ correct: false, correctIndex: 3, timedOut: false, game: next.answer }) as unknown as AnswerOutcome,
+        chooseCategory: async () => next.category,
+      },
+      watching,
+      { errorText: String },
+    );
+    await turn.load();
+    await turn.start();
+    seen.length = 0;
+    await turn.answer(0);
+    expect(seen).toEqual([{ ms: TURN_TIMING.feedbackLastMs, feedback: true, question: true }]);
+    expect(view.feedback).toBeNull();
+    expect(view.question).toBeNull();
+    expect(view.started).toBe(false);
   });
 
   it('startet nach der Kategoriewahl direkt die erste Frage', async () => {
