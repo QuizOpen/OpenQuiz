@@ -164,8 +164,9 @@ export async function playOut(deps: GameDeps, gameId: string, ids: [string, stri
 
 /** Freundespartie von a (Slot 0) gegen b, komplett gespielt. */
 export async function playFriendGame(deps: GameDeps, a: string, b: string, correct: [boolean, boolean]): Promise<string> {
-  const { inviteCode } = await createFriendGame(deps, a);
-  const { gameId } = await joinFriendGame(deps, inviteCode, b);
+  // b lädt ein, a nimmt an und ist damit Spieler 0.
+  const { inviteCode } = await createFriendGame(deps, b);
+  const { gameId } = await joinFriendGame(deps, inviteCode, a);
   await playOut(deps, gameId, [a, b], correct);
   return gameId;
 }

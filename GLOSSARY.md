@@ -17,7 +17,7 @@ Die Handlung, die gerade ein **Spieler** schuldet: eine **Kategorie** wählen od
 _Avoid_: Turn, Spielzug (für die ganze Runde)
 
 **Kategorie**:
-Ein Themengebiet, aus dem der wählende **Spieler** einer **Runde** eine von drei angebotenen nimmt.
+Ein Themengebiet, aus dem der wählende **Spieler** einer **Runde** eine von drei angebotenen nimmt. Eine gespielte Kategorie wird in derselben **Partie** nicht noch einmal angeboten.
 _Avoid_: Thema, Rubrik
 
 **Freundespartie**:
@@ -25,8 +25,12 @@ Eine **Partie** über einen Einladungslink; sie verändert kein **Elo**.
 _Avoid_: Privatspiel
 
 **Einladungslink**:
-Der persönliche Link eines **Spielers**. Er läuft nie ab; jeder, der ihn öffnet, startet eine neue **Freundespartie** gegen ihn (läuft zwischen beiden schon eine, geht es dorthin).
+Der persönliche Link eines **Spielers**. Er läuft nie ab; jeder, der ihn öffnet, startet eine neue **Freundespartie** gegen ihn und ist darin zuerst am **Zug** (läuft zwischen beiden schon eine, geht es dorthin).
 _Avoid_: Einladungscode (das ist nur der Teil im Link)
+
+**Freund**:
+Ein **Spieler**, den ein anderer nach einer gemeinsamen **Partie** in seine Freundesliste aufgenommen hat, um ihn direkt zu einer **Freundespartie** herauszufordern; wer herausfordert, ist zuerst am **Zug**. Die Liste gehört dem, der sie anlegt; Blockieren beendet die Freundschaft in beide Richtungen.
+_Avoid_: Kontakt, Follower
 
 **Zufallspartie**:
 Eine **Partie** gegen einen über die Gegnersuche gefundenen **Spieler** gleicher Sprache und ähnlichen **Elos**.

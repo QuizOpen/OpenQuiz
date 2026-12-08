@@ -75,6 +75,8 @@ export interface GameDetail {
   inviteCode: string | null;
   /** `null`, wenn der Gegner (noch) fehlt oder sein Konto gelöscht wurde. */
   opponent: OpponentInfo | null;
+  /** Der Gegner steht in der Freundesliste des Spielers. */
+  opponentIsFriend: boolean;
   view: PlayerView | null;
   categories: Record<string, string>;
   /** Elo-Änderung des Spielers nach einer beendeten Zufallspartie. */

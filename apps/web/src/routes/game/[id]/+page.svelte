@@ -107,6 +107,18 @@
     void goto('/contribute');
   }
 
+  /** Speichert den Gegner in der Freundesliste, um ihn später direkt herauszufordern. */
+  async function addFriend() {
+    const opponent = detail?.opponent;
+    if (!opponent) return;
+    try {
+      await api('POST', '/friends/:accountId', { params: { accountId: opponent.id } });
+      if (ui.detail) ui.detail = { ...ui.detail, opponentIsFriend: true };
+    } catch (e) {
+      fail(e);
+    }
+  }
+
   /** Startet sofort eine neue Partie gegen denselben Gegner. */
   async function rematch() {
     try {
@@ -248,8 +260,10 @@
         {/if}
         <div class="row wrap">
           {#if detail.mode === 'friend' && detail.opponent}<button onclick={rematch}>{t('game.rematch')}</button>{/if}
+          {#if detail.opponent && !detail.opponentIsFriend}<button class="secondary" onclick={addFriend}>{t('friends.add')}</button>{/if}
           <a class="button secondary" href="/">{t('common.home')}</a>
         </div>
+        {#if detail.opponent && detail.opponentIsFriend}<p class="muted small">{t('friends.added')}</p>{/if}
       </div>
     {:else if myTurn && turn?.action === 'choose_category'}
       <div class="card stack">
@@ -358,9 +372,12 @@
   .fill { height: 100%; background: var(--primary); transition: width 0.1s linear; }
   .fill.low { background: var(--bad); }
   .rounds { display: grid; gap: 0.35rem; }
-  .round { display: grid; grid-template-columns: 1.25rem 1fr auto auto; gap: 0.75rem; align-items: center; padding: 0.25rem 0.5rem; border-radius: 8px; }
+  /* Feste Spaltenbreiten: Jede Zeile ist ein eigenes Grid, die Spalten sollen trotzdem untereinander stehen. */
+  .round { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr) 3.6rem 3.6rem; gap: 0.75rem; align-items: center; padding: 0.25rem 0.5rem; border-radius: 8px; }
   .round.current { background: var(--bg); }
-  .marks { letter-spacing: 0.15rem; font-size: 0.9rem; }
+  .marks { display: flex; justify-content: space-between; font-size: 0.9rem; }
+  /* ●, ✕ und ○ sind verschieden breit; jedes Zeichen bekommt dieselbe Zelle. */
+  .marks > span { width: 1.1rem; text-align: center; }
   .cname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   button.round { font: inherit; font-weight: 400; width: 100%; text-align: left; background: transparent; color: var(--text); border: 0; border-radius: 8px; padding: 0.25rem 0.5rem; cursor: pointer; }
   button.round:hover, button.round.open { background: var(--bg); }

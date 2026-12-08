@@ -153,13 +153,25 @@ export async function isBlocked(tx: Queryable, a: string, b: string): Promise<bo
   return rowCount > 0;
 }
 
-/** Ein Spieler blockiert einen anderen: Beide bekommen sich nicht mehr als Gegner. */
+/** Ein Spieler blockiert einen anderen: Beide bekommen sich nicht mehr als Gegner und sind keine Freunde mehr. */
 export async function blockAccount(deps: GameDeps, blockerId: string, targetId: string): Promise<void> {
   if (blockerId === targetId) throw new GameError('rule_violation', 'Du kannst dich nicht selbst blockieren');
-  await deps.db.query(
-    'INSERT INTO blocks (blocker_id, blocked_id, created_at) SELECT $1, id, $3 FROM accounts WHERE id = $2 ON CONFLICT DO NOTHING',
-    [blockerId, targetId, nowOf(deps)],
-  );
+  await deps.db.transaction(async (tx) => {
+    await tx.query(
+      'INSERT INTO blocks (blocker_id, blocked_id, created_at) SELECT $1, id, $3 FROM accounts WHERE id = $2 ON CONFLICT DO NOTHING',
+      [blockerId, targetId, nowOf(deps)],
+    );
+    await tx.query(
+      'DELETE FROM friends WHERE (account_id = $1 AND friend_id = $2) OR (account_id = $2 AND friend_id = $1)',
+      [blockerId, targetId],
+    );
+  });
+}
+
+export async function isFriend(tx: Queryable, accountId: string, friendId: string | null): Promise<boolean> {
+  if (!friendId) return false;
+  const { rowCount } = await tx.query('SELECT 1 FROM friends WHERE account_id = $1 AND friend_id = $2', [accountId, friendId]);
+  return rowCount > 0;
 }
 
 export async function unblockAccount(deps: GameDeps, blockerId: string, targetId: string): Promise<void> {
@@ -229,7 +241,7 @@ async function findPersonalInvite(tx: Queryable, code: string): Promise<Personal
   return r ? { language: r.language, owner: { id: r.id, nickname: r.nickname, avatar: r.avatar, isGuest: r.is_guest } } : null;
 }
 
-interface Player {
+export interface Player {
   id: string;
   nickname: string;
 }
@@ -238,7 +250,7 @@ interface Player {
  * Startet sofort eine Freundespartie: `starter` ist zuerst dran, `actor` hat sie ausgelöst (einer der beiden).
  * Läuft zwischen beiden schon eine Freundespartie, geht es dorthin statt in eine zweite (`started: false`).
  */
-async function startFriendGameNow(
+export async function startFriendGameNow(
   deps: GameDeps,
   starter: Player,
   second: Player,
@@ -343,7 +355,7 @@ async function playableCategories(deps: GameDeps, tx: Queryable, language: strin
   return rows.map((r) => r.category_id);
 }
 
-/** Startet die Partie, sobald beide Spieler feststehen. Die Zeile muss gesperrt sein. */
+/** Startet die Partie, sobald beide Spieler feststehen; `player0` wählt die erste Kategorie. Die Zeile muss gesperrt sein. */
 export async function startGame(
   deps: GameDeps,
   tx: Queryable,
@@ -373,19 +385,20 @@ export async function startGame(
   return state;
 }
 
-/** Nimmt eine Einladung an (persönlicher Link oder wartende Partie). Nach dem Beitritt ist der Einladende zuerst dran. */
+/**
+ * Nimmt eine Einladung an (persönlicher Link oder wartende Partie). Der Eingeladene ist gerade da und
+ * beginnt sofort; der Einladende erfährt es mit „Du bist dran“, sobald er spielen kann.
+ */
 export async function joinFriendGame(deps: GameDeps, inviteCode: string, accountId: string): Promise<{ gameId: string }> {
   const personal = await findPersonalInvite(deps.db, inviteCode);
   if (personal) {
-    // Der Besitzer ist zuerst dran.
     const joiner = await loadOpponent(deps.db, accountId);
     if (!joiner) throw new GameError('forbidden', 'Konto nicht gefunden');
-    const joined = await startFriendGameNow(deps, personal.owner, joiner, accountId, personal.language);
-    if (joined.started) await notify(deps, personal.owner.id, joined.gameId, 'game_started');
+    const joined = await startFriendGameNow(deps, joiner, personal.owner, accountId, personal.language);
     return { gameId: joined.gameId };
   }
   const now = nowOf(deps);
-  const result = await deps.db.transaction(async (tx) => {
+  return deps.db.transaction(async (tx) => {
     const found = await tx.query<{ id: string }>(
       `SELECT id FROM games WHERE invite_code = $1 AND status = 'waiting' FOR UPDATE`,
       [inviteCode],
@@ -399,11 +412,10 @@ export async function joinFriendGame(deps: GameDeps, inviteCode: string, account
     }
     if (await isBlocked(tx, creator, accountId)) throw new GameError('blocked', 'Diese Partie ist nicht möglich');
     await assertBelowGameLimit(deps, tx, accountId);
-    await startGame(deps, tx, game, creator, accountId, now);
-    return { gameId: game.id, creator };
+    // Der Beitretende wird Spieler 0 und beginnt.
+    await startGame(deps, tx, game, accountId, creator, now);
+    return { gameId: game.id };
   });
-  await notify(deps, result.creator, result.gameId, 'game_started');
-  return { gameId: result.gameId };
 }
 
 /** Zieht eine wartende Einladung zurück. */
@@ -420,7 +432,7 @@ export async function cancelWaitingGame(deps: GameDeps, gameId: string, accountI
 // Ansichten
 // ---------------------------------------------------------------------------
 
-async function loadOpponent(tx: Queryable, id: string | null): Promise<OpponentInfo | null> {
+export async function loadOpponent(tx: Queryable, id: string | null): Promise<OpponentInfo | null> {
   if (!id) return null;
   const { rows } = await tx.query<{ id: string; nickname: string; avatar: string | null; is_guest: boolean }>(
     'SELECT id, nickname, avatar, is_guest FROM accounts WHERE id = $1 AND deleted_at IS NULL',
@@ -444,6 +456,7 @@ export async function getGame(deps: GameDeps, gameId: string, accountId: string)
     mode: game.mode,
     inviteCode: game.status === 'waiting' ? game.invite_code : null,
     opponent: await loadOpponent(deps.db, opponentId),
+    opponentIsFriend: await isFriend(deps.db, accountId, opponentId),
     view: state ? toPlayerView(state, slot) : null,
     categories: Object.fromEntries(cats.rows.map((c) => [c.id, c.name])),
     eloChange,

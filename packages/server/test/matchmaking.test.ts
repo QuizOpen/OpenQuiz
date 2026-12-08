@@ -203,8 +203,8 @@ describe('Elo nach Zufallspartien', () => {
     const { createFriendGame, joinFriendGame } = await import('../src/games');
     const a = await makeAccount(deps.db);
     const b = await makeAccount(deps.db);
-    const { inviteCode } = await createFriendGame(deps, a);
-    const { gameId } = await joinFriendGame(deps, inviteCode, b);
+    const { inviteCode } = await createFriendGame(deps, b);
+    const { gameId } = await joinFriendGame(deps, inviteCode, a);
     await playOut(gameId, [a, b], [true, false]);
     expect(await elo(a)).toBe(1000);
     expect(await elo(b)).toBe(1000);
