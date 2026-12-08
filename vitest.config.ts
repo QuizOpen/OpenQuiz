@@ -3,10 +3,11 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 
-// apps/web/tsconfig.json erweitert die von SvelteKit erzeugte .svelte-kit/tsconfig.json. Fehlt sie (frischer
-// Checkout oder Worktree), bricht das Übersetzen der Web-Tests ab. Darum erzeugt sie `npm test` selbst.
+// apps/web/tsconfig.json erweitert $app/tsconfig, das SvelteKit nach apps/web/node_modules/$app/tsconfig.json
+// schreibt. Fehlt es (frischer Checkout oder Worktree), bricht das Übersetzen der Web-Tests ab. Darum erzeugt
+// es `npm test` selbst.
 const web = fileURLToPath(new URL('apps/web/', import.meta.url));
-if (!existsSync(`${web}.svelte-kit/tsconfig.json`)) {
+if (!existsSync(`${web}node_modules/$app/tsconfig.json`)) {
   execFileSync('npx', ['svelte-kit', 'sync'], { cwd: web, stdio: 'inherit' });
 }
 

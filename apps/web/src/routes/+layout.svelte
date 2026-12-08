@@ -1,8 +1,8 @@
 <script lang="ts">
   import '../app.css';
-  import UserMenu from '$lib/UserMenu.svelte';
-  import LangSwitch from '$lib/LangSwitch.svelte';
-  import logo from '$lib/assets/logo.svg';
+  import UserMenu from '#lib/UserMenu.svelte';
+  import LangSwitch from '#lib/LangSwitch.svelte';
+  import logo from '#lib/assets/logo.svg';
   let { children } = $props();
 </script>
 

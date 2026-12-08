@@ -1,9 +1,9 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { api, type ApiOutput, type Category, type QuestionContent } from '$lib/api';
-  import QuestionForm from '$lib/QuestionForm.svelte';
-  import { session } from '$lib/session.svelte';
-  import { i18n, languageName, t } from '$lib/i18n.svelte';
+  import { api, type ApiOutput, type Category, type QuestionContent } from '#lib/api.ts';
+  import QuestionForm from '#lib/QuestionForm.svelte';
+  import { session } from '#lib/session.svelte.ts';
+  import { i18n, languageName, t } from '#lib/i18n.svelte.ts';
 
   type Mine = ApiOutput<'GET', '/contributions'>['contributions'][number];
   interface Correction { questionId: string; categoryId: string; content: QuestionContent }

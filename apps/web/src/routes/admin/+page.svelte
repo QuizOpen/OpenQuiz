@@ -1,11 +1,11 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { api, type ApiOutput, type Category, type QuestionContent } from '$lib/api';
-  import QuestionForm from '$lib/QuestionForm.svelte';
-  import StatsLine from '$lib/StatsLine.svelte';
-  import StatsPanel from '$lib/StatsPanel.svelte';
-  import { session } from '$lib/session.svelte';
-  import { categoryName, t } from '$lib/i18n.svelte';
+  import { api, type ApiOutput, type Category, type QuestionContent } from '#lib/api.ts';
+  import QuestionForm from '#lib/QuestionForm.svelte';
+  import StatsLine from '#lib/StatsLine.svelte';
+  import StatsPanel from '#lib/StatsPanel.svelte';
+  import { session } from '#lib/session.svelte.ts';
+  import { categoryName, t } from '#lib/i18n.svelte.ts';
 
   type AQ = ApiOutput<'GET', '/admin/questions'>['questions'][number];
   type AA = ApiOutput<'GET', '/admin/accounts'>['accounts'][number];

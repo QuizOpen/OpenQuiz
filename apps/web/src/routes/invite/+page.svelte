@@ -1,9 +1,9 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { api, inviteUrl } from '$lib/api';
-  import { session } from '$lib/session.svelte';
-  import InviteShare from '$lib/InviteShare.svelte';
-  import { t } from '$lib/i18n.svelte';
+  import { api, inviteUrl } from '#lib/api.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import InviteShare from '#lib/InviteShare.svelte';
+  import { t } from '#lib/i18n.svelte.ts';
 
   let link = $state('');
   let error = $state('');

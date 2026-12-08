@@ -1,8 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { api, type Leaderboard } from '$lib/api';
-  import { session } from '$lib/session.svelte';
-  import { t } from '$lib/i18n.svelte';
+  import { api, type Leaderboard } from '#lib/api.ts';
+  import { session } from '#lib/session.svelte.ts';
+  import { t } from '#lib/i18n.svelte.ts';
 
   type Kind = Leaderboard['kind'];
   const TABS: { kind: Kind; label: () => string; unit: () => string }[] = [
