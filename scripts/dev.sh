@@ -15,7 +15,7 @@ cd "$(dirname "$0")/.."
 LOGS=.logs
 mkdir -p "$LOGS"
 
-env_get() { [ -f .env ] && sed -n "s/^$1=//p" .env | tail -1 || true; }
+env_get() { [ -f .env ] || return 0; sed -n "s/^$1=//p" .env | tail -1; }
 env_set() {
   if grep -q "^$1=" .env; then sed -i "s|^$1=.*|$1=$2|" .env; else echo "$1=$2" >>.env; fi
 }
@@ -67,7 +67,7 @@ prepare_worktree() {
     port_busy "$web" && continue
     break
   done
-  db=openquiz_$(basename "$PWD" | tr 'A-Z' 'a-z' | tr -c 'a-z0-9\n' '_')
+  db=openquiz_$(basename "$PWD" | tr '[:upper:]' '[:lower:]' | tr -c 'a-z0-9\n' '_')
   env_set PORT "$api"
   env_set WEB_PORT "$web"
   env_set PUBLIC_BASE_URL "http://localhost:$web"
