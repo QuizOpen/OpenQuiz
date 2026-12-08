@@ -11,6 +11,7 @@ import {
   renderMessage,
   type Message,
   cancelWaitingGame,
+  changeAvatar,
   changeNickname,
   chooseCategory,
   createFriendGame,
@@ -286,8 +287,10 @@ export function createApp(ctx: ApiContext) {
 
     .patch('/api/me', async (c) => {
       const account = requireAccount(c);
-      const { nickname } = await json(c, z.object({ nickname: z.string().max(60) }));
-      const updated = await changeNickname(services.db, account.id, nickname, { allowReserved: account.isAdmin });
+      const body = await json(c, z.object({ nickname: z.string().max(60).optional(), avatar: z.string().max(40).nullable().optional() }));
+      let updated = account;
+      if (body.nickname !== undefined) updated = await changeNickname(services.db, account.id, body.nickname, { allowReserved: account.isAdmin });
+      if (body.avatar !== undefined) updated = await changeAvatar(services.db, account.id, body.avatar);
       return c.json({ account: view(updated) });
     })
 

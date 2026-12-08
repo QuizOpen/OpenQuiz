@@ -88,6 +88,19 @@ describe('Grundlagen', () => {
     expect(filtered.status).toBe(400);
     expect(filtered.body.error.code).toBe('invalid_nickname');
   });
+
+  it('speichert den gewählten Avatar und nimmt ihn mit null zurück', async () => {
+    const guest = await newGuest();
+    const set = await call('PATCH', '/api/me', { token: guest.token, body: { avatar: 'fuchs-3-1' } });
+    expect(set.status).toBe(200);
+    expect(set.body.account).toMatchObject({ avatar: 'fuchs-3-1' });
+    const bad = await call('PATCH', '/api/me', { token: guest.token, body: { avatar: 'fuchs-3-9' } });
+    expect(bad.status).toBe(400);
+    expect(bad.body.error.code).toBe('invalid_avatar');
+    expect((await call('GET', '/api/me', { token: guest.token })).body.account.avatar).toBe('fuchs-3-1');
+    const reset = await call('PATCH', '/api/me', { token: guest.token, body: { avatar: null } });
+    expect(reset.body.account.avatar).toBeNull();
+  });
 });
 
 describe('Gast und Sitzung', () => {

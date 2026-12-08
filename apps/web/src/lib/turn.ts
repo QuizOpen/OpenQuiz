@@ -14,6 +14,8 @@ export interface Feedback {
   correct: boolean;
   correctIndex: number;
   timedOut: boolean;
+  /** Wahl des Gegners in eigener Reihenfolge, sobald er die Frage gespielt hat (siehe `AnswerOutcome`). */
+  opponent: { choice: number | null } | null;
 }
 
 /** Was die Seite über den Zug anzeigt. Die Seite übergibt ein `$state`-Objekt, damit Änderungen reaktiv sind. */
@@ -46,10 +48,11 @@ export interface TurnClock {
 }
 
 /**
+ * `opponentMs`: Zeigt die Auflösung auch die Wahl des Gegners, bleibt sie so viel länger stehen.
  * `feedbackLastMs`: Auflösung der letzten Frage eines Zugs. Danach wechselt die Seite zum Gegner oder
  * zum Ergebnis; ohne eigene, längere Pause verschwindet die richtige Antwort sofort.
  */
-export const TURN_TIMING = { introMs: 1900, introReducedMs: 600, feedbackMs: 1500, feedbackLastMs: 2500, tickMs: 100 } as const;
+export const TURN_TIMING = { introMs: 1900, introReducedMs: 600, feedbackMs: 1500, feedbackLastMs: 2500, opponentMs: 800, tickMs: 100 } as const;
 
 export function emptyTurnView(): TurnView {
   return { detail: null, question: null, feedback: null, intro: null, timeLeft: 0, started: false, busy: false, error: '' };
@@ -155,7 +158,7 @@ export function createTurn(view: TurnView, api: TurnApi, clock: TurnClock, opts:
     stop();
     try {
       const out = await api.answer(choice);
-      view.feedback = { choice, correct: out.correct, correctIndex: out.correctIndex, timedOut: out.timedOut };
+      view.feedback = { choice, correct: out.correct, correctIndex: out.correctIndex, timedOut: out.timedOut, opponent: out.opponentAnswer };
       view.detail = out.game;
     } catch (e) {
       fail(e);
@@ -164,7 +167,8 @@ export function createTurn(view: TurnView, api: TurnApi, clock: TurnClock, opts:
       return;
     }
     // Endet mit dieser Antwort der Zug (Gegner dran oder Partie vorbei), bleibt die Auflösung länger stehen.
-    await clock.sleep(myAnswerTurn() ? TURN_TIMING.feedbackMs : TURN_TIMING.feedbackLastMs);
+    const pause = myAnswerTurn() ? TURN_TIMING.feedbackMs : TURN_TIMING.feedbackLastMs;
+    await clock.sleep(pause + (view.feedback?.opponent ? TURN_TIMING.opponentMs : 0));
     view.feedback = null;
     view.question = null;
     view.busy = false;

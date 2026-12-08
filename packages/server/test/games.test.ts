@@ -379,6 +379,25 @@ describe('Spielzüge', () => {
     expect(res.game.view?.rounds[0]?.myAnswers[0]?.correct).toBe(true);
   });
 
+  it('zeigt nach der eigenen Antwort, was der Gegner gewählt hat, in der eigenen Reihenfolge', async () => {
+    const { gameId, a, b } = await startedGame();
+    await chooseCategory(deps, gameId, a, (await readState(gameId)).rounds[0]!.categoryChoices[0]!);
+    // A wählt die gespeicherte Antwort 2, lässt bei Frage 2 die Zeit ablaufen und beantwortet Frage 3.
+    await startQuestion(deps, gameId, a);
+    const first = await submitAnswer(deps, gameId, a, shownIndex(gameId, 0, 0, 0, 2));
+    expect(first.opponentAnswer).toBeNull();
+    await startQuestion(deps, gameId, a);
+    await submitAnswer(deps, gameId, a, null);
+    await startQuestion(deps, gameId, a);
+    await submitAnswer(deps, gameId, a, 0);
+
+    await startQuestion(deps, gameId, b);
+    const seen = await submitAnswer(deps, gameId, b, 0);
+    expect(seen.opponentAnswer).toEqual({ choice: shownIndex(gameId, 1, 0, 0, 2) });
+    await startQuestion(deps, gameId, b);
+    expect((await submitAnswer(deps, gameId, b, 0)).opponentAnswer).toEqual({ choice: null });
+  });
+
   it('erlaubt keine Antwort desselben Spielers doppelt auf dieselbe Frage', async () => {
     const { gameId, a } = await startedGame();
     const state = await readState(gameId);

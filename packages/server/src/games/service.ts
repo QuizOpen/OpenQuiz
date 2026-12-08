@@ -668,6 +668,12 @@ export interface AnswerOutcome {
   timedOut: boolean;
   /** Position der richtigen Antwort in der Anzeige-Reihenfolge des Spielers. */
   correctIndex: number;
+  /**
+   * Was der Gegner bei derselben Frage gewählt hat, umgerechnet auf die eigene Anzeige-Reihenfolge
+   * (`choice: null` = seine Zeit lief ab). `null`, solange er die Frage noch nicht gespielt hat.
+   * Erst nach der eigenen Antwort bekannt, damit sie nichts verrät.
+   */
+  opponentAnswer: { choice: number | null } | null;
   game: GameDetail;
 }
 
@@ -684,7 +690,9 @@ export async function submitAnswer(
     // Gewertet wird der gespeicherte Index; eine unbekannte Position lehnt core als ungültig ab.
     const stored = choice === null ? null : (order[choice] ?? -1);
     const res = coreAnswerQuestion(state, slot, stored, now.getTime());
-    return { state: res.state, value: { ...res.result, correctIndex: order.indexOf(res.result.correctIndex) } };
+    const theirs = res.state.rounds[roundIndex]!.answers[other(slot)][questionIndex];
+    const opponentAnswer = theirs ? { choice: theirs.choice === null ? null : order.indexOf(theirs.choice) } : null;
+    return { state: res.state, value: { ...res.result, correctIndex: order.indexOf(res.result.correctIndex), opponentAnswer } };
   });
   return { ...result, game: await getGame(deps, gameId, accountId) };
 }

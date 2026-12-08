@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import { api, type ApiOutput, type Category } from './api';
   import { categoryName, languageName, LANGS, t } from './i18n.svelte';
+  import CategoryIcon from './CategoryIcon.svelte';
   import StatsLine from './StatsLine.svelte';
   import { pct } from './stats';
 
@@ -121,7 +122,7 @@
           <tbody>
             {#each overview.categories as c (c.id)}
               <tr>
-                <td>{categoryName(c.id, c.name)}{#if !language} <span class="muted">{c.language.toUpperCase()}</span>{/if}</td>
+                <td class="catcell"><CategoryIcon id={c.id} size={20} /> {categoryName(c.id, c.name)}{#if !language} <span class="muted">{c.language.toUpperCase()}</span>{/if}</td>
                 <td>{pct(c.rate)}</td>
                 <td>{c.answers}</td>
                 <td>{c.offered ? `${pct(c.chosen / c.offered)} (${c.chosen}/${c.offered})` : '–'}</td>
@@ -192,6 +193,8 @@
 
 <style>
   select { font: inherit; padding: 0.7rem; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); flex: 1; min-width: 0; }
+  .catcell { white-space: nowrap; }
+  .catcell :global(.cat-icon) { margin-right: 0.3rem; }
   .kpi { font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
   .badge.within { background: var(--ok-bg); color: var(--ok); }
   .badge.above, .badge.below { background: var(--bad-bg); color: var(--bad); }
