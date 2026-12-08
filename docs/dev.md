@@ -80,6 +80,7 @@ Im Browser (oder in Playwright) ist dasselbe Token das Cookie `oq_session` für 
 | `npm run test:pg` | Server-Tests gegen echtes Postgres in einer Wegwerf-Datenbank | CI, bei SQL-Änderungen |
 | `npm run lint:sh` | Shellcheck über alle Shell-Scripte, feste Version per Docker | CI; nach Änderungen an Scripten |
 | `npm run e2e` | Jede Seite als Gast und Admin im Browser, ohne JS-Fehler und 5xx | CI (Job `e2e`, startet die Umgebung mit `scripts/dev.sh`); lokal nach Änderungen an der Oberfläche, braucht die laufende Umgebung und Docker |
+| `npm audit --audit-level=high` | Bekannte Schwachstellen in allen Abhängigkeiten, auch Werkzeugen | Workflow `Abhängigkeiten` bei jedem PR, auf `main` und täglich; nach Änderungen am Lockfile |
 
 `npm run e2e -- --grep review` führt nur passende Tests aus. Screenshots fehlgeschlagener Tests landen in `e2e/results/`.
 
@@ -93,6 +94,14 @@ Renovate (GitHub-App, Konfiguration in [`renovate.json`](../renovate.json)) öff
 - Nichts wird automatisch gemergt.
 
 Die Konfiguration lokal prüfen: `npx --package renovate renovate-config-validator`.
+
+### Schwachstellen in Abhängigkeiten
+
+Neue Meldungen erscheinen, ohne dass sich am Code etwas ändert. Wird der Workflow `Abhängigkeiten` in einem PR rot, der keine Abhängigkeiten anfasst, kommt die Lücke von außen: Sie wird in einem eigenen Branch (`chore/…`) behoben, nicht im PR nebenbei. Der tägliche Lauf auf `main` zeigt dasselbe ohne PR an.
+
+Reicht `npm audit fix` nicht, weil ein Paket eine alte Version verlangt, erzwingt `overrides` in der Wurzel-`package.json` die behobene Version. Danach `npm update <paket>`; `npm install` allein lässt die alte Version im Lockfile stehen. Bestehende Overrides:
+
+- `tar` ^8.1.5: Die Capacitor-CLI (auch 9.x) verlangt tar 7, dessen Lücken erst in 8.1 behoben sind. Sie ruft nur `extract({ file, cwd })` für ihre mitgelieferten Vorlagen auf, und das ergibt mit tar 8 dieselben Dateien wie mit tar 7, mit denselben Rechten. tar 8 verlangt laut `engines` Node ≥ 22. Mit Node 18 und 20 entpackt es die Vorlagen trotzdem gleich, wichtig etwa für den F-Droid-Build mit dem Node aus Debian. Entfällt, sobald die Capacitor-CLI tar ≥ 8.1.5 verlangt.
 
 ## Weboberfläche und API
 
