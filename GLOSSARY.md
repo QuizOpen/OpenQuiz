@@ -107,6 +107,10 @@ Der Anteil richtiger an allen gegebenen Antworten, für eine **Fassung**, eine F
 Wie schwer eine Frage ist, zeigt allein ihre Trefferquote; eine angegebene Schwierigkeit gibt es nicht.
 _Avoid_: Erfolgsquote, Lösungsquote, Korrektquote, Schwierigkeitsgrad
 
+**Siegquote**:
+Der Anteil gewonnener an allen beendeten **Partien** eines **Spielers**; eine **Aufgabe** zählt als Niederlage dessen, der aufgegeben hat, ein Unentschieden weder als Sieg noch als Niederlage.
+_Avoid_: Gewinnrate, Winrate, Erfolgsquote
+
 **Trennschärfe**:
 Wie deutlich **Spieler** mit hohem **Elo** eine Frage öfter richtig beantworten als **Spieler** mit niedrigem; eine Frage ohne Trennschärfe prüft eher Glück als Wissen.
 _Avoid_: Diskriminierung, Güte

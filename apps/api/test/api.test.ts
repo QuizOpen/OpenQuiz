@@ -537,6 +537,20 @@ describe('Ranglisten und Fortschritt über die API', () => {
     expect(elo.body.entries.every((e: { isGuest: boolean }) => !e.isGuest)).toBe(true);
     expect((await call('GET', '/api/leaderboards/unbekannt')).status).toBe(400);
   });
+
+  it('liefert die eigene Statistik nur angemeldet', async () => {
+    expect((await call('GET', '/api/me/stats')).status).toBe(401);
+    const alice = await newGuest('Alice');
+    const bob = await newGuest('Bob');
+    const { inviteCode, gameId } = (await call('POST', '/api/games', { token: alice.token })).body;
+    await call('POST', `/api/invites/${inviteCode}/join`, { token: bob.token });
+    await call('POST', `/api/games/${gameId}/forfeit`, { token: bob.token });
+
+    const stats = await call('GET', '/api/me/stats', { token: alice.token });
+    expect(stats.status).toBe(200);
+    expect(stats.body).toMatchObject({ played: 1, won: 1, lost: 0, drawn: 0, mostLostAgainst: [] });
+    expect(stats.body.mostWonAgainst).toEqual([expect.objectContaining({ accountId: bob.id, nickname: 'Bob', won: 1 })]);
+  });
 });
 
 describe('Benachrichtigungen über die API', () => {
