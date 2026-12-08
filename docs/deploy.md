@@ -73,6 +73,32 @@ Skripte selbst, vorher im Server-Verzeichnis `git pull` ausführen.
 
 Ohne Registry geht es weiterhin direkt auf dem Server: `git pull && docker compose up -d --build`.
 
+## PostgreSQL 19
+
+Seit Dezember 2026 läuft die Datenbank mit PostgreSQL 19 statt 16. Neue Instanzen brauchen dafür nichts zu tun.
+Eine bestehende Instanz muss ihre Daten einmal umziehen: Ein neues Major-Release liest die Dateien des alten nicht,
+und ab Version 18 liegen sie im Container an einem anderen Ort. Deshalb nutzt die `docker-compose.yml` jetzt das
+Volume `postgres-data` statt `pgdata`.
+
+Im Server-Verzeichnis, **bevor** `scripts/deploy.sh` oder `docker compose up` läuft:
+
+```bash
+git pull
+```
+
+```bash
+scripts/postgres-upgrade.sh
+```
+
+Das Script stoppt alle Dienste (die App ist dabei kurz nicht erreichbar), sichert jede Datenbank aus dem alten Volume
+nach `postgres-upgrade-<Zeit>/`, spielt sie in PostgreSQL 19 ein, vergleicht die Zeilenzahl jeder Tabelle
+und startet alles wieder. `scripts/deploy.sh` bricht ab, solange der Umzug fehlt; ein bloßes `docker compose up -d`
+dagegen würde PostgreSQL 19 mit leerer Datenbank starten (die Daten im alten Volume bleiben dabei erhalten).
+
+Das alte Volume bleibt zum Zurückrollen erhalten. Zurück auf 16: den vorherigen Stand der `docker-compose.yml`
+auschecken und `docker compose up -d`; was seit dem Umzug geschrieben wurde, fehlt dann. Läuft alles, gibt
+`docker volume rm <projekt>_pgdata` den Platz frei (der Name steht in der letzten Ausgabe des Scripts).
+
 ## Benachrichtigungen (optional)
 
 - **Web-Push:** `docker compose run --rm --no-deps app npm run vapid -w @openquiz/api` und die Ausgabe in `.env` eintragen.
