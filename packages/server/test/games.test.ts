@@ -462,6 +462,25 @@ describe('Spielzüge', () => {
     expect(res.game.view?.rounds[0]?.myAnswers[0]?.correct).toBe(true);
   });
 
+  it('zeigt nach der eigenen Antwort, was der Gegner gewählt hat, in der eigenen Reihenfolge', async () => {
+    const { gameId, a, b } = await startedGame();
+    await chooseCategory(deps, gameId, a, (await readState(gameId)).rounds[0]!.categoryChoices[0]!);
+    // A wählt die gespeicherte Antwort 2, lässt bei Frage 2 die Zeit ablaufen und beantwortet Frage 3.
+    await startQuestion(deps, gameId, a);
+    const first = await submitAnswer(deps, gameId, a, shownIndex(gameId, 0, 0, 0, 2));
+    expect(first.opponentAnswer).toBeNull();
+    await startQuestion(deps, gameId, a);
+    await submitAnswer(deps, gameId, a, null);
+    await startQuestion(deps, gameId, a);
+    await submitAnswer(deps, gameId, a, 0);
+
+    await startQuestion(deps, gameId, b);
+    const seen = await submitAnswer(deps, gameId, b, 0);
+    expect(seen.opponentAnswer).toEqual({ choice: shownIndex(gameId, 1, 0, 0, 2) });
+    await startQuestion(deps, gameId, b);
+    expect((await submitAnswer(deps, gameId, b, 0)).opponentAnswer).toEqual({ choice: null });
+  });
+
   it('erlaubt keine Antwort desselben Spielers doppelt auf dieselbe Frage', async () => {
     const { gameId, a } = await startedGame();
     const state = await readState(gameId);
@@ -706,9 +725,28 @@ describe('Prüfung einer abgeschlossenen Runde', () => {
     expect(review[0]).toMatchObject({ myChoice: null, correct: false, categoryId: st.rounds[0]!.categoryId });
     expect(review[1]).toMatchObject({ correct: true, correctIndex: st.rounds[0]!.questions[1]!.correctIndex });
     expect(review[1]!.answers).toHaveLength(4);
+    expect(review.map((q) => q.opponentAnswer)).toEqual([null, null, null]);
     // Der Gegner hat die Runde noch nicht gespielt und darf die Fragen nicht sehen.
     await expect(getRoundReview(deps, gameId, b, 0)).rejects.toMatchObject({ code: 'invalid_state' });
     await expect(getRoundReview(deps, gameId, a, 1)).rejects.toMatchObject({ code: 'invalid_state' });
+  });
+
+  it('zeigt im Rückblick, was der Gegner gewählt hat, in derselben Reihenfolge wie die Antworten', async () => {
+    const { gameId, a, b } = await startedGame();
+    await chooseCategory(deps, gameId, a, (await load(gameId)).rounds[0]!.categoryChoices[0]!);
+    for (let i = 0; i < 3; i++) {
+      await startQuestion(deps, gameId, a);
+      await submitAnswer(deps, gameId, a, i === 1 ? null : shownIndex(gameId, 0, 0, i, 2));
+    }
+    await startQuestion(deps, gameId, b);
+    await submitAnswer(deps, gameId, b, shownIndex(gameId, 1, 0, 0, 3));
+    // A sieht B erst bei den Fragen, die B schon gespielt hat.
+    expect((await getRoundReview(deps, gameId, a, 0)).map((q) => q.opponentAnswer)).toEqual([{ choice: 3 }, null, null]);
+    for (let i = 1; i < 3; i++) {
+      await startQuestion(deps, gameId, b);
+      await submitAnswer(deps, gameId, b, 0);
+    }
+    expect((await getRoundReview(deps, gameId, b, 0)).map((q) => q.opponentAnswer)).toEqual([{ choice: 2 }, { choice: null }, { choice: 2 }]);
   });
 });
 

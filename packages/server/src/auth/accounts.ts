@@ -1,3 +1,4 @@
+import { parseAvatar } from '@openquiz/core';
 import type { Queryable } from '../db/types';
 import { ACCOUNT_COLUMNS, mapAccount, type Account } from './account-model';
 
@@ -66,6 +67,20 @@ export async function changeNickname(
     if (isUniqueViolation(err)) throw new AuthError('nickname_taken', 'Dieser Spitzname ist schon vergeben');
     throw err;
   }
+}
+
+/**
+ * Setzt den eigenen Avatar (Form `tier-farbe-zubehör`, siehe `@openquiz/core`).
+ * `null` nimmt die Wahl zurück; dann zeigt das Konto wieder den aus der ID abgeleiteten Avatar.
+ */
+export async function changeAvatar(db: Queryable, accountId: string, avatar: string | null): Promise<Account> {
+  if (avatar !== null && !parseAvatar(avatar)) throw new AuthError('invalid_avatar', 'Diesen Avatar gibt es nicht');
+  const { rows } = await db.query(
+    `UPDATE accounts SET avatar = $2 WHERE id = $1 AND deleted_at IS NULL RETURNING ${ACCOUNT_COLUMNS}`,
+    [accountId, avatar],
+  );
+  if (!rows[0]) throw new AuthError('unauthenticated', 'Konto nicht gefunden');
+  return mapAccount(rows[0]);
 }
 
 /**

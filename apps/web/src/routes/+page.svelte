@@ -7,6 +7,7 @@
   import NotifyPrompt from '#lib/NotifyPrompt.svelte';
   import { watchTurns } from '#lib/notifications.svelte.ts';
   import RankCard from '#lib/RankCard.svelte';
+  import Avatar from '#lib/Avatar.svelte';
   import { i18n, languageName, t } from '#lib/i18n.svelte.ts';
 
   let games = $state<GameSummary[]>([]);
@@ -151,7 +152,14 @@
           <button class="secondary" onclick={findRandom}>{t('common.randomOpponent')}</button>
         {/if}
       </div>
-      {#if searching}<p class="muted">{t('home.searching', { language: languageName(i18n.lang) })}</p>{/if}
+      {#if searching}
+        <div class="search" aria-hidden="true">
+          <span class="me"><Avatar id={session.account.id} avatar={session.account.avatar} size={56} /></span>
+          <span class="vs">VS</span>
+          <span class="unknown">?</span>
+        </div>
+        <p class="muted">{t('home.searching', { language: languageName(i18n.lang) })}</p>
+      {/if}
       {#if error || loadError}<p class="error">{error || loadError}</p>{/if}
     </div>
 
@@ -205,7 +213,15 @@
 
 
     <div class="card stack">
-      <h2>{t('home.profile')}</h2>
+      <div class="row profile-head">
+        <a class="avatar-link" href="/avatar" aria-label={t('menu.changeAvatar')} title={t('menu.changeAvatar')}>
+          <Avatar id={session.account.id} avatar={session.account.avatar} size={56} />
+        </a>
+        <div>
+          <h2>{t('home.profile')}</h2>
+          <a class="small" href="/avatar">{t('menu.changeAvatar')}</a>
+        </div>
+      </div>
       <div class="row between">
         <strong>{t('home.level', { n: session.account.level.level })}</strong>
         <span class="muted">{session.account.level.into}/{session.account.level.span} XP</span>
@@ -234,10 +250,13 @@
 
 {#snippet gameCard(g: GameSummary)}
   <a class="card row between game" href={`/game/${g.id}`}>
-    <div>
+    <div class="row who">
+      <Avatar id={g.opponent?.id ?? null} avatar={g.opponent?.avatar ?? null} size={44} />
+      <div class="who-text">
       <strong>{g.opponent?.nickname ?? (g.status === 'waiting' ? t('home.waitingForPlayer') : t('common.deletedPlayer'))}</strong>
       <div class="muted">
         {#if g.status === 'finished' || g.status === 'forfeited'}{resultLabel(g)}{:else if g.status === 'waiting'}{t('home.inviteOpen')}{:else}{g.mode === 'random' ? t('common.randomOpponent') : t('home.friend')}{/if}
+      </div>
       </div>
     </div>
     <div class="row">
@@ -251,5 +270,20 @@
   .bar { height: 8px; border-radius: 99px; background: var(--border); overflow: hidden; }
   .fill { height: 100%; background: var(--primary); }
   .game { text-decoration: none; color: var(--text); }
+  .who { gap: 0.75rem; min-width: 0; }
+  .who-text { min-width: 0; }
+  .profile-head { gap: 0.75rem; }
+  .profile-head h2 { margin: 0; }
+  .avatar-link { line-height: 0; border-radius: 50%; }
+  .small { font-size: 0.85rem; }
+  .search { display: flex; align-items: center; justify-content: center; gap: 1.25rem; padding: 0.5rem 0; }
+  .search .me { line-height: 0; animation: search-bob 2.4s ease-in-out infinite; }
+  .search .vs { font-weight: 900; color: var(--primary); }
+  .unknown { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--border); color: var(--muted); font-size: 1.7rem; font-weight: 900; animation: search-pulse 1.6s ease-in-out infinite; }
+  @keyframes search-bob { 0%, 100% { transform: none; } 50% { transform: translateY(-5px); } }
+  @keyframes search-pulse { 0%, 100% { transform: scale(1); opacity: 0.75; } 50% { transform: scale(1.08); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .search .me, .unknown { animation: none; }
+  }
   .score { font-weight: 800; font-variant-numeric: tabular-nums; }
 </style>

@@ -25,6 +25,7 @@
     "vite": "^8.4.2"
   },
   "dependencies": {
-    "@capacitor/core": "^7.6.11"
+    "@capacitor/core": "^7.6.11",
+    "@openquiz/core": "*"
   }
 }

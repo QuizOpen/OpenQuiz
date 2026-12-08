@@ -3,6 +3,10 @@
   import { page } from '$app/state';
   import { onMount, untrack } from 'svelte';
   import { APP_MODE, api, inviteUrl, type ApiOutput } from '#lib/api.ts';
+  import Avatar from '#lib/Avatar.svelte';
+  import CategoryIcon from '#lib/CategoryIcon.svelte';
+  import { fireConfetti } from '#lib/confetti.ts';
+  import DuelStage from '#lib/DuelStage.svelte';
   import InviteShare from '#lib/InviteShare.svelte';
   import NotifyPrompt from '#lib/NotifyPrompt.svelte';
   import { notifications, watchTurns } from '#lib/notifications.svelte.ts';
@@ -63,6 +67,8 @@
   /** Fragen abgeschlossener Runden, ohne Zeitdruck meldbar/korrigierbar. */
   type ReviewQ = ApiOutput<'GET', '/games/:id/rounds/:round/review'>['questions'][number];
   let reviews = $state<Record<number, ReviewQ[]>>({});
+  /** Wie viele Antworten des Gegners beim Laden des Rückblicks bekannt waren; spielt er weiter, wird neu geladen. */
+  let reviewedWith: Record<number, number> = {};
   let openRound = $state<number | null>(null);
   let reportReason = $state<Record<string, string>>({});
   let reportState = $state<Record<string, 'sent' | 'locked'>>({});
@@ -98,10 +104,12 @@
       return;
     }
     openRound = i;
-    if (reviews[i]) return;
+    const theirs = view?.rounds[i]?.opponentAnswers?.length ?? 0;
+    if (reviews[i] && reviewedWith[i] === theirs) return;
     try {
       const res = await api('GET', '/games/:id/rounds/:round/review', { params: { id, round: i } });
       reviews = { ...reviews, [i]: res.questions };
+      reviewedWith[i] = theirs;
     } catch (e) {
       fail(e);
       openRound = null;
@@ -183,6 +191,7 @@
     turnFlow.dispose();
     Object.assign(ui, emptyTurnView());
     reviews = {};
+    reviewedWith = {};
     openRound = null;
     reportReason = {};
     reportState = {};
@@ -207,12 +216,33 @@
     return view.winner === mySlot ? { text: t('game.won'), cls: 'pill-ok' } : { text: t('game.lost'), cls: 'pill-bad' };
   });
   const opponentName = $derived(detail?.opponent?.nickname ?? (detail?.status === 'waiting' ? '…' : t('common.deletedPlayer')));
+  const me = $derived({ id: session.account?.id ?? null, avatar: session.account?.avatar ?? null, nickname: session.account?.nickname ?? t('game.you') });
+  const opponent = $derived({ id: detail?.opponent?.id ?? null, avatar: detail?.opponent?.avatar ?? null, nickname: opponentName });
+  const modeLabel = $derived(detail?.mode === 'random' ? t('common.randomOpponent') : t('game.friendGame'));
+  /** Zu Beginn (noch keine eigene Antwort) stehen sich die Avatare groß gegenüber, außerhalb einer laufenden Frage. */
+  const duelStart = $derived(
+    detail?.status === 'active' && !!view && view.rounds.every((r) => r.myAnswers.length === 0) && !question && !intro,
+  );
+
+  // Sieg: Konfetti, einmal je Partie und Gerät (auch wenn man das Ende erst später öffnet).
+  $effect(() => {
+    if (result?.cls !== 'pill-ok' || question) return;
+    const key = `oq_confetti_${id}`;
+    try {
+      if (localStorage.getItem(key)) return;
+      localStorage.setItem(key, '1');
+    } catch {
+      /* ohne Speicher: trotzdem feiern */
+    }
+    fireConfetti();
+  });
 </script>
 
 {#snippet roundCells(r: NonNullable<typeof view>['rounds'][number], i: number, reviewable: boolean)}
   <span class="muted">{i + 1}</span>
   <span class="cname">
-    {r.categoryId ? catName(r.categoryId) : '–'}
+    <CategoryIcon id={r.categoryId} size={22} />
+    <span class="ctext">{r.categoryId ? catName(r.categoryId) : '–'}</span>
     {#if reviewable}<span class="chev" aria-hidden="true">›</span>{/if}
   </span>
   <span class="marks" aria-label={t('game.yourAnswers')}>
@@ -234,25 +264,29 @@
   </div>
 {:else if view}
   <div class="stack">
-    <div class="card row between">
-      <div>
-        <div class="muted">{session.account?.nickname ?? t('game.you')}</div>
-        <div class="big">{view.scores[mySlot]}</div>
+    {#if duelStart}
+      <DuelStage me={{ ...me, score: view.scores[mySlot] }} opponent={{ ...opponent, score: view.scores[mySlot === 0 ? 1 : 0] }} mode={modeLabel} />
+    {:else}
+      <div class="card scoreboard">
+        <div class="player">
+          <Avatar id={me.id} avatar={me.avatar} size={48} />
+          <div class="muted pname">{me.nickname}</div>
+          <div class="big">{view.scores[mySlot]}</div>
+        </div>
+        <div class="muted">{modeLabel}</div>
+        <div class="player">
+          <Avatar id={opponent.id} avatar={opponent.avatar} size={48} />
+          <div class="muted pname">{opponentName}</div>
+          <div class="big">{view.scores[mySlot === 0 ? 1 : 0]}</div>
+        </div>
       </div>
-      <div class="muted">
-        {#if detail.mode === 'random'}{t('common.randomOpponent')}{:else}{t('game.friendGame')}{/if}
-      </div>
-      <div style="text-align:right">
-        <div class="muted">{opponentName}</div>
-        <div class="big">{view.scores[mySlot === 0 ? 1 : 0]}</div>
-      </div>
-    </div>
+    {/if}
 
     {#if question}
       <!-- Vor dem Ergebnis: Die Auflösung der letzten Frage bleibt stehen, auch wenn die Partie schon vorbei ist. -->
       <div class="card stack">
         <div class="row between muted">
-          <span>{catName(question.categoryId)} · {t('game.questionOf', { n: question.questionIndex + 1, total: question.totalQuestions })}</span>
+          <span class="qcat"><CategoryIcon id={question.categoryId} size={24} />{catName(question.categoryId)} · {t('game.questionOf', { n: question.questionIndex + 1, total: question.totalQuestions })}</span>
           <span aria-live="off">{Math.ceil(timeLeft)} s</span>
         </div>
         <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax={question.secondsLimit} aria-valuenow={Math.ceil(timeLeft)}>
@@ -266,17 +300,32 @@
               class:ok={feedback && i === feedback.correctIndex}
               class:bad={feedback && i === feedback.choice && !feedback.correct}
               disabled={busy || !!feedback}
-              onclick={() => turnFlow.answer(i)}>{text}</button>
+              onclick={() => turnFlow.answer(i)}
+              >{text}{#if feedback?.opponent && feedback.opponent.choice === i}<span class="pin"
+                  ><Avatar id={opponent.id} avatar={opponent.avatar} size={32} label={t('game.opponentChose', { name: opponentName })} /></span
+                >{/if}</button>
           {/each}
           {#if feedback}
             <p class={feedback.correct ? 'pill-ok' : 'pill-bad'}>
               {feedback.correct ? t('game.correct') : feedback.timedOut ? t('game.timeUp') : t('game.wrong')}
             </p>
+            {#if feedback.opponent && feedback.opponent.choice === null}
+              <p class="muted opp-timeout"><span class="pin-inline"><Avatar id={opponent.id} avatar={opponent.avatar} size={24} /></span>{t('game.opponentTimedOut', { name: opponentName })}</p>
+            {/if}
           {/if}
         </div>
       </div>
     {:else if result}
       <div class="card stack">
+        <div class="finale" class:draw={view.winner === 'draw'}>
+          {#each [{ p: me, slot: mySlot }, { p: opponent, slot: mySlot === 0 ? 1 : 0 }] as side (side.slot)}
+            <div class="finalist" class:winner={view.winner === side.slot} class:loser={view.winner !== 'draw' && view.winner !== side.slot}>
+              {#if view.winner === side.slot}<span class="trophy" aria-hidden="true">🏆</span>{/if}
+              <Avatar id={side.p.id} avatar={side.p.avatar} size={view.winner === side.slot ? 80 : 64} />
+              <span class="fname">{side.p.nickname}</span>
+            </div>
+          {/each}
+        </div>
         <h1 class={result.cls}>{result.text}</h1>
         {#if detail.status === 'forfeited'}<p class="muted">{t('game.forfeited')}</p>{/if}
         {#if detail.eloChange !== null}
@@ -293,13 +342,14 @@
       <div class="card stack">
         <h2>{t('game.chooseCategory', { n: turn.roundIndex + 1 })}</h2>
         {#each view.rounds[turn.roundIndex]?.categoryChoices ?? [] as cid (cid)}
-          <button class="secondary cat" disabled={busy} onclick={() => turnFlow.chooseCategory(cid)}>{catName(cid)}</button>
+          <button class="secondary cat" disabled={busy} onclick={() => turnFlow.chooseCategory(cid)}><CategoryIcon id={cid} size={32} />{catName(cid)}</button>
         {/each}
       </div>
     {:else if myTurn && intro}
       <div class="intro card" role="status" aria-live="polite">
         <div class="intro-ring"></div>
         <div class="intro-label">{t('game.round', { n: (turn?.roundIndex ?? 0) + 1 })}</div>
+        <div class="intro-icon"><CategoryIcon id={intro} size={64} /></div>
         <div class="intro-name">{catName(intro)}</div>
       </div>
     {:else if myTurn && turn?.action === 'answer' && !ui.started}
@@ -319,7 +369,10 @@
       <p class="muted">{t('game.loadingQuestion')}</p>
     {:else}
       <div class="card stack">
-        <h2>{t('game.opponentsTurn', { name: opponentName })}</h2>
+        <div class="waiting">
+          <span class="thinker"><Avatar id={opponent.id} avatar={opponent.avatar} size={56} /><span class="thought" aria-hidden="true"><span></span><span></span><span></span></span></span>
+          <h2>{t('game.opponentsTurn', { name: opponentName })}</h2>
+        </div>
         {#if APP_MODE || (notifications.enabled && notifications.push)}
           <p class="muted">{t('game.notifyLater')}</p>
         {:else if notifications.enabled}
@@ -332,8 +385,12 @@
     {/if}
 
     <div class="card stack">
-      <h2>{t('game.rounds')}</h2>
       <div class="rounds">
+        <div class="round head">
+          <h2>{t('game.rounds')}</h2>
+          <span class="who"><Avatar id={me.id} avatar={me.avatar} size={28} label={t('game.yourAnswers')} /></span>
+          <span class="who"><Avatar id={opponent.id} avatar={opponent.avatar} size={28} label={t('game.opponentAnswers')} /></span>
+        </div>
         {#each view.rounds as r, i (i)}
           {@const current = turn?.roundIndex === i && detail.status === 'active'}
           {#if r.myAnswers.length >= 3}
@@ -353,12 +410,16 @@
                     <p class="qtext"><span class="muted">{qi + 1}.</span> {q.text}</p>
                     <ul class="ans">
                       {#each q.answers as text, n (n)}
-                        <li class:ok={n === q.correctIndex} class:bad={n === q.myChoice && !q.correct}>
+                        <li class:ok={n === q.correctIndex} class:bad={n === q.myChoice && !q.correct} class:theirs={q.opponentAnswer?.choice === n}>
                           {text}{#if n === q.correctIndex}&nbsp;✓{/if}{#if n === q.myChoice}&nbsp;<span class="muted">{t('game.yourChoice')}</span>{/if}
+                          {#if q.opponentAnswer?.choice === n}<span class="rpin"><Avatar id={opponent.id} avatar={opponent.avatar} size={22} label={t('game.opponentChose', { name: opponentName })} /></span>{/if}
                         </li>
                       {/each}
                     </ul>
                     {#if q.myChoice === null}<p class="muted small">{t('game.timeUp')}</p>{/if}
+                    {#if q.opponentAnswer && q.opponentAnswer.choice === null}
+                      <p class="muted small opp-timeout"><span class="pin-inline"><Avatar id={opponent.id} avatar={opponent.avatar} size={20} /></span>{t('game.opponentTimedOut', { name: opponentName })}</p>
+                    {/if}
                     {#if reportState[q.questionId]}
                       <p class="pill-ok small">{t('game.thanksReport')}{reportState[q.questionId] === 'locked' ? t('game.underReview') : ''}</p>
                     {:else}
@@ -389,6 +450,40 @@
   select { font: inherit; padding: 0.7rem; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); flex: 1; min-width: 0; }
   .big { font-size: 2rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
   .cat, .answer { text-align: left; }
+  .cat { display: flex; align-items: center; gap: 0.75rem; }
+  .scoreboard { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0.5rem; text-align: center; }
+  .player { display: grid; justify-items: center; gap: 0.2rem; min-width: 0; }
+  .pname { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .qcat { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .answer { position: relative; padding-right: 3.25rem; }
+  /* Gesperrt nur den Text dämpfen, damit der Avatar des Gegners kräftig bleibt. */
+  .answer:disabled { opacity: 1; }
+  .answer:disabled:not(.ok):not(.bad) { color: var(--muted); }
+  .pin { position: absolute; right: 0.5rem; top: 50%; line-height: 0; transform: translateY(-50%) scale(0); animation: pin-pop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) 0.35s forwards; }
+  .ans li.theirs { position: relative; padding-right: 1.9rem; }
+  .rpin { position: absolute; right: 0.2rem; top: 50%; transform: translateY(-50%); line-height: 0; }
+  .waiting { display: flex; align-items: center; gap: 1.4rem; }
+  .waiting h2 { margin: 0; }
+  .thinker { position: relative; line-height: 0; flex: none; }
+  .thinker :global(.avatar) { animation: think 2.8s ease-in-out infinite; transform-origin: 50% 90%; }
+  .thought { position: absolute; top: -0.35rem; right: -1.1rem; display: inline-flex; gap: 0.18rem; padding: 0.3rem 0.4rem; border-radius: 999px; background: var(--card); border: 1px solid var(--border); }
+  .thought span { width: 0.35rem; height: 0.35rem; border-radius: 50%; background: var(--muted); animation: dot 1.4s ease-in-out infinite; }
+  .thought span:nth-child(2) { animation-delay: 0.2s; }
+  .thought span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes think { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-6deg); } 60% { transform: rotate(4deg); } }
+  @keyframes dot { 0%, 60%, 100% { opacity: 0.25; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
+  .finale { display: flex; justify-content: center; align-items: flex-end; gap: 2rem; padding-top: 0.75rem; }
+  .finalist { position: relative; display: grid; justify-items: center; gap: 0.25rem; min-width: 0; }
+  .fname { font-weight: 600; max-width: 8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .finalist.winner :global(.avatar) { box-shadow: 0 0 0 4px var(--accent); animation: cheer 1.2s cubic-bezier(0.3, 1.6, 0.5, 1) 0.2s 3 both; }
+  .finalist.loser :global(.avatar) { filter: grayscale(0.6); opacity: 0.8; }
+  .finale.draw .finalist :global(.avatar) { animation: cheer 1.4s ease-in-out 0.2s 2; }
+  .trophy { position: absolute; top: -1.1rem; right: -0.6rem; font-size: 1.6rem; animation: trophy-in 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) 0.4s both; }
+  @keyframes cheer { 0%, 100% { transform: none; } 40% { transform: translateY(-14px) rotate(-4deg); } 70% { transform: translateY(0) rotate(3deg); } }
+  @keyframes trophy-in { from { opacity: 0; transform: scale(0.2) rotate(-30deg); } to { opacity: 1; transform: none; } }
+  .opp-timeout { display: flex; align-items: center; gap: 0.4rem; margin: 0; }
+  .pin-inline { line-height: 0; }
+  @keyframes pin-pop { to { transform: translateY(-50%) scale(1); } }
   .answer { background: var(--card); color: var(--text); border-color: var(--border); }
   .answer.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--text); }
   .answer.bad { background: var(--bad-bg); border-color: var(--bad); color: var(--text); }
@@ -398,11 +493,15 @@
   .rounds { display: grid; gap: 0.35rem; }
   /* Feste Spaltenbreiten: Jede Zeile ist ein eigenes Grid, die Spalten sollen trotzdem untereinander stehen. */
   .round { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr) 3.6rem 3.6rem; gap: 0.75rem; align-items: center; padding: 0.25rem 0.5rem; border-radius: 8px; }
+  .round.head { padding-bottom: 0.4rem; }
+  .round.head h2 { grid-column: 1 / 3; margin: 0; }
+  .who { display: flex; justify-content: center; }
   .round.current { background: var(--bg); }
   .marks { display: flex; justify-content: space-between; font-size: 0.9rem; }
   /* ●, ✕ und ○ sind verschieden breit; jedes Zeichen bekommt dieselbe Zelle. */
   .marks > span { width: 1.1rem; text-align: center; }
-  .cname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cname { display: flex; align-items: center; gap: 0.45rem; min-width: 0; }
+  .ctext { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   button.round { font: inherit; font-weight: 400; width: 100%; text-align: left; background: transparent; color: var(--text); border: 0; border-radius: 8px; padding: 0.25rem 0.5rem; cursor: pointer; }
   button.round:hover, button.round.open { background: var(--bg); }
   .chev { display: inline-block; margin-left: 0.25rem; color: var(--muted); transition: transform 0.15s ease; }
@@ -423,13 +522,16 @@
   .intro { position: relative; display: grid; place-items: center; min-height: 14rem; overflow: hidden; text-align: center; animation: intro-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
   .intro-ring { position: absolute; width: 6rem; height: 6rem; border-radius: 50%; border: 4px solid var(--primary); opacity: 0; animation: intro-ring 1.6s ease-out 0.15s both; }
   .intro-label { color: var(--muted, #667); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.85rem; animation: intro-up 0.5s ease-out 0.2s both; }
+  .intro-icon { line-height: 0; margin: 0.4rem 0 0.2rem; animation: intro-pop 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) 0.25s both; }
   .intro-name { font-size: 2rem; font-weight: 800; color: var(--primary); animation: intro-pop 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) 0.35s both; }
   @keyframes intro-in { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: none; } }
   @keyframes intro-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
   @keyframes intro-pop { from { opacity: 0; transform: scale(0.4) rotate(-6deg); } to { opacity: 1; transform: none; } }
   @keyframes intro-ring { 0% { opacity: 0.8; transform: scale(0.3); } 100% { opacity: 0; transform: scale(3.2); } }
   @media (prefers-reduced-motion: reduce) {
-    .intro, .intro-ring, .intro-label, .intro-name { animation: none; }
+    .intro, .intro-ring, .intro-label, .intro-name, .intro-icon { animation: none; }
+    .pin { animation: none; transform: translateY(-50%); }
+    .thinker :global(.avatar), .thought span, .finalist :global(.avatar), .trophy { animation: none !important; }
     .intro-ring { display: none; }
   }
 </style>

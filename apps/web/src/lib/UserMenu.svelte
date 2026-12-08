@@ -2,6 +2,7 @@
   import { api } from '#lib/api.ts';
   import { session } from '#lib/session.svelte.ts';
   import { t } from '#lib/i18n.svelte.ts';
+  import Avatar from '#lib/Avatar.svelte';
 
   let open = $state(false);
   let editing = $state(false);
@@ -64,6 +65,7 @@
 {#if session.account}
   <div class="menu" bind:this={root}>
     <button class="who" aria-haspopup="menu" aria-expanded={open} onclick={toggle}>
+      <Avatar id={session.account.id} avatar={session.account.avatar} size={28} />
       {session.account.nickname}
       {#if session.account.isGuest}<span class="badge">{t('common.guest')}</span>{/if}
       <span class="caret" aria-hidden="true">▾</span>
@@ -90,6 +92,7 @@
           {#if session.can('review_submission')}<hr />{/if}
           <a role="menuitem" class="item" href="/stats" onclick={close}>{t('ps.title')}</a>
           <button role="menuitem" class="item" onclick={startEdit}>{t('menu.changeNickname')}</button>
+          <a role="menuitem" class="item" href="/avatar" onclick={close}>{t('menu.changeAvatar')}</a>
           {#if session.account.isGuest}
             <a role="menuitem" class="item" href="/login" onclick={close}>{t('menu.login')}</a>
           {:else}

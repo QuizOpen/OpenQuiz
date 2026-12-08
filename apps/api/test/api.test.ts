@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { Hono } from 'hono';
 import { createApp } from '../src/app';
+import { defaultAvatar, formatAvatar } from '@openquiz/core';
 import { createTestEnv, lastLogin, seedQuestions, type TestEnv } from '../../../packages/server/test/helpers';
 
 let env: TestEnv;
@@ -87,6 +88,19 @@ describe('Grundlagen', () => {
     const filtered = await call('PATCH', '/api/me', { token: guest.token, body: { nickname: 'Nazi123' } });
     expect(filtered.status).toBe(400);
     expect(filtered.body.error.code).toBe('invalid_nickname');
+  });
+
+  it('speichert den gewählten Avatar und nimmt ihn mit null zurück', async () => {
+    const guest = await newGuest();
+    const set = await call('PATCH', '/api/me', { token: guest.token, body: { avatar: 'fuchs-3-1' } });
+    expect(set.status).toBe(200);
+    expect(set.body.account).toMatchObject({ avatar: 'fuchs-3-1' });
+    const bad = await call('PATCH', '/api/me', { token: guest.token, body: { avatar: 'fuchs-3-9' } });
+    expect(bad.status).toBe(400);
+    expect(bad.body.error.code).toBe('invalid_avatar');
+    expect((await call('GET', '/api/me', { token: guest.token })).body.account.avatar).toBe('fuchs-3-1');
+    const reset = await call('PATCH', '/api/me', { token: guest.token, body: { avatar: null } });
+    expect(reset.body.account.avatar).toBeNull();
   });
 });
 
@@ -273,7 +287,7 @@ describe('Freundespartie über die API', () => {
 
     // Einladungsvorschau braucht kein Konto und verrät keine IDs.
     const preview = await call('GET', `/api/invites/${inviteCode}`);
-    expect(preview.body).toEqual({ creator: { nickname: 'Alice', avatar: null }, expired: false, language: 'de' });
+    expect(preview.body).toEqual({ creator: { nickname: 'Alice', avatar: formatAvatar(defaultAvatar(alice.id)) }, expired: false, language: 'de' });
 
     expect((await call('POST', `/api/invites/${inviteCode}/join`)).status).toBe(401);
     expect((await call('POST', `/api/invites/${inviteCode}/join`, { token: alice.token })).body.error.code).toBe('self_join');
@@ -354,7 +368,7 @@ describe('Freundespartie über die API', () => {
     expect((await call('POST', '/api/invite-link', { token: alice.token })).body.inviteCode).toBe(inviteCode);
 
     const preview = await call('GET', `/api/invites/${inviteCode}`);
-    expect(preview.body).toEqual({ creator: { nickname: 'Alice', avatar: null }, expired: false, language: 'de' });
+    expect(preview.body).toEqual({ creator: { nickname: 'Alice', avatar: formatAvatar(defaultAvatar(alice.id)) }, expired: false, language: 'de' });
 
     const joined = await call('POST', `/api/invites/${inviteCode}/join`, { token: bob.token });
     expect(joined.status).toBe(200);

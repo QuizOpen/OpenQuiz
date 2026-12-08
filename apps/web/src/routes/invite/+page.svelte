@@ -3,6 +3,7 @@
   import { onMount } from 'svelte';
   import { api, inviteUrl, type ApiOutput } from '#lib/api.ts';
   import { session } from '#lib/session.svelte.ts';
+  import Avatar from '#lib/Avatar.svelte';
   import InviteShare from '#lib/InviteShare.svelte';
   import { t } from '#lib/i18n.svelte.ts';
 
@@ -60,7 +61,7 @@
       <ul class="friends">
         {#each friends as f (f.id)}
           <li class="row between">
-            <strong class="name">{f.nickname}</strong>
+            <span class="row who"><Avatar id={f.id} avatar={f.avatar} size={40} /><strong class="name">{f.nickname}</strong></span>
             <div class="row">
               <button class:secondary={!!f.gameId} disabled={busy !== null} onclick={() => play(f)}>
                 {f.gameId ? t('friends.toGame') : t('friends.play')}
@@ -92,6 +93,7 @@
 <style>
   .friends { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
   .friends li { gap: 0.75rem; }
+  .who { min-width: 0; gap: 0.6rem; }
   .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
   .icon { display: grid; place-items: center; padding: 0 0.7rem; align-self: stretch; }
   svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }

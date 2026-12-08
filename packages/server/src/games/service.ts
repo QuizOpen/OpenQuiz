@@ -697,6 +697,12 @@ export interface AnswerOutcome {
   timedOut: boolean;
   /** Position der richtigen Antwort in der Anzeige-Reihenfolge des Spielers. */
   correctIndex: number;
+  /**
+   * Was der Gegner bei derselben Frage gewählt hat, umgerechnet auf die eigene Anzeige-Reihenfolge
+   * (`choice: null` = seine Zeit lief ab). `null`, solange er die Frage noch nicht gespielt hat.
+   * Erst nach der eigenen Antwort bekannt, damit sie nichts verrät.
+   */
+  opponentAnswer: { choice: number | null } | null;
   game: GameDetail;
 }
 
@@ -713,7 +719,9 @@ export async function submitAnswer(
     // Gewertet wird der gespeicherte Index; eine unbekannte Position lehnt core als ungültig ab.
     const stored = choice === null ? null : (order[choice] ?? -1);
     const res = coreAnswerQuestion(state, slot, stored, now.getTime());
-    return { state: res.state, value: { ...res.result, correctIndex: order.indexOf(res.result.correctIndex) } };
+    const theirs = res.state.rounds[roundIndex]!.answers[other(slot)][questionIndex];
+    const opponentAnswer = theirs ? { choice: theirs.choice === null ? null : order.indexOf(theirs.choice) } : null;
+    return { state: res.state, value: { ...res.result, correctIndex: order.indexOf(res.result.correctIndex), opponentAnswer } };
   });
   return { ...result, game: await getGame(deps, gameId, accountId) };
 }
@@ -831,6 +839,8 @@ export interface ReviewedQuestion {
   correctIndex: number;
   myChoice: number | null;
   correct: boolean;
+  /** Wahl des Gegners in derselben (gespeicherten) Reihenfolge wie `answers`; `null`, solange er die Frage nicht gespielt hat. */
+  opponentAnswer: { choice: number | null } | null;
 }
 
 /**
@@ -851,6 +861,7 @@ export async function getRoundReview(deps: GameDeps, gameId: string, accountId: 
     for (const [i, q] of round.questions.entries()) {
       const content = await loadPlayedVersion(tx, q);
       const a = round.answers[slot][i]!;
+      const theirs = round.answers[other(slot)][i];
       result.push({
         questionId: q.id,
         categoryId: round.categoryId!,
@@ -859,6 +870,7 @@ export async function getRoundReview(deps: GameDeps, gameId: string, accountId: 
         correctIndex: q.correctIndex,
         myChoice: a.choice,
         correct: a.correct,
+        opponentAnswer: theirs ? { choice: theirs.choice } : null,
       });
     }
     return result;
