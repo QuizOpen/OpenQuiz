@@ -19,8 +19,10 @@ import {
   findRandomOpponent,
   forfeitGame,
   startQuestion,
+  startRematch,
   getGame,
   getInvite,
+  getInviteLink,
   getSessionAccount,
   joinFriendGame,
   leaveQueue,
@@ -331,6 +333,10 @@ export function createApp(ctx: ApiContext) {
 
     // --- Einladungen -------------------------------------------------------------
 
+    // Persönlicher Einladungslink (dauerhaft, beliebig oft nutzbar); legt ihn beim ersten Mal an.
+    // Die Sprache der Fragen folgt dem Besitzer, deshalb POST mit seiner aktuellen Sprache.
+    .post('/api/invite-link', async (c) => c.json(await getInviteLink(services.games, requireAccount(c).id, lang(c))))
+
     .get('/api/invites/:code', async (c) => {
       const info = await getInvite(services.games, c.req.param('code'));
       return c.json({ creator: { nickname: info.creator.nickname, avatar: info.creator.avatar }, expired: info.expired, language: info.language });
@@ -378,6 +384,9 @@ export function createApp(ctx: ApiContext) {
     .post('/api/games/:id/forfeit', async (c) =>
       c.json(await forfeitGame(services.games, gameId(c), requireAccount(c).id)),
     )
+
+    // Revanche: startet sofort eine neue Freundespartie gegen denselben Gegner.
+    .post('/api/games/:id/rematch', async (c) => c.json(await startRematch(services.games, gameId(c), requireAccount(c).id), 201))
 
     // --- Zufallsgegner ---------------------------------------------------------
 

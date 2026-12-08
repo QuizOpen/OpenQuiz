@@ -311,6 +311,30 @@ describe('Freundespartie über die API', () => {
 
     const forfeit = await call('POST', `/api/games/${gameId}/forfeit`, { token: bob.token });
     expect(forfeit.body.status).toBe('forfeited');
+
+    const rematch = await call('POST', `/api/games/${gameId}/rematch`, { token: bob.token });
+    expect(rematch.status).toBe(201);
+    expect(rematch.body.gameId).not.toBe(gameId);
+    const next = await call('GET', `/api/games/${rematch.body.gameId}`, { token: alice.token });
+    expect(next.body).toMatchObject({ status: 'active', mode: 'friend', opponent: { nickname: 'Bob' } });
+  });
+
+  it('startet Partien über den persönlichen Einladungslink', async () => {
+    const alice = await newGuest('Alice');
+    const bob = await newGuest('Bob');
+    expect((await call('POST', '/api/invite-link')).status).toBe(401);
+    const link = await call('POST', '/api/invite-link', { token: alice.token });
+    expect(link.status).toBe(200);
+    const { inviteCode } = link.body;
+    expect((await call('POST', '/api/invite-link', { token: alice.token })).body.inviteCode).toBe(inviteCode);
+
+    const preview = await call('GET', `/api/invites/${inviteCode}`);
+    expect(preview.body).toEqual({ creator: { nickname: 'Alice', avatar: null }, expired: false, language: 'de' });
+
+    const joined = await call('POST', `/api/invites/${inviteCode}/join`, { token: bob.token });
+    expect(joined.status).toBe(200);
+    const detail = await call('GET', `/api/games/${joined.body.gameId}`, { token: alice.token });
+    expect(detail.body).toMatchObject({ status: 'active', mode: 'friend', opponent: { nickname: 'Bob' } });
   });
 
   it('zieht Einladungen zurück und kennt fremde Partien nicht', async () => {

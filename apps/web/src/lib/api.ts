@@ -21,6 +21,11 @@ export function serverUrl(): string {
   return String(configured).replace(/\/$/, '');
 }
 
+/** Link, über den ein anderer Spieler einer Einladung folgt. */
+export function inviteUrl(code: string): string {
+  return `${serverUrl() || location.origin}/join/${code}`;
+}
+
 export function setServerUrl(url: string): void {
   storage()?.setItem(SERVER_KEY, url.trim().replace(/\/$/, ''));
   storage()?.removeItem(TOKEN_KEY);

@@ -4,6 +4,8 @@
   import { ApiError, api, APP_MODE, DEFAULT_APP_SERVER, serverUrl, setServerUrl, type GameSummary } from '$lib/api';
   import { session } from '$lib/session.svelte';
   import NotifyButton from '$lib/NotifyButton.svelte';
+  import NotifyPrompt from '$lib/NotifyPrompt.svelte';
+  import { watchTurns } from '$lib/notifications.svelte';
   import RankCard from '$lib/RankCard.svelte';
   import { i18n, languageName, t } from '$lib/i18n.svelte';
 
@@ -19,6 +21,10 @@
   async function load() {
     try {
       games = (await api('GET', '/games')).games;
+      watchTurns(
+        games.filter((g) => g.status === 'active').map((g) => ({ id: g.id, myTurn: g.myTurn, opponent: g.opponent?.nickname ?? null })),
+        true,
+      );
     } catch (e) {
       fail(e);
     }
@@ -45,16 +51,6 @@
       clearInterval(poll);
     };
   });
-
-  async function newFriendGame() {
-    error = '';
-    try {
-      const g = await api('POST', '/games');
-      await goto(`/game/${g.gameId}`);
-    } catch (e) {
-      fail(e);
-    }
-  }
 
   function startSearchPolling() {
     searching = true;
@@ -124,7 +120,7 @@
   <div class="stack">
     <div class="card stack">
       <div class="row wrap">
-        <button onclick={newFriendGame}>{t('home.playFriend')}</button>
+        <a class="button" href="/invite">{t('home.playFriend')}</a>
         {#if searching}
           <button class="secondary" onclick={cancelSearch}>{t('home.cancelSearch')}</button>
         {:else}
@@ -142,6 +138,8 @@
         <a class="button secondary" href="/login">{t('home.secureButton')}</a>
       </div>
     {/if}
+
+    {#if waitingForOpponent.length || invites.length}<NotifyPrompt />{/if}
 
     {#if myTurn.length}
       <section class="stack">
