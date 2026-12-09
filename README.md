@@ -43,7 +43,7 @@ wartet nicht, sondern macht mit der nächsten Partie weiter. Die Zeit läuft ers
   <tr>
     <td align="center"><img src="docs/screenshots/02-kategorie.png" width="210" alt="Auswahl aus drei Kategorien"><br><sub><b>1.</b> Wer eine Runde eröffnet, wählt eine von drei Kategorien.</sub></td>
     <td align="center"><img src="docs/screenshots/03-duell-intro.png" width="210" alt="Animierte Ankündigung der gewählten Kategorie"><br><sub><b>2.</b> Die Kategorie wird angekündigt …</sub></td>
-    <td align="center"><img src="docs/screenshots/04-zug-starten.png" width="210" alt="Du bist wieder dran, Zug starten"><br><sub><b>3.</b> … oder du startest den Zug des Gegners, wenn du dran bist.</sub></td>
+    <td align="center"><img src="docs/screenshots/04-zug-starten.png" width="210" alt="Du bist wieder dran, Zug starten"><br><sub><b>3.</b> … oder, wenn dein Gegner schon gewählt hat, siehst du die Kategorie und startest deinen Zug.</sub></td>
   </tr>
   <tr>
     <td align="center"><img src="docs/screenshots/05-frage.png" width="210" alt="Frage mit vier Antworten und Fortschrittsbalken"><br><sub><b>4.</b> Drei Fragen pro Runde, jede mit 20 Sekunden.</sub></td>
