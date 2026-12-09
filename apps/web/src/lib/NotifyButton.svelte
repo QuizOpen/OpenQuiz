@@ -6,12 +6,8 @@
   onMount(() => void notifications.init());
 </script>
 
-{#if notifications.supported && notifications.permission !== 'denied'}
-  {#if notifications.enabled}
-    <button class="secondary" disabled={notifications.busy} onclick={() => notifications.disable()}>{t('notify.disable')}</button>
-    {#if !notifications.push}<p class="muted">{t('notify.tabOnly')}</p>{/if}
-  {:else}
-    <button class="secondary" disabled={notifications.busy} onclick={() => notifications.enable()}>{t('notify.enable')}</button>
-  {/if}
+<!-- Nur zum Einschalten; ausschalten geht im Benutzermenü. -->
+{#if notifications.supported && notifications.permission !== 'denied' && !notifications.enabled}
+  <button class="secondary" disabled={notifications.busy} onclick={() => notifications.enable()}>{t('notify.enable')}</button>
   {#if notifications.error}<p class="error">{notifications.error}</p>{/if}
 {/if}

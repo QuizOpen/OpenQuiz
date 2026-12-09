@@ -353,16 +353,13 @@
         <div class="intro-name">{catName(intro)}</div>
       </div>
     {:else if myTurn && turn?.action === 'answer' && !ui.started}
+      {@const cid = view.rounds[turn.roundIndex]?.categoryId ?? null}
       <div class="card stack ready">
         <h2>{t('game.yourTurnAgain')}</h2>
-        <p class="muted">
-          {#if view.rounds[turn.roundIndex]?.myAnswers.length}
-            {t('game.continueRound', { n: (view.rounds[turn.roundIndex]?.myAnswers.length ?? 0) + 1 })}
-          {:else}
-            {t('game.opponentPlayed', { name: opponentName, n: turn.roundIndex + 1, category: catName(view.rounds[turn.roundIndex]?.categoryId ?? null) })}
-          {/if}
-          {t('game.timeInfo')}
-        </p>
+        <div class="ready-cat">
+          <CategoryIcon id={cid} size={96} />
+          <span class="ready-name">{catName(cid)}</span>
+        </div>
         <button onclick={turnFlow.start}>{t('game.startTurn')}</button>
       </div>
     {:else if myTurn}
@@ -451,6 +448,8 @@
   .big { font-size: 2rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
   .cat, .answer { text-align: left; }
   .cat { display: flex; align-items: center; gap: 0.75rem; }
+  .ready-cat { display: grid; justify-items: center; gap: 0.4rem; padding: 0.5rem 0; line-height: 0; }
+  .ready-name { font-size: 1.6rem; font-weight: 800; color: var(--primary); line-height: 1.2; text-align: center; }
   .scoreboard { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0.5rem; text-align: center; }
   .player { display: grid; justify-items: center; gap: 0.2rem; min-width: 0; }
   .pname { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
