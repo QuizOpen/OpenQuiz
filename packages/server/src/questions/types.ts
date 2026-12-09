@@ -69,6 +69,10 @@ export interface ReportedQuestionItem {
   reportCount: number;
   /** Summe der Meldegewichte; Gäste mit wenigen Partien zählen 0. */
   weight: number;
+  /** Offene Korrekturen anderer Autoren; sie stehen oben bei den Beiträgen zur Freigabe. */
+  pendingCorrections: number;
+  /** Der Betrachter hat selbst schon eine Korrektur offen (ein anderer Reviewer muss sie freigeben). */
+  ownCorrectionPending: boolean;
   stats: QuestionStats | null;
 }
 
