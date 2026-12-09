@@ -143,7 +143,7 @@
     <h2>9. Speicherdauer</h2>
     <ul>
       <li><strong>Gastkonten</strong> löschen wir automatisch nach 30 Tagen ohne Aktivität.</li>
-      <li><strong>Konten mit E-Mail-Adresse</strong> bleiben bestehen, bis du ihre Löschung verlangst (siehe Abschnitt 11).</li>
+      <li><strong>Konten mit E-Mail-Adresse</strong> bleiben bestehen, bis du sie löschst (siehe Abschnitt 11).</li>
       <li>
         <strong>Partien</strong> bleiben für deinen Gegner sichtbar, wenn dein Konto gelöscht wird; dein Name erscheint dann als „Gelöschter
         Spieler“.
@@ -174,8 +174,12 @@
       </li>
     </ul>
     <p>
-      Schreibe dazu einfach an <a href="mailto:{op.email}">{op.email}</a>. Zur Löschung eines Kontos mit E-Mail-Adresse schreib
-      uns von der Adresse, mit der du dich anmeldest; so können wir sicher sein, dass das Konto dir gehört.
+      <strong>Dein Konto löschst du selbst in der App:</strong> Benutzermenü → „Konto löschen“. Dabei werden dein Konto mit Spitzname,
+      Avatar, Fortschritt, E-Mail-Adresse, Sitzungen und Benachrichtigungs-Geräten, deine Freunde und Blockierungen sowie offene
+      Login-Links sofort gelöscht. Laufende Partien gibst du damit auf. Beendete Partien bleiben für deine Gegner sichtbar („Gelöschter
+      Spieler“), angenommene Fragen bleiben ohne Bezug zu dir im Katalog, noch offene Beiträge werden zurückgezogen. Für alle anderen Rechte
+      schreibe einfach an <a href="mailto:{op.email}">{op.email}</a>, am besten von der Adresse, mit der du dich anmeldest; so können wir
+      sicher sein, dass das Konto dir gehört.
     </p>
     <p>
       Du hast außerdem das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren (Art. 77 DSGVO). Für uns zuständig ist die
@@ -317,7 +321,7 @@
     <h2>9. Retention</h2>
     <ul>
       <li><strong>Guest accounts</strong> are deleted automatically after 30 days without activity.</li>
-      <li><strong>Accounts with an email address</strong> remain until you ask for deletion (see section 11).</li>
+      <li><strong>Accounts with an email address</strong> remain until you delete them (see section 11).</li>
       <li><strong>Games</strong> stay visible to your opponent if your account is deleted; your name then shows as “Deleted player”.</li>
       <li><strong>Sessions</strong> expire after 90 days (guests: 365 days) and are then deleted; we delete them immediately when you sign out.</li>
       <li><strong>Abuse counters</strong> (IP and email address): two days at most. <strong>Notification mailbox</strong>: 14 days.</li>
@@ -344,8 +348,11 @@
       </li>
     </ul>
     <p>
-      Simply write to <a href="mailto:{op.email}">{op.email}</a>. To delete an account with an email address, write to us from the address
-      you sign in with, so we can be sure the account is yours.
+      <strong>You delete your account yourself in the app:</strong> user menu → “Delete account”. This immediately deletes your account with
+      nickname, avatar, progress, email address, sessions and notification devices, your friends and blocks, and open sign-in links. You forfeit
+      running games. Finished games stay visible to your opponents (“Deleted player”), accepted questions stay in the catalogue with no link
+      to you, and contributions still in review are withdrawn. For all other rights simply write to
+      <a href="mailto:{op.email}">{op.email}</a>, ideally from the address you sign in with, so we can be sure the account is yours.
     </p>
     <p>
       You also have the right to lodge a complaint with a data protection supervisory authority (Art. 77 GDPR). The authority responsible for us is

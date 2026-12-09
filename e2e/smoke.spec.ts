@@ -5,7 +5,7 @@ import { expect, test, type Page } from '@playwright/test';
  * einmal als Gast und einmal als Admin.
  */
 
-const PAGES = ['/', '/invite', '/leaderboard', '/stats', '/avatar', '/contribute', '/login', '/review', '/admin', '/impressum', '/datenschutz'];
+const PAGES = ['/', '/invite', '/leaderboard', '/stats', '/avatar', '/contribute', '/login', '/review', '/admin', '/impressum', '/datenschutz', '/delete-account'];
 const LOADING = /^(Lade …|Loading …)$/;
 
 function collectErrors(page: Page): string[] {

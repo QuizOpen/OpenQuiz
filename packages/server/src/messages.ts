@@ -110,6 +110,8 @@ const CATALOG = {
     '“In review” is only possible for submitted questions with an open contribution',
   'Gäste können keine Admins sein': 'Guests cannot be admins',
   'Es muss mindestens ein Admin bleiben': 'At least one admin must remain',
+  'Du bist der letzte Admin. Gib die Admin-Rechte an jemanden weiter, bevor du dein Konto löschst':
+    'You are the last admin. Pass on the admin rights before you delete your account',
 
   // Berechtigungen (Schwellen kommen aus den Einstellungen)
   'Fragen einreichen darfst du ab {games} Partien mit einem gesicherten Konto, das mindestens {days} Tage alt ist.':

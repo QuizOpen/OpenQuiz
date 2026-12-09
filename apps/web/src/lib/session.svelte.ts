@@ -60,14 +60,24 @@ class Session {
     try {
       await api('POST', '/auth/logout');
     } finally {
-      clearToken();
-      void syncNative(null);
-      this.account = null;
-      this.role = 'player';
-      this.permissions = [];
-      this.progress = null;
-      this.ready = false;
+      this.reset();
     }
+  }
+
+  /** Löscht das Konto auf dem Server und vergisst es hier. Schlägt das fehl, bleibt die Anmeldung bestehen. */
+  async deleteAccount() {
+    await api('DELETE', '/me');
+    this.reset();
+  }
+
+  private reset() {
+    clearToken();
+    void syncNative(null);
+    this.account = null;
+    this.role = 'player';
+    this.permissions = [];
+    this.progress = null;
+    this.ready = false;
   }
 }
 

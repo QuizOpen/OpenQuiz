@@ -16,6 +16,7 @@ import {
   chooseCategory,
   createFriendGame,
   createGuest,
+  deleteAccount,
   deleteSession,
   findRandomOpponent,
   forfeitGame,
@@ -305,6 +306,13 @@ export function createApp(ctx: ApiContext) {
       if (body.nickname !== undefined) updated = await changeNickname(services.db, account.id, body.nickname, { allowReserved: account.isAdmin });
       if (body.avatar !== undefined) updated = await changeAvatar(services.db, account.id, body.avatar);
       return c.json({ account: view(updated) });
+    })
+
+    // Konto endgültig löschen (Gast oder registriert); die Sitzung endet damit ebenfalls.
+    .delete('/api/me', async (c) => {
+      await deleteAccount(services, requireAccount(c).id);
+      deleteCookie(c, SESSION_COOKIE, { path: '/' });
+      return c.json({ ok: true });
     })
 
     // --- Benachrichtigungen -----------------------------------------------------
