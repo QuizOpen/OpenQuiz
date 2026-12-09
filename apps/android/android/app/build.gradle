@@ -51,7 +51,7 @@ android {
     }
 
     // Signierung nur, wenn die Angaben als Gradle-Properties oder Umgebungsvariablen gesetzt sind.
-    // Der Schlüssel selbst liegt nie im Repository (siehe docs/release.md).
+    // Der Schlüssel selbst liegt nie im Repository (siehe docs/android.md).
     def ksFile = findProperty('OQ_KEYSTORE') ?: System.getenv('OQ_KEYSTORE')
     if (ksFile) {
         signingConfigs {
@@ -96,7 +96,7 @@ dependencies {
 apply from: 'capacitor.build.gradle'
 
 // Firebase-Plugin nur mit -PwithFirebase=true und vorhandener Konfiguration (Play-Variante)
-// (kommt in CI aus einem Secret, siehe docs/release.md).
+// (kommt in CI aus einem Secret, siehe docs/android.md).
 if (project.hasProperty('withFirebase') && file('src/play/google-services.json').exists()) {
     apply plugin: 'com.google.gms.google-services'
 }
