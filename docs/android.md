@@ -101,6 +101,14 @@ keytool -genkeypair -v -keystore openquiz-release.jks -alias openquiz -keyalg RS
 
 Beim Bauen per Umgebungsvariablen übergeben: `OQ_KEYSTORE`, `OQ_KEYSTORE_PASSWORD`, `OQ_KEY_ALIAS`, `OQ_KEY_PASSWORD`.
 
+## In die Stores bringen
+
+`scripts/store-setup.sh` führt in 15 Stufen durch F-Droid (Merge Request an fdroiddata) und Google Play (Konto, Firebase, Upload-Schlüssel,
+Store-Eintrag, App Bundle, Test, `ANDROID_CERT_SHA256`). Es muss auf einem Checkout des neuesten Release-Tags laufen
+(`git checkout --detach <tag>`), damit F-Droid und Play denselben Stand bekommen. Schlüssel und Passwörter legt es in
+`~/.openquiz-signing/` ab, Zeilen für die `.env` des Servers in `server.env` daneben. Ab einer bestimmten Stufe weitermachen:
+`START_AT=13 scripts/store-setup.sh`. Der F-Droid-Fingerabdruck (Stufe 13) steht erst nach der ersten Veröffentlichung fest.
+
 ## Stand
 
 Beide Varianten (`assembleFdroidDebug`, `assemblePlayDebug`) bauen mit JDK 21 und Android SDK 35 erfolgreich.
