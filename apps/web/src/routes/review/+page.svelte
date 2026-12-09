@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { goto } from '$app/navigation';
   import { api, type ApiOutput, type QuestionContent } from '#lib/api.ts';
   import { session } from '#lib/session.svelte.ts';
   import StatsLine from '#lib/StatsLine.svelte';
@@ -48,6 +49,12 @@
     } catch (e) {
       error = e instanceof Error ? e.message : t('common.error');
     }
+  }
+
+  /** Öffnet die Korrektur-Maske mit dem aktuellen Text; ein anderer Reviewer gibt den Vorschlag frei. */
+  function correct(q: Reported) {
+    sessionStorage.setItem('oq_correction', JSON.stringify({ questionId: q.questionId, categoryId: q.categoryId, content: q.content }));
+    void goto('/contribute');
   }
 </script>
 
@@ -107,7 +114,12 @@
             {:else}{t('review.openHint')}{/if}
             {t('review.otherwise')}
           </p>
-          <button onclick={() => release(q.questionId)}>{q.locked ? t('review.unlock') : t('review.dismiss')}</button>
+          {#if q.pendingCorrections}<p class="pill-ok">{t('review.pendingCorrections', { n: q.pendingCorrections })}</p>{/if}
+          {#if q.ownCorrectionPending}<p class="muted">{t('review.ownCorrectionPending')}</p>{/if}
+          <div class="row">
+            <button onclick={() => release(q.questionId)}>{q.locked ? t('review.unlock') : t('review.dismiss')}</button>
+            <button class="secondary" disabled={q.ownCorrectionPending} onclick={() => correct(q)}>{t('review.correct')}</button>
+          </div>
         </div>
       {:else}
         <p class="muted">{t('review.noReported')}</p>

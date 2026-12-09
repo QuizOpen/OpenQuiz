@@ -245,6 +245,14 @@ export async function getReviewQueue(deps: QuestionDeps, reviewerId: string): Pr
                WHERE r.question_id = q.id AND (q.reports_reset_at IS NULL OR r.created_at > q.reports_reset_at)))
       LIMIT 200`,
   );
+  const corrections = await deps.db.query<{ question_id: string; others: number; mine: boolean }>(
+    `SELECT question_id, count(*) FILTER (WHERE author_id <> $2)::int AS others, bool_or(author_id = $2) AS mine
+       FROM contributions
+      WHERE status = 'pending' AND kind = 'correction' AND question_id = ANY($1::uuid[])
+      GROUP BY question_id`,
+    [reported.rows.map((q) => q.id), reviewerId],
+  );
+  const pendingByQuestion = new Map(corrections.rows.map((r) => [r.question_id, r]));
   const reportedQuestions: ReportedQuestionItem[] = [];
   for (const q of reported.rows) {
     const reports = await loadReports(deps.db, q.id, q.reports_reset_at);
@@ -259,6 +267,8 @@ export async function getReviewQueue(deps: QuestionDeps, reviewerId: string): Pr
       reports: [...counts.entries()].map(([reason, count]) => ({ reason, count })),
       reportCount: reports.length,
       weight: totalReportWeight(reports),
+      pendingCorrections: pendingByQuestion.get(q.id)?.others ?? 0,
+      ownCorrectionPending: pendingByQuestion.get(q.id)?.mine ?? false,
       stats: null,
     });
   }

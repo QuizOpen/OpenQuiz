@@ -311,6 +311,31 @@ describe('Meldungen und Sperre', () => {
     expect(await statusOf(qid)).toBe('approved');
   });
 
+  it('zeigt bei gemeldeten Fragen offene Korrekturen: andere zur Freigabe, eigene als Hinweis', async () => {
+    const qid = await oneApprovedQuestion();
+    const [a, b] = await reporters(2, 'registered', qid);
+    await reportQuestion(deps, a!, qid, 'wrong_answer');
+    await reportQuestion(deps, b!, qid, 'wrong_answer');
+    const reviewer = await makeUser(deps.db, 'reviewer');
+    const other = await makeUser(deps.db, 'reviewer');
+    const first = () => getReviewQueue(deps, reviewer).then((q) => q.reportedQuestions[0]!);
+    expect(await first()).toMatchObject({ pendingCorrections: 0, ownCorrectionPending: false });
+
+    // Der Reviewer korrigiert selbst: Die Karte zeigt es als eigene Korrektur, freigeben muss ein anderer.
+    const { contributionId } = await proposeCorrection(deps, reviewer, qid, { ...good(), correctIndex: 1 });
+    expect(await first()).toMatchObject({ pendingCorrections: 0, ownCorrectionPending: true });
+    await expectQErr(decideContribution(deps, reviewer, contributionId, 'accept'), 'forbidden');
+    await expect(getReviewQueue(deps, other).then((q) => q.reportedQuestions[0])).resolves.toMatchObject({
+      pendingCorrections: 1,
+      ownCorrectionPending: false,
+    });
+
+    // Mit der Freigabe geht die gesperrte Frage wieder ins Spiel und verschwindet aus der Liste.
+    await decideContribution(deps, other, contributionId, 'accept');
+    expect(await statusOf(qid)).toBe('approved');
+    expect((await getReviewQueue(deps, reviewer)).reportedQuestions).toEqual([]);
+  });
+
   it('zeigt Meldungen von Gästen ohne Gewicht, sortiert nach Dringlichkeit', async () => {
     const lockedQ = await oneApprovedQuestion();
     const [r1, r2] = await reporters(2, 'registered', lockedQ);
