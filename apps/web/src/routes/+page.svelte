@@ -256,10 +256,6 @@
         <a class="button" href="/login">{t('menu.login')}</a>
       {/if}
       {#if !APP_MODE}<div class="row wrap"><NotifyButton /></div>{/if}
-      {#if APP_MODE}
-        <label for="server2">Server</label>
-        <div class="row"><input id="server2" bind:value={serverInput} /><button class="secondary" onclick={saveServer}>{t('home.change')}</button></div>
-      {/if}
     </div>
 
     <a class="button secondary" href="/contribute">{t('home.contribute')}</a>

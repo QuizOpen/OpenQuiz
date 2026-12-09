@@ -44,6 +44,7 @@ const de = {
   'menu.nickname': 'Spitzname',
   'menu.saveFailed': 'Speichern fehlgeschlagen',
   'menu.changeNickname': 'Spitzname ändern',
+  'menu.changeServer': 'Server ändern',
   'menu.changeAvatar': 'Avatar ändern',
 
   // Avatar
@@ -94,7 +95,6 @@ const de = {
   'home.levelProgress': 'Fortschritt zum nächsten Level',
   'home.streak': (p: Params) => `🔥 ${p.n} ${plural(p.n, 'Tag', 'Tage')} in Folge`,
   'home.streakKeep': ' – spiel heute, um sie zu halten',
-  'home.change': 'Ändern',
   'home.contribute': 'Fragen beisteuern',
   'home.draw': 'Unentschieden',
   'home.won': 'Gewonnen',
@@ -408,6 +408,7 @@ const en: Record<Key, Msg> = {
   'menu.nickname': 'Nickname',
   'menu.saveFailed': 'Saving failed',
   'menu.changeNickname': 'Change nickname',
+  'menu.changeServer': 'Change server',
   'menu.changeAvatar': 'Change avatar',
 
   // Avatar
@@ -457,7 +458,6 @@ const en: Record<Key, Msg> = {
   'home.levelProgress': 'Progress to the next level',
   'home.streak': (p) => `🔥 ${p.n}-day streak`,
   'home.streakKeep': ' – play today to keep it',
-  'home.change': 'Change',
   'home.contribute': 'Contribute questions',
   'home.draw': 'Draw',
   'home.won': 'Won',
