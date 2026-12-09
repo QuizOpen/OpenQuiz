@@ -27,6 +27,10 @@ Fragen werden als JSON importiert (`npm run import-questions -w @openquiz/api --
 
 Startet die App mit einer leeren Datenbank, importiert sie alle Dateien in diesem Ordner, freigegeben (siehe
 `docs/deploy.md`). Bestehende Datenbanken bleiben unverändert; neue Dateien kommen dort per `import-questions` dazu.
+Eine Ausnahme sind `de-quiz.json` und `en-quiz.json`: Sie spielt die Migration `0019_quiz_questions.sql` beim Deployment
+auf bestehenden Instanzen ein (freigegeben, ohne Dubletten). Dieselbe Migration ersetzt die falschen Antworten der
+Landeshauptstadt-Fragen aus `de-wikidata.json` und `en-wikidata.json`, solange niemand sie von Hand geändert hat. Die
+Migration ist eine Momentaufnahme; spätere Änderungen an den JSON-Dateien erreichen bestehende Instanzen nur über eine neue.
 
 ## Zusätzliche Fragen
 
