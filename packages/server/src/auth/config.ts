@@ -41,6 +41,8 @@ export interface AuthDeps {
   now?: () => Date;
   /** Zufallsquelle für Spitznamen; in Tests austauschbar. */
   rng?: () => number;
+  /** Meldet Fehler beim Senden der Login-E-Mail, die nach der Antwort passieren. Standard: `console.error`. */
+  onMailError?: (err: unknown, to: string) => void;
 }
 
 export const nowOf = (deps: Pick<AuthDeps, 'now'>): Date => (deps.now ?? (() => new Date()))();
