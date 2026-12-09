@@ -123,6 +123,8 @@ const de = {
 
   // Benachrichtigungen
   'notify.liveOn': 'Sofort benachrichtigen',
+  'notify.liveTitle': 'Sofort benachrichtigen?',
+  'notify.liveConfirm': 'Einschalten',
   'notify.liveOff': 'Sofort-Benachrichtigung ausschalten',
   'notify.liveHint': 'Hält im Hintergrund eine Verbindung zum Server offen (dauerhafte Meldung in der Leiste). Ohne sie kommen Meldungen nur etwa alle 15 Minuten oder beim Öffnen der App.',
   'notify.liveBattery': 'Tipp: Unter Einstellungen → Apps → OpenQuiz → Akku „Nicht optimieren“ wählen, sonst bremst Android die Verbindung im Standby.',
@@ -513,6 +515,8 @@ const en: Record<Key, Msg> = {
   'rank.all': 'All leaderboards ›',
 
   'notify.liveOn': 'Notify me instantly',
+  'notify.liveTitle': 'Notify instantly?',
+  'notify.liveConfirm': 'Turn on',
   'notify.liveOff': 'Turn off instant notifications',
   'notify.liveHint': 'Keeps a connection to the server open in the background (a permanent notification in the status bar). Without it, notifications arrive only about every 15 minutes or when you open the app.',
   'notify.liveBattery': 'Tip: under Settings → Apps → OpenQuiz → Battery choose "Not optimized", otherwise Android throttles the connection in standby.',

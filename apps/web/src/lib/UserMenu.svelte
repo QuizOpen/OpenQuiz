@@ -17,6 +17,8 @@
   /** Dauerhafte Verbindung der App ohne Google-Dienste; `null`, wo es sie nicht gibt. */
   let live = $state<LiveState | null>(null);
   let liveBusy = $state(false);
+  /** Bestätigungsdialog zum Einschalten der Sofort-Benachrichtigung. */
+  let confirmingLive = $state(false);
 
   function toggle() {
     open = !open;
@@ -48,12 +50,23 @@
     location.reload();
   }
 
-  async function toggleLive() {
-    if (!live) return;
+  /** Öffnet den Dialog als modales Fenster, sobald er im DOM steht. */
+  function modal(node: HTMLDialogElement) {
+    node.showModal();
+  }
+
+  /** Ausschalten geht direkt, Einschalten erst nach der Bestätigung im Dialog. */
+  function liveClicked() {
+    if (live?.enabled) void switchLive(false);
+    else confirmingLive = true;
+  }
+
+  async function switchLive(enabled: boolean) {
+    confirmingLive = false;
     liveBusy = true;
     error = '';
     try {
-      live = await setLive(!live.enabled);
+      live = await setLive(enabled);
     } catch (err) {
       error = err instanceof Error ? err.message : t('notify.liveFailed');
     } finally {
@@ -150,8 +163,7 @@
           {/if}
           {#if notifications.error}<p class="error note">{notifications.error}</p>{/if}
           {#if live}
-            <button role="menuitem" class="item" disabled={liveBusy} onclick={toggleLive}>{live.enabled ? t('notify.liveOff') : t('notify.liveOn')}</button>
-            <p class="muted note">{live.enabled && !live.batteryUnrestricted ? t('notify.liveBattery') : t('notify.liveHint')}</p>
+            <button role="menuitem" class="item" disabled={liveBusy} onclick={liveClicked}>{live.enabled ? t('notify.liveOff') : t('notify.liveOn')}</button>
             {#if error}<p class="error note">{error}</p>{/if}
           {/if}
           {#if session.account.isGuest}
@@ -168,6 +180,17 @@
         {/if}
       </div>
     {/if}
+    {#if confirmingLive}
+      <dialog class="confirm" use:modal onclose={() => (confirmingLive = false)} aria-labelledby="live-title">
+        <h2 id="live-title">{t('notify.liveTitle')}</h2>
+        <p>{t('notify.liveHint')}</p>
+        <p class="muted">{t('notify.liveBattery')}</p>
+        <div class="row">
+          <button onclick={() => switchLive(true)}>{t('notify.liveConfirm')}</button>
+          <button class="secondary" onclick={() => (confirmingLive = false)}>{t('common.cancel')}</button>
+        </div>
+      </dialog>
+    {/if}
   </div>
 {/if}
 
@@ -183,6 +206,11 @@
   hr { border: 0; border-top: 1px solid var(--border); margin: 0.25rem 0.5rem; width: auto; }
   .note { margin: 0; padding: 0 0.75rem 0.4rem; font-size: 0.85rem; }
   .email { font-size: 0.85rem; overflow: hidden; text-overflow: ellipsis; }
+  .confirm { max-width: min(22rem, calc(100vw - 2rem)); padding: 1rem; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.2); }
+  .confirm::backdrop { background: rgb(0 0 0 / 0.4); }
+  .confirm h2 { margin: 0 0 0.5rem; font-size: 1.1rem; }
+  .confirm p { margin: 0 0 0.75rem; }
+  .confirm .row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
   .edit { display: grid; gap: 0.5rem; padding: 0.5rem; }
   .edit .row { display: flex; gap: 0.5rem; }
   .edit button { padding: 0.5rem 0.75rem; }
