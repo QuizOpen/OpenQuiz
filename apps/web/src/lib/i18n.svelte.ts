@@ -333,6 +333,8 @@ const de = {
   'login.failed': 'Anmeldung fehlgeschlagen',
   'login.newLink': 'Neuen Link anfordern',
   'login.signingIn': 'Du wirst angemeldet …',
+  'login.confirm': 'Jetzt anmelden',
+  'login.confirmHint': 'Bestätige die Anmeldung mit einem Tipp.',
 
   // Einladung
   'join.loading': 'Lade Einladung …',
@@ -660,6 +662,8 @@ const en: Record<Key, Msg> = {
   'login.failed': 'Sign-in failed',
   'login.newLink': 'Request a new link',
   'login.signingIn': 'Signing you in …',
+  'login.confirm': 'Sign in now',
+  'login.confirmHint': 'Confirm signing in with a tap.',
 
   'join.loading': 'Loading invitation …',
   'join.challenge': '{name} challenges you!',

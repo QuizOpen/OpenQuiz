@@ -179,6 +179,34 @@ describe('Magic Link', () => {
     expect(lastLogin(env.mailer).code).toMatch(/^\d{6}$/);
   });
 
+  it('wartet nicht auf den Mailserver', async () => {
+    let release!: () => void;
+    const sent: string[] = [];
+    const slow = {
+      send: (m: { to: string }) =>
+        new Promise<void>((resolve) => {
+          release = () => (sent.push(m.to), resolve());
+        }),
+    };
+    await requestLogin({ ...env.deps, mailer: slow }, { email: 'langsam@example.com', ip: '9.9.9.8' });
+    expect(sent).toEqual([]);
+    release();
+    await Promise.resolve();
+    expect(sent).toEqual(['langsam@example.com']);
+  });
+
+  it('meldet einen Fehler beim Senden, ohne die Anfrage scheitern zu lassen', async () => {
+    const errors: [unknown, string][] = [];
+    const broken = { send: () => Promise.reject(new Error('SMTP down')) };
+    await requestLogin(
+      { ...env.deps, mailer: broken, onMailError: (err, to) => errors.push([err, to]) },
+      { email: 'kaputt@example.com', ip: '9.9.9.7' },
+    );
+    await new Promise((r) => setTimeout(r, 0));
+    expect(errors).toHaveLength(1);
+    expect(errors[0]![1]).toBe('kaputt@example.com');
+  });
+
   it('legt über den Link ein neues Konto an', async () => {
     await requestLogin(env.deps, { email: 'neu@example.com', ip: '9.9.9.9' });
     const { token } = lastLogin(env.mailer);
