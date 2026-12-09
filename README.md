@@ -84,6 +84,8 @@ ab und lässt sich beliebig oft benutzen, jeder neue Besucher startet eine neue 
 
 Nach einer gemeinsamen Partie kannst du den Gegner als **Freund speichern**. Deine Freundesliste zeigt laufende
 Partien und lässt dich mit einem Tipp neu herausfordern; nach einer Freundespartie geht auch eine **Revanche** direkt.
+Wer zur Revanche eingeladen wird, kann sie **ablehnen**, solange er selbst noch keine Frage beantwortet hat: Die Partie ist
+dann abgebrochen und geht in keine Statistik ein. Der Einladende darf trotzdem schon spielen.
 Freundespartien verändern keine Wertung, sie sind reiner Spaß.
 
 <table>
@@ -118,8 +120,10 @@ stärker als bei einem Sieg gegen einen schwächeren.
 - **Ranglisten:** Die **Wochenrangliste** (XP, wird jeden Montag um 0 Uhr zurückgesetzt), die **Gesamtrangliste**
   nach Elo und die **Autoren-Rangliste** (angenommene Fragen). Du erscheinst nach 3 gespielten Partien. Mit „Nur
   gesicherte Konten“ blendest du Gäste aus.
-- **Statistik:** Siege, Niederlagen, Unentschieden, Trefferquote und die Gegner, gegen die du am häufigsten gewonnen
-  oder verloren hast.
+- **Statistik:** Auf der Startseite stehen Partien, Siegquote und Trefferquote, „Mehr Statistiken“ öffnet die Seite mit
+  Siegen, Niederlagen und Unentschieden, deiner **Trefferquote gesamt** und allen Kategorien von gut nach schlecht (die
+  besten und schwächsten drei farbig hervorgehoben), deiner am häufigsten und am seltensten gewählten Kategorie und den
+  Gegnern, gegen die du am häufigsten gewonnen oder verloren hast.
 - **Avatar:** Wähle aus über 20 gezeichneten Tieren, 10 Hintergrundfarben und etwas Zubehör wie Brille, Krone oder Partyhut – oder würfle.
 - **Spitzname:** Gäste bekommen einen zufälligen Namen, den du jederzeit im Benutzermenü änderst.
 
@@ -128,7 +132,19 @@ stärker als bei einem Sieg gegen einen schwächeren.
     <td align="center"><img src="docs/screenshots/14-rangliste-woche.png" width="190" alt="Wochenrangliste"><br><sub>Diese Woche</sub></td>
     <td align="center"><img src="docs/screenshots/15-rangliste-elo.png" width="190" alt="Gesamtrangliste nach Elo"><br><sub>Gesamt (Elo)</sub></td>
     <td align="center"><img src="docs/screenshots/16-rangliste-autoren.png" width="190" alt="Autoren-Rangliste"><br><sub>Autoren</sub></td>
-    <td align="center"><img src="docs/screenshots/17-statistik.png" width="190" alt="Persönliche Statistik"><br><sub>Deine Statistik</sub></td>
+    <td align="center"><img src="docs/screenshots/17-statistik.png" width="190" alt="Persönliche Statistik mit Trefferquote und Kategorien"><br><sub>Deine Statistik</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/31-statistik-flop.png" width="190" alt="Kategorien mit den schwächsten drei in Rot"><br><sub>Stärken und Schwächen</sub></td>
+    <td align="center"><img src="docs/screenshots/26-statistik-wahl.png" width="190" alt="Am häufigsten und am seltensten gewählte Kategorie"><br><sub>Kategoriewahl</sub></td>
+    <td align="center"><img src="docs/screenshots/27-start-statistik.png" width="190" alt="Kompaktstatistik auf der Startseite"><br><sub>Startseite</sub></td>
+    <td align="center"><img src="docs/screenshots/30-sieg-pokal.png" width="190" alt="Sieg mit Pokal vor dem Avatar"><br><sub>Sieg mit Pokal</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/28-revanche-einladung.png" width="190" alt="Einladung zur Revanche mit Ablehnen-Knopf"><br><sub>Revanche-Einladung</sub></td>
+    <td align="center"><img src="docs/screenshots/29-revanche-abgelehnt.png" width="190" alt="Abgebrochene Partie nach abgelehnter Revanche"><br><sub>Revanche abgelehnt</sub></td>
+    <td></td>
+    <td></td>
   </tr>
   <tr>
     <td align="center"><img src="docs/screenshots/18-avatar.png" width="190" alt="Avatar-Editor"><br><sub>Avatar gestalten</sub></td>

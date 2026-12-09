@@ -142,9 +142,12 @@ export async function makeUser(db: Queryable, role: TestRole = 'player', nicknam
 import { currentActor, type GameState } from '@openquiz/core';
 import { chooseCategory, createFriendGame, startQuestion, joinFriendGame, submitAnswer, type GameDeps, answerDisplayOrder } from '../src/games';
 
-/** Spielt eine Partie bis zum Ende; `correct[slot]` entscheidet, ob dieser Spieler richtig antwortet. */
-export async function playOut(deps: GameDeps, gameId: string, ids: [string, string], correct: [boolean, boolean]): Promise<void> {
-  for (let guard = 0; guard < 100; guard++) {
+/**
+ * Spielt eine Partie bis zum Ende; `correct[slot]` entscheidet, ob dieser Spieler richtig antwortet.
+ * Mit `steps` hört sie nach so vielen Zügen (Kategoriewahl oder Antwort) auf, auch mitten in der Partie.
+ */
+export async function playOut(deps: GameDeps, gameId: string, ids: [string, string], correct: [boolean, boolean], steps = Infinity): Promise<void> {
+  for (let guard = 0; guard < 100 && guard < steps; guard++) {
     const row = await deps.db.query('SELECT state FROM games WHERE id = $1', [gameId]);
     const state = row.rows[0]!.state as GameState;
     if (state.status !== 'active') return;
@@ -159,7 +162,7 @@ export async function playOut(deps: GameDeps, gameId: string, ids: [string, stri
       await submitAnswer(deps, gameId, account, shownIndex(gameId, actor.slot, actor.roundIndex, actor.questionIndex, original));
     }
   }
-  throw new Error('Partie endet nicht');
+  if (steps === Infinity) throw new Error('Partie endet nicht');
 }
 
 /** Freundespartie von a (Slot 0) gegen b, komplett gespielt. */

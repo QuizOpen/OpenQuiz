@@ -58,12 +58,14 @@ const rngOf = (deps: GameDeps) => deps.rng ?? Math.random;
 export interface GameRow {
   id: string;
   mode: 'friend' | 'random';
-  status: 'waiting' | 'active' | 'finished' | 'forfeited';
+  status: 'waiting' | 'active' | 'finished' | 'forfeited' | 'cancelled';
   player0_id: string | null;
   player1_id: string | null;
   invite_code: string | null;
   state: GameState | null;
   language: string;
+  /** Als Revanche angelegt: Spieler 0 hat sie gefordert, Spieler 1 kann sie ablehnen. */
+  rematch: boolean;
   elo_before: number[] | null;
   elo_after: number[] | null;
   last_activity_at: Date;
@@ -72,7 +74,7 @@ export interface GameRow {
 
 const GAME_COLUMN_NAMES = [
   'id', 'mode', 'status', 'player0_id', 'player1_id', 'invite_code', 'state',
-  'language', 'elo_before', 'elo_after', 'last_activity_at', 'created_at',
+  'language', 'rematch', 'elo_before', 'elo_after', 'last_activity_at', 'created_at',
 ] as const;
 const GAME_COLUMNS = GAME_COLUMN_NAMES.join(', ');
 
@@ -95,6 +97,7 @@ function requireState(game: GameRow): GameState {
   if (!game.state || game.status === 'waiting') {
     throw new GameError('invalid_state', 'Die Partie hat noch nicht begonnen');
   }
+  if (game.status === 'cancelled') throw new GameError('invalid_state', 'Die Partie wurde abgebrochen');
   return game.state;
 }
 
@@ -260,6 +263,7 @@ export async function startFriendGameNow(
   second: Player,
   actor: string,
   language: string,
+  rematch = false,
 ): Promise<{ gameId: string; started: boolean }> {
   const now = nowOf(deps);
   if (starter.id === second.id) throw new GameError('self_join', 'Du kannst nicht gegen dich selbst spielen');
@@ -284,9 +288,9 @@ export async function startFriendGameNow(
       });
     }
     const { rows } = await tx.query<{ id: string }>(
-      `INSERT INTO games (mode, status, player0_id, language, last_activity_at, created_at)
-       VALUES ('friend', 'waiting', $1, $2, $3, $3) RETURNING id`,
-      [starter.id, language, now],
+      `INSERT INTO games (mode, status, player0_id, language, rematch, last_activity_at, created_at)
+       VALUES ('friend', 'waiting', $1, $2, $4, $3, $3) RETURNING id`,
+      [starter.id, language, now, rematch],
     );
     const game = await loadGame(tx, rows[0]!.id, true);
     await startGame(deps, tx, game, starter.id, second.id, now);
@@ -306,8 +310,34 @@ export async function startRematch(deps: GameDeps, gameId: string, accountId: st
   const me = await loadOpponent(deps.db, accountId);
   const opponent = await loadOpponent(deps.db, slot === 0 ? game.player1_id : game.player0_id);
   if (!me || !opponent) throw new GameError('not_found', 'Dein Gegner hat kein Konto mehr');
-  const { gameId: next } = await startFriendGameNow(deps, me, opponent, accountId, game.language);
+  const { gameId: next } = await startFriendGameNow(deps, me, opponent, accountId, game.language, true);
   return { gameId: next };
+}
+
+/** Wie viele Fragen der Spieler in der Partie schon beantwortet hat. */
+const answeredBy = (state: GameState, slot: Slot): number => state.rounds.reduce((n, r) => n + r.answers[slot].length, 0);
+
+/** Ob der Spieler diese Revanche noch ablehnen darf: eingeladen, Partie läuft, selbst noch keine Frage beantwortet. */
+function canDecline(game: GameRow, slot: Slot): boolean {
+  return game.rematch && game.status === 'active' && slot === 1 && !!game.state && answeredBy(game.state, slot) === 0;
+}
+
+/**
+ * Der Eingeladene lehnt eine Revanche ab. Die Partie ist damit abgebrochen: Sie geht in keine Statistik ein
+ * und zählt nicht zum Partie-Limit. Was der Einladende schon beantwortet hat, bleibt in der Fragenstatistik.
+ * Angenommen ist die Revanche, sobald der Eingeladene eine Frage beantwortet hat; dann geht nur noch Aufgeben.
+ */
+export async function declineRematch(deps: GameDeps, gameId: string, accountId: string): Promise<GameDetail> {
+  const now = nowOf(deps);
+  await deps.db.transaction(async (tx) => {
+    const game = await loadGame(tx, gameId, true);
+    const slot = slotFor(game, accountId);
+    if (!game.rematch || game.status !== 'active') throw new GameError('invalid_state', 'Das ist keine offene Revanche');
+    if (slot !== 1) throw new GameError('forbidden', 'Nur der Eingeladene kann die Revanche ablehnen');
+    if (!canDecline(game, slot)) throw new GameError('invalid_state', 'Du hast die Revanche schon angenommen');
+    await tx.query(`UPDATE games SET status = 'cancelled', last_activity_at = $2, finished_at = $2 WHERE id = $1`, [gameId, now]);
+  });
+  return getGame(deps, gameId, accountId);
 }
 
 export interface InviteInfo {
@@ -459,6 +489,8 @@ export async function getGame(deps: GameDeps, gameId: string, accountId: string)
     status: game.status,
     mode: game.mode,
     inviteCode: game.status === 'waiting' ? game.invite_code : null,
+    rematch: game.rematch,
+    canDeclineRematch: canDecline(game, slot),
     opponent: await loadOpponent(deps.db, opponentId),
     opponentIsFriend: await isFriend(deps.db, accountId, opponentId),
     view: state ? toPlayerView(state, slot) : null,
@@ -497,10 +529,11 @@ export async function listGames(deps: GameDeps, accountId: string): Promise<Game
       opponent: game.opp_id
         ? { id: game.opp_id, nickname: game.opp_nickname, avatar: game.opp_avatar, isGuest: game.opp_is_guest }
         : null,
-      myTurn: actor?.slot === slot,
-      scores: state ? toPlayerView(state, slot).scores : null,
+      myTurn: game.status === 'active' && actor?.slot === slot,
+      // Eine abgebrochene Partie hat weder Stand noch Sieger.
+      scores: state && game.status !== 'cancelled' ? toPlayerView(state, slot).scores : null,
       mySlot: slot,
-      winner: state?.winner ?? null,
+      winner: game.status === 'cancelled' ? null : (state?.winner ?? null),
       lastActivityAt: new Date(game.last_activity_at),
     };
   });

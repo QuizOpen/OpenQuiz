@@ -91,6 +91,16 @@
     }
   }
 
+  /** Lehnt die Revanche ab; die Partie ist dann abgebrochen. */
+  async function declineRematch() {
+    if (!confirm(t('game.confirmDecline'))) return;
+    try {
+      turnFlow.show(await api('POST', '/games/:id/rematch/decline', { params: { id } }));
+    } catch (e) {
+      fail(e);
+    }
+  }
+
   async function cancelInvite() {
     try {
       await api('DELETE', '/games/:id', { params: { id } });
@@ -264,8 +274,24 @@
     <InviteShare link={inviteLink} />
     <button class="danger" onclick={cancelInvite}>{t('game.withdrawInvite')}</button>
   </div>
+{:else if detail.status === 'cancelled'}
+  <div class="card stack">
+    <h1>{t('game.cancelledTitle')}</h1>
+    <div class="finale">
+      <div class="finalist"><Avatar id={me.id} avatar={me.avatar} size={64} /><span class="fname">{me.nickname}</span></div>
+      <div class="finalist"><Avatar id={opponent.id} avatar={opponent.avatar} size={64} /><span class="fname">{opponentName}</span></div>
+    </div>
+    <p class="muted">{view?.mySlot === 1 ? t('game.cancelledByYou') : t('game.cancelledByOpponent', { name: opponentName })}</p>
+    <a class="button" href="/">{t('common.home')}</a>
+  </div>
 {:else if view}
   <div class="stack">
+    {#if detail.canDeclineRematch}
+      <div class="card stack rematch-invite" role="status">
+        <p><strong>{t('game.rematchInvited', { name: opponentName })}</strong></p>
+        <button class="danger" onclick={declineRematch}>{t('game.rematchDecline')}</button>
+      </div>
+    {/if}
     {#if duelStart}
       <DuelStage me={{ ...me, score: view.scores[mySlot] }} opponent={{ ...opponent, score: view.scores[mySlot === 0 ? 1 : 0] }} mode={modeLabel} />
     {:else}
@@ -327,8 +353,8 @@
         <div class="finale" class:draw={view.winner === 'draw'}>
           {#each [{ p: me, slot: mySlot }, { p: opponent, slot: mySlot === 0 ? 1 : 0 }] as side (side.slot)}
             <div class="finalist" class:winner={view.winner === side.slot} class:loser={view.winner !== 'draw' && view.winner !== side.slot}>
-              {#if view.winner === side.slot}<span class="trophy" aria-hidden="true">🏆</span>{/if}
               <Avatar id={side.p.id} avatar={side.p.avatar} size={view.winner === side.slot ? 80 : 64} />
+              {#if view.winner === side.slot}<span class="trophy" aria-hidden="true">🏆</span>{/if}
               <span class="fname">{side.p.nickname}</span>
             </div>
           {/each}
@@ -489,7 +515,8 @@
   .finalist.winner :global(.avatar) { box-shadow: 0 0 0 4px var(--accent); animation: cheer 1.2s cubic-bezier(0.3, 1.6, 0.5, 1) 0.2s 3 both; }
   .finalist.loser :global(.avatar) { filter: grayscale(0.6); opacity: 0.8; }
   .finale.draw .finalist :global(.avatar) { animation: cheer 1.4s ease-in-out 0.2s 2; }
-  .trophy { position: absolute; top: -1.1rem; right: -0.6rem; font-size: 1.6rem; animation: trophy-in 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) 0.4s both; }
+  /* Der Pokal steht vor dem Avatar: Der Avatar hat durch seine Animation einen eigenen Stapelkontext und würde ihn sonst überdecken. */
+  .trophy { position: absolute; z-index: 2; top: -0.9rem; right: -0.9rem; font-size: 2rem; line-height: 1; filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.35)); pointer-events: none; animation: trophy-in 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) 0.4s both; }
   @keyframes cheer { 0%, 100% { transform: none; } 40% { transform: translateY(-14px) rotate(-4deg); } 70% { transform: translateY(0) rotate(3deg); } }
   @keyframes trophy-in { from { opacity: 0; transform: scale(0.2) rotate(-30deg); } to { opacity: 1; transform: none; } }
   .opp-timeout { display: flex; align-items: center; gap: 0.4rem; margin: 0; }

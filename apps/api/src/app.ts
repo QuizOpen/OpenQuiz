@@ -23,6 +23,7 @@ import {
   forfeitGame,
   startQuestion,
   startRematch,
+  declineRematch,
   getGame,
   getInvite,
   getInviteLink,
@@ -439,6 +440,8 @@ export function createApp(ctx: ApiContext) {
 
     // Revanche: startet sofort eine neue Freundespartie gegen denselben Gegner.
     .post('/api/games/:id/rematch', async (c) => c.json(await startRematch(services.games, gameId(c), requireAccount(c).id), 201))
+    // Der Eingeladene lehnt die Revanche ab: die Partie ist abgebrochen und geht in keine Statistik ein.
+    .post('/api/games/:id/rematch/decline', async (c) => c.json(await declineRematch(services.games, gameId(c), requireAccount(c).id)))
 
     // --- Zufallsgegner ---------------------------------------------------------
 
