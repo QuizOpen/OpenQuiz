@@ -26,6 +26,7 @@ import {
   type Mailer,
 } from '@openquiz/server';
 import { createApp } from './app';
+import { operatorFromEnv } from './operator';
 
 function required(name: string): string {
   const value = process.env[name];
@@ -81,6 +82,7 @@ async function main() {
     corsOrigins,
     trustProxy: process.env.TRUST_PROXY === 'true',
     cookieSecure: baseUrl.startsWith('https://'),
+    operator: operatorFromEnv(process.env),
     push: { vapidPublicKey: vapid?.publicKey ?? null, fcmEnabled: Boolean(fcmJson), allowPrivateEndpoints: allowPrivate },
   });
 
