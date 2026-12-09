@@ -65,6 +65,8 @@ import {
   submitQuestion,
 } from '@openquiz/server';
 
+import type { Operator } from './operator';
+
 export interface ApiContext {
   /** Alle Module der Instanz (`createServices`); Uhr und Zeitzone kommen nur von dort. */
   services: Services;
@@ -73,6 +75,8 @@ export interface ApiContext {
   /** Hinter einem Reverse-Proxy: Client-IP aus X-Forwarded-For lesen. */
   trustProxy: boolean;
   cookieSecure: boolean;
+  /** Angaben für Impressum und Datenschutzerklärung (OPERATOR_* in der .env); ohne Angabe liefert die API `null`. */
+  operator?: Operator | null;
   /** Push-Einstellungen des Betreibers; ohne Angabe sind nur Postfach-Abfragen (Polling) möglich. */
   push?: { vapidPublicKey?: string | null; fcmEnabled?: boolean; allowPrivateEndpoints?: boolean };
 }
@@ -224,6 +228,9 @@ export function createApp(ctx: ApiContext) {
 
   const routes = app
     .get('/api/health', (c) => c.json({ ok: true }))
+
+    // Öffentlich: steht ohnehin im Impressum. Kommt aus der .env, damit die Angaben nicht im Repository liegen.
+    .get('/api/operator', (c) => c.json({ operator: ctx.operator ?? null }))
 
     // --- Konto und Anmeldung -------------------------------------------------
 

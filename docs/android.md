@@ -55,6 +55,14 @@ Play-Variante mit FCM: `google-services.json` (Paketname `de.openquiz.app.play`)
 
 Auf dem Server dazu `FCM_SERVICE_ACCOUNT` setzen (siehe `.env.example`).
 
+## Lizenzen
+
+Die APK enthält zwei Lizenzlisten, beide im Impressum der App verlinkt: `licenses.txt` (npm-Pakete der Oberfläche und
+Capacitor, erzeugt vom Web-Build, siehe [deploy.md](deploy.md)) und `android-licenses.txt` (AndroidX, WorkManager, bei
+`play` Firebase). Die zweite schreibt `app/licenses.gradle` beim Bauen aus den POM-Dateien der aufgelösten Abhängigkeiten,
+ohne zusätzliches Gradle-Plugin, damit F-Droid unverändert baut. Den Text der Apache-Lizenz liefert
+`app/licenses/Apache-2.0.txt`. Eine neue Bibliothek taucht ohne weiteres Zutun in der Liste auf.
+
 ## Version
 
 `versionName` und `versionCode` kommen aus dem Git-Tag (`APP_VERSION`, siehe [release.md](release.md)); `scripts/android-build.sh` setzt sie selbst.

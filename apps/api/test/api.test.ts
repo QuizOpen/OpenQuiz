@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { Hono } from 'hono';
 import { createApp } from '../src/app';
+import { operatorFromEnv } from '../src/operator';
 import { defaultAvatar, formatAvatar } from '@openquiz/core';
 import { createTestEnv, lastLogin, seedQuestions, type TestEnv } from '../../../packages/server/test/helpers';
 
@@ -590,6 +591,29 @@ describe('Ranglisten und Fortschritt über die API', () => {
     expect(stats.status).toBe(200);
     expect(stats.body).toMatchObject({ played: 1, won: 1, lost: 0, drawn: 0, mostLostAgainst: [] });
     expect(stats.body.mostWonAgainst).toEqual([expect.objectContaining({ accountId: bob.id, nickname: 'Bob', won: 1 })]);
+  });
+});
+
+describe('Betreiberangaben', () => {
+  const operator = { name: 'Erika Muster', street: 'Hauptstr. 1', city: '12345 Musterstadt', country: '', email: 'quiz@example.org' };
+
+  it('liefert null, solange die Instanz keinen Betreiber hat', async () => {
+    expect((await call('GET', '/api/operator')).body).toEqual({ operator: null });
+  });
+
+  it('liefert die Angaben aus der Konfiguration, auch ohne Anmeldung', async () => {
+    const configured = createApp({ services: env.services, corsOrigins: [], trustProxy: false, cookieSecure: false, operator });
+    const res = await configured.request('/api/operator');
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ operator });
+  });
+
+  it('liest sie aus OPERATOR_* und verlangt Name, Straße, Ort und E-Mail', () => {
+    const vars = { OPERATOR_NAME: ' Erika Muster ', OPERATOR_STREET: 'Hauptstr. 1', OPERATOR_CITY: '12345 Musterstadt', OPERATOR_EMAIL: 'quiz@example.org' };
+    expect(operatorFromEnv(vars)).toEqual(operator);
+    expect(operatorFromEnv({ ...vars, OPERATOR_COUNTRY: 'Deutschland' })?.country).toBe('Deutschland');
+    for (const key of Object.keys(vars)) expect(operatorFromEnv({ ...vars, [key]: '  ' })).toBeNull();
+    expect(operatorFromEnv({})).toBeNull();
   });
 });
 

@@ -21,6 +21,25 @@
 
 Wie viele Spieler eine Instanz trägt und was mehr ermöglicht: [performance.md](performance.md).
 
+## Impressum und Datenschutzerklärung
+
+Die Seiten `/impressum` und `/datenschutz` (im Footer verlinkt) zeigen Name, Anschrift und E-Mail-Adresse des Betreibers.
+Die Angaben stehen nicht im Repository, sondern in der `.env` des Servers (`OPERATOR_NAME`, `OPERATOR_STREET`,
+`OPERATOR_CITY`, optional `OPERATOR_COUNTRY`, `OPERATOR_EMAIL`); die API liefert sie über `GET /api/operator` aus. Fehlt eine
+Pflichtangabe, zeigen die Seiten nur den Hinweis, dass der Betreiber sie noch nicht hinterlegt hat. Wer eine eigene Instanz
+öffentlich betreibt, setzt sie und prüft die Datenschutzerklärung (`apps/web/src/routes/datenschutz/+page.svelte`) gegen den
+eigenen Betrieb: Hosting- und E-Mail-Anbieter, Protokolle des Reverse-Proxys, aktivierte Benachrichtigungswege (Web-Push, FCM)
+und die zuständige Aufsichtsbehörde (`apps/web/src/lib/legal.ts`). Ändert sich etwas an den gespeicherten Daten (neue Tabelle
+mit Personenbezug, neuer Dienst von Dritten), gehört die Erklärung im selben Pull Request angepasst.
+
+## Open-Source-Lizenzen
+
+`/licenses.txt` listet die Open-Source-Komponenten mit Lizenztexten: die Pakete im Bundle der Oberfläche und alle
+Produktions-Abhängigkeiten aus `package-lock.json`. Der Web-Build erzeugt die Datei selbst (`scripts/licenses.ts`, Plugin in
+`apps/web/vite.config.ts`), sie wird also nirgends von Hand gepflegt und ist im Impressum verlinkt. Im Entwicklungsmodus (`vite dev`) fehlen
+die Pakete des Bundles, weil es keins gibt. Die Android-Bibliotheken stehen in `android-licenses.txt` der App
+([android.md](android.md)).
+
 ## Standardserver
 
 Die öffentliche Instanz des Projekts ist `https://www.openquiz.de`. Die Android-App verbindet sich ohne eigene

@@ -36,6 +36,9 @@ const de = {
   'lang.switch': 'Sprache wählen',
   'lang.de': 'Deutsch',
   'lang.en': 'Englisch',
+  'footer.imprint': 'Impressum',
+  'footer.privacy': 'Datenschutz',
+  'legal.notConfigured': 'Der Betreiber dieser Instanz hat seine Angaben noch nicht hinterlegt.',
 
   // Benutzermenü
   'menu.nickname': 'Spitzname',
@@ -324,6 +327,7 @@ const de = {
   'login.title': 'Anmelden',
   'login.intro': 'Wir schicken dir einen Link und einen Code per E-Mail. Ein Passwort brauchst du nicht.',
   'login.email': 'E-Mail-Adresse',
+  'login.privacyHint': 'Wie wir deine E-Mail-Adresse verwenden:',
   'login.send': 'Link und Code senden',
   'login.sent': 'Wir haben eine E-Mail an {email} geschickt. Klicke auf den Link darin, oder gib hier den 6-stelligen Code ein.',
   'login.code': 'Code',
@@ -375,6 +379,9 @@ const en: Record<Key, Msg> = {
   'lang.switch': 'Choose language',
   'lang.de': 'German',
   'lang.en': 'English',
+  'footer.imprint': 'Legal notice',
+  'footer.privacy': 'Privacy',
+  'legal.notConfigured': 'The operator of this instance has not yet provided their details.',
 
   'menu.nickname': 'Nickname',
   'menu.saveFailed': 'Saving failed',
@@ -650,6 +657,7 @@ const en: Record<Key, Msg> = {
   'login.title': 'Sign in',
   'login.intro': "We'll email you a link and a code. You don't need a password.",
   'login.email': 'Email address',
+  'login.privacyHint': 'How we use your email address:',
   'login.send': 'Send link and code',
   'login.sent': 'We sent an email to {email}. Click the link in it, or enter the 6-digit code here.',
   'login.code': 'Code',

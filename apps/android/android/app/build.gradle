@@ -94,6 +94,7 @@ dependencies {
 }
 
 apply from: 'capacitor.build.gradle'
+apply from: 'licenses.gradle'
 
 // Firebase-Plugin nur mit -PwithFirebase=true und vorhandener Konfiguration (Play-Variante)
 // (kommt in CI aus einem Secret, siehe docs/android.md).
