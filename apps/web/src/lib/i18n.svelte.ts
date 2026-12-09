@@ -129,8 +129,8 @@ const de = {
   'notify.tabOnly': 'Benachrichtigungen kommen, solange OpenQuiz in einem Tab geöffnet ist.',
   'notify.askTitle': 'Bescheid geben, wenn du dran bist?',
   'notify.askText': 'OpenQuiz schickt dir eine Benachrichtigung, sobald du wieder spielen kannst.',
+  'notify.askWhy': 'Benachrichtigungen sind essenziell für das Spiel. Ohne musst du regelmäßig von Hand schauen, ob du wieder an der Reihe bist.',
   'notify.askYes': 'Ja, benachrichtigen',
-  'notify.askNo': 'Nicht jetzt',
   'notify.turnTitle': 'Du bist dran',
   'notify.turnBody': '{name} hat gespielt.',
 
@@ -490,8 +490,8 @@ const en: Record<Key, Msg> = {
   'notify.tabOnly': 'Notifications arrive while OpenQuiz is open in a tab.',
   'notify.askTitle': "Let you know when it's your turn?",
   'notify.askText': 'OpenQuiz sends you a notification as soon as you can play again.',
+  'notify.askWhy': 'Notifications are essential to the game. Without them you have to check by hand, regularly, whether it is your turn again.',
   'notify.askYes': 'Yes, notify me',
-  'notify.askNo': 'Not now',
   'notify.turnTitle': 'Your turn',
   'notify.turnBody': '{name} has played.',
 

@@ -15,7 +15,6 @@ import { APP_MODE, api } from './api';
 import { t } from './i18n.svelte';
 
 const OFF_KEY = 'oq_notify_off';
-const DISMISSED_KEY = 'oq_notify_prompt_dismissed';
 
 function stored(key: string): boolean {
   try {
@@ -46,7 +45,6 @@ class Notifications {
   permission = $state<NotificationPermission>('default');
   /** Der Spieler hat sie hier ausdrücklich ausgeschaltet (die Erlaubnis selbst lässt sich nicht zurücknehmen). */
   off = $state(stored(OFF_KEY));
-  dismissed = $state(stored(DISMISSED_KEY));
   /** Web-Push ist beim Betreiber eingerichtet; sonst nur Benachrichtigungen bei offener Seite. */
   push = $state(false);
   busy = $state(false);
@@ -59,9 +57,9 @@ class Notifications {
     return this.supported && this.permission === 'granted' && !this.off;
   }
 
-  /** Nachfragen lohnt sich: noch nie gefragt und nicht weggeklickt. */
+  /** Nachfragen lohnt sich: noch nie gefragt. Weglassen lässt sich die Frage nicht, das Spiel braucht Benachrichtigungen. */
   get askable(): boolean {
-    return this.supported && this.permission === 'default' && !this.dismissed;
+    return this.supported && this.permission === 'default';
   }
 
   /** Einmal pro Seite aufrufen, nachdem das Konto feststeht. Hält ein bestehendes Push-Abo aktuell. */
@@ -141,11 +139,6 @@ class Notifications {
     } finally {
       this.busy = false;
     }
-  }
-
-  dismiss() {
-    this.dismissed = true;
-    store(DISMISSED_KEY, true);
   }
 
   /** Zeigt „Du bist dran“, wenn die Seite gerade nicht zu sehen ist. */
