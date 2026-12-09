@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { Hono } from 'hono';
 import { createApp } from '../src/app';
+import { certFingerprintsFromEnv } from '../src/app-links';
 import { operatorFromEnv } from '../src/operator';
 import { defaultAvatar, formatAvatar } from '@openquiz/core';
 import { createTestEnv, lastLogin, seedQuestions, type TestEnv } from '../../../packages/server/test/helpers';
@@ -681,5 +682,33 @@ describe('Benachrichtigungen über die API', () => {
     const inbox = await call('GET', '/api/notifications?after=0', { token: a.token });
     expect(inbox.status).toBe(200);
     expect(inbox.body).toEqual({ items: [], latestId: 0 });
+  });
+});
+
+describe('Android App Links', () => {
+  const fingerprint = Array.from({ length: 32 }, (_, i) => i.toString(16).padStart(2, '0').toUpperCase()).join(':');
+
+  it('liefert ohne Fingerabdruck eine leere Liste statt der Webseite', async () => {
+    const res = await call('GET', '/.well-known/assetlinks.json');
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual([]);
+  });
+
+  it('gibt beide App-Varianten für die Fingerabdrücke des Betreibers frei', async () => {
+    const configured = createApp({ services: env.services, corsOrigins: [], trustProxy: false, cookieSecure: false, androidCertSha256: [fingerprint] });
+    const res = await configured.request('/.well-known/assetlinks.json');
+    expect(res.headers.get('content-type')).toContain('application/json');
+    const body = (await res.json()) as { target: { package_name: string } }[];
+    expect(body.map((e) => e.target.package_name)).toEqual(['de.openquiz.app', 'de.openquiz.app.play']);
+    expect(body[0]).toEqual({
+      relation: ['delegate_permission/common.handle_all_urls'],
+      target: { namespace: 'android_app', package_name: 'de.openquiz.app', sha256_cert_fingerprints: [fingerprint] },
+    });
+  });
+
+  it('liest ANDROID_CERT_SHA256 und lehnt Tippfehler beim Start ab', () => {
+    expect(certFingerprintsFromEnv({})).toEqual([]);
+    expect(certFingerprintsFromEnv({ ANDROID_CERT_SHA256: ` ${fingerprint.toLowerCase()} , ${fingerprint}` })).toEqual([fingerprint, fingerprint]);
+    expect(() => certFingerprintsFromEnv({ ANDROID_CERT_SHA256: 'AB:CD' })).toThrow('ANDROID_CERT_SHA256');
   });
 });

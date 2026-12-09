@@ -21,10 +21,12 @@ export APP_VERSION
 
 npm run sync -w @openquiz/android
 
+# Der Debug-Schlüssel liegt im Gradle-Cache (ANDROID_USER_HOME) und bleibt so zwischen den Builds gleich: Nur dann lässt sich
+# ein Debug-APK über das vorige installieren, und sein Fingerabdruck für die App Links bleibt gültig (docs/android.md).
 gradle_cache="${XDG_CACHE_HOME:-$HOME/.cache}/openquiz-gradle"
 mkdir -p "$gradle_cache"
 
-docker run --rm --network host --user "$(id -u):$(id -g)" -e GRADLE_USER_HOME=/gradle -e HOME=/tmp -v "$gradle_cache":/gradle \
+docker run --rm --network host --user "$(id -u):$(id -g)" -e GRADLE_USER_HOME=/gradle -e ANDROID_USER_HOME=/gradle/android -e HOME=/tmp -v "$gradle_cache":/gradle \
   -e APP_VERSION -e OQ_KEYSTORE -e OQ_KEYSTORE_PASSWORD -e OQ_KEY_ALIAS -e OQ_KEY_PASSWORD \
   -v "$PWD":/work -w /work/apps/android/android "$image" \
   sh -c 'echo "sdk.dir=$ANDROID_HOME" > local.properties && ./gradlew --no-daemon "$@"' gradle "${tasks[@]}"

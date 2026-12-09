@@ -55,6 +55,30 @@ Play-Variante mit FCM: `google-services.json` (Paketname `de.openquiz.app.play`)
 
 Auf dem Server dazu `FCM_SERVICE_ACCOUNT` setzen (siehe `.env.example`).
 
+## App Links (Anmeldelink aus der E-Mail)
+
+Der Link `https://<Domain>/login/verify?token=…` öffnet die App statt des Browsers. Dafür gehören drei Dinge zusammen:
+
+- Das Manifest hat einen Filter mit `autoVerify` für genau diesen Pfad. Die Domain ist der Platzhalter `appLinkHost`
+  (Standard `www.openquiz.de`; andere Instanz: `-PAPP_LINK_HOST=<Domain>`, z. B. `scripts/android-build.sh assembleFdroidDebug -PAPP_LINK_HOST=…`).
+- Der Server liefert `/.well-known/assetlinks.json` für `de.openquiz.app` und `de.openquiz.app.play` aus. Die Fingerabdrücke
+  der Signaturzertifikate stehen in `ANDROID_CERT_SHA256` in der `.env` (durch Komma getrennt, siehe `.env.example`).
+- `NotifyPlugin` meldet der Oberfläche den Link (`linkOpened`), `+layout.svelte` springt zur Seite `/login/verify`, wo
+  „Bestätigen“ den Link einlöst, wie im Browser.
+
+Android prüft die Datei bei der Installation. Der Fingerabdruck muss also zu dem Schlüssel passen, mit dem die APK signiert
+ist. Die Release-Schlüssel zeigt `keytool -list -v -keystore openquiz-release.jks`. `scripts/android-build.sh` signiert
+Debug-Builds mit einem Schlüssel, der unter `~/.cache/openquiz-gradle/android/debug.keystore` bleibt:
+
+```bash
+keytool -list -v -keystore ~/.cache/openquiz-gradle/android/debug.keystore -storepass android | grep SHA256
+```
+
+Wer nur testen will, trägt den Debug-Fingerabdruck zusätzlich in `ANDROID_CERT_SHA256` ein. Ob Android den Link verifiziert hat,
+zeigt auf dem Gerät `adb shell pm get-app-links de.openquiz.app` (`verified` bei `www.openquiz.de`). Schlägt das fehl, lässt sich der Link
+unter Einstellungen → Apps → OpenQuiz → „Standardmäßig öffnen“ → Links hinzufügen von Hand freigeben. Ohne die App öffnet der
+Link wie bisher die Web-Oberfläche. Der Code aus der E-Mail funktioniert weiterhin.
+
 ## Lizenzen
 
 Die APK enthält zwei Lizenzlisten, beide im Impressum der App verlinkt: `licenses.txt` (npm-Pakete der Oberfläche und

@@ -1,11 +1,20 @@
 <script lang="ts">
   import '../app.css';
+  import { onMount } from 'svelte';
+  import { goto } from '$app/navigation';
+  import { onAppLink } from '#lib/native.ts';
   import UserMenu from '#lib/UserMenu.svelte';
   import LangSwitch from '#lib/LangSwitch.svelte';
   import logo from '#lib/assets/logo.svg';
   import { APP_VERSION } from '#lib/version.ts';
   import { t } from '#lib/i18n.svelte.ts';
   let { children } = $props();
+
+  // Android öffnet Anmeldelinks aus der E-Mail in der App; hier geht es zur Bestätigungsseite.
+  onMount(() => {
+    const stop = onAppLink((path) => void goto(path));
+    return () => void stop.then((off) => off());
+  });
 </script>
 
 <main>

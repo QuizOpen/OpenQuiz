@@ -53,8 +53,10 @@ Einstellung dorthin (`DEFAULT_APP_SERVER` in `apps/web/src/lib/api.ts`, siehe [a
   www.openquiz.de { reverse_proxy 127.0.0.1:3000 }
   openquiz.de { redir https://www.openquiz.de{uri} permanent }
   ```
-- Ändert sich die Domain, müssen `PUBLIC_BASE_URL`, `DEFAULT_APP_SERVER` und diese Dokumentation zusammen angepasst
-  werden; bereits installierte Apps behalten die alte Adresse, bis sie aktualisiert sind.
+- `ANDROID_CERT_SHA256` enthält die Fingerabdrücke der App-Signatur. Erst damit öffnet der Anmeldelink aus der E-Mail die
+  App ([android.md](android.md), „App Links“).
+- Ändert sich die Domain, müssen `PUBLIC_BASE_URL`, `DEFAULT_APP_SERVER`, der Platzhalter `appLinkHost` im Manifest
+  (`apps/android/android/app/build.gradle`) und diese Dokumentation zusammen angepasst werden; bereits installierte Apps behalten die alte Adresse, bis sie aktualisiert sind.
 
 ## Updates (Image aus der CI)
 

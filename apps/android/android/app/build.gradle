@@ -24,6 +24,8 @@ android {
         // targetSdk leitet AGP 9 aus compileSdk ab.
         versionCode = Math.max(1, appVersionCode)
         versionName = appVersion
+        // Domain der Instanz, deren Anmeldelinks die App öffnet (Standard: DEFAULT_APP_SERVER in apps/web/src/lib/api.ts).
+        manifestPlaceholders = [appLinkHost: findProperty('APP_LINK_HOST') ?: 'www.openquiz.de']
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     androidResources {
