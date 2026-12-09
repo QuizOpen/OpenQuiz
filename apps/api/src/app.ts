@@ -2,6 +2,7 @@ import { Hono, type Context, type MiddlewareHandler } from 'hono';
 import { cors } from 'hono/cors';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { z, ZodError } from 'zod';
+import { assetLinks } from './app-links';
 import { pickLanguage } from './i18n';
 import { REPORT_REASONS, activeStreak, avatarOf, dayKey, formatAvatar, levelProgress, permissionsOf } from '@openquiz/core';
 import {
@@ -78,6 +79,8 @@ export interface ApiContext {
   cookieSecure: boolean;
   /** Angaben für Impressum und Datenschutzerklärung (OPERATOR_* in der .env); ohne Angabe liefert die API `null`. */
   operator?: Operator | null;
+  /** SHA-256-Fingerabdrücke der Signaturzertifikate der App (ANDROID_CERT_SHA256); ohne Angabe verifiziert Android keine App Links. */
+  androidCertSha256?: string[];
   /** Push-Einstellungen des Betreibers; ohne Angabe sind nur Postfach-Abfragen (Polling) möglich. */
   push?: { vapidPublicKey?: string | null; fcmEnabled?: boolean; allowPrivateEndpoints?: boolean };
 }
@@ -229,6 +232,9 @@ export function createApp(ctx: ApiContext) {
 
   const routes = app
     .get('/api/health', (c) => c.json({ ok: true }))
+
+    // Android prüft hier, ob die App Links dieser Domain öffnen darf (Anmeldelink aus der E-Mail).
+    .get('/.well-known/assetlinks.json', (c) => c.json(assetLinks(ctx.androidCertSha256 ?? [])))
 
     // Öffentlich: steht ohnehin im Impressum. Kommt aus der .env, damit die Angaben nicht im Repository liegen.
     .get('/api/operator', (c) => c.json({ operator: ctx.operator ?? null }))

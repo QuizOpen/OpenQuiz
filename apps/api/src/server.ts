@@ -26,6 +26,7 @@ import {
   type Mailer,
 } from '@openquiz/server';
 import { createApp } from './app';
+import { certFingerprintsFromEnv } from './app-links';
 import { operatorFromEnv } from './operator';
 
 function required(name: string): string {
@@ -83,6 +84,7 @@ async function main() {
     trustProxy: process.env.TRUST_PROXY === 'true',
     cookieSecure: baseUrl.startsWith('https://'),
     operator: operatorFromEnv(process.env),
+    androidCertSha256: certFingerprintsFromEnv(process.env),
     push: { vapidPublicKey: vapid?.publicKey ?? null, fcmEnabled: Boolean(fcmJson), allowPrivateEndpoints: allowPrivate },
   });
 

@@ -2,6 +2,8 @@ package de.openquiz.app;
 
 import android.Manifest;
 import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Build;
 import androidx.work.Constraints;
 import androidx.work.ExistingPeriodicWorkPolicy;
@@ -24,6 +26,37 @@ import java.util.concurrent.TimeUnit;
         permissions = {@Permission(strings = {Manifest.permission.POST_NOTIFICATIONS}, alias = "notifications")})
 public class NotifyPlugin extends Plugin {
     private static final String WORK_NAME = "openquiz-poll";
+
+    /** Link, mit dem die App gestartet wurde (gesetzt von MainActivity, bevor die Brücke lädt). */
+    static String launchLink;
+
+    /** Der aufgerufene https-Link eines VIEW-Intents, sonst `null`. */
+    static String linkOf(Intent intent) {
+        Uri uri = intent == null ? null : intent.getData();
+        return Intent.ACTION_VIEW.equals(intent == null ? null : intent.getAction()) && uri != null ? uri.toString() : null;
+    }
+
+    @Override
+    public void load() {
+        String link = launchLink;
+        launchLink = null;
+        if (link != null) linkOpened(link);
+    }
+
+    /** Die App läuft schon und bekommt einen Link (Launch Mode singleTask). */
+    @Override
+    protected void handleOnNewIntent(Intent intent) {
+        super.handleOnNewIntent(intent);
+        String link = linkOf(intent);
+        if (link != null) linkOpened(link);
+    }
+
+    /** Meldet der Oberfläche den Link; solange sie noch nicht lauscht, bleibt er gemerkt. */
+    private void linkOpened(String url) {
+        JSObject data = new JSObject();
+        data.put("url", url);
+        notifyListeners("linkOpened", data, true);
+    }
 
     @PluginMethod
     public void setCredentials(PluginCall call) {
