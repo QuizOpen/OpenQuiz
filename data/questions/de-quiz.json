@@ -1,0 +1,4377 @@
+{
+ "language": "de",
+ "source": "OpenQuiz-Projekt (eigene Fragen, Fakten geprüft)",
+ "license": "CC BY-SA 4.0",
+ "questions": [
+  {
+   "category": "geografie",
+   "text": "Mit wie vielen Ländern hat Österreich eine Landgrenze?",
+   "correct": "8",
+   "wrong": [
+    "6",
+    "10",
+    "12"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Mit wie vielen Ländern hat die Schweiz eine Landgrenze?",
+   "correct": "5",
+   "wrong": [
+    "3",
+    "7",
+    "9"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Mit wie vielen Ländern hat Italien eine Landgrenze?",
+   "correct": "6",
+   "wrong": [
+    "4",
+    "8",
+    "10"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Mit wie vielen Ländern hat Polen eine Landgrenze?",
+   "correct": "7",
+   "wrong": [
+    "5",
+    "9",
+    "11"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Mit wie vielen Ländern hat Tschechien eine Landgrenze?",
+   "correct": "4",
+   "wrong": [
+    "2",
+    "6",
+    "8"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Mit wie vielen Ländern hat Ungarn eine Landgrenze?",
+   "correct": "7",
+   "wrong": [
+    "5",
+    "9",
+    "11"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Mit wie vielen Ländern hat Russland eine Landgrenze?",
+   "correct": "14",
+   "wrong": [
+    "10",
+    "12",
+    "18"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Mit wie vielen Ländern hat China eine Landgrenze?",
+   "correct": "14",
+   "wrong": [
+    "10",
+    "12",
+    "18"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Mit wie vielen Ländern hat die Türkei eine Landgrenze?",
+   "correct": "8",
+   "wrong": [
+    "6",
+    "10",
+    "12"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Mit wie vielen Ländern hat die Ukraine eine Landgrenze?",
+   "correct": "7",
+   "wrong": [
+    "5",
+    "9",
+    "11"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Mit wie vielen Ländern hat der Iran eine Landgrenze?",
+   "correct": "7",
+   "wrong": [
+    "5",
+    "9",
+    "11"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Mit wie vielen Ländern hat Kasachstan eine Landgrenze?",
+   "correct": "5",
+   "wrong": [
+    "3",
+    "7",
+    "9"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Mit wie vielen Ländern hat Argentinien eine Landgrenze?",
+   "correct": "5",
+   "wrong": [
+    "3",
+    "7",
+    "9"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Mit wie vielen Ländern hat Südafrika eine Landgrenze?",
+   "correct": "6",
+   "wrong": [
+    "4",
+    "8",
+    "10"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Mit wie vielen Ländern hat Saudi-Arabien eine Landgrenze?",
+   "correct": "7",
+   "wrong": [
+    "5",
+    "9",
+    "11"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Mit wie vielen Ländern hat die Demokratische Republik Kongo eine Landgrenze?",
+   "correct": "9",
+   "wrong": [
+    "6",
+    "7",
+    "11"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Mit wie vielen Ländern hat Kolumbien eine Landgrenze?",
+   "correct": "5",
+   "wrong": [
+    "3",
+    "7",
+    "9"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Mit wie vielen Ländern hat Vietnam eine Landgrenze?",
+   "correct": "3",
+   "wrong": [
+    "1",
+    "5",
+    "7"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Mit wie vielen Ländern hat Thailand eine Landgrenze?",
+   "correct": "4",
+   "wrong": [
+    "2",
+    "6",
+    "8"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Mit wie vielen Ländern hat Tansania eine Landgrenze?",
+   "correct": "8",
+   "wrong": [
+    "5",
+    "10",
+    "12"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Mit wie vielen Ländern hat Paraguay eine Landgrenze?",
+   "correct": "3",
+   "wrong": [
+    "1",
+    "5",
+    "7"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Mit wie vielen Ländern hat Äthiopien eine Landgrenze?",
+   "correct": "6",
+   "wrong": [
+    "4",
+    "8",
+    "10"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Mit wie vielen Ländern hat Belgien eine Landgrenze?",
+   "correct": "4",
+   "wrong": [
+    "2",
+    "6",
+    "8"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Mit wie vielen Ländern hat Griechenland eine Landgrenze?",
+   "correct": "4",
+   "wrong": [
+    "2",
+    "6",
+    "8"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder grenzt an Österreich?",
+   "correct": "Slowenien",
+   "wrong": [
+    "Kroatien",
+    "Polen",
+    "Frankreich"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder grenzt an Ungarn?",
+   "correct": "Serbien",
+   "wrong": [
+    "Bulgarien",
+    "Polen",
+    "Tschechien"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder grenzt an Tschechien?",
+   "correct": "Slowakei",
+   "wrong": [
+    "Ungarn",
+    "Slowenien",
+    "Litauen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder grenzt an die Türkei?",
+   "correct": "Georgien",
+   "wrong": [
+    "Russland",
+    "Libanon",
+    "Jordanien"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder grenzt an den Iran?",
+   "correct": "Turkmenistan",
+   "wrong": [
+    "Usbekistan",
+    "Kasachstan",
+    "Saudi-Arabien"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder grenzt an Russland?",
+   "correct": "Nordkorea",
+   "wrong": [
+    "Japan",
+    "Südkorea",
+    "Vietnam"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder grenzt an China?",
+   "correct": "Bhutan",
+   "wrong": [
+    "Thailand",
+    "Kambodscha",
+    "Bangladesch"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder grenzt an Brasilien?",
+   "correct": "Suriname",
+   "wrong": [
+    "Chile",
+    "Ecuador",
+    "Panama"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder grenzt an Argentinien?",
+   "correct": "Bolivien",
+   "wrong": [
+    "Peru",
+    "Ecuador",
+    "Kolumbien"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder grenzt an Kenia?",
+   "correct": "Südsudan",
+   "wrong": [
+    "Sudan",
+    "Ruanda",
+    "Malawi"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder grenzt an Südafrika?",
+   "correct": "Eswatini",
+   "wrong": [
+    "Angola",
+    "Sambia",
+    "Malawi"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder grenzt an Thailand?",
+   "correct": "Laos",
+   "wrong": [
+    "Vietnam",
+    "China",
+    "Indonesien"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder grenzt an Indien?",
+   "correct": "Bhutan",
+   "wrong": [
+    "Thailand",
+    "Sri Lanka",
+    "Iran"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder grenzt an Deutschland?",
+   "correct": "Luxemburg",
+   "wrong": [
+    "Italien",
+    "Ungarn",
+    "Slowakei"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder grenzt an die Ukraine?",
+   "correct": "Moldau",
+   "wrong": [
+    "Bulgarien",
+    "Litauen",
+    "Estland"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder grenzt nicht an Deutschland?",
+   "correct": "Italien",
+   "wrong": [
+    "Polen",
+    "Belgien",
+    "Dänemark"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder grenzt nicht an Frankreich?",
+   "correct": "Portugal",
+   "wrong": [
+    "Spanien",
+    "Italien",
+    "Belgien"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder grenzt nicht an Italien?",
+   "correct": "Deutschland",
+   "wrong": [
+    "Slowenien",
+    "Österreich",
+    "Schweiz"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder grenzt nicht an die Schweiz?",
+   "correct": "Luxemburg",
+   "wrong": [
+    "Liechtenstein",
+    "Österreich",
+    "Frankreich"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder grenzt nicht an Russland?",
+   "correct": "Schweden",
+   "wrong": [
+    "Norwegen",
+    "Finnland",
+    "Estland"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder grenzt nicht an China?",
+   "correct": "Thailand",
+   "wrong": [
+    "Laos",
+    "Myanmar",
+    "Vietnam"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder grenzt nicht an Indien?",
+   "correct": "Sri Lanka",
+   "wrong": [
+    "Nepal",
+    "Bhutan",
+    "Bangladesch"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder grenzt nicht an die Türkei?",
+   "correct": "Libanon",
+   "wrong": [
+    "Irak",
+    "Syrien",
+    "Iran"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder grenzt nicht an Brasilien?",
+   "correct": "Chile",
+   "wrong": [
+    "Bolivien",
+    "Peru",
+    "Venezuela"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder grenzt nicht an Argentinien?",
+   "correct": "Peru",
+   "wrong": [
+    "Chile",
+    "Bolivien",
+    "Paraguay"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder grenzt nicht an Kasachstan?",
+   "correct": "Tadschikistan",
+   "wrong": [
+    "Usbekistan",
+    "Kirgisistan",
+    "Turkmenistan"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder grenzt nicht an Ungarn?",
+   "correct": "Tschechien",
+   "wrong": [
+    "Österreich",
+    "Rumänien",
+    "Slowenien"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder grenzt nicht an Kolumbien?",
+   "correct": "Bolivien",
+   "wrong": [
+    "Peru",
+    "Ecuador",
+    "Panama"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder grenzt nicht an Südafrika?",
+   "correct": "Sambia",
+   "wrong": [
+    "Botswana",
+    "Lesotho",
+    "Namibia"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder grenzt nicht an den Iran?",
+   "correct": "Saudi-Arabien",
+   "wrong": [
+    "Irak",
+    "Armenien",
+    "Pakistan"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder grenzt nicht an Thailand?",
+   "correct": "Vietnam",
+   "wrong": [
+    "Kambodscha",
+    "Malaysia",
+    "Laos"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder grenzt nicht an Tansania?",
+   "correct": "Äthiopien",
+   "wrong": [
+    "Kenia",
+    "Malawi",
+    "Sambia"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder grenzt nicht an die Ukraine?",
+   "correct": "Bulgarien",
+   "wrong": [
+    "Moldau",
+    "Slowakei",
+    "Rumänien"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder grenzt nicht an Norwegen?",
+   "correct": "Dänemark",
+   "wrong": [
+    "Schweden",
+    "Finnland",
+    "Russland"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie heißt die Hauptstadt von Norwegen?",
+   "correct": "Oslo",
+   "wrong": [
+    "Bergen",
+    "Trondheim",
+    "Stockholm"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie heißt die Hauptstadt von Luxemburg?",
+   "correct": "Luxemburg",
+   "wrong": [
+    "Esch-sur-Alzette",
+    "Brüssel",
+    "Straßburg"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie heißt die Hauptstadt von Mexiko?",
+   "correct": "Mexiko-Stadt",
+   "wrong": [
+    "Guadalajara",
+    "Monterrey",
+    "Guatemala-Stadt"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie heißt die Hauptstadt von Chile?",
+   "correct": "Santiago de Chile",
+   "wrong": [
+    "Valparaíso",
+    "Concepción",
+    "Buenos Aires"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie heißt die Hauptstadt von Panama?",
+   "correct": "Panama-Stadt",
+   "wrong": [
+    "Colón",
+    "San José",
+    "Bogotá"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie heißt die Hauptstadt von Guatemala?",
+   "correct": "Guatemala-Stadt",
+   "wrong": [
+    "Quetzaltenango",
+    "San Salvador",
+    "Tegucigalpa"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie heißt die Hauptstadt von der Dominikanischen Republik?",
+   "correct": "Santo Domingo",
+   "wrong": [
+    "Santiago de los Caballeros",
+    "Port-au-Prince",
+    "Kingston"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie heißt die Hauptstadt von Nigeria?",
+   "correct": "Abuja",
+   "wrong": [
+    "Lagos",
+    "Kano",
+    "Accra"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie heißt die Hauptstadt von Tunesien?",
+   "correct": "Tunis",
+   "wrong": [
+    "Sfax",
+    "Algier",
+    "Tripolis"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie heißt die Hauptstadt von Andorra?",
+   "correct": "Andorra la Vella",
+   "wrong": [
+    "Escaldes-Engordany",
+    "Barcelona",
+    "Perpignan"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie heißt die Hauptstadt von Kuwait?",
+   "correct": "Kuwait-Stadt",
+   "wrong": [
+    "Basra",
+    "Riad",
+    "Doha"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem Bundesland liegt die Stadt Konstanz?",
+   "correct": "Baden-Württemberg",
+   "wrong": [
+    "Bayern",
+    "Hessen",
+    "Rheinland-Pfalz"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem Bundesland liegt die Stadt Lübeck?",
+   "correct": "Schleswig-Holstein",
+   "wrong": [
+    "Mecklenburg-Vorpommern",
+    "Niedersachsen",
+    "Hamburg"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem Bundesland liegt die Stadt Rostock?",
+   "correct": "Mecklenburg-Vorpommern",
+   "wrong": [
+    "Schleswig-Holstein",
+    "Brandenburg",
+    "Niedersachsen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem Bundesland liegt die Stadt Bremerhaven?",
+   "correct": "Bremen",
+   "wrong": [
+    "Niedersachsen",
+    "Hamburg",
+    "Schleswig-Holstein"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem Bundesland liegt die Stadt Würzburg?",
+   "correct": "Bayern",
+   "wrong": [
+    "Baden-Württemberg",
+    "Hessen",
+    "Thüringen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem Bundesland liegt die Stadt Trier?",
+   "correct": "Rheinland-Pfalz",
+   "wrong": [
+    "Saarland",
+    "Nordrhein-Westfalen",
+    "Hessen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem Bundesland liegt die Stadt Wolfsburg?",
+   "correct": "Niedersachsen",
+   "wrong": [
+    "Sachsen-Anhalt",
+    "Nordrhein-Westfalen",
+    "Hessen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem Bundesland liegt die Stadt Weimar?",
+   "correct": "Thüringen",
+   "wrong": [
+    "Sachsen",
+    "Sachsen-Anhalt",
+    "Hessen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem Bundesland liegt die Stadt Cottbus?",
+   "correct": "Brandenburg",
+   "wrong": [
+    "Sachsen",
+    "Sachsen-Anhalt",
+    "Mecklenburg-Vorpommern"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem Bundesland liegt die Stadt Görlitz?",
+   "correct": "Sachsen",
+   "wrong": [
+    "Brandenburg",
+    "Thüringen",
+    "Sachsen-Anhalt"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem Bundesland liegt die Stadt Offenbach am Main?",
+   "correct": "Hessen",
+   "wrong": [
+    "Bayern",
+    "Rheinland-Pfalz",
+    "Baden-Württemberg"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem Bundesland liegt die Stadt Aachen?",
+   "correct": "Nordrhein-Westfalen",
+   "wrong": [
+    "Rheinland-Pfalz",
+    "Niedersachsen",
+    "Saarland"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem Bundesland liegt die Stadt Ulm?",
+   "correct": "Baden-Württemberg",
+   "wrong": [
+    "Bayern",
+    "Hessen",
+    "Rheinland-Pfalz"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem Bundesland liegt die Stadt Passau?",
+   "correct": "Bayern",
+   "wrong": [
+    "Baden-Württemberg",
+    "Sachsen",
+    "Thüringen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem Bundesland liegt die Stadt Flensburg?",
+   "correct": "Schleswig-Holstein",
+   "wrong": [
+    "Niedersachsen",
+    "Mecklenburg-Vorpommern",
+    "Hamburg"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem Bundesland liegt die Stadt Lutherstadt Wittenberg?",
+   "correct": "Sachsen-Anhalt",
+   "wrong": [
+    "Sachsen",
+    "Thüringen",
+    "Brandenburg"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem Bundesland liegt die Stadt Kaiserslautern?",
+   "correct": "Rheinland-Pfalz",
+   "wrong": [
+    "Saarland",
+    "Hessen",
+    "Baden-Württemberg"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem Bundesland liegt die Stadt Chemnitz?",
+   "correct": "Sachsen",
+   "wrong": [
+    "Thüringen",
+    "Brandenburg",
+    "Sachsen-Anhalt"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welche dieser Städte ist keine Landeshauptstadt?",
+   "correct": "Frankfurt am Main",
+   "wrong": [
+    "Wiesbaden",
+    "Mainz",
+    "Hannover"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welche dieser Städte ist nicht die Hauptstadt eines deutschen Bundeslandes?",
+   "correct": "Köln",
+   "wrong": [
+    "Düsseldorf",
+    "Stuttgart",
+    "Dresden"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Bei welcher dieser Städte handelt es sich nicht um eine Landeshauptstadt?",
+   "correct": "Nürnberg",
+   "wrong": [
+    "München",
+    "Saarbrücken",
+    "Potsdam"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welche dieser Großstädte ist keine Landeshauptstadt?",
+   "correct": "Leipzig",
+   "wrong": [
+    "Magdeburg",
+    "Erfurt",
+    "Schwerin"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welche dieser Städte hat nicht den Status einer Landeshauptstadt?",
+   "correct": "Lübeck",
+   "wrong": [
+    "Kiel",
+    "Schwerin",
+    "Potsdam"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welche dieser Städte ist nicht Sitz einer Landesregierung?",
+   "correct": "Dortmund",
+   "wrong": [
+    "Hannover",
+    "Düsseldorf",
+    "Mainz"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welche dieser Städte ist selbst ein Bundesland?",
+   "correct": "Bremen",
+   "wrong": [
+    "Dortmund",
+    "Hannover",
+    "Kiel"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welche dieser Städte ist kein eigenes Bundesland?",
+   "correct": "München",
+   "wrong": [
+    "Hamburg",
+    "Berlin",
+    "Bremen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie heißt die Landeshauptstadt des österreichischen Bundeslandes Salzburg?",
+   "correct": "Salzburg",
+   "wrong": [
+    "Innsbruck",
+    "Linz",
+    "Graz"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches chemische Symbol hat Eisen?",
+   "correct": "Fe",
+   "wrong": [
+    "Fr",
+    "Fm",
+    "Er"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches chemische Symbol hat Kupfer?",
+   "correct": "Cu",
+   "wrong": [
+    "Co",
+    "Cr",
+    "Ku"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches chemische Symbol hat Silber?",
+   "correct": "Ag",
+   "wrong": [
+    "Si",
+    "Sr",
+    "Sb"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches chemische Symbol hat Natrium?",
+   "correct": "Na",
+   "wrong": [
+    "N",
+    "Ne",
+    "Nb"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches chemische Symbol hat Antimon?",
+   "correct": "Sb",
+   "wrong": [
+    "An",
+    "Am",
+    "At"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches chemische Symbol hat Wolfram?",
+   "correct": "W",
+   "wrong": [
+    "Wo",
+    "V",
+    "Tu"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches chemische Symbol hat Calcium?",
+   "correct": "Ca",
+   "wrong": [
+    "C",
+    "Cd",
+    "Ce"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches chemische Symbol hat Brom?",
+   "correct": "Br",
+   "wrong": [
+    "B",
+    "Be",
+    "Bo"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches chemische Symbol hat Kobalt?",
+   "correct": "Co",
+   "wrong": [
+    "Cu",
+    "Ca",
+    "Cr"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches chemische Symbol hat Mangan?",
+   "correct": "Mn",
+   "wrong": [
+    "Mg",
+    "Ma",
+    "Mo"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches chemische Symbol hat Phosphor?",
+   "correct": "P",
+   "wrong": [
+    "Ph",
+    "Pt",
+    "Pb"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches chemische Symbol hat Zink?",
+   "correct": "Zn",
+   "wrong": [
+    "Zi",
+    "Z",
+    "Sn"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches chemische Symbol hat Platin?",
+   "correct": "Pt",
+   "wrong": [
+    "Pl",
+    "Pa",
+    "Pb"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches chemische Symbol hat Uran?",
+   "correct": "U",
+   "wrong": [
+    "Ur",
+    "Ua",
+    "V"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Element trägt das Symbol Ba?",
+   "correct": "Barium",
+   "wrong": [
+    "Bor",
+    "Brom",
+    "Beryllium"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Element trägt das Symbol Br?",
+   "correct": "Brom",
+   "wrong": [
+    "Bor",
+    "Barium",
+    "Wismut"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Element trägt das Symbol Cd?",
+   "correct": "Cadmium",
+   "wrong": [
+    "Calcium",
+    "Caesium",
+    "Cer"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Element trägt das Symbol Ge?",
+   "correct": "Germanium",
+   "wrong": [
+    "Gallium",
+    "Gadolinium",
+    "Gold"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Element trägt das Symbol Kr?",
+   "correct": "Krypton",
+   "wrong": [
+    "Kalium",
+    "Kobalt",
+    "Kupfer"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Element trägt das Symbol Pd?",
+   "correct": "Palladium",
+   "wrong": [
+    "Platin",
+    "Phosphor",
+    "Polonium"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Element trägt das Symbol Pu?",
+   "correct": "Plutonium",
+   "wrong": [
+    "Platin",
+    "Polonium",
+    "Protactinium"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Element trägt das Symbol Se?",
+   "correct": "Selen",
+   "wrong": [
+    "Silizium",
+    "Schwefel",
+    "Scandium"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Element trägt das Symbol Mo?",
+   "correct": "Molybdän",
+   "wrong": [
+    "Mangan",
+    "Magnesium",
+    "Fermium"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Element trägt das Symbol As?",
+   "correct": "Arsen",
+   "wrong": [
+    "Argon",
+    "Aluminium",
+    "Astat"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Element trägt das Symbol Os?",
+   "correct": "Osmium",
+   "wrong": [
+    "Sauerstoff",
+    "Oganesson",
+    "Rhodium"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Element trägt das Symbol Ir?",
+   "correct": "Iridium",
+   "wrong": [
+    "Iod (Jod)",
+    "Indium",
+    "Eisen"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Element trägt das Symbol Sr?",
+   "correct": "Strontium",
+   "wrong": [
+    "Schwefel",
+    "Silber",
+    "Selen"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Element trägt das Symbol Po?",
+   "correct": "Polonium",
+   "wrong": [
+    "Platin",
+    "Phosphor",
+    "Plutonium"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Element trägt das Symbol Ga?",
+   "correct": "Gallium",
+   "wrong": [
+    "Gold",
+    "Germanium",
+    "Gadolinium"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Element trägt das Symbol Cs?",
+   "correct": "Caesium",
+   "wrong": [
+    "Calcium",
+    "Cadmium",
+    "Cer"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Element hat die Ordnungszahl 79?",
+   "correct": "Gold",
+   "wrong": [
+    "Platin",
+    "Quecksilber",
+    "Silber"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Element hat die Ordnungszahl 26?",
+   "correct": "Eisen",
+   "wrong": [
+    "Kobalt",
+    "Mangan",
+    "Nickel"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Element hat die Ordnungszahl 82?",
+   "correct": "Blei",
+   "wrong": [
+    "Wismut",
+    "Zinn",
+    "Quecksilber"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Element hat die Ordnungszahl 8?",
+   "correct": "Sauerstoff",
+   "wrong": [
+    "Stickstoff",
+    "Kohlenstoff",
+    "Schwefel"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Element ist nach Albert Einstein benannt?",
+   "correct": "Einsteinium",
+   "wrong": [
+    "Fermium",
+    "Curium",
+    "Bohrium"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Element ist nach Marie und Pierre Curie benannt?",
+   "correct": "Curium",
+   "wrong": [
+    "Einsteinium",
+    "Radium",
+    "Nobelium"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Element ist nach Marie Curies Heimatland Polen benannt?",
+   "correct": "Polonium",
+   "wrong": [
+    "Francium",
+    "Germanium",
+    "Europium"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Element ist nach dem Donnergott Thor benannt?",
+   "correct": "Thorium",
+   "wrong": [
+    "Thulium",
+    "Titan",
+    "Tantal"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Element ist nach der Stadt Darmstadt benannt?",
+   "correct": "Darmstadtium",
+   "wrong": [
+    "Dubnium",
+    "Berkelium",
+    "Hassium"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Element ist nach dem lateinischen Namen des Bundeslandes Hessen benannt?",
+   "correct": "Hassium",
+   "wrong": [
+    "Bohrium",
+    "Rhenium",
+    "Meitnerium"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Element ist nach dem Titanen Prometheus benannt, der den Menschen das Feuer brachte?",
+   "correct": "Promethium",
+   "wrong": [
+    "Neptunium",
+    "Tellur",
+    "Tantal"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Element ist nach dem Himmelskörper Pluto benannt?",
+   "correct": "Plutonium",
+   "wrong": [
+    "Neptunium",
+    "Uran",
+    "Palladium"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer führte Regie bei „Der Pate“ (1972)?",
+   "correct": "Francis Ford Coppola",
+   "wrong": [
+    "Martin Scorsese",
+    "Brian De Palma",
+    "Sidney Lumet"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer führte Regie bei „Der Herr der Ringe: Die Gefährten“ (2001)?",
+   "correct": "Peter Jackson",
+   "wrong": [
+    "Ridley Scott",
+    "Chris Columbus",
+    "Sam Raimi"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer führte Regie bei „Jurassic Park“ (1993)?",
+   "correct": "Steven Spielberg",
+   "wrong": [
+    "Roland Emmerich",
+    "Robert Zemeckis",
+    "James Cameron"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer führte Regie bei „Zurück in die Zukunft“ (1985)?",
+   "correct": "Robert Zemeckis",
+   "wrong": [
+    "Joe Dante",
+    "Ron Howard",
+    "Steven Spielberg"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer führte Regie bei „Matrix“ (1999)?",
+   "correct": "Lana und Lilly Wachowski",
+   "wrong": [
+    "James Cameron",
+    "Christopher Nolan",
+    "David Fincher"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer führte Regie bei „Inception“ (2010)?",
+   "correct": "Christopher Nolan",
+   "wrong": [
+    "Denis Villeneuve",
+    "Ridley Scott",
+    "Michael Mann"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer führte Regie bei „Fight Club“ (1999)?",
+   "correct": "David Fincher",
+   "wrong": [
+    "Danny Boyle",
+    "Spike Jonze",
+    "Terry Gilliam"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer führte Regie bei „Gladiator“ (2000)?",
+   "correct": "Ridley Scott",
+   "wrong": [
+    "Mel Gibson",
+    "Oliver Stone",
+    "Wolfgang Petersen"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer führte Regie bei „Terminator“ (1984)?",
+   "correct": "James Cameron",
+   "wrong": [
+    "John Carpenter",
+    "Paul Verhoeven",
+    "George Miller"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer führte Regie bei „RoboCop“ (1987)?",
+   "correct": "Paul Verhoeven",
+   "wrong": [
+    "James Cameron",
+    "John McTiernan",
+    "Ridley Scott"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer führte Regie bei „Stirb langsam“ (1988)?",
+   "correct": "John McTiernan",
+   "wrong": [
+    "Michael Bay",
+    "Tony Scott",
+    "Richard Donner"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer führte Regie bei „Edward mit den Scherenhänden“ (1990)?",
+   "correct": "Tim Burton",
+   "wrong": [
+    "Terry Gilliam",
+    "Sam Raimi",
+    "David Lynch"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer führte Regie bei „Das Leben des Brian“ (1979)?",
+   "correct": "Terry Jones",
+   "wrong": [
+    "Terry Gilliam",
+    "John Cleese",
+    "Mel Brooks"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer führte Regie bei „Chihiros Reise ins Zauberland“ (2001)?",
+   "correct": "Hayao Miyazaki",
+   "wrong": [
+    "Isao Takahata",
+    "Satoshi Kon",
+    "Makoto Shinkai"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer führte Regie bei „Vom Winde verweht“ (1939)?",
+   "correct": "Victor Fleming",
+   "wrong": [
+    "Frank Capra",
+    "John Ford",
+    "William Wyler"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer führte Regie bei „Toy Story“ (1995)?",
+   "correct": "John Lasseter",
+   "wrong": [
+    "Brad Bird",
+    "Pete Docter",
+    "Andrew Stanton"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer führte Regie bei „Slumdog Millionär“ (2008)?",
+   "correct": "Danny Boyle",
+   "wrong": [
+    "Guy Ritchie",
+    "Mira Nair",
+    "Ang Lee"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer führte Regie bei „La La Land“ (2016)?",
+   "correct": "Damien Chazelle",
+   "wrong": [
+    "Tom Hooper",
+    "Barry Jenkins",
+    "Greta Gerwig"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer führte Regie bei „Rocky“ (1976)?",
+   "correct": "John G. Avildsen",
+   "wrong": [
+    "Sylvester Stallone",
+    "Martin Scorsese",
+    "Sidney Lumet"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer führte Regie bei „Der Club der toten Dichter“ (1989)?",
+   "correct": "Peter Weir",
+   "wrong": [
+    "Rob Reiner",
+    "Ron Howard",
+    "Barry Levinson"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer führte Regie bei „Pretty Woman“ (1990)?",
+   "correct": "Garry Marshall",
+   "wrong": [
+    "Rob Reiner",
+    "Nora Ephron",
+    "Penny Marshall"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer führte Regie bei „Ghostbusters – Die Geisterjäger“ (1984)?",
+   "correct": "Ivan Reitman",
+   "wrong": [
+    "John Landis",
+    "Harold Ramis",
+    "Joe Dante"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer führte Regie bei „Die Vögel“ (1963)?",
+   "correct": "Alfred Hitchcock",
+   "wrong": [
+    "Orson Welles",
+    "Billy Wilder",
+    "Stanley Kubrick"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer führte Regie bei „Citizen Kane“ (1941)?",
+   "correct": "Orson Welles",
+   "wrong": [
+    "John Ford",
+    "Frank Capra",
+    "Alfred Hitchcock"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer führte Regie bei „Der Exorzist“ (1973)?",
+   "correct": "William Friedkin",
+   "wrong": [
+    "Roman Polanski",
+    "Brian De Palma",
+    "Wes Craven"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer führte Regie bei „Die Verurteilten“ (1994)?",
+   "correct": "Frank Darabont",
+   "wrong": [
+    "Rob Reiner",
+    "Robert Zemeckis",
+    "Ron Howard"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer führte Regie bei „Findet Nemo“ (2003)?",
+   "correct": "Andrew Stanton",
+   "wrong": [
+    "John Lasseter",
+    "Pete Docter",
+    "Brad Bird"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer führte Regie bei „Das Boot“ (1981)?",
+   "correct": "Wolfgang Petersen",
+   "wrong": [
+    "Werner Herzog",
+    "Wim Wenders",
+    "Rainer Werner Fassbinder"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer führte Regie bei „Good Bye Lenin!“ (2003)?",
+   "correct": "Wolfgang Becker",
+   "wrong": [
+    "Tom Tykwer",
+    "Florian Henckel von Donnersmarck",
+    "Fatih Akin"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer führte Regie bei „Das Leben der Anderen“ (2006)?",
+   "correct": "Florian Henckel von Donnersmarck",
+   "wrong": [
+    "Wolfgang Becker",
+    "Caroline Link",
+    "Oliver Hirschbiegel"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer führte Regie bei „Der Untergang“ (2004)?",
+   "correct": "Oliver Hirschbiegel",
+   "wrong": [
+    "Wolfgang Petersen",
+    "Edgar Reitz",
+    "Uli Edel"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer führte Regie bei „Gegen die Wand“ (2004)?",
+   "correct": "Fatih Akin",
+   "wrong": [
+    "Tom Tykwer",
+    "Doris Dörrie",
+    "Wim Wenders"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer führte Regie bei „Der Schuh des Manitu“ (2001)?",
+   "correct": "Michael Herbig",
+   "wrong": [
+    "Til Schweiger",
+    "Matthias Schweighöfer",
+    "Sönke Wortmann"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer führte Regie bei „Das Wunder von Bern“ (2003)?",
+   "correct": "Sönke Wortmann",
+   "wrong": [
+    "Wolfgang Becker",
+    "Michael Herbig",
+    "Detlev Buck"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer führte Regie bei „Fack ju Göhte“ (2013)?",
+   "correct": "Bora Dağtekin",
+   "wrong": [
+    "Til Schweiger",
+    "Sönke Wortmann",
+    "Marc Rothemund"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Aus welchem Jahr stammt der Film „Star Wars: Episode IV – Eine neue Hoffnung“?",
+   "correct": "1977",
+   "wrong": [
+    "1971",
+    "1974",
+    "1981"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Aus welchem Jahr stammt der Film „Zurück in die Zukunft“?",
+   "correct": "1985",
+   "wrong": [
+    "1982",
+    "1988",
+    "1991"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Aus welchem Jahr stammt der Film „Jurassic Park“?",
+   "correct": "1993",
+   "wrong": [
+    "1989",
+    "1997",
+    "2000"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Aus welchem Jahr stammt der Film „Forrest Gump“?",
+   "correct": "1994",
+   "wrong": [
+    "1987",
+    "1991",
+    "1997"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Aus welchem Jahr stammt der Film „Der König der Löwen“?",
+   "correct": "1994",
+   "wrong": [
+    "1997",
+    "2000",
+    "2003"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Aus welchem Jahr stammt der Film „Matrix“?",
+   "correct": "1999",
+   "wrong": [
+    "1990",
+    "1994",
+    "1996"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Aus welchem Jahr stammt der Film „Der Herr der Ringe: Die Gefährten“?",
+   "correct": "2001",
+   "wrong": [
+    "1996",
+    "2005",
+    "2009"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Aus welchem Jahr stammt der Film „Harry Potter und der Stein der Weisen“?",
+   "correct": "2001",
+   "wrong": [
+    "1997",
+    "2004",
+    "2006"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Aus welchem Jahr stammt der Film „Shrek – Der tollkühne Held“?",
+   "correct": "2001",
+   "wrong": [
+    "1995",
+    "1998",
+    "2005"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Aus welchem Jahr stammt der Film „Fluch der Karibik“?",
+   "correct": "2003",
+   "wrong": [
+    "2000",
+    "2006",
+    "2009"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Aus welchem Jahr stammt der Film „Avatar – Aufbruch nach Pandora“?",
+   "correct": "2009",
+   "wrong": [
+    "2005",
+    "2013",
+    "2016"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Aus welchem Jahr stammt der Film „Die Eiskönigin – Völlig unverfroren“?",
+   "correct": "2013",
+   "wrong": [
+    "2006",
+    "2010",
+    "2016"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Aus welchem Jahr stammt der Film „Dirty Dancing“?",
+   "correct": "1987",
+   "wrong": [
+    "1978",
+    "1982",
+    "1984"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Aus welchem Jahr stammt der Film „Pulp Fiction“?",
+   "correct": "1994",
+   "wrong": [
+    "1989",
+    "1998",
+    "2002"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Aus welchem Jahr stammt der Film „Terminator 2 – Tag der Abrechnung“?",
+   "correct": "1991",
+   "wrong": [
+    "1987",
+    "1994",
+    "1996"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Aus welchem Jahr stammt der Film „Casino Royale (mit Daniel Craig)“?",
+   "correct": "2006",
+   "wrong": [
+    "2000",
+    "2003",
+    "2010"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Aus welchem Jahr stammt der Film „Gladiator“?",
+   "correct": "2000",
+   "wrong": [
+    "1997",
+    "2003",
+    "2006"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Aus welchem Jahr stammt der Film „Inception“?",
+   "correct": "2010",
+   "wrong": [
+    "2006",
+    "2014",
+    "2017"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Aus welchem Jahr stammt der Film „Der Pate“?",
+   "correct": "1972",
+   "wrong": [
+    "1965",
+    "1969",
+    "1975"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Aus welchem Jahr stammt der Film „Das Boot“?",
+   "correct": "1981",
+   "wrong": [
+    "1984",
+    "1987",
+    "1990"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Aus welchem Jahr stammt der Film „Good Bye Lenin!“?",
+   "correct": "2003",
+   "wrong": [
+    "1994",
+    "1998",
+    "2000"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "In welchem dieser Filme hat Tom Hanks nicht mitgespielt?",
+   "correct": "Der Marsianer – Rettet Mark Watney",
+   "wrong": [
+    "Apollo 13",
+    "Cast Away – Verschollen",
+    "Captain Phillips"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "In welchem dieser Filme hat Leonardo DiCaprio nicht mitgespielt?",
+   "correct": "Interstellar",
+   "wrong": [
+    "Shutter Island",
+    "Django Unchained",
+    "Departed – Unter Feinden"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "In welchem dieser Filme hat Brad Pitt nicht mitgespielt?",
+   "correct": "Gone Girl – Das perfekte Opfer",
+   "wrong": [
+    "Sieben",
+    "Fight Club",
+    "12 Monkeys"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "In welchem dieser Filme hat Julia Roberts nicht mitgespielt?",
+   "correct": "Harry und Sally",
+   "wrong": [
+    "Pretty Woman",
+    "Notting Hill",
+    "Die Hochzeit meines besten Freundes"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "In welchem dieser Filme hat Arnold Schwarzenegger nicht mitgespielt?",
+   "correct": "Stirb langsam",
+   "wrong": [
+    "Predator",
+    "Total Recall – Die totale Erinnerung",
+    "Phantom-Kommando"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "In welchem dieser Filme hat Bruce Willis nicht mitgespielt?",
+   "correct": "Independence Day",
+   "wrong": [
+    "Armageddon – Das jüngste Gericht",
+    "Das fünfte Element",
+    "12 Monkeys"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "In welchem dieser Filme hat Harrison Ford nicht mitgespielt?",
+   "correct": "Alien",
+   "wrong": [
+    "Blade Runner",
+    "Auf der Flucht",
+    "Air Force One"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "In welchem dieser Filme hat Keanu Reeves nicht mitgespielt?",
+   "correct": "Equilibrium",
+   "wrong": [
+    "Matrix",
+    "John Wick",
+    "Speed"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "In welchem dieser Filme hat Will Smith nicht mitgespielt?",
+   "correct": "Minority Report",
+   "wrong": [
+    "Men in Black",
+    "I, Robot",
+    "Independence Day"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "In welchem dieser Filme hat Johnny Depp nicht mitgespielt?",
+   "correct": "Batmans Rückkehr",
+   "wrong": [
+    "Edward mit den Scherenhänden",
+    "Sleepy Hollow",
+    "Sweeney Todd"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "In welchem dieser Filme hat Robert De Niro nicht mitgespielt?",
+   "correct": "Scarface",
+   "wrong": [
+    "Taxi Driver",
+    "GoodFellas",
+    "Casino"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "In welchem dieser Filme hat Morgan Freeman nicht mitgespielt?",
+   "correct": "The Green Mile",
+   "wrong": [
+    "Die Verurteilten",
+    "Sieben",
+    "Million Dollar Baby"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "In welchem dieser Filme hat Jim Carrey nicht mitgespielt?",
+   "correct": "Mrs. Doubtfire",
+   "wrong": [
+    "Die Maske",
+    "Ace Ventura – Ein tierischer Detektiv",
+    "Die Truman Show"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "In welchem dieser Filme hat Eddie Murphy nicht mitgespielt?",
+   "correct": "Ghostbusters – Die Geisterjäger",
+   "wrong": [
+    "Beverly Hills Cop",
+    "Der Prinz aus Zamunda",
+    "Die Glücksritter"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "In welchem dieser Filme hat Robin Williams nicht mitgespielt?",
+   "correct": "Kevin – Allein zu Haus",
+   "wrong": [
+    "Jumanji",
+    "Hook",
+    "Aladdin"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "In welchem dieser Filme hat Christoph Waltz nicht mitgespielt?",
+   "correct": "Skyfall",
+   "wrong": [
+    "Inglourious Basterds",
+    "Django Unchained",
+    "Spectre"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "In welchem dieser Filme hat Christian Bale nicht mitgespielt?",
+   "correct": "Inception",
+   "wrong": [
+    "Batman Begins",
+    "The Prestige – Die Meister der Magie",
+    "The Dark Knight"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "In welchem dieser Filme hat Daniel Craig nicht mitgespielt?",
+   "correct": "Goldfinger",
+   "wrong": [
+    "Casino Royale",
+    "Skyfall",
+    "Spectre"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "In welchem dieser Filme hat Meryl Streep nicht mitgespielt?",
+   "correct": "Bridget Jones – Schokolade zum Frühstück",
+   "wrong": [
+    "Mamma Mia!",
+    "Der Teufel trägt Prada",
+    "Julie & Julia"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "In welchem dieser Filme hat Clint Eastwood nicht mitgespielt?",
+   "correct": "Spiel mir das Lied vom Tod",
+   "wrong": [
+    "Dirty Harry",
+    "Gran Torino",
+    "Für eine Handvoll Dollar"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "In welchem dieser Filme hat Terence Hill nicht mitgespielt?",
+   "correct": "Für eine Handvoll Dollar",
+   "wrong": [
+    "Mein Name ist Nobody",
+    "Vier Fäuste für ein Halleluja",
+    "Die rechte und die linke Hand des Teufels"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "In welchem dieser Filme hat Til Schweiger nicht mitgespielt?",
+   "correct": "Der Schuh des Manitu",
+   "wrong": [
+    "Keinohrhasen",
+    "Kokowääh",
+    "Knockin' on Heaven's Door"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Bohemian Rhapsody“?",
+   "correct": "Queen",
+   "wrong": [
+    "Led Zeppelin",
+    "Pink Floyd",
+    "Deep Purple"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Smells Like Teen Spirit“?",
+   "correct": "Nirvana",
+   "wrong": [
+    "Pearl Jam",
+    "Soundgarden",
+    "Red Hot Chili Peppers"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Billie Jean“?",
+   "correct": "Michael Jackson",
+   "wrong": [
+    "Prince",
+    "Stevie Wonder",
+    "Lionel Richie"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Like a Prayer“?",
+   "correct": "Madonna",
+   "wrong": [
+    "Cyndi Lauper",
+    "Whitney Houston",
+    "Janet Jackson"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Hotel California“?",
+   "correct": "Eagles",
+   "wrong": [
+    "Fleetwood Mac",
+    "The Doobie Brothers",
+    "Creedence Clearwater Revival"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Wonderwall“?",
+   "correct": "Oasis",
+   "wrong": [
+    "Blur",
+    "Pulp",
+    "The Verve"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Sweet Child o' Mine“?",
+   "correct": "Guns N' Roses",
+   "wrong": [
+    "Bon Jovi",
+    "Mötley Crüe",
+    "Aerosmith"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Dancing Queen“?",
+   "correct": "ABBA",
+   "wrong": [
+    "Boney M.",
+    "Bee Gees",
+    "Fleetwood Mac"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „(I Can't Get No) Satisfaction“?",
+   "correct": "The Rolling Stones",
+   "wrong": [
+    "The Who",
+    "The Kinks",
+    "The Animals"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Rolling in the Deep“?",
+   "correct": "Adele",
+   "wrong": [
+    "Amy Winehouse",
+    "Duffy",
+    "Florence + the Machine"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Shake It Off“?",
+   "correct": "Taylor Swift",
+   "wrong": [
+    "Katy Perry",
+    "Kelly Clarkson",
+    "Demi Lovato"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Umbrella“?",
+   "correct": "Rihanna",
+   "wrong": [
+    "Beyoncé",
+    "Shakira",
+    "Katy Perry"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Hips Don't Lie“?",
+   "correct": "Shakira",
+   "wrong": [
+    "Jennifer Lopez",
+    "Beyoncé",
+    "Rihanna"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Purple Rain“?",
+   "correct": "Prince",
+   "wrong": [
+    "David Bowie",
+    "George Michael",
+    "Lenny Kravitz"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Space Oddity“?",
+   "correct": "David Bowie",
+   "wrong": [
+    "Elton John",
+    "Lou Reed",
+    "T. Rex"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Imagine“?",
+   "correct": "John Lennon",
+   "wrong": [
+    "Paul McCartney",
+    "George Harrison",
+    "Ringo Starr"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Born to Run“?",
+   "correct": "Bruce Springsteen",
+   "wrong": [
+    "Bob Seger",
+    "Billy Joel",
+    "Bryan Adams"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Livin' on a Prayer“?",
+   "correct": "Bon Jovi",
+   "wrong": [
+    "Def Leppard",
+    "Europe",
+    "Journey"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „The Final Countdown“?",
+   "correct": "Europe",
+   "wrong": [
+    "Whitesnake",
+    "Scorpions",
+    "Bon Jovi"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Wind of Change“?",
+   "correct": "Scorpions",
+   "wrong": [
+    "Rammstein",
+    "Accept",
+    "Modern Talking"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „99 Luftballons“?",
+   "correct": "Nena",
+   "wrong": [
+    "Ideal",
+    "Trio",
+    "Spliff"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Du hast“?",
+   "correct": "Rammstein",
+   "wrong": [
+    "Die Ärzte",
+    "Oomph!",
+    "Eisbrecher"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Rock Me Amadeus“?",
+   "correct": "Falco",
+   "wrong": [
+    "Opus",
+    "Udo Jürgens",
+    "Nena"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Shape of You“?",
+   "correct": "Ed Sheeran",
+   "wrong": [
+    "Sam Smith",
+    "Shawn Mendes",
+    "Justin Bieber"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Despacito“?",
+   "correct": "Luis Fonsi",
+   "wrong": [
+    "J Balvin",
+    "Enrique Iglesias",
+    "Maluma"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Gangnam Style“?",
+   "correct": "PSY",
+   "wrong": [
+    "BTS",
+    "Rain",
+    "BIGBANG"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Happy“?",
+   "correct": "Pharrell Williams",
+   "wrong": [
+    "Bruno Mars",
+    "John Legend",
+    "Justin Timberlake"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Bad Guy“?",
+   "correct": "Billie Eilish",
+   "wrong": [
+    "Dua Lipa",
+    "Lorde",
+    "Ariana Grande"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Blinding Lights“?",
+   "correct": "The Weeknd",
+   "wrong": [
+    "Drake",
+    "Post Malone",
+    "Justin Bieber"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Dance Monkey“?",
+   "correct": "Tones and I",
+   "wrong": [
+    "Dua Lipa",
+    "Sia",
+    "Lizzo"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Poker Face“?",
+   "correct": "Lady Gaga",
+   "wrong": [
+    "Katy Perry",
+    "P!nk",
+    "Britney Spears"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Take On Me“?",
+   "correct": "a-ha",
+   "wrong": [
+    "Duran Duran",
+    "Depeche Mode",
+    "Spandau Ballet"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Girls Just Want to Have Fun“?",
+   "correct": "Cyndi Lauper",
+   "wrong": [
+    "Madonna",
+    "Pat Benatar",
+    "Belinda Carlisle"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Sweet Dreams (Are Made of This)“?",
+   "correct": "Eurythmics",
+   "wrong": [
+    "Soft Cell",
+    "The Human League",
+    "Yazoo"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Stairway to Heaven“?",
+   "correct": "Led Zeppelin",
+   "wrong": [
+    "Deep Purple",
+    "Black Sabbath",
+    "Pink Floyd"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Smoke on the Water“?",
+   "correct": "Deep Purple",
+   "wrong": [
+    "Led Zeppelin",
+    "Black Sabbath",
+    "Uriah Heep"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Born to Be Wild“?",
+   "correct": "Steppenwolf",
+   "wrong": [
+    "The Doors",
+    "Creedence Clearwater Revival",
+    "Jimi Hendrix"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Like a Rolling Stone“?",
+   "correct": "Bob Dylan",
+   "wrong": [
+    "Neil Young",
+    "Leonard Cohen",
+    "Bruce Springsteen"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Stayin' Alive“?",
+   "correct": "Bee Gees",
+   "wrong": [
+    "Earth, Wind & Fire",
+    "KC and the Sunshine Band",
+    "Boney M."
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Wannabe“?",
+   "correct": "Spice Girls",
+   "wrong": [
+    "All Saints",
+    "Destiny's Child",
+    "Girls Aloud"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „...Baby One More Time“?",
+   "correct": "Britney Spears",
+   "wrong": [
+    "Christina Aguilera",
+    "Jessica Simpson",
+    "P!nk"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „I Want It That Way“?",
+   "correct": "Backstreet Boys",
+   "wrong": [
+    "*NSYNC",
+    "Take That",
+    "Westlife"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Creep“?",
+   "correct": "Radiohead",
+   "wrong": [
+    "Muse",
+    "Coldplay",
+    "Blur"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Yellow“?",
+   "correct": "Coldplay",
+   "wrong": [
+    "Keane",
+    "Snow Patrol",
+    "Travis"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Mr. Brightside“?",
+   "correct": "The Killers",
+   "wrong": [
+    "The Strokes",
+    "Kings of Leon",
+    "Arctic Monkeys"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Seven Nation Army“?",
+   "correct": "The White Stripes",
+   "wrong": [
+    "The Black Keys",
+    "Arctic Monkeys",
+    "Kings of Leon"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Lose Yourself“?",
+   "correct": "Eminem",
+   "wrong": [
+    "50 Cent",
+    "Dr. Dre",
+    "Jay-Z"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Gangsta's Paradise“?",
+   "correct": "Coolio",
+   "wrong": [
+    "Snoop Dogg",
+    "Tupac Shakur",
+    "The Notorious B.I.G."
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Atemlos durch die Nacht“?",
+   "correct": "Helene Fischer",
+   "wrong": [
+    "Andrea Berg",
+    "Beatrice Egli",
+    "Vanessa Mai"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Major Tom (Völlig losgelöst)“?",
+   "correct": "Peter Schilling",
+   "wrong": [
+    "Falco",
+    "Nena",
+    "Markus"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Über den Wolken“?",
+   "correct": "Reinhard Mey",
+   "wrong": [
+    "Udo Lindenberg",
+    "Herbert Grönemeyer",
+    "Konstantin Wecker"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Männer“?",
+   "correct": "Herbert Grönemeyer",
+   "wrong": [
+    "Marius Müller-Westernhagen",
+    "Udo Lindenberg",
+    "Peter Maffay"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Griechischer Wein“?",
+   "correct": "Udo Jürgens",
+   "wrong": [
+    "Roland Kaiser",
+    "Howard Carpendale",
+    "Roy Black"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Tage wie diese“?",
+   "correct": "Die Toten Hosen",
+   "wrong": [
+    "Die Ärzte",
+    "Silbermond",
+    "Wir sind Helden"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Schrei nach Liebe“?",
+   "correct": "Die Ärzte",
+   "wrong": [
+    "Die Toten Hosen",
+    "Böhse Onkelz",
+    "Rammstein"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Von welchem Interpreten stammt der Song „Ein Hoch auf uns“?",
+   "correct": "Andreas Bourani",
+   "wrong": [
+    "Mark Forster",
+    "Clueso",
+    "Max Giesinger"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Jahr erschien der Song „Bohemian Rhapsody“ von Queen?",
+   "correct": "1975",
+   "wrong": [
+    "1968",
+    "1972",
+    "1978"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Jahr erschien der Song „Imagine“ von John Lennon?",
+   "correct": "1971",
+   "wrong": [
+    "1974",
+    "1977",
+    "1980"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Jahr erschien der Song „Hey Jude“ von The Beatles?",
+   "correct": "1968",
+   "wrong": [
+    "1959",
+    "1963",
+    "1965"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Jahr erschien der Song „Smells Like Teen Spirit“ von Nirvana?",
+   "correct": "1991",
+   "wrong": [
+    "1986",
+    "1995",
+    "1999"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Jahr erschien der Song „Billie Jean“ von Michael Jackson?",
+   "correct": "1983",
+   "wrong": [
+    "1979",
+    "1986",
+    "1988"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Jahr erschien der Song „Like a Prayer“ von Madonna?",
+   "correct": "1989",
+   "wrong": [
+    "1983",
+    "1986",
+    "1993"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Jahr erschien der Song „99 Luftballons“ von Nena?",
+   "correct": "1983",
+   "wrong": [
+    "1980",
+    "1986",
+    "1989"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Jahr erschien der Song „Wonderwall“ von Oasis?",
+   "correct": "1995",
+   "wrong": [
+    "1991",
+    "1999",
+    "2002"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Jahr erschien der Song „Gangnam Style“ von PSY?",
+   "correct": "2012",
+   "wrong": [
+    "2005",
+    "2009",
+    "2015"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Jahr erschien der Song „Despacito“ von Luis Fonsi?",
+   "correct": "2017",
+   "wrong": [
+    "2008",
+    "2012",
+    "2014"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Jahr erschien der Song „Happy“ von Pharrell Williams?",
+   "correct": "2013",
+   "wrong": [
+    "2004",
+    "2008",
+    "2010"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Jahr erschien der Song „Dancing Queen“ von ABBA?",
+   "correct": "1976",
+   "wrong": [
+    "1971",
+    "1980",
+    "1984"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Jahr erschien der Song „Space Oddity“ von David Bowie?",
+   "correct": "1969",
+   "wrong": [
+    "1963",
+    "1966",
+    "1973"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Jahr erschien der Song „Smoke on the Water“ von Deep Purple?",
+   "correct": "1972",
+   "wrong": [
+    "1969",
+    "1975",
+    "1978"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Jahr erschien der Song „Blinding Lights“ von The Weeknd?",
+   "correct": "2019",
+   "wrong": [
+    "2012",
+    "2016",
+    "2022"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Jahr erschien der Song „Über den Wolken“ von Reinhard Mey?",
+   "correct": "1974",
+   "wrong": [
+    "1967",
+    "1971",
+    "1977"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Jahr erschien der Song „Major Tom (Völlig losgelöst)“ von Peter Schilling?",
+   "correct": "1982",
+   "wrong": [
+    "1985",
+    "1988",
+    "1991"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Jahr erschien der Song „Atemlos durch die Nacht“ von Helene Fischer?",
+   "correct": "2013",
+   "wrong": [
+    "2004",
+    "2008",
+    "2010"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Jahr erschien das Album „Thriller“ von Michael Jackson?",
+   "correct": "1982",
+   "wrong": [
+    "1977",
+    "1986",
+    "1990"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Jahr erschien das Album „The Dark Side of the Moon“ von Pink Floyd?",
+   "correct": "1973",
+   "wrong": [
+    "1969",
+    "1976",
+    "1978"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Jahr erschien das Album „Nevermind“ von Nirvana?",
+   "correct": "1991",
+   "wrong": [
+    "1985",
+    "1988",
+    "1995"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Jahr erschien das Album „Abbey Road“ von The Beatles?",
+   "correct": "1969",
+   "wrong": [
+    "1966",
+    "1972",
+    "1975"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Jahr erschien das Album „Sgt. Pepper's Lonely Hearts Club Band“ von The Beatles?",
+   "correct": "1967",
+   "wrong": [
+    "1963",
+    "1971",
+    "1974"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Jahr erschien das Album „Back in Black“ von AC/DC?",
+   "correct": "1980",
+   "wrong": [
+    "1973",
+    "1977",
+    "1983"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Jahr erschien das Album „Rumours“ von Fleetwood Mac?",
+   "correct": "1977",
+   "wrong": [
+    "1980",
+    "1983",
+    "1986"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Jahr erschien das Album „Hotel California“ von Eagles?",
+   "correct": "1976",
+   "wrong": [
+    "1967",
+    "1971",
+    "1973"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Jahr erschien das Album „The Wall“ von Pink Floyd?",
+   "correct": "1979",
+   "wrong": [
+    "1974",
+    "1983",
+    "1987"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Der Steppenwolf“?",
+   "correct": "Hermann Hesse",
+   "wrong": [
+    "Franz Kafka",
+    "Erich Maria Remarque",
+    "Alfred Döblin"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Homo faber“?",
+   "correct": "Max Frisch",
+   "wrong": [
+    "Friedrich Dürrenmatt",
+    "Hermann Hesse",
+    "Heinrich Böll"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Die Vermessung der Welt“?",
+   "correct": "Daniel Kehlmann",
+   "wrong": [
+    "Bernhard Schlink",
+    "Juli Zeh",
+    "Christian Kracht"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Momo“?",
+   "correct": "Michael Ende",
+   "wrong": [
+    "Otfried Preußler",
+    "Astrid Lindgren",
+    "Erich Kästner"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Das doppelte Lottchen“?",
+   "correct": "Erich Kästner",
+   "wrong": [
+    "Michael Ende",
+    "Otfried Preußler",
+    "Wilhelm Busch"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Die kleine Hexe“?",
+   "correct": "Otfried Preußler",
+   "wrong": [
+    "Michael Ende",
+    "Astrid Lindgren",
+    "Cornelia Funke"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Tintenherz“?",
+   "correct": "Cornelia Funke",
+   "wrong": [
+    "Kirsten Boie",
+    "Michael Ende",
+    "Andreas Steinhöfel"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Tschick“?",
+   "correct": "Wolfgang Herrndorf",
+   "wrong": [
+    "Benedict Wells",
+    "Juli Zeh",
+    "Christian Kracht"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Die Säulen der Erde“?",
+   "correct": "Ken Follett",
+   "wrong": [
+    "Noah Gordon",
+    "Dan Brown",
+    "Rebecca Gablé"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Es“?",
+   "correct": "Stephen King",
+   "wrong": [
+    "Dean Koontz",
+    "Clive Barker",
+    "Anne Rice"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Das Schweigen der Lämmer“?",
+   "correct": "Thomas Harris",
+   "wrong": [
+    "Stephen King",
+    "Patricia Highsmith",
+    "John Grisham"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Mord im Orientexpress“?",
+   "correct": "Agatha Christie",
+   "wrong": [
+    "Arthur Conan Doyle",
+    "Dorothy L. Sayers",
+    "Raymond Chandler"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Der Hund von Baskerville“?",
+   "correct": "Arthur Conan Doyle",
+   "wrong": [
+    "Agatha Christie",
+    "Edgar Allan Poe",
+    "Wilkie Collins"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Der Graf von Monte Christo“?",
+   "correct": "Alexandre Dumas",
+   "wrong": [
+    "Victor Hugo",
+    "Jules Verne",
+    "Honoré de Balzac"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Per Anhalter durch die Galaxis“?",
+   "correct": "Douglas Adams",
+   "wrong": [
+    "Terry Pratchett",
+    "Isaac Asimov",
+    "Arthur C. Clarke"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Der Schwarm“?",
+   "correct": "Frank Schätzing",
+   "wrong": [
+    "Dan Brown",
+    "Sebastian Fitzek",
+    "Ken Follett"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Effi Briest“?",
+   "correct": "Theodor Fontane",
+   "wrong": [
+    "Thomas Mann",
+    "Theodor Storm",
+    "Gottfried Keller"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Der Schimmelreiter“?",
+   "correct": "Theodor Storm",
+   "wrong": [
+    "Theodor Fontane",
+    "Gottfried Keller",
+    "Adalbert Stifter"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Der Zauberberg“?",
+   "correct": "Thomas Mann",
+   "wrong": [
+    "Hermann Hesse",
+    "Robert Musil",
+    "Stefan Zweig"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Mutter Courage und ihre Kinder“?",
+   "correct": "Bertolt Brecht",
+   "wrong": [
+    "Friedrich Dürrenmatt",
+    "Carl Zuckmayer",
+    "Gerhart Hauptmann"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Der Struwwelpeter“?",
+   "correct": "Heinrich Hoffmann",
+   "wrong": [
+    "Wilhelm Busch",
+    "Erich Kästner",
+    "Joachim Ringelnatz"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Bücher hat Stephen King nicht geschrieben?",
+   "correct": "Das Schweigen der Lämmer",
+   "wrong": [
+    "Es",
+    "Misery",
+    "Carrie"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Bücher hat Agatha Christie nicht geschrieben?",
+   "correct": "Der Hund von Baskerville",
+   "wrong": [
+    "Mord im Orientexpress",
+    "Tod auf dem Nil",
+    "Das Böse unter der Sonne"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Bücher hat Jules Verne nicht geschrieben?",
+   "correct": "Die Zeitmaschine",
+   "wrong": [
+    "In 80 Tagen um die Welt",
+    "20.000 Meilen unter dem Meer",
+    "Reise zum Mittelpunkt der Erde"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Bücher hat Charles Dickens nicht geschrieben?",
+   "correct": "Jane Eyre",
+   "wrong": [
+    "Oliver Twist",
+    "David Copperfield",
+    "Große Erwartungen"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Bücher hat Mark Twain nicht geschrieben?",
+   "correct": "Die Schatzinsel",
+   "wrong": [
+    "Die Abenteuer des Tom Sawyer",
+    "Die Abenteuer des Huckleberry Finn",
+    "Der Prinz und der Bettelknabe"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Bücher hat Hermann Hesse nicht geschrieben?",
+   "correct": "Der Zauberberg",
+   "wrong": [
+    "Siddhartha",
+    "Demian",
+    "Unterm Rad"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Bücher hat Thomas Mann nicht geschrieben?",
+   "correct": "Der Steppenwolf",
+   "wrong": [
+    "Buddenbrooks",
+    "Der Tod in Venedig",
+    "Doktor Faustus"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Bücher hat Johann Wolfgang von Goethe nicht geschrieben?",
+   "correct": "Wilhelm Tell",
+   "wrong": [
+    "Faust",
+    "Die Leiden des jungen Werthers",
+    "Egmont"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Bücher hat Friedrich Schiller nicht geschrieben?",
+   "correct": "Faust",
+   "wrong": [
+    "Die Räuber",
+    "Kabale und Liebe",
+    "Maria Stuart"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Bücher hat Astrid Lindgren nicht geschrieben?",
+   "correct": "Die wunderbare Reise des kleinen Nils Holgersson",
+   "wrong": [
+    "Pippi Langstrumpf",
+    "Ronja Räubertochter",
+    "Die Brüder Löwenherz"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Bücher hat Roald Dahl nicht geschrieben?",
+   "correct": "Mary Poppins",
+   "wrong": [
+    "Charlie und die Schokoladenfabrik",
+    "Matilda",
+    "Hexen hexen"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Bücher hat Michael Ende nicht geschrieben?",
+   "correct": "Krabat",
+   "wrong": [
+    "Momo",
+    "Jim Knopf und Lukas der Lokomotivführer",
+    "Die unendliche Geschichte"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Bücher hat Dan Brown nicht geschrieben?",
+   "correct": "Der Name der Rose",
+   "wrong": [
+    "Sakrileg",
+    "Illuminati",
+    "Inferno"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Bücher hat J. K. Rowling nicht geschrieben?",
+   "correct": "Der goldene Kompass",
+   "wrong": [
+    "Harry Potter und der Stein der Weisen",
+    "Ein plötzlicher Todesfall",
+    "Der Ickabog"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Bücher hat Franz Kafka nicht geschrieben?",
+   "correct": "Der Vorleser",
+   "wrong": [
+    "Der Prozess",
+    "Das Schloss",
+    "Die Verwandlung"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Bücher hat Ernest Hemingway nicht geschrieben?",
+   "correct": "Der große Gatsby",
+   "wrong": [
+    "Der alte Mann und das Meer",
+    "Wem die Stunde schlägt",
+    "Fiesta"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Bücher hat John Steinbeck nicht geschrieben?",
+   "correct": "Wer die Nachtigall stört",
+   "wrong": [
+    "Früchte des Zorns",
+    "Von Mäusen und Menschen",
+    "Jenseits von Eden"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Bücher hat Gabriel García Márquez nicht geschrieben?",
+   "correct": "Das Geisterhaus",
+   "wrong": [
+    "Hundert Jahre Einsamkeit",
+    "Die Liebe in den Zeiten der Cholera",
+    "Chronik eines angekündigten Todes"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Bücher hat Umberto Eco nicht geschrieben?",
+   "correct": "Das Parfum",
+   "wrong": [
+    "Der Name der Rose",
+    "Das Foucaultsche Pendel",
+    "Baudolino"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Bücher hat Ken Follett nicht geschrieben?",
+   "correct": "Die Päpstin",
+   "wrong": [
+    "Die Säulen der Erde",
+    "Die Nadel",
+    "Sturz der Titanen"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Bücher hat Sebastian Fitzek nicht geschrieben?",
+   "correct": "Der Schwarm",
+   "wrong": [
+    "Die Therapie",
+    "Passagier 23",
+    "Der Seelenbrecher"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Bücher hat Erich Kästner nicht geschrieben?",
+   "correct": "Heidi",
+   "wrong": [
+    "Emil und die Detektive",
+    "Das fliegende Klassenzimmer",
+    "Das doppelte Lottchen"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Bücher hat J. R. R. Tolkien nicht geschrieben?",
+   "correct": "Die unendliche Geschichte",
+   "wrong": [
+    "Der Hobbit",
+    "Der Herr der Ringe",
+    "Das Silmarillion"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Märchen stammt nicht von den Brüdern Grimm?",
+   "correct": "Die kleine Meerjungfrau",
+   "wrong": [
+    "Hänsel und Gretel",
+    "Rumpelstilzchen",
+    "Der Froschkönig"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Märchen stammt nicht von Hans Christian Andersen?",
+   "correct": "Aschenputtel",
+   "wrong": [
+    "Die kleine Meerjungfrau",
+    "Das hässliche Entlein",
+    "Die Schneekönigin"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wer erfand das Dynamit?",
+   "correct": "Alfred Nobel",
+   "wrong": [
+    "Werner von Siemens",
+    "Robert Bosch",
+    "Alfred Krupp"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wer erfand den nach ihm benannten Motor, der Kraftstoff durch Verdichtung zündet?",
+   "correct": "Rudolf Diesel",
+   "wrong": [
+    "Carl Benz",
+    "Nikolaus Otto",
+    "Wilhelm Maybach"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wer erfand 1817 das Laufrad, den Vorläufer des Fahrrads?",
+   "correct": "Karl Drais",
+   "wrong": [
+    "Carl Benz",
+    "Pierre Michaux",
+    "John Kemp Starley"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Wer erfand 1908 den Kaffeefilter aus Papier?",
+   "correct": "Melitta Bentz",
+   "wrong": [
+    "Henriette Davidis",
+    "Marie Curie",
+    "Bertha Benz"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Wer gilt als Erfinderin der Berliner Currywurst?",
+   "correct": "Herta Heuwer",
+   "wrong": [
+    "Henriette Davidis",
+    "Marlene Dietrich",
+    "Erika Fuchs"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Wer erfand die Gummibärchen?",
+   "correct": "Hans Riegel",
+   "wrong": [
+    "August Oetker",
+    "Theodor Hildebrand",
+    "Ludwig Stollwerck"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wer entwickelte die erste Impfung gegen die Pocken?",
+   "correct": "Edward Jenner",
+   "wrong": [
+    "Louis Pasteur",
+    "Robert Koch",
+    "Alexander Fleming"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wer entwickelte den Phonographen, den ersten Apparat zur Tonaufnahme und -wiedergabe?",
+   "correct": "Thomas Edison",
+   "wrong": [
+    "Alexander Graham Bell",
+    "Nikola Tesla",
+    "Guglielmo Marconi"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land stammt das Gericht Pierogi?",
+   "correct": "Polen",
+   "wrong": [
+    "Russland",
+    "Tschechien",
+    "Ungarn"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land stammt das Gericht Kimchi?",
+   "correct": "Korea",
+   "wrong": [
+    "Japan",
+    "China",
+    "Vietnam"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land stammt das Gericht Poutine?",
+   "correct": "Kanada",
+   "wrong": [
+    "USA",
+    "Frankreich",
+    "Belgien"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land stammt das Gericht Pad Thai?",
+   "correct": "Thailand",
+   "wrong": [
+    "Vietnam",
+    "Indonesien",
+    "Malaysia"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land stammt das Gericht Raclette?",
+   "correct": "Schweiz",
+   "wrong": [
+    "Österreich",
+    "Deutschland",
+    "Italien"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welcher Pflanze wird Tequila hergestellt?",
+   "correct": "Agave",
+   "wrong": [
+    "Zuckerrohr",
+    "Kaktusfeige",
+    "Mais"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welcher Frucht wird Calvados gebrannt?",
+   "correct": "Äpfel",
+   "wrong": [
+    "Kirschen",
+    "Pflaumen",
+    "Trauben"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Getreide wird Sake gebraut?",
+   "correct": "Reis",
+   "wrong": [
+    "Gerste",
+    "Hirse",
+    "Weizen"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welches Kraut ist die Hauptzutat von Pesto alla genovese?",
+   "correct": "Basilikum",
+   "wrong": [
+    "Petersilie",
+    "Oregano",
+    "Rucola"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wofür steht die Abkürzung „LED“?",
+   "correct": "Light Emitting Diode",
+   "wrong": [
+    "Low Energy Display",
+    "Laser Emission Device",
+    "Light Enhanced Detector"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wofür steht die Abkürzung „RAM“?",
+   "correct": "Random Access Memory",
+   "wrong": [
+    "Rapid Application Module",
+    "Read And Maintain",
+    "Remote Access Mode"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wofür steht die Abkürzung „HTML“?",
+   "correct": "HyperText Markup Language",
+   "wrong": [
+    "High Transfer Mode Link",
+    "Hyper Terminal Machine Language",
+    "Home Tool Markup Level"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wofür steht die Abkürzung „PIN“?",
+   "correct": "Personal Identification Number",
+   "wrong": [
+    "Private Input Number",
+    "Personal Internet Node",
+    "Protected Identity Name"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welcher Bundeskanzler war am längsten im Amt?",
+   "correct": "Helmut Kohl",
+   "wrong": [
+    "Angela Merkel",
+    "Konrad Adenauer",
+    "Helmut Schmidt"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Welcher Vogel kann rückwärts fliegen?",
+   "correct": "Kolibri",
+   "wrong": [
+    "Schwalbe",
+    "Mauersegler",
+    "Spatz"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wer entwickelte das nach ihm benannte Verfahren, Milch durch kurzes Erhitzen haltbar zu machen?",
+   "correct": "Louis Pasteur",
+   "wrong": [
+    "Robert Koch",
+    "Justus von Liebig",
+    "Antoine Lavoisier"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wer entwickelte 1876 den Viertakt-Verbrennungsmotor, der nach ihm benannt ist?",
+   "correct": "Nikolaus Otto",
+   "wrong": [
+    "Rudolf Diesel",
+    "Gottlieb Daimler",
+    "Felix Wankel"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wer erfand die Kältemaschine, auf der der moderne Kühlschrank beruht?",
+   "correct": "Carl von Linde",
+   "wrong": [
+    "Rudolf Diesel",
+    "Werner von Siemens",
+    "Robert Bosch"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wer erfand den Zauberwürfel?",
+   "correct": "Ernő Rubik",
+   "wrong": [
+    "Alexei Paschitnow",
+    "Ole Kirk Christiansen",
+    "Hans Beck"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wer gründete 1932 die Spielwarenfirma LEGO?",
+   "correct": "Ole Kirk Christiansen",
+   "wrong": [
+    "Hans Beck",
+    "Walt Disney",
+    "Margarete Steiff"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land stammt das Gericht Tiramisu?",
+   "correct": "Italien",
+   "wrong": [
+    "Frankreich",
+    "Spanien",
+    "Griechenland"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land stammt die kalte Suppe Gazpacho?",
+   "correct": "Spanien",
+   "wrong": [
+    "Italien",
+    "Portugal",
+    "Mexiko"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land stammt die Nudelsuppe Pho?",
+   "correct": "Vietnam",
+   "wrong": [
+    "Thailand",
+    "China",
+    "Laos"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land stammt der Likör Ouzo?",
+   "correct": "Griechenland",
+   "wrong": [
+    "Türkei",
+    "Italien",
+    "Zypern"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land stammt der Tresterbrand Grappa?",
+   "correct": "Italien",
+   "wrong": [
+    "Spanien",
+    "Frankreich",
+    "Griechenland"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land stammt das Stout-Bier Guinness?",
+   "correct": "Irland",
+   "wrong": [
+    "England",
+    "Schottland",
+    "Belgien"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Aus welchem Land stammt das Instrument Didgeridoo?",
+   "correct": "Australien",
+   "wrong": [
+    "Neuseeland",
+    "Südafrika",
+    "Kanada"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Aus welchem Land stammt das Instrument Sitar?",
+   "correct": "Indien",
+   "wrong": [
+    "Türkei",
+    "Thailand",
+    "Marokko"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Aus welchem Land stammt das Instrument Balalaika?",
+   "correct": "Russland",
+   "wrong": [
+    "Polen",
+    "Ungarn",
+    "Finnland"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Aus welchem Land stammt das Instrument Alphorn?",
+   "correct": "Schweiz",
+   "wrong": [
+    "Norwegen",
+    "Schottland",
+    "Spanien"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Aus welchem Land stammt das Instrument Bouzouki?",
+   "correct": "Griechenland",
+   "wrong": [
+    "Italien",
+    "Spanien",
+    "Portugal"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Aus welchem Land stammt das Instrument Steelpan?",
+   "correct": "Trinidad und Tobago",
+   "wrong": [
+    "Jamaika",
+    "Kuba",
+    "Brasilien"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Aus welchem Land stammt das Orchester Gamelan?",
+   "correct": "Indonesien",
+   "wrong": [
+    "Indien",
+    "Japan",
+    "Mongolei"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Aus welchem Land stammt das Instrument Shamisen?",
+   "correct": "Japan",
+   "wrong": [
+    "China",
+    "Korea",
+    "Thailand"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welche ist die größte Heißwüste der Erde?",
+   "correct": "Sahara",
+   "wrong": [
+    "Gobi",
+    "Kalahari",
+    "Arabische Wüste"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher Berg ist der höchste Südamerikas?",
+   "correct": "Aconcagua",
+   "wrong": [
+    "Chimborazo",
+    "Huascarán",
+    "Ojos del Salado"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher Berg ist der höchste Nordamerikas?",
+   "correct": "Denali",
+   "wrong": [
+    "Mount Logan",
+    "Mount Whitney",
+    "Pico de Orizaba"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches Land hat die meisten Zeitzonen (einschließlich Überseegebieten)?",
+   "correct": "Frankreich",
+   "wrong": [
+    "Russland",
+    "USA",
+    "China"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches ist das flächenmäßig kleinste Land Afrikas?",
+   "correct": "Seychellen",
+   "wrong": [
+    "Gambia",
+    "Mauritius",
+    "Komoren"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welche ist die größte Insel Europas?",
+   "correct": "Großbritannien",
+   "wrong": [
+    "Island",
+    "Irland",
+    "Sizilien"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Welche Katze ist die größte der Welt?",
+   "correct": "Tiger",
+   "wrong": [
+    "Löwe",
+    "Jaguar",
+    "Leopard"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Welcher Vogel ist der kleinste der Welt?",
+   "correct": "Bienenelfe",
+   "wrong": [
+    "Zaunkönig",
+    "Wintergoldhähnchen",
+    "Blaumeise"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Welches Tier hat das größte Gehirn?",
+   "correct": "Pottwal",
+   "wrong": [
+    "Elefant",
+    "Blauwal",
+    "Delfin"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Welches Landtier hat die größten Augen?",
+   "correct": "Strauß",
+   "wrong": [
+    "Elefant",
+    "Eule",
+    "Giraffe"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Welches Wirbeltier wird am ältesten?",
+   "correct": "Grönlandhai",
+   "wrong": [
+    "Riesenschildkröte",
+    "Blauwal",
+    "Elefant"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Welches Landsäugetier hat die längste Tragzeit?",
+   "correct": "Elefant",
+   "wrong": [
+    "Nashorn",
+    "Giraffe",
+    "Flusspferd"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Bei welchem Tier trägt das Männchen die Jungen aus?",
+   "correct": "Seepferdchen",
+   "wrong": [
+    "Delfin",
+    "Hai",
+    "Kugelfisch"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Wovon bekommen Flamingos ihre rosa Farbe?",
+   "correct": "Von ihrer Nahrung (Carotinoide)",
+   "wrong": [
+    "Vom Sonnenlicht",
+    "Vom Salzwasser",
+    "Von ihrem Erbgut"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Durch welches dieser Länder fließt die Donau nicht?",
+   "correct": "Tschechien",
+   "wrong": [
+    "Slowakei",
+    "Ungarn",
+    "Serbien"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Durch welches dieser Länder fließt der Rhein nicht?",
+   "correct": "Belgien",
+   "wrong": [
+    "Schweiz",
+    "Deutschland",
+    "Niederlande"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Durch welches dieser Länder fließt der Nil nicht?",
+   "correct": "Libyen",
+   "wrong": [
+    "Ägypten",
+    "Sudan",
+    "Uganda"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Durch welches dieser Länder fließt der Amazonas nicht?",
+   "correct": "Argentinien",
+   "wrong": [
+    "Brasilien",
+    "Peru",
+    "Kolumbien"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Durch welches dieser Länder fließt der Mekong nicht?",
+   "correct": "Malaysia",
+   "wrong": [
+    "Laos",
+    "Kambodscha",
+    "Vietnam"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Durch welches dieser Länder fließt der Euphrat nicht?",
+   "correct": "Iran",
+   "wrong": [
+    "Türkei",
+    "Syrien",
+    "Irak"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Durch welches dieser Länder fließt der Dnepr nicht?",
+   "correct": "Polen",
+   "wrong": [
+    "Russland",
+    "Belarus",
+    "Ukraine"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Durch welches dieser Länder fließt der Sambesi nicht?",
+   "correct": "Kenia",
+   "wrong": [
+    "Sambia",
+    "Angola",
+    "Mosambik"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Durch welches dieser Länder fließt der Indus nicht?",
+   "correct": "Bangladesch",
+   "wrong": [
+    "Pakistan",
+    "Indien",
+    "China"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wer erzielte die meisten Tore in der Geschichte der Fußball-Bundesliga?",
+   "correct": "Gerd Müller",
+   "wrong": [
+    "Klaus Fischer",
+    "Jupp Heynckes",
+    "Robert Lewandowski"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welcher Verein hat die Champions League (inklusive Europapokal der Landesmeister) am häufigsten gewonnen?",
+   "correct": "Real Madrid",
+   "wrong": [
+    "AC Mailand",
+    "FC Liverpool",
+    "FC Bayern München"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welche Nationalmannschaft hat an allen Fußball-Weltmeisterschaften teilgenommen?",
+   "correct": "Brasilien",
+   "wrong": [
+    "Deutschland",
+    "Italien",
+    "Argentinien"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wer ist der beste Punktesammler der NBA-Geschichte?",
+   "correct": "LeBron James",
+   "wrong": [
+    "Kareem Abdul-Jabbar",
+    "Michael Jordan",
+    "Kobe Bryant"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem dieser Länder ist Französisch Amtssprache?",
+   "correct": "Senegal",
+   "wrong": [
+    "Ghana",
+    "Nigeria",
+    "Kenia"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem dieser Länder ist Englisch Amtssprache?",
+   "correct": "Ghana",
+   "wrong": [
+    "Senegal",
+    "Angola",
+    "Brasilien"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem dieser Länder ist Deutsch Amtssprache?",
+   "correct": "Luxemburg",
+   "wrong": [
+    "Niederlande",
+    "Tschechien",
+    "Ungarn"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem dieser Länder ist Niederländisch Amtssprache?",
+   "correct": "Suriname",
+   "wrong": [
+    "Guyana",
+    "Venezuela",
+    "Brasilien"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem dieser Länder ist Arabisch Amtssprache?",
+   "correct": "Tschad",
+   "wrong": [
+    "Niger",
+    "Mali",
+    "Nigeria"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem dieser Länder ist Russisch Amtssprache?",
+   "correct": "Belarus",
+   "wrong": [
+    "Ukraine",
+    "Moldau",
+    "Litauen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem dieser Länder ist Suaheli Amtssprache?",
+   "correct": "Tansania",
+   "wrong": [
+    "Äthiopien",
+    "Sambia",
+    "Mosambik"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem dieser Länder ist Quechua (neben Spanisch) Amtssprache?",
+   "correct": "Peru",
+   "wrong": [
+    "Argentinien",
+    "Chile",
+    "Brasilien"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem dieser Länder ist Guaraní (neben Spanisch) Amtssprache?",
+   "correct": "Paraguay",
+   "wrong": [
+    "Uruguay",
+    "Chile",
+    "Venezuela"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem dieser Länder ist Amharisch Amtssprache?",
+   "correct": "Äthiopien",
+   "wrong": [
+    "Kenia",
+    "Nigeria",
+    "Ghana"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer spielt die Hauptrolle in der Serie „Sherlock“?",
+   "correct": "Benedict Cumberbatch",
+   "wrong": [
+    "Martin Freeman",
+    "Jude Law",
+    "Robert Downey Jr."
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer spielt die Hauptrolle in der Serie „Dr. House“?",
+   "correct": "Hugh Laurie",
+   "wrong": [
+    "Dominic West",
+    "Patrick Dempsey",
+    "Noah Wyle"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer spielt die Hauptrolle in der Serie „Die Sopranos“?",
+   "correct": "James Gandolfini",
+   "wrong": [
+    "Steve Buscemi",
+    "Michael Imperioli",
+    "Joe Pantoliano"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer spielt die Hauptrolle in der Serie „Mad Men“?",
+   "correct": "Jon Hamm",
+   "wrong": [
+    "John Slattery",
+    "Vincent Kartheiser",
+    "Bryan Cranston"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer spielt die Hauptrolle in der Serie „The Walking Dead“?",
+   "correct": "Andrew Lincoln",
+   "wrong": [
+    "Norman Reedus",
+    "Jon Bernthal",
+    "Steven Yeun"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer spielt die Hauptrolle in der Serie „Dexter“?",
+   "correct": "Michael C. Hall",
+   "wrong": [
+    "Bryan Cranston",
+    "Jon Hamm",
+    "Hugh Laurie"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer spielt die Hauptrolle in der Serie „Grey’s Anatomy“?",
+   "correct": "Ellen Pompeo",
+   "wrong": [
+    "Sandra Oh",
+    "Katherine Heigl",
+    "Kate Walsh"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer spielt die Hauptrolle in der Serie „Magnum“?",
+   "correct": "Tom Selleck",
+   "wrong": [
+    "Don Johnson",
+    "Lee Majors",
+    "Erik Estrada"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer spielt die Hauptrolle in der Serie „MacGyver“?",
+   "correct": "Richard Dean Anderson",
+   "wrong": [
+    "David Hasselhoff",
+    "Lee Majors",
+    "Michael Landon"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer spielt die Hauptrolle in der Serie „Knight Rider“?",
+   "correct": "David Hasselhoff",
+   "wrong": [
+    "Lee Majors",
+    "Tom Selleck",
+    "Don Johnson"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer spielt die Hauptrolle in der Serie „Derrick“?",
+   "correct": "Horst Tappert",
+   "wrong": [
+    "Fritz Wepper",
+    "Götz George",
+    "Gustl Bayrhammer"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer spielt die Hauptrolle in der Serie „Die Schwarzwaldklinik“?",
+   "correct": "Klausjürgen Wussow",
+   "wrong": [
+    "Sascha Hehn",
+    "Thomas Fritsch",
+    "Horst Tappert"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer spielt die Hauptrolle in der Serie „Stromberg“?",
+   "correct": "Christoph Maria Herbst",
+   "wrong": [
+    "Bastian Pastewka",
+    "Michael Kessler",
+    "Oliver Pocher"
+   ]
+  }
+ ]
+}
