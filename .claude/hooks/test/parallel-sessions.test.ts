@@ -144,12 +144,11 @@ describe('Sessionstart', () => {
     expect(out).toContain('repo (main)');
   });
 
-  test('ein von Claude Code angelegter Branch soll umbenannt werden', () => {
-    expect(run('session-start', { cwd: worktree }).out).not.toContain('git branch -m');
+  test('ein von Claude Code angelegter Branch (claude/…) bleibt, wie er ist', () => {
     const app = join(root, 'repo', '.claude', 'worktrees', 'app');
     git(main, 'worktree', 'add', '-q', '-b', 'claude/app-1a2b3c', app);
     try {
-      expect(run('session-start', { cwd: app }).out).toContain('`git branch -m feature/<name>`');
+      expect(run('session-start', { cwd: app }).out).not.toContain('git branch -m');
     } finally {
       git(main, 'worktree', 'remove', '--force', app);
     }

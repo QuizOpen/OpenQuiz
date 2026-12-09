@@ -27,7 +27,7 @@ apps/android     Android-Hülle (Capacitor) mit den Varianten fdroid und play
 data/questions   Startfragen und Importformat
 ```
 
-Weiterführend: [Betrieb](docs/deploy.md), [Last und Performance](docs/performance.md), [Android-App und Signieren](docs/android.md).
+Weiterführend: [Betrieb](docs/deploy.md), [Last und Performance](docs/performance.md), [Android-App und Signieren](docs/android.md), [Versionen und Releases](docs/release.md).
 
 ## Standardserver
 

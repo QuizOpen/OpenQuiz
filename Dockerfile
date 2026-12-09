@@ -8,7 +8,10 @@ COPY apps/web/package.json ./apps/web/
 COPY apps/android/package.json ./apps/android/
 RUN npm ci
 COPY apps ./apps
+COPY scripts/version.ts ./scripts/version.ts
 COPY data ./data
+# Im Image gibt es kein Git: die CI übergibt die Version (siehe docs/release.md).
+ARG APP_VERSION
 RUN npm run build -w @openquiz/web
 
 FROM node:24-alpine

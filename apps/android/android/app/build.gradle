@@ -1,5 +1,12 @@
 apply plugin: 'com.android.application'
 
+// Version aus APP_VERSION (Gradle-Property oder Umgebung, siehe scripts/version.ts und docs/release.md).
+// versionCode = major * 10000 + minor * 100 + patch, also 1.2.3 → 10203. Ohne Angabe: 0.0.0 (Code 1).
+def appVersion = findProperty('APP_VERSION') ?: System.getenv('APP_VERSION') ?: '0.0.0'
+def appVersionParts = (appVersion =~ /^(\d+)\.(\d+)\.(\d+)/)
+def appVersionCode = appVersionParts.find() ?
+    appVersionParts.group(1).toInteger() * 10000 + appVersionParts.group(2).toInteger() * 100 + appVersionParts.group(3).toInteger() : 0
+
 // Werte aus variables.gradle ausdrücklich holen; Gradle 10 sucht sie nicht mehr implizit im Root-Projekt.
 def androidxAppCompatVersion = rootProject.ext.androidxAppCompatVersion
 def androidxCoordinatorLayoutVersion = rootProject.ext.androidxCoordinatorLayoutVersion
@@ -15,8 +22,8 @@ android {
         applicationId = "de.openquiz.app"
         minSdk = rootProject.ext.minSdkVersion
         // targetSdk leitet AGP 9 aus compileSdk ab.
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = Math.max(1, appVersionCode)
+        versionName = appVersion
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     androidResources {
@@ -44,7 +51,7 @@ android {
     }
 
     // Signierung nur, wenn die Angaben als Gradle-Properties oder Umgebungsvariablen gesetzt sind.
-    // Der Schlüssel selbst liegt nie im Repository (siehe docs/release.md).
+    // Der Schlüssel selbst liegt nie im Repository (siehe docs/android.md).
     def ksFile = findProperty('OQ_KEYSTORE') ?: System.getenv('OQ_KEYSTORE')
     if (ksFile) {
         signingConfigs {
@@ -89,7 +96,7 @@ dependencies {
 apply from: 'capacitor.build.gradle'
 
 // Firebase-Plugin nur mit -PwithFirebase=true und vorhandener Konfiguration (Play-Variante)
-// (kommt in CI aus einem Secret, siehe docs/release.md).
+// (kommt in CI aus einem Secret, siehe docs/android.md).
 if (project.hasProperty('withFirebase') && file('src/play/google-services.json').exists()) {
     apply plugin: 'com.google.gms.google-services'
 }

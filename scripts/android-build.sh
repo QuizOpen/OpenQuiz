@@ -15,13 +15,17 @@ tasks=("$@")
 docker image inspect "$image" >/dev/null 2>&1 ||
   docker build --network host -t "$image" -f apps/android/build.Dockerfile apps/android
 
+# Version aus dem Git-Tag, für das Web-Bundle (Footer) und Gradle (versionName/versionCode).
+APP_VERSION="$(node scripts/version.ts)"
+export APP_VERSION
+
 npm run sync -w @openquiz/android
 
 gradle_cache="${XDG_CACHE_HOME:-$HOME/.cache}/openquiz-gradle"
 mkdir -p "$gradle_cache"
 
 docker run --rm --network host --user "$(id -u):$(id -g)" -e GRADLE_USER_HOME=/gradle -e HOME=/tmp -v "$gradle_cache":/gradle \
-  -e OQ_KEYSTORE -e OQ_KEYSTORE_PASSWORD -e OQ_KEY_ALIAS -e OQ_KEY_PASSWORD \
+  -e APP_VERSION -e OQ_KEYSTORE -e OQ_KEYSTORE_PASSWORD -e OQ_KEY_ALIAS -e OQ_KEY_PASSWORD \
   -v "$PWD":/work -w /work/apps/android/android "$image" \
   sh -c 'echo "sdk.dir=$ANDROID_HOME" > local.properties && ./gradlew --no-daemon "$@"' gradle "${tasks[@]}"
 

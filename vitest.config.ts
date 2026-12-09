@@ -13,7 +13,7 @@ if (!existsSync(`${web}node_modules/$app/tsconfig.json`)) {
 
 export default defineConfig({
   test: {
-    include: ['packages/*/test/**/*.test.ts', 'apps/*/test/**/*.test.ts', '.claude/hooks/test/**/*.test.ts'],
+    include: ['packages/*/test/**/*.test.ts', 'apps/*/test/**/*.test.ts', '.claude/hooks/test/**/*.test.ts', 'scripts/test/**/*.test.ts'],
     // Gegen echtes PostgreSQL (PG_TEST_URL) teilen sich alle Testdateien eine Datenbank und leeren sie
     // vor jedem Test; parallel würden sie sich gegenseitig die Daten löschen.
     fileParallelism: !process.env.PG_TEST_URL,

@@ -31,11 +31,11 @@ Jede Aufgabe mit Änderungen bekommt einen eigenen Branch in einem eigenen Workt
 scripts/feature.sh feature/fragetyp-schaetzen   # Branch von origin/main, Worktree, .env, npm ci
 ```
 
-Präfixe: `feature/`, `fix/`, `refactor/`, `docs/`, `chore/`. In Claude Code wechselt die Session danach mit EnterWorktree (Pfad aus der Ausgabe) in den Worktree. Startest du eine Session in der App direkt mit Worktree, legt Claude Code ihn selbst an (Branch `claude/…`) und kopiert die Dateien aus `.worktreeinclude`; `npm ci` läuft dann noch nicht. Den Branch benennt die Session vor dem ersten Push nach den Präfixen oben um (`git branch -m feature/<name>`), damit alle Branches einem Schema folgen.
+Präfixe für Branches, die `scripts/feature.sh` anlegt: `feature/`, `fix/`, `refactor/`, `docs/`, `chore/`. In Claude Code wechselt die Session danach mit EnterWorktree (Pfad aus der Ausgabe) in den Worktree. Startest du eine Session in der App direkt mit Worktree, legt Claude Code ihn selbst an (Branch `claude/…`) und kopiert die Dateien aus `.worktreeinclude`; `npm ci` läuft dann noch nicht. Den Branch `claude/…` behält die Session bei, er wird nicht umbenannt.
 
 Hooks in `.claude/settings.json` (`.claude/hooks/parallel-sessions.mjs`) halten das durch:
 
-- Beim Start erfährt jede Session, ob sie im Hauptordner oder in einem Worktree steht, welche anderen Worktrees es gibt und ob ihr `claude/…`-Branch noch umzubenennen ist.
+- Beim Start erfährt jede Session, ob sie im Hauptordner oder in einem Worktree steht, welche anderen Worktrees es gibt und welche Branches sie haben.
 - Im Hauptordner blockt der Hook Änderungen an versionierten Dateien und Git-Befehle, die Branch, Index, Stash oder Arbeitsdateien ändern (`checkout`, `switch`, `commit`, `add`, `stash`, `reset` …). Lesen, `git fetch` und `git worktree` gehen.
 - In keinem Checkout wird auf `main` committet oder nach `main` gepusht; Änderungen kommen per Pull Request.
 
