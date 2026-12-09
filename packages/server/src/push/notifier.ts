@@ -118,6 +118,35 @@ export async function listNotifications(
   };
 }
 
+/**
+ * Wie `listNotifications`, wartet aber bis zu `waitMs`, wenn noch nichts Neues da ist (Long-Polling für den
+ * Vordergrunddienst der F-Droid-App). Prüft alle `pollMs` das Postfach, das geht auch über mehrere API-Prozesse hinweg.
+ * Ein abgebrochenes `signal` (Verbindung getrennt) beendet das Warten sofort und liefert das leere Ergebnis.
+ */
+export async function waitForNotifications(
+  db: Db,
+  accountId: string,
+  afterId: number,
+  opts: { waitMs: number; pollMs?: number; signal?: AbortSignal },
+): Promise<{ items: InboxItem[]; latestId: number }> {
+  const pollMs = opts.pollMs ?? 2000;
+  const deadline = Date.now() + opts.waitMs;
+  while (!opts.signal?.aborted && Date.now() < deadline) {
+    const fresh = await db.query('SELECT 1 FROM notifications WHERE account_id = $1 AND id > $2 LIMIT 1', [accountId, afterId]);
+    if (fresh.rows.length > 0) break;
+    await new Promise<void>((resolve) => {
+      const done = () => {
+        clearTimeout(timer);
+        opts.signal?.removeEventListener('abort', done);
+        resolve();
+      };
+      const timer = setTimeout(done, Math.min(pollMs, Math.max(deadline - Date.now(), 0)));
+      opts.signal?.addEventListener('abort', done);
+    });
+  }
+  return listNotifications(db, accountId, afterId);
+}
+
 export async function purgeNotifications(db: Db, olderThan: Date): Promise<number> {
   return (await db.query('DELETE FROM notifications WHERE created_at < $1', [olderThan])).rowCount;
 }

@@ -49,6 +49,7 @@ import {
   addSubscription,
   removeSubscription,
   listNotifications,
+  waitForNotifications,
   getPlayerStats,
   adminEditQuestion,
   adminListQuestions,
@@ -344,10 +345,13 @@ export function createApp(ctx: ApiContext) {
     })
 
     // Postfach zum Abfragen (F-Droid-App ohne Google-Dienste): nur Neues seit der letzten ID.
+    // Mit `wait=<Sekunden>` (höchstens 30) hält der Server die Anfrage offen, bis etwas Neues da ist.
     .get('/api/notifications', async (c) => {
       const account = requireAccount(c);
       const after = Math.max(0, Number(c.req.query('after') ?? 0) || 0);
-      return c.json(await listNotifications(services.db, account.id, after));
+      const wait = Math.min(Math.max(Number(c.req.query('wait') ?? 0) || 0, 0), 30);
+      if (wait === 0) return c.json(await listNotifications(services.db, account.id, after));
+      return c.json(await waitForNotifications(services.db, account.id, after, { waitMs: wait * 1000, signal: c.req.raw.signal }));
     })
 
     // --- Blockieren -------------------------------------------------------------

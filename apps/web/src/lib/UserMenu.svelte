@@ -3,6 +3,7 @@
   import { notifications } from '#lib/notifications.svelte.ts';
   import { session } from '#lib/session.svelte.ts';
   import { t } from '#lib/i18n.svelte.ts';
+  import { getLive, setLive, type LiveState } from '#lib/native.ts';
   import Avatar from '#lib/Avatar.svelte';
 
   let open = $state(false);
@@ -13,10 +14,16 @@
   let error = $state('');
   let busy = $state(false);
   let root: HTMLDivElement | undefined = $state();
+  /** Dauerhafte Verbindung der App ohne Google-Dienste; `null`, wo es sie nicht gibt. */
+  let live = $state<LiveState | null>(null);
+  let liveBusy = $state(false);
 
   function toggle() {
     open = !open;
-    if (open) void notifications.init(); // Erst hier: dann steht das Konto fest.
+    if (open) {
+      void notifications.init(); // Erst hier: dann steht das Konto fest.
+      void getLive().then((state) => (live = state));
+    }
     editing = false;
     editingServer = false;
     error = '';
@@ -39,6 +46,19 @@
     e.preventDefault();
     setServerUrl(serverInput);
     location.reload();
+  }
+
+  async function toggleLive() {
+    if (!live) return;
+    liveBusy = true;
+    error = '';
+    try {
+      live = await setLive(!live.enabled);
+    } catch (err) {
+      error = err instanceof Error ? err.message : t('notify.liveFailed');
+    } finally {
+      liveBusy = false;
+    }
   }
 
   function startEdit() {
@@ -129,6 +149,11 @@
             {/if}
           {/if}
           {#if notifications.error}<p class="error note">{notifications.error}</p>{/if}
+          {#if live}
+            <button role="menuitem" class="item" disabled={liveBusy} onclick={toggleLive}>{live.enabled ? t('notify.liveOff') : t('notify.liveOn')}</button>
+            <p class="muted note">{live.enabled && !live.batteryUnrestricted ? t('notify.liveBattery') : t('notify.liveHint')}</p>
+            {#if error}<p class="error note">{error}</p>{/if}
+          {/if}
           {#if session.account.isGuest}
             <a role="menuitem" class="item" href="/login" onclick={close}>{t('menu.login')}</a>
           {:else}

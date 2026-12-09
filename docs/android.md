@@ -8,12 +8,29 @@ Der Server ist in der App einstellbar. Standardserver ist `https://www.openquiz.
 
 | Variante | applicationId | Benachrichtigungen | Google-Bibliotheken |
 | --- | --- | --- | --- |
-| `fdroid` | `de.openquiz.app` | Abruf im Hintergrund (WorkManager, ca. alle 15 Minuten) über `GET /api/notifications` | keine |
+| `fdroid` | `de.openquiz.app` | Abruf im Hintergrund (WorkManager, frühestens alle 15 Minuten) über `GET /api/notifications`; optional sofort über den Vordergrunddienst (siehe unten) | keine |
 | `play` | `de.openquiz.app.play` | Firebase Cloud Messaging (nur Art und Partie, kein Klartext) | ja (`firebase-messaging`) |
 
 Die applicationId folgt der Domain des Standardservers in umgekehrter Schreibweise (`openquiz.de` → `de.openquiz`).
 Nach der ersten Veröffentlichung bleibt sie fest: Mit einer neuen ID gilt die App für Android, Play und F-Droid als
 eine andere App, bestehende Installationen bekommen keine Updates mehr.
+
+### Sofort-Benachrichtigung (nur `fdroid`, optional)
+
+Der WorkManager darf höchstens alle 15 Minuten abfragen, im Standby (Doze) oft viel seltener. Wer schneller benachrichtigt
+werden will, schaltet im Nutzermenü „Sofort benachrichtigen“ ein (Standard: aus). Dann läuft `ListenService`, ein
+Vordergrunddienst (Typ `specialUse`, dauerhafte Meldung in der Leiste, Kanal „Verbindung zum Server“ mit der niedrigsten
+Wichtigkeit). Er fragt `GET /api/notifications?after=<id>&wait=25` ab; der Server hält die Anfrage bis zu 25 Sekunden offen
+(Long-Polling, höchstens 30) und antwortet, sobald etwas im Postfach liegt (Prüfung alle 2 Sekunden). Bei Fehlern wartet der
+Dienst mit Backoff (bis 2 Minuten). Die Abfrage des WorkManagers läuft als Rückfall weiter; `Inbox` sorgt dafür, dass ein
+Eintrag nicht doppelt angezeigt wird.
+
+- Der Schalter steht in den SharedPreferences (`live`) und gehört zum Gerät: Abmelden stoppt den Dienst, der nächste Login
+  startet ihn wieder. `BootReceiver` startet ihn nach dem Hochfahren und nach einem App-Update.
+- Beim Einschalten bittet die App um die Ausnahme von der Akku-Optimierung (`REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`); ohne sie
+  sperrt Android im Standby das Netz, und die Meldungen kommen verspätet.
+- Dienst, Berechtigungen und Receiver stehen nur in `app/src/fdroid/AndroidManifest.xml`. Die Play-Variante ändert sich nicht.
+- Ein Reverse-Proxy muss Anfragen mindestens 30 Sekunden offen halten (Caddy tut das standardmäßig).
 
 UnifiedPush ist serverseitig vorbereitet (`channel: "unifiedpush"`), die App nutzt es noch nicht.
 
