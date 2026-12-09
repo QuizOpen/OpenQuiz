@@ -109,6 +109,8 @@
             <span class="item muted email">{session.account.email}</span>
             <button role="menuitem" class="item" onclick={logout}>{t('menu.logout')}</button>
           {/if}
+          <hr />
+          <a role="menuitem" class="item danger" href="/delete-account" onclick={close}>{t('menu.deleteAccount')}</a>
         {/if}
       </div>
     {/if}
@@ -123,6 +125,7 @@
   .panel { position: absolute; right: 0; top: calc(100% + 0.35rem); z-index: 20; min-width: 14rem; display: grid; padding: 0.35rem; background: var(--card); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.12); }
   .item { display: block; text-align: left; background: transparent; color: var(--text); border: 0; border-radius: 8px; padding: 0.6rem 0.75rem; font-weight: 500; text-decoration: none; }
   button.item:hover, a.item:hover { background: var(--bg); }
+  .danger { color: var(--bad); }
   hr { border: 0; border-top: 1px solid var(--border); margin: 0.25rem 0.5rem; width: auto; }
   .note { margin: 0; padding: 0 0.75rem 0.4rem; font-size: 0.85rem; }
   .email { font-size: 0.85rem; overflow: hidden; text-overflow: ellipsis; }

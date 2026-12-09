@@ -58,6 +58,22 @@ const de = {
   'menu.admin': 'Administration',
   'menu.login': 'Anmelden',
   'menu.logout': 'Abmelden',
+  'menu.deleteAccount': 'Konto löschen',
+
+  // Konto löschen
+  'delete.title': 'Konto löschen',
+  'delete.intro': 'Dein Konto wird endgültig gelöscht. Das lässt sich nicht rückgängig machen.',
+  'delete.goneTitle': 'Das wird gelöscht',
+  'delete.gone.profile': 'Spitzname, Avatar, Level, Elo, Statistik und Fortschritt',
+  'delete.gone.email': 'deine E-Mail-Adresse und die Anmeldung auf allen Geräten',
+  'delete.gone.social': 'Freunde, Blockierungen, Einladungslinks und Benachrichtigungen',
+  'delete.staysTitle': 'Das bleibt',
+  'delete.stays.games': 'Beendete Partien bleiben für deine Gegner sichtbar, dort steht „Gelöschter Spieler“. Laufende Partien gibst du auf, dein Gegner gewinnt.',
+  'delete.stays.questions': 'Bereits angenommene Fragen bleiben im Fragenkatalog, ohne Bezug zu dir. Noch offene Beiträge werden zurückgezogen.',
+  'delete.guestHint': 'Gastkonten werden ohnehin nach 30 Tagen ohne Aktivität gelöscht.',
+  'delete.confirm': 'Ich möchte mein Konto endgültig löschen.',
+  'delete.button': 'Konto endgültig löschen',
+  'delete.failed': 'Löschen fehlgeschlagen',
 
   // Startseite
   'home.noConnection': 'Keine Verbindung',
@@ -401,6 +417,22 @@ const en: Record<Key, Msg> = {
   'menu.admin': 'Administration',
   'menu.login': 'Sign in',
   'menu.logout': 'Sign out',
+  'menu.deleteAccount': 'Delete account',
+
+  // Delete account
+  'delete.title': 'Delete account',
+  'delete.intro': 'Your account will be deleted permanently. This cannot be undone.',
+  'delete.goneTitle': 'What is deleted',
+  'delete.gone.profile': 'Nickname, avatar, level, Elo, statistics and progress',
+  'delete.gone.email': 'your email address and your sign-in on all devices',
+  'delete.gone.social': 'Friends, blocks, invite links and notifications',
+  'delete.staysTitle': 'What stays',
+  'delete.stays.games': 'Finished games stay visible to your opponents, shown as “Deleted player”. You forfeit running games, and your opponent wins.',
+  'delete.stays.questions': 'Questions that were already accepted stay in the question catalogue, with no link to you. Contributions still in review are withdrawn.',
+  'delete.guestHint': 'Guest accounts are deleted automatically after 30 days without activity anyway.',
+  'delete.confirm': 'I want to delete my account permanently.',
+  'delete.button': 'Delete account permanently',
+  'delete.failed': 'Deletion failed',
 
   'home.noConnection': 'No connection',
   'home.serverAddress': 'Server address',

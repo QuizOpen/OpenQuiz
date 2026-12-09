@@ -144,6 +144,9 @@ Als Gast ist dein Fortschritt an dein Gerät gebunden. Mit **„Anmelden“** sc
 Code per E-Mail – ein Passwort gibt es nicht. Beim ersten Anmelden wird dein Gastkonto mitsamt Partien, XP und Elo
 übernommen; auf einem zweiten Gerät meldest du dich genauso an.
 
+Willst du aufhören, löschst du dein Konto selbst: Benutzermenü → **„Konto löschen“**. Dein Profil, deine E-Mail-Adresse und
+dein Fortschritt verschwinden sofort. Beendete Partien bleiben für deine Gegner sichtbar, dort steht „Gelöschter Spieler“.
+
 ## Der Fragenkatalog: Fehler melden, Fragen beisteuern
 
 Die über **18.000 Fragen** auf Deutsch und Englisch stammen aus freien Quellen (unter anderem Open Trivia DB) und

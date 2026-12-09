@@ -594,6 +594,43 @@ describe('Ranglisten und Fortschritt über die API', () => {
   });
 });
 
+describe('Konto löschen', () => {
+  it('verlangt Anmeldung', async () => {
+    expect((await call('DELETE', '/api/me')).status).toBe(401);
+  });
+
+  it('löscht das Konto, beendet die Sitzung und räumt das Cookie ab', async () => {
+    const guest = await newGuest('Weg');
+    const cookie = guest.cookie!.split(';')[0]!;
+
+    const res = await call('DELETE', '/api/me', { cookie });
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ ok: true });
+    expect(res.headers.get('set-cookie')).toMatch(/oq_session=;/);
+
+    // Weder Token noch Cookie führen noch zu einem Konto; der Spitzname ist wieder frei.
+    expect((await call('GET', '/api/me', { token: guest.token })).status).toBe(401);
+    expect((await call('GET', '/api/me', { cookie })).status).toBe(401);
+    const next = await call('POST', '/api/guest');
+    expect((await call('PATCH', '/api/me', { token: next.body.sessionToken, body: { nickname: 'Weg' } })).status).toBe(200);
+  });
+
+  it('lehnt den Aufruf von einer fremden Seite ab', async () => {
+    const guest = await newGuest();
+    const res = await call('DELETE', '/api/me', { token: guest.token, headers: { origin: 'https://evil.example' } });
+    expect(res.status).toBe(403);
+    expect((await call('GET', '/api/me', { token: guest.token })).status).toBe(200);
+  });
+
+  it('verweigert dem letzten Admin das Löschen mit einer übersetzten Meldung', async () => {
+    const guest = await newGuest();
+    await env.deps.db.query("UPDATE accounts SET is_admin = true, email = 'admin@example.com' WHERE id = $1", [guest.id]);
+    const res = await call('DELETE', '/api/me', { token: guest.token, headers: { 'accept-language': 'en' } });
+    expect(res.status).toBe(409);
+    expect(res.body.error).toEqual({ code: 'invalid_state', message: expect.stringContaining('last admin') });
+  });
+});
+
 describe('Betreiberangaben', () => {
   const operator = { name: 'Erika Muster', street: 'Hauptstr. 1', city: '12345 Musterstadt', country: '', email: 'quiz@example.org' };
 
