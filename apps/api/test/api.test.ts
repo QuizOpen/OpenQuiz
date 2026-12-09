@@ -683,6 +683,15 @@ describe('Benachrichtigungen über die API', () => {
     expect(inbox.status).toBe(200);
     expect(inbox.body).toEqual({ items: [], latestId: 0 });
   });
+
+  it('hält die Abfrage mit wait offen und begrenzt die Wartezeit', async () => {
+    const { token } = await newGuest();
+    const started = Date.now();
+    const res = await call('GET', '/api/notifications?after=0&wait=1', { token });
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ items: [], latestId: 0 });
+    expect(Date.now() - started).toBeGreaterThanOrEqual(900);
+  });
 });
 
 describe('Android App Links', () => {

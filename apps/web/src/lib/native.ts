@@ -7,10 +7,21 @@ interface NotifyPlugin {
   /** Speichert Server und Sitzung für den Hintergrund-Abruf und fragt ggf. die Berechtigung an. */
   setCredentials(opts: { serverUrl: string; token: string }): Promise<{ notificationsAllowed: boolean }>;
   clearCredentials(): Promise<void>;
+  /** Dauerhafte Verbindung (Vordergrunddienst): nur in der Variante ohne Google-Dienste (`supported`). */
+  getLive(): Promise<LiveState>;
+  /** Schaltet sie ein oder aus; beim Einschalten fragt Android nach der Ausnahme von der Akku-Optimierung. */
+  setLive(opts: { enabled: boolean }): Promise<LiveState>;
   /** Nur in der Play-Variante: FCM-Token des Geräts, sonst `null`. */
   getFcmToken(): Promise<{ token: string | null }>;
   /** Android öffnet die App über einen Link der Instanz (App Link); auch der Start-Link kommt hier an. */
   addListener(event: 'linkOpened', handler: (data: { url: string }) => void): Promise<PluginListenerHandle>;
+}
+
+export interface LiveState {
+  supported: boolean;
+  enabled: boolean;
+  /** Android lässt die App im Standby ungebremst laufen (sonst kommen Meldungen verspätet). */
+  batteryUnrestricted: boolean;
 }
 
 const Notify = registerPlugin<NotifyPlugin>('Notify');
@@ -43,4 +54,19 @@ export async function onAppLink(open: (path: string) => void): Promise<() => voi
   } catch {
     return () => {};
   }
+}
+
+/** Zustand der dauerhaften Verbindung, oder `null`, wo es sie nicht gibt (Browser, Play-Variante). */
+export async function getLive(): Promise<LiveState | null> {
+  if (!APP_MODE) return null;
+  try {
+    const state = await Notify.getLive();
+    return state.supported ? state : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function setLive(enabled: boolean): Promise<LiveState> {
+  return Notify.setLive({ enabled });
 }

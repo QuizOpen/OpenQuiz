@@ -12,6 +12,7 @@ import {
   generateVapidKeys,
   isPrivateAddress,
   listNotifications,
+  waitForNotifications,
   listSubscriptions,
   parseServiceAccount,
   postSafe,
@@ -287,6 +288,34 @@ describe('Benachrichtigungsdienst', () => {
     release();
     await notifier.settled();
     expect(delivered).toBe(true);
+  });
+
+  it('Long-Polling: wartet auf neue Einträge und kehrt dann sofort zurück', async () => {
+    const { a, b } = await setup();
+    const g: GameDeps = { db: env.deps.db, now: env.deps.now, rng: env.deps.rng };
+    const { inviteCode } = await createFriendGame(g, a);
+    const { gameId } = await joinFriendGame(g, inviteCode, b);
+    const notifier = createNotifier({ db: env.deps.db, now: env.deps.now, senders: {} });
+
+    const started = Date.now();
+    const waiting = waitForNotifications(env.deps.db, a, 0, { waitMs: 5000, pollMs: 20 });
+    await new Promise((r) => setTimeout(r, 60));
+    await notifier.notify({ accountId: a, gameId, kind: 'your_turn' });
+    const result = await waiting;
+    expect(result.items).toEqual([expect.objectContaining({ kind: 'your_turn', gameId })]);
+    expect(Date.now() - started).toBeLessThan(2000);
+  });
+
+  it('Long-Polling: liefert nach Ablauf der Wartezeit leer und bricht bei getrennter Verbindung ab', async () => {
+    const { a } = await setup();
+    expect(await waitForNotifications(env.deps.db, a, 0, { waitMs: 80, pollMs: 20 })).toEqual({ items: [], latestId: 0 });
+
+    const controller = new AbortController();
+    const started = Date.now();
+    const waiting = waitForNotifications(env.deps.db, a, 0, { waitMs: 5000, pollMs: 1000, signal: controller.signal });
+    setTimeout(() => controller.abort(), 30);
+    expect(await waiting).toEqual({ items: [], latestId: 0 });
+    expect(Date.now() - started).toBeLessThan(1000);
   });
 
   it('meldet Fehler vor dem Senden, statt sie zu verschlucken', async () => {

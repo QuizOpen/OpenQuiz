@@ -5,6 +5,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
+import android.os.PowerManager;
+import android.provider.Settings;
 import androidx.work.Constraints;
 import androidx.work.ExistingPeriodicWorkPolicy;
 import androidx.work.NetworkType;
@@ -69,7 +71,10 @@ public class NotifyPlugin extends Plugin {
         Context context = getContext();
         new Prefs(context).setCredentials(server, token);
         NotificationHelper.ensureChannel(context);
-        if (BuildConfig.USE_POLLING) schedulePolling(context);
+        if (BuildConfig.USE_POLLING) {
+            schedulePolling(context);
+            ListenService.startIfEnabled(context); // holt nach, wenn Android den Dienst beendet hat
+        }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
                 && getPermissionState("notifications") != PermissionState.GRANTED) {
@@ -93,8 +98,61 @@ public class NotifyPlugin extends Plugin {
     @PluginMethod
     public void clearCredentials(PluginCall call) {
         new Prefs(getContext()).clear();
+        ListenService.stop(getContext());
         WorkManager.getInstance(getContext()).cancelUniqueWork(WORK_NAME);
         call.resolve();
+    }
+
+    /** Zustand der dauerhaften Verbindung: nur in der F-Droid-Variante verfügbar (`supported`). */
+    @PluginMethod
+    public void getLive(PluginCall call) {
+        call.resolve(liveState());
+    }
+
+    /** Schaltet den Vordergrunddienst ein oder aus und bittet beim Einschalten um die Ausnahme von der Akku-Optimierung. */
+    @PluginMethod
+    public void setLive(PluginCall call) {
+        if (!BuildConfig.USE_POLLING) {
+            call.reject("Nicht verfügbar in dieser Variante");
+            return;
+        }
+        boolean enabled = Boolean.TRUE.equals(call.getBoolean("enabled", false));
+        Context context = getContext();
+        Prefs prefs = new Prefs(context);
+        if (enabled && prefs.token() == null) {
+            call.reject("Nicht angemeldet");
+            return;
+        }
+        prefs.setLive(enabled);
+        if (enabled) {
+            ListenService.startIfEnabled(context);
+            requestBatteryExemption(context);
+        } else {
+            ListenService.stop(context);
+        }
+        call.resolve(liveState());
+    }
+
+    private JSObject liveState() {
+        Context context = getContext();
+        JSObject res = new JSObject();
+        res.put("supported", BuildConfig.USE_POLLING);
+        res.put("enabled", BuildConfig.USE_POLLING && new Prefs(context).liveEnabled());
+        PowerManager pm = context.getSystemService(PowerManager.class);
+        res.put("batteryUnrestricted", pm != null && pm.isIgnoringBatteryOptimizations(context.getPackageName()));
+        return res;
+    }
+
+    /** Ohne diese Ausnahme sperrt Android im Standby (Doze) das Netz, und die Meldungen kommen verspätet. */
+    private void requestBatteryExemption(Context context) {
+        PowerManager pm = context.getSystemService(PowerManager.class);
+        if (pm == null || pm.isIgnoringBatteryOptimizations(context.getPackageName())) return;
+        try {
+            Intent intent = new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + context.getPackageName()));
+            getActivity().startActivity(intent);
+        } catch (RuntimeException e) {
+            // Kein Dialog auf diesem Gerät: der Dienst läuft trotzdem.
+        }
     }
 
     @PluginMethod
