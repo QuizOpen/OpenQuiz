@@ -4,8 +4,9 @@
  * Zwei Wege, die sich ergänzen:
  * - Web-Push über den Service Worker, wenn der Betreiber VAPID-Schlüssel eingerichtet hat. Kommt auch bei
  *   geschlossenem Tab an.
- * - Lokal aus der offenen Seite: Start- und Spielseite fragen regelmäßig nach; wird dabei eine Partie neu
- *   „du bist dran“, zeigt die Seite selbst eine Benachrichtigung, solange sie im Hintergrund liegt.
+ * - Lokal aus der offenen Seite: Die Startseite fragt regelmäßig nach (die Spielseite nur beim Laden und beim
+ *   Zurückkommen); wird dabei eine Partie neu „du bist dran“, zeigt die Seite selbst eine Benachrichtigung,
+ *   solange sie im Hintergrund liegt.
  *
  * Beide nutzen denselben `tag` (`game-<id>`), eine doppelte Meldung ersetzt die erste.
  * In der Android-App (APP_MODE) übernimmt die App das, hier ist alles aus.

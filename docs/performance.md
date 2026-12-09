@@ -43,6 +43,9 @@ Höchstdurchsatz einzelner Endpunkte (64 gleichzeitige Anfragen ohne Pause, ein 
   (Kategorie, drei Fragen mit 2–8 s Bedenkzeit); danach auf der Spielseite warten (Abfrage alle 4 s, wachsend bis
   30 s). Das ergibt etwa 0,2 Anfragen/s pro Spieler. In einem rundenbasierten Spiel sind die meisten Spieler
   seltener aktiv, die Zahlen sind also eher vorsichtig.
+- **Seither entfallen:** Die Abfrage auf der Spielseite, während der Gegner am Zug ist (die Live-Anzeige seiner
+  Antworten), gibt es nicht mehr; nur eine offene Einladung wird noch abgefragt. Der Lasttest enthält sie noch,
+  seine Zahlen sind also eher vorsichtig.
 - **Einschränkungen:** Lastgenerator, API und Postgres liefen auf demselben Rechner (32 Kerne, WSL2), daneben die
   Dev-Server anderer Worktrees. Absolute Zahlen gelten für diesen Rechner; die Verhältnisse (API-Prozess als Grenze,
   Postgres mit Luft) sind übertragbar. Der Lastgenerator war nie der Engpass (Verzögerung seiner Ereignisschleife
