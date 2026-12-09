@@ -47,13 +47,15 @@
   const pollKey = () => (ui.detail ? `${ui.detail.status}:${ui.detail.lastActivityAt}` : '');
 
   /**
-   * Wartet man auf den Gegner oder eine Einladung, regelmäßig nachsehen: nur bei sichtbarem Tab
-   * (beim Zurückkommen lädt `onVisible` sofort) und mit wachsendem Abstand, solange sich nichts tut.
+   * Nur eine offene Einladung wird regelmäßig abgefragt, damit der Beitritt sofort erscheint: nur bei sichtbarem
+   * Tab (beim Zurückkommen lädt `onVisible` sofort) und mit wachsendem Abstand, solange sich nichts tut.
+   * Spielt der Gegner gerade, gibt es keine Live-Anzeige seiner Antworten: Es wird meist asynchron gespielt,
+   * den Zugwechsel melden Push und Startseite, und jede Abfrage kostet den Server Zeit (docs/performance.md).
    */
   function schedulePoll() {
     clearTimeout(pollTimer);
     pollTimer = setTimeout(async () => {
-      const waiting = detail && (detail.status === 'waiting' || (detail.status === 'active' && !myTurn));
+      const waiting = detail?.status === 'waiting';
       if (!waiting) unchangedPolls = 0;
       else if (document.visibilityState === 'visible') {
         const before = pollKey();
@@ -295,14 +297,19 @@
         <h2>{question.text}</h2>
         <div class="stack" aria-live="polite">
           {#each question.answers as text, i (i)}
+            {@const mine = !!feedback && feedback.choice === i}
+            {@const theirs = !!feedback?.opponent && feedback.opponent.choice === i}
             <button
               class="answer"
               class:ok={feedback && i === feedback.correctIndex}
               class:bad={feedback && i === feedback.choice && !feedback.correct}
+              class:crowded={mine && theirs}
               disabled={busy || !!feedback}
               onclick={() => turnFlow.answer(i)}
-              >{text}{#if feedback?.opponent && feedback.opponent.choice === i}<span class="pin"
-                  ><Avatar id={opponent.id} avatar={opponent.avatar} size={32} label={t('game.opponentChose', { name: opponentName })} /></span
+              >{text}{#if mine || theirs}<span class="pins"
+                  >{#if mine}<span class="pin"><Avatar id={me.id} avatar={me.avatar} size={32} label={t('game.youChose')} /></span>{/if}{#if theirs}<span class="pin theirs"
+                      ><Avatar id={opponent.id} avatar={opponent.avatar} size={32} label={t('game.opponentChose', { name: opponentName })} /></span
+                    >{/if}</span
                 >{/if}</button>
           {/each}
           {#if feedback}
@@ -455,10 +462,15 @@
   .pname { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .qcat { display: inline-flex; align-items: center; gap: 0.4rem; }
   .answer { position: relative; padding-right: 3.25rem; }
-  /* Gesperrt nur den Text dämpfen, damit der Avatar des Gegners kräftig bleibt. */
+  /* Haben beide dasselbe gewählt, stehen beide Avatare nebeneinander. */
+  .answer.crowded { padding-right: 6.25rem; }
+  /* Gesperrt nur den Text dämpfen, damit die Avatare kräftig bleiben. */
   .answer:disabled { opacity: 1; }
   .answer:disabled:not(.ok):not(.bad) { color: var(--muted); }
-  .pin { position: absolute; right: 0.5rem; top: 50%; line-height: 0; transform: translateY(-50%) scale(0); animation: pin-pop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) 0.35s forwards; }
+  .pins { position: absolute; right: 0.5rem; top: 50%; display: flex; gap: 0.25rem; line-height: 0; transform: translateY(-50%); }
+  /* Die eigene Wahl erscheint sofort, die des Gegners kurz danach. */
+  .pin { transform: scale(0); animation: pin-pop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) 0.1s forwards; }
+  .pin.theirs { animation-delay: 0.35s; }
   .ans li.theirs { position: relative; padding-right: 1.9rem; }
   .rpin { position: absolute; right: 0.2rem; top: 50%; transform: translateY(-50%); line-height: 0; }
   .waiting { display: flex; align-items: center; gap: 1.4rem; }
@@ -482,7 +494,7 @@
   @keyframes trophy-in { from { opacity: 0; transform: scale(0.2) rotate(-30deg); } to { opacity: 1; transform: none; } }
   .opp-timeout { display: flex; align-items: center; gap: 0.4rem; margin: 0; }
   .pin-inline { line-height: 0; }
-  @keyframes pin-pop { to { transform: translateY(-50%) scale(1); } }
+  @keyframes pin-pop { to { transform: scale(1); } }
   .answer { background: var(--card); color: var(--text); border-color: var(--border); }
   .answer.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--text); }
   .answer.bad { background: var(--bad-bg); border-color: var(--bad); color: var(--text); }
@@ -529,7 +541,7 @@
   @keyframes intro-ring { 0% { opacity: 0.8; transform: scale(0.3); } 100% { opacity: 0; transform: scale(3.2); } }
   @media (prefers-reduced-motion: reduce) {
     .intro, .intro-ring, .intro-label, .intro-name, .intro-icon { animation: none; }
-    .pin { animation: none; transform: translateY(-50%); }
+    .pin { animation: none; transform: none; }
     .thinker :global(.avatar), .thought span, .finalist :global(.avatar), .trophy { animation: none !important; }
     .intro-ring { display: none; }
   }

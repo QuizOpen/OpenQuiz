@@ -49,6 +49,22 @@
 
   const isNetworkError = (e: unknown) => e instanceof ApiError && e.code === 'network';
 
+  const FIRST_START_KEY = 'oq_first_start_done';
+
+  /**
+   * Ist das der erste Start der App auf diesem Gerät? Merkt sich den Start, damit es nur einmal stimmt;
+   * ohne Speicher gilt es nie, sonst würde bei jedem Besuch gesucht.
+   */
+  function consumeFirstStart(): boolean {
+    try {
+      if (localStorage.getItem(FIRST_START_KEY)) return false;
+      localStorage.setItem(FIRST_START_KEY, '1');
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   onMount(() => {
     (async () => {
       try {
@@ -58,6 +74,8 @@
         const m = await api('GET', '/matchmaking');
         if (m.matched) await goto(`/game/${m.gameId}`);
         else if (m.waiting) startSearchPolling();
+        // Erster Start ohne Partie: gleich einen Zufallsgegner suchen, damit man sofort losspielen kann.
+        else if (consumeFirstStart() && !games.length) await findRandom();
       } catch (e) {
         fail(e);
       } finally {
