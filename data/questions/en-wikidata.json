@@ -6674,9 +6674,9 @@
    "text": "What is the capital of the German state of Schleswig-Holstein?",
    "correct": "Kiel",
    "wrong": [
-    "Munich",
-    "Erfurt",
-    "Stuttgart"
+    "Lübeck",
+    "Flensburg",
+    "Neumünster"
    ],
    "source": "Wikidata (Q1707)"
   },
@@ -6685,9 +6685,9 @@
    "text": "What is the capital of the German state of Mecklenburg-Vorpommern?",
    "correct": "Schwerin",
    "wrong": [
-    "Potsdam",
-    "Hanover",
-    "Erfurt"
+    "Rostock",
+    "Stralsund",
+    "Greifswald"
    ],
    "source": "Wikidata (Q1709)"
   },
@@ -6696,9 +6696,9 @@
    "text": "What is the capital of the German state of Lower Saxony?",
    "correct": "Hanover",
    "wrong": [
-    "Saarbrücken",
-    "Potsdam",
-    "Kiel"
+    "Brunswick",
+    "Osnabrück",
+    "Oldenburg"
    ],
    "source": "Wikidata (Q1715)"
   },
@@ -6707,9 +6707,9 @@
    "text": "What is the capital of the German state of North Rhine-Westphalia?",
    "correct": "Düsseldorf",
    "wrong": [
-    "Magdeburg",
-    "Potsdam",
-    "Mainz"
+    "Cologne",
+    "Dortmund",
+    "Essen"
    ],
    "source": "Wikidata (Q1718)"
   },
@@ -6718,9 +6718,9 @@
    "text": "What is the capital of the German state of Hesse?",
    "correct": "Wiesbaden",
    "wrong": [
-    "Magdeburg",
-    "Erfurt",
-    "Munich"
+    "Frankfurt",
+    "Kassel",
+    "Darmstadt"
    ],
    "source": "Wikidata (Q1721)"
   },
@@ -6729,9 +6729,9 @@
    "text": "What is the capital of the German state of Rhineland-Palatinate?",
    "correct": "Mainz",
    "wrong": [
-    "Wiesbaden",
-    "Schwerin",
-    "Magdeburg"
+    "Ludwigshafen",
+    "Koblenz",
+    "Trier"
    ],
    "source": "Wikidata (Q1720)"
   },
@@ -6740,9 +6740,9 @@
    "text": "What is the capital of the German state of Saarland?",
    "correct": "Saarbrücken",
    "wrong": [
-    "Kiel",
-    "Bremen",
-    "Stuttgart"
+    "Neunkirchen",
+    "Homburg",
+    "Völklingen"
    ],
    "source": "Wikidata (Q1724)"
   },
@@ -6751,9 +6751,9 @@
    "text": "What is the capital of the German state of Saxony?",
    "correct": "Dresden",
    "wrong": [
-    "Potsdam",
-    "Hanover",
-    "Munich"
+    "Leipzig",
+    "Chemnitz",
+    "Zwickau"
    ],
    "source": "Wikidata (Q1731)"
   },
@@ -6762,9 +6762,9 @@
    "text": "What is the capital of the German state of Thuringia?",
    "correct": "Erfurt",
    "wrong": [
-    "Bremen",
-    "Munich",
-    "Saarbrücken"
+    "Jena",
+    "Gera",
+    "Weimar"
    ],
    "source": "Wikidata (Q1729)"
   },
@@ -6773,9 +6773,9 @@
    "text": "What is the capital of the German state of Saxony-Anhalt?",
    "correct": "Magdeburg",
    "wrong": [
-    "Düsseldorf",
-    "Saarbrücken",
-    "Wiesbaden"
+    "Halle",
+    "Dessau-Roßlau",
+    "Wittenberg"
    ],
    "source": "Wikidata (Q1733)"
   },
@@ -6784,9 +6784,9 @@
    "text": "What is the capital of the German state of Brandenburg?",
    "correct": "Potsdam",
    "wrong": [
-    "Munich",
-    "Bremen",
-    "Hanover"
+    "Cottbus",
+    "Brandenburg an der Havel",
+    "Frankfurt (Oder)"
    ],
    "source": "Wikidata (Q1711)"
   },
@@ -6795,9 +6795,9 @@
    "text": "What is the capital of the German state of Bavaria?",
    "correct": "Munich",
    "wrong": [
-    "Schwerin",
-    "Düsseldorf",
-    "Saarbrücken"
+    "Nuremberg",
+    "Augsburg",
+    "Regensburg"
    ],
    "source": "Wikidata (Q1726)"
   },
@@ -6806,9 +6806,9 @@
    "text": "What is the capital of the German state of Baden-Württemberg?",
    "correct": "Stuttgart",
    "wrong": [
-    "Hanover",
-    "Mainz",
-    "Düsseldorf"
+    "Mannheim",
+    "Karlsruhe",
+    "Freiburg"
    ],
    "source": "Wikidata (Q1022)"
   },
@@ -6817,9 +6817,9 @@
    "text": "What is the capital of the Austrian state of Carinthia?",
    "correct": "Klagenfurt am Wörthersee",
    "wrong": [
-    "Graz",
-    "Innsbruck",
-    "St. Pölten"
+    "Villach",
+    "Spittal an der Drau",
+    "Wolfsberg"
    ],
    "source": "Wikidata (Q41753)"
   },
@@ -6828,9 +6828,9 @@
    "text": "What is the capital of the Austrian state of Vorarlberg?",
    "correct": "Bregenz",
    "wrong": [
-    "Linz",
-    "Innsbruck",
-    "Eisenstadt"
+    "Dornbirn",
+    "Feldkirch",
+    "Bludenz"
    ],
    "source": "Wikidata (Q21882134)"
   },
@@ -6839,9 +6839,9 @@
    "text": "What is the capital of the Austrian state of Styria?",
    "correct": "Graz",
    "wrong": [
-    "Linz",
-    "Bregenz",
-    "Klagenfurt am Wörthersee"
+    "Leoben",
+    "Kapfenberg",
+    "Bruck an der Mur"
    ],
    "source": "Wikidata (Q13298)"
   },
@@ -6850,9 +6850,9 @@
    "text": "What is the capital of the Austrian state of Upper Austria?",
    "correct": "Linz",
    "wrong": [
-    "Graz",
-    "Innsbruck",
-    "Salzburg"
+    "Wels",
+    "Steyr",
+    "Ried im Innkreis"
    ],
    "source": "Wikidata (Q41329)"
   },
@@ -6861,9 +6861,9 @@
    "text": "What is the capital of the Austrian state of Lower Austria?",
    "correct": "St. Pölten",
    "wrong": [
-    "Innsbruck",
-    "Bregenz",
-    "Klagenfurt am Wörthersee"
+    "Wiener Neustadt",
+    "Krems an der Donau",
+    "Baden bei Wien"
    ],
    "source": "Wikidata (Q82500)"
   },
@@ -6872,9 +6872,9 @@
    "text": "What is the capital of the Austrian state of Tyrol?",
    "correct": "Innsbruck",
    "wrong": [
-    "Linz",
-    "Eisenstadt",
-    "Graz"
+    "Kufstein",
+    "Lienz",
+    "Schwaz"
    ],
    "source": "Wikidata (Q1735)"
   },
@@ -6883,9 +6883,9 @@
    "text": "What is the capital of the Austrian state of Burgenland?",
    "correct": "Eisenstadt",
    "wrong": [
-    "Salzburg",
-    "Bregenz",
-    "Graz"
+    "Neusiedl am See",
+    "Oberwart",
+    "Mattersburg"
    ],
    "source": "Wikidata (Q126321)"
   },

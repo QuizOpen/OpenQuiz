@@ -853,7 +853,7 @@ def duplicate_of(text, right, pool, df):
     return None
 
 
-for lang, idx, src in (('de', 1, 'OpenQuiz-Projekt (eigene Fragen, Fakten geprüft)'), ('en', 2, 'OpenQuiz project (original questions, facts checked)')):
+for lang, idx, src in (('de', 1, 'OpenQuiz-Projekt (eigene Fragen nach festen Mustern)'), ('en', 2, 'OpenQuiz project (original questions from fixed patterns)')):
     qs = []
     pool, df = load_existing(lang)
     seen = set()

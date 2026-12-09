@@ -5673,9 +5673,9 @@
    "text": "Wie heißt die Landeshauptstadt des deutschen Bundeslandes Schleswig-Holstein?",
    "correct": "Kiel",
    "wrong": [
-    "München",
-    "Erfurt",
-    "Stuttgart"
+    "Lübeck",
+    "Flensburg",
+    "Neumünster"
    ],
    "source": "Wikidata (Q1707)"
   },
@@ -5684,9 +5684,9 @@
    "text": "Wie heißt die Landeshauptstadt des deutschen Bundeslandes Mecklenburg-Vorpommern?",
    "correct": "Schwerin",
    "wrong": [
-    "Potsdam",
-    "Hannover",
-    "Erfurt"
+    "Rostock",
+    "Stralsund",
+    "Greifswald"
    ],
    "source": "Wikidata (Q1709)"
   },
@@ -5695,9 +5695,9 @@
    "text": "Wie heißt die Landeshauptstadt des deutschen Bundeslandes Niedersachsen?",
    "correct": "Hannover",
    "wrong": [
-    "Saarbrücken",
-    "Potsdam",
-    "Kiel"
+    "Braunschweig",
+    "Osnabrück",
+    "Oldenburg"
    ],
    "source": "Wikidata (Q1715)"
   },
@@ -5706,9 +5706,9 @@
    "text": "Wie heißt die Landeshauptstadt des deutschen Bundeslandes Nordrhein-Westfalen?",
    "correct": "Düsseldorf",
    "wrong": [
-    "Magdeburg",
-    "Potsdam",
-    "Mainz"
+    "Köln",
+    "Dortmund",
+    "Essen"
    ],
    "source": "Wikidata (Q1718)"
   },
@@ -5717,9 +5717,9 @@
    "text": "Wie heißt die Landeshauptstadt des deutschen Bundeslandes Hessen?",
    "correct": "Wiesbaden",
    "wrong": [
-    "Magdeburg",
-    "Erfurt",
-    "München"
+    "Frankfurt am Main",
+    "Kassel",
+    "Darmstadt"
    ],
    "source": "Wikidata (Q1721)"
   },
@@ -5728,9 +5728,9 @@
    "text": "Wie heißt die Landeshauptstadt des deutschen Bundeslandes Rheinland-Pfalz?",
    "correct": "Mainz",
    "wrong": [
-    "Wiesbaden",
-    "Schwerin",
-    "Magdeburg"
+    "Ludwigshafen am Rhein",
+    "Koblenz",
+    "Trier"
    ],
    "source": "Wikidata (Q1720)"
   },
@@ -5739,9 +5739,9 @@
    "text": "Wie heißt die Landeshauptstadt des deutschen Bundeslandes Saarland?",
    "correct": "Saarbrücken",
    "wrong": [
-    "Kiel",
-    "Bremen",
-    "Stuttgart"
+    "Neunkirchen",
+    "Homburg",
+    "Völklingen"
    ],
    "source": "Wikidata (Q1724)"
   },
@@ -5750,9 +5750,9 @@
    "text": "Wie heißt die Landeshauptstadt des deutschen Bundeslandes Sachsen?",
    "correct": "Dresden",
    "wrong": [
-    "Potsdam",
-    "Hannover",
-    "München"
+    "Leipzig",
+    "Chemnitz",
+    "Zwickau"
    ],
    "source": "Wikidata (Q1731)"
   },
@@ -5761,9 +5761,9 @@
    "text": "Wie heißt die Landeshauptstadt des deutschen Bundeslandes Thüringen?",
    "correct": "Erfurt",
    "wrong": [
-    "Bremen",
-    "München",
-    "Saarbrücken"
+    "Jena",
+    "Gera",
+    "Weimar"
    ],
    "source": "Wikidata (Q1729)"
   },
@@ -5772,9 +5772,9 @@
    "text": "Wie heißt die Landeshauptstadt des deutschen Bundeslandes Sachsen-Anhalt?",
    "correct": "Magdeburg",
    "wrong": [
-    "Düsseldorf",
-    "Saarbrücken",
-    "Wiesbaden"
+    "Halle (Saale)",
+    "Dessau-Roßlau",
+    "Wittenberg"
    ],
    "source": "Wikidata (Q1733)"
   },
@@ -5783,9 +5783,9 @@
    "text": "Wie heißt die Landeshauptstadt des deutschen Bundeslandes Brandenburg?",
    "correct": "Potsdam",
    "wrong": [
-    "München",
-    "Bremen",
-    "Hannover"
+    "Cottbus",
+    "Brandenburg an der Havel",
+    "Frankfurt (Oder)"
    ],
    "source": "Wikidata (Q1711)"
   },
@@ -5794,9 +5794,9 @@
    "text": "Wie heißt die Landeshauptstadt des deutschen Bundeslandes Bayern?",
    "correct": "München",
    "wrong": [
-    "Schwerin",
-    "Düsseldorf",
-    "Saarbrücken"
+    "Nürnberg",
+    "Augsburg",
+    "Regensburg"
    ],
    "source": "Wikidata (Q1726)"
   },
@@ -5805,9 +5805,9 @@
    "text": "Wie heißt die Landeshauptstadt des deutschen Bundeslandes Baden-Württemberg?",
    "correct": "Stuttgart",
    "wrong": [
-    "Hannover",
-    "Mainz",
-    "Düsseldorf"
+    "Mannheim",
+    "Karlsruhe",
+    "Freiburg im Breisgau"
    ],
    "source": "Wikidata (Q1022)"
   },
@@ -5816,9 +5816,9 @@
    "text": "Wie heißt die Landeshauptstadt des österreichischen Bundeslandes Kärnten?",
    "correct": "Klagenfurt am Wörthersee",
    "wrong": [
-    "Graz",
-    "Innsbruck",
-    "St. Pölten"
+    "Villach",
+    "Spittal an der Drau",
+    "Wolfsberg"
    ],
    "source": "Wikidata (Q41753)"
   },
@@ -5827,9 +5827,9 @@
    "text": "Wie heißt die Landeshauptstadt des österreichischen Bundeslandes Vorarlberg?",
    "correct": "Bregenz",
    "wrong": [
-    "Linz",
-    "Innsbruck",
-    "Eisenstadt"
+    "Dornbirn",
+    "Feldkirch",
+    "Bludenz"
    ],
    "source": "Wikidata (Q21882134)"
   },
@@ -5838,9 +5838,9 @@
    "text": "Wie heißt die Landeshauptstadt des österreichischen Bundeslandes Steiermark?",
    "correct": "Graz",
    "wrong": [
-    "Linz",
-    "Bregenz",
-    "Klagenfurt am Wörthersee"
+    "Leoben",
+    "Kapfenberg",
+    "Bruck an der Mur"
    ],
    "source": "Wikidata (Q13298)"
   },
@@ -5849,9 +5849,9 @@
    "text": "Wie heißt die Landeshauptstadt des österreichischen Bundeslandes Oberösterreich?",
    "correct": "Linz",
    "wrong": [
-    "Graz",
-    "Innsbruck",
-    "Salzburg"
+    "Wels",
+    "Steyr",
+    "Ried im Innkreis"
    ],
    "source": "Wikidata (Q41329)"
   },
@@ -5860,9 +5860,9 @@
    "text": "Wie heißt die Landeshauptstadt des österreichischen Bundeslandes Niederösterreich?",
    "correct": "St. Pölten",
    "wrong": [
-    "Innsbruck",
-    "Bregenz",
-    "Klagenfurt am Wörthersee"
+    "Wiener Neustadt",
+    "Krems an der Donau",
+    "Baden bei Wien"
    ],
    "source": "Wikidata (Q82500)"
   },
@@ -5871,9 +5871,9 @@
    "text": "Wie heißt die Landeshauptstadt des österreichischen Bundeslandes Tirol?",
    "correct": "Innsbruck",
    "wrong": [
-    "Linz",
-    "Eisenstadt",
-    "Graz"
+    "Kufstein",
+    "Lienz",
+    "Schwaz"
    ],
    "source": "Wikidata (Q1735)"
   },
@@ -5882,9 +5882,9 @@
    "text": "Wie heißt die Landeshauptstadt des österreichischen Bundeslandes Burgenland?",
    "correct": "Eisenstadt",
    "wrong": [
-    "Salzburg",
-    "Bregenz",
-    "Graz"
+    "Neusiedl am See",
+    "Oberwart",
+    "Mattersburg"
    ],
    "source": "Wikidata (Q126321)"
   },

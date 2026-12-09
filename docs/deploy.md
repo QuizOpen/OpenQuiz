@@ -9,7 +9,8 @@
 4. Beim ersten Start mit leerer Datenbank lädt die App alle Fragen aus `data/questions` (Deutsch und Englisch,
    sofort freigegeben). Das läuft im Hintergrund und dauert etwa eine Minute; der Fortschritt steht im Log
    (`docker compose logs -f app`). Wird die App dabei gestoppt, setzt sie beim nächsten Start fort. Bestehende
-   Datenbanken bleiben unverändert. Mit `QUESTIONS_DIR=off` in `.env` entfällt die Erstbefüllung; einzelne Dateien
+   Datenbanken bleiben unverändert (neue Fragen kommen dort über Migrationen, z. B. `0019_quiz_questions.sql`, oder
+   per `import-questions`). Mit `QUESTIONS_DIR=off` in `.env` entfällt die Erstbefüllung; einzelne Dateien
    lassen sich dann von Hand laden:
    ```bash
    docker compose run --rm --no-deps app sh -c 'cd apps/api && node --import tsx src/cli/import-questions.ts ../../data/questions/de-seed.json --approve'
