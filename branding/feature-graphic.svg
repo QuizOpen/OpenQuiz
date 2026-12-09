@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 500" width="1024" height="500" role="img" aria-label="OpenQuiz – Wissensduell">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f46e5"/>
+      <stop offset="1" stop-color="#3730a3"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="500" fill="url(#bg)"/>
+  <circle cx="215" cy="250" r="215" fill="#fff" fill-opacity="0.07"/>
+  <circle cx="215" cy="250" r="150" fill="#fff" fill-opacity="0.07"/>
+  <!-- Das Motiv aus mark.svgfrag, Mitte bei (215, 250) -->
+  <g transform="translate(-35 -25)">
+    <g transform="translate(-8 -14)">
+      <path d="M96 174a64 64 0 0 1 64-64h112a64 64 0 0 1 64 64v62a64 64 0 0 1-64 64H190l-62 52 14-56a64 64 0 0 1-46-60z" fill="#fbbf24"/>
+      <path d="M240 264a64 64 0 0 1 64-64h48a64 64 0 0 1 64 64v72a64 64 0 0 1-64 64h-14l-50 54 4-56a64 64 0 0 1-52-62z" fill="#fff"/>
+      <path d="M294 268a34 34 0 1 1 54 28c-20 12-26 20-26 38" fill="none" stroke="#4338ca" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="322" cy="370" r="17" fill="#4338ca"/>
+    </g>
+  </g>
+  <g font-family="Lato, 'DejaVu Sans', sans-serif">
+    <text x="440" y="250" font-size="104" font-weight="900" fill="#fff" letter-spacing="-1">OpenQuiz</text>
+    <text x="444" y="310" font-size="44" font-weight="700" fill="#fbbf24">Wissensduell</text>
+    <text x="444" y="362" font-size="28" font-weight="400" fill="#fff" fill-opacity="0.85">Gegen Freunde oder Zufallsgegner</text>
+  </g>
+</svg>
