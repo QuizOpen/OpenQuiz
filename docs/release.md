@@ -1,0 +1,53 @@
+# Versionen und Releases
+
+Die Version der App steht in keiner Datei. Sie ist der Git-Tag `v<major>.<minor>.<patch>` ([SemVer](https://semver.org/lang/de/)),
+und die CI setzt ihn bei jedem Push auf `main`. So gibt es keine Versionsänderung, die in Pull Requests kollidiert,
+und keinen Bot-Commit auf `main`.
+
+## Ablauf bei einem Merge auf `main`
+
+1. Alle Tests sind grün (Job `test`).
+2. Job `release` bestimmt die nächste Version (`scripts/version.ts next`), setzt den Tag und legt ein GitHub-Release
+   mit automatisch erzeugten Notizen an (Gliederung nach Labels: `.github/release.yml`).
+3. Job `docker` baut das Image mit dieser Version und veröffentlicht es als `ghcr.io/<owner>/<repo>:latest`, `:<version>`
+   (ohne `v`) und `:sha-<commit>`. Das Image trägt die Version im Label `org.opencontainers.image.version`;
+   `scripts/deploy.sh` nennt sie am Ende.
+
+Der erste Tag ist `v1.1.0`; danach zählt jeder Merge hoch.
+
+## Welche Stufe? Labels am Pull Request
+
+| Label am Pull Request | Stufe | Beispiel |
+| --- | --- | --- |
+| `breaking` | Hauptversion | 1.4.2 → 2.0.0: Datenbank oder API verlangt vom Betreiber einen Eingriff |
+| `enhancement` | Nebenversion | 1.4.2 → 1.5.0: neue Funktion |
+| alles andere (`bug`, `documentation`, `abhängigkeiten`, kein Label) | Patch | 1.4.2 → 1.4.3 |
+
+Der Pull Request bekommt das Label vor dem Merge; bei Claude-Sessions setzt es die Session beim Öffnen des Pull Requests
+(`gh pr edit --add-label enhancement`). Das Label `breaking` gibt es noch nicht im Repository:
+
+```bash
+gh label create breaking --color B60205 --description "Inkompatible Änderung (hebt die Hauptversion)"
+```
+
+Zählen mehrere Pull Requests seit dem letzten Tag (ein Lauf der CI fiel aus oder wurde übersprungen), gilt die höchste Stufe
+aller. Von Hand erzwingen: `BUMP=minor node scripts/version.ts next` zeigt, was herauskäme; in der CI setzt man `BUMP` im Job `release`.
+
+## Wo die Version erscheint
+
+- **Footer der Oberfläche** („OpenQuiz 1.5.0"): beim Bauen eingesetzt (`__APP_VERSION__` in `apps/web/vite.config.ts`).
+  Auf einem Release steht nur die Version; ein lokaler Stand zeigt den Abstand zum letzten Tag und den Commit
+  (`1.5.0+4.gabc1234`, mit `.dirty` bei ungesicherten Änderungen). Ohne Git (Docker) kommt sie aus `APP_VERSION`.
+- **Android:** `versionName` ist die Version, `versionCode = major * 10000 + minor * 100 + patch` (1.5.0 → 10500),
+  damit Updates immer höher zählen. `scripts/android-build.sh` übergibt `APP_VERSION` selbst; mit eigener Toolchain
+  `APP_VERSION=$(node scripts/version.ts) ./gradlew …`. Minor und Patch dürfen nicht über 99 steigen, sonst bricht die Reihenfolge.
+- **F-Droid:** `fdroid/de.openquiz.app.yml` trägt die Version pro Build (`versionName`, `versionCode`, und `APP_VERSION` im
+  `prebuild`). Das ist pro Release von Hand nachzuziehen, weil die Version nicht in einer Datei im Repository steht.
+
+## Lokal
+
+```bash
+node scripts/version.ts        # Version dieses Checkouts
+```
+
+Tags holt `git fetch --tags`; ohne sie zeigt ein Checkout `0.0.0+g<commit>`.

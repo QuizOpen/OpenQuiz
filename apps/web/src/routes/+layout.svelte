@@ -3,6 +3,7 @@
   import UserMenu from '#lib/UserMenu.svelte';
   import LangSwitch from '#lib/LangSwitch.svelte';
   import logo from '#lib/assets/logo.svg';
+  import { APP_VERSION } from '#lib/version.ts';
   let { children } = $props();
 </script>
 
@@ -12,11 +13,13 @@
     <div class="row tools"><LangSwitch /><UserMenu /></div>
   </header>
   {@render children()}
+  <footer class="muted">OpenQuiz {APP_VERSION}</footer>
 </main>
 
 <style>
   main { max-width: 640px; margin: 0 auto; padding: 1rem; padding-top: max(1rem, env(safe-area-inset-top)); }
   header { margin-bottom: 1rem; }
+  footer { margin-top: 2rem; text-align: center; font-size: 0.75rem; }
   .brand { display: flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.25rem; text-decoration: none; color: var(--primary); }
   .tools { gap: 0.25rem; align-items: center; }
   .brand img { display: block; border-radius: 8px; }

@@ -38,7 +38,7 @@ Einstellung dorthin (`DEFAULT_APP_SERVER` in `apps/web/src/lib/api.ts`, siehe [a
 ## Updates (Image aus der CI)
 
 Nach jedem Push auf `main` mit grünen Tests baut die CI das Image und legt es in der GitHub Container Registry ab:
-`ghcr.io/<owner>/<repo>:latest` und zusätzlich `:sha-<commit>` für jede Version. Live geht es erst, wenn du auf dem
+`ghcr.io/<owner>/<repo>:latest`, zusätzlich `:<version>` (z. B. `:0.3.1`, siehe [release.md](release.md)) und `:sha-<commit>` für jeden Stand. Live geht es erst, wenn du auf dem
 Server das Deploy-Skript startest.
 
 Einmalig einrichten:
@@ -65,7 +65,7 @@ dabei automatisch) und prüft `/api/health`. Schlägt die Prüfung fehl, zeigt e
 Zurückrollen. Eine bestimmte Version spielst du so ein:
 
 ```bash
-scripts/deploy.sh sha-1a2b3c4
+scripts/deploy.sh 0.3.1
 ```
 
 Ein späteres `scripts/deploy.sh` ohne Angabe geht wieder auf `latest`. Ändern sich `docker-compose.yml` oder die

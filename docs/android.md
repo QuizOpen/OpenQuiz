@@ -51,6 +51,10 @@ Play-Variante mit FCM: `google-services.json` (Paketname `de.openquiz.app.play`)
 
 Auf dem Server dazu `FCM_SERVICE_ACCOUNT` setzen (siehe `.env.example`).
 
+## Version
+
+`versionName` und `versionCode` kommen aus dem Git-Tag (`APP_VERSION`, siehe [release.md](release.md)); `scripts/android-build.sh` setzt sie selbst.
+
 ## Signieren
 
 Den Schlüssel erzeugst du selbst und hältst ihn geheim; er gehört nie ins Repository:

@@ -1,5 +1,12 @@
 apply plugin: 'com.android.application'
 
+// Version aus APP_VERSION (Gradle-Property oder Umgebung, siehe scripts/version.ts und docs/release.md).
+// versionCode = major * 10000 + minor * 100 + patch, also 1.2.3 → 10203. Ohne Angabe: 0.0.0 (Code 1).
+def appVersion = findProperty('APP_VERSION') ?: System.getenv('APP_VERSION') ?: '0.0.0'
+def appVersionParts = (appVersion =~ /^(\d+)\.(\d+)\.(\d+)/)
+def appVersionCode = appVersionParts.find() ?
+    appVersionParts.group(1).toInteger() * 10000 + appVersionParts.group(2).toInteger() * 100 + appVersionParts.group(3).toInteger() : 0
+
 android {
     namespace "de.openquiz.app"
     compileSdk rootProject.ext.compileSdkVersion
@@ -7,8 +14,8 @@ android {
         applicationId "de.openquiz.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "0.1.0"
+        versionCode Math.max(1, appVersionCode)
+        versionName appVersion
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -36,7 +43,7 @@ android {
     }
 
     // Signierung nur, wenn die Angaben als Gradle-Properties oder Umgebungsvariablen gesetzt sind.
-    // Der Schlüssel selbst liegt nie im Repository (siehe docs/release.md).
+    // Der Schlüssel selbst liegt nie im Repository (siehe docs/android.md).
     def ksFile = findProperty('OQ_KEYSTORE') ?: System.getenv('OQ_KEYSTORE')
     if (ksFile) {
         signingConfigs {
