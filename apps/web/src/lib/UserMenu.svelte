@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { api } from '#lib/api.ts';
+  import { api, APP_MODE, DEFAULT_APP_SERVER, serverUrl, setServerUrl } from '#lib/api.ts';
   import { notifications } from '#lib/notifications.svelte.ts';
   import { session } from '#lib/session.svelte.ts';
   import { t } from '#lib/i18n.svelte.ts';
@@ -7,6 +7,8 @@
 
   let open = $state(false);
   let editing = $state(false);
+  let editingServer = $state(false);
+  let serverInput = $state('');
   let nickname = $state('');
   let error = $state('');
   let busy = $state(false);
@@ -16,12 +18,27 @@
     open = !open;
     if (open) void notifications.init(); // Erst hier: dann steht das Konto fest.
     editing = false;
+    editingServer = false;
     error = '';
   }
 
   function close() {
     open = false;
     editing = false;
+    editingServer = false;
+  }
+
+  function startEditServer() {
+    serverInput = serverUrl();
+    editingServer = true;
+    error = '';
+  }
+
+  /** Neuer Server: setServerUrl verwirft die Sitzung des alten, danach neu laden. */
+  function saveServer(e: SubmitEvent) {
+    e.preventDefault();
+    setServerUrl(serverInput);
+    location.reload();
   }
 
   function startEdit() {
@@ -84,6 +101,15 @@
               <button type="button" class="secondary" onclick={() => (editing = false)}>{t('common.cancel')}</button>
             </div>
           </form>
+        {:else if editingServer}
+          <form class="edit" onsubmit={saveServer}>
+            <label for="menu-server">{t('home.serverAddress')}</label>
+            <input id="menu-server" bind:value={serverInput} placeholder={DEFAULT_APP_SERVER} inputmode="url" autocapitalize="none" autocomplete="off" />
+            <div class="row">
+              <button type="submit">{t('common.save')}</button>
+              <button type="button" class="secondary" onclick={() => (editingServer = false)}>{t('common.cancel')}</button>
+            </div>
+          </form>
         {:else}
           {#if session.can('review_submission')}
             <a role="menuitem" class="item" href="/review" onclick={close}>Review</a>
@@ -108,6 +134,9 @@
           {:else}
             <span class="item muted email">{session.account.email}</span>
             <button role="menuitem" class="item" onclick={logout}>{t('menu.logout')}</button>
+          {/if}
+          {#if APP_MODE}
+            <button role="menuitem" class="item" onclick={startEditServer}>{t('menu.changeServer')}</button>
           {/if}
           <hr />
           <a role="menuitem" class="item danger" href="/delete-account" onclick={close}>{t('menu.deleteAccount')}</a>
