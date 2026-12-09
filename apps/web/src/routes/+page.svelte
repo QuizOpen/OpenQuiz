@@ -1,7 +1,7 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
   import { onMount } from 'svelte';
-  import { ApiError, api, APP_MODE, DEFAULT_APP_SERVER, serverUrl, setServerUrl, type GameSummary } from '#lib/api.ts';
+  import { ApiError, api, APP_MODE, DEFAULT_APP_SERVER, serverUrl, setServerUrl, type GameSummary, type PlayerStats } from '#lib/api.ts';
   import { session } from '#lib/session.svelte.ts';
   import NotifyButton from '#lib/NotifyButton.svelte';
   import NotifyPrompt from '#lib/NotifyPrompt.svelte';
@@ -9,8 +9,11 @@
   import RankCard from '#lib/RankCard.svelte';
   import Avatar from '#lib/Avatar.svelte';
   import { i18n, languageName, t } from '#lib/i18n.svelte.ts';
+  import { pct } from '#lib/stats.ts';
 
   let games = $state<GameSummary[]>([]);
+  /** Kurzstatistik für die Startseite; fehlt sie (Netz, Fehler), erscheint die Karte einfach nicht. */
+  let stats = $state<PlayerStats | null>(null);
   let loading = $state(true);
   let error = $state('');
   /** Fehler beim Nachladen der Liste; verschwindet mit dem nächsten erfolgreichen Abruf. */
@@ -70,6 +73,7 @@
       try {
         await session.ensure();
         await load();
+        void api('GET', '/me/stats').then((s) => (stats = s), () => {});
         // War eine Suche offen (z. B. Seite neu geladen)?
         const m = await api('GET', '/matchmaking');
         if (m.matched) await goto(`/game/${m.gameId}`);
@@ -139,9 +143,10 @@
   const myTurn = $derived(games.filter((g) => g.status === 'active' && g.myTurn));
   const waitingForOpponent = $derived(games.filter((g) => g.status === 'active' && !g.myTurn));
   const invites = $derived(games.filter((g) => g.status === 'waiting'));
-  const finished = $derived(games.filter((g) => g.status === 'finished' || g.status === 'forfeited'));
+  const finished = $derived(games.filter((g) => g.status === 'finished' || g.status === 'forfeited' || g.status === 'cancelled'));
 
   function resultLabel(g: GameSummary) {
+    if (g.status === 'cancelled') return t('home.cancelled');
     if (g.winner === 'draw') return t('home.draw');
     return g.winner === g.mySlot ? t('home.won') : t('home.lost');
   }
@@ -229,6 +234,17 @@
 
     <RankCard />
 
+    {#if stats}
+      <section class="card stack" aria-label={t('ps.compact')}>
+        <h2>{t('ps.compact')}</h2>
+        <div class="kpis">
+          <div class="kpi"><span class="kvalue">{stats.played}</span><span class="klabel">{t('ps.played')}</span></div>
+          <div class="kpi"><span class="kvalue">{pct(stats.played ? stats.won / stats.played : null)}</span><span class="klabel">{t('ps.winRate')}</span></div>
+          <div class="kpi"><span class="kvalue">{pct(stats.accuracy)}</span><span class="klabel">{t('ps.accuracyShort')}</span></div>
+        </div>
+        <a class="button secondary" href="/stats">{t('ps.more')}</a>
+      </section>
+    {/if}
 
     <div class="card stack">
       <div class="row profile-head">
@@ -251,7 +267,6 @@
         {t(`role.${session.role}` as const)} · Elo {session.account.elo} · {t('common.games', { n: session.account.gamesPlayed })}
         {#if session.account.streakDays > 0}· {t('home.streak', { n: session.account.streakDays })}{session.account.playedToday ? '' : t('home.streakKeep')}{/if}
       </p>
-      <a href="/stats">{t('ps.open')}</a>
       {#if session.account.isGuest}
         <a class="button" href="/login">{t('menu.login')}</a>
       {/if}
@@ -299,5 +314,9 @@
   @media (prefers-reduced-motion: reduce) {
     .search .me, .unknown { animation: none; }
   }
+  .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+  .kpi { display: grid; gap: 0.1rem; background: var(--bg); border-radius: 10px; padding: 0.6rem 0.75rem; }
+  .kvalue { font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .klabel { font-size: 0.8rem; color: var(--muted); }
   .score { font-weight: 800; font-variant-numeric: tabular-nums; }
 </style>

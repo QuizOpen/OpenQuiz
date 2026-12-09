@@ -1,7 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { createFriendGame, forfeitGame, joinFriendGame, type GameDeps } from '../src/games';
-import { getPlayerStats, OPPONENT_LIST_LIMIT, rankOpponents, type OpponentTally } from '../src/progression';
-import { createTestEnv, makeAccount, playFriendGame, seedQuestions, type TestEnv } from './helpers';
+import { declineRematch, startRematch, createFriendGame, forfeitGame, joinFriendGame, type GameDeps } from '../src/games';
+import { GAME_CONFIG } from '@openquiz/core';
+import {
+  extremeChoices, getPlayerStats, OPPONENT_LIST_LIMIT, rankCategories, rankOpponents, type CategoryAccuracy, type CategoryChoice, type OpponentTally,
+} from '../src/progression';
+import { createTestEnv, makeAccount, playFriendGame, playOut, seedQuestions, type TestEnv } from './helpers';
 
 let env: TestEnv;
 let deps: GameDeps;
@@ -22,7 +25,10 @@ describe('Statistik eines Spielers', () => {
     await createFriendGame(deps, a); // offene Einladung zählt nicht
     const { inviteCode } = await createFriendGame(deps, a);
     await joinFriendGame(deps, inviteCode, b); // laufende Partie zählt nicht
-    expect(await getPlayerStats(deps.db, a)).toEqual({ played: 0, won: 0, lost: 0, drawn: 0, mostWonAgainst: [], mostLostAgainst: [] });
+    expect(await getPlayerStats(deps.db, a)).toEqual({
+      played: 0, won: 0, lost: 0, drawn: 0, answers: 0, correct: 0, accuracy: null, categories: [],
+      mostChosen: null, leastChosen: null, mostWonAgainst: [], mostLostAgainst: [],
+    });
   });
 
   it('zählt Siege, Niederlagen und Unentschieden aus beiden Plätzen der Partie', async () => {
@@ -82,6 +88,82 @@ describe('Statistik eines Spielers', () => {
 
     const s = await getPlayerStats(deps.db, a);
     expect(s).toMatchObject({ played: 3, won: 2, lost: 1, mostWonAgainst: [], mostLostAgainst: [] });
+  });
+});
+
+describe('Trefferquote und Kategorien', () => {
+  const perPlayer = GAME_CONFIG.rounds * GAME_CONFIG.questionsPerRound;
+
+  it('zählt jede gegebene Antwort und gruppiert sie nach Kategorie, beste Quote zuerst', async () => {
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db);
+    await playFriendGame(deps, a, b, [true, false]);
+    const sa = await getPlayerStats(deps.db, a);
+    expect(sa).toMatchObject({ answers: perPlayer, correct: perPlayer, accuracy: 1 });
+    expect(sa.categories.reduce((n, c) => n + c.answers, 0)).toBe(perPlayer);
+    const sb = await getPlayerStats(deps.db, b);
+    expect(sb).toMatchObject({ answers: perPlayer, correct: 0, accuracy: 0 });
+    expect(sb.categories.every((c) => c.rate === 0 && c.name.length > 0)).toBe(true);
+  });
+
+  it('nennt die gewählten Kategorien nur für den, der gewählt hat', async () => {
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db);
+    await playFriendGame(deps, a, b, [true, false]); // a wählt die Runden 0, 2, …, b die Runden 1, 3, …
+    const sa = await getPlayerStats(deps.db, a);
+    expect(sa.mostChosen).toMatchObject({ picks: expect.any(Number), offered: expect.any(Number) });
+    expect(sa.mostChosen!.picks).toBeGreaterThanOrEqual(1);
+    expect(sa.mostChosen!.picks).toBeLessThanOrEqual(Math.ceil(GAME_CONFIG.rounds / 2));
+  });
+
+  it('lässt eine abgelehnte Revanche aus Partien, Trefferquote und Kategorien heraus', async () => {
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db);
+    const old = await playFriendGame(deps, a, b, [true, false]);
+    const before = await getPlayerStats(deps.db, a);
+    const { gameId } = await startRematch(deps, old, a);
+    await playOut(deps, gameId, [a, b], [true, true], 4); // a wählt und beantwortet seine Fragen
+    const during = await getPlayerStats(deps.db, a);
+    expect(during.answers).toBeGreaterThan(before.answers); // läuft noch: Antworten zählen
+    await declineRematch(deps, gameId, b);
+    expect(await getPlayerStats(deps.db, a)).toEqual(before);
+    expect(await getPlayerStats(deps.db, b)).toMatchObject({ played: 1, answers: perPlayer, correct: 0 });
+  });
+});
+
+describe('Reihenfolge der Kategorien', () => {
+  const cat = (categoryId: string, correct: number, answers: number, name = categoryId): CategoryAccuracy => ({
+    categoryId, name, answers, correct, rate: correct / answers,
+  });
+
+  it('sortiert nach Trefferquote, dann mehr Antworten, Name und ID', () => {
+    const ranked = rankCategories([cat('c', 1, 2), cat('b', 3, 6), cat('a', 1, 1), cat('d', 0, 4), cat('e', 3, 6, 'AAA')]);
+    expect(ranked.map((c) => c.categoryId)).toEqual(['a', 'e', 'b', 'c', 'd']);
+  });
+});
+
+describe('Häufigste und seltenste Kategorie', () => {
+  const choice = (categoryId: string, picks: number, offered: number): CategoryChoice => ({ categoryId, name: categoryId, picks, offered });
+
+  it('hat ohne Wahl weder noch', () => {
+    expect(extremeChoices([])).toEqual({ mostChosen: null, leastChosen: null });
+    expect(extremeChoices([choice('a', 0, 3)])).toEqual({ mostChosen: null, leastChosen: null });
+  });
+
+  it('nennt als seltenste auch eine angebotene, nie gewählte Kategorie', () => {
+    const r = extremeChoices([choice('a', 5, 8), choice('b', 2, 8), choice('c', 0, 4)]);
+    expect(r.mostChosen?.categoryId).toBe('a');
+    expect(r.leastChosen?.categoryId).toBe('c');
+  });
+
+  it('entscheidet Gleichstände nach Angebot und dann nach Name', () => {
+    const r = extremeChoices([choice('a', 3, 9), choice('b', 3, 4), choice('c', 1, 2), choice('d', 1, 6)]);
+    expect(r.mostChosen?.categoryId).toBe('b'); // gleich oft gewählt, aber seltener angeboten
+    expect(r.leastChosen?.categoryId).toBe('d'); // gleich selten gewählt, aber öfter angeboten
+  });
+
+  it('hat bei nur einer Kategorie keine seltenste', () => {
+    expect(extremeChoices([choice('a', 2, 2)])).toMatchObject({ mostChosen: { categoryId: 'a' }, leastChosen: null });
   });
 });
 

@@ -16,7 +16,36 @@ export interface OpponentTally extends Tally {
   isGuest: boolean;
 }
 
+/** Wie gut ein Spieler in einer Kategorie antwortet. */
+export interface CategoryAccuracy {
+  categoryId: string;
+  name: string;
+  answers: number;
+  correct: number;
+  /** Trefferquote von 0 bis 1. */
+  rate: number;
+}
+
+/** Wie oft ein Spieler eine Kategorie gewählt hat und wie oft sie ihm zur Wahl stand. */
+export interface CategoryChoice {
+  categoryId: string;
+  name: string;
+  picks: number;
+  offered: number;
+}
+
 export interface PlayerStats extends Tally {
+  /** Alle gegebenen Antworten; ein Zeitablauf zählt als falsch. Abgebrochene Partien zählen nicht. */
+  answers: number;
+  correct: number;
+  /** Trefferquote über alle Antworten (0 bis 1); `null` ohne Antwort. */
+  accuracy: number | null;
+  /** Alle Kategorien mit Antworten, von der höchsten Trefferquote zur niedrigsten. */
+  categories: CategoryAccuracy[];
+  /** Die Kategorie, die der Spieler am häufigsten wählt; `null`, wenn er noch nie gewählt hat. */
+  mostChosen: CategoryChoice | null;
+  /** Die Kategorie, die er am seltensten wählt, auch wenn er sie nie gewählt hat; `null`, wenn es keine zweite gibt. */
+  leastChosen: CategoryChoice | null;
   /** Gegner, gegen die der Spieler am häufigsten gewonnen hat (mindestens ein Sieg). */
   mostWonAgainst: OpponentTally[];
   /** Gegner, gegen die der Spieler am häufigsten verloren hat (mindestens eine Niederlage). */
@@ -78,7 +107,77 @@ export async function getPlayerStats(db: Db, accountId: string): Promise<PlayerS
       });
     }
   }
-  return { ...total, ...rankOpponents(opponents) };
+  return { ...total, ...(await getCategoryStats(db, accountId)), ...rankOpponents(opponents) };
+}
+
+/**
+ * Trefferquote und Kategoriewahl eines Spielers. Beides zählt auch Antworten und Wahlen in laufenden Partien,
+ * aber nie die einer abgebrochenen (abgelehnte Revanche).
+ */
+async function getCategoryStats(
+  db: Db,
+  accountId: string,
+): Promise<Pick<PlayerStats, 'answers' | 'correct' | 'accuracy' | 'categories' | 'mostChosen' | 'leastChosen'>> {
+  const answered = await db.query<{ category_id: string; name: string; answers: number; correct: number }>(
+    `SELECT a.category_id, COALESCE(c.name, a.category_id) AS name,
+            count(*)::int AS answers, count(*) FILTER (WHERE a.correct)::int AS correct
+       FROM answer_log a
+       JOIN games g ON g.id = a.game_id
+       LEFT JOIN categories c ON c.id = a.category_id
+      WHERE a.account_id = $1 AND g.status <> 'cancelled'
+      GROUP BY a.category_id, c.name`,
+    [accountId],
+  );
+  // Gewählt hat in Runde i der Spieler, der laut Spielzustand dort `chooser` ist.
+  const picked = await db.query<{ category_id: string; name: string; picks: number; offered: number }>(
+    `WITH mine AS (
+       SELECT p.chosen, p.offered
+         FROM category_picks p
+         JOIN games g ON g.id = p.game_id
+        WHERE g.status <> 'cancelled' AND (g.player0_id = $1 OR g.player1_id = $1)
+          AND g.state->'rounds'->(p.round_index::int)->>'chooser' = CASE WHEN g.player0_id = $1 THEN '0' ELSE '1' END),
+     offers AS (SELECT o AS category_id, count(*)::int AS offered FROM mine, unnest(mine.offered) AS o GROUP BY o),
+     picks AS (SELECT chosen AS category_id, count(*)::int AS picks FROM mine GROUP BY chosen)
+     SELECT o.category_id, COALESCE(c.name, o.category_id) AS name, COALESCE(p.picks, 0) AS picks, o.offered
+       FROM offers o
+       LEFT JOIN picks p ON p.category_id = o.category_id
+       LEFT JOIN categories c ON c.id = o.category_id`,
+    [accountId],
+  );
+  const categories = rankCategories(
+    answered.rows.map((r) => ({ categoryId: r.category_id, name: r.name, answers: r.answers, correct: r.correct, rate: r.correct / r.answers })),
+  );
+  const answers = categories.reduce((n, c) => n + c.answers, 0);
+  const correct = categories.reduce((n, c) => n + c.correct, 0);
+  return {
+    answers,
+    correct,
+    accuracy: answers ? correct / answers : null,
+    categories,
+    ...extremeChoices(picked.rows.map((r) => ({ categoryId: r.category_id, name: r.name, picks: r.picks, offered: r.offered }))),
+  };
+}
+
+const compareText = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+
+/** Von der höchsten Trefferquote zur niedrigsten; bei Gleichstand zuerst die Kategorie mit mehr Antworten, dann nach Name und ID. */
+export function rankCategories(categories: CategoryAccuracy[]): CategoryAccuracy[] {
+  return [...categories].sort(
+    (a, b) => b.rate - a.rate || b.answers - a.answers || compareText(a.name, b.name) || compareText(a.categoryId, b.categoryId),
+  );
+}
+
+/**
+ * Die am häufigsten und die am seltensten gewählte Kategorie. Bei Gleichstand gilt als häufiger, was seltener
+ * zur Wahl stand (öfter gewählt, wenn möglich), und als seltener, was öfter zur Wahl stand und trotzdem liegen blieb.
+ * Ohne eine einzige Wahl gibt es beides nicht; mit nur einer Kategorie keine „seltenste“.
+ */
+export function extremeChoices(choices: CategoryChoice[]): Pick<PlayerStats, 'mostChosen' | 'leastChosen'> {
+  if (!choices.some((c) => c.picks > 0)) return { mostChosen: null, leastChosen: null };
+  const tie = (a: CategoryChoice, b: CategoryChoice) => compareText(a.name, b.name) || compareText(a.categoryId, b.categoryId);
+  const most = [...choices].sort((a, b) => b.picks - a.picks || a.offered - b.offered || tie(a, b))[0]!;
+  const least = [...choices].filter((c) => c.categoryId !== most.categoryId).sort((a, b) => a.picks - b.picks || b.offered - a.offered || tie(a, b))[0];
+  return { mostChosen: most, leastChosen: least ?? null };
 }
 
 /**

@@ -332,7 +332,14 @@ describe('Freundespartie über die API', () => {
     expect(rematch.status).toBe(201);
     expect(rematch.body.gameId).not.toBe(gameId);
     const next = await call('GET', `/api/games/${rematch.body.gameId}`, { token: alice.token });
-    expect(next.body).toMatchObject({ status: 'active', mode: 'friend', opponent: { nickname: 'Bob' } });
+    expect(next.body).toMatchObject({ status: 'active', mode: 'friend', opponent: { nickname: 'Bob' }, rematch: true, canDeclineRematch: true });
+
+    // Alice ist eingeladen und lehnt ab; Bob (der Einladende) kann das nicht.
+    expect((await call('POST', `/api/games/${rematch.body.gameId}/rematch/decline`, { token: bob.token })).status).toBe(403);
+    const declined = await call('POST', `/api/games/${rematch.body.gameId}/rematch/decline`, { token: alice.token });
+    expect(declined.status).toBe(200);
+    expect(declined.body.status).toBe('cancelled');
+    expect((await call('POST', `/api/games/${rematch.body.gameId}/rematch/decline`, { token: alice.token })).status).toBe(409);
   });
 
   it('speichert Gegner als Freunde und fordert sie direkt heraus', async () => {

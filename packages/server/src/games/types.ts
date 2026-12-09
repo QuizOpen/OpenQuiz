@@ -70,9 +70,13 @@ export interface OpponentInfo {
 
 export interface GameDetail {
   id: string;
-  status: 'waiting' | 'active' | 'finished' | 'forfeited';
+  status: 'waiting' | 'active' | 'finished' | 'forfeited' | 'cancelled';
   mode: 'friend' | 'random';
   inviteCode: string | null;
+  /** Die Partie ist eine Revanche. */
+  rematch: boolean;
+  /** Der Spieler ist zur Revanche eingeladen, hat noch nicht gespielt und kann sie ablehnen. */
+  canDeclineRematch: boolean;
   /** `null`, wenn der Gegner (noch) fehlt oder sein Konto gelöscht wurde. */
   opponent: OpponentInfo | null;
   /** Der Gegner steht in der Freundesliste des Spielers. */

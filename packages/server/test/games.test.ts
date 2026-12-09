@@ -10,6 +10,7 @@ import {
   removeFriend,
   chooseCategory,
   createFriendGame,
+  declineRematch,
   forfeitGame,
   startQuestion,
   getGame,
@@ -24,7 +25,7 @@ import {
   type GameDeps,
   type NotificationKind,
 } from '../src/games';
-import { createTestEnv, makeAccount, playFriendGame, seedQuestions, shownIndex, type TestEnv } from './helpers';
+import { createTestEnv, makeAccount, playFriendGame, playOut, seedQuestions, shownIndex, type TestEnv } from './helpers';
 
 const MINUTE = 60_000;
 const HOUR = 3_600_000;
@@ -218,6 +219,73 @@ describe('Revanche', () => {
     const old = await playFriendGame(deps, a, b, [true, false]);
     await deps.db.query('UPDATE accounts SET deleted_at = $2 WHERE id = $1', [b, env.clock.now]);
     await expectGameError(startRematch(deps, old, a), 'not_found');
+  });
+});
+
+describe('Revanche ablehnen', () => {
+  async function openRematch() {
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db);
+    const old = await playFriendGame(deps, a, b, [true, false]);
+    const { gameId } = await startRematch(deps, old, a); // a lädt ein, b ist eingeladen
+    return { a, b, gameId };
+  }
+
+  it('bricht die Partie ab; sie fällt aus der Liste der laufenden Partien und aus dem Limit', async () => {
+    const { a, b, gameId } = await openRematch();
+    expect(await getGame(deps, gameId, b)).toMatchObject({ rematch: true, canDeclineRematch: true });
+    expect(await getGame(deps, gameId, a)).toMatchObject({ rematch: true, canDeclineRematch: false });
+    expect(await declineRematch(deps, gameId, b)).toMatchObject({ status: 'cancelled', canDeclineRematch: false });
+    const mine = (await listGames(deps, a)).find((g) => g.id === gameId);
+    expect(mine).toMatchObject({ status: 'cancelled', myTurn: false, scores: null, winner: null });
+    const { rows } = await deps.db.query<{ n: number }>(
+      `SELECT count(*)::int AS n FROM games WHERE status IN ('waiting', 'active') AND (player0_id = $1 OR player1_id = $1)`,
+      [a],
+    );
+    expect(rows[0]!.n).toBe(0);
+    // Nichts wurde abgerechnet.
+    const { rows: acc } = await deps.db.query<{ games_played: number }>('SELECT games_played FROM accounts WHERE id = $1', [a]);
+    expect(acc[0]!.games_played).toBe(1);
+  });
+
+  it('lässt dem Einladenden das Spielen bis zur Ablehnung', async () => {
+    const { a, b, gameId } = await openRematch();
+    await playOut(deps, gameId, [a, b], [true, true], 4);
+    expect((await getGame(deps, gameId, a)).view?.rounds[0]?.myAnswers).toHaveLength(3);
+    await declineRematch(deps, gameId, b);
+    await expectGameError(chooseCategory(deps, gameId, b, 'x'), 'invalid_state');
+    await expectGameError(forfeitGame(deps, gameId, a), 'invalid_state');
+  });
+
+  it('geht danach nicht mehr, wenn der Eingeladene schon gespielt hat', async () => {
+    const { a, b, gameId } = await openRematch();
+    await playOut(deps, gameId, [a, b], [true, true], 5); // a fertig, b beantwortet eine Frage
+    expect((await getGame(deps, gameId, b)).canDeclineRematch).toBe(false);
+    await expectGameError(declineRematch(deps, gameId, b), 'invalid_state');
+  });
+
+  it('gilt nur für den Eingeladenen einer Revanche', async () => {
+    const { a, gameId } = await openRematch();
+    await expectGameError(declineRematch(deps, gameId, a), 'forbidden');
+    const stranger = await makeAccount(deps.db);
+    await expectGameError(declineRematch(deps, gameId, stranger), 'forbidden');
+    const { gameId: plain, b } = await startedGame();
+    await expectGameError(declineRematch(deps, plain, b), 'invalid_state');
+    await expectGameError(declineRematch(deps, 'ffffffff-ffff-4fff-8fff-ffffffffffff', b), 'not_found');
+  });
+
+  it('lässt sich nicht wiederholen, erlaubt aber eine neue Revanche', async () => {
+    const { a, b, gameId } = await openRematch();
+    await declineRematch(deps, gameId, b);
+    await expectGameError(declineRematch(deps, gameId, b), 'invalid_state');
+    const again = await startRematch(deps, gameId, a);
+    expect(again.gameId).not.toBe(gameId);
+  });
+
+  it('gilt nicht für Partien, die nicht als Revanche angelegt wurden', async () => {
+    const { gameId, a, b } = await startedGame();
+    expect(await getGame(deps, gameId, a)).toMatchObject({ rematch: false, canDeclineRematch: false });
+    expect(await getGame(deps, gameId, b)).toMatchObject({ rematch: false, canDeclineRematch: false });
   });
 });
 

@@ -32,13 +32,17 @@ _Avoid_: Einladungscode (das ist nur der Teil im Link)
 Ein **Spieler**, den ein anderer nach einer gemeinsamen **Partie** in seine Freundesliste aufgenommen hat, um ihn direkt zu einer **Freundespartie** herauszufordern; wer herausfordert, ist zuerst am **Zug**. Die Liste gehört dem, der sie anlegt; Blockieren beendet die Freundschaft in beide Richtungen.
 _Avoid_: Kontakt, Follower
 
+**Revanche**:
+Eine **Freundespartie**, die ein **Spieler** nach einer beendeten **Partie** gegen denselben Gegner startet; er ist zuerst am **Zug**. Der Eingeladene kann sie ablehnen, solange er selbst keine Frage beantwortet hat (damit hat er sie angenommen). Eine abgelehnte Revanche ist _abgebrochen_: Sie hat keinen Ausgang, zählt in keiner Statistik und nicht zum Partie-Limit; was der Einladende schon beantwortet hat, bleibt nur in der Auswertung der Fragen.
+_Avoid_: Rückspiel, Rematch (im Text für Nutzer)
+
 **Zufallspartie**:
 Eine **Partie** gegen einen über die Gegnersuche gefundenen **Spieler** gleicher Sprache und ähnlichen **Elos**.
 _Avoid_: Matchmaking-Spiel, öffentliches Spiel
 
 **Aufgabe**:
 Das vorzeitige Ende einer **Partie**, weil ein **Spieler** aufgibt oder zu lange keinen **Zug** macht.
-_Avoid_: Abbruch, Forfeit
+_Avoid_: Abbruch (so heißt nur die abgelehnte **Revanche**), Forfeit
 
 ## Konten und Fortschritt
 
@@ -107,7 +111,7 @@ _Avoid_: Sperrfrist, Karenz
 ## Auswertung
 
 **Trefferquote**:
-Der Anteil richtiger an allen gegebenen Antworten, für eine **Fassung**, eine Frage, eine **Kategorie** oder einen **Spieler**; ein Zeitablauf zählt als falsche Antwort.
+Der Anteil richtiger an allen gegebenen Antworten, für eine **Fassung**, eine Frage, eine **Kategorie** oder einen **Spieler**; ein Zeitablauf zählt als falsche Antwort. Antworten in abgebrochenen **Revanchen** zählen für den **Spieler** nicht.
 Wie schwer eine Frage ist, zeigt allein ihre Trefferquote; eine angegebene Schwierigkeit gibt es nicht.
 _Avoid_: Erfolgsquote, Lösungsquote, Korrektquote, Schwierigkeitsgrad
 
