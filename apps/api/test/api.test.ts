@@ -549,6 +549,28 @@ describe('Rollen über die API', () => {
     expect((await call('GET', '/api/me', { token: reviewer.token })).body.role).toBe('admin');
   });
 
+  it('filtert Fragen und Konten und löscht Konten', async () => {
+    const admin = await userWithRole('admin');
+    const player = await userWithRole('player');
+    const as = { token: admin.token };
+
+    expect((await call('GET', '/api/admin/questions?language=en', as)).body.total).toBe(0);
+    expect((await call('GET', '/api/admin/questions?sort=plays_desc&limit=1', as)).body.questions[0].plays).toBe(0);
+    expect((await call('GET', '/api/admin/questions?sort=kaputt', as)).status).toBe(400);
+
+    const found = await call('GET', '/api/admin/accounts?status=registered&role=player&minGames=1&maxGames=5', as);
+    expect(found.body.accounts.map((a: { id: string }) => a.id)).toEqual([player.id]);
+    expect(found.body.total).toBe(1);
+    expect((await call('GET', '/api/admin/accounts?role=kaputt', as)).status).toBe(400);
+    expect((await call('GET', '/api/admin/accounts?minGames=-1', as)).status).toBe(400);
+
+    expect((await call('DELETE', `/api/admin/accounts/${admin.id}`, { token: player.token })).status).toBe(403);
+    expect((await call('DELETE', `/api/admin/accounts/${admin.id}`, as)).status).toBe(409);
+    expect((await call('DELETE', `/api/admin/accounts/${player.id}`, as)).status).toBe(200);
+    expect((await call('GET', '/api/me', { token: player.token })).status).toBe(401);
+    expect((await call('DELETE', `/api/admin/accounts/${player.id}`, as)).status).toBe(404);
+  });
+
   it('gibt die Frage-ID im Spiel heraus, damit Spieler sie melden können', async () => {
     const alice = await newGuest();
     const bob = await newGuest();

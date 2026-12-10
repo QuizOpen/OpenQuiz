@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import {
   QuestionError,
   adminEditQuestion,
+  adminListAccounts,
   adminListQuestions,
   adminSetQuestionStatus,
   decideContribution,
@@ -16,7 +17,7 @@ import {
   type QuestionDeps,
 } from '../src/questions';
 import { createFriendGame, joinFriendGame, chooseCategory, type GameDeps } from '../src/games';
-import { createTestEnv, makeAccount, makeUser, seedQuestions, type TestEnv } from './helpers';
+import { T0, createTestEnv, makeAccount, makeUser, playFriendGame, seedQuestions, type TestEnv } from './helpers';
 
 const DAY = 86_400_000;
 let env: TestEnv;
@@ -440,6 +441,90 @@ describe('Administration', () => {
     expect((await adminListQuestions(deps, admin, { status: 'removed' })).total).toBe(0);
     // Sonderzeichen in der Suche werden nicht als Muster gedeutet.
     expect((await adminListQuestions(deps, admin, { search: '%' })).total).toBe(0);
+  });
+
+  it('filtert nach Sprache und sortiert nach gespielten Runden', async () => {
+    // Eine Partie braucht alle Kategorien.
+    await seedQuestions(deps.db);
+    await seedQuestions(deps.db, 2, ['sport'], 'en');
+    const admin = await makeUser(deps.db, 'admin');
+    const total = (await adminListQuestions(deps, admin)).total;
+    expect((await adminListQuestions(deps, admin, { language: 'en' })).total).toBe(2);
+    expect((await adminListQuestions(deps, admin, { language: 'de' })).total).toBe(total - 2);
+
+    // Eine Partie: jede gespielte Frage wird von beiden beantwortet und zählt trotzdem nur als eine Runde.
+    const a = await makeUser(deps.db);
+    const b = await makeUser(deps.db);
+    await playFriendGame(env.services.games, a, b, [true, false]);
+    const answered = (await deps.db.query('SELECT count(DISTINCT question_id)::int AS n FROM answer_log')).rows[0]!.n as number;
+    expect(answered).toBeGreaterThan(0);
+
+    const most = await adminListQuestions(deps, admin, { sort: 'plays_desc', limit: 200 });
+    expect(most.questions.map((q) => q.plays)).toEqual([...Array(answered).fill(1), ...Array(total - answered).fill(0)]);
+    const least = await adminListQuestions(deps, admin, { sort: 'plays_asc', limit: 200 });
+    expect(least.questions.map((q) => q.plays)).toEqual([...Array(total - answered).fill(0), ...Array(answered).fill(1)]);
+  });
+
+  it('sortiert nach Meldungen und Alter', async () => {
+    const admin = await makeUser(deps.db, 'admin');
+    const reported = await oneApprovedQuestion();
+    const reporter = await makeUser(deps.db);
+    await markSeen(reporter, reported);
+    await reportQuestion(deps, reporter, reported, 'unclear');
+    expect((await adminListQuestions(deps, admin, { sort: 'reports' })).questions[0]!.id).toBe(reported);
+
+    await deps.db.query('UPDATE questions SET created_at = $2 WHERE id = $1', [reported, new Date(T0.getTime() - 365 * DAY)]);
+    expect((await adminListQuestions(deps, admin, { sort: 'oldest' })).questions[0]!.id).toBe(reported);
+    expect((await adminListQuestions(deps, admin, { sort: 'newest', limit: 200 })).questions.at(-1)!.id).toBe(reported);
+  });
+
+  it('filtert Konten nach Status, Rolle und Zahl der Partien', async () => {
+    const admin = await makeUser(deps.db, 'admin');
+    const reviewer = await makeUser(deps.db, 'reviewer');
+    const author = await makeUser(deps.db, 'author');
+    const player = await makeUser(deps.db, 'player', 'Neuling');
+    const guest = await makeAccount(deps.db, { guest: true });
+    const ids = async (filter: Parameters<typeof adminListAccounts>[2]) =>
+      (await adminListAccounts(deps, admin, filter)).accounts.map((a) => a.id).sort();
+
+    expect(await ids({})).toEqual([admin, reviewer, author, player, guest].sort());
+    expect(await ids({ status: 'guest' })).toEqual([guest]);
+    expect(await ids({ status: 'registered' })).toEqual([admin, reviewer, author, player].sort());
+    expect(await ids({ role: 'admin' })).toEqual([admin]);
+    expect(await ids({ role: 'reviewer' })).toEqual([reviewer]);
+    expect(await ids({ role: 'author' })).toEqual([author]);
+    expect(await ids({ role: 'player' })).toEqual([player, guest].sort());
+    expect(await ids({ minGames: 3 })).toEqual([admin, reviewer, author].sort());
+    expect(await ids({ maxGames: 2 })).toEqual([player, guest].sort());
+    expect(await ids({ minGames: 2, maxGames: 2 })).toEqual([player]);
+    expect(await ids({ search: 'neul', status: 'registered' })).toEqual([player]);
+    expect(await ids({ search: '%' })).toEqual([]);
+
+    const page = await adminListAccounts(deps, admin, { limit: 2, offset: 4 });
+    expect(page.total).toBe(5);
+    expect(page.accounts).toHaveLength(1);
+    await expectQErr(adminListAccounts(deps, reviewer), 'forbidden');
+  });
+
+  it('ordnet Konten beim Filtern genau so einer Rolle zu wie computeRole, auch an den Schwellen', async () => {
+    const admin = await makeUser(deps.db, 'admin');
+    // Standardschwellen: Autor ab 15 Partien und 7 Tagen, Reviewer ab 20 Annahmen mit 80 %.
+    for (const games of [14, 15])
+      for (const days of [6.9, 7])
+        for (const accepted of [0, 19, 20])
+          for (const rejected of [0, 5, 6]) {
+            const id = await makeAccount(deps.db);
+            await deps.db.query(
+              'UPDATE accounts SET games_played = $2, created_at = $3, accepted_contributions = $4, rejected_contributions = $5 WHERE id = $1',
+              [id, games, new Date(env.clock.now.getTime() - days * DAY), accepted, rejected],
+            );
+          }
+
+    const { accounts } = await adminListAccounts(deps, admin, { limit: 200 });
+    for (const a of accounts) {
+      expect(a.role, a.nickname).toBe((await getRoleInfo(deps, a.id)).role);
+    }
+    expect(new Set(accounts.map((a) => a.role))).toEqual(new Set(['player', 'author', 'reviewer', 'admin']));
   });
 
   it('entfernt Fragen (mit Verlauf) und stellt sie wieder her', async () => {

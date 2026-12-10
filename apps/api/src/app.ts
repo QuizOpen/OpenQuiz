@@ -51,9 +51,11 @@ import {
   listNotifications,
   waitForNotifications,
   getPlayerStats,
+  ADMIN_QUESTION_SORTS,
+  adminDeleteAccount,
   adminEditQuestion,
+  adminListAccounts,
   adminListQuestions,
-  adminSearchAccounts,
   adminQuestionStats,
   adminStatsOverview,
   adminSetQuestionStatus,
@@ -515,9 +517,12 @@ export function createApp(ctx: ApiContext) {
     .get('/api/admin/questions', async (c) => {
       const q = c.req.query();
       const status = q.status ? z.enum(QUESTION_STATUSES).parse(q.status) : undefined;
+      const sort = q.sort ? z.enum(ADMIN_QUESTION_SORTS).parse(q.sort) : undefined;
       return c.json(
         await adminListQuestions(services.questions, requireAccount(c).id, {
           status,
+          sort,
+          language: q.language || undefined,
           categoryId: q.categoryId || undefined,
           search: q.search || undefined,
           limit: q.limit ? Number(q.limit) : undefined,
@@ -538,9 +543,26 @@ export function createApp(ctx: ApiContext) {
       return c.json({ ok: true });
     })
 
-    .get('/api/admin/accounts', async (c) =>
-      c.json({ accounts: await adminSearchAccounts(services.questions, requireAccount(c).id, c.req.query('search') ?? '') }),
-    )
+    .get('/api/admin/accounts', async (c) => {
+      const games = z.coerce.number().int().min(0).max(1_000_000).optional();
+      const q = z
+        .object({
+          search: z.string().max(200).optional(),
+          status: z.enum(['guest', 'registered']).optional(),
+          role: z.enum(['player', 'author', 'reviewer', 'admin']).optional(),
+          minGames: games,
+          maxGames: games,
+          limit: z.coerce.number().int().optional(),
+          offset: z.coerce.number().int().optional(),
+        })
+        .parse(c.req.query());
+      return c.json(await adminListAccounts(services.questions, requireAccount(c).id, q));
+    })
+
+    .delete('/api/admin/accounts/:id', async (c) => {
+      await adminDeleteAccount(services, requireAccount(c).id, uuid(c, 'id'));
+      return c.json({ ok: true });
+    })
 
     .post('/api/admin/accounts/:id/admin', async (c) => {
       const { isAdmin } = await json(c, z.object({ isAdmin: z.boolean() }));

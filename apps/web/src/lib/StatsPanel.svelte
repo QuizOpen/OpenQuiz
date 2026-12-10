@@ -4,7 +4,7 @@
   import { categoryName, languageName, LANGS, t } from './i18n.svelte';
   import CategoryIcon from './CategoryIcon.svelte';
   import StatsLine from './StatsLine.svelte';
-  import { pct } from './stats';
+  import { nextSort, pct, sortPlayers, type PlayerSort, type PlayerSortKey } from './stats';
 
   type Overview = ApiOutput<'GET', '/admin/stats/overview'>;
   type Row = ApiOutput<'GET', '/admin/stats/questions'>['questions'][number];
@@ -27,6 +27,15 @@
   let includeFew = $state(false);
   let offset = $state(0);
   let error = $state('');
+  let playerSort = $state<PlayerSort>({ key: 'answers', descending: true });
+  const players = $derived(sortPlayers(overview?.topPlayers ?? [], playerSort));
+  const PLAYER_COLUMNS: { key: PlayerSortKey; label: () => string }[] = [
+    { key: 'nickname', label: () => t('stats.col.player') },
+    { key: 'rate', label: () => t('stats.col.rate') },
+    { key: 'answers', label: () => t('stats.col.answers') },
+    { key: 'games', label: () => t('stats.col.games') },
+    { key: 'elo', label: () => 'Elo' },
+  ];
 
   /** Lage der mittleren Trefferquote zum Zielbereich. */
   const verdict = $derived.by(() => {
@@ -138,9 +147,20 @@
       <h2>{t('stats.players')}</h2>
       <div class="scroll">
         <table>
-          <thead><tr><th>{t('stats.col.player')}</th><th>{t('stats.col.rate')}</th><th>{t('stats.col.answers')}</th><th>{t('stats.col.games')}</th><th>Elo</th></tr></thead>
+          <thead>
+            <tr>
+              {#each PLAYER_COLUMNS as col (col.key)}
+                {@const active = playerSort.key === col.key}
+                <th aria-sort={active ? (playerSort.descending ? 'descending' : 'ascending') : undefined}>
+                  <button type="button" class="sort" class:active onclick={() => (playerSort = nextSort(playerSort, col.key))}>
+                    {col.label()}<span class="arrow" aria-hidden="true">{active ? (playerSort.descending ? '▼' : '▲') : ''}</span>
+                  </button>
+                </th>
+              {/each}
+            </tr>
+          </thead>
           <tbody>
-            {#each overview.topPlayers as p (p.id)}
+            {#each players as p (p.id)}
               <tr>
                 <td>{p.nickname}{#if p.isGuest} <span class="badge">{t('common.guest')}</span>{/if}</td>
                 <td>{pct(p.rate)}</td>
@@ -202,6 +222,9 @@
   table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
   th, td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--border); white-space: nowrap; }
   th { color: var(--muted); font-weight: 600; }
+  .sort { background: none; border: 0; border-radius: 4px; padding: 0; color: inherit; font: inherit; font-weight: 600; }
+  .sort.active { color: var(--text); }
+  .arrow { display: inline-block; width: 1em; font-size: 0.7em; }
   td:not(:first-child), th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
   .small { font-size: 0.85rem; }
   .check { display: flex; align-items: center; gap: 0.5rem; font-weight: 400; }

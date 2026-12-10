@@ -5,7 +5,7 @@
   import StatsLine from '#lib/StatsLine.svelte';
   import StatsPanel from '#lib/StatsPanel.svelte';
   import { session } from '#lib/session.svelte.ts';
-  import { categoryName, t } from '#lib/i18n.svelte.ts';
+  import { categoryName, languageName, LANGS, t } from '#lib/i18n.svelte.ts';
 
   type AQ = ApiOutput<'GET', '/admin/questions'>['questions'][number];
   type AA = ApiOutput<'GET', '/admin/accounts'>['accounts'][number];
@@ -18,22 +18,32 @@
   let status = $state('');
   let categoryId = $state('');
   let search = $state('');
+  let language = $state('');
+  let sort = $state<(typeof SORTS)[number]>('newest');
   let accountSearch = $state('');
+  let accountStatus = $state('');
+  let accountRole = $state('');
+  // `null`, solange das Zahlenfeld leer ist.
+  let minGames = $state<number | null>(null);
+  let maxGames = $state<number | null>(null);
+  let accountTotal = $state(0);
+  let accountOffset = $state(0);
   let editing = $state<string | null>(null);
   let error = $state('');
   let offset = $state(0);
   const LIMIT = 25;
 
+  const SORTS = ['newest', 'oldest', 'plays_desc', 'plays_asc', 'reports'] as const;
+  const ROLES = ['player', 'author', 'reviewer', 'admin'] as const;
   const STATUSES = ['unverified', 'pending', 'approved', 'locked', 'removed'] as const;
   const statusLabel = (s: string) => ((STATUSES as readonly string[]).includes(s) ? t(`admin.status.${s as (typeof STATUSES)[number]}`) : s);
 
   async function loadQuestions() {
-    const p = new URLSearchParams({ limit: String(LIMIT), offset: String(offset) });
-    if (status) p.set('status', status);
-    if (categoryId) p.set('categoryId', categoryId);
-    if (search) p.set('search', search);
     try {
-      const r = await api('GET', '/admin/questions', { query: Object.fromEntries(p) });
+      // Leere Werte lässt `api` weg.
+      const r = await api('GET', '/admin/questions', {
+        query: { limit: LIMIT, offset, sort, status, categoryId, language, search },
+      });
       questions = r.questions;
       total = r.total;
       error = '';
@@ -44,8 +54,41 @@
 
   async function loadAccounts() {
     try {
-      accounts = (await api('GET', '/admin/accounts', { query: { search: accountSearch } })).accounts;
+      const r = await api('GET', '/admin/accounts', {
+        query: {
+          limit: LIMIT,
+          offset: accountOffset,
+          search: accountSearch,
+          status: accountStatus,
+          role: accountRole,
+          minGames: minGames ?? undefined,
+          maxGames: maxGames ?? undefined,
+        },
+      });
+      // Die letzte Seite kann durch Löschen oder Rollenwechsel leer geworden sein.
+      if (!r.accounts.length && accountOffset > 0) {
+        accountOffset = Math.max(0, accountOffset - LIMIT);
+        return loadAccounts();
+      }
+      accounts = r.accounts;
+      accountTotal = r.total;
       error = '';
+    } catch (e) {
+      error = e instanceof Error ? e.message : t('common.error');
+    }
+  }
+
+  function filterAccounts(e: Event) {
+    e.preventDefault();
+    accountOffset = 0;
+    void loadAccounts();
+  }
+
+  async function deleteAccount(a: AA) {
+    if (!confirm(t('admin.confirmDelete', { name: a.nickname }))) return;
+    try {
+      await api('DELETE', '/admin/accounts/:id', { params: { id: a.id } });
+      await loadAccounts();
     } catch (e) {
       error = e instanceof Error ? e.message : t('common.error');
     }
@@ -108,13 +151,22 @@
   {#if tab === 'questions'}
     <form class="card stack" onsubmit={filter}>
       <div class="row wrap">
-        <select bind:value={status} aria-label={t('admin.status')}>
+        <select bind:value={status} onchange={filter} aria-label={t('admin.status')}>
           <option value="">{t('admin.allStatus')}</option>
           {#each STATUSES as k (k)}<option value={k}>{statusLabel(k)}</option>{/each}
         </select>
-        <select bind:value={categoryId} aria-label={t('qf.category')}>
+        <select bind:value={categoryId} onchange={filter} aria-label={t('qf.category')}>
           <option value="">{t('admin.allCategories')}</option>
           {#each categories as c (c.id)}<option value={c.id}>{categoryName(c.id, c.name)}</option>{/each}
+        </select>
+      </div>
+      <div class="row wrap">
+        <select bind:value={language} onchange={filter} aria-label={t('stats.language')}>
+          <option value="">{t('stats.allLanguages')}</option>
+          {#each LANGS as l (l.code)}<option value={l.code}>{languageName(l.code)}</option>{/each}
+        </select>
+        <select bind:value={sort} onchange={filter} aria-label={t('stats.sort')}>
+          {#each SORTS as s (s)}<option value={s}>{t(`admin.sort.${s}`)}</option>{/each}
         </select>
       </div>
       <div class="row"><input bind:value={search} placeholder={t('admin.searchText')} /><button>{t('common.search')}</button></div>
@@ -127,7 +179,7 @@
           <button class="secondary" onclick={() => (editing = null)}>{t('common.cancel')}</button>
         {:else}
           <div class="row between wrap">
-            <span class="muted">{categoryName(q.categoryId, categories.find((c) => c.id === q.categoryId)?.name ?? q.categoryId)} · {q.language.toUpperCase()} · {q.origin}{q.reportCount ? ` · ${t('admin.reports', { n: q.reportCount })}` : ''}</span>
+            <span class="muted">{categoryName(q.categoryId, categories.find((c) => c.id === q.categoryId)?.name ?? q.categoryId)} · {q.language.toUpperCase()} · {q.origin} · {t('admin.plays', { n: q.plays })}{q.reportCount ? ` · ${t('admin.reports', { n: q.reportCount })}` : ''}</span>
             <span class="badge">{statusLabel(q.status)}</span>
           </div>
           <strong>{q.content.text}</strong>
@@ -154,18 +206,43 @@
   {:else if tab === 'stats'}
     <StatsPanel {categories} />
   {:else}
-    <form class="card row" onsubmit={(e) => { e.preventDefault(); void loadAccounts(); }}>
-      <input bind:value={accountSearch} placeholder={t('admin.accountSearch')} /><button>{t('common.search')}</button>
+    <form class="card stack" onsubmit={filterAccounts}>
+      <div class="row wrap">
+        <select bind:value={accountStatus} onchange={filterAccounts} aria-label={t('admin.status')}>
+          <option value="">{t('admin.accountStatus.all')}</option>
+          <option value="guest">{t('admin.accountStatus.guest')}</option>
+          <option value="registered">{t('admin.accountStatus.registered')}</option>
+        </select>
+        <select bind:value={accountRole} onchange={filterAccounts} aria-label={t('admin.role')}>
+          <option value="">{t('admin.allRoles')}</option>
+          {#each ROLES as r (r)}<option value={r}>{t(`role.${r}`)}</option>{/each}
+        </select>
+      </div>
+      <div class="row">
+        <input type="number" min="0" step="1" bind:value={minGames} placeholder={t('admin.minGames')} aria-label={t('admin.minGames')} />
+        <input type="number" min="0" step="1" bind:value={maxGames} placeholder={t('admin.maxGames')} aria-label={t('admin.maxGames')} />
+      </div>
+      <div class="row"><input bind:value={accountSearch} placeholder={t('admin.accountSearch')} /><button>{t('common.search')}</button></div>
     </form>
+    <p class="muted">{t('admin.accountCount', { n: accountTotal })}</p>
     {#each accounts as a (a.id)}
-      <div class="card row between">
+      <div class="card row between wrap">
         <div>
-          <strong>{a.nickname}</strong> {#if a.isGuest}<span class="badge">{t('common.guest')}</span>{/if}{#if a.isAdmin}<span class="badge turn">Admin</span>{/if}
+          <strong>{a.nickname}</strong> {#if a.isGuest}<span class="badge">{t('common.guest')}</span>{:else}<span class="badge" class:turn={a.isAdmin}>{t(`role.${a.role}`)}</span>{/if}
           <div class="muted">{a.email ?? t('admin.noEmail')} · {t('common.games', { n: a.gamesPlayed })}</div>
         </div>
-        {#if !a.isGuest}<button class="secondary" onclick={() => toggleAdmin(a)}>{a.isAdmin ? t('admin.revokeAdmin') : t('admin.makeAdmin')}</button>{/if}
+        <div class="row wrap">
+          {#if !a.isGuest}<button class="secondary" onclick={() => toggleAdmin(a)}>{a.isAdmin ? t('admin.revokeAdmin') : t('admin.makeAdmin')}</button>{/if}
+          {#if a.id !== session.account?.id}<button class="danger" onclick={() => deleteAccount(a)}>{t('admin.delete')}</button>{/if}
+        </div>
       </div>
+    {:else}
+      <p class="muted">{t('admin.noAccounts')}</p>
     {/each}
+    <div class="row between">
+      <button class="secondary" disabled={accountOffset === 0} onclick={() => { accountOffset = Math.max(0, accountOffset - LIMIT); void loadAccounts(); }}>{t('common.back')}</button>
+      <button class="secondary" disabled={accountOffset + LIMIT >= accountTotal} onclick={() => { accountOffset += LIMIT; void loadAccounts(); }}>{t('admin.next')}</button>
+    </div>
   {/if}
   <a class="button secondary" href="/">{t('common.back')}</a>
 </div>

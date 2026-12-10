@@ -126,11 +126,11 @@ export async function notify(deps: GameDeps, accountId: string | null | undefine
 // Einladungen und Beitritt
 // ---------------------------------------------------------------------------
 
-/** Wie viele laufende oder wartende Partien ein Konto hat und wie viele es haben darf. */
+/** Wie viele laufende oder wartende Partien ein Konto hat und wie viele es haben darf (Admins beliebig viele). */
 async function gameLoad(deps: GameDeps, tx: Queryable, accountId: string): Promise<{ isGuest: boolean; count: number; limit: number }> {
-  const { rows } = await tx.query<{ is_guest: boolean }>('SELECT is_guest FROM accounts WHERE id = $1', [accountId]);
+  const { rows } = await tx.query<{ is_guest: boolean; is_admin: boolean }>('SELECT is_guest, is_admin FROM accounts WHERE id = $1', [accountId]);
   if (!rows[0]) throw new GameError('forbidden', 'Konto nicht gefunden');
-  const isGuest = rows[0].is_guest;
+  const { is_guest: isGuest, is_admin: isAdmin } = rows[0];
   const count = await tx.query<{ n: number }>(
     `SELECT count(*)::int AS n FROM games
       WHERE status IN ('waiting', 'active') AND (player0_id = $1 OR player1_id = $1)`,
@@ -139,7 +139,7 @@ async function gameLoad(deps: GameDeps, tx: Queryable, accountId: string): Promi
   return {
     isGuest,
     count: count.rows[0]?.n ?? 0,
-    limit: isGuest ? cfg(deps).maxActiveGamesGuest : cfg(deps).maxActiveGamesRegistered,
+    limit: isAdmin ? Infinity : isGuest ? cfg(deps).maxActiveGamesGuest : cfg(deps).maxActiveGamesRegistered,
   };
 }
 
@@ -517,21 +517,29 @@ export async function getGame(deps: GameDeps, gameId: string, accountId: string)
   };
 }
 
+/** So viele beendete Partien nennt die Liste höchstens; laufende und wartende nennt sie alle. */
+const ENDED_LIST_LIMIT = 100;
+
 /**
  * Die eigenen Partien für die Startseite, die sie regelmäßig abfragt. Gegner kommen per JOIN in
- * derselben Abfrage, nicht einzeln pro Partie: Die Liste hat bis zu 100 Einträge.
+ * derselben Abfrage, nicht einzeln pro Partie. Offene Partien werden nie abgeschnitten, sonst
+ * verschwände bei Admins (ohne Partie-Limit) ein offener Zug aus der Liste.
  */
 export async function listGames(deps: GameDeps, accountId: string): Promise<GameSummary[]> {
   const { rows } = await deps.db.query<
     GameRow & { opp_id: string | null; opp_nickname: string; opp_avatar: string | null; opp_is_guest: boolean }
   >(
-    `SELECT ${GAME_COLUMN_NAMES.map((c) => `g.${c}`).join(', ')},
-            o.id AS opp_id, o.nickname AS opp_nickname, o.avatar AS opp_avatar, o.is_guest AS opp_is_guest
-       FROM games g
-       LEFT JOIN accounts o ON o.deleted_at IS NULL
-                           AND o.id = CASE WHEN g.player0_id = $1 THEN g.player1_id ELSE g.player0_id END
-      WHERE g.player0_id = $1 OR g.player1_id = $1
-      ORDER BY (g.status IN ('waiting','active')) DESC, g.last_activity_at DESC, g.id LIMIT 100`,
+    `SELECT * FROM (
+       SELECT ${GAME_COLUMN_NAMES.map((c) => `g.${c}`).join(', ')},
+              o.id AS opp_id, o.nickname AS opp_nickname, o.avatar AS opp_avatar, o.is_guest AS opp_is_guest,
+              g.status IN ('waiting','active') AS open,
+              row_number() OVER (PARTITION BY g.status IN ('waiting','active') ORDER BY g.last_activity_at DESC, g.id) AS pos
+         FROM games g
+         LEFT JOIN accounts o ON o.deleted_at IS NULL
+                             AND o.id = CASE WHEN g.player0_id = $1 THEN g.player1_id ELSE g.player0_id END
+        WHERE g.player0_id = $1 OR g.player1_id = $1) x
+      WHERE open OR pos <= ${ENDED_LIST_LIMIT}
+      ORDER BY open DESC, last_activity_at DESC, id`,
     [accountId],
   );
   return rows.map((game) => {

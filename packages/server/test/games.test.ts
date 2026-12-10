@@ -27,7 +27,7 @@ import {
   type NotificationKind,
 } from '../src/games';
 import { getPlayerStats } from '../src/progression';
-import { createTestEnv, makeAccount, playFriendGame, playOut, seedQuestions, shownIndex, type TestEnv } from './helpers';
+import { createTestEnv, makeAccount, playFriendGame, playOut, seedQuestions, shownIndex, type TestEnv, makeUser } from './helpers';
 
 const MINUTE = 60_000;
 const HOUR = 3_600_000;
@@ -149,6 +149,32 @@ describe('Persönlicher Einladungslink', () => {
     const other = await makeAccount(deps.db);
     const link = await getInviteLink(deps, other);
     await expectGameError(joinFriendGame(deps, link.inviteCode, guest), 'limit_reached');
+  });
+
+  it('lässt Admins beliebig viele Partien laufen, auch wenn andere beitreten', async () => {
+    const admin = await makeUser(deps.db, 'admin');
+    for (let i = 0; i < 31; i++) await createFriendGame(deps, admin);
+    const { inviteCode } = await getInviteLink(deps, admin);
+    await expect(joinFriendGame(deps, inviteCode, await makeAccount(deps.db))).resolves.toBeTruthy();
+
+    // Wer kein Admin ist, behält das Limit.
+    const player = await makeAccount(deps.db);
+    for (let i = 0; i < 30; i++) await createFriendGame(deps, player);
+    await expectGameError(createFriendGame(deps, player), 'limit_reached');
+  });
+
+  it('nennt alle offenen Partien und höchstens 100 beendete', async () => {
+    const admin = await makeUser(deps.db, 'admin');
+    for (const status of ['waiting', 'cancelled']) {
+      await deps.db.query(
+        `INSERT INTO games (mode, status, player0_id, language, last_activity_at, created_at)
+         SELECT 'friend', $2, $1, 'de', $3, $3 FROM generate_series(1, 101)`,
+        [admin, status, env.clock.now],
+      );
+    }
+    const games = await listGames(deps, admin);
+    expect(games.filter((g) => g.status === 'waiting')).toHaveLength(101);
+    expect(games.filter((g) => g.status === 'cancelled')).toHaveLength(100);
   });
 
   it('spielt in der Sprache, die der Besitzer zuletzt hatte', async () => {

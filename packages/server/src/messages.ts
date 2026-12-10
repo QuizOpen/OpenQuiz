@@ -114,6 +114,8 @@ const CATALOG = {
     '“In review” is only possible for submitted questions with an open contribution',
   'Gäste können keine Admins sein': 'Guests cannot be admins',
   'Es muss mindestens ein Admin bleiben': 'At least one admin must remain',
+  'Dein eigenes Konto kannst du hier nicht löschen. Nimm dafür „Konto löschen“ im Menü.':
+    'You cannot delete your own account here. Use “Delete account” in the menu.',
   'Du bist der letzte Admin. Gib die Admin-Rechte an jemanden weiter, bevor du dein Konto löschst':
     'You are the last admin. Pass on the admin rights before you delete your account',
 

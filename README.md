@@ -67,7 +67,7 @@ you do not wait, you carry on with your next game. The clock only starts when yo
   yet played the first round by then, it is cancelled instead: no winner, no rating, no XP. You can also give up yourself;
   that always counts as a loss.
 - If it has been your turn for 12 hours and you have not been around in that time, you get one notification.
-- Guests can play 3 games at once, players with a secured account 30.
+- Guests can play 3 games at once, players with a secured account 30, admins any number.
 - You can play in **English or German**; switch the language with the flag at the top. Questions only appear in games of
   the same language.
 

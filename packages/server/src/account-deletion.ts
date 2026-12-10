@@ -1,10 +1,30 @@
 import { AuthError, normalizeEmail } from './auth';
 import { GameError, forfeitGame } from './games';
+import { QuestionError, requirePermission } from './questions';
 import type { Services } from './services';
 
 /**
- * Löscht das Konto samt allem, was an ihm hängt, auf Wunsch des Inhabers (Art. 17 DSGVO). Gäste und
- * registrierte Konten gehen denselben Weg.
+ * Löschen eines fremden Kontos durch einen Admin, mit denselben Folgen wie `deleteAccount`. Das eigene Konto
+ * geht nur über den Weg für Inhaber, damit niemand sich in der Kontenliste versehentlich selbst entfernt;
+ * damit bleibt auch immer ein Admin übrig.
+ */
+export async function adminDeleteAccount(
+  services: Pick<Services, 'db' | 'games' | 'questions'>,
+  adminId: string,
+  targetId: string,
+): Promise<void> {
+  await requirePermission(services.questions, adminId, 'manage_users');
+  if (targetId.toLowerCase() === adminId) {
+    throw new QuestionError('invalid_state', 'Dein eigenes Konto kannst du hier nicht löschen. Nimm dafür „Konto löschen“ im Menü.');
+  }
+  const target = await services.db.query('SELECT 1 FROM accounts WHERE id = $1 AND deleted_at IS NULL', [targetId]);
+  if (!target.rows[0]) throw new QuestionError('not_found', 'Konto nicht gefunden');
+  await deleteAccount(services, targetId);
+}
+
+/**
+ * Löscht das Konto samt allem, was an ihm hängt, auf Wunsch des Inhabers (Art. 17 DSGVO) oder durch einen Admin.
+ * Gäste und registrierte Konten gehen denselben Weg.
  *
  * Verschwindet: das Konto mit Spitzname, Avatar, E-Mail-Adresse, Fortschritt, Sitzungen und Geräten für
  * Benachrichtigungen, Freunden, Blockierungen, Einladungslinks, Meldungen und gesehenen Fragen; dazu offene
