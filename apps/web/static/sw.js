@@ -11,8 +11,8 @@ self.addEventListener('push', (event) => {
       body: data.body || '',
       icon: '/icon.svg',
       tag: data.gameId ? `game-${data.gameId}` : undefined,
-      // Gleiche Partie ersetzt sonst lautlos; die letzte Warnung vor dem Verfall soll sich melden.
-      renotify: data.kind === 'last_call' && Boolean(data.gameId),
+      // Gleiche Partie ersetzt sonst lautlos; die letzte Warnung vor dem Verfall und das Ende sollen sich melden.
+      renotify: ['last_call', 'game_finished'].includes(data.kind) && Boolean(data.gameId),
       data: { url: data.url || '/' },
     }),
   );

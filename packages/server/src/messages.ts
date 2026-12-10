@@ -146,7 +146,8 @@ const CATALOG = {
     'You have less than {hours} hours left for your move against {name}.',
   'Lange nicht gesehen': 'Long time no see',
   'Du bist in deiner Partie gegen {name} am Zug.': 'It is your turn in your game against {name}.',
-  'Sieh dir das Ergebnis gegen {name} an.': 'See your result against {name}.',
+  'Gewonnen oder verloren? Sieh dir das Ergebnis gegen {name} an.': 'Won or lost? See your result against {name}.',
+  'Deine Partie gegen {name} ist verfallen.': 'Your game against {name} has expired.',
 } as const satisfies Record<string, string>;
 
 export type Language = 'de' | 'en';

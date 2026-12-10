@@ -518,6 +518,16 @@ export async function getGame(deps: GameDeps, gameId: string, accountId: string)
   };
 }
 
+/**
+ * Der Spieler hat das Ergebnis gesehen; die Partie gilt für ihn nicht mehr als neu. Läuft sie noch oder ist sie
+ * abgebrochen, ändert sich nichts.
+ */
+export async function markResultSeen(deps: GameDeps, gameId: string, accountId: string): Promise<void> {
+  const slot = slotFor(await loadGame(deps.db, gameId), accountId);
+  const column = slot === 0 ? 'result_seen0' : 'result_seen1';
+  await deps.db.query(`UPDATE games SET ${column} = true WHERE id = $1 AND status IN ('finished', 'forfeited')`, [gameId]);
+}
+
 /** So viele beendete Partien nennt die Liste höchstens; laufende und wartende nennt sie alle. */
 const ENDED_LIST_LIMIT = 100;
 
@@ -527,13 +537,16 @@ const ENDED_LIST_LIMIT = 100;
  * verschwände bei Admins (ohne Partie-Limit) ein offener Zug aus der Liste.
  */
 export async function listGames(deps: GameDeps, accountId: string): Promise<GameSummary[]> {
+  const newSince = new Date(nowOf(deps).getTime() - cfg(deps).newResultDays * DAY);
   const { rows } = await deps.db.query<
-    GameRow & { opp_id: string | null; opp_nickname: string; opp_avatar: string | null; opp_is_guest: boolean; rematched: boolean }
+    GameRow & { opp_id: string | null; opp_nickname: string; opp_avatar: string | null; opp_is_guest: boolean; new_result: boolean; rematched: boolean }
   >(
     `SELECT * FROM (
        SELECT ${GAME_COLUMN_NAMES.map((c) => `g.${c}`).join(', ')},
               o.id AS opp_id, o.nickname AS opp_nickname, o.avatar AS opp_avatar, o.is_guest AS opp_is_guest,
               g.status IN ('waiting','active') AS open,
+              g.status IN ('finished','forfeited') AND coalesce(g.finished_at > $2, false)
+                AND NOT CASE WHEN g.player0_id = $1 THEN g.result_seen0 ELSE g.result_seen1 END AS new_result,
               EXISTS (SELECT 1 FROM games r WHERE r.rematch_of = g.id AND r.status <> 'cancelled') AS rematched,
               row_number() OVER (PARTITION BY g.status IN ('waiting','active') ORDER BY g.last_activity_at DESC, g.id) AS pos
          FROM games g
@@ -542,7 +555,7 @@ export async function listGames(deps: GameDeps, accountId: string): Promise<Game
         WHERE g.player0_id = $1 OR g.player1_id = $1) x
       WHERE open OR pos <= ${ENDED_LIST_LIMIT}
       ORDER BY open DESC, last_activity_at DESC, id`,
-    [accountId],
+    [accountId, newSince],
   );
   return rows.map((game) => {
     const slot = slotFor(game, accountId);
@@ -563,6 +576,7 @@ export async function listGames(deps: GameDeps, accountId: string): Promise<Game
       scores: state && game.status !== 'cancelled' ? toPlayerView(state, slot).scores : null,
       mySlot: slot,
       winner: game.status === 'cancelled' ? null : (state?.winner ?? null),
+      newResult: game.new_result,
       lastActivityAt: new Date(game.last_activity_at),
     };
   });

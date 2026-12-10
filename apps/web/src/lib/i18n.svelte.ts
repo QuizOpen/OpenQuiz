@@ -111,6 +111,9 @@ const de = {
   'home.friend': 'Freund',
   'home.turnBadge': 'Dran',
   'home.rematched': 'Revanche gestartet',
+  'home.newResults': 'Neue Ergebnisse',
+  'home.gameOver': 'Partie beendet',
+  'home.seeResult': 'Ergebnis ansehen',
 
   'role.player': 'Spieler',
   'role.author': 'Autor',
@@ -531,6 +534,9 @@ const en: Record<Key, Msg> = {
   'home.friend': 'Friend',
   'home.turnBadge': 'Your turn',
   'home.rematched': 'Rematch started',
+  'home.newResults': 'New results',
+  'home.gameOver': 'Game over',
+  'home.seeResult': 'See result',
 
   'role.player': 'Player',
   'role.author': 'Author',

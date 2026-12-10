@@ -352,6 +352,13 @@ describe('Freundespartie über die API', () => {
     const forfeit = await call('POST', `/api/games/${gameId}/forfeit`, { token: bob.token });
     expect(forfeit.body.status).toBe('forfeited');
 
+    // Alice hat nicht gezogen: Für sie ist das Ergebnis neu, bis sie es angesehen hat.
+    const newResult = async (token: string) => (await call('GET', '/api/games', { token })).body.games[0].newResult;
+    expect(await newResult(alice.token)).toBe(true);
+    expect((await call('POST', `/api/games/${gameId}/seen`, { token: (await newGuest()).token })).status).toBe(403);
+    expect((await call('POST', `/api/games/${gameId}/seen`, { token: alice.token })).status).toBe(200);
+    expect(await newResult(alice.token)).toBe(false);
+
     const rematch = await call('POST', `/api/games/${gameId}/rematch`, { token: bob.token });
     expect(rematch.status).toBe(201);
     expect(rematch.body.gameId).not.toBe(gameId);

@@ -34,6 +34,10 @@ Eintrag nicht doppelt angezeigt wird.
 
 UnifiedPush ist serverseitig vorbereitet (`channel: "unifiedpush"`), die App nutzt es noch nicht.
 
+Ein Tipp auf eine Benachrichtigung öffnet die Partie: `NotificationHelper` gibt dem Intent `openquiz://game/<id>` mit,
+`NotifyPlugin` meldet ihn wie einen App Link an die Oberfläche (`app-link.ts` lässt nur eine Partie-ID zu). Dafür steht kein
+Filter im Manifest, der Intent geht direkt an `MainActivity`.
+
 ## Bauen
 
 Ohne lokales JDK und Android SDK, nur mit Node 24 und Docker:

@@ -32,7 +32,7 @@ public class NotifyPlugin extends Plugin {
     /** Link, mit dem die App gestartet wurde (gesetzt von MainActivity, bevor die Brücke lädt). */
     static String launchLink;
 
-    /** Der aufgerufene https-Link eines VIEW-Intents, sonst `null`. */
+    /** Der aufgerufene Link eines VIEW-Intents (App Link oder Benachrichtigung), sonst `null`. */
     static String linkOf(Intent intent) {
         Uri uri = intent == null ? null : intent.getData();
         return Intent.ACTION_VIEW.equals(intent == null ? null : intent.getAction()) && uri != null ? uri.toString() : null;
