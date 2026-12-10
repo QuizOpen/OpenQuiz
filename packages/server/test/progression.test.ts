@@ -3,7 +3,7 @@ import { createFriendGame, forfeitGame, joinFriendGame, processInactivity, type 
 import { decideContribution, proposeCorrection, submitQuestion, type QuestionDeps } from '../src/questions';
 import { createLeaderboards, getLeaderboard } from '../src/progression';
 import { getAccount } from '../src/auth';
-import { createTestEnv, makeAccount, makeUser, playFriendGame, seedQuestions, type TestEnv } from './helpers';
+import { createTestEnv, makeAccount, makeUser, playFriendGame, playOut, seedQuestions, type TestEnv } from './helpers';
 
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
@@ -82,7 +82,9 @@ describe('XP und Serie nach Partien', () => {
     const b = await makeAccount(deps.db);
     // b lädt ein, a nimmt an und ist zuerst dran.
     const { inviteCode } = await createFriendGame(deps, b);
-    await joinFriendGame(deps, inviteCode, a);
+    const { gameId } = await joinFriendGame(deps, inviteCode, a);
+    // Runde 1 beide, Runde 2 beginnt b: Danach ist wieder a am Zug.
+    await playOut(deps, gameId, [a, b], [true, true], 11);
     env.clock.advance(73 * HOUR);
     await processInactivity(deps);
     // a war am Zug und ist verfallen: b gewinnt.

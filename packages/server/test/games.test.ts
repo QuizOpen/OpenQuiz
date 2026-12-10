@@ -25,6 +25,7 @@ import {
   type GameDeps,
   type NotificationKind,
 } from '../src/games';
+import { getPlayerStats } from '../src/progression';
 import { createTestEnv, makeAccount, playFriendGame, playOut, seedQuestions, shownIndex, type TestEnv } from './helpers';
 
 const MINUTE = 60_000;
@@ -235,7 +236,7 @@ describe('Revanche ablehnen', () => {
     const { a, b, gameId } = await openRematch();
     expect(await getGame(deps, gameId, b)).toMatchObject({ rematch: true, canDeclineRematch: true });
     expect(await getGame(deps, gameId, a)).toMatchObject({ rematch: true, canDeclineRematch: false });
-    expect(await declineRematch(deps, gameId, b)).toMatchObject({ status: 'cancelled', canDeclineRematch: false });
+    expect(await declineRematch(deps, gameId, b)).toMatchObject({ status: 'cancelled', lapsed: false, canDeclineRematch: false });
     const mine = (await listGames(deps, a)).find((g) => g.id === gameId);
     expect(mine).toMatchObject({ status: 'cancelled', myTurn: false, scores: null, winner: null });
     const { rows } = await deps.db.query<{ n: number }>(
@@ -716,6 +717,8 @@ describe('Übersicht', () => {
 describe('Inaktivität', () => {
   it('erinnert nach 24 Stunden einmalig und lässt nach 72 Stunden verfallen', async () => {
     const { gameId, a, b } = await startedGame();
+    // Runde 1 beide, Runde 2 beginnt b: Danach ist wieder a am Zug.
+    await playOut(deps, gameId, [a, b], [true, true], 11);
     events.length = 0;
 
     env.clock.advance(23 * HOUR);
@@ -733,6 +736,33 @@ describe('Inaktivität', () => {
     expect(detail.status).toBe('forfeited');
     expect(detail.view?.winner).toBe(1); // Bob gewinnt, Alice war am Zug und hat nicht gespielt
     expect(events.at(-1)).toEqual({ accountId: b, gameId, kind: 'game_finished' });
+  });
+
+  it('bricht eine Partie ohne gemeinsame erste Runde ab, statt sie zu werten', async () => {
+    const { gameId, a, b } = await startedGame();
+    // a spielt die erste Runde, b beantwortet zwei von drei Fragen und verschwindet.
+    await playOut(deps, gameId, [a, b], [true, false], 6);
+    events.length = 0;
+    env.clock.advance(73 * HOUR);
+    expect(await processInactivity(deps)).toMatchObject({ expired: 1 });
+
+    expect(await getGame(deps, gameId, a)).toMatchObject({ status: 'cancelled', lapsed: true, canDeclineRematch: false });
+    for (const id of [a, b]) {
+      expect((await listGames(deps, id))[0]).toMatchObject({ status: 'cancelled', lapsed: true, myTurn: false, scores: null, winner: null });
+      const { rows } = await deps.db.query<{ games_played: number; xp: number }>('SELECT games_played, xp FROM accounts WHERE id = $1', [id]);
+      expect(rows[0]).toEqual({ games_played: 0, xp: 0 });
+      expect(await getPlayerStats(deps.db, id)).toMatchObject({ played: 0, answers: 0 });
+    }
+    expect(events).toEqual([{ accountId: a, gameId, kind: 'game_finished' }]);
+    // Ein zweiter Lauf fasst die Partie nicht mehr an.
+    expect(await processInactivity(deps)).toMatchObject({ expired: 0 });
+  });
+
+  it('wertet Aufgeben auch vor der ersten Runde als Niederlage', async () => {
+    const { gameId, a, b } = await startedGame();
+    await forfeitGame(deps, gameId, a);
+    expect(await getGame(deps, gameId, b)).toMatchObject({ status: 'forfeited', lapsed: false });
+    expect(await getPlayerStats(deps.db, a)).toMatchObject({ played: 1, lost: 1 });
   });
 
   it('nimmt sich nur Partien vor, bei denen etwas fällig ist', async () => {

@@ -49,7 +49,7 @@ export const DEFAULT_GAMES_CONFIG: GamesConfig = {
   timeZone: 'Europe/Berlin',
   minQuestionsPerCategory: 6,
   maxActiveGamesGuest: 3,
-  maxActiveGamesRegistered: 20,
+  maxActiveGamesRegistered: 30,
   inviteTtlDays: 7,
 };
 
@@ -75,6 +75,8 @@ export interface GameDetail {
   inviteCode: string | null;
   /** Die Partie ist eine Revanche. */
   rematch: boolean;
+  /** Abgebrochen durch Verfall vor der ersten gemeinsamen Runde (sonst bei `cancelled`: Revanche abgelehnt). */
+  lapsed: boolean;
   /** Der Spieler ist zur Revanche eingeladen, hat noch nicht gespielt und kann sie ablehnen. */
   canDeclineRematch: boolean;
   /** `null`, wenn der Gegner (noch) fehlt oder sein Konto gelöscht wurde. */
@@ -92,6 +94,7 @@ export interface GameSummary {
   id: string;
   status: GameDetail['status'];
   mode: GameDetail['mode'];
+  lapsed: GameDetail['lapsed'];
   inviteCode: string | null;
   opponent: OpponentInfo | null;
   myTurn: boolean;

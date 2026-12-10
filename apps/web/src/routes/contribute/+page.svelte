@@ -119,7 +119,7 @@
       </section>
     {/if}
   {/if}
-  <a href="/">{t('common.back')}</a>
+  <a class="button secondary" href="/">{t('common.back')}</a>
 </div>
 
 <style>

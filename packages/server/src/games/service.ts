@@ -66,6 +66,8 @@ export interface GameRow {
   language: string;
   /** Als Revanche angelegt: Spieler 0 hat sie gefordert, Spieler 1 kann sie ablehnen. */
   rematch: boolean;
+  /** Abgebrochen durch Verfall vor der ersten gemeinsamen Runde. */
+  lapsed: boolean;
   elo_before: number[] | null;
   elo_after: number[] | null;
   last_activity_at: Date;
@@ -74,7 +76,7 @@ export interface GameRow {
 
 const GAME_COLUMN_NAMES = [
   'id', 'mode', 'status', 'player0_id', 'player1_id', 'invite_code', 'state',
-  'language', 'rematch', 'elo_before', 'elo_after', 'last_activity_at', 'created_at',
+  'language', 'rematch', 'lapsed', 'elo_before', 'elo_after', 'last_activity_at', 'created_at',
 ] as const;
 const GAME_COLUMNS = GAME_COLUMN_NAMES.join(', ');
 
@@ -323,6 +325,18 @@ function canDecline(game: GameRow, slot: Slot): boolean {
 }
 
 /**
+ * Bricht eine laufende Partie ab: kein Sieger, keine Abrechnung. `lapsed` heißt durch Verfall,
+ * sonst durch eine abgelehnte Revanche. Die Zeile muss gesperrt sein.
+ */
+async function cancelGame(tx: Queryable, gameId: string, now: Date, lapsed: boolean): Promise<void> {
+  await tx.query(`UPDATE games SET status = 'cancelled', lapsed = $3, last_activity_at = $2, finished_at = $2 WHERE id = $1`, [
+    gameId,
+    now,
+    lapsed,
+  ]);
+}
+
+/**
  * Der Eingeladene lehnt eine Revanche ab. Die Partie ist damit abgebrochen: Sie geht in keine Statistik ein
  * und zählt nicht zum Partie-Limit. Was der Einladende schon beantwortet hat, bleibt in der Fragenstatistik.
  * Angenommen ist die Revanche, sobald der Eingeladene eine Frage beantwortet hat; dann geht nur noch Aufgeben.
@@ -335,7 +349,7 @@ export async function declineRematch(deps: GameDeps, gameId: string, accountId: 
     if (!game.rematch || game.status !== 'active') throw new GameError('invalid_state', 'Das ist keine offene Revanche');
     if (slot !== 1) throw new GameError('forbidden', 'Nur der Eingeladene kann die Revanche ablehnen');
     if (!canDecline(game, slot)) throw new GameError('invalid_state', 'Du hast die Revanche schon angenommen');
-    await tx.query(`UPDATE games SET status = 'cancelled', last_activity_at = $2, finished_at = $2 WHERE id = $1`, [gameId, now]);
+    await cancelGame(tx, gameId, now, false);
   });
   return getGame(deps, gameId, accountId);
 }
@@ -490,6 +504,7 @@ export async function getGame(deps: GameDeps, gameId: string, accountId: string)
     mode: game.mode,
     inviteCode: game.status === 'waiting' ? game.invite_code : null,
     rematch: game.rematch,
+    lapsed: game.lapsed,
     canDeclineRematch: canDecline(game, slot),
     opponent: await loadOpponent(deps.db, opponentId),
     opponentIsFriend: await isFriend(deps.db, accountId, opponentId),
@@ -525,6 +540,7 @@ export async function listGames(deps: GameDeps, accountId: string): Promise<Game
       id: game.id,
       status: game.status,
       mode: game.mode,
+      lapsed: game.lapsed,
       inviteCode: game.status === 'waiting' ? game.invite_code : null,
       opponent: game.opp_id
         ? { id: game.opp_id, nickname: game.opp_nickname, avatar: game.opp_avatar, isGuest: game.opp_is_guest }
@@ -853,6 +869,11 @@ export async function processInactivity(
       if (status.kind === 'expired') {
         expired++;
         return commit(deps, tx, game, status.slot, game.state, applyExpiry(game.state, now.getTime()), now);
+      }
+      if (status.kind === 'lapsed') {
+        expired++;
+        await cancelGame(tx, game.id, now, true);
+        return [{ accountId: playerId(game, other(status.slot)), kind: 'game_finished' }];
       }
       return [];
     });

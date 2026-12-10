@@ -61,9 +61,10 @@ wartet nicht, sondern macht mit der nächsten Partie weiter. Die Zeit läuft ers
   Technik & Computer sowie Politik & Gesellschaft.
 - Nach jeder Runde kannst du dir die Fragen noch einmal in Ruhe ansehen und falsche oder unklare Fragen melden
   (siehe [Fragenkatalog](#der-fragenkatalog-fehler-melden-fragen-beisteuern)).
-- Nach 24 Stunden ohne Zug bekommt der Gegner eine Erinnerung, nach 72 Stunden gilt die Partie als aufgegeben.
-  Du kannst auch selbst aufgeben.
-- Gäste können 3 Partien gleichzeitig spielen, Spieler mit gesichertem Konto 20.
+- Nach 24 Stunden ohne Zug gibt es eine Erinnerung, nach 72 Stunden gilt die Partie als aufgegeben. Haben bis
+  dahin noch nicht beide die erste Runde gespielt, wird sie stattdessen abgebrochen: kein Sieger, keine Wertung,
+  keine XP. Du kannst auch selbst aufgeben; das zählt immer als Niederlage.
+- Gäste können 3 Partien gleichzeitig spielen, Spieler mit gesichertem Konto 30.
 - Gespielt wird auf **Deutsch oder Englisch**; die Sprache stellst du oben über die Flagge um. Fragen kommen nur
   in Partien derselben Sprache vor.
 
@@ -101,7 +102,7 @@ Freundespartien verändern keine Wertung, sie sind reiner Spaß.
 
 Hast du gerade keinen Freund zur Hand, sucht OpenQuiz dir einen Gegner **gleicher Sprache und ähnlicher
 Spielstärke**. Du musst nicht warten: Lass die Seite einfach offen oder komm später zurück, die Partie beginnt, sobald
-jemand gefunden ist.
+jemand gefunden ist. Gesucht wird bis zu 24 Stunden.
 
 Nur Zufallspartien verändern deine **Elo-Zahl**, die Spielstärke. Gewinnst du gegen einen stärkeren Gegner, steigt sie
 stärker als bei einem Sieg gegen einen schwächeren.

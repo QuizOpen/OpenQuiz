@@ -111,9 +111,19 @@ export async function leaveQueue(deps: GameDeps, accountId: string): Promise<voi
   await deps.db.query('DELETE FROM matchmaking_queue WHERE account_id = $1 AND game_id IS NULL', [accountId]);
 }
 
-/** Räumt vergessene Einträge auf (Spieler hat die App geschlossen). */
-export async function purgeStaleQueue(deps: GameDeps, maxAgeMs = 10 * 60_000): Promise<number> {
-  const cutoff = new Date(nowOf(deps).getTime() - maxAgeMs);
-  const res = await deps.db.query('DELETE FROM matchmaking_queue WHERE joined_at < $1', [cutoff]);
+/** So lange sucht der Server nach einem Gegner, auch wenn der Spieler die App längst geschlossen hat. */
+const SEARCH_TTL_MS = 24 * 3_600_000;
+/** So lange führt die Startseite den Wartenden noch in die gefundene Partie; später steht sie nur in seiner Liste. */
+const MATCH_NOTICE_MS = 10 * 60_000;
+
+/** Beendet zu alte Suchen und vergisst längst gefundene Partien (deren Alter zählt ab der Paarung). */
+export async function purgeStaleQueue(deps: GameDeps): Promise<number> {
+  const now = nowOf(deps).getTime();
+  const res = await deps.db.query(
+    `DELETE FROM matchmaking_queue q
+      WHERE (q.game_id IS NULL AND q.joined_at < $1)
+         OR EXISTS (SELECT 1 FROM games g WHERE g.id = q.game_id AND g.created_at < $2)`,
+    [new Date(now - SEARCH_TTL_MS), new Date(now - MATCH_NOTICE_MS)],
+  );
   return res.rowCount;
 }
