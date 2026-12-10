@@ -68,6 +68,8 @@ wartet nicht, sondern macht mit der nächsten Partie weiter. Die Zeit läuft ers
   dahin noch nicht beide die erste Runde gespielt, wird sie stattdessen abgebrochen: kein Sieger, keine Wertung,
   keine XP. Du kannst auch selbst aufgeben; das zählt immer als Niederlage.
 - Bist du seit 12 Stunden am Zug und warst in der Zeit nicht da, bekommst du einmal eine Benachrichtigung.
+- Beendet dein Gegner die Partie, steht sie bei dir oben unter „Neue Ergebnisse“, ohne den Ausgang zu verraten, bis du
+  ihn dir angesehen hast (längstens sieben Tage).
 - Gäste können 3 Partien gleichzeitig spielen, Spieler mit gesichertem Konto 30, Admins beliebig viele.
 - Gespielt wird auf **Deutsch oder Englisch**; die Sprache stellst du oben über die Flagge um. Fragen kommen nur
   in Partien derselben Sprache vor.

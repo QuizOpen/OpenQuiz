@@ -32,6 +32,10 @@ _Avoid_: Einladungscode (das ist nur der Teil im Link)
 Ein **Spieler**, den ein anderer nach einer gemeinsamen **Partie** in seine Freundesliste aufgenommen hat, um ihn direkt zu einer **Freundespartie** herauszufordern; wer herausfordert, ist zuerst am **Zug**. Die Liste gehört dem, der sie anlegt; Blockieren beendet die Freundschaft in beide Richtungen.
 _Avoid_: Kontakt, Follower
 
+**Neues Ergebnis**:
+Das Ende einer **Partie** (auch durch **Aufgabe**, nicht durch **Abbruch**), das ein **Spieler** noch nicht gesehen hat. Bis er es öffnet, höchstens sieben Tage, steht die Partie auf seiner Startseite ohne Stand und Ausgang oben.
+_Avoid_: ungelesen, ausstehendes Ergebnis
+
 **Revanche**:
 Eine **Freundespartie**, die ein **Spieler** nach einer beendeten **Partie** gegen denselben Gegner startet; er ist zuerst am **Zug**. Der Eingeladene kann sie ablehnen, solange er selbst keine Frage beantwortet hat (damit hat er sie angenommen); das ist ein **Abbruch**.
 _Avoid_: Rückspiel, Rematch (im Text für Nutzer)

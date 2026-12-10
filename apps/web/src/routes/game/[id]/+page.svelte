@@ -236,9 +236,20 @@
     detail?.status === 'active' && !!view && view.rounds.every((r) => r.myAnswers.length === 0) && !question && !intro,
   );
 
+  /** Partie, deren Ergebnis schon als gesehen gemeldet ist. */
+  let seenId = '';
+
+  // Solange das niemand sieht (Tab im Hintergrund), gilt es nicht als gesehen; beim Zurückkommen lädt die Seite neu.
+  $effect(() => {
+    if (!result || question || document.visibilityState !== 'visible' || seenId === id) return;
+    seenId = id;
+    // Schlägt das fehl, bleibt die Partie auf der Startseite als neu stehen; der nächste Aufruf versucht es wieder.
+    void api('POST', '/games/:id/seen', { params: { id } }).catch(() => (seenId = ''));
+  });
+
   // Sieg: Konfetti, einmal je Partie und Gerät (auch wenn man das Ende erst später öffnet).
   $effect(() => {
-    if (result?.cls !== 'pill-ok' || question) return;
+    if (result?.cls !== 'pill-ok' || question || document.visibilityState !== 'visible') return;
     const key = `oq_confetti_${id}`;
     try {
       if (localStorage.getItem(key)) return;

@@ -156,7 +156,9 @@
   const myTurn = $derived(games.filter((g) => g.status === 'active' && g.myTurn));
   const waitingForOpponent = $derived(games.filter((g) => g.status === 'active' && !g.myTurn));
   const invites = $derived(games.filter((g) => g.status === 'waiting'));
-  const finished = $derived(games.filter((g) => g.status === 'finished' || g.status === 'forfeited' || g.status === 'cancelled'));
+  /** Zu Ende, aber noch nicht angesehen: stehen oben, ohne Stand und Ausgang zu verraten. */
+  const newResults = $derived(games.filter((g) => g.newResult));
+  const finished = $derived(games.filter((g) => !g.newResult && (g.status === 'finished' || g.status === 'forfeited' || g.status === 'cancelled')));
 
   function resultLabel(g: GameSummary) {
     if (g.status === 'cancelled') return g.lapsed ? t('home.lapsed') : t('home.cancelled');
@@ -218,6 +220,14 @@
 
     {#if waitingForOpponent.length || invites.length}<NotifyPrompt />{/if}
 
+    {#if newResults.length}
+      <section class="stack">
+        <h2>{t('home.newResults')}</h2>
+        {#each newResults as g (g.id)}
+          {@render gameCard(g)}
+        {/each}
+      </section>
+    {/if}
     {#if myTurn.length}
       <section class="stack">
         <h2>{t('home.yourTurn')}</h2>
@@ -313,12 +323,13 @@
       <div class="who-text">
       <strong>{g.opponent?.nickname ?? (g.status === 'waiting' ? t('home.waitingForPlayer') : t('common.deletedPlayer'))}</strong>
       <div class="muted">
-        {#if g.status === 'finished' || g.status === 'forfeited' || g.status === 'cancelled'}{resultLabel(g)}{:else if g.status === 'waiting'}{t('home.inviteOpen')}{:else}{g.mode === 'random' ? t('common.randomOpponent') : t('home.friend')}{/if}
+        {#if g.newResult}{t('home.gameOver')}{:else if g.status === 'finished' || g.status === 'forfeited' || g.status === 'cancelled'}{resultLabel(g)}{:else if g.status === 'waiting'}{t('home.inviteOpen')}{:else}{g.mode === 'random' ? t('common.randomOpponent') : t('home.friend')}{/if}
       </div>
       </div>
     </div>
     <div class="row">
-      {#if g.scores}<span class="score">{g.scores[g.mySlot]} : {g.scores[g.mySlot === 0 ? 1 : 0]}</span>{/if}
+      {#if g.newResult}<span class="badge turn">{t('home.seeResult')}</span>
+      {:else if g.scores}<span class="score">{g.scores[g.mySlot]} : {g.scores[g.mySlot === 0 ? 1 : 0]}</span>{/if}
       {#if g.myTurn && g.status === 'active'}<span class="badge turn">{t('home.turnBadge')}</span>{/if}
     </div>
   </a>

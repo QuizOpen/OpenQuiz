@@ -13,7 +13,7 @@ interface NotifyPlugin {
   setLive(opts: { enabled: boolean }): Promise<LiveState>;
   /** Nur in der Play-Variante: FCM-Token des Geräts, sonst `null`. */
   getFcmToken(): Promise<{ token: string | null }>;
-  /** Android öffnet die App über einen Link der Instanz (App Link); auch der Start-Link kommt hier an. */
+  /** Android öffnet die App über einen Link der Instanz (App Link) oder eine Benachrichtigung; auch der Start-Link kommt hier an. */
   addListener(event: 'linkOpened', handler: (data: { url: string }) => void): Promise<PluginListenerHandle>;
 }
 
@@ -42,7 +42,7 @@ export async function syncNative(token: string | null): Promise<void> {
   }
 }
 
-/** Ruft `open` mit dem Pfad auf, wenn die App über einen Anmeldelink geöffnet wird. Gibt die Abmeldung zurück. */
+/** Ruft `open` mit dem Pfad auf, wenn die App über einen Anmeldelink oder eine Benachrichtigung geöffnet wird. Gibt die Abmeldung zurück. */
 export async function onAppLink(open: (path: string) => void): Promise<() => void> {
   if (!APP_MODE) return () => {};
   try {

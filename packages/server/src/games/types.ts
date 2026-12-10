@@ -42,6 +42,8 @@ export interface GamesConfig {
   maxActiveGamesRegistered: number;
   /** Nach so vielen Tagen verfällt eine nicht angenommene Einladung. */
   inviteTtlDays: number;
+  /** So lange steht ein ungesehenes Ergebnis als neu auf der Startseite, danach nur noch unter den beendeten. */
+  newResultDays: number;
 }
 
 export const DEFAULT_GAMES_CONFIG: GamesConfig = {
@@ -51,6 +53,7 @@ export const DEFAULT_GAMES_CONFIG: GamesConfig = {
   maxActiveGamesGuest: 3,
   maxActiveGamesRegistered: 30,
   inviteTtlDays: 7,
+  newResultDays: 7,
 };
 
 export interface GameDeps {
@@ -101,6 +104,8 @@ export interface GameSummary {
   scores: [number, number] | null;
   mySlot: 0 | 1;
   winner: 0 | 1 | 'draw' | null;
+  /** Die Partie ist zu Ende und der Spieler hat das Ergebnis noch nicht gesehen (höchstens `newResultDays` lang). */
+  newResult: boolean;
   lastActivityAt: Date;
 }
 

@@ -17,3 +17,18 @@ describe('Anmeldelink in der App', () => {
     expect(appPathForLink('kein link')).toBeNull();
   });
 });
+
+describe('Benachrichtigung in der App', () => {
+  const id = '1b4e28ba-2fa1-11d2-883f-0016d3cca427';
+
+  it('führt zur Partie', () => {
+    expect(appPathForLink(`openquiz://game/${id}`)).toBe(`/game/${id}`);
+  });
+
+  it('ignoriert alles, was keine Partie-ID ist', () => {
+    expect(appPathForLink('openquiz://game/../login')).toBeNull();
+    expect(appPathForLink(`openquiz://game/${id}/forfeit`)).toBeNull();
+    expect(appPathForLink(`openquiz://admin/${id}`)).toBeNull();
+    expect(appPathForLink('openquiz://game/')).toBeNull();
+  });
+});
