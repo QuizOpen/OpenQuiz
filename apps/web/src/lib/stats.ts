@@ -12,6 +12,26 @@ export const points = (d: number): string => {
   return n > 0 ? `+${n}` : String(n);
 };
 
+export type TopPlayer = ApiOutput<'GET', '/admin/stats/overview'>['topPlayers'][number];
+export type PlayerSortKey = 'nickname' | 'rate' | 'answers' | 'games' | 'elo';
+export interface PlayerSort {
+  key: PlayerSortKey;
+  descending: boolean;
+}
+
+/** Klick auf eine Spalte: dieselbe kehrt die Richtung um, eine neue beginnt bei Zahlen oben, bei Namen bei A. */
+export const nextSort = (current: PlayerSort, key: PlayerSortKey): PlayerSort => ({
+  key,
+  descending: current.key === key ? !current.descending : key !== 'nickname',
+});
+
+/** Sortierte Kopie; bei Gleichstand entscheidet die `id`, damit die Reihenfolge feststeht. */
+export function sortPlayers<T extends Pick<TopPlayer, PlayerSortKey | 'id'>>(players: readonly T[], sort: PlayerSort): T[] {
+  const { key, descending } = sort;
+  const compare = (a: T, b: T) => (key === 'nickname' ? a.nickname.localeCompare(b.nickname) : a[key] - b[key]);
+  return [...players].sort((a, b) => (descending ? -compare(a, b) : compare(a, b)) || a.id.localeCompare(b.id));
+}
+
 /** Wie viele Kategorien als beste und als schwächste hervorgehoben werden. */
 export const HIGHLIGHT_COUNT = 3;
 

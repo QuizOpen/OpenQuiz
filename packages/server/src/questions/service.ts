@@ -9,15 +9,17 @@ import {
   type ContributionKind,
   type Report,
   type ReportReason,
+  type Role,
 } from '@openquiz/core';
 import type { Queryable } from '../db/types';
 import { categoryExists, insertVersion, loadVersion, mapContent, sameContent, validateContent } from './content';
 import { awardXp } from '../progression/xp';
 import { loadQuestionStats } from '../stats/service';
-import { getRoleInfo, nowOf, requirePermission } from './roles';
+import { getRoleInfo, loadThresholds, nowOf, requirePermission, roleSql } from './roles';
 import {
   QuestionError,
   type AdminQuestion,
+  type AdminQuestionSort,
   type ContributionItem,
   type ReportedQuestionItem,
   type MyContribution,
@@ -410,9 +412,19 @@ export interface AdminQuestionFilter {
   status?: QuestionStatus;
   categoryId?: string;
   search?: string;
+  language?: string;
+  sort?: AdminQuestionSort;
   limit?: number;
   offset?: number;
 }
+
+const QUESTION_ORDER: Record<AdminQuestionSort, string> = {
+  newest: 'q.created_at DESC',
+  oldest: 'q.created_at ASC',
+  plays_desc: 'plays DESC, q.created_at DESC',
+  plays_asc: 'plays ASC, q.created_at DESC',
+  reports: 'report_count DESC, q.created_at DESC',
+};
 
 export async function adminListQuestions(
   deps: QuestionDeps,
@@ -428,6 +440,7 @@ export async function adminListQuestions(
   };
   if (filter.status) add('q.status = ?', filter.status);
   if (filter.categoryId) add('q.category_id = ?', filter.categoryId);
+  if (filter.language) add('q.language = ?', filter.language);
   if (filter.search) add("v.text ILIKE ? ESCAPE '\\'", `%${filter.search.replace(/[\\%_]/g, (m) => `\\${m}`)}%`);
   const clause = where.length ? `WHERE ${where.join(' AND ')}` : '';
   const from = `FROM questions q JOIN question_versions v ON v.question_id = q.id AND v.version = q.current_version ${clause}`;
@@ -435,10 +448,16 @@ export async function adminListQuestions(
   const total = await deps.db.query<{ n: number }>(`SELECT count(*)::int AS n ${from}`, params);
   const limit = Math.min(Math.max(filter.limit ?? 50, 1), 200);
   const offset = Math.max(filter.offset ?? 0, 0);
+  // Eine Runde hat je Frage eine Zeile pro antwortendem Spieler, deshalb zählen die Runden, nicht die Zeilen.
   const { rows } = await deps.db.query<Record<string, any>>(
     `SELECT q.id, q.category_id, q.language, q.status, q.origin, q.created_at, v.text, v.answers, v.correct_index, v.source,
-            (SELECT count(*)::int FROM question_reports r WHERE r.question_id = q.id) AS report_count
-       ${from} ORDER BY q.created_at DESC, q.id LIMIT ${limit} OFFSET ${offset}`,
+            (SELECT count(*)::int FROM question_reports r WHERE r.question_id = q.id) AS report_count,
+            COALESCE(p.n, 0) AS plays
+       FROM questions q JOIN question_versions v ON v.question_id = q.id AND v.version = q.current_version
+       LEFT JOIN (SELECT question_id, count(DISTINCT (game_id, round_index))::int AS n
+                    FROM answer_log GROUP BY question_id) p ON p.question_id = q.id
+       ${clause}
+      ORDER BY ${QUESTION_ORDER[filter.sort ?? 'newest']}, q.id LIMIT ${limit} OFFSET ${offset}`,
     params,
   );
   const stats = await loadQuestionStats(deps.db, rows.map((r) => r.id));
@@ -452,6 +471,7 @@ export async function adminListQuestions(
       origin: r.origin,
       content: mapContent(r),
       reportCount: r.report_count,
+      plays: r.plays,
       stats: stats.get(r.id) ?? null,
       createdAt: new Date(r.created_at),
     })),
@@ -552,29 +572,68 @@ export interface AdminAccount {
   email: string | null;
   isGuest: boolean;
   isAdmin: boolean;
+  role: Role;
   gamesPlayed: number;
   createdAt: Date;
 }
 
-/** Sucht Konten nach Spitzname oder E-Mail (nur Admins). */
-export async function adminSearchAccounts(deps: QuestionDeps, adminId: string, search: string): Promise<AdminAccount[]> {
+export interface AdminAccountFilter {
+  /** Teil von Spitzname oder E-Mail. */
+  search?: string;
+  /** Gast (ohne E-Mail) oder registriert. */
+  status?: 'guest' | 'registered';
+  role?: Role;
+  minGames?: number;
+  maxGames?: number;
+  limit?: number;
+  offset?: number;
+}
+
+/** Konten, neueste zuerst, filterbar (nur Admins). */
+export async function adminListAccounts(
+  deps: QuestionDeps,
+  adminId: string,
+  filter: AdminAccountFilter = {},
+): Promise<{ accounts: AdminAccount[]; total: number }> {
   await requirePermission(deps, adminId, 'manage_users');
-  const pattern = `%${search.trim().replace(/[\\%_]/g, (m) => `\\${m}`)}%`;
+  const params: unknown[] = [];
+  const param = (value: unknown) => `$${params.push(value)}`;
+  const role = roleSql(await loadThresholds(deps.db), nowOf(deps), param);
+
+  const where: string[] = ['true'];
+  const search = filter.search?.trim();
+  if (search) {
+    const pattern = param(`%${search.replace(/[\\%_]/g, (m) => `\\${m}`)}%`);
+    where.push(`(nickname ILIKE ${pattern} ESCAPE '\\' OR email ILIKE ${pattern} ESCAPE '\\')`);
+  }
+  if (filter.status) where.push(`is_guest = ${param(filter.status === 'guest')}`);
+  if (filter.role) where.push(`role = ${param(filter.role)}`);
+  if (filter.minGames !== undefined) where.push(`games_played >= ${param(filter.minGames)}`);
+  if (filter.maxGames !== undefined) where.push(`games_played <= ${param(filter.maxGames)}`);
+
+  const base = `FROM (SELECT id, nickname, email::text AS email, is_guest, is_admin, games_played, created_at, ${role} AS role
+                        FROM accounts WHERE deleted_at IS NULL) a
+               WHERE ${where.join(' AND ')}`;
+  const limit = Math.min(Math.max(filter.limit ?? 50, 1), 200);
+  const offset = Math.max(filter.offset ?? 0, 0);
+  const total = await deps.db.query<{ n: number }>(`SELECT count(*)::int AS n ${base}`, params);
   const { rows } = await deps.db.query<Record<string, any>>(
-    `SELECT id, nickname, email::text AS email, is_guest, is_admin, games_played, created_at FROM accounts
-      WHERE deleted_at IS NULL AND (nickname ILIKE $1 ESCAPE '\\' OR email::text ILIKE $1 ESCAPE '\\')
-      ORDER BY created_at DESC LIMIT 50`,
-    [pattern],
+    `SELECT * ${base} ORDER BY created_at DESC, id LIMIT ${limit} OFFSET ${offset}`,
+    params,
   );
-  return rows.map((r) => ({
-    id: r.id,
-    nickname: r.nickname,
-    email: r.email ?? null,
-    isGuest: r.is_guest,
-    isAdmin: r.is_admin,
-    gamesPlayed: r.games_played,
-    createdAt: new Date(r.created_at),
-  }));
+  return {
+    total: total.rows[0]!.n,
+    accounts: rows.map((r) => ({
+      id: r.id,
+      nickname: r.nickname,
+      email: r.email ?? null,
+      isGuest: r.is_guest,
+      isAdmin: r.is_admin,
+      role: r.role,
+      gamesPlayed: r.games_played,
+      createdAt: new Date(r.created_at),
+    })),
+  };
 }
 
 export { getRoleInfo };

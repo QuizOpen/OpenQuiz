@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { createGuest, createSession, deleteAccount, getAccount, getSessionAccount, redeemLink, requestLogin } from '../src';
+import { adminDeleteAccount, createGuest, createSession, deleteAccount, getAccount, getSessionAccount, redeemLink, requestLogin } from '../src';
 import { createFriendGame, getGame, joinFriendGame, listGames } from '../src/games';
 import { HOUR } from '../src/auth/config';
 import { createTestEnv, lastLogin, makeAccount, makeUser, playFriendGame, seedQuestions, type TestEnv } from './helpers';
@@ -154,5 +154,29 @@ describe('Konto löschen', () => {
     const a = await makeAccount(db());
     await deleteAccount(env.services, a);
     await expect(deleteAccount(env.services, a)).rejects.toMatchObject({ name: 'AuthError', code: 'unauthenticated' });
+  });
+});
+
+describe('Konto durch einen Admin löschen', () => {
+  it('löscht Gäste, Spieler und andere Admins', async () => {
+    const admin = await makeUser(db(), 'admin');
+    const targets = [await makeAccount(db(), { guest: true }), await makeUser(db()), await makeUser(db(), 'admin')];
+    for (const id of targets) {
+      await adminDeleteAccount(env.services, admin, id);
+      expect(await getAccount(db(), id)).toBeNull();
+    }
+  });
+
+  it('ist Admins vorbehalten und nimmt weder das eigene noch ein unbekanntes Konto', async () => {
+    const admin = await makeUser(db(), 'admin');
+    await makeUser(db(), 'admin');
+    const reviewer = await makeUser(db(), 'reviewer');
+    const player = await makeUser(db());
+
+    await expect(adminDeleteAccount(env.services, reviewer, player)).rejects.toMatchObject({ code: 'forbidden' });
+    await expect(adminDeleteAccount(env.services, admin, admin)).rejects.toMatchObject({ code: 'invalid_state' });
+    await expect(adminDeleteAccount(env.services, admin, '00000000-0000-0000-0000-000000000000')).rejects.toMatchObject({ code: 'not_found' });
+    expect(await getAccount(db(), player)).not.toBeNull();
+    expect(await getAccount(db(), admin)).not.toBeNull();
   });
 });
