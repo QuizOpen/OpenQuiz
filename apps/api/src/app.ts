@@ -31,6 +31,7 @@ import {
   joinFriendGame,
   leaveQueue,
   listGames,
+  markResultSeen,
   pollMatch,
   redeemCode,
   redeemLink,
@@ -445,6 +446,12 @@ export function createApp(ctx: ApiContext) {
     .post('/api/games/:id/forfeit', async (c) =>
       c.json(await forfeitGame(services.games, gameId(c), requireAccount(c).id)),
     )
+
+    // Das Ergebnis wurde angezeigt: die Partie steht danach nicht mehr unter „Neue Ergebnisse“.
+    .post('/api/games/:id/seen', async (c) => {
+      await markResultSeen(services.games, gameId(c), requireAccount(c).id);
+      return c.json({ ok: true });
+    })
 
     // Revanche: startet sofort eine neue Freundespartie gegen denselben Gegner.
     .post('/api/games/:id/rematch', async (c) => c.json(await startRematch(services.games, gameId(c), requireAccount(c).id), 201))

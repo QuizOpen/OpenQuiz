@@ -5,6 +5,7 @@ import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Build;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
@@ -39,7 +40,7 @@ final class NotificationHelper {
             case "your_turn": return "Dein Gegner hat gespielt. Jetzt bist du an der Reihe.";
             case "game_started": return "Ein Gegner ist deiner Partie beigetreten.";
             case "reminder": return "Deine Partie wartet auf dich, sonst läuft sie bald ab.";
-            case "game_finished": return "Sieh dir das Ergebnis an.";
+            case "game_finished": return "Wie ist deine Partie ausgegangen? Sieh nach.";
             case "idle": return "Du bist in einer Partie am Zug.";
             case "last_call": return "Eine Partie läuft in weniger als 4 Stunden ab.";
             default: return "";
@@ -52,6 +53,8 @@ final class NotificationHelper {
         if (!manager.areNotificationsEnabled()) return;
         ensureChannel(context);
         Intent open = new Intent(context, MainActivity.class).setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        // Mit der Partie als Daten führt der Tipp dorthin (NotifyPlugin meldet den Link der Oberfläche).
+        if (gameId != null) open.setAction(Intent.ACTION_VIEW).setData(Uri.parse("openquiz://game/" + gameId));
         PendingIntent pending = PendingIntent.getActivity(context, 0, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         android.app.Notification n = new NotificationCompat.Builder(context, CHANNEL_ID)
                 .setSmallIcon(R.mipmap.ic_launcher)

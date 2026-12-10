@@ -403,6 +403,17 @@ describe('Benachrichtigungsdienst', () => {
     expect(kinds).toEqual(['your_turn', 'game_finished']);
     expect(sent.map((s) => s.payload.kind)).toEqual(['your_turn', 'game_finished']);
     expect(sent[0]!.payload.body).toContain('Bob');
+    expect(sent[1]!.payload.body).toBe('Gewonnen oder verloren? Sieh dir das Ergebnis gegen Bob an.');
+  });
+
+  it('fragt beim frühen Verfall nicht nach Sieg oder Niederlage', async () => {
+    const { a, b, sent, sender } = await setup();
+    await addSubscription(env.deps.db, a, { channel: 'unifiedpush', endpoint: 'https://push.example/up/1' }, env.clock.now);
+    const notifier = createNotifier({ db: env.deps.db, senders: { unifiedpush: sender('up') } });
+    const { rows } = await env.deps.db.query("INSERT INTO games (mode, status, lapsed, player0_id, player1_id) VALUES ('friend','cancelled',true,$1,$2) RETURNING id", [a, b]);
+    await notifier.notify({ accountId: a, gameId: rows[0]!.id as string, kind: 'game_finished' });
+    await notifier.settled();
+    expect(sent[0]!.payload.body).toBe('Deine Partie gegen Bob ist verfallen.');
   });
 });
 

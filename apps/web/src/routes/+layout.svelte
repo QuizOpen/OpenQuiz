@@ -11,7 +11,7 @@
   import { APP_MODE } from '#lib/api.ts';
   let { children } = $props();
 
-  // Android öffnet Anmeldelinks aus der E-Mail in der App; hier geht es zur Bestätigungsseite.
+  // Android öffnet Anmeldelinks aus der E-Mail und Benachrichtigungen in der App; hier geht es zur passenden Seite.
   onMount(() => {
     const stop = onAppLink((path) => void goto(path));
     return () => void stop.then((off) => off());
