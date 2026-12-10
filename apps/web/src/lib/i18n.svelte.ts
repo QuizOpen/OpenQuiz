@@ -110,6 +110,7 @@ const de = {
   'home.inviteOpen': 'Einladung offen',
   'home.friend': 'Freund',
   'home.turnBadge': 'Dran',
+  'home.rematched': 'Revanche gestartet',
 
   'role.player': 'Spieler',
   'role.author': 'Autor',
@@ -529,6 +530,7 @@ const en: Record<Key, Msg> = {
   'home.inviteOpen': 'Invitation open',
   'home.friend': 'Friend',
   'home.turnBadge': 'Your turn',
+  'home.rematched': 'Rematch started',
 
   'role.player': 'Player',
   'role.author': 'Author',

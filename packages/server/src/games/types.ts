@@ -95,6 +95,8 @@ export interface GameSummary {
   status: GameDetail['status'];
   mode: GameDetail['mode'];
   lapsed: GameDetail['lapsed'];
+  /** Aus dieser Partie ist eine Revanche entstanden, die läuft oder zu Ende gespielt wurde (nicht abgebrochen). */
+  rematched: boolean;
   inviteCode: string | null;
   opponent: OpponentInfo | null;
   myTurn: boolean;

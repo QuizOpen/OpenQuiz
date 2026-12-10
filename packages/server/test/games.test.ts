@@ -250,6 +250,32 @@ describe('Revanche', () => {
   });
 });
 
+describe('Revanche in der Partienliste', () => {
+  const rematched = async (accountId: string, gameId: string) => (await listGames(deps, accountId)).find((g) => g.id === gameId)?.rematched;
+
+  it('markiert nur die Ausgangspartie, bei beiden Spielern', async () => {
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db);
+    const older = await playFriendGame(deps, a, b, [true, false]);
+    const old = await playFriendGame(deps, a, b, [true, false]);
+    expect(await rematched(a, old)).toBe(false);
+    const { gameId } = await startRematch(deps, old, a);
+    expect(await rematched(a, old)).toBe(true);
+    expect(await rematched(b, old)).toBe(true);
+    expect(await rematched(a, older)).toBe(false);
+    expect(await rematched(a, gameId)).toBe(false);
+  });
+
+  it('nimmt die Markierung zurück, wenn die Revanche abgelehnt wird', async () => {
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db);
+    const old = await playFriendGame(deps, a, b, [true, false]);
+    const { gameId } = await startRematch(deps, old, a);
+    await declineRematch(deps, gameId, b);
+    expect(await rematched(a, old)).toBe(false);
+  });
+});
+
 describe('Revanche ablehnen', () => {
   async function openRematch() {
     const a = await makeAccount(deps.db);
