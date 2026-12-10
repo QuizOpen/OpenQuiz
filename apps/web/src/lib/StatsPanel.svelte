@@ -131,7 +131,7 @@
           <tbody>
             {#each overview.categories as c (c.id)}
               <tr>
-                <td class="catcell"><CategoryIcon id={c.id} size={20} /> {categoryName(c.id, c.name)}{#if !language} <span class="muted">{c.language.toUpperCase()}</span>{/if}</td>
+                <td class="catcell"><CategoryIcon id={c.id} size={20} /> {categoryName(c.id, c.name)}</td>
                 <td>{pct(c.rate)}</td>
                 <td>{c.answers}</td>
                 <td>{c.offered ? `${pct(c.chosen / c.offered)} (${c.chosen}/${c.offered})` : '–'}</td>
