@@ -28,6 +28,8 @@ final class NotificationHelper {
             case "game_started": return "Neue Partie";
             case "reminder": return "Erinnerung";
             case "game_finished": return "Partie beendet";
+            case "idle": return "Lange nicht gesehen";
+            case "last_call": return "Letzte Chance";
             default: return "OpenQuiz";
         }
     }
@@ -38,6 +40,8 @@ final class NotificationHelper {
             case "game_started": return "Ein Gegner ist deiner Partie beigetreten.";
             case "reminder": return "Deine Partie wartet auf dich, sonst läuft sie bald ab.";
             case "game_finished": return "Sieh dir das Ergebnis an.";
+            case "idle": return "Du bist in einer Partie am Zug.";
+            case "last_call": return "Eine Partie läuft in weniger als 4 Stunden ab.";
             default: return "";
         }
     }

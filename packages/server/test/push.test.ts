@@ -240,6 +240,34 @@ describe('Benachrichtigungsdienst', () => {
     return { a, b, sent, sender };
   }
 
+  it('nimmt die Erinnerung an Abwesende ins Postfach und nennt den Gegner', async () => {
+    const { a, b, sent, sender } = await setup();
+    const g: GameDeps = { db: env.deps.db, now: env.deps.now, rng: env.deps.rng };
+    const { inviteCode } = await createFriendGame(g, a);
+    const { gameId } = await joinFriendGame(g, inviteCode, b);
+    await addSubscription(env.deps.db, a, { channel: 'fcm', endpoint: 'tok' }, env.clock.now);
+    const notifier = createNotifier({ db: env.deps.db, now: env.deps.now, senders: { fcm: sender('fcm') } });
+
+    await notifier.notify({ accountId: a, gameId, kind: 'idle' });
+    await notifier.settled();
+    expect(sent[0]!.payload).toMatchObject({ title: 'Lange nicht gesehen', body: 'Du bist in deiner Partie gegen Bob am Zug.' });
+    expect((await listNotifications(env.deps.db, a, 0)).items).toEqual([expect.objectContaining({ kind: 'idle', gameId })]);
+  });
+
+  it('nennt in der letzten Warnung die verbleibende Zeit', async () => {
+    const { a, b, sent, sender } = await setup();
+    const g: GameDeps = { db: env.deps.db, now: env.deps.now, rng: env.deps.rng };
+    const { inviteCode } = await createFriendGame(g, a);
+    const { gameId } = await joinFriendGame(g, inviteCode, b);
+    await addSubscription(env.deps.db, a, { channel: 'fcm', endpoint: 'tok' }, env.clock.now);
+    const notifier = createNotifier({ db: env.deps.db, now: env.deps.now, senders: { fcm: sender('fcm') } });
+
+    await notifier.notify({ accountId: a, gameId, kind: 'last_call' });
+    await notifier.settled();
+    expect(sent[0]!.payload).toMatchObject({ title: 'Letzte Chance', body: 'Dir bleiben weniger als 4 Stunden für deinen Zug gegen Bob.' });
+    expect((await listNotifications(env.deps.db, a, 0)).items).toEqual([expect.objectContaining({ kind: 'last_call', gameId })]);
+  });
+
   it('legt zuerst ein Postfach-Eintrag an und stellt dann an alle Geräte zu', async () => {
     const { a, b, sent, sender } = await setup();
     const { gameId } = await (async () => {

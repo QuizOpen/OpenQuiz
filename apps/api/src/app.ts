@@ -154,7 +154,9 @@ export function createApp(ctx: ApiContext) {
     const header = c.req.header('authorization');
     const token = header?.startsWith('Bearer ') ? header.slice(7).trim() : (getCookie(c, SESSION_COOKIE) ?? null);
     c.set('token', token);
-    c.set('account', token ? await getSessionAccount(services.db, token, now()) : null);
+    // Das Postfach fragt die F-Droid-App im Hintergrund ab (die Weboberfläche nie): keine Aktivität des Spielers.
+    const background = c.req.path === '/api/notifications';
+    c.set('account', token ? await getSessionAccount(services.db, token, now(), { background }) : null);
     await next();
   };
   app.use('/api/*', loadSession);

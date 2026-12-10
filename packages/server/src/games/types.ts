@@ -21,7 +21,7 @@ export class GameError extends DomainError<GameErrorCode> {
   }
 }
 
-export type NotificationKind = 'game_started' | 'your_turn' | 'reminder' | 'game_finished';
+export type NotificationKind = 'game_started' | 'your_turn' | 'reminder' | 'game_finished' | 'idle' | 'last_call';
 
 /** Wird vom Benachrichtigungsdienst (Web-Push, UnifiedPush, FCM) implementiert. */
 export interface Notifier {

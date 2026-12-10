@@ -114,7 +114,7 @@ let accountCounter = 0;
 export async function makeAccount(db: Queryable, opts: { guest?: boolean; nickname?: string; elo?: number } = {}): Promise<string> {
   const n = ++accountCounter;
   const { rows } = await db.query<{ id: string }>(
-    'INSERT INTO accounts (nickname, email, elo, created_at) VALUES ($1, $2, $3, $4) RETURNING id',
+    'INSERT INTO accounts (nickname, email, elo, created_at, last_active_at) VALUES ($1, $2, $3, $4, $4) RETURNING id',
     [opts.nickname ?? `Spieler${n}`, opts.guest ? null : `spieler${n}@example.com`, opts.elo ?? 1000, new Date(T0.getTime() + n)],
   );
   return rows[0]!.id;

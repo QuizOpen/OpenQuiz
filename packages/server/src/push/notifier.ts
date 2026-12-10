@@ -1,3 +1,4 @@
+import { GAME_CONFIG } from '@openquiz/core';
 import type { Db } from '../db/types';
 import { renderMessage, type Language, type Message } from '../messages';
 import type { NotificationKind, Notifier } from '../games/types';
@@ -22,6 +23,8 @@ const TEXTS: Record<NotificationKind, { title: Message; body: Message }> = {
   your_turn: { title: 'Du bist dran', body: '{name} hat gespielt.' },
   reminder: { title: 'Erinnerung', body: '{name} wartet auf deinen Zug.' },
   game_finished: { title: 'Partie beendet', body: 'Sieh dir das Ergebnis gegen {name} an.' },
+  idle: { title: 'Lange nicht gesehen', body: 'Du bist in deiner Partie gegen {name} am Zug.' },
+  last_call: { title: 'Letzte Chance', body: 'Dir bleiben weniger als {hours} Stunden für deinen Zug gegen {name}.' },
 };
 
 const FALLBACK_NAME: Record<Language, string> = { de: 'Dein Gegner', en: 'Your opponent' };
@@ -56,7 +59,7 @@ export function createNotifier(opts: NotifierOptions): BackgroundNotifier {
       gameId,
       url: `/game/${gameId}`,
       title: renderMessage(title, language),
-      body: renderMessage(body, language, { name }),
+      body: renderMessage(body, language, { name, hours: GAME_CONFIG.lastCallBeforeForfeitHours }),
     };
 
     await Promise.all(

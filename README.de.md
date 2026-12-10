@@ -63,9 +63,11 @@ wartet nicht, sondern macht mit der nächsten Partie weiter. Die Zeit läuft ers
   Technik & Computer sowie Politik & Gesellschaft.
 - Nach jeder Runde kannst du dir die Fragen noch einmal in Ruhe ansehen und falsche oder unklare Fragen melden
   (siehe [Fragenkatalog](#der-fragenkatalog-fehler-melden-fragen-beisteuern)).
-- Nach 24 Stunden ohne Zug gibt es eine Erinnerung, nach 72 Stunden gilt die Partie als aufgegeben. Haben bis
+- Nach 24 Stunden ohne Zug gibt es eine Erinnerung und 4 Stunden vor Ablauf eine letzte; nach 72 Stunden gilt die
+  Partie als aufgegeben. Haben bis
   dahin noch nicht beide die erste Runde gespielt, wird sie stattdessen abgebrochen: kein Sieger, keine Wertung,
   keine XP. Du kannst auch selbst aufgeben; das zählt immer als Niederlage.
+- Bist du seit 12 Stunden am Zug und warst in der Zeit nicht da, bekommst du einmal eine Benachrichtigung.
 - Gäste können 3 Partien gleichzeitig spielen, Spieler mit gesichertem Konto 30.
 - Gespielt wird auf **Deutsch oder Englisch**; die Sprache stellst du oben über die Flagge um. Fragen kommen nur
   in Partien derselben Sprache vor.

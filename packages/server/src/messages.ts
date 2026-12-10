@@ -139,6 +139,11 @@ const CATALOG = {
   'Erinnerung': 'Reminder',
   '{name} wartet auf deinen Zug.': '{name} is waiting for your move.',
   'Partie beendet': 'Game over',
+  'Letzte Chance': 'Last chance',
+  'Dir bleiben weniger als {hours} Stunden für deinen Zug gegen {name}.':
+    'You have less than {hours} hours left for your move against {name}.',
+  'Lange nicht gesehen': 'Long time no see',
+  'Du bist in deiner Partie gegen {name} am Zug.': 'It is your turn in your game against {name}.',
   'Sieh dir das Ergebnis gegen {name} an.': 'See your result against {name}.',
 } as const satisfies Record<string, string>;
 

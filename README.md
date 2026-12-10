@@ -62,9 +62,11 @@ you do not wait, you carry on with your next game. The clock only starts when yo
   Art & Culture, Music, Film & TV, Literature, Food & Drink, Technology & Computers, and Politics & Society.
 - After each round you can look at the questions again and report wrong or unclear ones
   (see [the question catalogue](#the-question-catalogue-report-mistakes-contribute-questions)).
-- After 24 hours without a move there is a reminder, after 72 hours the game counts as given up. If both players have not
+- After 24 hours without a move there is a reminder and another one 4 hours before time runs out; after 72 hours the game
+  counts as given up. If both players have not
   yet played the first round by then, it is cancelled instead: no winner, no rating, no XP. You can also give up yourself;
   that always counts as a loss.
+- If it has been your turn for 12 hours and you have not been around in that time, you get one notification.
 - Guests can play 3 games at once, players with a secured account 30.
 - You can play in **English or German**; switch the language with the flag at the top. Questions only appear in games of
   the same language.
