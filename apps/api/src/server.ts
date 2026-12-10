@@ -2,7 +2,6 @@ import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { serve } from '@hono/node-server';
-import { serveStatic } from '@hono/node-server/serve-static';
 import {
   authConfig,
   cleanupInactiveGuests,
@@ -28,6 +27,7 @@ import {
 import { createApp } from './app';
 import { certFingerprintsFromEnv } from './app-links';
 import { operatorFromEnv } from './operator';
+import { serveWeb } from './web';
 
 function required(name: string): string {
   const value = process.env[name];
@@ -88,11 +88,9 @@ async function main() {
     push: { vapidPublicKey: vapid?.publicKey ?? null, fcmEnabled: Boolean(fcmJson), allowPrivateEndpoints: allowPrivate },
   });
 
-  // Gebauten Web-Client ausliefern (Single-Page-App mit Fallback auf index.html).
   const webDist = resolve(process.env.WEB_DIST ?? fileURLToPath(new URL('../../web/build', import.meta.url)));
   if (existsSync(webDist)) {
-    app.use('/*', serveStatic({ root: webDist }));
-    app.get('/*', serveStatic({ path: resolve(webDist, 'index.html') }));
+    serveWeb(app, webDist, baseUrl);
   } else {
     console.warn(`Kein Web-Build unter ${webDist}; es wird nur die API ausgeliefert.`);
   }

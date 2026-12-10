@@ -10,6 +10,7 @@
   import Avatar from '#lib/Avatar.svelte';
   import { i18n, languageName, t } from '#lib/i18n.svelte.ts';
   import { pct } from '#lib/stats.ts';
+  import { isBot } from '#lib/bot.ts';
 
   let games = $state<GameSummary[]>([]);
   /** Kurzstatistik für die Startseite; fehlt sie (Netz, Fehler), erscheint die Karte einfach nicht. */
@@ -79,7 +80,8 @@
         if (m.matched) await goto(`/game/${m.gameId}`);
         else if (m.waiting) startSearchPolling();
         // Erster Start ohne Partie: gleich einen Zufallsgegner suchen, damit man sofort losspielen kann.
-        else if (consumeFirstStart() && !games.length) await findRandom();
+        // Nicht für Bots: Sie bekämen einen echten Spieler zugeteilt und würden nie ziehen.
+        else if (consumeFirstStart() && !games.length && !isBot(navigator.userAgent)) await findRandom();
       } catch (e) {
         fail(e);
       } finally {
@@ -151,6 +153,14 @@
     return g.winner === g.mySlot ? t('home.won') : t('home.lost');
   }
 </script>
+
+<!-- Wer noch keine Partie hat (auch Suchmaschinen), erfährt, worum es geht. -->
+{#if !APP_MODE && !loading && !games.length}
+  <section class="intro">
+    <h1>{t('home.introTitle')}</h1>
+    <p class="muted">{t('home.introText')}</p>
+  </section>
+{/if}
 
 {#if loading}
   <p class="muted">{t('common.loading')}</p>
@@ -296,6 +306,9 @@
 {/snippet}
 
 <style>
+  .intro { margin-bottom: 1rem; text-align: center; }
+  .intro h1 { font-size: 1.4rem; margin: 0 0 0.25rem; }
+  .intro p { margin: 0; }
   .bar { height: 8px; border-radius: 99px; background: var(--border); overflow: hidden; }
   .fill { height: 100%; background: var(--primary); }
   .game { text-decoration: none; color: var(--text); }
