@@ -21,6 +21,7 @@ import {
   processInactivity,
   purgeRateLimitEvents,
   purgeStaleQueue,
+  remindIdlePlayers,
   smtpConfigFromEnv,
   type Mailer,
 } from '@openquiz/server';
@@ -115,6 +116,9 @@ async function main() {
   every(10 * 60_000, 'Inaktivität', async () => {
     const r = await processInactivity(games);
     if (r.reminded || r.expired) console.log('Inaktivität:', r);
+    // Nach dem Verfall, damit niemand an eine gerade beendete Partie erinnert wird.
+    const idle = await remindIdlePlayers(games);
+    if (idle) console.log(`Abwesende Spieler erinnert: ${idle}`);
   });
   every(60_000, 'Warteschlange', () => purgeStaleQueue(games));
   every(60 * 60_000, 'Rate-Limits', () => purgeRateLimitEvents(db, new Date(Date.now() - 2 * 86_400_000)));

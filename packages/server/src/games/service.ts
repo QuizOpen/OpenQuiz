@@ -13,6 +13,7 @@ import {
   currentActor,
   dayKey,
   forfeit as coreForfeit,
+  markLastCallSent,
   markReminderSent,
   openQuestion,
   other,
@@ -28,6 +29,7 @@ import {
   type Slot,
   type Tally,
 } from '@openquiz/core';
+import { LAST_SEEN_RESOLUTION_MS } from '../auth/sessions';
 import type { Queryable } from '../db/types';
 import { awardXp } from '../progression/xp';
 import { recordProgress } from '../stats/record';
@@ -844,16 +846,18 @@ export async function processInactivity(
   let expired = 0;
 
   // Nur Partien, bei denen `checkInactivity` etwas tun kann: lange genug ohne Zug und noch nicht erinnert,
-  // oder schon verfallen. `last_activity_at` folgt dem Zustand (`saveState`), der Index deckt die Bedingung.
+  // kurz vor dem Verfall und noch nicht gewarnt, oder schon verfallen. `last_activity_at` folgt dem Zustand (`saveState`), der Index deckt die Bedingung.
   // Alle aktiven Partien einzeln zu sperren und zu laden, kostete mit vielen Spielern jeden Lauf viel Zeit.
   const { rows } = await deps.db.query<{ id: string }>(
     `SELECT id FROM games
       WHERE status = 'active' AND last_activity_at <= $1
-        AND (last_activity_at <= $2 OR NOT coalesce((state->>'reminderSent')::boolean, false))
+        AND (last_activity_at <= $2 OR NOT coalesce((state->>'reminderSent')::boolean, false)
+             OR (last_activity_at <= $3 AND NOT coalesce((state->>'lastCallSent')::boolean, false)))
       ORDER BY last_activity_at, id`,
     [
       new Date(now.getTime() - Math.min(GAME_CONFIG.reminderAfterHours, GAME_CONFIG.forfeitAfterHours) * HOUR),
       new Date(now.getTime() - GAME_CONFIG.forfeitAfterHours * HOUR),
+      new Date(now.getTime() - (GAME_CONFIG.forfeitAfterHours - GAME_CONFIG.lastCallBeforeForfeitHours) * HOUR),
     ],
   );
   for (const { id } of rows) {
@@ -865,6 +869,11 @@ export async function processInactivity(
         await saveState(tx, game.id, markReminderSent(game.state));
         reminded++;
         return [{ accountId: playerId(game, status.slot), kind: 'reminder' }];
+      }
+      if (status.kind === 'last_call') {
+        await saveState(tx, game.id, markLastCallSent(game.state));
+        reminded++;
+        return [{ accountId: playerId(game, status.slot), kind: 'last_call' }];
       }
       if (status.kind === 'expired') {
         expired++;
@@ -883,6 +892,46 @@ export async function processInactivity(
   const cutoff = new Date(now.getTime() - cfg(deps).inviteTtlDays * DAY);
   const removed = await deps.db.query(`DELETE FROM games WHERE status = 'waiting' AND created_at < $1`, [cutoff]);
   return { reminded, expired, invitesRemoved: removed.rowCount };
+}
+
+/**
+ * Erinnert Spieler, die seit `idleReminderAfterHours` nicht da waren und am Zug sind, einmal pro Abwesenheit.
+ * Auch der Zug muss so lange offen sein: Sonst folgte auf „Du bist dran“ Minuten später schon die Erinnerung.
+ * Die Nachricht führt zu der Partie, die am längsten auf den Spieler wartet.
+ */
+export async function remindIdlePlayers(deps: GameDeps): Promise<number> {
+  const now = nowOf(deps);
+  const waitingSince = new Date(now.getTime() - GAME_CONFIG.idleReminderAfterHours * HOUR);
+  // `last_active_at` hinkt bis zu seiner Auflösung hinterher; ohne den Aufschlag käme die Erinnerung zu früh.
+  const idleSince = new Date(waitingSince.getTime() - LAST_SEEN_RESOLUTION_MS);
+  const { rows } = await deps.db.query<{ account_id: string; game_id: string; player0_id: string | null; state: GameState }>(
+    `SELECT a.id AS account_id, g.id AS game_id, g.player0_id, g.state
+       FROM games g JOIN accounts a ON a.id = g.player0_id OR a.id = g.player1_id
+      WHERE g.status = 'active' AND g.last_activity_at <= $1
+        AND a.deleted_at IS NULL AND a.last_active_at <= $2
+        AND (a.idle_notified_at IS NULL OR a.idle_notified_at < a.last_active_at)
+      ORDER BY g.last_activity_at, g.id`,
+    [waitingSince, idleSince],
+  );
+  // Wer am Zug ist, steht nur in core. Je Spieler zählt die erste (am längsten wartende) Partie.
+  const due = new Map<string, string>();
+  for (const r of rows) {
+    const myTurn = currentActor(r.state)?.slot === (r.player0_id === r.account_id ? 0 : 1);
+    if (myTurn && !due.has(r.account_id)) due.set(r.account_id, r.game_id);
+  }
+  let reminded = 0;
+  for (const [accountId, gameId] of due) {
+    // Erst vermerken, dann senden, damit zwei API-Prozesse niemanden doppelt erinnern.
+    const claimed = await deps.db.query(
+      `UPDATE accounts SET idle_notified_at = $2
+        WHERE id = $1 AND (idle_notified_at IS NULL OR idle_notified_at < last_active_at)`,
+      [accountId, now],
+    );
+    if (!claimed.rowCount) continue;
+    await notify(deps, accountId, gameId, 'idle');
+    reminded++;
+  }
+  return reminded;
 }
 
 export interface ReviewedQuestion {

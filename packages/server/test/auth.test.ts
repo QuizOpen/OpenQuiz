@@ -151,6 +151,26 @@ describe('Sitzungen', () => {
     expect(await lastSeen()).toBe(env.clock.now.getTime());
   });
 
+  it('zählen Abrufe im Hintergrund nicht als Aktivität des Spielers', async () => {
+    const { account, sessionToken } = await createGuest(env.deps, { ip: '5.5.5.10' });
+    const times = async () =>
+      (await env.deps.db.query<{ seen: Date; active: Date }>(
+        'SELECT last_seen_at AS seen, last_active_at AS active FROM accounts WHERE id = $1',
+        [account.id],
+      )).rows[0]!;
+    const created = env.clock.now.getTime();
+
+    env.clock.advance(61 * MINUTE);
+    await getSessionAccount(env.deps.db, sessionToken, env.clock.now, { background: true });
+    expect((await times()).seen.getTime()).toBe(env.clock.now.getTime());
+    expect((await times()).active.getTime()).toBe(created);
+
+    // Gleich danach öffnet der Spieler die App: zählt, auch wenn `last_seen_at` noch frisch ist.
+    env.clock.advance(MINUTE);
+    await getSessionAccount(env.deps.db, sessionToken, env.clock.now);
+    expect((await times()).active.getTime()).toBe(env.clock.now.getTime());
+  });
+
   it('werden nach Ablauf gelöscht, Login-Token einen Tag später', async () => {
     const { sessionToken } = await createGuest(env.deps, { ip: '5.5.5.9' });
     await requestLogin(env.deps, { email: 'weg@example.com', ip: '5.5.5.9' });

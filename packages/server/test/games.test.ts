@@ -20,6 +20,7 @@ import {
   joinFriendGame,
   listGames,
   processInactivity,
+  remindIdlePlayers,
   startRematch,
   submitAnswer,
   type GameDeps,
@@ -714,6 +715,77 @@ describe('Übersicht', () => {
   });
 });
 
+describe('Erinnerung an abwesende Spieler', () => {
+  const seen = (id: string) => deps.db.query('UPDATE accounts SET last_active_at = $2 WHERE id = $1', [id, env.clock.now]);
+
+  it('kommt nach 12 Stunden, einmal pro Abwesenheit', async () => {
+    const { gameId, a } = await startedGame();
+    events.length = 0;
+
+    // `last_active_at` ist nur auf eine Stunde genau; früher als 12 Stunden darf nichts kommen.
+    env.clock.advance(12 * HOUR);
+    expect(await remindIdlePlayers(deps)).toBe(0);
+
+    env.clock.advance(1 * HOUR + 1000);
+    expect(await remindIdlePlayers(deps)).toBe(1);
+    expect(events).toEqual([{ accountId: a, gameId, kind: 'idle' }]);
+    expect(await remindIdlePlayers(deps)).toBe(0);
+
+    // Wer wieder da war und erneut verschwindet, wird erneut erinnert.
+    env.clock.advance(HOUR);
+    await seen(a);
+    env.clock.advance(14 * HOUR);
+    expect(await remindIdlePlayers(deps)).toBe(1);
+  });
+
+  it('erinnert nur, wer am Zug ist, und erst, wenn der Zug 12 Stunden offen ist', async () => {
+    const { gameId, a, b } = await startedGame();
+    await seen(a);
+    events.length = 0;
+
+    // b ist lange weg, aber a ist am Zug.
+    env.clock.advance(20 * HOUR);
+    await seen(a);
+    expect(await remindIdlePlayers(deps)).toBe(0);
+
+    // a spielt seine Runde; b bekommt „Du bist dran“ und nicht gleich noch die Erinnerung hinterher.
+    await playOut(deps, gameId, [a, b], [true, true], 4);
+    events.length = 0;
+    expect(await remindIdlePlayers(deps)).toBe(0);
+
+    env.clock.advance(12 * HOUR);
+    await seen(a);
+    expect(await remindIdlePlayers(deps)).toBe(1);
+    expect(events).toEqual([{ accountId: b, gameId, kind: 'idle' }]);
+  });
+
+  it('erinnert nicht an beendete Partien oder offene Einladungen', async () => {
+    const { gameId, a } = await startedGame();
+    await forfeitGame(deps, gameId, a);
+    const waiting = await makeAccount(deps.db);
+    await createFriendGame(deps, waiting);
+    events.length = 0;
+
+    env.clock.advance(14 * HOUR);
+    expect(await remindIdlePlayers(deps)).toBe(0);
+    expect(events).toEqual([]);
+  });
+
+  it('schickt eine Nachricht, zu der Partie, die am längsten auf den Spieler wartet', async () => {
+    const first = await startedGame();
+    env.clock.advance(HOUR);
+    // Zweite Partie, in der derselbe Spieler beginnt.
+    const other = await makeAccount(deps.db);
+    const { inviteCode } = await createFriendGame(deps, other);
+    await joinFriendGame(deps, inviteCode, first.a);
+    events.length = 0;
+
+    env.clock.advance(14 * HOUR);
+    expect(await remindIdlePlayers(deps)).toBe(1);
+    expect(events).toEqual([{ accountId: first.a, gameId: first.gameId, kind: 'idle' }]);
+  });
+});
+
 describe('Inaktivität', () => {
   it('erinnert nach 24 Stunden einmalig und lässt nach 72 Stunden verfallen', async () => {
     const { gameId, a, b } = await startedGame();
@@ -736,6 +808,28 @@ describe('Inaktivität', () => {
     expect(detail.status).toBe('forfeited');
     expect(detail.view?.winner).toBe(1); // Bob gewinnt, Alice war am Zug und hat nicht gespielt
     expect(events.at(-1)).toEqual({ accountId: b, gameId, kind: 'game_finished' });
+  });
+
+  it('warnt 4 Stunden vor dem Verfall noch einmal, auch bei jedem neuen Zug wieder', async () => {
+    const { gameId, a, b } = await startedGame();
+    events.length = 0;
+    env.clock.advance(25 * HOUR);
+    await processInactivity(deps);
+
+    env.clock.advance(42 * HOUR);
+    expect(await processInactivity(deps)).toMatchObject({ reminded: 0, expired: 0 });
+    env.clock.advance(HOUR);
+    expect(await processInactivity(deps)).toMatchObject({ reminded: 1, expired: 0 });
+    expect(events.map((e) => e.kind)).toEqual(['reminder', 'last_call']);
+    expect(events.at(-1)).toEqual({ accountId: a, gameId, kind: 'last_call' });
+    expect(await processInactivity(deps)).toMatchObject({ reminded: 0 });
+
+    // Nach den Zügen von a gilt die Warnung für b neu.
+    await playOut(deps, gameId, [a, b], [true, true], 4);
+    events.length = 0;
+    env.clock.advance(69 * HOUR);
+    expect(await processInactivity(deps)).toMatchObject({ reminded: 1, expired: 0 });
+    expect(events).toEqual([{ accountId: b, gameId, kind: 'last_call' }]);
   });
 
   it('bricht eine Partie ohne gemeinsame erste Runde ab, statt sie zu werten', async () => {

@@ -10,6 +10,7 @@ import {
   createGame,
   currentActor,
   forfeit,
+  markLastCallSent,
   markReminderSent,
   questionTimeLeft,
   scoreForSlot0,
@@ -279,6 +280,16 @@ describe('Inaktivität', () => {
     expect(checkInactivity(markReminderSent(g), 30 * HOUR)).toEqual({ kind: 'ok' });
   });
 
+  it('warnt 4 Stunden vor dem Verfall genau einmal', () => {
+    const g = markReminderSent(newGame());
+    expect(checkInactivity(g, 67 * HOUR)).toEqual({ kind: 'ok' });
+    expect(checkInactivity(g, 68 * HOUR)).toEqual({ kind: 'last_call', slot: 0 });
+    expect(checkInactivity(markLastCallSent(g), 70 * HOUR)).toEqual({ kind: 'ok' });
+    // Wurde die erste Erinnerung verpasst (Server aus), kommt nur noch die Warnung.
+    expect(checkInactivity(newGame(), 69 * HOUR)).toEqual({ kind: 'last_call', slot: 0 });
+    expect(checkInactivity(markLastCallSent(newGame()), 69 * HOUR)).toEqual({ kind: 'ok' });
+  });
+
   it('lässt die Partie nach 72 Stunden zugunsten des Wartenden verfallen', () => {
     let g = newGame();
     g = chooseCategory(g, 0, 'geo', questionsFor('geo'), 0);
@@ -303,9 +314,10 @@ describe('Inaktivität', () => {
 
   it('setzt Uhr und Erinnerungsmarke bei jeder Aktion zurück', () => {
     let g = newGame();
-    g = markReminderSent(g);
+    g = markLastCallSent(g);
     g = chooseCategory(g, 0, 'geo', questionsFor('geo'), 5 * HOUR);
     expect(g.reminderSent).toBe(false);
+    expect(g.lastCallSent).toBe(false);
     expect(g.lastActivityAt).toBe(5 * HOUR);
   });
 

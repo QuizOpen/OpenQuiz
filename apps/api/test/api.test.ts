@@ -691,6 +691,20 @@ describe('Benachrichtigungen über die API', () => {
     expect(inbox.body).toEqual({ items: [], latestId: 0 });
   });
 
+  it('wertet den Postfach-Abruf nicht als Aktivität des Spielers', async () => {
+    const { token, id } = await newGuest();
+    const old = new Date('2000-01-01T00:00:00Z');
+    await env.deps.db.query('UPDATE accounts SET last_seen_at = $2, last_active_at = $2 WHERE id = $1', [id, old]);
+    const active = async () =>
+      (await env.deps.db.query<{ t: Date }>('SELECT last_active_at AS t FROM accounts WHERE id = $1', [id])).rows[0]!.t.getTime();
+
+    expect((await call('GET', '/api/notifications?after=0', { token })).status).toBe(200);
+    expect(await active()).toBe(old.getTime());
+
+    expect((await call('GET', '/api/games', { token })).status).toBe(200);
+    expect(await active()).toBeGreaterThan(old.getTime());
+  });
+
   it('hält die Abfrage mit wait offen und begrenzt die Wartezeit', async () => {
     const { token } = await newGuest();
     const started = Date.now();
