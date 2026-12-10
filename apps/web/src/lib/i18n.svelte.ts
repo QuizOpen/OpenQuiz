@@ -38,6 +38,7 @@ const de = {
   'lang.en': 'Englisch',
   'footer.imprint': 'Impressum',
   'footer.privacy': 'Datenschutz',
+  'footer.rules': 'Spielregeln und Funktionen',
   'legal.notConfigured': 'Der Betreiber dieser Instanz hat seine Angaben noch nicht hinterlegt.',
 
   // Benutzermenü
@@ -77,7 +78,7 @@ const de = {
   'delete.failed': 'Löschen fehlgeschlagen',
 
   // Startseite
-  'home.introTitle': 'Das freie Quizduell',
+  'home.introTitle': 'Das freie Wissensduell',
   'home.introText': 'Zwei Spieler, sechs Runden, 18 Fragen: Spiele online gegen Freunde oder Zufallsgegner, wann es dir passt. Kostenlos, ohne Werbung und ohne Anmeldung. OpenQuiz ist Open Source, und den Fragenkatalog pflegen alle gemeinsam.',
   'home.noConnection': 'Keine Verbindung',
   'home.serverAddress': 'Server-Adresse',
@@ -441,6 +442,7 @@ const en: Record<Key, Msg> = {
   'lang.en': 'English',
   'footer.imprint': 'Legal notice',
   'footer.privacy': 'Privacy',
+  'footer.rules': 'Rules and features',
   'legal.notConfigured': 'The operator of this instance has not yet provided their details.',
 
   'menu.nickname': 'Nickname',
@@ -478,7 +480,7 @@ const en: Record<Key, Msg> = {
   'delete.button': 'Delete account permanently',
   'delete.failed': 'Deletion failed',
 
-  'home.introTitle': 'The free quiz duel',
+  'home.introTitle': 'The free knowledge duel',
   'home.introText': 'Two players, six rounds, 18 questions: play online against friends or random opponents, whenever it suits you. Free, no ads and no sign-up. OpenQuiz is open source, and everyone looks after the questions together.',
   'home.noConnection': 'No connection',
   'home.serverAddress': 'Server address',
@@ -876,6 +878,9 @@ export function t(key: Key, params: Params = {}): string {
   if (typeof msg === 'function') return msg(params);
   return msg.replace(/\{(\w+)\}/g, (_, k) => (k in params ? String(params[k]) : `{${k}}`));
 }
+
+/** Infoseite mit Spielregeln in der Sprache der Oberfläche (eigenes HTML, nicht Teil der App). */
+export const rulesPath = (): string => (i18n.lang === 'de' ? '/spielregeln' : '/en/rules');
 
 /** Name einer Sprache in der aktuellen Oberflächensprache (z. B. „Englisch“). */
 export function languageName(code: string): string {

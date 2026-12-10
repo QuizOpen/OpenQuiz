@@ -74,7 +74,8 @@ export default defineConfig(({ mode }) => {
     server: {
       port: Number(env.WEB_PORT || 5173),
       // Im Entwicklungsmodus leitet Vite API-Aufrufe an den lokalen Server weiter.
-      proxy: { '/api': `http://localhost:${env.PORT || 3000}` },
+      // Die Infoseiten liefert auch in der Entwicklung die API (apps/api/src/info.ts).
+      proxy: Object.fromEntries(['/api', '/info/', '/spielregeln', '/en/rules'].map((path) => [path, `http://localhost:${env.PORT || 3000}`])),
     },
   };
 });

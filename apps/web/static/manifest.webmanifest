@@ -1,7 +1,7 @@
 {
   "name": "OpenQuiz",
   "short_name": "OpenQuiz",
-  "description": "Rundenbasiertes Quizduell als Open-Source-Projekt",
+  "description": "Rundenbasiertes Wissensduell als Open-Source-Projekt",
   "lang": "de",
   "start_url": "/",
   "display": "standalone",

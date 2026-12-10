@@ -2,6 +2,8 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { serveStatic } from '@hono/node-server/serve-static';
 import type { Context, Env, Hono } from 'hono';
+import { INFO_PAGES } from './info';
+import { shareTags } from './share';
 
 /** Seiten, die Suchmaschinen aufnehmen dürfen. Alles andere (Partien, Einladungslinks, Anmeldung) bleibt draußen. */
 const INDEXABLE = new Set(['/', '/impressum', '/datenschutz']);
@@ -15,15 +17,9 @@ Sitemap: ${origin}/sitemap.xml
 
 const sitemapXml = (origin: string) => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>${origin}/</loc></url>
+${['/', ...INFO_PAGES.map((p) => p.path)].map((path) => `  <url><loc>${origin}${path}</loc></url>`).join('\n')}
 </urlset>
 `;
-
-/** Bild der Linkvorschau (Messenger, soziale Netze); die Angabe braucht eine absolute Adresse. */
-const shareTags = (origin: string) => `<meta property="og:image" content="${origin}/og-image.jpg" />
-    <meta property="og:image:width" content="1024" />
-    <meta property="og:image:height" content="500" />
-    <meta name="twitter:card" content="summary_large_image" />`;
 
 /** Nur Startseite: maßgebliche Adresse und der Seitenname für die Suchergebnisse. */
 const homeTags = (origin: string) => `<link rel="canonical" href="${origin}/" />
