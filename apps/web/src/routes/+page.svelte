@@ -8,7 +8,7 @@
   import { watchTurns } from '#lib/notifications.svelte.ts';
   import RankCard from '#lib/RankCard.svelte';
   import Avatar from '#lib/Avatar.svelte';
-  import { i18n, languageName, t } from '#lib/i18n.svelte.ts';
+  import { i18n, languageName, rulesPath, t } from '#lib/i18n.svelte.ts';
   import { pct } from '#lib/stats.ts';
   import { isBot } from '#lib/bot.ts';
 
@@ -170,6 +170,7 @@
   <section class="intro">
     <h1>{t('home.introTitle')}</h1>
     <p class="muted">{t('home.introText')}</p>
+    <a href={rulesPath()} data-sveltekit-reload>{t('footer.rules')}</a>
   </section>
 {/if}
 

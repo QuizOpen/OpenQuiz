@@ -1,0 +1,268 @@
+# OpenQuiz
+
+[English](README.md) | **Deutsch**
+
+**Das freie Wissensduell: Zwei Spieler, sechs Runden, 18 Fragen – und ein Fragenkatalog, den alle gemeinsam pflegen.**
+
+Du spielst gegen Freunde oder gegen Zufallsgegner, wann und wo es dir passt: Jeder zieht, wenn er Zeit hat, und
+niemand muss vor dem Bildschirm auf den anderen warten. Der Quellcode ist offen, und wer will, betreibt seinen
+eigenen Server.
+
+### Jetzt mitspielen: [www.openquiz.de](https://www.openquiz.de)
+
+Das ist die offene Instanz des Projekts. Du brauchst kein Konto: Seite öffnen, losspielen. Eine E-Mail-Adresse
+verknüpfst du erst, wenn du deinen Fortschritt sichern oder auf einem zweiten Gerät weiterspielen willst.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/01-start.png" width="210" alt="Startseite mit laufenden Partien"><br><sub>Startseite</sub></td>
+    <td align="center"><img src="docs/screenshots/05-frage.png" width="210" alt="Eine Frage mit vier Antworten und Countdown"><br><sub>Frage mit Countdown</sub></td>
+    <td align="center"><img src="docs/screenshots/07-sieg.png" width="210" alt="Sieg-Bildschirm mit Elo-Gewinn"><br><sub>Sieg</sub></td>
+    <td align="center"><img src="docs/screenshots/14-rangliste-woche.png" width="210" alt="Wochenrangliste"><br><sub>Rangliste</sub></td>
+  </tr>
+</table>
+
+> Alle Screenshots in dieser Anleitung stammen von einer Testinstanz mit erfundenen Spielern.
+
+## Inhalt
+
+- [So läuft eine Partie](#so-läuft-eine-partie)
+- [Gegen wen du spielst](#gegen-wen-du-spielst)
+- [Fortschritt, Ranglisten und Avatar](#fortschritt-ranglisten-und-avatar)
+- [Der Fragenkatalog: Fehler melden, Fragen beisteuern](#der-fragenkatalog-fehler-melden-fragen-beisteuern)
+- [Auf dem Handy und mit Benachrichtigungen](#auf-dem-handy-und-mit-benachrichtigungen)
+- [Eigene Instanz, Entwicklung und Betrieb](#eigene-instanz-entwicklung-und-betrieb)
+
+## So läuft eine Partie
+
+Eine Partie hat **6 Runden** mit je **3 Fragen**. Jede Frage hat **vier Antwortmöglichkeiten** und **20 Sekunden**
+Zeit; läuft sie ab, zählt die Frage als falsch. Am Ende gewinnt, wer mehr der 18 Fragen richtig beantwortet hat.
+
+Die Partie ist **asynchron**: Du und dein Gegner müsst nicht gleichzeitig online sein. Wer eine Runde gespielt hat,
+wartet nicht, sondern macht mit der nächsten Partie weiter. Die Zeit läuft erst, wenn du auf „Zug starten“ tippst.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/02-kategorie.png" width="210" alt="Auswahl aus drei Kategorien"><br><sub><b>1.</b> Wer eine Runde eröffnet, wählt eine von drei Kategorien.</sub></td>
+    <td align="center"><img src="docs/screenshots/03-duell-intro.png" width="210" alt="Animierte Ankündigung der gewählten Kategorie"><br><sub><b>2.</b> Die Kategorie wird angekündigt …</sub></td>
+    <td align="center"><img src="docs/screenshots/04-zug-starten.png" width="210" alt="Du bist wieder dran, Zug starten"><br><sub><b>3.</b> … oder, wenn dein Gegner schon gewählt hat, siehst du die Kategorie und startest deinen Zug.</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/05-frage.png" width="210" alt="Frage mit vier Antworten und Fortschrittsbalken"><br><sub><b>4.</b> Drei Fragen pro Runde, jede mit 20 Sekunden.</sub></td>
+    <td align="center"><img src="docs/screenshots/06-antwort.png" width="210" alt="Richtige Antwort grün markiert, Tipp des Gegners als Avatar"><br><sub><b>5.</b> Sofort die Auflösung – und was dein Gegner getippt hat.</sub></td>
+    <td align="center"><img src="docs/screenshots/07-sieg.png" width="210" alt="Gewonnen mit Elo-Anzeige und Rundenübersicht"><br><sub><b>6.</b> Nach der sechsten Runde steht das Ergebnis fest.</sub></td>
+  </tr>
+</table>
+
+**Gut zu wissen**
+
+- Jede Runde mischt leichte, mittlere und schwere Fragen. Wie schwer eine Frage ist, ergibt sich aus der Trefferquote
+  aller Spieler, nicht aus einer Schätzung.
+- Eine Kategorie wird in derselben Partie nur einmal gespielt. Zur Auswahl stehen Geografie, Geschichte,
+  Wissenschaft, Natur & Tiere, Sport, Kunst & Kultur, Musik, Film & TV, Literatur, Essen & Trinken,
+  Technik & Computer sowie Politik & Gesellschaft.
+- Nach jeder Runde kannst du dir die Fragen noch einmal in Ruhe ansehen und falsche oder unklare Fragen melden
+  (siehe [Fragenkatalog](#der-fragenkatalog-fehler-melden-fragen-beisteuern)).
+- Nach 24 Stunden ohne Zug gibt es eine Erinnerung, nach 72 Stunden gilt die Partie als aufgegeben. Haben bis
+  dahin noch nicht beide die erste Runde gespielt, wird sie stattdessen abgebrochen: kein Sieger, keine Wertung,
+  keine XP. Du kannst auch selbst aufgeben; das zählt immer als Niederlage.
+- Gäste können 3 Partien gleichzeitig spielen, Spieler mit gesichertem Konto 30.
+- Gespielt wird auf **Deutsch oder Englisch**; die Sprache stellst du oben über die Flagge um. Fragen kommen nur
+  in Partien derselben Sprache vor.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/08-rueckblick.png" width="210" alt="Rückblick auf eine Runde mit Melden-Funktion"><br><sub>Rückblick auf eine Runde: Antworten beider Spieler, Fragen melden</sub></td>
+    <td align="center"><img src="docs/screenshots/25-englisch.png" width="210" alt="Startseite auf Englisch"><br><sub>Die Oberfläche gibt es auch auf Englisch</sub></td>
+  </tr>
+</table>
+
+## Gegen wen du spielst
+
+### Freunde per Einladungslink
+
+Unter „Gegen Freund spielen“ bekommst du deinen **persönlichen Einladungslink**. Schick ihn per Messenger oder E-Mail
+weiter (auf dem Handy öffnet „Teilen“ direkt das Teilen-Menü): Wer ihn öffnet, kann die Herausforderung sofort annehmen – **ganz ohne Konto**. Der Link läuft nie
+ab und lässt sich beliebig oft benutzen, jeder neue Besucher startet eine neue Partie gegen dich.
+
+Nach einer gemeinsamen Partie kannst du den Gegner als **Freund speichern**. Deine Freundesliste zeigt laufende
+Partien und lässt dich mit einem Tipp neu herausfordern; nach einer Freundespartie geht auch eine **Revanche** direkt.
+Wer zur Revanche eingeladen wird, kann sie **ablehnen**, solange er selbst noch keine Frage beantwortet hat: Die Partie ist
+dann abgebrochen und geht in keine Statistik ein. Der Einladende darf trotzdem schon spielen.
+Freundespartien verändern keine Wertung, sie sind reiner Spaß.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/09-einladung.png" width="190" alt="Einladung teilen mit Link"><br><sub>Link teilen</sub></td>
+    <td align="center"><img src="docs/screenshots/10-herausforderung.png" width="190" alt="Lena fordert dich heraus"><br><sub>Der Freund nimmt an – ohne Konto</sub></td>
+    <td align="center"><img src="docs/screenshots/12-warten.png" width="190" alt="Jonas ist dran"><br><sub>Warten, bis der Gegner zieht</sub></td>
+    <td align="center"><img src="docs/screenshots/11-freunde.png" width="190" alt="Freundesliste und Einladungslink"><br><sub>Freunde und dein Link</sub></td>
+  </tr>
+</table>
+
+### Zufallsgegner
+
+Hast du gerade keinen Freund zur Hand, sucht OpenQuiz dir einen Gegner **gleicher Sprache und ähnlicher
+Spielstärke**. Du musst nicht warten: Lass die Seite einfach offen oder komm später zurück, die Partie beginnt, sobald
+jemand gefunden ist. Gesucht wird bis zu 24 Stunden.
+
+Nur Zufallspartien verändern deine **Elo-Zahl**, die Spielstärke. Gewinnst du gegen einen stärkeren Gegner, steigt sie
+stärker als bei einem Sieg gegen einen schwächeren.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/13-suche.png" width="210" alt="Suche nach einem Zufallsgegner"><br><sub>Gegnersuche</sub></td>
+    <td align="center"><img src="docs/screenshots/01-start.png" width="210" alt="Startseite: Du bist dran, Warten auf Gegner, Offene Einladungen, Beendet"><br><sub>Alle Partien auf einen Blick</sub></td>
+  </tr>
+</table>
+
+## Fortschritt, Ranglisten und Avatar
+
+- **XP und Level:** Jede Partie bringt Erfahrungspunkte, Siege mehr als Niederlagen. Wer an aufeinanderfolgenden Tagen
+  spielt, baut eine **Serie** auf und bekommt Bonus-XP. Auch angenommene Fragen und Korrekturen geben XP.
+- **Ranglisten:** Die **Wochenrangliste** (XP, wird jeden Montag um 0 Uhr zurückgesetzt), die **Gesamtrangliste**
+  nach Elo und die **Autoren-Rangliste** (angenommene Fragen). Du erscheinst nach 3 gespielten Partien. Mit „Nur
+  gesicherte Konten“ blendest du Gäste aus.
+- **Statistik:** Auf der Startseite stehen Partien, Siegquote und Trefferquote, „Mehr Statistiken“ öffnet die Seite mit
+  Siegen, Niederlagen und Unentschieden, deiner **Trefferquote gesamt** und allen Kategorien von gut nach schlecht (die
+  besten und schwächsten drei farbig hervorgehoben), deiner am häufigsten und am seltensten gewählten Kategorie und den
+  Gegnern, gegen die du am häufigsten gewonnen oder verloren hast.
+- **Avatar:** Wähle aus über 20 gezeichneten Tieren, 10 Hintergrundfarben und etwas Zubehör wie Brille, Krone oder Partyhut – oder würfle.
+- **Spitzname:** Gäste bekommen einen zufälligen Namen, den du jederzeit im Benutzermenü änderst.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/14-rangliste-woche.png" width="190" alt="Wochenrangliste"><br><sub>Diese Woche</sub></td>
+    <td align="center"><img src="docs/screenshots/15-rangliste-elo.png" width="190" alt="Gesamtrangliste nach Elo"><br><sub>Gesamt (Elo)</sub></td>
+    <td align="center"><img src="docs/screenshots/16-rangliste-autoren.png" width="190" alt="Autoren-Rangliste"><br><sub>Autoren</sub></td>
+    <td align="center"><img src="docs/screenshots/17-statistik.png" width="190" alt="Persönliche Statistik mit Trefferquote und Kategorien"><br><sub>Deine Statistik</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/31-statistik-flop.png" width="190" alt="Kategorien mit den schwächsten drei in Rot"><br><sub>Stärken und Schwächen</sub></td>
+    <td align="center"><img src="docs/screenshots/26-statistik-wahl.png" width="190" alt="Am häufigsten und am seltensten gewählte Kategorie"><br><sub>Kategoriewahl</sub></td>
+    <td align="center"><img src="docs/screenshots/27-start-statistik.png" width="190" alt="Kompaktstatistik auf der Startseite"><br><sub>Startseite</sub></td>
+    <td align="center"><img src="docs/screenshots/30-sieg-pokal.png" width="190" alt="Sieg mit Pokal vor dem Avatar"><br><sub>Sieg mit Pokal</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/28-revanche-einladung.png" width="190" alt="Einladung zur Revanche mit Ablehnen-Knopf"><br><sub>Revanche-Einladung</sub></td>
+    <td align="center"><img src="docs/screenshots/29-revanche-abgelehnt.png" width="190" alt="Abgebrochene Partie nach abgelehnter Revanche"><br><sub>Revanche abgelehnt</sub></td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/18-avatar.png" width="190" alt="Avatar-Editor"><br><sub>Avatar gestalten</sub></td>
+    <td align="center"><img src="docs/screenshots/19-menue.png" width="190" alt="Benutzermenü"><br><sub>Benutzermenü</sub></td>
+    <td align="center"><img src="docs/screenshots/24-anmelden.png" width="190" alt="Anmeldung per E-Mail-Link"><br><sub>Konto sichern</sub></td>
+    <td></td>
+  </tr>
+</table>
+
+### Konto sichern, wenn du willst
+
+Als Gast ist dein Fortschritt an dein Gerät gebunden. Mit **„Anmelden“** schickt dir OpenQuiz einen Link und einen
+Code per E-Mail – ein Passwort gibt es nicht. Beim ersten Anmelden wird dein Gastkonto mitsamt Partien, XP und Elo
+übernommen; auf einem zweiten Gerät meldest du dich genauso an.
+
+Willst du aufhören, löschst du dein Konto selbst: Benutzermenü → **„Konto löschen“**. Dein Profil, deine E-Mail-Adresse und
+dein Fortschritt verschwinden sofort. Beendete Partien bleiben für deine Gegner sichtbar, dort steht „Gelöschter Spieler“.
+
+## Der Fragenkatalog: Fehler melden, Fragen beisteuern
+
+Die über **18.000 Fragen** auf Deutsch und Englisch stammen aus freien Quellen (unter anderem Open Trivia DB) und
+aus Beiträgen der Spieler, und sie wachsen weiter. Damit sie gut bleiben, kann jeder mithelfen:
+
+1. **Fragen melden.** Ist eine Frage falsch, veraltet, unklar oder anstößig, meldest du sie nach der Runde. Melden
+   können Spieler, die die Frage in einer Partie gesehen haben; Meldungen registrierter Spieler zählen mehr als die von
+   Gästen. Genügend Meldungen **sperren** eine Frage, bis jemand sie geprüft hat.
+2. **Fragen und Korrekturen einreichen.** Wer mindestens 15 Partien gespielt hat, ein gesichertes Konto besitzt und
+   seit 7 Tagen dabei ist, wird **Autor** und darf neue Fragen vorschlagen oder bestehende korrigieren.
+3. **Prüfen und freigeben.** Autoren mit mindestens 20 angenommenen Beiträgen und einer Annahmequote von 80 % werden
+   **Reviewer**. Sie geben Beiträge frei oder lehnen sie mit einer Notiz ab und entscheiden über gesperrte Fragen.
+   Niemand prüft den eigenen Beitrag (Vier-Augen-Prinzip).
+4. **Administration.** Admins verwalten Fragen, Konten und Rollen und sehen Auswertungen: Trefferquote pro Frage und
+   Kategorie, damit zu leichte oder zu schwere Fragen auffallen.
+
+Wer eine Korrektur einreicht, bekommt sie nicht sofort ins Spiel: Eine **laufende Runde bleibt unverändert**; die neue
+Fassung gilt erst in Partien, deren Kategorie danach gewählt wird.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/20-beitrag.png" width="190" alt="Neue Frage einreichen"><br><sub>Frage einreichen</sub></td>
+    <td align="center"><img src="docs/screenshots/21-review.png" width="190" alt="Review-Warteschlange"><br><sub>Review: freigeben oder ablehnen</sub></td>
+    <td align="center"><img src="docs/screenshots/22-admin-fragen.png" width="190" alt="Administration der Fragen"><br><sub>Administration: Fragen</sub></td>
+    <td align="center"><img src="docs/screenshots/23-admin-statistik.png" width="190" alt="Administration: Statistik der Fragen"><br><sub>Administration: Statistik</sub></td>
+  </tr>
+</table>
+
+Die Fragen stehen unter **CC BY-SA 4.0**, genau wie der Open-Trivia-DB-Bestand, aus dem ein großer Teil stammt.
+
+## Auf dem Handy und mit Benachrichtigungen
+
+- **Im Browser:** Die Oberfläche ist für das Handy gebaut und lässt sich als **Web-App (PWA)** zum Startbildschirm
+  hinzufügen. Dann benachrichtigt sie dich per Web-Push, sobald du dran bist, eine Einladung angenommen wurde oder
+  eine Partie zu Ende ist. Im Benutzermenü schaltest du die Benachrichtigungen ein und aus.
+- **Android-App:** Dieselbe Oberfläche als App, in zwei Varianten: `fdroid` ohne jede Google-Bibliothek (die App
+  fragt im Hintergrund etwa alle 15 Minuten nach) und `play` mit Firebase-Benachrichtigungen. Die App verbindet sich
+  ohne weitere Einstellung mit [www.openquiz.de](https://www.openquiz.de); in den Einstellungen trägst du eine andere Instanz ein.
+  Bauen und Signieren beschreibt [docs/android.md](docs/android.md).
+
+## Eigene Instanz, Entwicklung und Betrieb
+
+Alles Weitere richtet sich an Menschen, die OpenQuiz selbst betreiben oder daran mitarbeiten.
+
+### Eigene Instanz betreiben
+
+OpenQuiz lässt sich mit Docker auf einem eigenen Server aufsetzen: Datenbank, App und tägliche Sicherung laufen
+über `docker compose`, die Startfragen werden beim ersten Start automatisch geladen. Die Schritte stehen in
+[docs/deploy.md](docs/deploy.md), Zahlen dazu, wie viele Spieler eine Instanz trägt, in
+[docs/performance.md](docs/performance.md).
+
+Eine eigene Instanz ist auch in der Android-App wählbar oder beim Bauen festlegbar
+(siehe [docs/android.md](docs/android.md)).
+
+### Aufbau
+
+```
+packages/core    Reine Spiellogik in TypeScript, ohne I/O: Partie, Elo, Rollen, Meldungen, XP
+packages/db      PostgreSQL-Migrationen
+packages/server  Konten, Partien, Fragen, Review, Ranglisten, Benachrichtigungen (ohne Web-Framework)
+apps/api         HTTP-API (Hono) und Auslieferung der Web-Oberfläche
+apps/web         Oberfläche (SvelteKit, Single-Page-App/PWA)
+apps/android     Android-Hülle (Capacitor) mit den Varianten fdroid und play
+data/questions   Startfragen und Importformat
+```
+
+Weiterführend: [Entwicklungsumgebung](docs/dev.md), [Fachbegriffe](GLOSSARY.md), [Entscheidungen](docs/adr/),
+[Betrieb](docs/deploy.md), [Last und Performance](docs/performance.md), [Android-App und Signieren](docs/android.md), [Versionen und Releases](docs/release.md).
+
+### Entwicklung
+
+Voraussetzung: Node.js 24 oder neuer.
+
+```bash
+npm install
+npm test          # Tests laufen gegen PGlite (Postgres im Prozess), kein Docker nötig
+npm run typecheck
+```
+
+Gegen ein echtes PostgreSQL testen (legt eine Wegwerf-Datenbank im Dev-Postgres an und löscht sie danach):
+
+```bash
+docker compose -f docker-compose.dev.yml up -d
+npm run test:pg
+```
+
+Lokal starten (Postgres und Mailpit aus `docker-compose.dev.yml`, Einstellungen in `.env` im Projektordner):
+
+```bash
+scripts/dev.sh start   # API auf Port 3000, Weboberfläche auf Port 5173, beide laden Codeänderungen neu
+```
+
+`scripts/dev.sh stop`, `restart`, `status` und `logs` steuern die Server; ihre Ausgabe liegt in `.logs/`.
+Im Vordergrund geht es auch einzeln mit `npm run dev:api` und `npm run dev:web`. Login ohne E-Mail, Datenbankzugang,
+Prüfbefehle und das Arbeiten mit mehreren Worktrees: [docs/dev.md](docs/dev.md).
+
+### Lizenz
+
+- Code: [AGPL-3.0-or-later](LICENSE)
+- Fragen unter `data/questions`: CC BY-SA 4.0 (kompatibel zur Open Trivia DB)

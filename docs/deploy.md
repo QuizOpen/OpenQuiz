@@ -24,9 +24,11 @@ Wie viele Spieler eine Instanz trägt und was mehr ermöglicht: [performance.md]
 
 ## Suchmaschinen und Linkvorschau
 
-Titel und Beschreibung stehen in `apps/web/src/app.html`. Was die öffentliche Adresse braucht (Canonical, Vorschaubild,
+Titel und Beschreibung stehen in `apps/web/src/app.html`. Die Infoseiten `/spielregeln` und `/en/rules` sind fertiges
+HTML in `apps/web/info/` mit den Screenshots aus `docs/screenshots/`, englische in `en/` (`apps/api/src/info.ts`); ändern sich Regeln oder
+Funktionen, gehören beide READMEs und beide Seiten zusammen angepasst. Was die öffentliche Adresse braucht (Canonical, Vorschaubild,
 `/robots.txt`, `/sitemap.xml`), erzeugt die API beim Ausliefern aus `PUBLIC_BASE_URL` (`apps/api/src/web.ts`).
-Aufgenommen werden nur Startseite, Impressum und Datenschutzerklärung, alle anderen Seiten tragen `X-Robots-Tag: noindex`.
+Aufgenommen werden nur Startseite, Infoseiten, Impressum und Datenschutzerklärung, alle anderen Seiten tragen `X-Robots-Tag: noindex`.
 Der Reverse-Proxy muss diese Pfade deshalb an die App durchreichen.
 
 ## Impressum und Datenschutzerklärung

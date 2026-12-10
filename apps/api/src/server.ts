@@ -26,6 +26,7 @@ import {
 } from '@openquiz/server';
 import { createApp } from './app';
 import { certFingerprintsFromEnv } from './app-links';
+import { serveInfo } from './info';
 import { operatorFromEnv } from './operator';
 import { serveWeb } from './web';
 
@@ -87,6 +88,8 @@ async function main() {
     androidCertSha256: certFingerprintsFromEnv(process.env),
     push: { vapidPublicKey: vapid?.publicKey ?? null, fcmEnabled: Boolean(fcmJson), allowPrivateEndpoints: allowPrivate },
   });
+
+  serveInfo(app, baseUrl);
 
   const webDist = resolve(process.env.WEB_DIST ?? fileURLToPath(new URL('../../web/build', import.meta.url)));
   if (existsSync(webDist)) {
