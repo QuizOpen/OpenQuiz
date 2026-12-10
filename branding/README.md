@@ -8,7 +8,7 @@ Zwei Sprechblasen (Duell) mit Fragezeichen. Farben: Indigo `#4338ca`, Bernstein 
 - `foreground.svg` – Vordergrund für adaptive Android-Icons (Hintergrundfarbe in `ic_launcher_background.xml`)
 - `render-icons.mjs` – erzeugt alle PNGs (Aufruf siehe Dateikopf)
 - `feature-graphic.svg` – Funktionsgrafik für Google Play und F-Droid (1024×500); `render-feature-graphic.mjs` rendert sie nach
-  `fastlane/metadata/android/de-DE/images/featureGraphic.jpg` (JPEG ohne Alphakanal, wie Play es verlangt). Aufruf mit
+  `fastlane/metadata/android/de-DE/images/featureGraphic.jpg` (JPEG ohne Alphakanal, wie Play es verlangt) und kopiert sie nach `apps/web/static/og-image.jpg` (Linkvorschau der Website). Aufruf mit
   dem Playwright-Image: `docker run --rm -v "$PWD:/work" -w /work --user "$(id -u):$(id -g)" -e HOME=/tmp mcr.microsoft.com/playwright:v1.65.2-noble node branding/render-feature-graphic.mjs`
   (Version des Images = Version des Pakets `playwright`)
 

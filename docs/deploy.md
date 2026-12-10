@@ -22,6 +22,13 @@
 
 Wie viele Spieler eine Instanz trägt und was mehr ermöglicht: [performance.md](performance.md).
 
+## Suchmaschinen und Linkvorschau
+
+Titel und Beschreibung stehen in `apps/web/src/app.html`. Was die öffentliche Adresse braucht (Canonical, Vorschaubild,
+`/robots.txt`, `/sitemap.xml`), erzeugt die API beim Ausliefern aus `PUBLIC_BASE_URL` (`apps/api/src/web.ts`).
+Aufgenommen werden nur Startseite, Impressum und Datenschutzerklärung, alle anderen Seiten tragen `X-Robots-Tag: noindex`.
+Der Reverse-Proxy muss diese Pfade deshalb an die App durchreichen.
+
 ## Impressum und Datenschutzerklärung
 
 Die Seiten `/impressum` und `/datenschutz` (im Footer verlinkt) zeigen Name, Anschrift und E-Mail-Adresse des Betreibers.

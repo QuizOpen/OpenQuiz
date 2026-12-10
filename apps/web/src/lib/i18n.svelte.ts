@@ -77,6 +77,8 @@ const de = {
   'delete.failed': 'Löschen fehlgeschlagen',
 
   // Startseite
+  'home.introTitle': 'Das freie Quizduell',
+  'home.introText': 'Zwei Spieler, sechs Runden, 18 Fragen: Spiele online gegen Freunde oder Zufallsgegner, wann es dir passt. Kostenlos, ohne Werbung und ohne Anmeldung. OpenQuiz ist Open Source, und den Fragenkatalog pflegen alle gemeinsam.',
   'home.noConnection': 'Keine Verbindung',
   'home.serverAddress': 'Server-Adresse',
   'home.playFriend': 'Gegen Freund spielen',
@@ -471,6 +473,8 @@ const en: Record<Key, Msg> = {
   'delete.button': 'Delete account permanently',
   'delete.failed': 'Deletion failed',
 
+  'home.introTitle': 'The free quiz duel',
+  'home.introText': 'Two players, six rounds, 18 questions: play online against friends or random opponents, whenever it suits you. Free, no ads and no sign-up. OpenQuiz is open source, and everyone looks after the questions together.',
   'home.noConnection': 'No connection',
   'home.serverAddress': 'Server address',
   'home.playFriend': 'Play a friend',
