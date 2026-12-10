@@ -126,13 +126,13 @@ export function createApp(ctx: ApiContext) {
       origin: (origin) => (ctx.corsOrigins.includes(origin) ? origin : null),
       credentials: true,
       allowHeaders: ['Content-Type', 'Authorization', 'Accept-Language'],
-      allowMethods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
+      allowMethods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
       maxAge: 600,
     }),
   );
 
   // CSRF-Schutz: CORS verbirgt nur die Antwort, ein fremdes Formular-POST würde trotzdem ausgeführt.
-  // Browser schicken bei POST, PATCH und DELETE immer einen Origin-Header mit; Anfragen ohne Origin
+  // Browser schicken bei POST, PUT, PATCH und DELETE immer einen Origin-Header mit; Anfragen ohne Origin
   // (curl, Skripte) kommen nicht aus einem Browser und tragen kein Cookie eines Opfers.
   app.use('/api/*', async (c, next) => {
     const origin = c.req.header('origin');

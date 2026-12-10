@@ -81,6 +81,19 @@ describe('Grundlagen', () => {
     expect(bad.headers.get('access-control-allow-origin')).toBeNull();
   });
 
+  // Lücke: PUT fehlte in der Liste, die App (fremder Ursprung) konnte keine Frage bearbeiten.
+  it('erlaubt im Preflight jede Methode, die eine Route benutzt', async () => {
+    const res = await call('OPTIONS', '/api/admin/questions/00000000-0000-0000-0000-000000000000', {
+      headers: { origin: 'https://app.example', 'access-control-request-method': 'PUT' },
+    });
+    expect(res.headers.get('access-control-allow-origin')).toBe('https://app.example');
+    const allowed = res.headers.get('access-control-allow-methods')!.split(',');
+    expect(allowed).toContain('PUT');
+    // ALL sind die Middlewares.
+    const used = app.routes.map((r) => r.method).filter((m) => m !== 'ALL');
+    expect(allowed).toEqual(expect.arrayContaining([...new Set(used)]));
+  });
+
   it('weist ungültige Eingaben mit 400 ab', async () => {
     const guest = await newGuest();
     const bad = await call('PATCH', '/api/me', { token: guest.token, body: { nickname: 5 } });
@@ -233,6 +246,17 @@ describe('Schutz vor CSRF', () => {
     expect(ok.status).toBe(200);
     expect((await call('GET', '/api/me', { token: guest.token, headers: { origin: 'https://evil.example' } })).status).toBe(200);
     expect((await call('PATCH', '/api/me', { token: guest.token, body: { nickname: 'OhneOrigin' } })).status).toBe(200);
+  });
+
+  it('prüft den Ursprung auch bei PUT', async () => {
+    const admin = await userWithRole('admin');
+    const { rows } = await env.deps.db.query('SELECT id FROM questions LIMIT 1');
+    const path = `/api/admin/questions/${rows[0]!.id as string}`;
+    const edit = (origin: string) => call('PUT', path, { token: admin.token, headers: { origin }, body: newQuestion() });
+    const forged = await edit('https://evil.example');
+    expect(forged.status).toBe(403);
+    expect(forged.body.error.code).toBe('forbidden');
+    expect((await edit('https://app.example')).status).toBe(200);
   });
 });
 
