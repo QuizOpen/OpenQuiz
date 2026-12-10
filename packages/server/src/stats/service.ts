@@ -186,9 +186,10 @@ export async function adminStatsOverview(
   const days = Math.min(Math.max(Math.round(opts.days ?? config.windowDays), 1), 3650);
   const since = new Date(nowOf(deps).getTime() - days * DAY);
   const language = opts.language ?? null;
-  // Antworten im Zeitraum, auf Kategorien der gewählten Sprache beschränkt.
-  const window = `answer_log l JOIN categories cat ON cat.id = l.category_id
-                  WHERE l.answered_at >= $1 AND ($2::text IS NULL OR cat.language = $2)`;
+  // Antworten im Zeitraum aus Partien der gewählten Sprache. Die Kategorien teilen sich alle Sprachen,
+  // `categories.language` sagt deshalb nichts darüber, in welcher Sprache gespielt wurde.
+  const window = `answer_log l JOIN games g ON g.id = l.game_id
+                  WHERE l.answered_at >= $1 AND ($2::text IS NULL OR g.language = $2)`;
 
   const [players, modes, categories, top] = await Promise.all([
     deps.db.query<Record<string, any>>(
@@ -210,25 +211,26 @@ export async function adminStatsOverview(
       [since, language],
     ),
     deps.db.query<Record<string, any>>(
-      `SELECT c.id, c.name, c.language, COALESCE(a.n, 0) AS n, COALESCE(a.c, 0) AS c,
+      `SELECT c.id, c.name, COALESCE(a.n, 0) AS n, COALESCE(a.c, 0) AS c,
               COALESCE(o.offered, 0) AS offered, COALESCE(o.chosen, 0) AS chosen
          FROM categories c
-         LEFT JOIN (SELECT category_id, count(*)::int AS n, (count(*) FILTER (WHERE correct))::int AS c
-                      FROM answer_log WHERE answered_at >= $1 GROUP BY category_id) a ON a.category_id = c.id
+         LEFT JOIN (SELECT l.category_id, count(*)::int AS n, (count(*) FILTER (WHERE l.correct))::int AS c
+                      FROM ${window} GROUP BY l.category_id) a ON a.category_id = c.id
          LEFT JOIN (SELECT x.cat, count(*)::int AS offered, (count(*) FILTER (WHERE x.cat = p.chosen))::int AS chosen
-                      FROM category_picks p CROSS JOIN LATERAL unnest(p.offered) AS x(cat)
-                     WHERE p.picked_at >= $1 GROUP BY x.cat) o ON o.cat = c.id
-        WHERE $2::text IS NULL OR c.language = $2
-        ORDER BY c.language, c.position, c.id`,
+                      FROM category_picks p JOIN games g ON g.id = p.game_id
+                     CROSS JOIN LATERAL unnest(p.offered) AS x(cat)
+                     WHERE p.picked_at >= $1 AND ($2::text IS NULL OR g.language = $2)
+                     GROUP BY x.cat) o ON o.cat = c.id
+        ORDER BY c.position, c.id`,
       [since, language],
     ),
     deps.db.query<Record<string, any>>(
       `SELECT a.id, a.nickname, a.is_guest, a.elo, count(DISTINCT l.game_id)::int AS games,
               count(*)::int AS n, (count(*) FILTER (WHERE l.correct))::int AS c
          FROM answer_log l
-         JOIN categories cat ON cat.id = l.category_id
+         JOIN games g ON g.id = l.game_id
          JOIN accounts a ON a.id = l.account_id
-        WHERE l.answered_at >= $1 AND ($2::text IS NULL OR cat.language = $2)
+        WHERE l.answered_at >= $1 AND ($2::text IS NULL OR g.language = $2)
         GROUP BY a.id ORDER BY count(*) DESC, a.id LIMIT 50`,
       [since, language],
     ),
@@ -243,7 +245,7 @@ export async function adminStatsOverview(
     categories: categories.rows.map((r) => ({
       id: r.id,
       name: r.name,
-      language: r.language,
+      language: '',
       answers: r.n,
       rate: rate(r.c, r.n),
       offered: r.offered,
