@@ -324,6 +324,7 @@
       <strong>{g.opponent?.nickname ?? (g.status === 'waiting' ? t('home.waitingForPlayer') : t('common.deletedPlayer'))}</strong>
       <div class="muted">
         {#if g.newResult}{t('home.gameOver')}{:else if g.status === 'finished' || g.status === 'forfeited' || g.status === 'cancelled'}{resultLabel(g)}{:else if g.status === 'waiting'}{t('home.inviteOpen')}{:else}{g.mode === 'random' ? t('common.randomOpponent') : t('home.friend')}{/if}
+        {#if g.rematched && !g.newResult}<span class="badge">{t('home.rematched')}</span>{/if}
       </div>
       </div>
     </div>

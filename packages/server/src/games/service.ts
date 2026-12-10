@@ -267,7 +267,8 @@ export async function startFriendGameNow(
   second: Player,
   actor: string,
   language: string,
-  rematch = false,
+  /** Ausgangspartie, wenn die neue eine Revanche ist. */
+  rematchOf: string | null = null,
 ): Promise<{ gameId: string; started: boolean }> {
   const now = nowOf(deps);
   if (starter.id === second.id) throw new GameError('self_join', 'Du kannst nicht gegen dich selbst spielen');
@@ -292,9 +293,9 @@ export async function startFriendGameNow(
       });
     }
     const { rows } = await tx.query<{ id: string }>(
-      `INSERT INTO games (mode, status, player0_id, language, rematch, last_activity_at, created_at)
-       VALUES ('friend', 'waiting', $1, $2, $4, $3, $3) RETURNING id`,
-      [starter.id, language, now, rematch],
+      `INSERT INTO games (mode, status, player0_id, language, rematch, rematch_of, last_activity_at, created_at)
+       VALUES ('friend', 'waiting', $1, $2, $4, $5, $3, $3) RETURNING id`,
+      [starter.id, language, now, rematchOf !== null, rematchOf],
     );
     const game = await loadGame(tx, rows[0]!.id, true);
     await startGame(deps, tx, game, starter.id, second.id, now);
@@ -314,7 +315,7 @@ export async function startRematch(deps: GameDeps, gameId: string, accountId: st
   const me = await loadOpponent(deps.db, accountId);
   const opponent = await loadOpponent(deps.db, slot === 0 ? game.player1_id : game.player0_id);
   if (!me || !opponent) throw new GameError('not_found', 'Dein Gegner hat kein Konto mehr');
-  const { gameId: next } = await startFriendGameNow(deps, me, opponent, accountId, game.language, true);
+  const { gameId: next } = await startFriendGameNow(deps, me, opponent, accountId, game.language, game.id);
   return { gameId: next };
 }
 
@@ -538,7 +539,7 @@ const ENDED_LIST_LIMIT = 100;
 export async function listGames(deps: GameDeps, accountId: string): Promise<GameSummary[]> {
   const newSince = new Date(nowOf(deps).getTime() - cfg(deps).newResultDays * DAY);
   const { rows } = await deps.db.query<
-    GameRow & { opp_id: string | null; opp_nickname: string; opp_avatar: string | null; opp_is_guest: boolean; new_result: boolean }
+    GameRow & { opp_id: string | null; opp_nickname: string; opp_avatar: string | null; opp_is_guest: boolean; new_result: boolean; rematched: boolean }
   >(
     `SELECT * FROM (
        SELECT ${GAME_COLUMN_NAMES.map((c) => `g.${c}`).join(', ')},
@@ -546,6 +547,7 @@ export async function listGames(deps: GameDeps, accountId: string): Promise<Game
               g.status IN ('waiting','active') AS open,
               g.status IN ('finished','forfeited') AND coalesce(g.finished_at > $2, false)
                 AND NOT CASE WHEN g.player0_id = $1 THEN g.result_seen0 ELSE g.result_seen1 END AS new_result,
+              EXISTS (SELECT 1 FROM games r WHERE r.rematch_of = g.id AND r.status <> 'cancelled') AS rematched,
               row_number() OVER (PARTITION BY g.status IN ('waiting','active') ORDER BY g.last_activity_at DESC, g.id) AS pos
          FROM games g
          LEFT JOIN accounts o ON o.deleted_at IS NULL
@@ -564,6 +566,7 @@ export async function listGames(deps: GameDeps, accountId: string): Promise<Game
       status: game.status,
       mode: game.mode,
       lapsed: game.lapsed,
+      rematched: game.rematched,
       inviteCode: game.status === 'waiting' ? game.invite_code : null,
       opponent: game.opp_id
         ? { id: game.opp_id, nickname: game.opp_nickname, avatar: game.opp_avatar, isGuest: game.opp_is_guest }
