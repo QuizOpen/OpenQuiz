@@ -12,7 +12,14 @@
   import { pct } from '#lib/stats.ts';
   import { isBot } from '#lib/bot.ts';
 
+  /** So viele Partien zeigen die gekürzten Listen zugeklappt. */
+  const COLLAPSED = 3;
+  /** So viele beendete zeigt die Liste aufgeklappt; die wartenden zeigt sie dann alle. */
+  const FINISHED_EXPANDED = 10;
+
   let games = $state<GameSummary[]>([]);
+  let allWaiting = $state(false);
+  let allFinished = $state(false);
   /** Kurzstatistik für die Startseite; fehlt sie (Netz, Fehler), erscheint die Karte einfach nicht. */
   let stats = $state<PlayerStats | null>(null);
   let loading = $state(true);
@@ -24,6 +31,8 @@
   let searching = $state(false);
   let serverInput = $state(serverUrl());
   let poll: ReturnType<typeof setInterval> | undefined;
+  /** Die Seite ist verlassen: Eine Anfrage, die erst jetzt zurückkommt, startet keine Abfrage mehr. */
+  let left = false;
 
   const fail = (e: unknown) => (error = e instanceof Error ? e.message : t('common.error'));
 
@@ -93,6 +102,7 @@
     const onVisible = () => document.visibilityState === 'visible' && !loading && load();
     document.addEventListener('visibilitychange', onVisible);
     return () => {
+      left = true;
       clearInterval(refresh);
       clearInterval(poll);
       clearTimeout(retry);
@@ -101,6 +111,7 @@
   });
 
   function startSearchPolling() {
+    if (left) return;
     searching = true;
     clearInterval(poll);
     poll = setInterval(async () => {
@@ -148,7 +159,7 @@
   const finished = $derived(games.filter((g) => g.status === 'finished' || g.status === 'forfeited' || g.status === 'cancelled'));
 
   function resultLabel(g: GameSummary) {
-    if (g.status === 'cancelled') return t('home.cancelled');
+    if (g.status === 'cancelled') return g.lapsed ? t('home.lapsed') : t('home.cancelled');
     if (g.winner === 'draw') return t('home.draw');
     return g.winner === g.mySlot ? t('home.won') : t('home.lost');
   }
@@ -217,9 +228,7 @@
     {#if waitingForOpponent.length}
       <section class="stack">
         <h2>{t('home.waitingForOpponent')}</h2>
-        {#each waitingForOpponent as g (g.id)}
-          {@render gameCard(g)}
-        {/each}
+        {@render shortList(waitingForOpponent, waitingForOpponent.length, allWaiting, () => (allWaiting = !allWaiting))}
       </section>
     {/if}
     {#if invites.length}
@@ -233,9 +242,7 @@
     {#if finished.length}
       <section class="stack">
         <h2>{t('home.finished')}</h2>
-        {#each finished.slice(0, 10) as g (g.id)}
-          {@render gameCard(g)}
-        {/each}
+        {@render shortList(finished, FINISHED_EXPANDED, allFinished, () => (allFinished = !allFinished))}
       </section>
     {/if}
     {#if !games.length}
@@ -287,6 +294,17 @@
   </div>
 {/if}
 
+{#snippet shortList(list: GameSummary[], max: number, expanded: boolean, toggle: () => void)}
+  {#each list.slice(0, expanded ? max : COLLAPSED) as g (g.id)}
+    {@render gameCard(g)}
+  {/each}
+  {#if list.length > COLLAPSED}
+    <button class="secondary" aria-expanded={expanded} onclick={toggle}>
+      {expanded ? t('home.showLess') : t('home.showMore', { n: Math.min(list.length, max) - COLLAPSED })}
+    </button>
+  {/if}
+{/snippet}
+
 {#snippet gameCard(g: GameSummary)}
   <a class="card row between game" href={`/game/${g.id}`}>
     <div class="row who">
@@ -294,7 +312,7 @@
       <div class="who-text">
       <strong>{g.opponent?.nickname ?? (g.status === 'waiting' ? t('home.waitingForPlayer') : t('common.deletedPlayer'))}</strong>
       <div class="muted">
-        {#if g.status === 'finished' || g.status === 'forfeited'}{resultLabel(g)}{:else if g.status === 'waiting'}{t('home.inviteOpen')}{:else}{g.mode === 'random' ? t('common.randomOpponent') : t('home.friend')}{/if}
+        {#if g.status === 'finished' || g.status === 'forfeited' || g.status === 'cancelled'}{resultLabel(g)}{:else if g.status === 'waiting'}{t('home.inviteOpen')}{:else}{g.mode === 'random' ? t('common.randomOpponent') : t('home.friend')}{/if}
       </div>
       </div>
     </div>

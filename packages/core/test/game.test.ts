@@ -282,13 +282,23 @@ describe('Inaktivität', () => {
   it('lässt die Partie nach 72 Stunden zugunsten des Wartenden verfallen', () => {
     let g = newGame();
     g = chooseCategory(g, 0, 'geo', questionsFor('geo'), 0);
-    // Slot 0 spielt seine drei Fragen, dann ist Slot 1 am Zug und lässt die Zeit verstreichen.
-    for (let i = 0; i < 3; i++) ({ state: g } = answer(g, 0, 1, 10 * HOUR, 1));
+    // Beide spielen die erste Runde, dann ist Slot 1 am Zug und lässt die Zeit verstreichen.
+    for (const slot of [0, 0, 0, 1, 1, 1] as const) ({ state: g } = answer(g, slot, 1, 10 * HOUR, 1));
     expect(checkInactivity(g, 10 * HOUR + 71 * HOUR).kind).not.toBe('expired');
     const expired = applyExpiry(g, 10 * HOUR + 72 * HOUR);
     expect(expired.status).toBe('forfeited');
     expect(expired.forfeitedBy).toBe(1);
     expect(expired.winner).toBe(0);
+  });
+
+  it('verfällt ohne Sieger, solange nicht beide die erste Runde gespielt haben', () => {
+    let g = newGame();
+    expect(checkInactivity(g, 72 * HOUR)).toEqual({ kind: 'lapsed', slot: 0 });
+    g = chooseCategory(g, 0, 'geo', questionsFor('geo'), 0);
+    // Slot 1 fehlt noch eine Antwort.
+    for (const slot of [0, 0, 0, 1, 1] as const) ({ state: g } = answer(g, slot, 1, 10 * HOUR, 1));
+    expect(checkInactivity(g, 10 * HOUR + 72 * HOUR)).toEqual({ kind: 'lapsed', slot: 1 });
+    expect(applyExpiry(g, 10 * HOUR + 72 * HOUR)).toBe(g);
   });
 
   it('setzt Uhr und Erinnerungsmarke bei jeder Aktion zurück', () => {

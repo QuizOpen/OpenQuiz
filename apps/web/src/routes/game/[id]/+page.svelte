@@ -266,7 +266,7 @@
 {/snippet}
 
 {#if !detail}
-  {#if error}<div class="card stack"><p class="error">{error}</p><a href="/">{t('common.home')}</a></div>{:else}<p class="muted">{t('common.loading')}</p>{/if}
+  {#if error}<div class="card stack"><p class="error">{error}</p><a class="button secondary" href="/">{t('common.home')}</a></div>{:else}<p class="muted">{t('common.loading')}</p>{/if}
 {:else if detail.status === 'waiting'}
   <div class="card stack">
     <h1>{t('game.shareInvite')}</h1>
@@ -276,12 +276,14 @@
   </div>
 {:else if detail.status === 'cancelled'}
   <div class="card stack">
-    <h1>{t('game.cancelledTitle')}</h1>
+    <h1>{detail.lapsed ? t('game.lapsedTitle') : t('game.cancelledTitle')}</h1>
     <div class="finale">
       <div class="finalist"><Avatar id={me.id} avatar={me.avatar} size={64} /><span class="fname">{me.nickname}</span></div>
       <div class="finalist"><Avatar id={opponent.id} avatar={opponent.avatar} size={64} /><span class="fname">{opponentName}</span></div>
     </div>
-    <p class="muted">{view?.mySlot === 1 ? t('game.cancelledByYou') : t('game.cancelledByOpponent', { name: opponentName })}</p>
+    <p class="muted">
+      {detail.lapsed ? t('game.lapsedText') : view?.mySlot === 1 ? t('game.cancelledByYou') : t('game.cancelledByOpponent', { name: opponentName })}
+    </p>
     <a class="button" href="/">{t('common.home')}</a>
   </div>
 {:else if view}
@@ -353,8 +355,10 @@
         <div class="finale" class:draw={view.winner === 'draw'}>
           {#each [{ p: me, slot: mySlot }, { p: opponent, slot: mySlot === 0 ? 1 : 0 }] as side (side.slot)}
             <div class="finalist" class:winner={view.winner === side.slot} class:loser={view.winner !== 'draw' && view.winner !== side.slot}>
-              <Avatar id={side.p.id} avatar={side.p.avatar} size={view.winner === side.slot ? 80 : 64} />
-              {#if view.winner === side.slot}<span class="trophy" aria-hidden="true">🏆</span>{/if}
+              <div class="portrait">
+                <Avatar id={side.p.id} avatar={side.p.avatar} size={view.winner === side.slot ? 80 : 64} />
+                {#if view.winner === side.slot}<span class="trophy" aria-hidden="true">🏆</span>{/if}
+              </div>
               <span class="fname">{side.p.nickname}</span>
             </div>
           {/each}
@@ -510,13 +514,14 @@
   @keyframes think { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-6deg); } 60% { transform: rotate(4deg); } }
   @keyframes dot { 0%, 60%, 100% { opacity: 0.25; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
   .finale { display: flex; justify-content: center; align-items: flex-end; gap: 2rem; padding-top: 0.75rem; }
-  .finalist { position: relative; display: grid; justify-items: center; gap: 0.25rem; min-width: 0; }
+  .finalist { display: grid; justify-items: center; gap: 0.25rem; min-width: 0; }
+  .portrait { position: relative; line-height: 0; }
   .fname { font-weight: 600; max-width: 8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .finalist.winner :global(.avatar) { box-shadow: 0 0 0 4px var(--accent); animation: cheer 1.2s cubic-bezier(0.3, 1.6, 0.5, 1) 0.2s 3 both; }
   .finalist.loser :global(.avatar) { filter: grayscale(0.6); opacity: 0.8; }
   .finale.draw .finalist :global(.avatar) { animation: cheer 1.4s ease-in-out 0.2s 2; }
   /* Der Pokal steht vor dem Avatar: Der Avatar hat durch seine Animation einen eigenen Stapelkontext und würde ihn sonst überdecken. */
-  .trophy { position: absolute; z-index: 2; top: -0.9rem; right: -0.9rem; font-size: 2rem; line-height: 1; filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.35)); pointer-events: none; animation: trophy-in 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) 0.4s both; }
+  .trophy { position: absolute; z-index: 2; bottom: -0.35rem; right: -0.9rem; font-size: 2rem; line-height: 1; filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.35)); pointer-events: none; animation: trophy-in 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) 0.4s both; }
   @keyframes cheer { 0%, 100% { transform: none; } 40% { transform: translateY(-14px) rotate(-4deg); } 70% { transform: translateY(0) rotate(3deg); } }
   @keyframes trophy-in { from { opacity: 0; transform: scale(0.2) rotate(-30deg); } to { opacity: 1; transform: none; } }
   .opp-timeout { display: flex; align-items: center; gap: 0.4rem; margin: 0; }

@@ -86,7 +86,7 @@
     {/if}
     {#if friends && !friends.length}<p class="muted">{t('friends.empty')}</p>{/if}
     {#if error}<p class="error">{error}</p>{/if}
-    <a href="/">{t('common.home')}</a>
+    <a class="button secondary" href="/">{t('common.home')}</a>
   </div>
 </div>
 

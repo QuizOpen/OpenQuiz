@@ -33,7 +33,7 @@ Ein **Spieler**, den ein anderer nach einer gemeinsamen **Partie** in seine Freu
 _Avoid_: Kontakt, Follower
 
 **Revanche**:
-Eine **Freundespartie**, die ein **Spieler** nach einer beendeten **Partie** gegen denselben Gegner startet; er ist zuerst am **Zug**. Der Eingeladene kann sie ablehnen, solange er selbst keine Frage beantwortet hat (damit hat er sie angenommen). Eine abgelehnte Revanche ist _abgebrochen_: Sie hat keinen Ausgang, zählt in keiner Statistik und nicht zum Partie-Limit; was der Einladende schon beantwortet hat, bleibt nur in der Auswertung der Fragen.
+Eine **Freundespartie**, die ein **Spieler** nach einer beendeten **Partie** gegen denselben Gegner startet; er ist zuerst am **Zug**. Der Eingeladene kann sie ablehnen, solange er selbst keine Frage beantwortet hat (damit hat er sie angenommen); das ist ein **Abbruch**.
 _Avoid_: Rückspiel, Rematch (im Text für Nutzer)
 
 **Zufallspartie**:
@@ -41,8 +41,12 @@ Eine **Partie** gegen einen über die Gegnersuche gefundenen **Spieler** gleiche
 _Avoid_: Matchmaking-Spiel, öffentliches Spiel
 
 **Aufgabe**:
-Das vorzeitige Ende einer **Partie**, weil ein **Spieler** aufgibt oder zu lange keinen **Zug** macht.
-_Avoid_: Abbruch (so heißt nur die abgelehnte **Revanche**), Forfeit
+Das vorzeitige Ende einer **Partie**, weil ein **Spieler** aufgibt oder zu lange keinen **Zug** macht (Verfall); er verliert sie. Ein Verfall, bevor beide die erste **Runde** gespielt haben, ist ein **Abbruch**.
+_Avoid_: Forfeit
+
+**Abbruch**:
+Das Ende einer **Partie** ohne Ausgang: durch eine abgelehnte **Revanche** oder weil sie verfällt, bevor beide die erste **Runde** gespielt haben. Eine abgebrochene Partie zählt in keiner Statistik und nicht zum Partie-Limit, bringt weder **Elo** noch XP; gegebene Antworten bleiben nur in der Auswertung der Fragen.
+_Avoid_: Annullierung, Stornierung
 
 ## Konten und Fortschritt
 
@@ -111,7 +115,7 @@ _Avoid_: Sperrfrist, Karenz
 ## Auswertung
 
 **Trefferquote**:
-Der Anteil richtiger an allen gegebenen Antworten, für eine **Fassung**, eine Frage, eine **Kategorie** oder einen **Spieler**; ein Zeitablauf zählt als falsche Antwort. Antworten in abgebrochenen **Revanchen** zählen für den **Spieler** nicht.
+Der Anteil richtiger an allen gegebenen Antworten, für eine **Fassung**, eine Frage, eine **Kategorie** oder einen **Spieler**; ein Zeitablauf zählt als falsche Antwort. Antworten in abgebrochenen **Partien** zählen für den **Spieler** nicht.
 Wie schwer eine Frage ist, zeigt allein ihre Trefferquote; eine angegebene Schwierigkeit gibt es nicht.
 _Avoid_: Erfolgsquote, Lösungsquote, Korrektquote, Schwierigkeitsgrad
 

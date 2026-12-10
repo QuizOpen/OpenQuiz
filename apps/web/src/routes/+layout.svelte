@@ -6,7 +6,7 @@
   import UserMenu from '#lib/UserMenu.svelte';
   import LangSwitch from '#lib/LangSwitch.svelte';
   import logo from '#lib/assets/logo.svg';
-  import { APP_VERSION } from '#lib/version.ts';
+  import { APP_VERSION, REPOSITORY_URL } from '#lib/version.ts';
   import { t } from '#lib/i18n.svelte.ts';
   let { children } = $props();
 
@@ -28,7 +28,7 @@
       <a href="/impressum">{t('footer.imprint')}</a>
       <a href="/datenschutz">{t('footer.privacy')}</a>
     </nav>
-    OpenQuiz {APP_VERSION}
+    <a class="version" href={REPOSITORY_URL} rel="noopener">OpenQuiz {APP_VERSION}</a>
   </footer>
 </main>
 
@@ -38,7 +38,7 @@
   footer { margin-top: 2rem; text-align: center; font-size: 0.75rem; }
   .brand { display: flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.25rem; text-decoration: none; color: var(--primary); }
   .legal { justify-content: center; gap: 1rem; margin-bottom: 0.25rem; }
-  .legal a { color: inherit; }
+  .legal a, .version { color: inherit; }
   .tools { gap: 0.25rem; align-items: center; }
   .brand img { display: block; border-radius: 8px; }
 </style>

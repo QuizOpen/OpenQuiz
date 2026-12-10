@@ -112,7 +112,7 @@ export async function getPlayerStats(db: Db, accountId: string): Promise<PlayerS
 
 /**
  * Trefferquote und Kategoriewahl eines Spielers. Beides zählt auch Antworten und Wahlen in laufenden Partien,
- * aber nie die einer abgebrochenen (abgelehnte Revanche).
+ * aber nie die einer abgebrochenen (abgelehnte Revanche oder Verfall vor der ersten gemeinsamen Runde).
  */
 async function getCategoryStats(
   db: Db,
