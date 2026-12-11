@@ -236,7 +236,7 @@ apps/android     Android-Hülle (Capacitor) mit den Varianten fdroid und play
 data/questions   Startfragen und Importformat
 ```
 
-Weiterführend: [Entwicklungsumgebung](docs/dev.md), [Fachbegriffe](GLOSSARY.md), [Entscheidungen](docs/adr/),
+Weiterführend: [Entwicklungsumgebung](docs/dev.md), [Datenbankschema](docs/datenbank.md), [Fachbegriffe](GLOSSARY.md), [Entscheidungen](docs/adr/),
 [Betrieb](docs/deploy.md), [Last und Performance](docs/performance.md), [Android-App und Signieren](docs/android.md), [Versionen und Releases](docs/release.md).
 
 ### Entwicklung

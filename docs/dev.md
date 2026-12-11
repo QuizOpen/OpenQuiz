@@ -53,6 +53,8 @@ Das Script bricht ab, solange der Worktree nicht committete oder neue Dateien ha
 
 ## Datenbank
 
+Tabellen und Beziehungen als ER-Diagramm: [datenbank.md](datenbank.md).
+
 `psql` gibt es nur im Container:
 
 ```bash
