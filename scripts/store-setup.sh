@@ -539,7 +539,7 @@ s_play_listing() {
   offer_text "Ausführliche Beschreibung" "$desc"
   pause "Eingefügt? Enter für die Grafiken."
   printf '\n'
-  step "App-Symbol (512×512): $meta/images/icon.png"
+  step "App-Symbol (512×512, volles Quadrat ohne Rundung): $meta/images/icon.png"
   step "Screenshots (mindestens 2, Hochformat): docs/screenshots/, z. B. 01-start, 05-frage, 07-sieg, 14-rangliste-woche"
   note "Lehnt Play die PNGs ab, hilft: convert datei.png -type TrueColor neu.png"
   step "Grafik für Funktionen (1024×500): $meta/images/featureGraphic.jpg (Quelle: branding/feature-graphic.svg)"
