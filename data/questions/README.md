@@ -19,7 +19,7 @@ Fragen werden als JSON importiert (`npm run import-questions -w @openquiz/api --
   Importe aus fremden Quellen (z. B. Open Trivia DB, CC BY-SA 4.0, oder KI-Entwürfe) sollten immer so geladen
   und vor der Freigabe geprüft werden; `source` und `license` landen als Lizenzhinweis in der Frageversion.
 - `language` legt die Sprache fest (`de` oder `en`). Fragen werden nur in Partien derselben Sprache gestellt.
-- `de-seed.json` enthält 120 eigene Startfragen (10 je Kategorie) unter CC BY-SA 4.0.
+- `de-seed.json` enthält 119 eigene Startfragen (10 je Kategorie, Natur 9) unter CC BY-SA 4.0.
 - `en-seed.json` enthält 120 englische Startfragen (10 je Kategorie) unter CC BY-SA 4.0: überwiegend Übersetzungen
   der deutschen Fragen; Deutschland-spezifische Fragen sind durch international bekannte ersetzt.
 
@@ -31,6 +31,9 @@ Eine Ausnahme sind `de-quiz.json` und `en-quiz.json`: Sie spielt die Migration `
 auf bestehenden Instanzen ein (freigegeben, ohne Dubletten). Dieselbe Migration ersetzt die falschen Antworten der
 Landeshauptstadt-Fragen aus `de-wikidata.json` und `en-wikidata.json`, solange niemand sie von Hand geändert hat. Die
 Migration ist eine Momentaufnahme; spätere Änderungen an den JSON-Dateien erreichen bestehende Instanzen nur über eine neue.
+Eine solche ist `0025_obmanns_wording.sql`: Wo „Obmanns Kinder“ dieselbe Frage besser formuliert, bekommt die vorhandene
+Frage diese Fassung (Liste: `scripts/questions/data/obmanns-tausch.txt`). Die eigenen Fragen aus `de-seed.json` und
+`de-quiz.json` bleiben dabei bis auf zwei unverändert.
 
 ## Zusätzliche Fragen
 
@@ -38,19 +41,19 @@ Jede Frage trägt ihre Quelle im Feld `source`.
 
 | Datei | Fragen | Quelle | Lizenz |
 | --- | --- | --- | --- |
-| `de-extra.json` / `en-extra.json` | 202 / 199 | Eigene Fragen (Schwerpunkt Deutschland/DACH, Olympia, Fußball-WM), Fakten anhand Wikipedia geprüft | CC BY-SA 4.0 |
-| `de-quiz.json` / `en-quiz.json` | 437 / 394 | Eigene Fragen nach festen Mustern (Nachbarländer und Landgrenzen, fehlende Hauptstädte, Elementsymbole und -namen, Regie, „In welchem Film nicht?“, Interpreten, Erscheinungsjahre, Autoren, „Welches Buch nicht?“, Erfinder, Herkunft von Speisen und Instrumenten, Rekorde und Flüsse, Tierfakten, Amtssprachen, Serienhauptrollen), gegen vorhandene Fragen auf Dubletten geprüft; erzeugt mit `scripts/questions/quiz_build.py` | CC BY-SA 4.0 |
-| `de-learnclash.json` / `en-learnclash.json` | je 69 | [LearnClash Open Trivia](https://github.com/Pluxia-GmbH/learnclash-open-trivia): kuratierte Auswahl, Antworten gekürzt, falsche Antworten ergänzt | CC BY 4.0 |
-| `de-wikidata.json` / `en-wikidata.json` | 554 / 646 | Aus [Wikidata](https://www.wikidata.org) erzeugt (Hauptstädte, Währungen, Elemente, Romane, Gemälde, Opern, Filme, Monde, Berge, Welterbe, Literaturnobelpreis, Landeshauptstädte, Flüsse) | CC0 1.0 |
+| `de-extra.json` / `en-extra.json` | 174 / 199 | Eigene Fragen (Schwerpunkt Deutschland/DACH, Olympia, Fußball-WM), Fakten anhand Wikipedia geprüft | CC BY-SA 4.0 |
+| `de-quiz.json` / `en-quiz.json` | 436 / 394 | Eigene Fragen nach festen Mustern (Nachbarländer und Landgrenzen, fehlende Hauptstädte, Elementsymbole und -namen, Regie, „In welchem Film nicht?“, Interpreten, Erscheinungsjahre, Autoren, „Welches Buch nicht?“, Erfinder, Herkunft von Speisen und Instrumenten, Rekorde und Flüsse, Tierfakten, Amtssprachen, Serienhauptrollen), gegen vorhandene Fragen auf Dubletten geprüft; erzeugt mit `scripts/questions/quiz_build.py` | CC BY-SA 4.0 |
+| `de-learnclash.json` / `en-learnclash.json` | 51 / 69 | [LearnClash Open Trivia](https://github.com/Pluxia-GmbH/learnclash-open-trivia): kuratierte Auswahl, Antworten gekürzt, falsche Antworten ergänzt | CC BY 4.0 |
+| `de-wikidata.json` / `en-wikidata.json` | 515 / 646 | Aus [Wikidata](https://www.wikidata.org) erzeugt (Hauptstädte, Währungen, Elemente, Romane, Gemälde, Opern, Filme, Monde, Berge, Welterbe, Literaturnobelpreis, Landeshauptstädte, Flüsse) | CC0 1.0 |
 | `en-opentdb.json` | 2353 | [Open Trivia Database](https://opentdb.com), nur geprüfte Fragen; ohne zeitabhängige, „All of the above“- und sehr spezielle Popkultur-Fragen | CC BY-SA 4.0 |
-| `de-opentdb.json` | 1260 | Open Trivia Database, ins Deutsche übersetzt (deutsche Werktitel, metrische Einheiten) und für ein deutsches Publikum ausgewählt | CC BY-SA 4.0 |
-| `de-quizfragen.json` | 491 | [nicoruti/quizfragen](https://github.com/nicoruti/quizfragen), gesammelt aus Wer-wird-Millionär-Nachbauten (Patrick-DE/OOT_WWM, PatrikLeg/WerWirdMillionaer); Schweizer Schreibweise angepasst, falsche Lösungen der Vorlage korrigiert | **unklar** (keine Lizenzangabe) |
+| `de-opentdb.json` | 1229 | Open Trivia Database, ins Deutsche übersetzt (deutsche Werktitel, metrische Einheiten) und für ein deutsches Publikum ausgewählt | CC BY-SA 4.0 |
+| `de-quizfragen.json` | 478 | [nicoruti/quizfragen](https://github.com/nicoruti/quizfragen), gesammelt aus Wer-wird-Millionär-Nachbauten (Patrick-DE/OOT_WWM, PatrikLeg/WerWirdMillionaer); Schweizer Schreibweise angepasst, falsche Lösungen der Vorlage korrigiert | **unklar** (keine Lizenzangabe) |
 | `en-opentriviaqa.json` | 9872 | [OpenTriviaQA](https://github.com/uberspot/OpenTriviaQA); ohne Musik/Film/TV, US-spezifische, zeitabhängige und Wahr/Falsch-Fragen | CC BY-SA 4.0 laut Repository, **Herkunft der Fragen unklar** |
-| `de-opentriviaqa.json` | 2478 | OpenTriviaQA, ins Deutsche übersetzt (deutsche Titel und Namen), für ein deutsches Publikum ausgewählt; falsche Angaben der Vorlage korrigiert | CC BY-SA 4.0 laut Repository, **Herkunft der Fragen unklar** |
-| `de-obmannskinder.json` | 979 | [ThomasAchatz/obmanns-kinder](https://github.com/ThomasAchatz/obmanns-kinder), Fragenpakete aus den Datenbankmigrationen | **unklar** (keine Lizenzangabe) |
-| `de-quizzie.json` | 608 | [bym0/quizzie](https://github.com/bym0/quizzie) | MIT laut README, **Herkunft der Fragen unklar** |
+| `de-opentriviaqa.json` | 2436 | OpenTriviaQA, ins Deutsche übersetzt (deutsche Titel und Namen), für ein deutsches Publikum ausgewählt; falsche Angaben der Vorlage korrigiert | CC BY-SA 4.0 laut Repository, **Herkunft der Fragen unklar** |
+| `de-obmannskinder.json` | 1148 | [ThomasAchatz/obmanns-kinder](https://github.com/ThomasAchatz/obmanns-kinder), Fragenpakete aus den Datenbankmigrationen | **unklar** (keine Lizenzangabe) |
+| `de-quizzie.json` | 606 | [bym0/quizzie](https://github.com/bym0/quizzie) | MIT laut README, **Herkunft der Fragen unklar** |
 | `de-zepcon.json` | 220 | [Zepcon/quiz](https://github.com/Zepcon/quiz) | MIT laut Repository, **Herkunft der Fragen unklar** |
-| `de-sp4c38.json` | 44 | [sp4c38/WerWirdMillionaer](https://github.com/sp4c38/WerWirdMillionaer), ein Wer-wird-Millionär-Nachbau | **unklar** (keine Lizenzangabe) |
+| `de-sp4c38.json` | 45 | [sp4c38/WerWirdMillionaer](https://github.com/sp4c38/WerWirdMillionaer), ein Wer-wird-Millionär-Nachbau | **unklar** (keine Lizenzangabe) |
 | `de-gerritkainz.json` | 451 | [GerritKainz/wer_wird_millionaer](https://github.com/GerritKainz/wer_wird_millionaer); Umlaute wiederhergestellt | GPL-3.0 laut Repository, **Fragen offenbar aus der Fernsehsendung „Wer wird Millionär?“** |
 
 Bereits in den Startdateien enthaltene Fragen und inhaltliche Dubletten zwischen den Dateien sind entfernt.

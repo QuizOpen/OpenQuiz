@@ -14,6 +14,26 @@
    ]
   },
   {
+   "category": "sport",
+   "text": "Wie viele Felder hat ein Schachbrett?",
+   "correct": "64",
+   "wrong": [
+    "48",
+    "81",
+    "100"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Was ist die Hauptstadt von Bayern?",
+   "correct": "München",
+   "wrong": [
+    "Nürnberg",
+    "Augsburg",
+    "Regensburg"
+   ]
+  },
+  {
    "category": "geografie",
    "text": "In welcher Stadt steht das Brandenburger Tor?",
    "correct": "Berlin",
@@ -44,6 +64,36 @@
    ]
   },
   {
+   "category": "natur",
+   "text": "Wie viele Zähne hat ein Erwachsener normalerweise, Weisheitszähne mitgezählt?",
+   "correct": "32",
+   "wrong": [
+    "28",
+    "30",
+    "36"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welches Schiff sank 1912 nach der Kollision mit einem Eisberg?",
+   "correct": "Titanic",
+   "wrong": [
+    "Lusitania",
+    "Britannic",
+    "Bismarck"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wer wurde im Jahr 800 in Rom zum Kaiser gekrönt?",
+   "correct": "Karl der Große",
+   "wrong": [
+    "Otto der Große",
+    "Friedrich Barbarossa",
+    "Ludwig der Fromme"
+   ]
+  },
+  {
    "category": "geschichte",
    "text": "Welcher Pharao wurde durch die Entdeckung seines fast unberührten Grabes 1922 berühmt?",
    "correct": "Tutanchamun",
@@ -51,6 +101,16 @@
     "Ramses II.",
     "Cheops",
     "Echnaton"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wer veröffentlichte 1517 in Wittenberg seine 95 Thesen?",
+   "correct": "Martin Luther",
+   "wrong": [
+    "Johannes Calvin",
+    "Huldrych Zwingli",
+    "Philipp Melanchthon"
    ]
   },
   {
@@ -75,12 +135,42 @@
   },
   {
    "category": "geografie",
+   "text": "Wie viele Nachbarländer hat Deutschland?",
+   "correct": "9",
+   "wrong": [
+    "8",
+    "10",
+    "7"
+   ]
+  },
+  {
+   "category": "geografie",
    "text": "An welchem Fluss liegt Straubing?",
    "correct": "Donau",
    "wrong": [
     "Isar",
     "Inn",
     "Regen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches Land hat eine rot-weiße Flagge mit einem Ahornblatt?",
+   "correct": "Kanada",
+   "wrong": [
+    "Japan",
+    "Schweiz",
+    "Dänemark"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Wie viele Herzen hat ein Oktopus?",
+   "correct": "3",
+   "wrong": [
+    "1",
+    "2",
+    "8"
    ]
   },
   {
@@ -104,6 +194,26 @@
    ]
   },
   {
+   "category": "natur",
+   "text": "Wie lange ist eine Elefantenkuh ungefähr trächtig?",
+   "correct": "22 Monate",
+   "wrong": [
+    "9 Monate",
+    "12 Monate",
+    "36 Monate"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Welcher heimische Nadelbaum verliert im Herbst seine Nadeln?",
+   "correct": "Lärche",
+   "wrong": [
+    "Fichte",
+    "Kiefer",
+    "Tanne"
+   ]
+  },
+  {
    "category": "wissenschaft",
    "text": "Was misst man in Hertz?",
    "correct": "Frequenz",
@@ -115,12 +225,52 @@
   },
   {
    "category": "wissenschaft",
+   "text": "Welches Gas macht den größten Teil der Erdatmosphäre aus?",
+   "correct": "Stickstoff",
+   "wrong": [
+    "Sauerstoff",
+    "Kohlendioxid",
+    "Argon"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welcher ist der größte Planet unseres Sonnensystems?",
+   "correct": "Jupiter",
+   "wrong": [
+    "Saturn",
+    "Neptun",
+    "Uranus"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie viele Chromosomen hat ein Mensch normalerweise?",
+   "correct": "46",
+   "wrong": [
+    "23",
+    "44",
+    "48"
+   ]
+  },
+  {
+   "category": "wissenschaft",
    "text": "Welches Metall ist bei Raumtemperatur flüssig?",
    "correct": "Quecksilber",
    "wrong": [
     "Blei",
     "Zinn",
     "Natrium"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie viele Spieler einer Fußballmannschaft stehen gleichzeitig auf dem Feld?",
+   "correct": "11",
+   "wrong": [
+    "10",
+    "9",
+    "12"
    ]
   },
   {
@@ -244,6 +394,16 @@
    ]
   },
   {
+   "category": "film",
+   "text": "Welche deutsche Krimireihe startete 1970 im Fernsehen?",
+   "correct": "Tatort",
+   "wrong": [
+    "Derrick",
+    "Der Alte",
+    "Polizeiruf 110"
+   ]
+  },
+  {
    "category": "musik",
    "text": "Wie viele Saiten hat eine gewöhnliche Gitarre?",
    "correct": "6",
@@ -315,12 +475,32 @@
   },
   {
    "category": "essen",
+   "text": "Woraus wird Tofu hergestellt?",
+   "correct": "Sojabohnen",
+   "wrong": [
+    "Reis",
+    "Kichererbsen",
+    "Linsen"
+   ]
+  },
+  {
+   "category": "essen",
    "text": "Welche Wurst isst man traditionell nur vor dem Mittagsläuten?",
    "correct": "Weißwurst",
    "wrong": [
     "Leberkäse",
     "Bratwurst",
     "Wiener"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land stammt der Gouda?",
+   "correct": "Niederlande",
+   "wrong": [
+    "Belgien",
+    "Dänemark",
+    "Schweiz"
    ]
   },
   {
@@ -351,6 +531,16 @@
     "Ananas",
     "Mango",
     "Avocado"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Wer bemalte die Decke der Sixtinischen Kapelle?",
+   "correct": "Michelangelo",
+   "wrong": [
+    "Leonardo da Vinci",
+    "Raffael",
+    "Tizian"
    ]
   },
   {
@@ -431,6 +621,16 @@
     "18",
     "24",
     "36"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welche Krankheit war früher auf langen Seereisen gefürchtet, weil Vitamin C fehlte?",
+   "correct": "Skorbut",
+   "wrong": [
+    "Pest",
+    "Cholera",
+    "Malaria"
    ]
   },
   {
@@ -524,6 +724,16 @@
    ]
   },
   {
+   "category": "wissenschaft",
+   "text": "Wer begründete das heliozentrische Weltbild, nach dem sich die Erde um die Sonne dreht?",
+   "correct": "Nikolaus Kopernikus",
+   "wrong": [
+    "Galileo Galilei",
+    "Johannes Kepler",
+    "Isaac Newton"
+   ]
+  },
+  {
    "category": "geografie",
    "text": "Welchen Beinamen trägt Rom?",
    "correct": "Die Ewige Stadt",
@@ -531,6 +741,16 @@
     "Die Goldene Stadt",
     "Die Stadt der Liebe",
     "Die Weiße Stadt"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Was ist die Hauptstadt von Kenia?",
+   "correct": "Nairobi",
+   "wrong": [
+    "Mombasa",
+    "Daressalam",
+    "Kampala"
    ]
   },
   {
@@ -555,6 +775,16 @@
   },
   {
    "category": "geografie",
+   "text": "Welcher Fluss gilt meist als der längste der Welt?",
+   "correct": "Nil",
+   "wrong": [
+    "Kongo",
+    "Jangtse",
+    "Mississippi"
+   ]
+  },
+  {
+   "category": "geografie",
    "text": "Welches ist das flächenmäßig kleinste deutsche Bundesland?",
    "correct": "Bremen",
    "wrong": [
@@ -575,6 +805,56 @@
   },
   {
    "category": "geografie",
+   "text": "Was ist die Hauptstadt des US-Bundesstaats New York?",
+   "correct": "Albany",
+   "wrong": [
+    "New York City",
+    "Buffalo",
+    "Rochester"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches ist nach geografischer Definition (sehr wenig Niederschlag) die größte Wüste der Erde?",
+   "correct": "Antarktis",
+   "wrong": [
+    "Sahara",
+    "Gobi",
+    "Arabische Wüste"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Was ist die Hauptstadt von Kanada?",
+   "correct": "Ottawa",
+   "wrong": [
+    "Toronto",
+    "Montreal",
+    "Vancouver"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welcher Stadt sitzt die berühmte Statue der „Kleinen Meerjungfrau“?",
+   "correct": "Kopenhagen",
+   "wrong": [
+    "Oslo",
+    "Stockholm",
+    "Amsterdam"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches Land hat eine Nationalflagge aus zwei übereinanderliegenden Dreiecken?",
+   "correct": "Nepal",
+   "wrong": [
+    "Bhutan",
+    "Brunei",
+    "Sri Lanka"
+   ]
+  },
+  {
+   "category": "geografie",
    "text": "Wie viele Sterne sind auf der Flagge Chinas?",
    "correct": "5",
    "wrong": [
@@ -585,12 +865,32 @@
   },
   {
    "category": "geografie",
+   "text": "Was ist die Hauptstadt von Bulgarien?",
+   "correct": "Sofia",
+   "wrong": [
+    "Bukarest",
+    "Belgrad",
+    "Skopje"
+   ]
+  },
+  {
+   "category": "geografie",
    "text": "Wie viele europäische Hauptstädte liegen an der Donau?",
    "correct": "4",
    "wrong": [
     "2",
     "3",
     "5"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Welcher Vogel ist der schnellste der Welt?",
+   "correct": "Wanderfalke",
+   "wrong": [
+    "Steinadler",
+    "Mauersegler",
+    "Strauß"
    ]
   },
   {
@@ -641,6 +941,36 @@
     "Viren",
     "Pilze",
     "Allergien"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "In welcher Einheit misst man den elektrischen Widerstand?",
+   "correct": "Ohm",
+   "wrong": [
+    "Volt",
+    "Ampere",
+    "Watt"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie lautet der Satz des Pythagoras?",
+   "correct": "a² + b² = c²",
+   "wrong": [
+    "a + b = c",
+    "a² · b² = c²",
+    "a² − b² = c"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welcher Planet ist der heißeste unseres Sonnensystems?",
+   "correct": "Venus",
+   "wrong": [
+    "Merkur",
+    "Mars",
+    "Jupiter"
    ]
   },
   {
@@ -711,6 +1041,16 @@
     "San Antonio Spurs",
     "Los Angeles Lakers",
     "Houston Rockets"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wo fanden die Olympischen Sommerspiele 1992 statt?",
+   "correct": "Barcelona",
+   "wrong": [
+    "Atlanta",
+    "Seoul",
+    "Sydney"
    ]
   },
   {
@@ -811,6 +1151,16 @@
     "Ares",
     "Atreus",
     "Zeus"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher war der erste abendfüllende Disney-Zeichentrickfilm?",
+   "correct": "Schneewittchen und die sieben Zwerge",
+   "wrong": [
+    "Pinocchio",
+    "Bambi",
+    "Fantasia"
    ]
   },
   {
@@ -1005,6 +1355,16 @@
   },
   {
    "category": "musik",
+   "text": "Wer komponierte „Der Ring des Nibelungen“?",
+   "correct": "Richard Wagner",
+   "wrong": [
+    "Richard Strauss",
+    "Carl Maria von Weber",
+    "Gustav Mahler"
+   ]
+  },
+  {
+   "category": "musik",
    "text": "Welche Tonleiter besteht aus den Tönen c – d – e – f – g – a – h – c?",
    "correct": "C-Dur",
    "wrong": [
@@ -1035,12 +1395,52 @@
   },
   {
    "category": "kunst",
+   "text": "Wer malte „Die Sternennacht“?",
+   "correct": "Vincent van Gogh",
+   "wrong": [
+    "Claude Monet",
+    "Paul Cézanne",
+    "Paul Gauguin"
+   ]
+  },
+  {
+   "category": "kunst",
    "text": "Wer schuf die Skulptur „Der Denker“?",
    "correct": "Auguste Rodin",
    "wrong": [
     "Michelangelo",
     "Gian Lorenzo Bernini",
     "Antonio Canova"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb den Roman über den Ritter Don Quijote?",
+   "correct": "Miguel de Cervantes",
+   "wrong": [
+    "Lope de Vega",
+    "Pedro Calderón de la Barca",
+    "Gabriel García Márquez"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Wer malte „Das Mädchen mit dem Perlenohrring“?",
+   "correct": "Jan Vermeer",
+   "wrong": [
+    "Rembrandt van Rijn",
+    "Peter Paul Rubens",
+    "Frans Hals"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Der kleine Prinz“?",
+   "correct": "Antoine de Saint-Exupéry",
+   "wrong": [
+    "Jules Verne",
+    "Victor Hugo",
+    "Albert Camus"
    ]
   },
   {
@@ -1054,6 +1454,26 @@
    ]
   },
   {
+   "category": "literatur",
+   "text": "Welcher deutsche Schriftsteller erhielt 1929 den Literaturnobelpreis?",
+   "correct": "Thomas Mann",
+   "wrong": [
+    "Hermann Hesse",
+    "Heinrich Böll",
+    "Günter Grass"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Wer malte das Gemälde „Der Kuss“ mit viel Blattgold?",
+   "correct": "Gustav Klimt",
+   "wrong": [
+    "Egon Schiele",
+    "Franz Marc",
+    "Oskar Kokoschka"
+   ]
+  },
+  {
    "category": "natur",
    "text": "Wie heißt das Junge eines Pferdes?",
    "correct": "Fohlen",
@@ -1061,6 +1481,26 @@
     "Kalb",
     "Lamm",
     "Ferkel"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Welches ist das schwerste heute lebende Landtier?",
+   "correct": "Afrikanischer Elefant",
+   "wrong": [
+    "Giraffe",
+    "Breitmaulnashorn",
+    "Flusspferd"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie viele Vorhöfe und Kammern hat das Herz eines Säugetiers zusammen?",
+   "correct": "4",
+   "wrong": [
+    "2",
+    "3",
+    "6"
    ]
   },
   {
@@ -1165,6 +1605,16 @@
   },
   {
    "category": "literatur",
+   "text": "Welcher Held der griechischen Sage war nur an der Ferse verwundbar?",
+   "correct": "Achilles",
+   "wrong": [
+    "Herakles",
+    "Odysseus",
+    "Perseus"
+   ]
+  },
+  {
+   "category": "literatur",
    "text": "Was bedeutet das bairische Wort „Schmarrn“ außer der Süßspeise noch?",
    "correct": "Unsinn",
    "wrong": [
@@ -1211,6 +1661,16 @@
     "1.609",
     "1.500",
     "2.000"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Aus wie vielen Büchern besteht das Neue Testament?",
+   "correct": "27",
+   "wrong": [
+    "24",
+    "33",
+    "39"
    ]
   },
   {
@@ -1315,6 +1775,26 @@
   },
   {
    "category": "geschichte",
+   "text": "Wen nannte Cicero den „Vater der Geschichtsschreibung“?",
+   "correct": "Herodot",
+   "wrong": [
+    "Thukydides",
+    "Plutarch",
+    "Homer"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wer wird als „Apostel der Deutschen“ bezeichnet?",
+   "correct": "Bonifatius",
+   "wrong": [
+    "Korbinian",
+    "Rupert",
+    "Emmeram"
+   ]
+  },
+  {
+   "category": "geschichte",
    "text": "Welche Stadt galt als „Königin der Hanse“?",
    "correct": "Lübeck",
    "wrong": [
@@ -1331,6 +1811,76 @@
     "Ulf Merbold",
     "Thomas Reiter",
     "Reinhard Furrer"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Was ist die Hauptstadt der Türkei?",
+   "correct": "Ankara",
+   "wrong": [
+    "Istanbul",
+    "Izmir",
+    "Bursa"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Was ist die Hauptstadt von Island?",
+   "correct": "Reykjavík",
+   "wrong": [
+    "Akureyri",
+    "Tórshavn",
+    "Nuuk"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher Fluss bildet zusammen mit der Neiße große Teile der Grenze zwischen Deutschland und Polen?",
+   "correct": "Oder",
+   "wrong": [
+    "Elbe",
+    "Weichsel",
+    "Spree"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches ist der flächenmäßig kleinste Staat der Welt?",
+   "correct": "Vatikanstadt",
+   "wrong": [
+    "Monaco",
+    "San Marino",
+    "Liechtenstein"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches Gebirge in Russland gilt als Grenze zwischen Europa und Asien?",
+   "correct": "Ural",
+   "wrong": [
+    "Altai",
+    "Sajangebirge",
+    "Karpaten"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches ist die größte Insel Deutschlands?",
+   "correct": "Rügen",
+   "wrong": [
+    "Usedom",
+    "Fehmarn",
+    "Sylt"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welche Meerenge trennt Europa von Afrika?",
+   "correct": "Straße von Gibraltar",
+   "wrong": [
+    "Bosporus",
+    "Ärmelkanal",
+    "Straße von Hormus"
    ]
   },
   {
@@ -1395,6 +1945,16 @@
   },
   {
    "category": "geografie",
+   "text": "Zu welchem Staat gehören die Färöer-Inseln?",
+   "correct": "Dänemark",
+   "wrong": [
+    "Norwegen",
+    "Island",
+    "Großbritannien"
+   ]
+  },
+  {
+   "category": "geografie",
    "text": "Welche Nordseeinsel ist seit 1927 über den als „Hindenburgdamm“ bekannten Bahndamm mit dem Festland verbunden?",
    "correct": "Sylt",
    "wrong": [
@@ -1445,12 +2005,32 @@
   },
   {
    "category": "geografie",
+   "text": "In welchem Land liegt die antike Felsenstadt Petra?",
+   "correct": "Jordanien",
+   "wrong": [
+    "Israel",
+    "Ägypten",
+    "Syrien"
+   ]
+  },
+  {
+   "category": "geografie",
    "text": "An welchem Gewässer liegt der tiefste Punkt der Landoberfläche der Erde?",
    "correct": "Totes Meer",
    "wrong": [
     "See Genezareth",
     "Kaspisches Meer",
     "Assalsee"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher Fluss führt mit Abstand am meisten Wasser?",
+   "correct": "Amazonas",
+   "wrong": [
+    "Kongo",
+    "Nil",
+    "Jangtsekiang"
    ]
   },
   {
@@ -1541,6 +2121,16 @@
     "Wombat",
     "Opossum",
     "Faultier"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Welcher heute lebende Vogel legt die größten Eier?",
+   "correct": "Strauß",
+   "wrong": [
+    "Emu",
+    "Kasuar",
+    "Albatros"
    ]
   },
   {
@@ -1675,12 +2265,32 @@
   },
   {
    "category": "natur",
+   "text": "Zu welcher Tiergruppe gehört die Blindschleiche?",
+   "correct": "Echsen",
+   "wrong": [
+    "Schlangen",
+    "Amphibien",
+    "Würmer"
+   ]
+  },
+  {
+   "category": "natur",
    "text": "Welches ist der größte Käfer Deutschlands?",
    "correct": "Hirschkäfer",
    "wrong": [
     "Nashornkäfer",
     "Maikäfer",
     "Mistkäfer"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Welche Farbe hat die Haut eines Eisbären unter dem Fell?",
+   "correct": "Schwarz",
+   "wrong": [
+    "Weiß",
+    "Rosa",
+    "Grau"
    ]
   },
   {
@@ -1765,6 +2375,16 @@
   },
   {
    "category": "wissenschaft",
+   "text": "Welcher Planet wird wegen seiner Farbe „Roter Planet“ genannt?",
+   "correct": "Mars",
+   "wrong": [
+    "Venus",
+    "Jupiter",
+    "Merkur"
+   ]
+  },
+  {
+   "category": "wissenschaft",
    "text": "Wie viele Planeten hat unser Sonnensystem seit 2006 offiziell?",
    "correct": "8",
    "wrong": [
@@ -1781,6 +2401,16 @@
     "Eine Zeitdauer",
     "Eine Helligkeit",
     "Eine Geschwindigkeit"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie lautet die Kreiszahl π auf zwei Nachkommastellen?",
+   "correct": "3,14",
+   "wrong": [
+    "3,16",
+    "3,41",
+    "2,72"
    ]
   },
   {
@@ -1835,12 +2465,62 @@
   },
   {
    "category": "wissenschaft",
+   "text": "Wie lange braucht das Licht der Sonne ungefähr bis zur Erde?",
+   "correct": "Etwa 8 Minuten",
+   "wrong": [
+    "Etwa 8 Sekunden",
+    "Etwa 80 Minuten",
+    "Etwa 8 Stunden"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welche chemische Formel hat Kochsalz?",
+   "correct": "NaCl",
+   "wrong": [
+    "KCl",
+    "NaOH",
+    "CaCl₂"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welche ist die kleinste Primzahl?",
+   "correct": "2",
+   "wrong": [
+    "1",
+    "3",
+    "0"
+   ]
+  },
+  {
+   "category": "wissenschaft",
    "text": "Wie viel ergibt 2 hoch 10?",
    "correct": "1.024",
    "wrong": [
     "1.000",
     "512",
     "2.048"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welchen Planeten umkreist der Mond Titan?",
+   "correct": "Saturn",
+   "wrong": [
+    "Jupiter",
+    "Uranus",
+    "Neptun"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie hieß der erste künstliche Erdsatellit, gestartet 1957?",
+   "correct": "Sputnik 1",
+   "wrong": [
+    "Wostok 1",
+    "Explorer 1",
+    "Lunik 1"
    ]
   },
   {
@@ -1894,6 +2574,16 @@
    ]
   },
   {
+   "category": "wissenschaft",
+   "text": "Welches chemische Element benannte Marie Curie nach ihrem Heimatland?",
+   "correct": "Polonium",
+   "wrong": [
+    "Radium",
+    "Francium",
+    "Germanium"
+   ]
+  },
+  {
    "category": "technik",
    "text": "Welcher deutsche Lehrer stellte 1861 in Frankfurt ein selbst gebautes „Telephon“ vor?",
    "correct": "Philipp Reis",
@@ -1921,6 +2611,16 @@
     "München",
     "Gießen",
     "Erlangen"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie hieß das 1969 gestartete Computernetz, aus dem das Internet hervorging?",
+   "correct": "ARPANET",
+   "wrong": [
+    "Usenet",
+    "BITNET",
+    "Minitel"
    ]
   },
   {
@@ -2001,6 +2701,16 @@
     "Brasilien",
     "Niederlande",
     "Frankreich"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wer gewann 1985 als erster Deutscher das Herreneinzel in Wimbledon?",
+   "correct": "Boris Becker",
+   "wrong": [
+    "Michael Stich",
+    "Carl-Uwe Steeb",
+    "Tommy Haas"
    ]
   },
   {
@@ -2185,6 +2895,16 @@
   },
   {
    "category": "sport",
+   "text": "Welches Land wurde 1930 der erste Fußball-Weltmeister?",
+   "correct": "Uruguay",
+   "wrong": [
+    "Argentinien",
+    "Brasilien",
+    "Italien"
+   ]
+  },
+  {
+   "category": "sport",
    "text": "Welcher Verein trug den Beinamen „Bundesliga-Dino“, bis er 2018 erstmals abstieg?",
    "correct": "Hamburger SV",
    "wrong": [
@@ -2201,6 +2921,16 @@
     "Kanada",
     "Schweden",
     "Finnland"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Gegen wen gewann Muhammad Ali 1974 den „Rumble in the Jungle“ in Kinshasa?",
+   "correct": "George Foreman",
+   "wrong": [
+    "Joe Frazier",
+    "Sonny Liston",
+    "Ken Norton"
    ]
   },
   {
@@ -2291,6 +3021,16 @@
     "11",
     "12",
     "13"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welchem Ort fanden 1936 die Olympischen Winterspiele statt?",
+   "correct": "Garmisch-Partenkirchen",
+   "wrong": [
+    "Innsbruck",
+    "St. Moritz",
+    "Oberstdorf"
    ]
   },
   {
@@ -2405,12 +3145,32 @@
   },
   {
    "category": "film",
+   "text": "In welchem Film flüstert ein Junge: „Ich sehe tote Menschen“?",
+   "correct": "The Sixth Sense",
+   "wrong": [
+    "The Others",
+    "Poltergeist",
+    "Ghost – Nachricht von Sam"
+   ]
+  },
+  {
+   "category": "film",
    "text": "Wie heißt das Krankenhaus in der Serie „Scrubs“?",
    "correct": "Sacred Heart",
    "wrong": [
     "Seattle Grace",
     "County General",
     "Princeton-Plainsboro"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher war der erste komplett am Computer animierte Kinofilm?",
+   "correct": "Toy Story",
+   "wrong": [
+    "Das große Krabbeln",
+    "Shrek",
+    "Antz"
    ]
   },
   {
@@ -2965,6 +3725,16 @@
   },
   {
    "category": "essen",
+   "text": "Was ist die Hauptzutat von Hummus?",
+   "correct": "Kichererbsen",
+   "wrong": [
+    "Linsen",
+    "Weiße Bohnen",
+    "Erbsen"
+   ]
+  },
+  {
+   "category": "essen",
    "text": "Welche Zutat bildet neben Zucker die Grundlage von Marzipan?",
    "correct": "Mandeln",
    "wrong": [
@@ -2991,6 +3761,26 @@
     "al forno",
     "al sangue",
     "al cartoccio"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Rohstoff wird Rum hergestellt?",
+   "correct": "Zuckerrohr",
+   "wrong": [
+    "Zuckerrüben",
+    "Kartoffeln",
+    "Getreide"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Auf welchem Kontinent wurde die Kartoffel ursprünglich kultiviert?",
+   "correct": "Südamerika",
+   "wrong": [
+    "Nordamerika",
+    "Asien",
+    "Afrika"
    ]
   },
   {
@@ -3091,6 +3881,16 @@
     "Kuhmilch",
     "Ziegenmilch",
     "Büffelmilch"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welches Gewürz verleiht Currypulver seine gelbe Farbe?",
+   "correct": "Kurkuma",
+   "wrong": [
+    "Safran",
+    "Kreuzkümmel",
+    "Bockshornklee"
    ]
   },
   {
@@ -3365,6 +4165,16 @@
   },
   {
    "category": "geschichte",
+   "text": "Wer war der erste Präsident der USA?",
+   "correct": "George Washington",
+   "wrong": [
+    "Thomas Jefferson",
+    "John Adams",
+    "Abraham Lincoln"
+   ]
+  },
+  {
+   "category": "geschichte",
    "text": "Welche Seuche wütete Mitte des 14. Jahrhunderts als „Schwarzer Tod“ in Europa?",
    "correct": "Die Pest",
    "wrong": [
@@ -3385,12 +4195,32 @@
   },
   {
    "category": "geschichte",
+   "text": "Welche Stadt eroberten die Osmanen im Jahr 1453?",
+   "correct": "Konstantinopel",
+   "wrong": [
+    "Wien",
+    "Belgrad",
+    "Budapest"
+   ]
+  },
+  {
+   "category": "geschichte",
    "text": "In welcher Stadt wurde 1919 die Verfassung der ersten deutschen Republik beschlossen?",
    "correct": "Weimar",
    "wrong": [
     "Berlin",
     "Frankfurt am Main",
     "Bonn"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Mit welchem Schiff erreichten die Pilgerväter 1620 Nordamerika?",
+   "correct": "Mayflower",
+   "wrong": [
+    "Santa Maria",
+    "Endeavour",
+    "Bounty"
    ]
   },
   {
@@ -3424,6 +4254,26 @@
    ]
   },
   {
+   "category": "geografie",
+   "text": "Was ist die Hauptstadt von Marokko?",
+   "correct": "Rabat",
+   "wrong": [
+    "Casablanca",
+    "Marrakesch",
+    "Fès"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Was ist die Hauptstadt von Kirgisistan?",
+   "correct": "Bischkek",
+   "wrong": [
+    "Duschanbe",
+    "Taschkent",
+    "Aschgabat"
+   ]
+  },
+  {
    "category": "natur",
    "text": "Aus wie vielen Abschnitten besteht der Magen einer Kuh?",
    "correct": "4",
@@ -3454,6 +4304,16 @@
    ]
   },
   {
+   "category": "technik",
+   "text": "Wer flog 1963 als erste Frau ins Weltall?",
+   "correct": "Valentina Tereschkowa",
+   "wrong": [
+    "Swetlana Sawizkaja",
+    "Sally Ride",
+    "Jelena Kondakowa"
+   ]
+  },
+  {
    "category": "musik",
    "text": "Welches Werk von Carl Orff beginnt mit dem Chor „O Fortuna“?",
    "correct": "Carmina Burana",
@@ -3461,6 +4321,16 @@
     "Catulli Carmina",
     "Der Mond",
     "Die Kluge"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welcher Künstler malte 1937 das Gemälde „Guernica“?",
+   "correct": "Pablo Picasso",
+   "wrong": [
+    "Joan Miró",
+    "Francisco de Goya",
+    "Juan Gris"
    ]
   },
   {
@@ -3514,6 +4384,16 @@
    ]
   },
   {
+   "category": "kunst",
+   "text": "Wer malte „Die Nachtwache“?",
+   "correct": "Rembrandt",
+   "wrong": [
+    "Frans Hals",
+    "Peter Paul Rubens",
+    "Jan Steen"
+   ]
+  },
+  {
    "category": "literatur",
    "text": "Wie heißt der junge Gascogner, der sich den drei Musketieren anschließt?",
    "correct": "d’Artagnan",
@@ -3561,6 +4441,16 @@
     "London",
     "Paris",
     "Wien"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welches Kleidungsstück machte der aus Franken stammende Levi Strauss weltberühmt?",
+   "correct": "Die Jeans",
+   "wrong": [
+    "Den Trenchcoat",
+    "Die Lederhose",
+    "Das Polohemd"
    ]
   },
   {
@@ -3625,12 +4515,42 @@
   },
   {
    "category": "geschichte",
+   "text": "Welcher römische Staatsmann wurde an den Iden des März 44 v. Chr. ermordet?",
+   "correct": "Gaius Julius Caesar",
+   "wrong": [
+    "Augustus",
+    "Nero",
+    "Pompeius"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welches Volk erbaute die Bergstadt Machu Picchu in Peru?",
+   "correct": "Die Inka",
+   "wrong": [
+    "Die Maya",
+    "Die Azteken",
+    "Die Olmeken"
+   ]
+  },
+  {
+   "category": "geschichte",
    "text": "Welcher Reichskanzler wurde „der Eiserne Kanzler“ genannt?",
    "correct": "Otto von Bismarck",
    "wrong": [
     "Leo von Caprivi",
     "Bernhard von Bülow",
     "Theobald von Bethmann Hollweg"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Auf welcher Insel starb Napoleon Bonaparte 1821 in der Verbannung?",
+   "correct": "St. Helena",
+   "wrong": [
+    "Elba",
+    "Korsika",
+    "Malta"
    ]
   },
   {
@@ -3665,12 +4585,62 @@
   },
   {
    "category": "geschichte",
+   "text": "Welcher sowjetische Partei- und Regierungschef war während der Kubakrise 1962 im Amt?",
+   "correct": "Nikita Chruschtschow",
+   "wrong": [
+    "Georgi Malenkow",
+    "Josef Stalin",
+    "Michail Gorbatschow"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wer erhielt 1886 das Patent für den ersten Motorwagen mit Benzinmotor?",
+   "correct": "Carl Benz",
+   "wrong": [
+    "Rudolf Diesel",
+    "Nikolaus Otto",
+    "August Horch"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welcher Papst führte 1582 den heute gültigen Kalender ein?",
+   "correct": "Gregor XIII.",
+   "wrong": [
+    "Gregor VII.",
+    "Pius V.",
+    "Sixtus V."
+   ]
+  },
+  {
+   "category": "geschichte",
    "text": "Welche Hochkultur entwickelte die Keilschrift?",
    "correct": "Die Sumerer",
    "wrong": [
     "Die Ägypter",
     "Die Phönizier",
     "Die Hethiter"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Was ist die Hauptstadt von Litauen?",
+   "correct": "Vilnius",
+   "wrong": [
+    "Riga",
+    "Tallinn",
+    "Kaunas"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Was ist die Hauptstadt von Albanien?",
+   "correct": "Tirana",
+   "wrong": [
+    "Skopje",
+    "Podgorica",
+    "Pristina"
    ]
   },
   {
@@ -3725,12 +4695,32 @@
   },
   {
    "category": "literatur",
+   "text": "Wer schuf die Bildergeschichte „Max und Moritz“?",
+   "correct": "Wilhelm Busch",
+   "wrong": [
+    "Heinrich Hoffmann",
+    "Erich Kästner",
+    "Christian Morgenstern"
+   ]
+  },
+  {
+   "category": "literatur",
    "text": "Welche Romanfigur wohnt in der Villa Kunterbunt?",
    "correct": "Pippi Langstrumpf",
    "wrong": [
     "Ronja Räubertochter",
     "Michel aus Lönneberga",
     "Karlsson vom Dach"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Wer malte „Der Wanderer über dem Nebelmeer“?",
+   "correct": "Caspar David Friedrich",
+   "wrong": [
+    "Philipp Otto Runge",
+    "Carl Spitzweg",
+    "Adolph Menzel"
    ]
   },
   {
@@ -3754,6 +4744,16 @@
    ]
   },
   {
+   "category": "literatur",
+   "text": "Welcher Roman beginnt mit dem Satz „Call me Ishmael.“?",
+   "correct": "Moby-Dick",
+   "wrong": [
+    "Robinson Crusoe",
+    "Die Schatzinsel",
+    "Zwanzigtausend Meilen unter dem Meer"
+   ]
+  },
+  {
    "category": "kunst",
    "text": "In welcher Stadt steht die Eremitage?",
    "correct": "Sankt Petersburg",
@@ -3761,6 +4761,16 @@
     "Moskau",
     "Minsk",
     "Riga"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Wer malte „Die Geburt der Venus“?",
+   "correct": "Sandro Botticelli",
+   "wrong": [
+    "Tizian",
+    "Giotto",
+    "Fra Angelico"
    ]
   },
   {
@@ -3801,6 +4811,16 @@
     "Jay Gatsby",
     "Tom Buchanan",
     "George Wilson"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In welchem Artikel des Grundgesetzes steht „Die Würde des Menschen ist unantastbar“?",
+   "correct": "Artikel 1",
+   "wrong": [
+    "Artikel 3",
+    "Artikel 5",
+    "Artikel 20"
    ]
   },
   {
@@ -3864,6 +4884,16 @@
    ]
   },
   {
+   "category": "geschichte",
+   "text": "Wer führte die Germanen im Jahr 9 n. Chr. in der Varusschlacht an?",
+   "correct": "Arminius",
+   "wrong": [
+    "Vercingetorix",
+    "Marbod",
+    "Widukind"
+   ]
+  },
+  {
    "category": "politik",
    "text": "Wer war der erste Bundespräsident der Bundesrepublik Deutschland?",
    "correct": "Theodor Heuss",
@@ -3871,6 +4901,16 @@
     "Heinrich Lübke",
     "Walter Scheel",
     "Gustav Heinemann"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welcher spartanische König fiel 480 v. Chr. in der Schlacht bei den Thermopylen?",
+   "correct": "Leonidas",
+   "wrong": [
+    "Perikles",
+    "Lykurg",
+    "Xerxes"
    ]
   },
   {
@@ -3901,6 +4941,26 @@
     "Castra Regina",
     "Batavis",
     "Augusta Vindelicum"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Was ist die Hauptstadt von Slowenien?",
+   "correct": "Ljubljana",
+   "wrong": [
+    "Zagreb",
+    "Bratislava",
+    "Maribor"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Was ist die Hauptstadt von Äthiopien?",
+   "correct": "Addis Abeba",
+   "wrong": [
+    "Asmara",
+    "Khartum",
+    "Mogadischu"
    ]
   },
   {
@@ -3955,6 +5015,16 @@
   },
   {
    "category": "literatur",
+   "text": "Wer schrieb „Die Abenteuer des Tom Sawyer“?",
+   "correct": "Mark Twain",
+   "wrong": [
+    "Jack London",
+    "Charles Dickens",
+    "Herman Melville"
+   ]
+  },
+  {
+   "category": "literatur",
    "text": "Welche Märchenfigur lässt ihr langes Haar aus einem Turm herab?",
    "correct": "Rapunzel",
    "wrong": [
@@ -3994,6 +5064,16 @@
    ]
   },
   {
+   "category": "literatur",
+   "text": "Wer schrieb „Hundert Jahre Einsamkeit“?",
+   "correct": "Gabriel García Márquez",
+   "wrong": [
+    "Mario Vargas Llosa",
+    "Jorge Luis Borges",
+    "Isabel Allende"
+   ]
+  },
+  {
    "category": "kunst",
    "text": "Welche Künstlergruppe gründeten Wassily Kandinsky und Franz Marc 1911 in München?",
    "correct": "Der Blaue Reiter",
@@ -4001,6 +5081,16 @@
     "Die Brücke",
     "Wiener Secession",
     "Neue Sachlichkeit"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb das Gedicht, das mit „Ich weiß nicht, was soll es bedeuten“ beginnt?",
+   "correct": "Heinrich Heine",
+   "wrong": [
+    "Theodor Fontane",
+    "Friedrich Hölderlin",
+    "Eduard Mörike"
    ]
   },
   {
@@ -4705,6 +5795,16 @@
   },
   {
    "category": "geschichte",
+   "text": "Welcher Philosoph war der Lehrer des jungen Alexander des Großen?",
+   "correct": "Aristoteles",
+   "wrong": [
+    "Platon",
+    "Sokrates",
+    "Diogenes"
+   ]
+  },
+  {
+   "category": "geschichte",
    "text": "Welchen Grenzfluss überschritt Caesar 49 v. Chr. mit seinen Truppen und löste damit einen Bürgerkrieg aus?",
    "correct": "Rubikon",
    "wrong": [
@@ -4741,6 +5841,26 @@
     "Bartolomeu Dias",
     "Pedro Álvares Cabral",
     "Heinrich der Seefahrer"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welcher französische König wurde „der Sonnenkönig“ genannt?",
+   "correct": "Ludwig XIV.",
+   "wrong": [
+    "Ludwig XIII.",
+    "Ludwig XV.",
+    "Ludwig XVI."
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wo erlitt Napoleon im Juni 1815 seine endgültige militärische Niederlage?",
+   "correct": "Bei Waterloo",
+   "wrong": [
+    "Bei Leipzig",
+    "Bei Ligny",
+    "Bei Jena"
    ]
   },
   {
@@ -4791,6 +5911,26 @@
     "Howard Carter",
     "Karl Richard Lepsius",
     "Giovanni Battista Belzoni"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wo besiegten die Athener 490 v. Chr. ein persisches Heer?",
+   "correct": "Bei Marathon",
+   "wrong": [
+    "Bei Salamis",
+    "Bei Plataiai",
+    "Bei den Thermopylen"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "In welchem Jahr siegte Wilhelm der Eroberer in der Schlacht bei Hastings?",
+   "correct": "1066",
+   "wrong": [
+    "1054",
+    "1071",
+    "1086"
    ]
   },
   {
@@ -4911,6 +6051,16 @@
     "Auf der Wartburg",
     "Am Heidelberger Schloss",
     "Auf Burg Trifels"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welcher britische Passagierdampfer wurde im Mai 1915 vor Irland von einem deutschen U-Boot versenkt?",
+   "correct": "Lusitania",
+   "wrong": [
+    "Britannic",
+    "Mauretania",
+    "Olympic"
    ]
   },
   {
@@ -5345,6 +6495,16 @@
   },
   {
    "category": "geografie",
+   "text": "Zu welchem Staat gehören die Kanarischen Inseln vor der Westküste Afrikas?",
+   "correct": "Spanien",
+   "wrong": [
+    "Portugal",
+    "Marokko",
+    "Kap Verde"
+   ]
+  },
+  {
+   "category": "geografie",
    "text": "Welches Wahrzeichen trennt den Straubinger Stadtplatz in Theresienplatz und Ludwigsplatz?",
    "correct": "Der Stadtturm",
    "wrong": [
@@ -5365,12 +6525,32 @@
   },
   {
    "category": "geografie",
+   "text": "Wie nennt man ein ringförmiges Korallenriff, das eine Lagune umschließt?",
+   "correct": "Atoll",
+   "wrong": [
+    "Fjord",
+    "Haff",
+    "Schäre"
+   ]
+  },
+  {
+   "category": "geografie",
    "text": "In welchem Tiefseegraben liegt die tiefste bekannte Stelle der Weltmeere?",
    "correct": "Marianengraben",
    "wrong": [
     "Tongagraben",
     "Kurilengraben",
     "Puerto-Rico-Graben"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welche Stadt ist die Hauptstadt der Vereinigten Arabischen Emirate?",
+   "correct": "Abu Dhabi",
+   "wrong": [
+    "Dubai",
+    "Schardscha",
+    "Adschman"
    ]
   },
   {
@@ -5391,6 +6571,36 @@
     "Tallinn",
     "Vilnius",
     "Minsk"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welche Stadt ist die Landeshauptstadt von Mecklenburg-Vorpommern?",
+   "correct": "Schwerin",
+   "wrong": [
+    "Rostock",
+    "Stralsund",
+    "Greifswald"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher Fluss mündet am Deutschen Eck in Koblenz in den Rhein?",
+   "correct": "Mosel",
+   "wrong": [
+    "Main",
+    "Neckar",
+    "Nahe"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher Fluss bildet einen großen Teil der Grenze zwischen den USA und Mexiko?",
+   "correct": "Rio Grande",
+   "wrong": [
+    "Pecos",
+    "Red River",
+    "Arkansas River"
    ]
   },
   {
@@ -5421,6 +6631,16 @@
     "6",
     "7",
     "9"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher ist der tiefste See der Erde?",
+   "correct": "Baikalsee",
+   "wrong": [
+    "Tanganjikasee",
+    "Titicacasee",
+    "Kaspisches Meer"
    ]
   },
   {
@@ -5491,6 +6711,16 @@
     "Graubünden",
     "Wallis",
     "Uri"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches Land wurde 2011 durch die Unabhängigkeit des Südsudan zum flächenmäßig größten Staat Afrikas?",
+   "correct": "Algerien",
+   "wrong": [
+    "Demokratische Republik Kongo",
+    "Sudan",
+    "Libyen"
    ]
   },
   {
@@ -5591,6 +6821,16 @@
     "Mandalay",
     "Bagan",
     "Bago"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welche Stadt wurde 1986 zur Landeshauptstadt von Niederösterreich bestimmt?",
+   "correct": "St. Pölten",
+   "wrong": [
+    "Krems an der Donau",
+    "Wiener Neustadt",
+    "Baden"
    ]
   },
   {
@@ -5715,6 +6955,16 @@
   },
   {
    "category": "geografie",
+   "text": "Welcher ist der höchste Berg Spaniens?",
+   "correct": "Teide",
+   "wrong": [
+    "Mulhacén",
+    "Aneto",
+    "Veleta"
+   ]
+  },
+  {
+   "category": "geografie",
    "text": "Welcher Fluss bildet über weite Strecken die Grenze zwischen Russland und China?",
    "correct": "Amur",
    "wrong": [
@@ -5834,6 +7084,16 @@
    ]
   },
   {
+   "category": "wissenschaft",
+   "text": "Welcher ist der längste Knochen des menschlichen Körpers?",
+   "correct": "Oberschenkelknochen",
+   "wrong": [
+    "Schienbein",
+    "Oberarmknochen",
+    "Wadenbein"
+   ]
+  },
+  {
    "category": "natur",
    "text": "Welche Pferderasse ist durch die Spanische Hofreitschule in Wien berühmt?",
    "correct": "Lipizzaner",
@@ -5841,6 +7101,16 @@
     "Noriker",
     "Trakehner",
     "Friese"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Welche ist die größte heute lebende Pinguinart?",
+   "correct": "Kaiserpinguin",
+   "wrong": [
+    "Königspinguin",
+    "Adeliepinguin",
+    "Humboldtpinguin"
    ]
   },
   {
@@ -5861,6 +7131,16 @@
     "5",
     "9",
     "12"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Aus welchen Zähnen sind die Stoßzähne der Elefanten entstanden?",
+   "correct": "Schneidezähne",
+   "wrong": [
+    "Eckzähne",
+    "Backenzähne",
+    "Vorbackenzähne"
    ]
   },
   {
@@ -6295,6 +7575,16 @@
   },
   {
    "category": "natur",
+   "text": "Von welchem Wildvogel stammt das Haushuhn hauptsächlich ab?",
+   "correct": "Bankivahuhn",
+   "wrong": [
+    "Fasan",
+    "Rebhuhn",
+    "Auerhuhn"
+   ]
+  },
+  {
+   "category": "natur",
    "text": "Woher erhält ein Hochmoor sein Wasser?",
    "correct": "Nur aus Niederschlägen",
    "wrong": [
@@ -6365,12 +7655,42 @@
   },
   {
    "category": "wissenschaft",
+   "text": "Wie schnell breitet sich Licht im Vakuum ungefähr aus?",
+   "correct": "Rund 300.000 km/s",
+   "wrong": [
+    "Rund 30.000 km/s",
+    "Rund 150.000 km/s",
+    "Rund 3.000.000 km/s"
+   ]
+  },
+  {
+   "category": "wissenschaft",
    "text": "Welches chemische Element hat die Ordnungszahl 1?",
    "correct": "Wasserstoff",
    "wrong": [
     "Helium",
     "Lithium",
     "Kohlenstoff"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Aus welchem chemischen Element besteht ein Diamant?",
+   "correct": "Kohlenstoff",
+   "wrong": [
+    "Silizium",
+    "Bor",
+    "Calcium"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welchen pH-Wert hat reines Wasser bei 25 °C?",
+   "correct": "7",
+   "wrong": [
+    "0",
+    "5",
+    "14"
    ]
   },
   {
@@ -6391,6 +7711,16 @@
     "Belka",
     "Strelka",
     "Swesdotschka"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie groß ist die Summe der Innenwinkel in jedem ebenen Dreieck?",
+   "correct": "180°",
+   "wrong": [
+    "90°",
+    "270°",
+    "360°"
    ]
   },
   {
@@ -6495,6 +7825,16 @@
   },
   {
    "category": "wissenschaft",
+   "text": "Welcher Chemiker veröffentlichte 1869 ein Periodensystem, in dem er Lücken für noch unbekannte Elemente ließ?",
+   "correct": "Dmitri Mendelejew",
+   "wrong": [
+    "Antoine Lavoisier",
+    "John Dalton",
+    "Robert Bunsen"
+   ]
+  },
+  {
+   "category": "wissenschaft",
    "text": "Welcher Stoff wird mit dem Haber-Bosch-Verfahren großtechnisch hergestellt?",
    "correct": "Ammoniak",
    "wrong": [
@@ -6515,6 +7855,26 @@
   },
   {
    "category": "wissenschaft",
+   "text": "Wer entdeckte 1610 mit seinem Fernrohr die vier größten Monde des Jupiter?",
+   "correct": "Galileo Galilei",
+   "wrong": [
+    "Johannes Kepler",
+    "Tycho Brahe",
+    "Christiaan Huygens"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "In welchem Abstand kehrt der Halleysche Komet ungefähr in Sonnennähe zurück?",
+   "correct": "Etwa alle 76 Jahre",
+   "wrong": [
+    "Etwa alle 33 Jahre",
+    "Etwa alle 50 Jahre",
+    "Etwa alle 120 Jahre"
+   ]
+  },
+  {
+   "category": "wissenschaft",
    "text": "Welchen Planeten entdeckte der aus Hannover stammende Astronom Wilhelm Herschel 1781?",
    "correct": "Uranus",
    "wrong": [
@@ -6531,6 +7891,16 @@
     "18",
     "20",
     "26"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welchen Wert hat die eulersche Zahl e ungefähr?",
+   "correct": "2,718",
+   "wrong": [
+    "1,618",
+    "1,414",
+    "3,142"
    ]
   },
   {
@@ -6581,6 +7951,16 @@
     "Microsoft",
     "Apple",
     "IBM"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wer veröffentlichte 1991 als Student in Helsinki die erste Version des Linux-Kernels?",
+   "correct": "Linus Torvalds",
+   "wrong": [
+    "Richard Stallman",
+    "Dennis Ritchie",
+    "Ken Thompson"
    ]
   },
   {
@@ -6805,6 +8185,16 @@
   },
   {
    "category": "wissenschaft",
+   "text": "Welcher Mathematiker bewies 1994 den Großen Fermatschen Satz?",
+   "correct": "Andrew Wiles",
+   "wrong": [
+    "Grigori Perelman",
+    "Terence Tao",
+    "John Nash"
+   ]
+  },
+  {
+   "category": "wissenschaft",
    "text": "Wie nennt man Zahlen wie 6 oder 28, die gleich der Summe ihrer echten Teiler sind?",
    "correct": "Vollkommene Zahlen",
    "wrong": [
@@ -6904,6 +8294,16 @@
    ]
   },
   {
+   "category": "wissenschaft",
+   "text": "Welches Mineral hat auf der Mohs-Härteskala den Wert 1?",
+   "correct": "Talk",
+   "wrong": [
+    "Gips",
+    "Calcit",
+    "Quarz"
+   ]
+  },
+  {
    "category": "sport",
    "text": "Welcher Spieler sah im WM-Finale 2006 nach einem Kopfstoß gegen Marco Materazzi die Rote Karte?",
    "correct": "Zinédine Zidane",
@@ -6965,12 +8365,32 @@
   },
   {
    "category": "sport",
+   "text": "Wie oft wurde Michael Schumacher Formel-1-Weltmeister?",
+   "correct": "7",
+   "wrong": [
+    "5",
+    "6",
+    "8"
+   ]
+  },
+  {
+   "category": "sport",
    "text": "Welcher Deutsche gewann 1997 die Tour de France?",
    "correct": "Jan Ullrich",
    "wrong": [
     "Erik Zabel",
     "Andreas Klöden",
     "Jens Voigt"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Unter welchem Namen wurde Muhammad Ali geboren?",
+   "correct": "Cassius Clay",
+   "wrong": [
+    "Malcolm Little",
+    "Walker Smith",
+    "Joseph Barrow"
    ]
   },
   {
@@ -7035,6 +8455,16 @@
   },
   {
    "category": "sport",
+   "text": "Gegen welchen Verein verlor der FC Bayern 1999 das Champions-League-Finale durch zwei Tore in der Nachspielzeit?",
+   "correct": "Manchester United",
+   "wrong": [
+    "FC Valencia",
+    "Real Madrid",
+    "Inter Mailand"
+   ]
+  },
+  {
+   "category": "sport",
    "text": "Welches Land besiegte Deutschland bei der WM 1978 in Córdoba mit 3:2?",
    "correct": "Österreich",
    "wrong": [
@@ -7071,6 +8501,16 @@
     "Lauberhorn",
     "Kandahar",
     "Saslong"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welcher österreichische Skirennläufer wurde „Herminator“ genannt?",
+   "correct": "Hermann Maier",
+   "wrong": [
+    "Stephan Eberharter",
+    "Benjamin Raich",
+    "Michael Walchhofer"
    ]
   },
   {
@@ -7115,6 +8555,16 @@
   },
   {
    "category": "sport",
+   "text": "Wie viele Grand-Slam-Turniere im Einzel gewann Steffi Graf?",
+   "correct": "22",
+   "wrong": [
+    "18",
+    "20",
+    "24"
+   ]
+  },
+  {
+   "category": "sport",
    "text": "Welcher Deutsche gewann 1991 das Herreneinzel in Wimbledon?",
    "correct": "Michael Stich",
    "wrong": [
@@ -7141,6 +8591,16 @@
     "Armin Schwarz",
     "Hans-Joachim Stuck",
     "Matthias Kahle"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welche Turnerin erhielt 1976 in Montreal als Erste bei Olympischen Spielen die Note 10,0?",
+   "correct": "Nadia Comăneci",
+   "wrong": [
+    "Olga Korbut",
+    "Nelli Kim",
+    "Věra Čáslavská"
    ]
   },
   {
@@ -7315,6 +8775,16 @@
   },
   {
    "category": "sport",
+   "text": "Welcher Ort war 1928 und 1948 Gastgeber Olympischer Winterspiele?",
+   "correct": "St. Moritz",
+   "wrong": [
+    "Chamonix",
+    "Lake Placid",
+    "Davos"
+   ]
+  },
+  {
+   "category": "sport",
    "text": "Welcher Läufer gewann 1952 in Helsinki Gold über 5.000 m, 10.000 m und im Marathon?",
    "correct": "Emil Zátopek",
    "wrong": [
@@ -7341,6 +8811,16 @@
     "EV Füssen",
     "SB Rosenheim",
     "Deggendorfer SC"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welcher Tennisspieler gewann 1962 und 1969 jeweils alle vier Grand-Slam-Turniere eines Jahres?",
+   "correct": "Rod Laver",
+   "wrong": [
+    "Ken Rosewall",
+    "Roy Emerson",
+    "John Newcombe"
    ]
   },
   {
@@ -7551,6 +9031,16 @@
     "How I Met Your Mother",
     "Two and a Half Men",
     "Modern Family"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wie heißt Ernies Mitbewohner in der „Sesamstraße“?",
+   "correct": "Bert",
+   "wrong": [
+    "Grobi",
+    "Kermit",
+    "Oscar"
    ]
   },
   {
@@ -7945,12 +9435,32 @@
   },
   {
    "category": "film",
+   "text": "Wie lautet der eigentliche Name des Außerirdischen in der Serie „Alf“?",
+   "correct": "Gordon Shumway",
+   "wrong": [
+    "Willie Tanner",
+    "Brian Tanner",
+    "Trevor Ochmonek"
+   ]
+  },
+  {
+   "category": "film",
    "text": "In welcher Stadt spielt die Krimiserie „The Wire“?",
    "correct": "Baltimore",
    "wrong": [
     "Philadelphia",
     "Detroit",
     "Newark"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Auf welcher fiktiven Insel liegt der Dinosaurierpark im ersten „Jurassic Park“-Film (1993)?",
+   "correct": "Isla Nublar",
+   "wrong": [
+    "Isla Sorna",
+    "Skull Island",
+    "Amity Island"
    ]
   },
   {
@@ -7970,6 +9480,16 @@
    "wrong": [
     "Hans Zimmer",
     "James Horner",
+    "Alan Silvestri"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer komponierte die Titelmelodie der Zeichentrickserie „Die Simpsons“?",
+   "correct": "Danny Elfman",
+   "wrong": [
+    "Hans Zimmer",
+    "Randy Newman",
     "Alan Silvestri"
    ]
   },
@@ -8115,6 +9635,16 @@
   },
   {
    "category": "musik",
+   "text": "Welcher Komponist schrieb das Oratorium „Der Messias“ mit dem berühmten „Halleluja“?",
+   "correct": "Georg Friedrich Händel",
+   "wrong": [
+    "Johann Sebastian Bach",
+    "Georg Philipp Telemann",
+    "Henry Purcell"
+   ]
+  },
+  {
+   "category": "musik",
    "text": "Wer komponierte die Melodie der deutschen Nationalhymne?",
    "correct": "Joseph Haydn",
    "wrong": [
@@ -8171,6 +9701,16 @@
     "Romantik",
     "Renaissance",
     "Impressionismus"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Wer komponierte die Oper „Aida“, die 1871 in Kairo uraufgeführt wurde?",
+   "correct": "Giuseppe Verdi",
+   "wrong": [
+    "Giacomo Puccini",
+    "Gioachino Rossini",
+    "Gaetano Donizetti"
    ]
   },
   {
@@ -8445,6 +9985,16 @@
   },
   {
    "category": "musik",
+   "text": "Welcher Komponist schrieb 1893 die Märchenoper „Hänsel und Gretel“?",
+   "correct": "Engelbert Humperdinck",
+   "wrong": [
+    "Albert Lortzing",
+    "Otto Nicolai",
+    "Carl Maria von Weber"
+   ]
+  },
+  {
+   "category": "musik",
    "text": "Welche Mozart-Oper wurde 1787 in Prag uraufgeführt?",
    "correct": "Don Giovanni",
    "wrong": [
@@ -8671,6 +10221,16 @@
     "Taleggio",
     "Fontina",
     "Provolone"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Teil der Pflanze wird das Gewürz Zimt gewonnen?",
+   "correct": "Aus der Rinde",
+   "wrong": [
+    "Aus den Wurzeln",
+    "Aus den Samen",
+    "Aus den Blättern"
    ]
   },
   {
@@ -9275,6 +10835,16 @@
   },
   {
    "category": "kunst",
+   "text": "Welcher französische Impressionist ist besonders für seine Bilder von Balletttänzerinnen bekannt?",
+   "correct": "Edgar Degas",
+   "wrong": [
+    "Alfred Sisley",
+    "Camille Pissarro",
+    "Gustave Caillebotte"
+   ]
+  },
+  {
+   "category": "kunst",
    "text": "Welche Malerin heiratete den mexikanischen Wandmaler Diego Rivera gleich zweimal?",
    "correct": "Frida Kahlo",
    "wrong": [
@@ -9311,6 +10881,16 @@
     "John Steinbeck",
     "William Faulkner",
     "Herman Melville"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb den Roman „Frankenstein oder Der moderne Prometheus“ (1818)?",
+   "correct": "Mary Shelley",
+   "wrong": [
+    "Bram Stoker",
+    "Edgar Allan Poe",
+    "Robert Louis Stevenson"
    ]
   },
   {
@@ -9355,12 +10935,32 @@
   },
   {
    "category": "kunst",
+   "text": "Wer malte in Punkttechnik „Ein Sonntagnachmittag auf der Insel La Grande Jatte“?",
+   "correct": "Georges Seurat",
+   "wrong": [
+    "Paul Signac",
+    "Henri Matisse",
+    "Paul Cézanne"
+   ]
+  },
+  {
+   "category": "kunst",
    "text": "Welcher französische Maler verbrachte seine letzten Lebensjahre in Französisch-Polynesien und starb dort 1903?",
    "correct": "Paul Gauguin",
    "wrong": [
     "Paul Cézanne",
     "Henri Rousseau",
     "Henri de Toulouse-Lautrec"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welcher flämische Maler schuf 1565 das Winterbild „Die Jäger im Schnee“?",
+   "correct": "Pieter Bruegel der Ältere",
+   "wrong": [
+    "Hieronymus Bosch",
+    "Jan van Eyck",
+    "Peter Paul Rubens"
    ]
   },
   {
@@ -9375,12 +10975,52 @@
   },
   {
    "category": "kunst",
+   "text": "Wer malte „Las Meninas“ (Die Hoffräulein), auf dem sich der Künstler selbst an der Staffelei zeigt?",
+   "correct": "Diego Velázquez",
+   "wrong": [
+    "Francisco de Goya",
+    "El Greco",
+    "Bartolomé Esteban Murillo"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welcher venezianische Renaissance-Maler schuf die „Venus von Urbino“?",
+   "correct": "Tizian",
+   "wrong": [
+    "Tintoretto",
+    "Paolo Veronese",
+    "Giovanni Bellini"
+   ]
+  },
+  {
+   "category": "kunst",
    "text": "Welcher japanische Künstler schuf den Farbholzschnitt „Die große Welle vor Kanagawa“?",
    "correct": "Katsushika Hokusai",
    "wrong": [
     "Utagawa Hiroshige",
     "Kitagawa Utamaro",
     "Utagawa Kuniyoshi"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welcher US-Maler schuf 1942 „Nighthawks“, das Bild eines nächtlichen Diners mit einsamen Gästen?",
+   "correct": "Edward Hopper",
+   "wrong": [
+    "Norman Rockwell",
+    "Grant Wood",
+    "Andrew Wyeth"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welcher Surrealist schrieb unter das Bild einer Pfeife den Satz „Ceci n’est pas une pipe“?",
+   "correct": "René Magritte",
+   "wrong": [
+    "Paul Delvaux",
+    "Max Ernst",
+    "Yves Tanguy"
    ]
   },
   {
@@ -9525,6 +11165,16 @@
   },
   {
    "category": "literatur",
+   "text": "In welchem Roman von Fjodor Dostojewski ermordet der Student Raskolnikow eine Pfandleiherin?",
+   "correct": "Schuld und Sühne",
+   "wrong": [
+    "Die Brüder Karamasow",
+    "Der Idiot",
+    "Die Dämonen"
+   ]
+  },
+  {
+   "category": "literatur",
    "text": "Wie heißt die Heldin in Jane Austens Roman „Stolz und Vorurteil“?",
    "correct": "Elizabeth Bennet",
    "wrong": [
@@ -9541,6 +11191,16 @@
     "Untersberg",
     "Zugspitze",
     "Wendelstein"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welcher britische Premierminister erhielt 1953 den Literaturnobelpreis?",
+   "correct": "Winston Churchill",
+   "wrong": [
+    "Clement Attlee",
+    "Harold Macmillan",
+    "Anthony Eden"
    ]
   },
   {
@@ -9591,6 +11251,16 @@
     "Joseph von Eichendorff",
     "Ludwig Uhland",
     "Friedrich Hölderlin"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welcher Maler schuf 1434 das Doppelbildnis „Die Arnolfini-Hochzeit“ mit dem kleinen Spiegel an der Rückwand?",
+   "correct": "Jan van Eyck",
+   "wrong": [
+    "Rogier van der Weyden",
+    "Hans Memling",
+    "Robert Campin"
    ]
   },
   {
@@ -9775,6 +11445,16 @@
   },
   {
    "category": "literatur",
+   "text": "Welcher Historiker erhielt 1902 als erster Deutscher den Literaturnobelpreis, vor allem für seine „Römische Geschichte“?",
+   "correct": "Theodor Mommsen",
+   "wrong": [
+    "Leopold von Ranke",
+    "Jacob Burckhardt",
+    "Johann Gustav Droysen"
+   ]
+  },
+  {
+   "category": "literatur",
    "text": "Womit lässt der Königssohn in Grimms „Aschenputtel“ die Treppe bestreichen, damit ein Schuh hängen bleibt?",
    "correct": "Mit Pech",
    "wrong": [
@@ -9791,6 +11471,16 @@
     "Bullerbü",
     "Mattisburg",
     "Saltkrokan"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Organ bildet das Hormon Insulin?",
+   "correct": "Bauchspeicheldrüse",
+   "wrong": [
+    "Leber",
+    "Milz",
+    "Schilddrüse"
    ]
   }
  ]

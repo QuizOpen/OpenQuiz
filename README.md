@@ -170,7 +170,7 @@ progress disappear immediately. Finished games stay visible to your opponents, s
 
 ## The question catalogue: report mistakes, contribute questions
 
-The more than **18,000 questions** in English and German come from free sources (Open Trivia DB among others) and from
+The more than **18,000 questions** in English and German come from public collections (Open Trivia DB among others) and from
 players' contributions, and they keep growing. Everyone can help to keep them good:
 
 1. **Report questions.** If a question is wrong, outdated, unclear or offensive, report it after the round. Players who

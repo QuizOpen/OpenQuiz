@@ -8,7 +8,9 @@ import type { Db } from '../src/db/types';
 // Migration 0019 spielt die Quizfragen (data/questions/*-quiz.json) auf bestehenden Instanzen ein.
 const sql = readFileSync(join(MIGRATIONS_DIR, '0019_quiz_questions.sql'), 'utf8');
 const quiz = (['de', 'en'] as const).map((l) => JSON.parse(readFileSync(new URL(`../../../data/questions/${l}-quiz.json`, import.meta.url), 'utf8')) as ImportFile);
-const TOTAL = quiz[0]!.questions.length + quiz[1]!.questions.length;
+// 0019 enthält noch eine deutsche Frage, die seit 0025 ersetzt ist und nicht mehr in de-quiz.json steht.
+const GERMAN = quiz[0]!.questions.length + 1;
+const TOTAL = GERMAN + quiz[1]!.questions.length;
 
 const KIEL = 'Wie heißt die Landeshauptstadt des deutschen Bundeslandes Schleswig-Holstein?';
 
@@ -53,7 +55,7 @@ describe('Migration 0019 (Quizfragen)', () => {
         'SELECT status, language, count(*)::int AS n FROM questions GROUP BY 1, 2 ORDER BY 2',
       );
       expect(rows).toEqual([
-        { status: 'approved', language: 'de', n: quiz[0]!.questions.length },
+        { status: 'approved', language: 'de', n: GERMAN },
         { status: 'approved', language: 'en', n: quiz[1]!.questions.length },
       ]);
       const sample = quiz[0]!.questions[0]!;

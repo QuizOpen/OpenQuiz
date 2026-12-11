@@ -172,7 +172,7 @@ dein Fortschritt verschwinden sofort. Beendete Partien bleiben für deine Gegner
 
 ## Der Fragenkatalog: Fehler melden, Fragen beisteuern
 
-Die über **18.000 Fragen** auf Deutsch und Englisch stammen aus freien Quellen (unter anderem Open Trivia DB) und
+Die über **18.000 Fragen** auf Deutsch und Englisch stammen aus öffentlichen Sammlungen (unter anderem Open Trivia DB) und
 aus Beiträgen der Spieler, und sie wachsen weiter. Damit sie gut bleiben, kann jeder mithelfen:
 
 1. **Fragen melden.** Ist eine Frage falsch, veraltet, unklar oder anstößig, meldest du sie nach der Runde. Melden

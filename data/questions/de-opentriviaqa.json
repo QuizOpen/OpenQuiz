@@ -325,26 +325,6 @@
   },
   {
    "category": "natur",
-   "text": "Von welchem Wildvogel stammen alle Haushühner ab?",
-   "correct": "Bankivahuhn",
-   "wrong": [
-    "Truthuhn",
-    "Fasan",
-    "Rebhuhn"
-   ]
-  },
-  {
-   "category": "natur",
-   "text": "Welches ist die größte Pinguinart?",
-   "correct": "Kaiserpinguin",
-   "wrong": [
-    "Königspinguin",
-    "Adeliepinguin",
-    "Humboldtpinguin"
-   ]
-  },
-  {
-   "category": "natur",
    "text": "Welches dieser Tiere jagt KEINE Pinguine?",
    "correct": "Eisbär",
    "wrong": [
@@ -1035,16 +1015,6 @@
   },
   {
    "category": "natur",
-   "text": "Wie lange ist ein Elefant ungefähr trächtig?",
-   "correct": "22 Monate",
-   "wrong": [
-    "9 Monate",
-    "12 Monate",
-    "30 Monate"
-   ]
-  },
-  {
-   "category": "natur",
    "text": "Welchen Stoff kann ein Meerschweinchen nicht selbst bilden und muss ihn mit der Nahrung aufnehmen?",
    "correct": "Vitamin C",
    "wrong": [
@@ -1251,16 +1221,6 @@
     "Gemeiner Krake",
     "Pazifischer Riesenkrake",
     "Mimik-Oktopus"
-   ]
-  },
-  {
-   "category": "natur",
-   "text": "Wie viele Herzen hat ein Krake?",
-   "correct": "3",
-   "wrong": [
-    "1",
-    "2",
-    "8"
    ]
   },
   {
@@ -1561,16 +1521,6 @@
     "Opera",
     "Lynx",
     "Firefox"
-   ]
-  },
-  {
-   "category": "technik",
-   "text": "Wie hieß das Computernetz, das als Vorläufer des Internets gilt?",
-   "correct": "ARPANET",
-   "wrong": [
-    "BITNET",
-    "Usenet",
-    "Minitel"
    ]
   },
   {
@@ -2595,16 +2545,6 @@
   },
   {
    "category": "wissenschaft",
-   "text": "Welcher Planet wird „der Rote Planet“ genannt?",
-   "correct": "Mars",
-   "wrong": [
-    "Merkur",
-    "Venus",
-    "Jupiter"
-   ]
-  },
-  {
-   "category": "wissenschaft",
    "text": "Wofür ist Saturn, der sechste Planet von der Sonne aus, besonders bekannt?",
    "correct": "Für seine Ringe",
    "wrong": [
@@ -2761,16 +2701,6 @@
     "In der Wade",
     "Im Unterarm",
     "Entlang der Wirbelsäule"
-   ]
-  },
-  {
-   "category": "wissenschaft",
-   "text": "In welchem Abstand kehrt der Halleysche Komet ungefähr wieder?",
-   "correct": "Alle 76 Jahre",
-   "wrong": [
-    "Alle 25 Jahre",
-    "Alle 100 Jahre",
-    "Alle 250 Jahre"
    ]
   },
   {
@@ -3574,16 +3504,6 @@
    ]
   },
   {
-   "category": "geografie",
-   "text": "Wie heißt eine ringförmige Koralleninsel, die eine Lagune umschließt?",
-   "correct": "Atoll",
-   "wrong": [
-    "Fjord",
-    "Schäre",
-    "Hallig"
-   ]
-  },
-  {
    "category": "natur",
    "text": "Was geschah mit vielen tropischen Korallenriffen während der starken El-Niño-Jahre 1998?",
    "correct": "Sie bleichten aus oder starben ab.",
@@ -4305,16 +4225,6 @@
   },
   {
    "category": "natur",
-   "text": "Was sind die Stoßzähne von Elefanten?",
-   "correct": "Verlängerte Schneidezähne",
-   "wrong": [
-    "Verlängerte Eckzähne",
-    "Verlängerte Backenzähne",
-    "Hörner"
-   ]
-  },
-  {
-   "category": "natur",
    "text": "Welche dieser Tiere haben keine Zähne?",
    "correct": "Schildkröten",
    "wrong": [
@@ -4521,16 +4431,6 @@
     "Es enthält zwei Sauerstoffatome.",
     "Es ist gefroren schwerer als Blei.",
     "Es enthält gelöste Schwermetalle."
-   ]
-  },
-  {
-   "category": "wissenschaft",
-   "text": "Welchen pH-Wert hat reines Wasser?",
-   "correct": "7",
-   "wrong": [
-    "0",
-    "1",
-    "14"
    ]
   },
   {
@@ -4965,16 +4865,6 @@
   },
   {
    "category": "wissenschaft",
-   "text": "Wer entdeckte 1610 die vier größten Monde des Jupiter?",
-   "correct": "Galileo Galilei",
-   "wrong": [
-    "Johannes Kepler",
-    "Giovanni Cassini",
-    "Nikolaus Kopernikus"
-   ]
-  },
-  {
-   "category": "wissenschaft",
    "text": "Woraus besteht die Atmosphäre des Jupiter hauptsächlich?",
    "correct": "Wasserstoff",
    "wrong": [
@@ -5161,16 +5051,6 @@
     "B6",
     "B9",
     "B12"
-   ]
-  },
-  {
-   "category": "wissenschaft",
-   "text": "Wie schnell ist Licht im Vakuum ungefähr?",
-   "correct": "300.000 km/s",
-   "wrong": [
-    "30.000 km/s",
-    "150.000 km/s",
-    "3 Millionen km/s"
    ]
   },
   {
@@ -6275,16 +6155,6 @@
   },
   {
    "category": "wissenschaft",
-   "text": "Mit welcher Gleichung lässt sich der Satz des Pythagoras beschreiben?",
-   "correct": "a² + b² = c²",
-   "wrong": [
-    "a³ + b³ = c³",
-    "E = mc²",
-    "a + b = c"
-   ]
-  },
-  {
-   "category": "wissenschaft",
    "text": "Welcher Satz verallgemeinert den Satz des Pythagoras auf beliebige Dreiecke?",
    "correct": "Kosinussatz",
    "wrong": [
@@ -6751,16 +6621,6 @@
     "2",
     "5",
     "4"
-   ]
-  },
-  {
-   "category": "wissenschaft",
-   "text": "Welche Krankheit wird durch Vitamin-C-Mangel ausgelöst?",
-   "correct": "Skorbut",
-   "wrong": [
-    "Grippe",
-    "Rachitis",
-    "Hirnhautentzündung"
    ]
   },
   {
@@ -7275,16 +7135,6 @@
   },
   {
    "category": "geschichte",
-   "text": "Womit wurde der aus Franken stammende Levi Strauss zur Zeit des Goldrauschs in den USA reich?",
-   "correct": "Mit Jeans",
-   "wrong": [
-    "Mit Glühbirnen",
-    "Mit Spitzhacken",
-    "Mit Sprengstoff"
-   ]
-  },
-  {
-   "category": "geschichte",
    "text": "Wer von diesen war kein ägyptischer Pharao?",
    "correct": "Imhotep",
    "wrong": [
@@ -7515,32 +7365,12 @@
   },
   {
    "category": "geschichte",
-   "text": "Welcher griechische Geschichtsschreiber gilt als „Vater der Geschichtsschreibung“?",
-   "correct": "Herodot",
-   "wrong": [
-    "Platon",
-    "Thukydides",
-    "Isokrates"
-   ]
-  },
-  {
-   "category": "geschichte",
    "text": "Wer war der Vater Alexanders des Großen?",
    "correct": "Philipp II.",
    "wrong": [
     "Dareios III.",
     "Perikles",
     "Lysander"
-   ]
-  },
-  {
-   "category": "geschichte",
-   "text": "Welcher König führte die 300 Spartaner in der Schlacht bei den Thermopylen?",
-   "correct": "Leonidas",
-   "wrong": [
-    "Aristides",
-    "Perikles",
-    "Xerxes"
    ]
   },
   {
@@ -7635,16 +7465,6 @@
   },
   {
    "category": "geschichte",
-   "text": "Welches Passagierschiff wurde 1915 vor der irischen Küste von einem deutschen U-Boot versenkt?",
-   "correct": "Lusitania",
-   "wrong": [
-    "Andrea Doria",
-    "Britannic",
-    "Titanic"
-   ]
-  },
-  {
-   "category": "geschichte",
    "text": "In welchem Jahr wurde die Sklaverei in den britischen Kolonien verboten?",
    "correct": "1833",
    "wrong": [
@@ -7701,16 +7521,6 @@
     "Archaische Zeit",
     "Hellenismus",
     "Klassische Zeit"
-   ]
-  },
-  {
-   "category": "geschichte",
-   "text": "Welcher Frankenkönig wurde am 25. Dezember 800 in Rom zum Kaiser gekrönt?",
-   "correct": "Karl der Große",
-   "wrong": [
-    "Wilhelm der Eroberer",
-    "Ludwig der Fromme",
-    "Otto der Große"
    ]
   },
   {
@@ -7965,16 +7775,6 @@
   },
   {
    "category": "geschichte",
-   "text": "Welcher Missionar, der „Apostel der Deutschen“, wurde 754 bei Dokkum in Friesland erschlagen?",
-   "correct": "Bonifatius",
-   "wrong": [
-    "Chlodwig",
-    "Patrick",
-    "Willibrord"
-   ]
-  },
-  {
-   "category": "geschichte",
    "text": "In welchem Friedensvertrag erkannte Spanien 1648 die Unabhängigkeit der Niederlande an?",
    "correct": "Frieden von Münster",
    "wrong": [
@@ -8071,16 +7871,6 @@
     "Marie-Louise von Österreich",
     "Maria Walewska",
     "Désirée Clary"
-   ]
-  },
-  {
-   "category": "geschichte",
-   "text": "Wo wurde Napoleon am 18. Juni 1815 endgültig geschlagen?",
-   "correct": "Waterloo",
-   "wrong": [
-    "Aspern",
-    "Leipzig",
-    "Moskau"
    ]
   },
   {
@@ -8525,16 +8315,6 @@
   },
   {
    "category": "geschichte",
-   "text": "Wer führte die Sowjetunion während der Kubakrise 1962?",
-   "correct": "Nikita Chruschtschow",
-   "wrong": [
-    "Josef Stalin",
-    "Nikolai Bulganin",
-    "Leonid Breschnew"
-   ]
-  },
-  {
-   "category": "geschichte",
    "text": "Wie lange dauerte der sowjetische Krieg in Afghanistan ungefähr?",
    "correct": "Etwa 9 Jahre",
    "wrong": [
@@ -8581,16 +8361,6 @@
     "Sun Bin",
     "Konfuzius",
     "Dschingis Khan"
-   ]
-  },
-  {
-   "category": "literatur",
-   "text": "Welcher griechische Held starb vor Troja durch einen Pfeil in seine Ferse?",
-   "correct": "Achilles",
-   "wrong": [
-    "Patroklos",
-    "Agamemnon",
-    "Hektor"
    ]
   },
   {
@@ -8735,16 +8505,6 @@
   },
   {
    "category": "geschichte",
-   "text": "Nach welchem Ort, an dem die Athener 490 v. Chr. die Perser besiegten, ist eine olympische Disziplin benannt?",
-   "correct": "Marathon",
-   "wrong": [
-    "Olympia",
-    "Delphi",
-    "Korinth"
-   ]
-  },
-  {
-   "category": "geschichte",
    "text": "Welche antike Stadt lag nicht auf dem Gebiet des heutigen Griechenlands?",
    "correct": "Troja",
    "wrong": [
@@ -8811,16 +8571,6 @@
     "Mit einem Schwert",
     "Mit einem vergifteten Pfeil",
     "Durch einen Sprung ins Meer"
-   ]
-  },
-  {
-   "category": "geschichte",
-   "text": "Nach wem ist der heute gültige Gregorianische Kalender benannt?",
-   "correct": "Papst Gregor XIII.",
-   "wrong": [
-    "Gregor von Tours",
-    "Gregor Mendel",
-    "Papst Gregor dem Großen"
    ]
   },
   {
@@ -10211,16 +9961,6 @@
     "Tom Sawyers Abenteuer",
     "Onkel Toms Hütte",
     "Billy Budd"
-   ]
-  },
-  {
-   "category": "literatur",
-   "text": "In welchem Roman von Fjodor Dostojewski ist Raskolnikow die Hauptfigur?",
-   "correct": "Schuld und Sühne",
-   "wrong": [
-    "Der Idiot",
-    "Die Brüder Karamasow",
-    "Krieg und Frieden"
    ]
   },
   {
@@ -12534,16 +12274,6 @@
    ]
   },
   {
-   "category": "kunst",
-   "text": "Welcher französische Maler ist für seine Bilder von Balletttänzerinnen bekannt?",
-   "correct": "Edgar Degas",
-   "wrong": [
-    "Claude Monet",
-    "Henri Matisse",
-    "Pierre-Auguste Renoir"
-   ]
-  },
-  {
    "category": "musik",
    "text": "Welcher Tanzstil mit „Toprock“ und „Downrock“ entstand in den 1970er-Jahren in New York?",
    "correct": "Breakdance",
@@ -13385,16 +13115,6 @@
   },
   {
    "category": "literatur",
-   "text": "Wie viele Bücher umfasst das Neue Testament?",
-   "correct": "27",
-   "wrong": [
-    "25",
-    "20",
-    "31"
-   ]
-  },
-  {
-   "category": "literatur",
    "text": "Wie hieß die Frau Abrahams?",
    "correct": "Sara",
    "wrong": [
@@ -14051,16 +13771,6 @@
     "Ararat",
     "Elbrus",
     "Sabalan"
-   ]
-  },
-  {
-   "category": "geografie",
-   "text": "Welcher Vulkan auf Teneriffa ist der höchste Berg Spaniens?",
-   "correct": "Teide",
-   "wrong": [
-    "Mulhacén",
-    "Roque Nublo",
-    "Pico de Orizaba"
    ]
   },
   {
@@ -15071,16 +14781,6 @@
     "Mekong",
     "Gelber Fluss",
     "Ganges"
-   ]
-  },
-  {
-   "category": "geografie",
-   "text": "Welcher Fluss führt das meiste Wasser?",
-   "correct": "Amazonas",
-   "wrong": [
-    "Mississippi",
-    "Nil",
-    "Kongo"
    ]
   },
   {
@@ -16114,16 +15814,6 @@
    ]
   },
   {
-   "category": "musik",
-   "text": "Von welchem Komponisten stammt das Oratorium „Messiah“ mit dem berühmten Halleluja?",
-   "correct": "Georg Friedrich Händel",
-   "wrong": [
-    "Johann Sebastian Bach",
-    "Ludwig van Beethoven",
-    "Joseph Haydn"
-   ]
-  },
-  {
    "category": "geografie",
    "text": "Wie heißt der Weihnachtsmann in Frankreich?",
    "correct": "Père Noël",
@@ -17141,16 +16831,6 @@
     "Québec",
     "Vancouver",
     "St. John’s"
-   ]
-  },
-  {
-   "category": "geografie",
-   "text": "In welcher Stadt sitzt die Statue der Kleinen Meerjungfrau am Hafen?",
-   "correct": "Kopenhagen",
-   "wrong": [
-    "Oslo",
-    "Stockholm",
-    "Odense"
    ]
   },
   {
@@ -18894,16 +18574,6 @@
    ]
   },
   {
-   "category": "geografie",
-   "text": "Welcher Fluss bildet die Grenze zwischen Texas und Mexiko?",
-   "correct": "Rio Grande",
-   "wrong": [
-    "Colorado",
-    "Mississippi",
-    "Red River"
-   ]
-  },
-  {
    "category": "geschichte",
    "text": "Welche texanische Stadt zerstörte im Jahr 1900 der verheerendste Hurrikan der US-Geschichte?",
    "correct": "Galveston",
@@ -19391,16 +19061,6 @@
     "Namibia",
     "Somalia",
     "Sudan"
-   ]
-  },
-  {
-   "category": "geografie",
-   "text": "Welches ist seit der Teilung des Sudan 2011 das flächengrößte Land Afrikas?",
-   "correct": "Algerien",
-   "wrong": [
-    "Sudan",
-    "Demokratische Republik Kongo",
-    "Libyen"
    ]
   },
   {
@@ -20141,16 +19801,6 @@
     "Brasilien",
     "Kolumbien",
     "Bolivien"
-   ]
-  },
-  {
-   "category": "geografie",
-   "text": "Zu welchem Staat gehören die Färöer?",
-   "correct": "Dänemark",
-   "wrong": [
-    "Norwegen",
-    "Island",
-    "Großbritannien"
    ]
   },
   {
@@ -22115,16 +21765,6 @@
   },
   {
    "category": "geografie",
-   "text": "Welcher Fluss mündet in Koblenz in den Rhein?",
-   "correct": "Mosel",
-   "wrong": [
-    "Main",
-    "Neckar",
-    "Ruhr"
-   ]
-  },
-  {
-   "category": "geografie",
    "text": "Welcher ist der größte See der Britischen Inseln?",
    "correct": "Lough Neagh",
    "wrong": [
@@ -23385,16 +23025,6 @@
   },
   {
    "category": "sport",
-   "text": "Gegen wen gewann Muhammad Ali 1974 beim „Rumble in the Jungle“?",
-   "correct": "George Foreman",
-   "wrong": [
-    "Joe Frazier",
-    "Ken Norton",
-    "Sonny Liston"
-   ]
-  },
-  {
-   "category": "sport",
    "text": "Zu Ehren welches Gottes wurden die antiken Olympischen Spiele abgehalten?",
    "correct": "Zeus",
    "wrong": [
@@ -23601,26 +23231,6 @@
     "Ivan Lendl",
     "Jimmy Connors",
     "Pete Sampras"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Wie viele Formel-1-Weltmeistertitel gewann Michael Schumacher?",
-   "correct": "7",
-   "wrong": [
-    "5",
-    "6",
-    "8"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Welcher Skirennläufer wurde „Herminator“ genannt?",
-   "correct": "Hermann Maier",
-   "wrong": [
-    "Bode Miller",
-    "Alberto Tomba",
-    "Stephan Eberharter"
    ]
   },
   {
@@ -23875,16 +23485,6 @@
   },
   {
    "category": "sport",
-   "text": "Wer turnte 1976 als Erste bei Olympia die Höchstnote 10,0?",
-   "correct": "Nadia Comăneci",
-   "wrong": [
-    "Olga Korbut",
-    "Larissa Latynina",
-    "Mary Lou Retton"
-   ]
-  },
-  {
-   "category": "sport",
    "text": "Wer verlor 1938 im Yankee Stadium den Rückkampf gegen Joe Louis in der ersten Runde?",
    "correct": "Max Schmeling",
    "wrong": [
@@ -24055,16 +23655,6 @@
   },
   {
    "category": "sport",
-   "text": "Wer gewann als einziger Tennisspieler zweimal den Grand Slam (alle vier Turniere in einem Jahr)?",
-   "correct": "Rod Laver",
-   "wrong": [
-    "Björn Borg",
-    "Roger Federer",
-    "Novak Djokovic"
-   ]
-  },
-  {
-   "category": "sport",
    "text": "Welche Turnerin gewann bei Olympischen Spielen 18 Medaillen?",
    "correct": "Larissa Latynina",
    "wrong": [
@@ -24081,16 +23671,6 @@
     "Gelb und Violett",
     "Blau und Gelb",
     "Grün und Blau"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Wer gewann 1985 mit 17 Jahren als erster ungesetzter Spieler das Herreneinzel in Wimbledon?",
-   "correct": "Boris Becker",
-   "wrong": [
-    "Michael Stich",
-    "Goran Ivanišević",
-    "Stefan Edberg"
    ]
   },
   {
