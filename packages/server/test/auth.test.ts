@@ -483,6 +483,28 @@ describe('Gast sichern', () => {
     expect(rows[0]).toEqual({ player0_id: null, player1_id: existing.id });
   });
 
+  // Sonst bliebe eine Partie gegen einen gelöschten Spieler laufen, auf deren Züge man bis zum Verfall wartet.
+  it('entfernt beim Zusammenführen laufende Partien zwischen Gast und Konto, in beiden Richtungen', async () => {
+    const db = env.deps.db;
+    await requestLogin(env.deps, { email: 'alt@example.com', ip: '6.1.1.1' });
+    const existing = (await redeemLink(env.deps, { token: lastLogin(env.mailer).token })).account;
+    const { account: guest } = await createGuest(env.deps, { ip: '6.1.1.2' });
+    const { account: other } = await createGuest(env.deps, { ip: '6.1.1.3' });
+    await db.query(
+      `INSERT INTO games (mode, status, player0_id, player1_id, state)
+       VALUES ('friend', 'active', $1, $2, '{}'::jsonb), ('friend', 'active', $2, $1, '{}'::jsonb),
+              ('friend', 'active', $1, $3, '{}'::jsonb)`,
+      [guest.id, existing.id, other.id],
+    );
+
+    await requestLogin(env.deps, { email: 'alt@example.com', ip: '6.1.1.2', guestAccountId: guest.id });
+    await redeemLink(env.deps, { token: lastLogin(env.mailer).token, currentAccountId: guest.id });
+
+    // Nur die Partie gegen den Dritten bleibt und gehört jetzt dem bestehenden Konto.
+    const { rows } = await db.query('SELECT player0_id, player1_id FROM games');
+    expect(rows).toEqual([{ player0_id: existing.id, player1_id: other.id }]);
+  });
+
   it('sichert den Gast auch per Code, wenn er selbst einlöst', async () => {
     const { account: guest } = await createGuest(env.deps, { ip: '6.4.0.1' });
     await requestLogin(env.deps, { email: 'app-gast@example.com', ip: '6.4.0.1', guestAccountId: guest.id });
