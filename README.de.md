@@ -269,4 +269,4 @@ Prüfbefehle und das Arbeiten mit mehreren Worktrees: [docs/dev.md](docs/dev.md)
 ### Lizenz
 
 - Code: [AGPL-3.0-or-later](LICENSE)
-- Fragen unter `data/questions`: CC BY-SA 4.0 (kompatibel zur Open Trivia DB)
+- Fragen unter `data/questions`: Eigene Fragen stehen unter CC BY-SA 4.0 (kompatibel zur Open Trivia DB). Fragen aus fremden Quellen behalten deren Lizenz, bei mehreren Dateien ist die Rechtelage unklar; siehe [data/questions/README.md](data/questions/README.md)

@@ -1,0 +1,309 @@
+# Prüfentscheidungen zu unclear_build.py: Nummer + Kategorie oder „-“ (verworfen); Zeilen mit = sind Korrekturen.
+# Obmanns Kinder (e)
+e0w e1- e2- e4- e5g e6g e7w e8g e9- e12- e13- e14- e16h e17- e18h e19h e21g e23g e24g e25- e28- e30n e31- e33n e34n e35- e37- e38n e39- e40- e42- e43w e44w e46- e47- e48- e49w e50- e51s e52s e53s e55s e56s
+e60l e61f e62f e63f e64f e65f e67f e68f e69- e70m e71m e73- e74m e76m e77m e78m e79- e80e e81e e82e e83e e84- e85e e86- e88e e89e e93- e94- e95- e96k e97- e98l e99k e100t e102f e103h e104w e109w e110w e111- e112k e113h e114h e115h
+e116h e117h e118h e119p e123h e124- e125g e126- e127g e128g e129- e130g e132g e133- e134- e135- e136- e137- e138g e139- e140g e141- e142l e144w e145e e146w e147w e149- e150- e151- e152w e153w e154t e155t e156t e157t e158s e159-
+e160s e161s e162s e163s e164s e165s e166s e167s e168s e169t e170- e171f e172f e173f e174f e175f e176g e177f e178f e179m e180m e181e e182e e183e e184e e185e e186e e189k e190h e191m e193- e197- e198m e199m e200- e201m e203- e204k e205-
+e206- e207- e208k e210- e211- e213n e214- e215- e216- e217g e218e e219e e220e e221- e222e e223e e224g e225t e226l e227g e228- e229l e230e e231- e232t e233h e234w e235- e236g e237t e238h e239w e240g e241l e242- e243h
+e244h e245h e246t e247- e248- e249h e250h e251- e252- e253- e254- e255- e256- e257- e258- e259g e260g e261g e262g e263g e264g e265- e266g e267g e268g e269g e270g e271g e272g e273- e274g e275g e276g e277- e279g e280g e281g e283-
+e284n e285n e286n e287- e288n e290n e291n e292n e293n e294n e295n e296n e297n e298n e299n e300n e301n e302- e303n e304- e305n e306n e307n e308n e309n e310n e311n e312n e314- e315w e316w e318- e319w e321t e322w e324w e325w
+e326- e327- e328- e329w e330- e331- e332t e334t e335- e337h e338w e339w e340- e341t e342t e343w e344- e345t e346t e347t e349w e350w e351s e352s e353s e354s e356- e357- e358- e359s e360s e361s e362s e363s e364s e365s e366s e367s
+e368s e369s e370s e371s e372s e373s e374s e375s e376s e377- e378s e379s e380- e381s e382s e383s e384s e385s e386s e387s e388s e389s e390- e391f e392f e393f e394f e396f e397f e398- e399f e400f e401f e402f e403f e404- e405f e406-
+e409f e410f e411f e412f e413f e414f e416f e417f e418f e419f e420f e421f e422f e423f e424f e425f e426f e427f e428f e430- e431m e432m e433m e434m e435m e436m e437m e438m e439m e440m e441m e442m e443m e444m
+e447m e448m e449m e450m e451m e452m e453m e454m e455m e456m e457m e458m e459m e460m e461m e462m e463m e464m e465m e466m e467m e468m e470e e471- e472e e473e e474e e475- e476e e477- e478e e479e e480e e482e e483e
+e484e e485e e486e e487e e488e e489- e490e e491e e492e e493e e494- e495e e496e e497e e498e e499e e500e e501e e502e e503e e504e e505e e506e e507e e508e e509l e510h e511h e512w e513h e514t e515l e516w e517s
+e518- e519h e520h e521- e522h e524- e525h e526h e527h e528- e529- e530n e531g e532n e533t e534m e536- e537l e538l e539k e540l e541l e542k e543l e544k e545k e546k e547k e548h e549g e550w e551t e552w e553l
+e554l e555h e556h e557h e558- e559h e560h e561h e562- e563- e564h e565h e566- e567- e568n e569g e570n e571w e572l e573- e574l e575- e576l e577k e578- e579k e580- e581l e582k e583l e584l e585- e586p e587- e588p
+e589h e590w e592- e593t e594h e595p e596h e597p e598- e599h e600h e601h e602- e603- e604g e605w e606n e607n e608f e609- e610l e611l e612k e613k e614- e615- e616k e617- e618k e619k e620l e621k e622l e623l
+e624h e625l e626t e627t e628g e629s e630s e631p e632g e633s e634l e635l e636l e637l e638w e639h e640h e641g e642h e643l e644l e645l e646h e647p e648p e649g e650t e651h e652t e653t e654t e655s e656s e657s e658g e659k
+e660g e661g e662w e663g e664h e665h e666l e667l e668l e669l e670w e671h e672h e673g e674l e676p e677p
+e678g e679t e680t e681t e682s e683s e684g e685h e686h e687h e688h e689- e690h e691h e692h e693h e694- e695h e696h e697h e698h e699h e700h e701h e702- e703h e704h e705h e706h e707h e708h e709h e710h e711h e712h e713h e714h
+e715- e716h e717h e718h e719h e720h e721h e722h e723h e724h e725h e726h e727h e728h e729h e730h e731h e732h e733h e734h e735h e736h e737h e738h e739h e740h e741h e742h e743h e744h e745h e746h e747h e748h e749h e750h
+e751h e752h e753h e754g e755g e756g e757g e758g e759- e762g e763g e764- e765g e766- e767g e768g e769- e770- e771- e773g e774g e775g e777- e778g e780g e781g e783g e784g e785g e786g e787- e788g e789g e790g
+e791g e792g e793g e794g e795g e797g e798g e799g e800- e801g e802g e803g e804g e805g e806g e807g e808g e809g e810g e811g e812g e813- e814g e815g e816- e817g e818g e819g e820n e821n e822n e823n e824n e825n
+e827n e828- e829n e830- e831n e832n e833n e834n e835n e836n e837n e838n e839n e840n e841n e842n e843n e844n e845n e846n e847n e848n e849n e850n e851n e852n e853n e854n e855n e856n e857n e858w e859n
+e860n e861n e862n e863n e864n e865n e866n e867n e868n e869n e870n e871n e872w e873n e874n e875n
+e876n e877n e878n e879n e880n e881n e882n e883n e884n e885w e886w e887w e888- e889w e890t e891w e892t e893t e894w e895g e896w e897w e898w e899w e900w e901w e902- e903w e904w e905- e906w e907w e908w e909w e910w e911w e912w e913w
+e914t e915- e916t e917t e918t e919t e920t e921t e922t e923w e924g e925w e926w e927w e928w e929w e930w e931w e932w e933w e934t e935t e936t e937w e938- e939w e940w e941w e942t e943t e944t e945t e946t e947t e948t e949-
+e950s e951s e952s e953s e954s e955s e956- e957s e958- e959s e962s e963s e964s e965s e966s e967- e968s e969s e970s e971s e972- e973s e974s e975s e976s e977- e978s e979s e980s e981- e982s e983s e985s e986s e987s e988s e989s e990s
+e991s e992s e993s e994s e995s e996s e997s e998s e999s e1000- e1001s e1002s e1003s e1004- e1005s e1006s e1007s e1008s e1009s e1010s e1011s e1012s e1013s e1014s e1015s
+e1016f e1017f e1018f e1019f e1020f e1021f e1022f e1023f e1024f e1025f e1026- e1027f e1028f e1029f e1030f e1031f e1032f e1033f e1034f e1035f e1036f e1037f e1038f e1039f e1040f e1041- e1042l e1043- e1044f e1045f e1046-
+e1047f e1048- e1049f e1050f e1051f e1052f e1053f e1054f e1055f e1056f e1057f e1058f e1060f e1061f e1062f e1063f e1064f e1065f e1066- e1067f e1068f e1069f
+e1070f e1071f e1072- e1073f e1074- e1075f e1076f e1077- e1078f e1079f e1081f e1083m e1084m e1085m e1086m e1087m e1088m e1089m e1090- e1091m e1092m e1093m e1094m e1095- e1096m e1097m e1098m e1099m e1100m e1101m e1102- e1103m e1104m e1105m e1106m e1107m e1108m e1109m e1110m
+e1111m e1112m e1113m e1114m e1115m e1116m e1117m e1118m e1119m e1120m e1121m e1122m e1123m e1124m e1125m e1126m e1127m e1128m e1129m e1130- e1131m e1132m e1133m e1134m e1135m e1136m e1137m e1138m e1139m e1140m e1141m e1142m e1143m e1144m e1145m e1146m e1147m
+e1148e e1149e e1150e e1151e e1152e e1153e e1154e e1155e e1156e e1157e e1158e e1159e e1160e e1161e e1162e e1163e e1164e e1165e e1166e e1167e e1168e e1169e e1170e e1171e e1172e e1173e e1174e e1175e e1176e
+e1177e e1178e e1179e e1180e e1181e e1182e e1183e e1184e e1185e e1186e e1187e e1188e e1189e e1190e e1191e e1192e e1193e e1194e e1195e e1196e e1197e e1198e e1199e e1200e e1201e e1202e e1203e e1204e e1205e e1206e e1207e e1208e e1209e e1210e e1211e e1212e e1213e
+e1214k e1215- e1216k e1217k e1218k e1219l e1220- e1221- e1222l e1223l e1224l e1225l e1226- e1227k e1228- e1229k e1230- e1231- e1232k e1233- e1234- e1235k e1236k e1237k e1238k e1239k e1240k e1241k e1242l e1243l e1244l e1245l e1246l e1247l e1248l e1249- e1250l e1251l e1252- e1253l e1254l e1255l e1256l e1257l e1258-
+e1259k e1260k e1261k e1262k e1263k e1264k e1265k e1266k e1267k e1268k e1269h e1270l e1271l e1272l e1273l e1274l e1275l e1276l e1277- e1278l e1279l e1280-
+# quizzie (d)
+d0- d1- d2- d3- d4h d6w d8- d9- d10- d11- d12h d13- d14s d15- d17- d18g d19- d20- d21- d22g d23- d24g d25h d26- d27w d28- d29e d31w d32m d33g d34- d35- d36- d37w d38h d39w d40f d41- d42g d43h d44h d45- d46- d47g d49-
+d51w d52- d53w d54- d55- d57- d58- d59- d60- d61w d62w d63- d64w d65w d66w d67- d68w d69w d70w d71w d72- d73w d74w d75w d76w d77- d78w d79- d80- d81w d82w d83w d84w d85- d86w d87w d88w d89w d90w d92w d93w d94w d96w d97w d98w
+d100- d101w d102- d103n d104- d106w d107- d108n d109w d110w d111- d112- d113n d114w d115n d116w d117- d118w d119w d120w d121- d122- d123w d124w d126w d127n d128w d129n d130w d131w d132w d133- d134w d135w d136w d137w d139w
+d140w d141w d143w d144w d145w d146w d147- d148- d149w d150- d151w d152w d153w d154w d155w d156n d157w d158w d159w d160w d161w d162- d163w d164w
+=d84w|Wie nennt man die Geburtsstätte neuer Sterne?
+=d90w|Was sind die „Plejaden“?
+=d115n|||Endotherm;Homöotherm;Isotherm
+d165w d166w d167w d168n d169w d170w d171w d172w d173w d174- d175w d176w d177w d178n d179w d180w d181w d182- d183w d184w d185w d186- d187- d188- d189w d190- d191w d192w d193w d195w d196w d197w d198- d199w
+d200w d202w d203w d204w d205w d206w d207w d208w d209- d210w d211w d212w d213w d214w d215w d216- d217w d218w d219w d220- d221w d222- d223- d224w d225w d226- d227w d228- d229w d230w d231w d232w d233w d234w d235w d236w d237- d238w d239w d240w d241w d243w d244- d245- d246- d247w
+d248- d249p d250p d251p d252- d253p d254g d255- d256p d257h d259- d260- d261g d262h d264- d265h d266m d267t d268f d269h d270g d271p d272- d273g d274h d275- d276g d277p d279t d280- d281- d282h d283g d284w d285h d286p d287k d288f d289- d290g d291- d292p d293g d294g d295g d296- d297e
+d298- d299- d300- d301f d302- d303f d304f d305- d306f d307f d308- d309- d310f d311- d312f d313f d314f d315f d316- d317f d318- d319f d320f d321f d322- d323f d324- d325f d326f d327f d328f d329- d330f d331f d332- d333f d334f d335- d336f d337- d338f d339f d340f d341f d342f d343- d344f d345f d346f d347f d348t d349t d350t
+d351- d352t d353t d354t d355t d356t d357t d358t d359t d360- d361t d362t d363t d364t d365t d366t d367t d368t d369- d370t d371t d372t d373t d374t d375t d376- d377t d378t d379t d380t d381- d382t d383t d384t d385t d386t d387t d388- d389t d390t d391- d392t d393t d394- d395t d396t d397t
+d399- d400g d401g d402- d405g d406g d407- d408- d409g d410- d411- d412- d414g d415- d416- d417g d418- d419- d420g d421g d423g d424- d425g d426g d427- d428l d429- d430g d431- d433- d434g d435- d436g d437g d438- d439g d440- d441- d442- d443g d444g d445g d446- d447- d448-
+d450- d451h d453h d454- d455h d456- d457- d458- d459h d460h d462- d464h d466- d467h d468h d469- d470h d471h d472h d473- d474h d475h d476h d477- d478- d479h d480- d481h d482- d483t d484t d486- d487- d488h d489h d490- d491h d492- d493h d494h d495h d496h d497h d498-
+d500t d501t d502t d503- d504t d505- d506t d507t d508- d509t d510t d511t d512t d513t d514t d515t d516t d517- d518t d519t d520t d521t d522t d523t d524t d525- d526t d527t d528t d529t d530t d531t d532t d533t d534t d535t d536t d537t d538t d539t d540t d541t d542t d543t d544t d545t d546t d547t d548t d549t d550t d551t d552t d553t d554t d555t d556t d557t d558t d559t d560t d561t d562t d563t
+=d266m|Welcher deutsche Komponist verlor im Laufe seines Lebens sein Gehör?
+=d306f|Welche Farbe hat die Pille, durch die Neo in „Matrix“ die Wahrheit erfährt?
+=d365t|||Babbel;Esperanto;Klingonisch
+=d367t|Wie heißt der Held im zweiten Teil der „Assassin’s Creed“-Reihe, der in Italien spielt?
+=d370t|Zu welcher Spielereihe gehört der Slogan „Schnapp sie dir alle!“?
+=d393t|||Blau;Lila;Grün
+=d526t|Was ist eine Firewall?
+=d535t|Was ist eine API?
+=d548t|Was bedeutet Debugging?
+=d560t|Was ist eine Bug Bounty?
+d564t d565t d566t d567t d568- d569t d570t d571t d572t d573t d574t d575t d576t d577t d578- d579t d580t d581t d582t d583t d584t d585t d586t d587t d588t d589t d590t d591t d592t d593t
+d595- d597k d598- d599k d600- d602k d604- d605k d607- d608k d609k d611k d613k d614- d615k d616k d617- d618k d619- d620k d621k d622k d623k d624k d625- d626k d627- d628k d629k d630k d631- d632k d633- d634k d635k d636k d637- d638k d639- d640k d641k d642k d643- d644k d645k d646k d647- d648k d649-
+d650k d651- d652k d653- d654- d655k d656k d657- d658k d659- d660k d661- d662k d664k d665- d666k d667- d668k d669- d670k d671k d672k d673k d674k d676k d677k d678k d679- d680k d681- d682k d683k d684k d685k d686- d687k d688k
+d691- d692- d693l d694- d695l d696l d697l d698- d699- d700l d701l d702l d703- d704l d705- d706l d707l d708l d709l d710l d711- d712- d713l d715- d716l d717l d718- d719l d720l d721- d722l d724l d725l d726- d728l d729l d730l d731l d732- d733- d734l d735- d736- d737l d739- d740l d741l d742l d743l d744l d745- d746l d747l d749l
+d750- d751l d752l d753l d754l d755l d757- d758l d759l d760l d761- d762- d763l d764l d765l d766- d767l d768l d769- d770l d772- d773l d774l d775l d776l d778l d779l d780l d781l d782l d783- d784l d785l d786l
+d787- d788m d789m d790m d791- d792m d793- d794- d795m d796- d798m d799m d800m d801m d802m d803m
+=d567t|Wofür steht „REST“ in der Bezeichnung „REST-API“?
+=d588t|||Ein Mini-Computer;Ein Virus;Ein Browser
+=d608k|||Barockbildhauer;Architekt;Opernsänger
+=d624k|Was ist der Goldene Schnitt?
+=d677k|Wer malte „Christina’s World“?
+=d702l|In welcher Sprache schrieb Dante Alighieri seine „Göttliche Komödie“?
+=d708l|Wer schrieb den Roman „Buddenbrooks“?
+=d773l|Was ist eine Anapher?
+d804m d805m d806m d808- d809m d810m d811m d812m d813m d814m d815- d816m d817m d818m d819m d820m d821m d822- d823m d824- d825m d826m d827- d828m d829m d830m d831- d832- d833- d834m d835- d836m d837m d838- d839m d840m d841m d842m d843m d844m d845- d846m d847m d848m d849m d850m d851m d852m d853m d854m d855m d856- d857m d858m d859m
+d860m d861m d862m d863m d864m d865m d866m d867m d868m d869m d870m d871m d872m d873m d874m d875m d876m d877m d878m d879m d880m d881m d882m
+d883w d885- d886w d887w d888- d889- d890- d891w d892w d893w d894- d895w d896w d897w d898- d899w d900w d901w d902w d904w d905w d906w d907w d909w d910- d911- d912w d913w d914w d915w d916w d917w d918w d919w d920w d921w d922w d923w d924w d925w d926w d927w d928w d929w d930w d931w d932w
+=d836m|Was ist eine Fermate?|Ein Haltezeichen|Ein Wiederholungszeichen;Ein Taktstrich;Ein Versetzungszeichen
+=d880m|Wer komponierte die „Ouvertüre 1812“?
+# zepcon (c)
+c0s c1g c2w c3g c4w c5t c6g c7h c8s c9s c10l c11- c12l c13n c14p c15- c16w c17- c18p c19- c20h c21k c22g c23l c24l c25w c26- c28h c29- c30t c31s c32p c33h c34g c35- c36- c37l c38p c39- c40m c41f c42f c43w c44s c45- c46s c47- c48f c49- c50- c51- c52f c53f c54k c55- c56- c57- c58f c59- c60g
+c61g c62- c63g c64- c65g c66- c67g c68g c69g c70g c71g c72g c73g c74g c75g c76w c77g c78- c79g c80- c81- c82- c83n c84n c85n c86n c87n c88n c90n c91- c92n c93- c94n c95n c96n c97n c98n c99- c100t c101- c102p c103- c104- c105- c106- c107p c108- c109e c110- c111- c112- c113- c114p c115- c116t c117- c118t c119- c120- c121h c122- c123h c124- c125h c126t
+=c18p|Wer erhält mit dem Amtsantritt automatisch die höchste Stufe des Bundesverdienstordens?
+=c25w|Welches dieser Elemente zählt beim Menschen nicht zu den Spurenelementen?
+=c33h|In welche Stadt emigrierte Willy Brandt 1933?
+=c41f|Wer spielt Elizabeth Swann in dem Film „Fluch der Karibik“?
+=c44s|||Ulli;Der Bomber;Der Kaiser
+=c48f||Swansea (Wales)|Liverpool (England);Fürth (Bayern);Reno (Nevada)
+=c53f|Welcher Vorname steckt hinter dem Spitznamen des TV-Moderators Joko Winterscheidt?
+=c63g||Hudson und East River|Mississippi und Hudson;Potomac und Hudson;Missouri und Potomac
+=c68g|||Lago Maggiore;Luganer See;Zürichsee
+=c71g|Welche beiden Staaten haben nahezu die gleiche Flagge?||Libyen und Saudi-Arabien;Irak und Iran;Paraguay und Uruguay
+=c76w||ca. 384.000 Kilometer|ca. 110.000 Kilometer;ca. 30.000 Kilometer;ca. 920.000 Kilometer
+=c83n|||Schwarm;Herde;Als Einzelgänger
+=c84n|Wie nennt man die gesponnene Hülle, in der sich viele Insektenlarven verpuppen?||Wabe;Panzer;Balg
+=c86n|||Welpe;Kitz;Küken
+=c95n|Welcher dieser Seevögel hat die größte Flügelspannweite?||Silbermöwe;Kormoran;Steinwälzer
+=c98n|Welches dieser Tiere schläft pro Tag am längsten?
+c127h c128h c129h c130h c131- c132h c133h c134k c135h c136p c137h c138p c139t c140t c141- c142t c143- c144- c145t c146t c147t c148t c149t c150t c151t c152t c153t c154t c155t c156t c157- c158- c159t c160f c161f c162f c163f c164f c165f c166f c167f c168f c169f c170f c171f c172f c173f c174m c175f c176f c177f c178f c179f
+c180m c181m c182m c183- c184- c185- c186- c187m c188- c189m c190m c191- c192- c193m c194- c195m c196m c197m c198m c199- c201t c202t c203t c204w c205t c206- c207t c208- c209t c210- c211t c212t c213t c214- c215t c216t c217- c218t c219t
+c220s c221- c222s c223s c224- c225s c226- c227s c228s c229s c230- c231s c232s c233s c234s c235s c236- c237s c238- c239s c240p c241p c242- c243p c244g c245p c246g c247- c248p c249h c250- c251p c252p c253h c254- c255- c256p c257p c258p c259- c260w c261- c262w c263w c264- c265w c266l c267t c268h c269l
+c270l c271l c272l c273w c274w c275w c276h c277w c278t c279- c280e c281e c282e c283e c284e c285- c286e c287- c288- c289- c290- c291e c292e c293- c294- c295e c296e c297n c298- c299w c300- c301- c302- c303w c304w c305w c306w c307w c308- c309w c310w c311w c312- c313w c314w c315l c316- c317w c318- c319w
+c320- c321- c322- c323- c324w c325g c326- c327- c328- c329-
+=c127h|In welchem Jahr nahm der Völkerbund seine Arbeit auf?|1920|1918;1925;1945
+=c128h|||1776;1763;1798
+=c132h|In welchem Jahr wurde Island ein souveränes Königreich in Personalunion mit Dänemark?
+=c138p|Was zeigt die nationale Seite der deutschen 2-Euro-Münze in der Standardprägung?
+=c142t|||Rennspiel;Jump ’n’ Run;Strategiespiel
+=c149t|||Ezio;Desmond;Connor
+=c150t|||Cristiano Ronaldo;Ronaldinho;Thomas Müller
+=c154t|Wie heißt die runde rosa Nintendo-Figur, die ihre Gegner einsaugen kann?
+=c160f|Welche dieser Schauspielerinnen ist die jüngste?
+=c162f|Welche dieser Schauspielerinnen ist die älteste?||Kathy Bates;Julianne Moore;Meryl Streep
+=c165f||Ich – Einfach unverbesserlich
+=c179f|||Howard Wolowitz;Sheldon Cooper;Penny
+=c180m|Welche Band erreichte 1984 mit dem Song „Jump“ Platz 1 der US-Charts?
+=c190m|Wie geht der Liedtitel von Udo Jürgens weiter: „Ich war noch niemals in …“?
+=c196m|Welche Farbe hat die „Corvette“ im Titel eines bekannten Songs von Prince?|Rot|Gelb;Lila;Blau
+=c201t|Wie hieß der Computerwurm, der sich ab dem 4. Mai 2000 weltweit verbreitete?
+=c203t|Wie nennt man die Rückübersetzung von Maschinencode in Quellcode?|Dekompilierung
+=c205t|||Concorde;Boeing 747;Falcon 9
+=c207t|Was bedeutet die Abkürzung „ROM“ bei CDs?
+=c215t|In welchem Jahr veröffentlichte Microsoft Windows 3.0?
+=c232s|Wie weit ist der Weltrekord im Speerwurf der Männer?|98,48 Meter|72,28 Meter;103,30 Meter;96,43 Meter
+=c233s|Wie weit ist der Weltrekord im Weitsprung der Männer?|8,95 Meter|6,97 Meter;9,28 Meter;8,45 Meter
+=c235s|Wie oft wurde Englands Männer-Nationalmannschaft Fußball-Weltmeister?
+=c239s|Wie viele Spiele muss man beim Tennis mindestens gewinnen, um einen Satz zu holen?
+=c244g|||Indonesien;Samoa;Nauru
+=c248p|||Johannesburg;Pretoria;Durban
+=c251p|Welches Land gehörte nicht zu den Gründungsstaaten der Europäischen Wirtschaftsgemeinschaft (EWG)?
+=c256p|||PDS und Die Grünen;SPD und DKP;DKP und PDS
+=c258p|Wie viele neue Bundesländer kamen 1990 durch die Wiedervereinigung hinzu?
+=c266l|Wie heißt der dritte Fall der deutschen Grammatik mit lateinischem Namen?
+=c267t||Norbert Wiener|John von Neumann;Alan Turing;Claude Shannon
+=c273w||Angst vor engen Räumen
+=c274w|In welcher Einheit gibt man das Gewicht von Edelsteinen an?
+=c275w|||tertiär;rudimentär;polar
+=c277w|||Es zieht sich zusammen;Es wird schwerer;Es leitet besser Strom
+=c297n|||An Bäumen;An Büschen;Unter Wasser
+=c303w|Wie groß ist die innere Oberfläche der menschlichen Lunge ungefähr?|70 m²|24 m²;5 m²;500 m²
+=c309w||0,5 Liter|1,5 Liter;0,9 Liter;1,9 Liter
+=c313w|Wie schnell werden Nervenimpulse beim Menschen höchstens weitergeleitet?
+# sp4c38 (a)
+a1- a2p a3- a4l a5l a6l a8p a9- a10- a12w a14- a15- a16- a17- a18- a19- a20- a21- a22- a23l a25t a26l a28- a29l a31- a36- a38- a46- a47- a49- a53- a55- a56g a62- a75l a78- a79p a82n a91- a97e a101g a114- a115- a116- a119n a120l a124- a126s a138m a142- a148p a151- a152h a154- a156g a157- a159t a160s a163t a168- a169- a170g a171l a172- a174- a176-
+a190e a198- a202g a204- a211w a212- a217- a224- a227- a228- a229h a231w a243- a245- a246- a247l a248- a249w a252g a258h a260w a263- a265- a266- a268- a271g a276l a284- a289- a299p a300- a309n a310- a311e a312- a313w a316- a317g a318- a319- a327t a333- a334- a339- a344g a348g a353- a358- a360- a361- a362- a363- a365- a368- a370- a373p a375- a377- a382- a383- a384- a386- a387- a389s a390- a393- a395- a397- a398-
+a407w a410- a412- a414e a415e a416- a420t a428h a429m a431l a432- a433- a434- a436- a437e a440l a441g a443g a444h a445- a446- a447l a448n
+=a12w|Wie wird der am Hals hervortretende Kehlkopf umgangssprachlich genannt?
+=a75l|Wer schrieb die „Winnetou“-Romane?
+=a82n|Wie nennt man die Paarungszeit der Hirsche?
+=a97e|||Koffein;Wasser;Kohlensäure
+=a101g|An welches Land grenzt Deutschland im Norden?||England;Schweden;Norwegen
+=a156g|||Rio de Janeiro;Montevideo;Santiago de Chile
+=a159t|Wie heißt abgekürzt die Auszeichnungssprache, auf der Webseiten im World Wide Web beruhen?
+=a160s||Zwei Spiele in einer Woche
+=a171l||Er erhängte sich|Er wurde Gladiator;Er wurde Weinhändler;Er ging ins Kloster
+=a202g|||Tunis;Rabat;Tripolis
+=a247l|Wie heißen in den Harry-Potter-Romanen die Menschen, die nicht zaubern können?|Muggel|Squibs;Auroren;Animagi
+=a249w|Welches dieser Elemente hat drei Außenelektronen?
+=a252g|Wo zahlte man vor der Einführung des Euro mit Escudos?
+=a258h|Wer siegte 333 v. Chr. in der Schlacht bei Issos?
+=a276l||Konjugieren|Deklinieren;Extrahieren;Tranchieren
+=a317g|Welches dieser südamerikanischen Länder besitzt keine Meeresküste?
+=a344g|||Kandahar;Herat;Islamabad
+=a348g|Wie heißt die flächenmäßig größte Landschaft Finnlands?|Lappland|Karelien;Savo;Österbotten
+=a373p||Fünf Jahre|Sieben Jahre;Vier Jahre;Sechs Jahre
+=a389s|Bei welchem Verein spielte der brasilianische Stürmer Ronaldo (Nazário) zuerst in Europa?
+=a414e|Was sind Agrumen?
+=a415e|Welche dieser Biersorten wird obergärig gebraut?
+=a420t|Was entwickelte Tim Berners-Lee 1989 am Forschungszentrum CERN?
+=a429m|Wer war der direkte Vorgänger Herbert von Karajans als Chefdirigent der Berliner Philharmoniker?|Wilhelm Furtwängler
+=a447l|Welches Tier ernährte in der nordischen Mythologie den Urriesen Ymir mit seiner Milch?
+# gerritkainz (b)
+b0l b1l b2l b3- b4- b5l b6- b7- b8- b9n b10- b11g b12l b13e b15f b16- b17- b18- b19l b20l b21w b22l b23- b24m b25- b26l b27l b28- b29- b30l b31l b32h b33g b34- b35w b36l b37l b39l b40- b41l b42- b43- b44- b45l b46p b47l b48- b49- b50g b51l b52h b53- b54- b55n b56- b57- b58- b59l
+b60l b61l b62- b63l b64t b65- b66- b67- b68f b69- b70- b71l b72w b73l b74l b75g b76w b77l b78l b79t b80l b81l b82- b83- b84- b85- b86- b87- b88h b89h b90l b91l b92t b93- b94t b95l b96h b97w b98l b99- b100h b101l b102l b103- b104f b105l b106s b107- b108l b109g b110- b111- b112s b113- b114-
+b115f b116n b117g b118w b119l b120g b121e b122h b123- b124- b125l b126- b127l b128e b129- b130- b131l b132- b133- b134- b135- b136- b137l b138e b139- b140w b141l
+=b0l|||Norweger;Däne;Engländer
+=b5l|Was setzt man redensartlich in Bewegung, um etwas unbedingt zu erreichen?
+=b22l|Wie wird das Geräusch des Niesens lautmalerisch wiedergegeben?|Hatschi
+=b26l||Bäumen nicht|Äpfeln nicht;Sträuchern nicht;Moosen nicht
+=b30l|||Oberstübchen;Vogelhäuschen;Milchkännchen
+=b35w|||einem Apfelbutzen;einer Birnenhälfte;einer Pfirsichspalte
+=b36l|Was soll man sich redensartlich aus unnötiger Sorge nicht wachsen lassen?|Graue Haare|Koteletten;Einen Schnurrbart;Einen langen Pony
+=b80l|Wer heute lieber seine Freizeit genießt, lässt die Arbeit einfach einmal …?
+=b88h|Was soll Sankt Martin der Legende nach mit einem Bettler geteilt haben?
+=b97w|Charakteristisch für Viren ist ihre in eine Proteinhülle verpackte …?|Erbinformation
+=b100h|Wer soll im Sterben gesagt haben: „Auch du, mein Sohn Brutus!“?
+=b104f|Welcher Film von 1942 gilt vielen als der Kultfilm schlechthin?
+=b106s|||Italian Baseball;Australian Basketball;Mexican Volleyball
+=b108l|In welcher heutigen Region Frankreichs liegt das Dorf von Asterix und Obelix?||Normandie;Hauts-de-France;Pays de la Loire
+=b125l|Auf welche Wetterlage lässt „das himmlische Kind“ in „Hänsel und Gretel“ schließen?
+=b127l|||Ron Weasley;Neville Longbottom;Hermine Granger
+=b128e|||Gegrillte Käsekrainer;Heiße Gulaschsuppe;Warme Leberkässemmel
+=b137l|||im Wald;im Nest;im Mund
+=b141l|Wobei handelt es sich nicht um einen Beruf?
+b142l b143g b144l b145- b146- b147- b148- b149- b150l b151- b152t b153- b154l b155- b157e b158- b159n b160- b161- b162- b163- b164- b165- b166w b167m b168- b169- b170- b171- b172l b173w b174g b175l b177l b178- b179- b180- b181l b182l b183l b184- b185- b186- b187- b188- b189-
+b190- b191w b192k b193n b194p b195m b196w b197g b198g b199k b200t b201g b202- b203- b204s b206- b207h b208g b209e b210f b211f b212m b213p b214- b215- b216g b217l b218w b219m b220- b221- b223- b224- b225- b226m b227- b228- b229g b230- b231l b232e b233w b234w b235e b236g b237m b238g b239p
+b240e b241l b242e b243- b244s b245h b246- b247- b248g b249e b250h b251- b252l b253- b254g b255s b256- b257l b258w b259- b260- b261- b262l b263e b264p b265n b266- b267- b268- b269n b270l b271h b272e b273l b274w b275w
+=b143g|In welchem österreichischen Bundesland steckt der Vorname des Facebook-Mitbegründers Zuckerberg?
+=b194p|Die Gewerkschaft NGG vertritt Beschäftigte der Bereiche Nahrung, Genuss und …?
+=b198g|Was darf man in Deutschland in der Regel nur an den letzten Werktagen im Jahr kaufen?
+=b209e||Äpfel|Birnen;Kirschen;Pfirsiche
+=b219m|Mit „La primavera“, „L’estate“, „L’autunno“ und „L’inverno“ porträtiert Antonio Vivaldi die …?
+=b237m|Die Erste Allgemeine Verunsicherung landete in den Charts mit einem …?
+=b238g|||Bangladesch und Myanmar;Peru und Bolivien;Albanien und Griechenland
+=b273l|Wie viele Kinder erleben die Abenteuer der „Fünf Freunde“?
+b276f b277l b278l b279w b280l b281f b282l b283e b284l b285s b286l b287w b288l b289- b290- b291f b292- b293g b294- b295s b296l b297f b298k b299w b300e b301w b302w b303s b304w b305f b306e b307e b308w b309- b310e b311e b312- b313l b314w b315g b316- b317h b318- b319- b320k b321- b322- b323g b324k
+b325l b326l b327w b328l b329l b330l b331l b332f b333- b334w b335e b336g b337l b338w b339w b340- b341- b342w b343w b344k b345h b346g b347- b348w b349- b350g b351w b352t b353- b354e b355e b356w b357k b358l b359w b360g b361g b362w b363p b364l b365s b366l b367h b368w b369g b370t b372g b373- b374f
+b375f b376f b377g b378w b379w b380l b381f b382p b383- b384- b385- b386h b387w b388h b389- b390f b391h b392h b393g b394h b395f b396g b397- b398- b399s b400w b401g b402f b403l b404w b405t b406g
+=b276f|Ein bekannter Film mit Mike Krüger heißt „Geld oder …“?
+=b280l|Wer schrieb den Roman „Vom Winde verweht“?|Margaret Mitchell
+=b281f|Wer spielt in der Serie „Ein Colt für alle Fälle“ den Stuntman Colt Seavers?
+=b291f||Robert Zemeckis|Steven Spielberg;Peter Jackson;Michael Bay
+=b298k|||Renaissance;Klassik;Jugendstil
+=b299w|||Merkur;Venus;Erde
+=b303s|Was macht man, wenn man SUP betreibt?|Paddeln im Stehen
+=b304w|Welches Elementsymbol hat Stickstoff im Periodensystem?
+=b305f|Ein James-Bond-Film heißt „Der Mann mit …“?
+=b307e|||Senf;Mohn;Kümmel
+=b308w|||Luftdruck;Gehirnströme;Negative Kalorien
+=b310e|||Desserttruhe;Cremebox;Schokoladenkiste
+=b320k|Welches Gemälde wurde 2022 im Louvre mit Torte beschmiert?
+=b324k|Die 1914 vollendete Ankeruhr in Wien mit ihren wandernden Figuren ist ein Werk des …?
+=b329l|„Mr. und Mrs. Dursley im Ligusterweg Nummer 4 waren stolz darauf, ganz und gar normal zu sein“ – so beginnt die …?
+=b332f||Tribbles
+=b335e|Was isst man in Frankreich, wenn man „barbe à papa“, also „Papas Bart“, verspeist?||Softeis;Lakritzschnecke;Popcorn
+=b337l|Was bedeutet der französische Schlossname „Sanssouci“ auf Deutsch?
+=b344k|||Barock;Renaissance;Klassik
+=b345h|Welches dieser Ereignisse geschah nicht an einem 9. November?|Der Baubeginn der Berliner Mauer|Die Ausrufung der Republik 1918;Die Reichspogromnacht;Der Mauerfall
+=b363p|Wie lang ist die reguläre Probezeit beim Führerschein?|2 Jahre|6 Monate;1 Jahr;3 Jahre
+=b365s|In welcher Jahreszeit fand die Fußball-WM 2022 in Katar statt?
+=b369g|Welcher Längengrad ist für die Mitteleuropäische Zeit maßgeblich?|15 Grad Ost|5 Grad West;50 Grad West;150 Grad Ost
+=b374f|Wie viele Miss-Marple-Filme gab es mit Margaret Rutherford in der Titelrolle?
+=b375f|Wer erreichte unter anderem durch den Dialog „Nein! – Doch! – Ohhh!“ Kultstatus?|Louis de Funès
+=b379w||Lebende Mikroorganismen
+=b380l||Ödipus
+=b382p|In welchem Land regiert der „POTUS“?
+=b387w|||Schlüssel;Schloss;Gitter
+=b395f|Wer spielte Tracy di Vicenzo, die James Bond in „Im Geheimdienst Ihrer Majestät“ heiratet?||Honor Blackman;Ursula Andress;Eva Green
+b407w b408p b409l b410l b411- b412g b413m b414w b415- b416s b417f b418w b419w b420l b421t b422g b423l b424- b425p b426n b427l b428- b429l b430g b431h b432- b433- b434w b435h b436- b437h b438g b439w b440w b441g b442w b443l b444f b445w b446g b447l b448l b449p b450- b451l b452n b453p b454w b455- b456- b457p b458- b459m
+b460- b461w b462- b463w b464- b465w b466- b467h b468f b469- b470- b471s b472h b473f b474h b475- b476h b477- b478w b479- b480- b481m b482w b483g b484t b485p b486p b487- b488w b489n b491- b492w b493- b494- b495t b496l b497- b498p b499w b500- b501g b502g b503p b504g b505- b506- b507- b508l b509s
+b510- b511w b512g b513l b514g b515w b516m b517- b518h b519w b520f b521h b522l b523f b524m b525h b526e b527p b528g b529- b530h b531h b532m b533- b534l b535l b536h b537n
+=b408p|Der wievielte Bundeskanzler der Bundesrepublik Deutschland war Olaf Scholz?
+=b410l|In welche Literaturepoche muss man Joseph von Eichendorff einordnen?
+=b422g|In wie viele Arrondissements ist Paris aufgeteilt?
+=b438g|Das niederschlagsreiche Winterregengebiet im Norden der Arabischen Halbinsel heißt auch „Fruchtbarer …“?
+=b439w|Nach welchen beiden Kontinenten wurden zwei chemische Elemente benannt?
+=b443l|Ein Buch von Friedrich Dürrenmatt heißt „Der Richter und sein …“?
+=b444f|Als Publikumsmagnet erwies sich 2014 der französische Kinofilm „Monsieur Claude und …“?
+=b452n|||eine Nuss;eine Steinfrucht;eine Schote
+=b465w|Wie beginnt die Fibonacci-Folge?|1, 1, 2, 3, 5|1, 2, 3, 4, 5;1, 3, 5, 7, 9;1, 1, 2, 2, 3
+=b478w|Welcher Versuch gilt als eines der am längsten laufenden Laborexperimente der Welt?
+=b485p||George H. W. Bush|Jimmy Carter;Ronald Reagan;Bill Clinton
+=b486p||Schwarze|Juden;Frauen;Kinder
+=b488w|Welche Blutgruppe ist weltweit besonders selten?||0+;A+;B+
+=b489n|Welches Tier zählt zur selben zoologischen Klasse wie der Delfin?
+=b496l|Wie heißt der kleine Drache aus „Harry Potter“, dessen Ei Hagrid beim Spielen gewonnen hat?
+=b502g|Welches dieser Länder gehört nicht zu Skandinavien?
+=b504g|Welches Bauwerk wurde 2022 durch eine neue Antenne um 6 Meter höher?
+=b514g|||Burkina Faso;Mongolei;Luxemburg
+=b518h|Wer führte die Regierung der Republik China an, als sie sich 1949 nach Taiwan zurückzog?
+=b519w|||Bertha von Suttner;Selma Lagerlöf;Else Lasker-Schüler
+=b523f|Mit welchem Zeichen signalisierte der Komplize des Quizbetrügers Charles Ingram in der englischen Version von „Wer wird Millionär?“ die richtige Antwort?
+=b525h|Wie hieß die Bretagne in der Antike?||Aquitania;Belgica;Lusitania
+=b527p|Welchen Beruf übte Ronald Reagan aus, bevor er in die Politik ging?
+b538h b539s b540g b541m b542- b543l b544l b545- b546- b547- b548e b549e b550m b551- b552m b553p b554h b555- b556- b557- b558w b559l b560l b561h b562- b563w b564- b565h b566- b567p b568w b569- b570- b571t b572- b573e b574h b575- b576h b577- b578k b579w b580g b581- b582- b583g b584l b585h b586n b587h b588s b589g
+b590w b591h b592- b593t b594- b595m b596- b597- b598h b599p b600w b601n b602- b603n b604- b605g b606n b607- b608w b609g b610h b611w b612p b613l b614l b615- b616- b617t b618l b619g b620- b621w b622- b623p b624h b625w b626n b627- b628- b629- b630k b631h b632- b633- b634w b635g b636p b637- b638l b639w
+b640l b641g b642- b643l b644- b645w b646p b647- b648h b649l b650- b651h b652g b653m b654- b655g b656g b657n b658f b659g b660h b661t b662- b663g b664h b665f b666p b667w b668p b669- b670h b671- b672- b673w b674f b675- b676f b677- b678- b679- b680g b681s b682- b683h b684k b685g b686f b687- b688h
+=b548e|Aus wie vielen verschiedenen Kräutern und anderen Pflanzenteilen besteht Jägermeister?
+=b552m|||Gaetano Donizetti;Niccolò Paganini;Giuseppe Verdi
+=b560l|Aus welchem Gedicht von Friedrich Schiller stammt der Ausdruck „Wehe, wenn sie losgelassen“?||Der Erlkönig;Die Bürgschaft;Der Handschuh
+=b568w|Wie viele Stufen der Moralentwicklung unterscheidet das Modell von Lawrence Kohlberg?
+=b573e|Seinem Wortursprung nach bedeutet „Salat“ so viel wie …?
+=b574h|Welche Zarentochter der Romanows soll der Legende nach die Erschießung im Keller überlebt haben?
+=b585h|Wen verspottete man als „GröFaZ“?
+=b593t|Wofür steht das „H“ am Ende eines Kfz-Kennzeichens?
+=b595m|Aus der Geschichte welchen Fachs ist der Name Guido von Arezzo nicht wegzudenken?
+=b609g|Die Entfernung von Berlin zum Erdmittelpunkt entspricht etwa der Entfernung Berlins zu welcher Stadt?|Mumbai
+=b612p|Ein unvorhersehbares, aber wirkungsstarkes Ereignis nennt man an der Börse …?
+=b636p|Welche Reihenfolge ist richtig, wenn man die ersten vier US-Präsidenten aufzählt?
+=b643l|Von wem ist das Gedicht, das mit den Worten „Wie jede Blüte welkt“ beginnt?
+=b645w|Welche chemische Verbindung entsteht als Nebenprodukt bei einer Veresterung?|Wasser|Natriumchlorid;Salpetersäure;Ascorbinsäure
+=b646p|||Zachary Taylor;Warren G. Harding;Franklin D. Roosevelt
+=b649l|Was bezeichnet der Begriff „Peripetie“?|Den Wendepunkt in einem Drama|Eine chemische Reaktion;Einen Tablet-Computer;Eine Kaffeebohne
+=b659g|Wie spät ist es in Hanoi, wenn es in Deutschland im Winter 18 Uhr ist?
+=b660h|Welcher englische König war mit Eleonore von Aquitanien verheiratet?|Heinrich II.|Heinrich I.;Richard I.;Heinrich V.
+=b661t|Wer konstruierte den ersten in Großserie gebauten Hubschrauber?
+=b666p||Walter Scheel|Gustav Heinemann;Karl Carstens;Richard von Weizsäcker
+=b683h|Was passierte nicht im Jahr 1986?|„Das Parfum“ erscheint|Die Raumfähre „Challenger“ explodiert;Das Reaktorunglück von Tschernobyl;Gorbatschow wirbt für Glasnost
+=b684k|Von welcher Stadt ließ man sich inspirieren, als Baron Haussmann Paris im 19. Jahrhundert umgestaltete?
+# nachträglich als inhaltliche Dubletten erkannt
+e5- e18- e30- e38- e43- e51- e71- e82- e271- e345- e470- e586- e596- e788- e877- e887-
+d51- d98- d129- d200- d205- d303- d304- d401- d426- d475- d484- d502- d527- d546- d558- d645- d696- d810- d876- d917-
+c54- c296- a82- a156- a159- a160- a170- a171- a202- a247- a249- a252- a271- a317- a327- a344- a389- a415- a429-
+b204- b280- b291- b414- b485- b502- b524- b565- b660-
+# zweiter Dublettendurchgang (Antwort nur anders formuliert)
+e98- e476- e542- e548- e555- e556- e564- e695- e701- e833- e885- e891- e906- e1154- d71- d257- d297- d455- d459- d760- d788- d843- c121- c299- a258- a299- b252- b530- b605-
+# Stichprobe über fast gleiche Fragetexte
+e23- e533- e909- d160- d879- a120- c68-
+# Schreibweisen aus der Schlussprüfung
+=d166w|||Vitamin C;Vitamin B1;Vitamin B12
+=d700l|Was ist eine Metapher?|Bildlicher Vergleich ohne „wie“
+=d746l|Was ist ein Vergleich?|Gleichsetzung mit „wie“
+=b63l|In Österreich sagt man nicht „Kasse“, sondern …?
+=b350g|Welches Land verrät durch seinen Namen, an welchem Breitengrad es liegt?
+=b503p|Bis zu wie vielen Minuten gilt das Stehenlassen eines Fahrzeugs laut Straßenverkehrsordnung noch als Halten?
+=b310e|Was hat sicherlich fast jeder Österreicher in der Küche?||Desserttruhe;Cremebox;Schokoladenkiste

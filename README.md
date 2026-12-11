@@ -268,4 +268,4 @@ access, check commands and working with several worktrees: [docs/dev.md](docs/de
 ### License
 
 - Code: [AGPL-3.0-or-later](LICENSE)
-- Questions in `data/questions`: CC BY-SA 4.0 (compatible with the Open Trivia DB)
+- Questions in `data/questions`: our own questions are CC BY-SA 4.0 (compatible with the Open Trivia DB). Questions from third-party sources keep their own license, and for several files the rights are unclear; see [data/questions/README.md](data/questions/README.md) (German)

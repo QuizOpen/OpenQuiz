@@ -1,0 +1,2207 @@
+{
+ "language": "de",
+ "source": "Zepcon/quiz (https://github.com/Zepcon/quiz)",
+ "license": "MIT laut Repository, Herkunft der Fragen unklar",
+ "questions": [
+  {
+   "category": "sport",
+   "text": "Wie heißt die Unterseite des Kopfes bei einem Golfschläger?",
+   "correct": "Sole",
+   "wrong": [
+    "Plate",
+    "Flat",
+    "Brass"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Von welchem Land ist Marrakesch die ehemalige Hauptstadt?",
+   "correct": "Marokko",
+   "wrong": [
+    "Tunesien",
+    "Ägypten",
+    "Libyen"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie nennt man in der Geometrie die Gerade von der Mitte eines Kreises zu dessen Rand?",
+   "correct": "Radius",
+   "wrong": [
+    "Tangente",
+    "Diagonale",
+    "Sektor"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie hieß die Währung Italiens vor dem Euro?",
+   "correct": "Lira",
+   "wrong": [
+    "Tolar",
+    "Schilling",
+    "Markka"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie heißt das Hauptelement, welches man für den Betrieb eines Atomkraftwerkes benötigt?",
+   "correct": "Uran",
+   "wrong": [
+    "Carbon",
+    "Arsen",
+    "Wasserstoff"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie heißt ein Segelboot mit drei Rümpfen?",
+   "correct": "Trimaran",
+   "wrong": [
+    "Trifolium",
+    "Triforium",
+    "Trilobit"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Den 65. Hochzeitstag nennt man auch…",
+   "correct": "Eiserne Hochzeit",
+   "wrong": [
+    "Gnadenhochzeit",
+    "Diamantenhochzeit",
+    "Steinerne Hochzeit"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wann ist Fronleichnam?",
+   "correct": "Am 2. Donnerstag nach Pfingsten",
+   "wrong": [
+    "Am 1. Donnerstag nach Pfingsten",
+    "Am 3. Donnerstag nach Pfingsten",
+    "Am 4. Donnerstag nach Pfingsten"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Andreas Goldberger ist ein ehemaliger…",
+   "correct": "Skispringer",
+   "wrong": [
+    "Basketballspieler",
+    "Marathonläufer",
+    "Kanufahrer"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Mit wie viel Karten spielt man Doppelkopf?",
+   "correct": "48",
+   "wrong": [
+    "36",
+    "50",
+    "52"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Ein anderes Wort für „Menschenhasser“ ist?",
+   "correct": "Misanthrop",
+   "wrong": [
+    "Missal",
+    "Grant",
+    "Pessimist"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was sollte man nicht vor dem Abend loben?",
+   "correct": "Tag",
+   "wrong": [
+    "Morgen",
+    "Mittag",
+    "Nacht"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Was ist Guano?",
+   "correct": "Vogelkot",
+   "wrong": [
+    "Eine Affenart",
+    "Eine Droge",
+    "Ein Duft"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Was regelt das Schengener Abkommen?",
+   "correct": "Den Verzicht auf Grenzkontrollen",
+   "wrong": [
+    "Die Einführung des Euro",
+    "Die Abschaffung der D-Mark",
+    "Die Gründung des Europäischen Gerichtshofes"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist ein Abakus?",
+   "correct": "Ein Rechenbrett",
+   "wrong": [
+    "Ein Perlenzähler",
+    "Eine Muschel",
+    "Ein Münztisch"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wer erhält mit dem Amtsantritt automatisch die höchste Stufe des Bundesverdienstordens?",
+   "correct": "Bundespräsident",
+   "wrong": [
+    "Bundeskanzler",
+    "Oberstaatsanwalt",
+    "Präsident des Bundesverfassungsgerichtes"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wie nennt man die Kopftücher der alten Ägypter?",
+   "correct": "Nemes Kopftuch",
+   "wrong": [
+    "Tuch des Re",
+    "Kemet Kopftuch",
+    "Tuch des Osiris"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Mit welcher Kunstform verbindet man Anton Corbijn?",
+   "correct": "Fotografie",
+   "wrong": [
+    "Bildhauerei",
+    "Tanz",
+    "Architektur"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie nennt man die Vermessung der Erdoberfläche?",
+   "correct": "Geodäsie",
+   "wrong": [
+    "Geologie",
+    "Geomorphologie",
+    "Geomatik"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welcher Zeitform kann man die Aussage „Ich werde dich gesehen haben“ zuordnen?",
+   "correct": "Futur II",
+   "wrong": [
+    "Präteritum",
+    "Futur",
+    "Plusquamperfekt"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wie ist der Originaltitel von dem Buch „Das Schicksal ist ein mieser Verräter“?",
+   "correct": "The Fault in our stars",
+   "wrong": [
+    "A Traitor named Destiny",
+    "Determination",
+    "Fate is a bad traitor"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches dieser Elemente zählt beim Menschen nicht zu den Spurenelementen?",
+   "correct": "Magnesium",
+   "wrong": [
+    "Eisen",
+    "Iod",
+    "Selen"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wer war Präsident der USA als der Friedensvertrag von Versailles unterschrieben wurde?",
+   "correct": "Woodrow Wilson",
+   "wrong": [
+    "David Lloyd George",
+    "John F. Kennedy",
+    "George W. Bush"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was war der Grund für die Notlandung eines Flugzeuges 2009 auf dem Hudson River?",
+   "correct": "Vögel in den Triebwerken",
+   "wrong": [
+    "Defektes Fahrwerk",
+    "Terrorist an Bord",
+    "Kein Treibstoff mehr"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Funktionäre von welcher Organisation wurden im Mai 2015 in der Schweiz in einem Hotel festgenommen?",
+   "correct": "FIFA",
+   "wrong": [
+    "Greenpeace",
+    "OPEC",
+    "Weltbank"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In welchem Zeitraum war Arnold Schwarzenegger Gouverneur von Kalifornien?",
+   "correct": "2003-2011",
+   "wrong": [
+    "1998-2002",
+    "1987-1994",
+    "2011-2012"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "In welche Stadt emigrierte Willy Brandt 1933?",
+   "correct": "Oslo",
+   "wrong": [
+    "München",
+    "Kopenhagen",
+    "New York"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Was ist ein Undercut?",
+   "correct": "Ein Haarschnitt",
+   "wrong": [
+    "Eine Technik zum Fleisch-Schneiden",
+    "Eine Methode des Buchsbaumtrimmers",
+    "Eine Operationsmethode"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wie verreist jemand, der viel Gepäck mitnimmt?",
+   "correct": "Mit Kind und Kegel",
+   "wrong": [
+    "Mit Vater und Kugel",
+    "Mit Hund und Rechteck",
+    "Mit Hund und Ball"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welche Wirtschaftsordnung existiert innerhalb von Deutschland?",
+   "correct": "Soziale Marktwirtschaft",
+   "wrong": [
+    "Zentralwirtschaft",
+    "Planwirtschaft",
+    "Freie Marktwirtschaft"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Wie lautet der echte Name von Eminem?",
+   "correct": "Marshall Mathers",
+   "wrong": [
+    "Stevie Wonder",
+    "Eminem Jacobs",
+    "Marty Davis"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer spielt Elizabeth Swann in dem Film „Fluch der Karibik“?",
+   "correct": "Keira Knightley",
+   "wrong": [
+    "Charlize Theron",
+    "Scarlett Johansson",
+    "Penélope Cruz"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "An welchem Bauwerk in den USA kann man Handabdrücke von Emma Watson erkennen?",
+   "correct": "Grauman's Chinese Theatre",
+   "wrong": [
+    "Willis Tower",
+    "Golden Gate Bridge",
+    "Empire State Building"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wer war Robert Koch?",
+   "correct": "Mediziner & Biologe",
+   "wrong": [
+    "Landesminister",
+    "Stabhochspringer",
+    "Autor & Journalist"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie lautete der Spitzname von Uwe Seeler?",
+   "correct": "Uns Uwe",
+   "wrong": [
+    "Ulli",
+    "Der Bomber",
+    "Der Kaiser"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Als was wurde Henry Rono 1978 berühmt?",
+   "correct": "Leichtathlet",
+   "wrong": [
+    "Boxer",
+    "Schwimmer",
+    "Basketballer"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wo wurde die britische Schauspielerin Catherine Zeta Jones geboren?",
+   "correct": "Swansea (Wales)",
+   "wrong": [
+    "Liverpool (England)",
+    "Fürth (Bayern)",
+    "Reno (Nevada)"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wie viele Harry Potter Filme gibt es?",
+   "correct": "8",
+   "wrong": [
+    "6",
+    "10",
+    "9"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher Vorname steckt hinter dem Spitznamen des TV-Moderators Joko Winterscheidt?",
+   "correct": "Joachim",
+   "wrong": [
+    "Jonas",
+    "Johann",
+    "Jon"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "In welchem Jahr moderierte Heidi Klum das erste mal „Germanys next Topmodel“?",
+   "correct": "2006",
+   "wrong": [
+    "2004",
+    "2008",
+    "2009"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem Ozean befindet sich der Golfstrom?",
+   "correct": "Atlantischer Ozean",
+   "wrong": [
+    "Arktischer Ozean",
+    "Indischer Ozean",
+    "Pazifischer Ozean"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "An welchem Fluss liegt Amsterdam?",
+   "correct": "Amstel",
+   "wrong": [
+    "Ajax",
+    "Tuborg",
+    "Heineken"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "An welchen Flüssen liegt New York?",
+   "correct": "Hudson und East River",
+   "wrong": [
+    "Mississippi und Hudson",
+    "Potomac und Hudson",
+    "Missouri und Potomac"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem Bundesstaat der USA sind die Yosemite-Fälle?",
+   "correct": "Kalifornien",
+   "wrong": [
+    "Arkansas",
+    "Alaska",
+    "Missouri"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie heißt die zweitgrößte Stadt Englands?",
+   "correct": "Birmingham",
+   "wrong": [
+    "Leeds",
+    "Liverpool",
+    "Manchester"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "British Columbia gehört zu …?",
+   "correct": "Kanada",
+   "wrong": [
+    "USA",
+    "Australien",
+    "Kolumbien"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Balaton ist der ungarische Name für?",
+   "correct": "Plattensee",
+   "wrong": [
+    "Langensee",
+    "Gardasee",
+    "Bodensee"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welche beiden Staaten haben nahezu die gleiche Flagge?",
+   "correct": "Tschad und Rumänien",
+   "wrong": [
+    "Libyen und Saudi-Arabien",
+    "Irak und Iran",
+    "Paraguay und Uruguay"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Amtssprache in Sierra Leone ist…",
+   "correct": "Englisch",
+   "wrong": [
+    "Spanisch",
+    "Italienisch",
+    "Französisch"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Was ist die Übersetzung von Buenos Aires?",
+   "correct": "Gute Lüfte",
+   "wrong": [
+    "Gute Sicht",
+    "Gutes Wasser",
+    "Gute Seen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welche dieser Städte liegt nicht in Sachsen?",
+   "correct": "Schwerin",
+   "wrong": [
+    "Leipzig",
+    "Chemnitz",
+    "Zwickau"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welcher Metropolregion (Stadt und Umland) leben die meisten Menschen der Welt?",
+   "correct": "Tokio",
+   "wrong": [
+    "New York",
+    "Sao Paulo",
+    "Mexiko Stadt"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie weit ist der Mond von der Erde entfernt?",
+   "correct": "ca. 384.000 Kilometer",
+   "wrong": [
+    "ca. 110.000 Kilometer",
+    "ca. 30.000 Kilometer",
+    "ca. 920.000 Kilometer"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher der Folgenden zählt nicht zu den sogenannten „Zwergstaaten“?",
+   "correct": "Zypern",
+   "wrong": [
+    "Vatikanstadt",
+    "Andorra",
+    "Liechtenstein"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Was sind Nomaden?",
+   "correct": "Menschen mit einer nicht-sesshaften Lebensweise",
+   "wrong": [
+    "Selbstversorger",
+    "Eine Städtegruppe in den USA",
+    "Früchte des Nomadenbaums"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "In welcher Gesellschaftsform leben Wölfe?",
+   "correct": "Rudel",
+   "wrong": [
+    "Schwarm",
+    "Herde",
+    "Als Einzelgänger"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Wie nennt man die gesponnene Hülle, in der sich viele Insektenlarven verpuppen?",
+   "correct": "Kokon",
+   "wrong": [
+    "Wabe",
+    "Panzer",
+    "Balg"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Was ist ein Mondvogel?",
+   "correct": "Schmetterling",
+   "wrong": [
+    "Fisch",
+    "Vogel",
+    "Katze"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Wie nennt man ein junges Schwein?",
+   "correct": "Ferkel",
+   "wrong": [
+    "Welpe",
+    "Kitz",
+    "Küken"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Wie nennt man die weißlichen Flecken, die Pferde auf der Stirn haben?",
+   "correct": "Stern",
+   "wrong": [
+    "Mond",
+    "Fleck",
+    "Sonne"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Was ist ein Nautilus?",
+   "correct": "Weichtier",
+   "wrong": [
+    "Fisch",
+    "Krebs",
+    "Amphibie"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Wie nennt man die Welt der Tiere?",
+   "correct": "Fauna",
+   "wrong": [
+    "Fama",
+    "Steppe",
+    "Flora"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Was sind Meerkatzen?",
+   "correct": "Affen",
+   "wrong": [
+    "Vögel",
+    "Fische",
+    "Schildkröten"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Welches der folgenden Tiere hält keinen Winterschlaf?",
+   "correct": "Eichhörnchen",
+   "wrong": [
+    "Igel",
+    "Murmeltier",
+    "Fledermaus"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Welcher dieser Seevögel hat die größte Flügelspannweite?",
+   "correct": "Albatros",
+   "wrong": [
+    "Silbermöwe",
+    "Kormoran",
+    "Steinwälzer"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Welches dieser Insekten schafft eine Fluggeschwindigkeit bis zu 50 km/h?",
+   "correct": "Libelle",
+   "wrong": [
+    "Biene",
+    "Motte",
+    "Fliege"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Wie nennt man ein Pferd mit rötlichem Fell?",
+   "correct": "Fuchs",
+   "wrong": [
+    "Rappe",
+    "Falbe",
+    "Schimmel"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Welches dieser Tiere schläft pro Tag am längsten?",
+   "correct": "Koala",
+   "wrong": [
+    "Braunbär",
+    "Faultier",
+    "Panda"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "In welchem Jahr wurde das Unternehmen Apple gegründet?",
+   "correct": "1976",
+   "wrong": [
+    "1971",
+    "1981",
+    "1966"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Für was steht die Abkürzung der Firma „KIK“?",
+   "correct": "Kunde ist König",
+   "wrong": [
+    "Kleidung ist kostengünstig",
+    "Kleidung immer klauen",
+    "Kinder in Kolumbien"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wo befindet sich der Hauptsitz des Unternehmens Rewe?",
+   "correct": "Köln",
+   "wrong": [
+    "Berlin",
+    "Magdeburg",
+    "Duisburg"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Wofür steht die Abkürzung „Hanuta“?",
+   "correct": "Haselnusstafel",
+   "wrong": [
+    "Hans-Ulrich Talmann",
+    "Haselnuss - Nougat - Taler",
+    "Haselnusstasche"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wer hat das Modell der freien Marktwirtschaft beschrieben?",
+   "correct": "Adam Smith",
+   "wrong": [
+    "Adam Opel",
+    "Ludwig Erhard",
+    "Helmut Schmidt"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wer gilt als Erfinder des USB-Sticks?",
+   "correct": "Dov Moran",
+   "wrong": [
+    "Marcus Ericsson",
+    "Olivier Giroud",
+    "Marc Jacobs"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wer ist Gründer des Automobilherstellers Audi?",
+   "correct": "August Horch",
+   "wrong": [
+    "Dieter Zetsche",
+    "Ernst Fuchs",
+    "Henry Ford"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wann hat der ägyptische König Tutanchamun regiert?",
+   "correct": "1332-1323 v.Chr.",
+   "wrong": [
+    "400-352 v.Chr.",
+    "3985-3927 v.Chr.",
+    "297-279 v.Chr."
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wann entstand in Frankreich das erste Kaiserreich?",
+   "correct": "1804",
+   "wrong": [
+    "1815",
+    "1796",
+    "1799"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wer erfand das Schießpulver?",
+   "correct": "Chinesen",
+   "wrong": [
+    "Ägypter",
+    "Italiener",
+    "Koreaner"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "In welchem Jahr nahm der Völkerbund seine Arbeit auf?",
+   "correct": "1920",
+   "wrong": [
+    "1918",
+    "1925",
+    "1945"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wann war die sogenannte „Boston Tea Party“?",
+   "correct": "1773",
+   "wrong": [
+    "1776",
+    "1763",
+    "1798"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welches Volk zerstörte Karthago?",
+   "correct": "Römer",
+   "wrong": [
+    "Griechen",
+    "Kelten",
+    "Vandalen"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "James Cook segelte um die Welt mit der…",
+   "correct": "Endeavour",
+   "wrong": [
+    "Santa Maria",
+    "Pinta",
+    "Challenger"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "In welchem Jahr wurde Island ein souveränes Königreich in Personalunion mit Dänemark?",
+   "correct": "1918",
+   "wrong": [
+    "1818",
+    "1848",
+    "1874"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wann spaltete sich Belgien von den Niederlanden zu einem unabhängigen Staat ab?",
+   "correct": "1830",
+   "wrong": [
+    "1730",
+    "1848",
+    "1903"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welche Epoche folgt auf die Romanik?",
+   "correct": "Gotik",
+   "wrong": [
+    "Barock",
+    "Antike",
+    "Renaissance"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welches Ereignis gilt als Auslöser des ersten Weltkrieges?",
+   "correct": "Attentat von Sarajevo",
+   "wrong": [
+    "Attentat von Wien",
+    "Attentat von Berlin",
+    "Attentat von Budapest"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Von wem stammt der Text der deutschen Nationalhymne?",
+   "correct": "Hoffmann von Fallersleben",
+   "wrong": [
+    "Heinrich Heine",
+    "Johann Wolfgang von Goethe",
+    "Friedrich Schiller"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wie hieß der erste Präsident der Weimarer Republik?",
+   "correct": "Friedrich Ebert",
+   "wrong": [
+    "Konrad Adenauer",
+    "Heinrich Brüning",
+    "Paul von Hindenburg"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Was zeigt die nationale Seite der deutschen 2-Euro-Münze in der Standardprägung?",
+   "correct": "Der Bundesadler",
+   "wrong": [
+    "Der Bundestag",
+    "Das Brandenburger Tor",
+    "Angela Merkel"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "In welchem Jahrhundert wurde der Buchdruck erfunden?",
+   "correct": "15. Jahrhundert",
+   "wrong": [
+    "14. Jahrhundert",
+    "16. Jahrhundert",
+    "17. Jahrhundert"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie heißt der Hauptcharakter des Western Spiels Red Dead Redemption?",
+   "correct": "John Marston",
+   "wrong": [
+    "John Wick",
+    "Michael de Santa",
+    "Gordon Freeman"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was für ein Spiel ist „Pong“?",
+   "correct": "Tischtennis",
+   "wrong": [
+    "Rennspiel",
+    "Jump ’n’ Run",
+    "Strategiespiel"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welcher Entwickler und Publisher vertreibt die Far Cry Spielereihe?",
+   "correct": "Ubisoft Entertainment",
+   "wrong": [
+    "Hazelights Studios",
+    "Electronic Arts",
+    "Bungie"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wann erschien das erste Spiel der „Call of Duty“ Reihe?",
+   "correct": "2003",
+   "wrong": [
+    "2005",
+    "2007",
+    "2002"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie hieß die XBOX Konsole, welche 2017 erschien?",
+   "correct": "XBOX One X",
+   "wrong": [
+    "XBOX One S",
+    "XBOX 720",
+    "XBOX 361"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie nennt sich die Spielewelt von „Need for Speed Payback“?",
+   "correct": "Fortune Valley",
+   "wrong": [
+    "Los Santos",
+    "San Andreas",
+    "Sin City"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie heißt der Protagonist in Assassins Creed Origins?",
+   "correct": "Bayek",
+   "wrong": [
+    "Ezio",
+    "Desmond",
+    "Connor"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welcher Spieler ist auf dem Cover von Fifa 14 abgebildet?",
+   "correct": "Lionel Messi",
+   "wrong": [
+    "Cristiano Ronaldo",
+    "Ronaldinho",
+    "Thomas Müller"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie heißt der kleine blaue Igel, welcher schnell rennt?",
+   "correct": "Sonic",
+   "wrong": [
+    "Tails",
+    "Knuckles",
+    "Mario"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wann ist die erste Playstation Konsole erschienen?",
+   "correct": "1994",
+   "wrong": [
+    "1992",
+    "1995",
+    "1997"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welcher der folgenden Charaktere stammt nicht von Nintendo?",
+   "correct": "Nathan Drake",
+   "wrong": [
+    "Yoshi",
+    "Donkey Kong",
+    "Link"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie heißt die runde rosa Nintendo-Figur, die ihre Gegner einsaugen kann?",
+   "correct": "Kirby",
+   "wrong": [
+    "Pikachu",
+    "Tom Tom",
+    "Jumpy"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "In welchem Spiel gibt es „Sackboys“ und „Sackgirls“?",
+   "correct": "Little Big Planet",
+   "wrong": [
+    "Sonic",
+    "Spyro",
+    "Ratchet & Clank"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welche ist die am meisten verkaufte Konsole der Geschichte?",
+   "correct": "Playstation 2",
+   "wrong": [
+    "Xbox 360",
+    "Nintendo Wii",
+    "Nintendo DS"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "In welchem Jahr erschien das erste Spiel aus der FIFA-Reihe?",
+   "correct": "1993",
+   "wrong": [
+    "1996",
+    "2001",
+    "1998"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welche dieser Schauspielerinnen ist die jüngste?",
+   "correct": "Dakota Fanning",
+   "wrong": [
+    "Emma Watson",
+    "Emma Stone",
+    "Amanda Seyfried"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "In welchem dieser Filme kommt Natalie Portman NICHT vor?",
+   "correct": "Amélie",
+   "wrong": [
+    "Léon - der Profi",
+    "Black Swan",
+    "Star Wars: Episode 1"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welche dieser Schauspielerinnen ist die älteste?",
+   "correct": "Judi Dench",
+   "wrong": [
+    "Kathy Bates",
+    "Julianne Moore",
+    "Meryl Streep"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer spielte die Figur „Sarah Connor“ in einem der Terminator-Filme?",
+   "correct": "Linda Hamilton",
+   "wrong": [
+    "Kim Basinger",
+    "Kathleen Turner",
+    "Brooke Shields"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "In welchem Film spielt Al Pacino einen kubanischen Flüchtling, welcher sich in Miami ein Drogenimperium aufbaut?",
+   "correct": "Scarface",
+   "wrong": [
+    "New Jack City",
+    "Goodfellas",
+    "The Godfather"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "In welchem animierten Film spricht Steve Carell die Stimme von Gru?",
+   "correct": "Ich – Einfach unverbesserlich",
+   "wrong": [
+    "Oben",
+    "Alice im Wunderland",
+    "Shrek"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer spielte die Rolle von Gott in dem Film „Bruce Allmächtig“?",
+   "correct": "Morgan Freeman",
+   "wrong": [
+    "Eddie Murphy",
+    "Samuel L Jackson",
+    "Chris Tucker"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wie heißt der beste Freund von SpongeBob?",
+   "correct": "Patrick",
+   "wrong": [
+    "Plankton",
+    "Mr. Krabs",
+    "Larry"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "In welcher Form besitzt Michael Scofield die Ausbruchspläne aus dem Gefängnis in der Serie „Prison Break“?",
+   "correct": "Als Körpertattoo",
+   "wrong": [
+    "Auf einem Laptop",
+    "Auf seine Zellwand gemalt",
+    "In Stimmform auf einem mp3-player"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wie heißt die Serie, in welcher ein Polizei-Mitarbeiter ein Doppelleben als Mörder führt?",
+   "correct": "Dexter",
+   "wrong": [
+    "Breaking Bad",
+    "Sherlock",
+    "House of Cards"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Für welche Rolle in Star Wars ist Harrison Ford bekannt?",
+   "correct": "Han Solo",
+   "wrong": [
+    "Prinzessin Leia",
+    "Luke Skywalker",
+    "Chewbacca"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welches der Mitglieder der „Rolling Stones“ spielt eine Rolle in dem Film „Fluch der Karibik“?",
+   "correct": "Keith Richards",
+   "wrong": [
+    "Mick Jagger",
+    "Charlie Watts",
+    "Ronnie Wood"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wie oft wurde „Mary Poppins“ für den Oscar nominiert?",
+   "correct": "13 mal",
+   "wrong": [
+    "5 mal",
+    "10 mal",
+    "12 mal"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer spielte an der Seite von George Clooney in „Ocean's Eleven“?",
+   "correct": "Julia Roberts",
+   "wrong": [
+    "Nicole Kidman",
+    "Demi Moore",
+    "Hella von Sinnen"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Wie heißt die Band der Schauspielerin Anna Loos?",
+   "correct": "Silly",
+   "wrong": [
+    "Hilly",
+    "Zilly",
+    "Billy"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welchen Beruf übt Al Bundy in der Serie „Eine schrecklich nette Familie“ aus?",
+   "correct": "Schuhverkäufer",
+   "wrong": [
+    "Postbote",
+    "Pizza-Lieferant",
+    "Eisverkäufer"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "In welchem der folgenden Filme spielt Tom Hanks nicht mit?",
+   "correct": "Mein Partner mit der kalten Schnauze",
+   "wrong": [
+    "Cast away",
+    "Big",
+    "Geschenkt ist noch zu teuer"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "In welcher TV-Serie gibt es den „Kwik-E-Mart“?",
+   "correct": "Die Simpsons",
+   "wrong": [
+    "Family Guy",
+    "South Park",
+    "Two and a half men"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Ein Filmklassiker von 1957 trägt den Namen „Die Brücke am…“?",
+   "correct": "Kwai",
+   "wrong": [
+    "Mekong",
+    "Ganges",
+    "Fluss"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher Charakter kommt nicht in der Serie „The Big Bang Theory“ vor?",
+   "correct": "Patrick",
+   "wrong": [
+    "Howard Wolowitz",
+    "Sheldon Cooper",
+    "Penny"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welche Band erreichte 1984 mit dem Song „Jump“ Platz 1 der US-Charts?",
+   "correct": "Van Halen",
+   "wrong": [
+    "Cream",
+    "Rainbow",
+    "Led Zeppelin"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welche Band brachte den Song „Innuendo“ auf die Nummer 1 der UK Hits?",
+   "correct": "Queen",
+   "wrong": [
+    "The Pet Shop Boys",
+    "Take That",
+    "The Beach Boys"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Jahr gewann Deutschland den Eurovision Song Contest mit dem Lied „Satellite“?",
+   "correct": "2010",
+   "wrong": [
+    "2008",
+    "2011",
+    "2009"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Wie heißt ein Lied von Udo Jürgens?",
+   "correct": "Aber bitte mit Sahne",
+   "wrong": [
+    "Aber bitte mit Rahm",
+    "Aber bitte mit Quark",
+    "Aber bitte mit Obst"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Wer sang „Pack die Badehose ein“?",
+   "correct": "Conny Froboess",
+   "wrong": [
+    "Peter Kraus",
+    "Caterina Valente",
+    "Conny Francis"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Wie geht der Liedtitel von Udo Jürgens weiter: „Ich war noch niemals in …“?",
+   "correct": "New York",
+   "wrong": [
+    "Wuppertal",
+    "München",
+    "Kiel"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "In welchem Ort wurde Pop-Titan Dieter Bohlen geboren?",
+   "correct": "Berne",
+   "wrong": [
+    "Mainz",
+    "Eisenach",
+    "Jade"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "In welcher Oper geht es um einen niederländischen Kapitän?",
+   "correct": "Der fliegende Holländer",
+   "wrong": [
+    "Die Abreise",
+    "Tiefland",
+    "Die toten Augen"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welche Farbe hat die „Corvette“ im Titel eines bekannten Songs von Prince?",
+   "correct": "Rot",
+   "wrong": [
+    "Gelb",
+    "Lila",
+    "Blau"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Wie heißt der Titelsong von Rocky III?",
+   "correct": "Eye of the tiger",
+   "wrong": [
+    "Looking for Freedom",
+    "We are the champions",
+    "In the air tonight"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Woher kommen die Bands Europe und ABBA?",
+   "correct": "Schweden",
+   "wrong": [
+    "England",
+    "Deutschland",
+    "Norwegen"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie hieß der Computerwurm, der sich ab dem 4. Mai 2000 weltweit verbreitete?",
+   "correct": "I love you",
+   "wrong": [
+    "Moorhuhn",
+    "Sunshine",
+    "Wannacry"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wofür steht das D bei DHTML?",
+   "correct": "Dynamic",
+   "wrong": [
+    "Dreamer",
+    "Distance",
+    "Denken"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie nennt man die Rückübersetzung von Maschinencode in Quellcode?",
+   "correct": "Dekompilierung",
+   "wrong": [
+    "Disclaimer",
+    "Disputation",
+    "Hacken"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "1111 ist der binäre Ausdruck von?",
+   "correct": "15",
+   "wrong": [
+    "16",
+    "11",
+    "13"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie hieß das erste Überschallverkehrsflugzeug der Welt?",
+   "correct": "Tupolew Tu-144",
+   "wrong": [
+    "Concorde",
+    "Boeing 747",
+    "Falcon 9"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was bedeutet die Abkürzung „ROM“ bei CDs?",
+   "correct": "Read only memory",
+   "wrong": [
+    "Ready on mind",
+    "Rest on medium",
+    "React on mastery"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was perfektionierte Henry Ford in Zusammenhang mit dem Bau von Automobilen?",
+   "correct": "Fließbandarbeit",
+   "wrong": [
+    "Schweißtechniken",
+    "Benzinverbrauch",
+    "Abgasausstoß"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welcher der folgenden ist KEIN Algorithmus zum Sortieren von Werten?",
+   "correct": "Embedded Sort",
+   "wrong": [
+    "Insertion Sort",
+    "Bubble Sort",
+    "Bucket Sort"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Mit welchem HTML Tag kommt man in eine neue Zeile?",
+   "correct": "br",
+   "wrong": [
+    "p",
+    "c",
+    "dt"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie wird die sogenannte Hardwareadresse von Netzwerkgeräten bezeichnet?",
+   "correct": "MAC-Adresse",
+   "wrong": [
+    "IP Adresse",
+    "Postleitzahl",
+    "IMEI"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "In welchem Jahr veröffentlichte Microsoft Windows 3.0?",
+   "correct": "1990",
+   "wrong": [
+    "1979",
+    "1984",
+    "1994"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was regelt die sogenannte Apache-Lizenz?",
+   "correct": "Die Verwendung von Software und Weiterverbreitung",
+   "wrong": [
+    "Den Verkauf von Musik",
+    "Das Teilen von Filmen und Serien",
+    "Das Kopieren von Dokumenten"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie viele Byte sind ein Kilobyte?",
+   "correct": "1024",
+   "wrong": [
+    "12",
+    "2048",
+    "1080"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist das Maskottchen von dem Betriebssystem Linux?",
+   "correct": "Ein Pinguin",
+   "wrong": [
+    "Ein Eisbär",
+    "Eine Robbe",
+    "Ein Frosch"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wann fanden die Olympischen Spiele in Los Angeles statt?",
+   "correct": "1932 und 1984",
+   "wrong": [
+    "1928 und 1976",
+    "noch nie",
+    "1932 und 1980"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welche Farbe hat der obere mittlere olympische Ring?",
+   "correct": "schwarz",
+   "wrong": [
+    "gelb",
+    "grün",
+    "rot"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Mit welchem Körperteil erzielte Diego Maradona bei der WM 1986 ein Tor?",
+   "correct": "Hand",
+   "wrong": [
+    "Hacke",
+    "Hinterkopf",
+    "Schulter"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Kevin Keegan spielte einst bei welchem Verein?",
+   "correct": "Hamburger SV",
+   "wrong": [
+    "Borussia Dortmund",
+    "Hertha BSC",
+    "FC Bayern München"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Was bedeutet „egalisieren“?",
+   "correct": "Ausgleichen",
+   "wrong": [
+    "In Rückstand geraten",
+    "Auswechseln",
+    "Übertreffen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welcher dieser Vereine war schon einmal deutscher Meister?",
+   "correct": "Rapid Wien",
+   "wrong": [
+    "Red Bull Salzburg",
+    "FC Tirol",
+    "Austria Wien"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Was ist keine olympische Sportart?",
+   "correct": "Polo",
+   "wrong": [
+    "Vielseitigkeitsprüfung",
+    "Springreiten",
+    "Tischtennis"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie sieht das Bergtrikot der Tour de France aus?",
+   "correct": "Gepunktet",
+   "wrong": [
+    "Gelb",
+    "Einfarbig",
+    "Gestreift"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie weit ist der Weltrekord im Speerwurf der Männer?",
+   "correct": "98,48 Meter",
+   "wrong": [
+    "72,28 Meter",
+    "103,30 Meter",
+    "96,43 Meter"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie weit ist der Weltrekord im Weitsprung der Männer?",
+   "correct": "8,95 Meter",
+   "wrong": [
+    "6,97 Meter",
+    "9,28 Meter",
+    "8,45 Meter"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welches Angebot findet man heutzutage in vielen Fitness-Studios?",
+   "correct": "Zumba",
+   "wrong": [
+    "Samba",
+    "Sumba",
+    "Zamba"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie oft wurde Englands Männer-Nationalmannschaft Fußball-Weltmeister?",
+   "correct": "1 mal",
+   "wrong": [
+    "2 mal",
+    "5 mal",
+    "3 mal"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Bei welcher Sportart gibt es den „Skip“?",
+   "correct": "Curling",
+   "wrong": [
+    "Baseball",
+    "Polo",
+    "Tennis"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie viele Spiele muss man beim Tennis mindestens gewinnen, um einen Satz zu holen?",
+   "correct": "6",
+   "wrong": [
+    "8",
+    "2",
+    "3"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welches Land hat keine geschriebene Verfassung?",
+   "correct": "Großbritannien",
+   "wrong": [
+    "USA",
+    "Deutschland",
+    "Schweiz"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welche Organisation befasst sich mit dem Schutz von geistigem Eigentum?",
+   "correct": "WIPO",
+   "wrong": [
+    "UNIDO",
+    "UNESCO",
+    "ILO"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In welchem Jahr wurde das Schengener Abkommen unterzeichnet?",
+   "correct": "1985",
+   "wrong": [
+    "1990",
+    "1995",
+    "2000"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie heißt das letzte Königreich von Polynesien?",
+   "correct": "Tonga",
+   "wrong": [
+    "Indonesien",
+    "Samoa",
+    "Nauru"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Der 1. Artikel der Menschenrechte lautet: „ Alle Menschen sind frei und gleich an Würde und…“?",
+   "correct": "Rechten geboren",
+   "wrong": [
+    "ohne Rechte gebunden",
+    "Meinungsfreiheit ausgebildet",
+    "Ansehen geboren"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welche der Folgenden ist keine Kulturhauptstadt von Europa?",
+   "correct": "Warschau",
+   "wrong": [
+    "Brüssel",
+    "Patras",
+    "Matera"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wo sitzt das Parlament in Südafrika?",
+   "correct": "Kapstadt",
+   "wrong": [
+    "Johannesburg",
+    "Pretoria",
+    "Durban"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wer wurde 1969 der 37. Präsident der USA?",
+   "correct": "Nixon",
+   "wrong": [
+    "Eisenhower",
+    "Bush",
+    "Kennedy"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welches Land gehörte nicht zu den Gründungsstaaten der Europäischen Wirtschaftsgemeinschaft (EWG)?",
+   "correct": "Dänemark",
+   "wrong": [
+    "Italien",
+    "Belgien",
+    "Niederlande"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In welchem Bundesorgan sind nur Vertreter der Landesregierungen stimmberechtigt?",
+   "correct": "Bundesrat",
+   "wrong": [
+    "Bundesversammlung",
+    "Bundestag",
+    "Bundeskabinett"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wann erhielt Willy Brandt den Friedensnobelpreis?",
+   "correct": "1971",
+   "wrong": [
+    "1951",
+    "Er erhielt keinen",
+    "1981"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welche Parteien wurden im Jahr 2007 zu der Partei „Die Linke“?",
+   "correct": "PDS und WASG",
+   "wrong": [
+    "PDS und Die Grünen",
+    "SPD und DKP",
+    "DKP und PDS"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wer kann von den Bürgern nicht direkt gewählt werden?",
+   "correct": "Der Bundespräsident",
+   "wrong": [
+    "Die Mehrheit im Parlament",
+    "Der Bundestagsabgeordnete",
+    "Der Landtagsabgeordnete"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie viele neue Bundesländer kamen 1990 durch die Wiedervereinigung hinzu?",
+   "correct": "5",
+   "wrong": [
+    "2",
+    "3",
+    "6"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welche Farbe hat der Edelstein Saphir?",
+   "correct": "Blau",
+   "wrong": [
+    "Grün",
+    "Rot",
+    "Lila"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie nennt man das Ergebnis einer Division?",
+   "correct": "Quotient",
+   "wrong": [
+    "Dividend",
+    "Divisor",
+    "Quantum"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Seit wann gibt es die Anti-Baby-Pille?",
+   "correct": "60er Jahre",
+   "wrong": [
+    "40er Jahre",
+    "50er Jahre",
+    "70er Jahre"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welche Tiere konditionierte Iwan Pawlow?",
+   "correct": "Hunde",
+   "wrong": [
+    "Papageien",
+    "Katzen",
+    "Ratten"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wie heißt der dritte Fall der deutschen Grammatik mit lateinischem Namen?",
+   "correct": "Dativ",
+   "wrong": [
+    "Nominativ",
+    "Genitiv",
+    "Akkusativ"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wer begründete 1948 die Kybernetik?",
+   "correct": "Norbert Wiener",
+   "wrong": [
+    "John von Neumann",
+    "Alan Turing",
+    "Claude Shannon"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Salomon bedeutet übersetzt…",
+   "correct": "der Friedliche",
+   "wrong": [
+    "der Kriegerische",
+    "Gottesgeschenk",
+    "Vater der Menge"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was bezeichnet Ontologie?",
+   "correct": "Lehre vom Sein",
+   "wrong": [
+    "Seelenkunde",
+    "Völkerkunde",
+    "Lehre vom folgerichtigen Denken"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer prägte den Satz „Wissen ist Macht“?",
+   "correct": "Francis Bacon",
+   "wrong": [
+    "Karl Marx",
+    "Platon",
+    "Roger Bacon"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Woher kommt das Wort „Basar“?",
+   "correct": "Aus dem Persischen",
+   "wrong": [
+    "Aus dem Arabischen",
+    "Aus dem Hebräischen",
+    "Aus dem Indischen"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wenn man eine Behauptung widerlegt führt man diese…",
+   "correct": "ad absurdum",
+   "wrong": [
+    "ad hoc",
+    "ad honorem",
+    "ad modum"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist Klaustrophobie?",
+   "correct": "Angst vor engen Räumen",
+   "wrong": [
+    "Angst vor Hunden",
+    "Angst vor der Universität",
+    "Angst vor Spinnen"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "In welcher Einheit gibt man das Gewicht von Edelsteinen an?",
+   "correct": "Karat",
+   "wrong": [
+    "Liter",
+    "Meter",
+    "Gramm"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie lautet der Ausdruck für „aus zwei Elementen bestehend“?",
+   "correct": "binär",
+   "wrong": [
+    "tertiär",
+    "rudimentär",
+    "polar"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Was wurde früher als Längenmaß verwendet?",
+   "correct": "Die Elle",
+   "wrong": [
+    "Der Oberschenkel",
+    "Die Speiche",
+    "Das Schienbein"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie verändert sich Wasser, wenn es gefriert?",
+   "correct": "Es dehnt sich aus",
+   "wrong": [
+    "Es zieht sich zusammen",
+    "Es wird schwerer",
+    "Es leitet besser Strom"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was wird aus Schwefel, Salpeter und Holzkohle hergestellt?",
+   "correct": "Schwarzpulver",
+   "wrong": [
+    "Kühlmittel",
+    "Grillanzünder",
+    "Grillkohle"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land kommt das Gericht „Nasi Goreng“?",
+   "correct": "Indonesien",
+   "wrong": [
+    "China",
+    "Vietnam",
+    "Indien"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was erhält man in den meisten Fällen, wenn man eine „Schranke“ bestellt?",
+   "correct": "Pommes mit Ketchup und Mayonnaise",
+   "wrong": [
+    "Currywurst",
+    "Essiggurke",
+    "Hackbraten"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Woher stammt die Kartoffel?",
+   "correct": "Südamerika",
+   "wrong": [
+    "Deutschland",
+    "Indien",
+    "Schweden"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was ist ein typischer thailändischer Salat?",
+   "correct": "Glasnudelsalat",
+   "wrong": [
+    "Couscous-Salat",
+    "Fleischsalat",
+    "Eisbergsalat"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was ist FuFu?",
+   "correct": "Eine afrikanische Beilage",
+   "wrong": [
+    "Eine türkische Suppe",
+    "Eine chinesische Soße",
+    "Eine amerikanische Frucht"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "In welchen Zusammenhang wird der Begriff „al dente“ verwendet?",
+   "correct": "Bei Nudeln",
+   "wrong": [
+    "Bei Fisch",
+    "Bei Fleisch",
+    "Bei Brot"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was verwendet man, um Sushi zu rollen?",
+   "correct": "Bambusmatte",
+   "wrong": [
+    "Nudelholz",
+    "Teller",
+    "Stäbchen"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Wie heißt die typisch russische Sommersuppe in Kwas?",
+   "correct": "Okroschka",
+   "wrong": [
+    "Piroschki",
+    "Ucha",
+    "Vodka"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Von welchem Fisch wird Kaviar hergestellt?",
+   "correct": "Stör",
+   "wrong": [
+    "Forelle",
+    "Goldfisch",
+    "Barsch"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Wo wachsen Erdnüsse?",
+   "correct": "In der Erde",
+   "wrong": [
+    "An Bäumen",
+    "An Büschen",
+    "Unter Wasser"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie groß ist die innere Oberfläche der menschlichen Lunge ungefähr?",
+   "correct": "70 m²",
+   "wrong": [
+    "24 m²",
+    "5 m²",
+    "500 m²"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie lautet das größte Gelenk des menschlichen Körpers?",
+   "correct": "Kniegelenk",
+   "wrong": [
+    "Ellenbogengelenk",
+    "Schultergelenk",
+    "Fußgelenk"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie nennt man die Gefäße, die das Blut zum Herzen hinführen?",
+   "correct": "Venen",
+   "wrong": [
+    "Arterien",
+    "Kapillaren",
+    "Schlagadern"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist ein Appendix?",
+   "correct": "Wurmfortsatz des Blinddarms",
+   "wrong": [
+    "Eine dritte Brustwarze",
+    "Ein Teil des Ohres",
+    "Das Ende des Rückenmarkstranges"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wo wird der Gleichgewichtssinn des Menschen geregelt?",
+   "correct": "Im Innenohr",
+   "wrong": [
+    "Am Sehnerv",
+    "Im oberen Rückenmark",
+    "Im Großhirn"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie viel Luft gelangt bei einem Atemzug in die Lunge?",
+   "correct": "0,5 Liter",
+   "wrong": [
+    "1,5 Liter",
+    "0,9 Liter",
+    "1,9 Liter"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welche Muskelart gibt es im menschlichen Körper nicht?",
+   "correct": "raue Muskeln",
+   "wrong": [
+    "Herzmuskeln",
+    "Skelettmuskeln",
+    "glatte Muskeln"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welche Aufgaben haben Sehnen?",
+   "correct": "Sie verbinden Muskeln und Knochen",
+   "wrong": [
+    "Sie regeln den Blutdurchfluss des Körpers",
+    "Sie leiten Wasser durch den Körper",
+    "Sie empfangen Sinneswahrnehmungen"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie schnell werden Nervenimpulse beim Menschen höchstens weitergeleitet?",
+   "correct": "ca. 400 km/h",
+   "wrong": [
+    "ca. 200 km/h",
+    "ca. 300 km/h",
+    "ca. 900 km/h"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wer war Begründer der sogenannten „Psychoanalyse“?",
+   "correct": "Sigmund Freud",
+   "wrong": [
+    "John B. Watson",
+    "Edward Thorndike",
+    "Carl Gustav Jung"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welchen Zustand hat eine Person, welche sich „echauffiert“?",
+   "correct": "Sie ärgert sich",
+   "wrong": [
+    "Sie schmunzelt",
+    "Sie ist fröhlich",
+    "Sie plant etwas"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welchen Teil findet man nicht im menschlichen Ohr?",
+   "correct": "Meißel",
+   "wrong": [
+    "Hammer",
+    "Amboss",
+    "Rundes Fenster"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie groß war der größte Mensch aller Zeiten?",
+   "correct": "2.72 Meter",
+   "wrong": [
+    "2.32 Meter",
+    "2.49 Meter",
+    "2.91 Meter"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ergibt 2+3*3?",
+   "correct": "11",
+   "wrong": [
+    "8",
+    "15",
+    "5"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welche Zuordnung von Land und Hauptstadt ist falsch?",
+   "correct": "Venezuela - Venezuela",
+   "wrong": [
+    "Singapur - Singapur",
+    "Monaco-Monaco",
+    "San Marino - San Marino"
+   ]
+  }
+ ]
+}

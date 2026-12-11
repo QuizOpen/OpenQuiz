@@ -12,6 +12,9 @@ Von Hand erarbeitete Eingaben liegen in `data/`:
 - `opentriviaqa-de.txt`: geprüfte deutsche Übersetzungen ausgewählter OpenTriviaQA-Fragen (gleiches Format; die
   Nummer ist der Index in `en-opentriviaqa.json`), dazu `opentriviaqa-de-drop.txt` für inhaltliche Dubletten.
 - `quizfragen-decisions.txt`: Prüfentscheidungen zu den Fragen aus nicoruti/quizfragen (Index in `all.json`).
+- `unclear-decisions.txt`: Kategorie oder Streichung je Kandidat der fünf Quellen von `unclear_build.py`, dazu
+  Korrekturen (Format im Dateikopf).
+- `unclear-umlaute.txt`: Wortpaare, die in den Fragen von GerritKainz Umlaute und ß wiederherstellen.
 
 Die übrigen redaktionellen Entscheidungen stehen direkt in den Skripten (`own_build.py`, `lc_build.py`,
 `wd_build.py`, `wd_review_de.py`).
@@ -27,6 +30,7 @@ python3 -I scripts/questions/lc_extract.py $DL/lc
 # nicoruti/quizfragen: aggregated.json, wwmQuestions.json, wwm.csv nach $DL/nico
 python3 -I scripts/questions/nico_parse.py $DL/nico
 # OpenTriviaQA: Inhalt des Ordners categories/ aus github.com/uberspot/OpenTriviaQA nach $DL/otqa
+scripts/questions/fetch_unclear.sh $DL/unclear                 # fünf Quellen mit unklarer Lizenz, feste Commits
 
 # Dateien erzeugen
 python3 -I scripts/questions/own_build.py $OUT
@@ -40,6 +44,8 @@ python3 -I scripts/questions/nico_build.py $DL/nico $OUT
 python3 -I scripts/questions/otqa_build.py $DL/otqa $OUT
 python3 -I scripts/questions/otqa_dedupe.py $OUT/en-opentriviaqa.json data/questions/en-seed.json \
   $OUT/en-extra.json $OUT/en-learnclash.json $OUT/en-wikidata.json $OUT/en-opentdb.json
+# vergleicht mit den deutschen Dateien in data/questions, die also schon vorhanden sein müssen
+python3 -I scripts/questions/unclear_build.py build $DL/unclear data/questions $OUT
 
 # Dubletten gegenüber den Startdateien und zwischen den Dateien entfernen, nach data/questions schreiben
 python3 -I scripts/questions/assemble.py $OUT data/questions
@@ -50,6 +56,9 @@ Nachbarlisten geprüft, Dubletten gegenüber allen anderen Dateien entfernt und 
 
 `near_dupes.py <datei> <andere dateien…>` listet inhaltliche Dubletten (gleiche richtige Antwort, ähnlicher
 Fragetext) in deutschen Dateien; so sind `opentdb-de-drop.txt` und `opentriviaqa-de-drop.txt` entstanden.
+
+`unclear_build.py list <quellordner> <data/questions>` zeigt die Kandidaten mit ihren IDs und markiert mit `≈`
+Verdachtsfälle auf Dubletten. Die IDs sind Positionen in den fest gepinnten Quelldateien.
 
 Mit den Quelldaten vom 07.12.2026 erzeugt dieser Ablauf die Dateien in `data/questions/` bytegleich. Ändern sich
 die Quellen, verschieben sich die Indizes in `wd_review_de.py` und `quizfragen-decisions.txt`; das Skript

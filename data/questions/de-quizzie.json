@@ -1,0 +1,6087 @@
+{
+ "language": "de",
+ "source": "quizzie (https://github.com/bym0/quizzie)",
+ "license": "MIT laut README, Herkunft der Fragen unklar",
+ "questions": [
+  {
+   "category": "geschichte",
+   "text": "Wer war der erste Mensch auf dem Mond?",
+   "correct": "Neil Armstrong",
+   "wrong": [
+    "Buzz Aldrin",
+    "Juri Gagarin",
+    "Michael Collins"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches ist das härteste natürlich vorkommende Mineral?",
+   "correct": "Diamant",
+   "wrong": [
+    "Gold",
+    "Quarz",
+    "Graphit"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "In welchem Land war Nelson Mandela Präsident?",
+   "correct": "Südafrika",
+   "wrong": [
+    "Nigeria",
+    "Kenia",
+    "Ägypten"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie viele Ringe hat die olympische Flagge?",
+   "correct": "5",
+   "wrong": [
+    "4",
+    "6",
+    "7"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Auf welchem Kontinent fließt der Amazonas?",
+   "correct": "Südamerika",
+   "wrong": [
+    "Afrika",
+    "Asien",
+    "Nordamerika"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welcher Stadt steht die Freiheitsstatue?",
+   "correct": "New York City",
+   "wrong": [
+    "Washington D.C.",
+    "Los Angeles",
+    "Boston"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches ist der kleinste Kontinent der Erde?",
+   "correct": "Australien",
+   "wrong": [
+    "Europa",
+    "Antarktika",
+    "Südamerika"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wer ist der Stifter des Nobelpreises?",
+   "correct": "Alfred Nobel",
+   "wrong": [
+    "Marie Curie",
+    "Albert Einstein",
+    "Thomas Edison"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Bei welcher Temperatur siedet Wasser (auf Meereshöhe)?",
+   "correct": "100 °C",
+   "wrong": [
+    "90 °C",
+    "110 °C",
+    "212 °C"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was ist der Hauptbestandteil von Schokolade?",
+   "correct": "Kakao",
+   "wrong": [
+    "Vanille",
+    "Milch",
+    "Zucker"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welcher Planet ist für seine ausgeprägten Ringe bekannt?",
+   "correct": "Saturn",
+   "wrong": [
+    "Mars",
+    "Jupiter",
+    "Neptun"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Wie war der Vorname von Mozart?",
+   "correct": "Wolfgang Amadeus",
+   "wrong": [
+    "Johann",
+    "Ludwig",
+    "Franz"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welche Währung nutzt Großbritannien?",
+   "correct": "Pfund Sterling",
+   "wrong": [
+    "Euro",
+    "Dollar",
+    "Franken"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wer erhielt als erster Mensch zwei Nobelpreise in verschiedenen Kategorien?",
+   "correct": "Marie Curie",
+   "wrong": [
+    "Albert Einstein",
+    "Max Planck",
+    "Niels Bohr"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wie lang ist die Chinesische Mauer ungefähr (inkl. aller Verzweigungen)?",
+   "correct": "ca. 21.000 km",
+   "wrong": [
+    "ca. 5.000 km",
+    "ca. 8.000 km",
+    "ca. 1.000 km"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie viele Farben hat ein klassischer Regenbogen?",
+   "correct": "7",
+   "wrong": [
+    "5",
+    "6",
+    "8"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welche Codenummer hat der Geheimagent James Bond?",
+   "correct": "007",
+   "wrong": [
+    "001",
+    "009",
+    "0815"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem Land liegt Rom?",
+   "correct": "Italien",
+   "wrong": [
+    "Griechenland",
+    "Spanien",
+    "Frankreich"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wer gilt als Begründer des Buddhismus?",
+   "correct": "Siddhartha Gautama",
+   "wrong": [
+    "Dalai Lama",
+    "Ganesha",
+    "Konfuzius"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welche Erfindung wird den Chinesen zugeschrieben?",
+   "correct": "Papier",
+   "wrong": [
+    "Dampfmaschine",
+    "Telefon",
+    "Auto"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches ist das derzeit höchste Gebäude der Welt?",
+   "correct": "Burj Khalifa",
+   "wrong": [
+    "Empire State Building",
+    "Eiffelturm",
+    "Shanghai Tower"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie nennt man die Explosion eines massereichen Sterns am Ende seines Lebens?",
+   "correct": "Supernova",
+   "wrong": [
+    "Nova",
+    "Nebula",
+    "Pulsar"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie viele Monde hat die Erde?",
+   "correct": "1",
+   "wrong": [
+    "2",
+    "4",
+    "Keine"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Weltraumteleskop wurde 1990 in den Orbit gebracht?",
+   "correct": "Hubble",
+   "wrong": [
+    "James Webb",
+    "Spitzer",
+    "Kepler"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie nennt man eine Ansammlung von Sternen, die eine Figur bilden?",
+   "correct": "Sternbild",
+   "wrong": [
+    "Galaxie",
+    "Nebel",
+    "Cluster"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welcher Planet dreht sich entgegengesetzt zu den meisten anderen (retrograd)?",
+   "correct": "Venus",
+   "wrong": [
+    "Mars",
+    "Jupiter",
+    "Saturn"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist die „Andromeda-Galaxie“?",
+   "correct": "Unsere Nachbargalaxie",
+   "wrong": [
+    "Ein Sternbild",
+    "Ein Komet",
+    "Ein Asteroidengürtel"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist ein Komet?",
+   "correct": "Ein Schweifstern aus Eis und Staub",
+   "wrong": [
+    "Ein Gesteinsbrocken",
+    "Ein verglühender Stern",
+    "Ein Planet"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welcher Mond gehört zum Jupiter?",
+   "correct": "Europa",
+   "wrong": [
+    "Titan",
+    "Triton",
+    "Phobos"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was passiert bei einer Sonnenfinsternis?",
+   "correct": "Der Mond steht zwischen Sonne und Erde",
+   "wrong": [
+    "Die Erde steht zwischen Sonne und Mond",
+    "Die Sonne erlischt kurzzeitig",
+    "Ein anderer Planet verdeckt die Sonne"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist der „Große Rote Fleck“ auf dem Jupiter?",
+   "correct": "Ein riesiger Sturm",
+   "wrong": [
+    "Ein Vulkan",
+    "Ein Einschlagkrater",
+    "Ein Ozean"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie nennt man kleine Gesteinsbrocken, die in der Erdatmosphäre verglühen?",
+   "correct": "Meteore (Sternschnuppen)",
+   "wrong": [
+    "Meteoriten",
+    "Asteroiden",
+    "Kometen"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welche Farbe hat ein sehr heißer Stern?",
+   "correct": "Blau/Weiß",
+   "wrong": [
+    "Rot",
+    "Gelb",
+    "Grün"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist die „Astronomische Einheit“ (AE)?",
+   "correct": "Der mittlere Abstand Erde-Sonne",
+   "wrong": [
+    "Der Abstand Erde-Mond",
+    "Der Durchmesser der Sonne",
+    "Die Größe der Milchstraße"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie nennt man die theoretische Grenze um ein Schwarzes Loch, ab der kein Licht mehr entkommen kann?",
+   "correct": "Ereignishorizont",
+   "wrong": [
+    "Singularität",
+    "Akkretionsscheibe",
+    "Dunkle Materie"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Sternbild wird oft als „Himmelsjäger“ bezeichnet?",
+   "correct": "Orion",
+   "wrong": [
+    "Großer Bär",
+    "Kassiopeia",
+    "Skorpion"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist ein Pulsar?",
+   "correct": "Ein schnell rotierender Neutronenstern",
+   "wrong": [
+    "Ein variabler Stern",
+    "Ein Schwarzes Loch",
+    "Ein Quasar"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welcher Planet wird auch „Abendstern“ oder „Morgenstern“ genannt?",
+   "correct": "Venus",
+   "wrong": [
+    "Mars",
+    "Jupiter",
+    "Saturn"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie nennt man die Geburtsstätte neuer Sterne?",
+   "correct": "Nebel (Molekülwolke)",
+   "wrong": [
+    "Schwarzes Loch",
+    "Weißer Zwerg",
+    "Quasar"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welche Kraft hält das Universum in seinen Strukturen zusammen?",
+   "correct": "Gravitation",
+   "wrong": [
+    "Elektromagnetismus",
+    "Starke Kernkraft",
+    "Zentrifugalkraft"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist die „Dunkle Materie“?",
+   "correct": "Unsichtbare Materie, die Gravitation ausübt",
+   "wrong": [
+    "Schwarze Löcher",
+    "Antimaterie",
+    "Weltraumschrott"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie nennt man den Punkt im Orbit, an dem ein Planet der Sonne am nächsten ist?",
+   "correct": "Perihel",
+   "wrong": [
+    "Aphel",
+    "Zenit",
+    "Nadir"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches ist der zweitgrößte Planet unseres Sonnensystems?",
+   "correct": "Saturn",
+   "wrong": [
+    "Uranus",
+    "Neptun",
+    "Erde"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was sind die „Plejaden“?",
+   "correct": "Ein offener Sternhaufen",
+   "wrong": [
+    "Eine Galaxie",
+    "Ein Komet",
+    "Ein Planetensystem"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "In welcher Phase befindet sich unsere Sonne?",
+   "correct": "Hauptreihenstern",
+   "wrong": [
+    "Roter Riese",
+    "Weißer Zwerg",
+    "Protostern"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was verursachen Sonnenwinde auf der Erde?",
+   "correct": "Polarlichter (Aurora)",
+   "wrong": [
+    "Erdbeben",
+    "Vulkanausbrüche",
+    "Tsunamis"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Sternbild hilft, den Polarstern zu finden?",
+   "correct": "Großer Bär (Großer Wagen)",
+   "wrong": [
+    "Orion",
+    "Kassiopeia",
+    "Schwan"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist ein Exoplanet?",
+   "correct": "Ein Planet außerhalb unseres Sonnensystems",
+   "wrong": [
+    "Ein ehemaliger Planet",
+    "Ein Planet ohne Mond",
+    "Ein Gasriese"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie nennt man die Lehre vom Ursprung und der Entwicklung des Universums?",
+   "correct": "Kosmologie",
+   "wrong": [
+    "Astrologie",
+    "Geologie",
+    "Meteorologie"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist die Hauptfunktion der roten Blutkörperchen?",
+   "correct": "Sauerstofftransport",
+   "wrong": [
+    "Bekämpfung von Krankheiten",
+    "Blutgerinnung",
+    "Nährstofftransport"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Wie nennt man den Prozess, bei dem Pflanzen Licht in Energie umwandeln?",
+   "correct": "Photosynthese",
+   "wrong": [
+    "Atmung",
+    "Osmose",
+    "Diffusion"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist DNA?",
+   "correct": "Eine Erbsubstanz",
+   "wrong": [
+    "Ein Protein",
+    "Ein Vitamin",
+    "Ein Enzym"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Wie nennt man Tiere, die nur Pflanzen fressen?",
+   "correct": "Herbivoren",
+   "wrong": [
+    "Karnivoren",
+    "Omnivoren",
+    "Insektivoren"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Gas atmen Menschen ein?",
+   "correct": "Sauerstoff",
+   "wrong": [
+    "Kohlendioxid",
+    "Stickstoff",
+    "Helium"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist die kleinste Einheit des Lebens?",
+   "correct": "Zelle",
+   "wrong": [
+    "Atom",
+    "Molekül",
+    "Organ"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Was ist Chlorophyll?",
+   "correct": "Ein grüner Farbstoff",
+   "wrong": [
+    "Ein Hormon",
+    "Ein Enzym",
+    "Ein Vitamin"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Organ filtert das Blut?",
+   "correct": "Niere",
+   "wrong": [
+    "Leber",
+    "Milz",
+    "Herz"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Wie nennt man wechselwarme Tiere?",
+   "correct": "Poikilotherm",
+   "wrong": [
+    "Endotherm",
+    "Homöotherm",
+    "Isotherm"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist ein Virus?",
+   "correct": "Ein Parasit ohne eigenen Stoffwechsel",
+   "wrong": [
+    "Eine Bakterie",
+    "Ein Pilz",
+    "Ein Einzeller"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was produzieren weiße Blutkörperchen?",
+   "correct": "Antikörper",
+   "wrong": [
+    "Sauerstoff",
+    "Insulin",
+    "Hämoglobin"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie lange dauert die Schwangerschaft beim Menschen durchschnittlich?",
+   "correct": "9 Monate",
+   "wrong": [
+    "7 Monate",
+    "11 Monate",
+    "12 Monate"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist Mitose?",
+   "correct": "Zellteilung",
+   "wrong": [
+    "Zellatmung",
+    "Zellsterben",
+    "Zellwachstum"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Organ produziert Galle?",
+   "correct": "Leber",
+   "wrong": [
+    "Gallenblase",
+    "Bauchspeicheldrüse",
+    "Magen"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was sind Stammzellen?",
+   "correct": "Undifferenzierte Zellen",
+   "wrong": [
+    "Alte Zellen",
+    "Spezialisierte Zellen",
+    "Tote Zellen"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist Melanin?",
+   "correct": "Ein Pigment",
+   "wrong": [
+    "Ein Hormon",
+    "Ein Vitamin",
+    "Ein Enzym"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Welches Tier kann sein Geschlecht ändern?",
+   "correct": "Clownfisch",
+   "wrong": [
+    "Goldfisch",
+    "Hai",
+    "Delfin"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist Glukose?",
+   "correct": "Ein Zucker",
+   "wrong": [
+    "Ein Protein",
+    "Ein Fett",
+    "Ein Vitamin"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Hormon reguliert den Schlaf-Wach-Rhythmus?",
+   "correct": "Melatonin",
+   "wrong": [
+    "Adrenalin",
+    "Insulin",
+    "Testosteron"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist der größte Teil des menschlichen Gehirns?",
+   "correct": "Großhirn",
+   "wrong": [
+    "Kleinhirn",
+    "Stammhirn",
+    "Zwischenhirn"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Vitamin ist wichtig für die Blutgerinnung?",
+   "correct": "Vitamin K",
+   "wrong": [
+    "Vitamin A",
+    "Vitamin B",
+    "Vitamin C"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie viele Liter Blut hat ein erwachsener Mensch durchschnittlich?",
+   "correct": "5-6 Liter",
+   "wrong": [
+    "3-4 Liter",
+    "7-8 Liter",
+    "9-10 Liter"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist Osmose?",
+   "correct": "Diffusion durch eine Membran",
+   "wrong": [
+    "Zellteilung",
+    "Zellatmung",
+    "Photosynthese"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches ist das härteste Material im menschlichen Körper?",
+   "correct": "Zahnschmelz",
+   "wrong": [
+    "Knochen",
+    "Knorpel",
+    "Nagel"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was sind Enzyme?",
+   "correct": "Biokatalysatoren",
+   "wrong": [
+    "Hormone",
+    "Vitamine",
+    "Mineralstoffe"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist Kollagen?",
+   "correct": "Ein Protein",
+   "wrong": [
+    "Ein Kohlenhydrat",
+    "Ein Fett",
+    "Ein Vitamin"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie viele Paar Rippen hat der Mensch?",
+   "correct": "12",
+   "wrong": [
+    "10",
+    "14",
+    "16"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist die Funktion der Milz?",
+   "correct": "Blutfilterung",
+   "wrong": [
+    "Verdauung",
+    "Hormonproduktion",
+    "Sauerstoffaufnahme"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist Adrenalin?",
+   "correct": "Ein Stresshormon",
+   "wrong": [
+    "Ein Vitamin",
+    "Ein Enzym",
+    "Ein Protein"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie lange braucht Nahrung durchschnittlich durch den Verdauungstrakt?",
+   "correct": "24-72 Stunden",
+   "wrong": [
+    "6-8 Stunden",
+    "12-24 Stunden",
+    "3-5 Tage"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was sind Neuronen?",
+   "correct": "Nervenzellen",
+   "wrong": [
+    "Muskelzellen",
+    "Blutzellen",
+    "Knochenzellen"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Organ kann sich am schnellsten regenerieren?",
+   "correct": "Leber",
+   "wrong": [
+    "Herz",
+    "Niere",
+    "Gehirn"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist ein Gen?",
+   "correct": "Ein Abschnitt der DNA",
+   "wrong": [
+    "Eine Zelle",
+    "Ein Protein",
+    "Ein Chromosom"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist die Retina?",
+   "correct": "Netzhaut des Auges",
+   "wrong": [
+    "Linse des Auges",
+    "Hornhaut",
+    "Glaskörper"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Vitamin wird als Ascorbinsäure bezeichnet?",
+   "correct": "Vitamin C",
+   "wrong": [
+    "Vitamin A",
+    "Vitamin B",
+    "Vitamin D"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was sind Thrombozyten?",
+   "correct": "Blutplättchen",
+   "wrong": [
+    "Rote Blutkörperchen",
+    "Weiße Blutkörperchen",
+    "Plasmazellen"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie heißt der längste Nerv im menschlichen Körper?",
+   "correct": "Ischiasnerv",
+   "wrong": [
+    "Vagusnerv",
+    "Sehnerv",
+    "Trigeminus"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist Keratin?",
+   "correct": "Ein Strukturprotein",
+   "wrong": [
+    "Ein Kohlenhydrat",
+    "Ein Hormon",
+    "Ein Enzym"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Welches Tier hat den höchsten Blutdruck?",
+   "correct": "Giraffe",
+   "wrong": [
+    "Elefant",
+    "Blauwal",
+    "Nilpferd"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist Meiose?",
+   "correct": "Reifeteilung zur Bildung von Keimzellen",
+   "wrong": [
+    "Normale Zellteilung",
+    "Zellwachstum",
+    "Zelltod"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Organ produziert Erythrozyten?",
+   "correct": "Knochenmark",
+   "wrong": [
+    "Leber",
+    "Milz",
+    "Lymphknoten"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist Dopamin?",
+   "correct": "Ein Neurotransmitter",
+   "wrong": [
+    "Ein Hormon",
+    "Ein Enzym",
+    "Ein Vitamin"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist die Funktion der Nebenniere?",
+   "correct": "Hormonproduktion",
+   "wrong": [
+    "Blutfilterung",
+    "Verdauung",
+    "Atmung"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist Glykogen?",
+   "correct": "Ein gespeicherter Zucker",
+   "wrong": [
+    "Ein Protein",
+    "Ein Fett",
+    "Ein Vitamin"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie nennt man die Wissenschaft von den Bakterien?",
+   "correct": "Bakteriologie",
+   "wrong": [
+    "Virologie",
+    "Mykologie",
+    "Parasitologie"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist die Hornhaut des Auges?",
+   "correct": "Durchsichtige Schutzschicht",
+   "wrong": [
+    "Linse",
+    "Netzhaut",
+    "Iris"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Vitamin ist fettlöslich?",
+   "correct": "Vitamin A",
+   "wrong": [
+    "Vitamin C",
+    "Vitamin B1",
+    "Vitamin B12"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was sind Ribosomen?",
+   "correct": "Zellorganellen für Proteinsynthese",
+   "wrong": [
+    "Energiekraftwerke",
+    "Verdauungsorganellen",
+    "Speicherorganellen"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Welches ist das kleinste Säugetier?",
+   "correct": "Etruskerspitzmaus",
+   "wrong": [
+    "Maus",
+    "Fledermaus",
+    "Hamster"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist Cortisol?",
+   "correct": "Ein Stresshormon",
+   "wrong": [
+    "Ein Schlafhormon",
+    "Ein Wachstumshormon",
+    "Ein Geschlechtshormon"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie viele Atemzüge macht ein Mensch durchschnittlich pro Minute?",
+   "correct": "12-20",
+   "wrong": [
+    "8-10",
+    "25-30",
+    "35-40"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist ein Antigen?",
+   "correct": "Eine fremde Substanz, die Immunreaktion auslöst",
+   "wrong": [
+    "Ein Antikörper",
+    "Ein Hormon",
+    "Ein Enzym"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Organ speichert Vitamin B12?",
+   "correct": "Leber",
+   "wrong": [
+    "Niere",
+    "Milz",
+    "Herz"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist die Funktion der Schilddrüse?",
+   "correct": "Hormonproduktion für Stoffwechsel",
+   "wrong": [
+    "Blutfilterung",
+    "Verdauung",
+    "Immunabwehr"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist Testosteron?",
+   "correct": "Ein männliches Geschlechtshormon",
+   "wrong": [
+    "Ein Schlafhormon",
+    "Ein Stresshormon",
+    "Ein Wachstumshormon"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie viele Geschmacksrichtungen kann die Zunge unterscheiden?",
+   "correct": "5",
+   "wrong": [
+    "4",
+    "6",
+    "7"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was sind Mitochondrien?",
+   "correct": "Kraftwerke der Zelle",
+   "wrong": [
+    "Zellkern",
+    "Zellmembran",
+    "Chromosomen"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Welches Tier hat blaues Blut?",
+   "correct": "Tintenfisch",
+   "wrong": [
+    "Hai",
+    "Wal",
+    "Delfin"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist die Plazenta?",
+   "correct": "Mutterkuchen",
+   "wrong": [
+    "Ein Organ im Gehirn",
+    "Ein Verdauungsorgan",
+    "Ein Muskel"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie viele Herzschläge hat ein Mensch durchschnittlich pro Minute in Ruhe?",
+   "correct": "60-80",
+   "wrong": [
+    "40-50",
+    "90-100",
+    "110-120"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist Östrogen?",
+   "correct": "Ein weibliches Geschlechtshormon",
+   "wrong": [
+    "Ein männliches Hormon",
+    "Ein Stresshormon",
+    "Ein Wachstumshormon"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist der Hypothalamus?",
+   "correct": "Ein Gehirnteil",
+   "wrong": [
+    "Ein Muskel",
+    "Ein Knochen",
+    "Ein Organ"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie lange dauert ein vollständiger Zellzyklus beim Menschen durchschnittlich?",
+   "correct": "24 Stunden",
+   "wrong": [
+    "12 Stunden",
+    "48 Stunden",
+    "72 Stunden"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist Myoglobin?",
+   "correct": "Ein Muskelsauerstoffspeicher",
+   "wrong": [
+    "Ein Knochenprotein",
+    "Ein Blutprotein",
+    "Ein Enzym"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist Pepsin?",
+   "correct": "Ein Verdauungsenzym",
+   "wrong": [
+    "Ein Hormon",
+    "Ein Vitamin",
+    "Ein Mineral"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist die Cochlea?",
+   "correct": "Schnecke im Innenohr",
+   "wrong": [
+    "Teil des Auges",
+    "Teil der Nase",
+    "Geschmacksknospe"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie nennt man den programmierten Zelltod?",
+   "correct": "Apoptose",
+   "wrong": [
+    "Nekrose",
+    "Mitose",
+    "Meiose"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist Prolaktin?",
+   "correct": "Ein Milchbildungshormon",
+   "wrong": [
+    "Ein Wachstumshormon",
+    "Ein Stresshormon",
+    "Ein Schlafhormon"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was sind Pheromone?",
+   "correct": "Duftstoffe zur Kommunikation",
+   "wrong": [
+    "Hormone",
+    "Enzyme",
+    "Vitamine"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie viel Prozent des Körpergewichts macht das Gehirn aus?",
+   "correct": "2%",
+   "wrong": [
+    "5%",
+    "10%",
+    "15%"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist Fibrin?",
+   "correct": "Ein Gerinnungsprotein",
+   "wrong": [
+    "Ein Muskelprotein",
+    "Ein Knochenprotein",
+    "Ein Hautprotein"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Gas ist das leichteste?",
+   "correct": "Wasserstoff",
+   "wrong": [
+    "Helium",
+    "Sauerstoff",
+    "Stickstoff"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist der Hauptbestandteil von Erdgas?",
+   "correct": "Methan",
+   "wrong": [
+    "Propan",
+    "Butan",
+    "Ethan"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welche Säure ist im menschlichen Magen enthalten?",
+   "correct": "Salzsäure",
+   "wrong": [
+    "Schwefelsäure",
+    "Essigsäure",
+    "Zitronensäure"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was versteht man unter „Trockeneis“?",
+   "correct": "Festes Kohlenstoffdioxid",
+   "wrong": [
+    "Gefrorenes Wasser",
+    "Flüssiger Stickstoff",
+    "Gefrorener Alkohol"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie nennt man ein positiv geladenes Ion?",
+   "correct": "Kation",
+   "wrong": [
+    "Anion",
+    "Positron",
+    "Elektron"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches ist das häufigste Metall in der Erdkruste?",
+   "correct": "Aluminium",
+   "wrong": [
+    "Eisen",
+    "Kupfer",
+    "Gold"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist die chemische Bezeichnung für Kochsalz?",
+   "correct": "Natriumchlorid",
+   "wrong": [
+    "Kaliumchlorid",
+    "Natriumfluorid",
+    "Calciumchlorid"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Woraus besteht die Legierung Bronze hauptsächlich?",
+   "correct": "Kupfer und Zinn",
+   "wrong": [
+    "Kupfer und Zink",
+    "Eisen und Kohlenstoff",
+    "Gold und Silber"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was passiert bei der Sublimation?",
+   "correct": "Fest wird gasförmig",
+   "wrong": [
+    "Fest wird flüssig",
+    "Flüssig wird gasförmig",
+    "Gasförmig wird fest"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie viele Protonen hat ein Kohlenstoffatom?",
+   "correct": "6",
+   "wrong": [
+    "4",
+    "8",
+    "12"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welche Farbe hat Indikatorpapier (Lackmus) in Säure?",
+   "correct": "Rot",
+   "wrong": [
+    "Blau",
+    "Grün",
+    "Gelb"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist die chemische Formel von Schwefelsäure?",
+   "correct": "H2SO4",
+   "wrong": [
+    "HCl",
+    "HNO3",
+    "H2O"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Element wird in Bleistiftminen verwendet?",
+   "correct": "Graphit (Kohlenstoff)",
+   "wrong": [
+    "Blei",
+    "Zink",
+    "Eisen"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist ein Isotop?",
+   "correct": "Atome gleicher Protonenzahl, aber unterschiedlicher Neutronenzahl",
+   "wrong": [
+    "Ein geladenes Atom",
+    "Ein Molekül mit drei Atomen",
+    "Ein künstliches Element"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Gas entsteht bei der Photosynthese?",
+   "correct": "Sauerstoff",
+   "wrong": [
+    "Kohlenstoffdioxid",
+    "Stickstoff",
+    "Wasserstoff"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist die Hauptkomponente von Glas?",
+   "correct": "Siliziumdioxid (Sand)",
+   "wrong": [
+    "Kalk",
+    "Aluminiumoxid",
+    "Kohlenstoff"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie nennt man die waagerechten Zeilen im Periodensystem?",
+   "correct": "Perioden",
+   "wrong": [
+    "Gruppen",
+    "Blöcke",
+    "Familien"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welche Bindungsart liegt in einem Wassermolekül vor?",
+   "correct": "Atombindung (Kovalent)",
+   "wrong": [
+    "Ionenbindung",
+    "Metallbindung",
+    "Van-der-Waals-Bindung"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie nennt man einen Stoff, der eine chemische Reaktion beschleunigt?",
+   "correct": "Katalysator",
+   "wrong": [
+    "Inhibitor",
+    "Reaktor",
+    "Indikator"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Element ist ein Halogen?",
+   "correct": "Chlor",
+   "wrong": [
+    "Natrium",
+    "Argon",
+    "Calcium"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie nennt man die Umwandlung von Gas zu Flüssigkeit?",
+   "correct": "Kondensieren",
+   "wrong": [
+    "Verdampfen",
+    "Schmelzen",
+    "Erstarren"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Metall ist der beste elektrische Leiter?",
+   "correct": "Silber",
+   "wrong": [
+    "Gold",
+    "Kupfer",
+    "Aluminium"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist die chemische Bezeichnung für Rost?",
+   "correct": "Eisenoxid",
+   "wrong": [
+    "Eisensulfid",
+    "Eisenchlorid",
+    "Eisenhydroxid"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welcher Stoff ist als „Lachgas“ bekannt?",
+   "correct": "Distickstoffmonoxid",
+   "wrong": [
+    "Stickstoffmonoxid",
+    "Stickstoffdioxid",
+    "Ammoniak"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welche Säure findet man oft in Autobatterien?",
+   "correct": "Schwefelsäure",
+   "wrong": [
+    "Salzsäure",
+    "Phosphorsäure",
+    "Kohlensäure"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist die Ordnungszahl von Sauerstoff?",
+   "correct": "8",
+   "wrong": [
+    "6",
+    "7",
+    "9"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Element färbt eine Flamme intensiv gelb?",
+   "correct": "Natrium",
+   "wrong": [
+    "Kalium",
+    "Kupfer",
+    "Lithium"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist die chemische Formel für Zucker (Glucose)?",
+   "correct": "C6H12O6",
+   "wrong": [
+    "C12H22O11",
+    "CH4",
+    "C2H5OH"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie nennt man Elemente der 1. Hauptgruppe (außer Wasserstoff)?",
+   "correct": "Alkalimetalle",
+   "wrong": [
+    "Erdalkalimetalle",
+    "Halogene",
+    "Edelgase"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was entsteht bei der Verbrennung von Wasserstoff?",
+   "correct": "Wasser",
+   "wrong": [
+    "Kohlenstoffdioxid",
+    "Asche",
+    "Methan"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welche Säure ist in Ameisengift enthalten?",
+   "correct": "Ameisensäure",
+   "wrong": [
+    "Essigsäure",
+    "Buttersäure",
+    "Milchsäure"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist die Einheit der Stoffmenge?",
+   "correct": "Mol",
+   "wrong": [
+    "Gramm",
+    "Liter",
+    "Kelvin"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist Schweres Wasser?",
+   "correct": "Wasser mit Deuterium statt normalem Wasserstoff",
+   "wrong": [
+    "Wasser mit viel Kalk",
+    "Eis",
+    "Verschmutztes Wasser"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist die Formel für Wasserstoffperoxid?",
+   "correct": "H2O2",
+   "wrong": [
+    "H2O",
+    "HO2",
+    "H3O"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welche Farben hat die deutsche Nationalflagge?",
+   "correct": "Schwarz-Rot-Gold",
+   "wrong": [
+    "Schwarz-Rot-Gelb",
+    "Schwarz-Gold-Rot",
+    "Gold-Rot-Schwarz"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wer ist das Staatsoberhaupt von Deutschland?",
+   "correct": "Der Bundespräsident",
+   "wrong": [
+    "Der Bundeskanzler",
+    "Der Bundestagspräsident",
+    "Der Außenminister"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie heißt die deutsche Verfassung?",
+   "correct": "Grundgesetz",
+   "wrong": [
+    "Bundesrecht",
+    "Verfassungsurkunde",
+    "Deutschlandvertrag"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "An welchem Datum feiert man den Tag der Deutschen Einheit?",
+   "correct": "3. Oktober",
+   "wrong": [
+    "17. Juni",
+    "9. November",
+    "1. Mai"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches ist das flächenmäßig größte Bundesland?",
+   "correct": "Bayern",
+   "wrong": [
+    "Niedersachsen",
+    "Nordrhein-Westfalen",
+    "Baden-Württemberg"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welches Wappentier ist auf dem deutschen Bundeswappen zu sehen?",
+   "correct": "Adler",
+   "wrong": [
+    "Löwe",
+    "Bär",
+    "Wolf"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches Gebirge liegt im Süden Deutschlands?",
+   "correct": "Alpen",
+   "wrong": [
+    "Harz",
+    "Erzgebirge",
+    "Taunus"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wie nennt man die Zeit des Nationalsozialismus (1933–1945)?",
+   "correct": "Drittes Reich",
+   "wrong": [
+    "Zweites Reich",
+    "Weimarer Republik",
+    "Kaiserreich"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Was war die Hauptstadt der DDR?",
+   "correct": "Ost-Berlin",
+   "wrong": [
+    "Bonn",
+    "Leipzig",
+    "Dresden"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welcher deutsche Komponist verlor im Laufe seines Lebens sein Gehör?",
+   "correct": "Ludwig van Beethoven",
+   "wrong": [
+    "Johann Sebastian Bach",
+    "Wolfgang Amadeus Mozart",
+    "Richard Wagner"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welches Auto wird in Wolfsburg hergestellt?",
+   "correct": "Volkswagen (VW)",
+   "wrong": [
+    "BMW",
+    "Mercedes-Benz",
+    "Audi"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Was ist die „Berlinale“?",
+   "correct": "Ein Filmfestival",
+   "wrong": [
+    "Ein Musikfestival",
+    "Eine Buchmesse",
+    "Ein Sportevent"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welcher Reformator übersetzte die Bibel ins Deutsche?",
+   "correct": "Martin Luther",
+   "wrong": [
+    "Johannes Calvin",
+    "Ulrich Zwingli",
+    "Papst Benedikt"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welche Stadt ist bekannt für ihr Oktoberfest?",
+   "correct": "München",
+   "wrong": [
+    "Köln",
+    "Berlin",
+    "Hamburg"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welches ist das höchste deutsche Gericht?",
+   "correct": "Bundesverfassungsgericht",
+   "wrong": [
+    "Bundesgerichtshof",
+    "Oberlandesgericht",
+    "Amtsgericht"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welche Stadt wird „Mainhattan“ genannt?",
+   "correct": "Frankfurt am Main",
+   "wrong": [
+    "Würzburg",
+    "Mannheim",
+    "Mainz"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Was geschah am 9. November 1989?",
+   "correct": "Mauerfall",
+   "wrong": [
+    "Gründung der BRD",
+    "Ende des 2. Weltkriegs",
+    "Einführung des Euro"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches Bundesland hat die meisten Einwohner?",
+   "correct": "Nordrhein-Westfalen",
+   "wrong": [
+    "Bayern",
+    "Baden-Württemberg",
+    "Berlin"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Was ist der Bundesrat?",
+   "correct": "Die Vertretung der Bundesländer",
+   "wrong": [
+    "Die Regierung",
+    "Das Parlament",
+    "Das Gericht"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wer war Johannes Gutenberg?",
+   "correct": "Erfinder des Buchdrucks",
+   "wrong": [
+    "Erfinder des Autos",
+    "Ein berühmter Maler",
+    "Ein König"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Was ist die „Stasi“?",
+   "correct": "Der Staatssicherheitsdienst der DDR",
+   "wrong": [
+    "Eine deutsche Suppe",
+    "Eine Partei",
+    "Ein Gebirge"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welche Stadt ist ein Stadtstaat?",
+   "correct": "Hamburg",
+   "wrong": [
+    "München",
+    "Köln",
+    "Frankfurt"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wer war Albert Einstein?",
+   "correct": "Ein Physiker",
+   "wrong": [
+    "Ein Musiker",
+    "Ein Politiker",
+    "Ein Maler"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Aus welchem Material bestand die Berliner Mauer hauptsächlich?",
+   "correct": "Stahlbeton",
+   "wrong": [
+    "Ziegelstein",
+    "Holz",
+    "Stacheldraht"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie heißt der deutsche Aktienindex?",
+   "correct": "DAX",
+   "wrong": [
+    "Dow Jones",
+    "Nikkei",
+    "EuroStoxx"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welches Schloss ließ König Ludwig II. erbauen?",
+   "correct": "Schloss Neuschwanstein",
+   "wrong": [
+    "Schloss Sanssouci",
+    "Schloss Heidelberg",
+    "Schloss Schönbrunn"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Was bedeutet die Abkürzung „ZDF“?",
+   "correct": "Zweites Deutsches Fernsehen",
+   "wrong": [
+    "Zentrales Deutsches Fernsehen",
+    "Zeit Der Freunde",
+    "Zusammen Durch Fernsehen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher Fluss fließt durch Dresden und Hamburg?",
+   "correct": "Elbe",
+   "wrong": [
+    "Rhein",
+    "Donau",
+    "Oder"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wer ist auf dem 10-Euro-Schein abgebildet?",
+   "correct": "Niemand (fiktive Architektur)",
+   "wrong": [
+    "Goethe",
+    "Merkel",
+    "Bismarck"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie nennt man die 5. Jahreszeit im Rheinland?",
+   "correct": "Karneval / Fasching",
+   "wrong": [
+    "Ostern",
+    "Sommerfest",
+    "Weihnachten"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welche deutsche Stadt ist berühmt für ihren Hafen und die Speicherstadt?",
+   "correct": "Hamburg",
+   "wrong": [
+    "Bremen",
+    "Kiel",
+    "Rostock"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Was ist „Loreley“?",
+   "correct": "Ein Felsen am Rhein",
+   "wrong": [
+    "Ein Gericht",
+    "Eine Sängerin",
+    "Eine Burg"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welches Zitat stammt von Darth Vader aus „Das Imperium schlägt zurück“?",
+   "correct": "Nein, ich bin dein Vater.",
+   "wrong": [
+    "Luke, ich bin dein Vater.",
+    "Komm auf die dunkle Seite.",
+    "Die Macht ist stark in dir."
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welche Farbe hat die Pille, durch die Neo in „Matrix“ die Wahrheit erfährt?",
+   "correct": "Rot",
+   "wrong": [
+    "Blau",
+    "Grün",
+    "Gelb"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wie lautet der Name von Harry Potters Eule?",
+   "correct": "Hedwig",
+   "wrong": [
+    "Errol",
+    "Hermes",
+    "Pigwidgeon"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Was ist das Motto des Hauses Stark in „Game of Thrones“?",
+   "correct": "Der Winter naht",
+   "wrong": [
+    "Feuer und Blut",
+    "Hört mich brüllen",
+    "Kräftig wachsen"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wie heißt der Hobbit, der den Einen Ring zum Schicksalsberg trägt?",
+   "correct": "Frodo Beutlin",
+   "wrong": [
+    "Samweis Gamdschie",
+    "Peregrin Tuk",
+    "Bilbo Beutlin"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "In welcher Serie stellt Walter White Crystal Meth her?",
+   "correct": "Breaking Bad",
+   "wrong": [
+    "Better Call Saul",
+    "The Wire",
+    "Ozark"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher Schauspieler ist für die Rolle des „Iron Man“ bekannt?",
+   "correct": "Robert Downey Jr.",
+   "wrong": [
+    "Chris Evans",
+    "Chris Hemsworth",
+    "Mark Ruffalo"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wie heißt die Katze von Gargamel bei den Schlümpfen?",
+   "correct": "Azrael",
+   "wrong": [
+    "Tom",
+    "Sylvester",
+    "Lucifer"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welche Serie spielt im fiktiven Kontinent Westeros?",
+   "correct": "Game of Thrones",
+   "wrong": [
+    "The Witcher",
+    "Herr der Ringe",
+    "Vikings"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wie heißt der außerirdische Besucher in Spielbergs Film von 1982?",
+   "correct": "E.T.",
+   "wrong": [
+    "ALF",
+    "Yoda",
+    "Wall-E"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welche Schauspielerin spielte „Pretty Woman“?",
+   "correct": "Julia Roberts",
+   "wrong": [
+    "Meg Ryan",
+    "Sandra Bullock",
+    "Angelina Jolie"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "In welchem Jahr spielt der erste „Zurück in die Zukunft“-Film hauptsächlich (Vergangenheit)?",
+   "correct": "1955",
+   "wrong": [
+    "1965",
+    "1985",
+    "1945"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wie heißt der Löwe in „Der König der Löwen“, der von seinem Bruder getötet wird?",
+   "correct": "Mufasa",
+   "wrong": [
+    "Scar",
+    "Simba",
+    "Nala"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welches Getränk bestellt James Bond klassischerweise?",
+   "correct": "Wodka Martini",
+   "wrong": [
+    "Whisky Sour",
+    "Gin Tonic",
+    "Mojito"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer ist der Vater von Luke Skywalker?",
+   "correct": "Anakin Skywalker",
+   "wrong": [
+    "Obi-Wan Kenobi",
+    "Imperator Palpatine",
+    "Han Solo"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wie heißt das Schiff von Jack Sparrow?",
+   "correct": "Black Pearl",
+   "wrong": [
+    "Flying Dutchman",
+    "Jolly Roger",
+    "Interceptor"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welche Schauspielerin war „Katniss Everdeen“?",
+   "correct": "Jennifer Lawrence",
+   "wrong": [
+    "Emma Watson",
+    "Scarlett Johansson",
+    "Kristen Stewart"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wie heißt die Hauptfigur in „How I Met Your Mother“, die die Geschichte erzählt?",
+   "correct": "Ted Mosby",
+   "wrong": [
+    "Barney Stinson",
+    "Marshall Eriksen",
+    "Robin Scherbatsky"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher Film wird oft zu Weihnachten gezeigt und handelt vom kleinen Kevin?",
+   "correct": "Kevin - Allein zu Haus",
+   "wrong": [
+    "Stirb Langsam",
+    "Tatsächlich... Liebe",
+    "Der Grinch"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wie heißt die fiktive Sprache der blauen Ureinwohner in „Avatar“?",
+   "correct": "Na'vi",
+   "wrong": [
+    "Klingonisch",
+    "Elbisch",
+    "Dothraki"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welche Serie spielt in den 80er Jahren und handelt von einer Gruppe Kinder und einem Mädchen mit telekinetischen Kräften?",
+   "correct": "Stranger Things",
+   "wrong": [
+    "Dark",
+    "Black Mirror",
+    "Riverdale"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wie heißt der Cowboy in „Toy Story“?",
+   "correct": "Woody",
+   "wrong": [
+    "Buzz Lightyear",
+    "Jessie",
+    "Andy"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer moderierte viele Jahre lang „Wetten, dass..?“?",
+   "correct": "Thomas Gottschalk",
+   "wrong": [
+    "Günther Jauch",
+    "Stefan Raab",
+    "Joko Winterscheidt"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wie lautet die erste Regel des „Fight Club“?",
+   "correct": "Ihr verliert kein Wort über den Fight Club",
+   "wrong": [
+    "Keine Hemden, keine Schuhe",
+    "Kämpfe bis zum Ende",
+    "Nur zwei Kämpfer"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher Schauspieler spielte „Forrest Gump“?",
+   "correct": "Tom Hanks",
+   "wrong": [
+    "Robin Williams",
+    "Dustin Hoffman",
+    "Harrison Ford"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wie heißt der Riesengorilla, der das Empire State Building erklimmt?",
+   "correct": "King Kong",
+   "wrong": [
+    "Godzilla",
+    "Mighty Joe",
+    "Donkey Kong"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher Film gewann den ersten Oscar für den besten Animationsfilm überhaupt (2002)?",
+   "correct": "Shrek",
+   "wrong": [
+    "Toy Story",
+    "Monster AG",
+    "Ice Age"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Aus welchem Land stammt die Erfolgsserie „Squid Game“?",
+   "correct": "Südkorea",
+   "wrong": [
+    "Japan",
+    "China",
+    "Thailand"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welche Farbe haben die Lichtschwerter der Sith in „Star Wars“ meistens?",
+   "correct": "Rot",
+   "wrong": [
+    "Blau",
+    "Grün",
+    "Lila"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wie heißt der Archäologe mit Peitsche und Hut?",
+   "correct": "Indiana Jones",
+   "wrong": [
+    "Lara Croft",
+    "Rick O'Connell",
+    "Nathan Drake"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welches Lied singt Elsa in „Die Eiskönigin“ (Deutsch)?",
+   "correct": "Lass jetzt los",
+   "wrong": [
+    "Probier's mal mit Gemütlichkeit",
+    "Farbenspiel des Winds",
+    "In meiner Welt"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie heißt der Lichkönig aus „World of Warcraft“, der einst Prinz von Lordaeron war?",
+   "correct": "Arthas Menethil",
+   "wrong": [
+    "Thrall",
+    "Illidan Sturmgrimm",
+    "Uther Lichtbringer"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welche drei Rassen kämpfen in „StarCraft“ gegeneinander?",
+   "correct": "Terraner, Zerg, Protoss",
+   "wrong": [
+    "Menschen, Orks, Elfen",
+    "Allianz, Horde, Geißel",
+    "Jedi, Sith, Droiden"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welcher Satz ist das Markenzeichen von Deckard Cain aus „Diablo“?",
+   "correct": "Bleibt ein Weilchen und hört zu",
+   "wrong": [
+    "Für die Horde!",
+    "Krieg, Krieg bleibt immer gleich",
+    "Möge die Macht mit dir sein"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie heißt der Protagonist in der „The Legend of Zelda“-Reihe?",
+   "correct": "Link",
+   "wrong": [
+    "Zelda",
+    "Ganon",
+    "Epona"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welches Spiel gilt als das meistverkaufte Videospiel aller Zeiten (Stand 2023)?",
+   "correct": "Minecraft",
+   "wrong": [
+    "Grand Theft Auto V",
+    "Tetris",
+    "Wii Sports"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "In welchem Jahr erschien das erste „World of Warcraft“ (Vanilla) in den USA?",
+   "correct": "2004",
+   "wrong": [
+    "2002",
+    "2007",
+    "2010"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welche Farbe hat der Geist „Blinky“ in Pac-Man?",
+   "correct": "Rot",
+   "wrong": [
+    "Pink",
+    "Blau",
+    "Orange"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie heißt die KI-Begleiterin des Master Chief in „Halo“?",
+   "correct": "Cortana",
+   "wrong": [
+    "Siri",
+    "Alexa",
+    "GLaDOS"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welches Studio entwickelte „The Witcher 3: Wild Hunt“?",
+   "correct": "CD Projekt Red",
+   "wrong": [
+    "Bethesda",
+    "Ubisoft",
+    "BioWare"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist das Maximal-Level im ursprünglichen „World of Warcraft“ (Classic)?",
+   "correct": "60",
+   "wrong": [
+    "50",
+    "70",
+    "80"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie heißt die Stadt in „Grand Theft Auto V“?",
+   "correct": "Los Santos",
+   "wrong": [
+    "Liberty City",
+    "Vice City",
+    "San Fierro"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie heißt die Protagonistin in „Tomb Raider“?",
+   "correct": "Lara Croft",
+   "wrong": [
+    "Samus Aran",
+    "Jill Valentine",
+    "Ellie"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "In welchem Spiel fallen Blöcke von oben herab, die man sortieren muss?",
+   "correct": "Tetris",
+   "wrong": [
+    "Pong",
+    "Snake",
+    "Breakout"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie heißt die Königin der Klingen in „StarCraft“?",
+   "correct": "Sarah Kerrigan",
+   "wrong": [
+    "Jaina Prachtmeer",
+    "Nova Terra",
+    "Sylvanas Windläufer"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welches Item nutzt Mario, um zu wachsen?",
+   "correct": "Pilz",
+   "wrong": [
+    "Stern",
+    "Blume",
+    "Feder"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie heißt die fiktive Sprache der Sims?",
+   "correct": "Simlish",
+   "wrong": [
+    "Babbel",
+    "Esperanto",
+    "Klingonisch"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welches Unternehmen stellt die PlayStation her?",
+   "correct": "Sony",
+   "wrong": [
+    "Nintendo",
+    "Microsoft",
+    "Sega"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie heißt der Held im zweiten Teil der „Assassin’s Creed“-Reihe, der in Italien spielt?",
+   "correct": "Ezio Auditore",
+   "wrong": [
+    "Altaïr",
+    "Connor",
+    "Edward Kenway"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welches Spiel popularisierte das Battle-Royale-Genre massiv im Jahr 2017?",
+   "correct": "PUBG (PlayerUnknown's Battlegrounds)",
+   "wrong": [
+    "Fortnite",
+    "Apex Legends",
+    "Call of Duty: Warzone"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Zu welcher Spielereihe gehört der Slogan „Schnapp sie dir alle!“?",
+   "correct": "Pokémon",
+   "wrong": [
+    "Digimon",
+    "Yu-Gi-Oh!",
+    "Monster Hunter"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welches Tier ist „Sonic“?",
+   "correct": "Igel",
+   "wrong": [
+    "Katze",
+    "Fuchs",
+    "Ameisenigel"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie heißt das Schwert von Arthas in „Warcraft“?",
+   "correct": "Frostgram (Frostmourne)",
+   "wrong": [
+    "Schattengram",
+    "Aschenbringer",
+    "Gorehowl"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welches MOBA wurde aus einer „Warcraft 3“-Mod entwickelt?",
+   "correct": "Dota 2",
+   "wrong": [
+    "League of Legends",
+    "Heroes of the Storm",
+    "Smite"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wer ist der Endboss in „Diablo 2“ (Hauptspiel ohne Erweiterung)?",
+   "correct": "Diablo",
+   "wrong": [
+    "Baal",
+    "Mephisto",
+    "Andariel"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "In welchem Spiel sagt man „The cake is a lie“?",
+   "correct": "Portal",
+   "wrong": [
+    "Half-Life",
+    "Team Fortress 2",
+    "Left 4 Dead"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welche Klasse gibt es in „Diablo 3“ NICHT?",
+   "correct": "Todesritter",
+   "wrong": [
+    "Mönch",
+    "Hexendoktor",
+    "Dämonenjäger"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie heißt der Planet, auf dem „StarCraft“ beginnt (Terraner-Kampagne)?",
+   "correct": "Mar Sara",
+   "wrong": [
+    "Aiur",
+    "Char",
+    "Korhal"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welcher Charakter sucht ständig nach seiner Prinzessin in einem anderen Schloss?",
+   "correct": "Mario",
+   "wrong": [
+    "Link",
+    "Donkey Kong",
+    "Kirby"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie heißt die virtuelle Währung in „Fortnite“?",
+   "correct": "V-Bucks",
+   "wrong": [
+    "Gold",
+    "Coins",
+    "Gems"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie heißt der Protagonist der „God of War“-Reihe?",
+   "correct": "Kratos",
+   "wrong": [
+    "Zeus",
+    "Ares",
+    "Atreus"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welches Spielstudio hat „Overwatch“ entwickelt?",
+   "correct": "Blizzard Entertainment",
+   "wrong": [
+    "Valve",
+    "Riot Games",
+    "Epic Games"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist ein „Zerg Rush“?",
+   "correct": "Eine Taktik in StarCraft",
+   "wrong": [
+    "Ein Softdrink",
+    "Ein WoW-Raid",
+    "Ein Tanz"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie heißt die Welt, in der „Skyrim“ spielt?",
+   "correct": "Tamriel",
+   "wrong": [
+    "Mittelerde",
+    "Azeroth",
+    "Westeros"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welches Spiel hat Charaktere wie Tracer, Reaper und Winston?",
+   "correct": "Overwatch",
+   "wrong": [
+    "Valorant",
+    "Apex Legends",
+    "Team Fortress 2"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was bedeutet „AFK“ im Gaming-Chat?",
+   "correct": "Away from keyboard",
+   "wrong": [
+    "A free kill",
+    "All for king",
+    "Attack formation K"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wer ist der Erzfeind von Batman in der „Arkham“-Reihe?",
+   "correct": "Der Joker",
+   "wrong": [
+    "Der Pinguin",
+    "Two-Face",
+    "Bane"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "In welchem Spiel baut man eine Zivilisation von der Antike bis zur Zukunft auf?",
+   "correct": "Civilization",
+   "wrong": [
+    "Age of Empires",
+    "StarCraft",
+    "Command & Conquer"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welches Horrorspiel spielt in „Raccoon City“?",
+   "correct": "Resident Evil",
+   "wrong": [
+    "Silent Hill",
+    "Dead Space",
+    "Outlast"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welche Farbe hat ein „legendäres“ Item in „World of Warcraft“ und „Diablo“?",
+   "correct": "Orange",
+   "wrong": [
+    "Blau",
+    "Lila",
+    "Grün"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welches Spiel hat den Slogan „War. War never changes.“?",
+   "correct": "Fallout",
+   "wrong": [
+    "Call of Duty",
+    "Battlefield",
+    "Gears of War"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welches ist KEIN Volk der Horde in „World of Warcraft“?",
+   "correct": "Nachtelfen",
+   "wrong": [
+    "Orcs",
+    "Tauren",
+    "Trolle"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welches Spiel nutzt Karten wie „Dust2“ und „Inferno“?",
+   "correct": "Counter-Strike",
+   "wrong": [
+    "Valorant",
+    "Call of Duty",
+    "Rainbow Six Siege"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Auf welchem Kontinent liegt die Wüste Sahara?",
+   "correct": "Afrika",
+   "wrong": [
+    "Asien",
+    "Südamerika",
+    "Australien"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem Land liegen die Pyramiden von Gizeh?",
+   "correct": "Ägypten",
+   "wrong": [
+    "Mexiko",
+    "Peru",
+    "Sudan"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher Ozean liegt zwischen Europa und Amerika?",
+   "correct": "Atlantik",
+   "wrong": [
+    "Pazifik",
+    "Indischer Ozean",
+    "Arktischer Ozean"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher Fluss fließt durch London?",
+   "correct": "Themse",
+   "wrong": [
+    "Seine",
+    "Donau",
+    "Rhein"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches Land wird als „Land der aufgehenden Sonne“ bezeichnet?",
+   "correct": "Japan",
+   "wrong": [
+    "China",
+    "Thailand",
+    "Südkorea"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher Kontinent ist der kälteste?",
+   "correct": "Antarktika",
+   "wrong": [
+    "Europa",
+    "Nordamerika",
+    "Asien"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welcher Stadt steht das Kolosseum?",
+   "correct": "Rom",
+   "wrong": [
+    "Athen",
+    "Istanbul",
+    "Mailand"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches Land hat die Form eines Stiefels?",
+   "correct": "Italien",
+   "wrong": [
+    "Griechenland",
+    "Chile",
+    "Norwegen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher Kanal verbindet das Mittelmeer mit dem Roten Meer?",
+   "correct": "Suezkanal",
+   "wrong": [
+    "Panamakanal",
+    "Nord-Ostsee-Kanal",
+    "Ärmelkanal"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Zu welchem Kontinent gehört Ägypten größtenteils?",
+   "correct": "Afrika",
+   "wrong": [
+    "Asien",
+    "Europa",
+    "Südamerika"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches ist die meistgesprochene Muttersprache der Welt?",
+   "correct": "Mandarin (Chinesisch)",
+   "wrong": [
+    "Englisch",
+    "Spanisch",
+    "Hindi"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem Land liegt Tschernobyl?",
+   "correct": "Ukraine",
+   "wrong": [
+    "Russland",
+    "Weißrussland",
+    "Polen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches Meer liegt zwischen Großbritannien und Skandinavien?",
+   "correct": "Nordsee",
+   "wrong": [
+    "Ostsee",
+    "Irische See",
+    "Barentssee"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher Staat ist sowohl ein Kontinent als auch ein Land?",
+   "correct": "Australien",
+   "wrong": [
+    "Grönland",
+    "Antarktis",
+    "Madagaskar"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie viele Ozeane gibt es (klassisches Modell)?",
+   "correct": "5",
+   "wrong": [
+    "3",
+    "7",
+    "4"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches Land ist bekannt für seine Fjorde?",
+   "correct": "Norwegen",
+   "wrong": [
+    "Schweden",
+    "Finnland",
+    "Dänemark"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches Land hat die längste Küstenlinie?",
+   "correct": "Kanada",
+   "wrong": [
+    "Russland",
+    "Australien",
+    "Indonesien"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie heißt der größte Regenwald der Erde?",
+   "correct": "Amazonas-Regenwald",
+   "wrong": [
+    "Kongo-Regenwald",
+    "Daintree-Regenwald",
+    "Valdivianischer Regenwald"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches Land grenzt im Süden an die USA?",
+   "correct": "Mexiko",
+   "wrong": [
+    "Kanada",
+    "Kuba",
+    "Guatemala"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wann fand die Französische Revolution statt (Sturm auf die Bastille)?",
+   "correct": "1789",
+   "wrong": [
+    "1750",
+    "1815",
+    "1848"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wann landete der erste Mensch auf dem Mond?",
+   "correct": "1969",
+   "wrong": [
+    "1959",
+    "1975",
+    "1981"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Woher stammte Alexander der Große?",
+   "correct": "Makedonien",
+   "wrong": [
+    "Sparta",
+    "Athen",
+    "Rom"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welcher US-Präsident wurde 1963 in Dallas ermordet?",
+   "correct": "John F. Kennedy",
+   "wrong": [
+    "Lyndon B. Johnson",
+    "Richard Nixon",
+    "Dwight D. Eisenhower"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Was geschah am 11. September 2001?",
+   "correct": "Terroranschläge in den USA",
+   "wrong": [
+    "Beginn des Irakkriegs",
+    "Tod von Prinzessin Diana",
+    "Tsunami in Asien"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wer war die letzte Pharaonin Ägyptens?",
+   "correct": "Kleopatra",
+   "wrong": [
+    "Nofretete",
+    "Hatschepsut",
+    "Isis"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Aus welcher Region stammten die Wikinger?",
+   "correct": "Skandinavien",
+   "wrong": [
+    "Mittelmeerraum",
+    "Britische Inseln",
+    "Osteuropa"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welche Krankheit tötete im Mittelalter ca. ein Drittel der europäischen Bevölkerung?",
+   "correct": "Pest (Schwarzer Tod)",
+   "wrong": [
+    "Cholera",
+    "Spanische Grippe",
+    "Pocken"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Was bedeutet das Wort „Renaissance“?",
+   "correct": "Wiedergeburt",
+   "wrong": [
+    "Rückschritt",
+    "Erleuchtung",
+    "Neuanfang"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welche Mächte bildeten im Zweiten Weltkrieg die „Alliierten“ (Hauptmächte)?",
+   "correct": "USA, Großbritannien, Sowjetunion",
+   "wrong": [
+    "Deutschland, Italien, Japan",
+    "Frankreich, Spanien, Polen",
+    "China, Indien, Australien"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Für die Unabhängigkeit welches Landes setzte sich Mahatma Gandhi ein?",
+   "correct": "Indien",
+   "wrong": [
+    "Südafrika",
+    "Pakistan",
+    "Indonesien"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wie hieß die erste Demokratie auf deutschem Boden?",
+   "correct": "Weimarer Republik",
+   "wrong": [
+    "Bundesrepublik Deutschland",
+    "DDR",
+    "Drittes Reich"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welches Ereignis brachte die Welt 1962 an den Rand eines Atomkriegs?",
+   "correct": "Kubakrise",
+   "wrong": [
+    "Koreakrieg",
+    "Vietnamkrieg",
+    "Prager Frühling"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wem wird die Erfindung der Glühbirne zugeschrieben?",
+   "correct": "Thomas Edison",
+   "wrong": [
+    "Nikola Tesla",
+    "Alessandro Volta",
+    "James Watt"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wann war die Wiedervereinigung Deutschlands?",
+   "correct": "3. Oktober 1990",
+   "wrong": [
+    "9. November 1989",
+    "17. Juni 1953",
+    "1. Juli 1990"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wer war die am längsten regierende britische Monarchin (bis 2022)?",
+   "correct": "Elizabeth II.",
+   "wrong": [
+    "Victoria",
+    "Elizabeth I.",
+    "Mary I."
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wann fand die Russische Revolution (Oktoberrevolution) statt?",
+   "correct": "1917",
+   "wrong": [
+    "1905",
+    "1914",
+    "1922"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wo lebten die Azteken?",
+   "correct": "Im heutigen Mexiko",
+   "wrong": [
+    "Im heutigen Peru",
+    "In Brasilien",
+    "In Kanada"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "In welchem Gebirge lebten die Inka?",
+   "correct": "Anden",
+   "wrong": [
+    "Alpen",
+    "Himalaya",
+    "Rocky Mountains"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Mit welchen Tieren überquerte Hannibal die Alpen?",
+   "correct": "Elefanten",
+   "wrong": [
+    "Pferde",
+    "Kamele",
+    "Ochsen"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welche französische Nationalheldin kämpfte im Hundertjährigen Krieg?",
+   "correct": "Jeanne d'Arc",
+   "wrong": [
+    "Marie Antoinette",
+    "Coco Chanel",
+    "Eleonore von Aquitanien"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Aus welchem antiken Land stammt der Begriff „Marathon“?",
+   "correct": "Griechenland",
+   "wrong": [
+    "Italien",
+    "Ägypten",
+    "Persien"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist ein Algorithmus?",
+   "correct": "Eine Schritt-für-Schritt-Anleitung zur Problemlösung",
+   "wrong": [
+    "Ein Computervirus",
+    "Eine Programmiersprache",
+    "Ein Betriebssystem"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welche Programmiersprache wird hauptsächlich für Android-Apps verwendet?",
+   "correct": "Java/Kotlin",
+   "wrong": [
+    "Swift",
+    "Python",
+    "Ruby"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist RAM?",
+   "correct": "Arbeitsspeicher",
+   "wrong": [
+    "Festplatte",
+    "Grafikkarte",
+    "Prozessor"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist ein Compiler?",
+   "correct": "Ein Programm, das Code in Maschinensprache übersetzt",
+   "wrong": [
+    "Ein Texteditor",
+    "Ein Betriebssystem",
+    "Eine Datenbank"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was bedeutet SQL?",
+   "correct": "Structured Query Language",
+   "wrong": [
+    "System Query Language",
+    "Simple Query Language",
+    "Standard Query Language"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist ein Cookie im Internet?",
+   "correct": "Eine kleine Datendatei auf dem Computer",
+   "wrong": [
+    "Ein Virus",
+    "Eine E-Mail",
+    "Ein Programm"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welche Programmiersprache wird für iOS-Apps verwendet?",
+   "correct": "Swift",
+   "wrong": [
+    "Java",
+    "Python",
+    "C++"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was bedeutet die Abkürzung URL?",
+   "correct": "Uniform Resource Locator",
+   "wrong": [
+    "Universal Resource Locator",
+    "Unified Resource Link",
+    "Universal Resource Link"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist ein Virus in der Informatik?",
+   "correct": "Ein schädliches Programm",
+   "wrong": [
+    "Eine nützliche Software",
+    "Ein Betriebssystem",
+    "Eine Programmiersprache"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welches Betriebssystem entwickelte Microsoft?",
+   "correct": "Windows",
+   "wrong": [
+    "macOS",
+    "Linux",
+    "Unix"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist JavaScript?",
+   "correct": "Eine Programmiersprache für Webseiten",
+   "wrong": [
+    "Eine Kaffeemarke",
+    "Ein Betriebssystem",
+    "Eine Datenbank"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was bedeutet AI/KI?",
+   "correct": "Artificial Intelligence/Künstliche Intelligenz",
+   "wrong": [
+    "Automatic Integration",
+    "Advanced Interface",
+    "Application Interface"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist ein Pixel?",
+   "correct": "Das kleinste Element eines digitalen Bildes",
+   "wrong": [
+    "Ein Programm",
+    "Ein Virus",
+    "Eine Programmiersprache"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist Cloud Computing?",
+   "correct": "Speicherung und Verarbeitung von Daten über das Internet",
+   "wrong": [
+    "Wettervorhersage",
+    "Ein Computerspiel",
+    "Ein Betriebssystem"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was bedeutet HTTPS?",
+   "correct": "Hypertext Transfer Protocol Secure",
+   "wrong": [
+    "High Transfer Protocol System",
+    "Hypertext Transport Protocol Safe",
+    "High Text Protocol Secure"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist ein Router?",
+   "correct": "Ein Gerät zur Netzwerkverbindung",
+   "wrong": [
+    "Ein Speichergerät",
+    "Ein Drucker",
+    "Eine Festplatte"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welche Programmiersprache wird oft für maschinelles Lernen verwendet?",
+   "correct": "Python",
+   "wrong": [
+    "HTML",
+    "CSS",
+    "SQL"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist ein Bug in der Programmierung?",
+   "correct": "Ein Fehler im Code",
+   "wrong": [
+    "Ein Feature",
+    "Ein Virus",
+    "Ein Update"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was bedeutet Open Source?",
+   "correct": "Software mit offenem Quellcode",
+   "wrong": [
+    "Kostenpflichtige Software",
+    "Geschlossene Software",
+    "Virenfreie Software"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist Linux?",
+   "correct": "Ein Open-Source-Betriebssystem",
+   "wrong": [
+    "Eine Programmiersprache",
+    "Eine Datenbank",
+    "Ein Browser"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist eine Firewall?",
+   "correct": "Ein Sicherheitssystem gegen unbefugten Netzwerkzugriff",
+   "wrong": [
+    "Ein Spiel",
+    "Ein Browser",
+    "Eine Festplatte"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist ein Server?",
+   "correct": "Ein Computer, der Dienste bereitstellt",
+   "wrong": [
+    "Ein Eingabegerät",
+    "Ein Monitor",
+    "Eine Tastatur"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welches Protokoll wird für E-Mails verwendet?",
+   "correct": "SMTP",
+   "wrong": [
+    "HTTP",
+    "FTP",
+    "DNS"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist ein Cache?",
+   "correct": "Ein Zwischenspeicher",
+   "wrong": [
+    "Ein Virus",
+    "Eine Festplatte",
+    "Ein Monitor"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was bedeutet VPN?",
+   "correct": "Virtual Private Network",
+   "wrong": [
+    "Very Private Network",
+    "Visual Private Network",
+    "Virtual Public Network"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist ein Backup?",
+   "correct": "Eine Sicherheitskopie von Daten",
+   "wrong": [
+    "Ein Virus",
+    "Ein Programm",
+    "Eine Festplatte"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welche Programmiersprache wurde für statistische Analysen entwickelt?",
+   "correct": "R",
+   "wrong": [
+    "Java",
+    "Python",
+    "C++"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist Phishing?",
+   "correct": "Ein Betrugsversuch zum Stehlen von Daten",
+   "wrong": [
+    "Ein Spiel",
+    "Ein Programm",
+    "Ein Betriebssystem"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist eine API?",
+   "correct": "Eine Programmierschnittstelle",
+   "wrong": [
+    "Ein Virus",
+    "Ein Betriebssystem",
+    "Eine Festplatte"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was bedeutet GUI?",
+   "correct": "Graphical User Interface",
+   "wrong": [
+    "General User Interface",
+    "Global User Interface",
+    "Generic User Interface"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist Malware?",
+   "correct": "Schadsoftware",
+   "wrong": [
+    "Nützliche Software",
+    "Ein Betriebssystem",
+    "Ein Browser"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welches Unternehmen entwickelte Java?",
+   "correct": "Sun Microsystems",
+   "wrong": [
+    "Microsoft",
+    "Apple",
+    "Google"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist Blockchain?",
+   "correct": "Eine dezentrale Datenbanktechnologie",
+   "wrong": [
+    "Ein Spiel",
+    "Ein Virus",
+    "Ein Browser"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was bedeutet IoT?",
+   "correct": "Internet of Things",
+   "wrong": [
+    "Interface of Technology",
+    "Internet of Technology",
+    "Interface of Things"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist ein Kernel?",
+   "correct": "Der Kern eines Betriebssystems",
+   "wrong": [
+    "Eine Anwendung",
+    "Ein Virus",
+    "Ein Browser"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist ein Proxy-Server?",
+   "correct": "Ein Vermittlungsserver zwischen Client und Zielserver",
+   "wrong": [
+    "Ein Spielserver",
+    "Eine Festplatte",
+    "Ein Monitor"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was bedeutet DDoS?",
+   "correct": "Distributed Denial of Service",
+   "wrong": [
+    "Direct Denial of Service",
+    "Direct Distribution of Service",
+    "Data Denial of Service"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist Git?",
+   "correct": "Ein Versionsverwaltungssystem",
+   "wrong": [
+    "Ein Betriebssystem",
+    "Eine Programmiersprache",
+    "Ein Browser"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist eine IP-Adresse?",
+   "correct": "Eine eindeutige Netzwerkadresse",
+   "wrong": [
+    "Eine E-Mail-Adresse",
+    "Eine Telefonnummer",
+    "Eine Postadresse"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist Docker?",
+   "correct": "Eine Containerisierungsplattform",
+   "wrong": [
+    "Ein Spiel",
+    "Ein Betriebssystem",
+    "Eine Programmiersprache"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was bedeutet Debugging?",
+   "correct": "Fehlersuche und -behebung",
+   "wrong": [
+    "Viren erstellen",
+    "Programmieren",
+    "Datenlöschung"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was bedeutet BIOS?",
+   "correct": "Basic Input Output System",
+   "wrong": [
+    "Binary Input Output System",
+    "Basic Internal Operating System",
+    "Binary Internal Operating System"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist Ransomware?",
+   "correct": "Erpressungssoftware",
+   "wrong": [
+    "Nützliche Software",
+    "Ein Spiel",
+    "Ein Betriebssystem"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist ein Framework?",
+   "correct": "Ein Programmiergerüst",
+   "wrong": [
+    "Ein Virus",
+    "Ein Betriebssystem",
+    "Eine Festplatte"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was bedeutet DNS?",
+   "correct": "Domain Name System",
+   "wrong": [
+    "Data Name System",
+    "Digital Name Service",
+    "Domain Network System"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist Machine Learning?",
+   "correct": "Maschinelles Lernen durch KI",
+   "wrong": [
+    "Ein Spiel",
+    "Ein Betriebssystem",
+    "Eine Hardware"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist ein Betriebssystem?",
+   "correct": "Die Grundsoftware eines Computers",
+   "wrong": [
+    "Eine Anwendung",
+    "Ein Virus",
+    "Eine Festplatte"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was bedeutet SSH?",
+   "correct": "Secure Shell",
+   "wrong": [
+    "Super Secure Host",
+    "System Security Host",
+    "Safe Shell Host"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist ein Trojaner?",
+   "correct": "Schadsoftware getarnt als nützliche Software",
+   "wrong": [
+    "Ein nützliches Programm",
+    "Ein Betriebssystem",
+    "Ein Browser"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist NoSQL?",
+   "correct": "Ein nicht-relationales Datenbanksystem",
+   "wrong": [
+    "Eine Programmiersprache",
+    "Ein Betriebssystem",
+    "Ein Browser"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist Kubernetes?",
+   "correct": "Ein Container-Orchestrierungssystem",
+   "wrong": [
+    "Eine Programmiersprache",
+    "Ein Betriebssystem",
+    "Ein Browser"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist eine Bug Bounty?",
+   "correct": "Belohnung für das Finden von Sicherheitslücken",
+   "wrong": [
+    "Ein Spiel",
+    "Ein Virus",
+    "Ein Programm"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was bedeutet CMS?",
+   "correct": "Content Management System",
+   "wrong": [
+    "Computer Management System",
+    "Central Management System",
+    "Creative Management System"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist Quantum Computing?",
+   "correct": "Rechnen mit Quantenbits",
+   "wrong": [
+    "Normales Rechnen",
+    "Ein Spiel",
+    "Ein Betriebssystem"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist ein Load Balancer?",
+   "correct": "Ein System zur Lastverteilung",
+   "wrong": [
+    "Ein Virus",
+    "Ein Betriebssystem",
+    "Ein Browser"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was bedeutet DevOps?",
+   "correct": "Development Operations",
+   "wrong": [
+    "Device Operations",
+    "Developer Optimization",
+    "Design Operations"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist ein Webhook?",
+   "correct": "Ein automatischer HTTP-Callback",
+   "wrong": [
+    "Ein Virus",
+    "Ein Browser",
+    "Eine Festplatte"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist Agile?",
+   "correct": "Eine Projektmanagement-Methode",
+   "wrong": [
+    "Ein Betriebssystem",
+    "Eine Programmiersprache",
+    "Ein Virus"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wofür steht „REST“ in der Bezeichnung „REST-API“?",
+   "correct": "Representational State Transfer",
+   "wrong": [
+    "Remote State Transfer",
+    "Real State Transfer",
+    "Reliable State Transfer"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist Pair Programming?",
+   "correct": "Zwei Entwickler arbeiten gemeinsam an einem Code",
+   "wrong": [
+    "Programmieren mit zwei Computern",
+    "Ein Spiel",
+    "Ein Betriebssystem"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was bedeutet OOP?",
+   "correct": "Object Oriented Programming",
+   "wrong": [
+    "Online Operating Program",
+    "Open Object Platform",
+    "Operating Object Protocol"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist TypeScript?",
+   "correct": "Eine typsichere Erweiterung von JavaScript",
+   "wrong": [
+    "Ein Betriebssystem",
+    "Ein Browser",
+    "Eine Datenbank"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist MongoDB?",
+   "correct": "Eine NoSQL-Datenbank",
+   "wrong": [
+    "Eine SQL-Datenbank",
+    "Eine Programmiersprache",
+    "Ein Betriebssystem"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was bedeutet CRUD?",
+   "correct": "Create Read Update Delete",
+   "wrong": [
+    "Create Remove Update Deploy",
+    "Copy Read Upload Delete",
+    "Create Restore Update Deploy"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist React?",
+   "correct": "Eine JavaScript-Bibliothek für Benutzeroberflächen",
+   "wrong": [
+    "Ein Betriebssystem",
+    "Eine Datenbank",
+    "Ein Browser"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist ein Regex?",
+   "correct": "Ein regulärer Ausdruck für Textmuster",
+   "wrong": [
+    "Ein Virus",
+    "Ein Betriebssystem",
+    "Eine Festplatte"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was bedeutet IDE?",
+   "correct": "Integrated Development Environment",
+   "wrong": [
+    "Internet Development Environment",
+    "Interactive Design Environment",
+    "Internal Development Environment"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist Node.js?",
+   "correct": "Eine JavaScript-Laufzeitumgebung",
+   "wrong": [
+    "Ein Browser",
+    "Ein Betriebssystem",
+    "Eine Datenbank"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was bedeutet MVC?",
+   "correct": "Model View Controller",
+   "wrong": [
+    "Main Visual Component",
+    "Master View Control",
+    "Multiple View Container"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist GraphQL?",
+   "correct": "Eine Abfragesprache für APIs",
+   "wrong": [
+    "Eine Datenbank",
+    "Ein Betriebssystem",
+    "Ein Browser"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist ein Hash?",
+   "correct": "Eine eindeutige Prüfsumme",
+   "wrong": [
+    "Ein Virus",
+    "Ein Betriebssystem",
+    "Ein Browser"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was bedeutet CI/CD?",
+   "correct": "Continuous Integration/Continuous Deployment",
+   "wrong": [
+    "Computer Integration/Deployment",
+    "Central Integration/Delivery",
+    "Code Integration/Development"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist Big Data?",
+   "correct": "Sehr große Datenmengen",
+   "wrong": [
+    "Große Festplatten",
+    "Ein Betriebssystem",
+    "Ein Programm"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist Scrum?",
+   "correct": "Ein agiles Framework für Projektmanagement",
+   "wrong": [
+    "Eine Programmiersprache",
+    "Ein Betriebssystem",
+    "Ein Virus"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist Redis?",
+   "correct": "Ein In-Memory-Datenbanksystem",
+   "wrong": [
+    "Ein Betriebssystem",
+    "Ein Browser",
+    "Eine Programmiersprache"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was bedeutet Refactoring?",
+   "correct": "Code verbessern ohne Funktionalität zu ändern",
+   "wrong": [
+    "Code löschen",
+    "Neuen Code schreiben",
+    "Code kopieren"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist WebAssembly?",
+   "correct": "Ein binäres Format für Web-Performance",
+   "wrong": [
+    "Eine Programmiersprache",
+    "Ein Browser",
+    "Ein Betriebssystem"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist ein Microservice?",
+   "correct": "Eine Architektur aus unabhängigen Diensten",
+   "wrong": [
+    "Ein Mini-Computer",
+    "Ein Virus",
+    "Ein Browser"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was bedeutet Deployment?",
+   "correct": "Software in Produktion bringen",
+   "wrong": [
+    "Code schreiben",
+    "Code testen",
+    "Code löschen"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist Vue.js?",
+   "correct": "Ein JavaScript-Framework",
+   "wrong": [
+    "Ein Betriebssystem",
+    "Eine Datenbank",
+    "Ein Browser"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist ein Repository?",
+   "correct": "Ein Speicherort für Code",
+   "wrong": [
+    "Ein Virus",
+    "Ein Browser",
+    "Ein Betriebssystem"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was bedeutet TDD?",
+   "correct": "Test Driven Development",
+   "wrong": [
+    "Total Data Deployment",
+    "Technical Design Document",
+    "Time Driven Design"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist Bootstrap?",
+   "correct": "Ein CSS-Framework",
+   "wrong": [
+    "Ein Betriebssystem",
+    "Eine Programmiersprache",
+    "Ein Browser"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welche Kunstepoche kam nach dem Mittelalter?",
+   "correct": "Renaissance",
+   "wrong": [
+    "Barock",
+    "Gotik",
+    "Romanik"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist ein Aquarell?",
+   "correct": "Wasserfarbenmalerei",
+   "wrong": [
+    "Ölmalerei",
+    "Kohlezeichnung",
+    "Skulptur"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was bedeutet „Impressionismus“?",
+   "correct": "Eindruck des Moments",
+   "wrong": [
+    "Perfekte Nachahmung",
+    "Abstrakte Kunst",
+    "Religiöse Kunst"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist ein Fresko?",
+   "correct": "Wandmalerei auf feuchtem Putz",
+   "wrong": [
+    "Ölgemälde",
+    "Holzschnitt",
+    "Bronzeskulptur"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Wer war Andy Warhol?",
+   "correct": "Pop-Art-Künstler",
+   "wrong": [
+    "Barockbildhauer",
+    "Architekt",
+    "Opernsänger"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist ein Stillleben?",
+   "correct": "Darstellung unbelebter Objekte",
+   "wrong": [
+    "Landschaftsmalerei",
+    "Porträtmalerei",
+    "Abstrakte Kunst"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist Kubismus?",
+   "correct": "Abstraktion mit geometrischen Formen",
+   "wrong": [
+    "Realistische Malerei",
+    "Religiöse Kunst",
+    "Landschaftsmalerei"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist eine Lithografie?",
+   "correct": "Steindruckverfahren",
+   "wrong": [
+    "Holzschnitt",
+    "Radierung",
+    "Ölmalerei"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "In welcher Epoche lebte Leonardo da Vinci?",
+   "correct": "Renaissance",
+   "wrong": [
+    "Gotik",
+    "Barock",
+    "Rokoko"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist ein Triptychon?",
+   "correct": "Ein dreiteiliges Gemälde",
+   "wrong": [
+    "Eine Skulptur",
+    "Eine Maltechnik",
+    "Ein Museum"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist Chiaroscuro?",
+   "correct": "Hell-Dunkel-Malerei",
+   "wrong": [
+    "Eine Farbe",
+    "Eine Epoche",
+    "Ein Werkzeug"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist Surrealismus?",
+   "correct": "Traumhafte, irrationale Kunst",
+   "wrong": [
+    "Realistische Malerei",
+    "Abstrakte Kunst",
+    "Religiöse Kunst"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Wer entwarf das Guggenheim-Museum in New York?",
+   "correct": "Frank Lloyd Wright",
+   "wrong": [
+    "Le Corbusier",
+    "Ludwig Mies van der Rohe",
+    "Walter Gropius"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist ein Kupferstich?",
+   "correct": "Druckgrafik-Technik",
+   "wrong": [
+    "Malerei",
+    "Skulptur",
+    "Fotografie"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Wer malte „Die drei Grazien“?",
+   "correct": "Peter Paul Rubens",
+   "wrong": [
+    "Tizian",
+    "Caravaggio",
+    "Velázquez"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist der Goldene Schnitt?",
+   "correct": "Ein Größenverhältnis",
+   "wrong": [
+    "Eine Farbe",
+    "Eine Epoche",
+    "Ein Werkzeug"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist Expressionismus?",
+   "correct": "Ausdruck innerer Gefühle",
+   "wrong": [
+    "Realistische Darstellung",
+    "Perfekte Proportionen",
+    "Abstrakte Geometrie"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist ein Akt in der Kunst?",
+   "correct": "Darstellung nackter Menschen",
+   "wrong": [
+    "Landschaft",
+    "Stillleben",
+    "Tiermalerei"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Wer malte „Die Kartoffelesser“?",
+   "correct": "Vincent van Gogh",
+   "wrong": [
+    "Paul Cézanne",
+    "Jean-François Millet",
+    "Gustave Courbet"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist ein Pastell?",
+   "correct": "Trockene Farbstifte",
+   "wrong": [
+    "Ölfarbe",
+    "Wasserfarbe",
+    "Acrylfarbe"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist Art Nouveau?",
+   "correct": "Jugendstil",
+   "wrong": [
+    "Moderne Kunst",
+    "Pop Art",
+    "Minimalismus"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist ein Relief?",
+   "correct": "Hervorragende Darstellung auf einer Fläche",
+   "wrong": [
+    "Freistehende Skulptur",
+    "Gemälde",
+    "Mosaik"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Wer malte „Sonnenblumen“?",
+   "correct": "Vincent van Gogh",
+   "wrong": [
+    "Claude Monet",
+    "Paul Gauguin",
+    "Henri Matisse"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist Pointillismus?",
+   "correct": "Malerei mit Punkten",
+   "wrong": [
+    "Abstrakte Kunst",
+    "Fotorealismus",
+    "Surrealismus"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist ein Panorama?",
+   "correct": "Weitwinkliges Rundgemälde",
+   "wrong": [
+    "Porträt",
+    "Stillleben",
+    "Miniatur"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist Abstrakte Kunst?",
+   "correct": "Nicht-gegenständliche Kunst",
+   "wrong": [
+    "Realistische Darstellung",
+    "Porträtmalerei",
+    "Landschaftsmalerei"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Wer malte „Die Schule von Athen“?",
+   "correct": "Raffael",
+   "wrong": [
+    "Leonardo da Vinci",
+    "Michelangelo",
+    "Tizian"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist ein Diptychon?",
+   "correct": "Zweiteiliges Gemälde",
+   "wrong": [
+    "Dreiteiliges Gemälde",
+    "Rundes Gemälde",
+    "Skulptur"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist Fauvismus?",
+   "correct": "Wilde Farben ohne Naturtreue",
+   "wrong": [
+    "Realistische Kunst",
+    "Schwarz-Weiß-Kunst",
+    "Fotografie"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist ein Tondo?",
+   "correct": "Rundes Gemälde",
+   "wrong": [
+    "Dreieckiges Gemälde",
+    "Rechteckiges Gemälde",
+    "Ovales Gemälde"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist Sfumato?",
+   "correct": "Weiche Übergänge ohne Linien",
+   "wrong": [
+    "Starke Kontraste",
+    "Punktmalerei",
+    "Geometrische Formen"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist ein Atelier?",
+   "correct": "Künstlerwerkstatt",
+   "wrong": [
+    "Museum",
+    "Galerie",
+    "Auktionshaus"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist Grisaille?",
+   "correct": "Grau-in-Grau-Malerei",
+   "wrong": [
+    "Farbenfrohe Malerei",
+    "Goldmalerei",
+    "Schwarzmalerei"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Wer malte „Olympia“?",
+   "correct": "Édouard Manet",
+   "wrong": [
+    "Claude Monet",
+    "Pierre-Auguste Renoir",
+    "Edgar Degas"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist ein Porträt?",
+   "correct": "Personendarstellung",
+   "wrong": [
+    "Landschaftsbild",
+    "Tierdarstellung",
+    "Stillleben"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist Barock?",
+   "correct": "Prunkvolle, dramatische Kunst",
+   "wrong": [
+    "Schlichte Kunst",
+    "Abstrakte Kunst",
+    "Minimalismus"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist ein Selbstporträt?",
+   "correct": "Künstler malt sich selbst",
+   "wrong": [
+    "Bild einer anderen Person",
+    "Landschaft",
+    "Stillleben"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist Rokoko?",
+   "correct": "Verspielte, elegante Kunst",
+   "wrong": [
+    "Düstere Kunst",
+    "Abstrakte Kunst",
+    "Realismus"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist Ikonografie?",
+   "correct": "Bildinhalte und deren Bedeutung",
+   "wrong": [
+    "Maltechnik",
+    "Farbenlehre",
+    "Perspektive"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist Komplementärkontrast?",
+   "correct": "Gegenüberliegende Farben im Farbkreis",
+   "wrong": [
+    "Gleiche Farben",
+    "Schwarz-Weiß",
+    "Pastellfarben"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist ein Mosaik?",
+   "correct": "Bild aus kleinen Steinchen",
+   "wrong": [
+    "Gemälde",
+    "Skulptur",
+    "Fotografie"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist Perspektive?",
+   "correct": "Räumliche Tiefenwirkung",
+   "wrong": [
+    "Farbenlehre",
+    "Maltechnik",
+    "Bildformat"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Wer malte „Tanz“?",
+   "correct": "Henri Matisse",
+   "wrong": [
+    "Pablo Picasso",
+    "Marc Chagall",
+    "Fernand Léger"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist ein Tempera-Gemälde?",
+   "correct": "Malerei mit Ei-Bindemittel",
+   "wrong": [
+    "Ölmalerei",
+    "Wasserfarben",
+    "Acryl"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Wer malte „Die Geburt der Milchstraße“?",
+   "correct": "Tintoretto",
+   "wrong": [
+    "Tizian",
+    "Veronese",
+    "Caravaggio"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist Art Deco?",
+   "correct": "Eleganter Stil der 1920er-30er",
+   "wrong": [
+    "Mittelalterlicher Stil",
+    "Pop Art",
+    "Minimalismus"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist ein Holzschnitt?",
+   "correct": "Drucktechnik mit Holzplatte",
+   "wrong": [
+    "Malerei",
+    "Skulptur",
+    "Zeichnung"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Wer malte „Christina’s World“?",
+   "correct": "Andrew Wyeth",
+   "wrong": [
+    "Edward Hopper",
+    "Grant Wood",
+    "Georgia O'Keeffe"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist ein Altarbild?",
+   "correct": "Religiöses Bild für Altäre",
+   "wrong": [
+    "Landschaft",
+    "Porträt",
+    "Stillleben"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist Minimalismus?",
+   "correct": "Reduktion auf das Wesentliche",
+   "wrong": [
+    "Überladene Kunst",
+    "Barocke Kunst",
+    "Romantik"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist eine Palette?",
+   "correct": "Farbmischplatte",
+   "wrong": [
+    "Leinwand",
+    "Pinsel",
+    "Staffelei"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Wer malte „Die Schlafende Venus“?",
+   "correct": "Giorgione",
+   "wrong": [
+    "Tizian",
+    "Tintoretto",
+    "Veronese"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist Jugendstil?",
+   "correct": "Ornamentaler Stil um 1900",
+   "wrong": [
+    "Moderne Kunst",
+    "Abstrakte Kunst",
+    "Realismus"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Wer malte „Die Musikstunde“?",
+   "correct": "Johannes Vermeer",
+   "wrong": [
+    "Rembrandt",
+    "Frans Hals",
+    "Jan Steen"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Wer malte „Die Badenden“?",
+   "correct": "Paul Cézanne",
+   "wrong": [
+    "Claude Monet",
+    "Pierre-Auguste Renoir",
+    "Edgar Degas"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was ist eine Staffelei?",
+   "correct": "Gestell für Leinwände",
+   "wrong": [
+    "Pinsel",
+    "Farbe",
+    "Rahmen"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was ist ein Sonett?",
+   "correct": "Ein 14-zeiliges Gedicht",
+   "wrong": [
+    "Ein Roman",
+    "Ein Drama",
+    "Eine Kurzgeschichte"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welcher Autor schuf Sherlock Holmes?",
+   "correct": "Arthur Conan Doyle",
+   "wrong": [
+    "Agatha Christie",
+    "Edgar Allan Poe",
+    "G.K. Chesterton"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was ist ein Haiku?",
+   "correct": "Japanisches Kurzgedicht",
+   "wrong": [
+    "Chinesischer Roman",
+    "Griechisches Drama",
+    "Indisches Epos"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was ist eine Metapher?",
+   "correct": "Bildlicher Vergleich ohne „wie“",
+   "wrong": [
+    "Wörtliche Beschreibung",
+    "Übertreibung",
+    "Wiederholung"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Warten auf Godot“?",
+   "correct": "Samuel Beckett",
+   "wrong": [
+    "Eugène Ionesco",
+    "Jean-Paul Sartre",
+    "Albert Camus"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "In welcher Sprache schrieb Dante Alighieri seine „Göttliche Komödie“?",
+   "correct": "Italienisch",
+   "wrong": [
+    "Latein",
+    "Spanisch",
+    "Französisch"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was ist ein Reim?",
+   "correct": "Klanggleichheit am Versende",
+   "wrong": [
+    "Rhythmus",
+    "Strophenform",
+    "Versmaß"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Der Glöckner von Notre Dame“?",
+   "correct": "Victor Hugo",
+   "wrong": [
+    "Alexandre Dumas",
+    "Honoré de Balzac",
+    "Émile Zola"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was ist ein Protagonist?",
+   "correct": "Hauptfigur",
+   "wrong": [
+    "Nebenfigur",
+    "Bösewicht",
+    "Erzähler"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb den Roman „Buddenbrooks“?",
+   "correct": "Thomas Mann",
+   "wrong": [
+    "Hermann Hesse",
+    "Heinrich Mann",
+    "Theodor Fontane"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Der Herr der Ringe“?",
+   "correct": "J.R.R. Tolkien",
+   "wrong": [
+    "C.S. Lewis",
+    "J.K. Rowling",
+    "George R.R. Martin"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was ist eine Allegorie?",
+   "correct": "Bildhafte Darstellung abstrakter Begriffe",
+   "wrong": [
+    "Wörtliche Erzählung",
+    "Komödie",
+    "Tragödie"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was ist ein Vers?",
+   "correct": "Eine Zeile in einem Gedicht",
+   "wrong": [
+    "Ein Absatz",
+    "Ein Kapitel",
+    "Ein Reim"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was ist eine Strophe?",
+   "correct": "Ein Vers-Abschnitt",
+   "wrong": [
+    "Ein Reim",
+    "Eine Gedichtzeile",
+    "Ein ganzes Gedicht"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Die Göttliche Komödie“?",
+   "correct": "Dante Alighieri",
+   "wrong": [
+    "Petrarca",
+    "Boccaccio",
+    "Ariosto"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was ist ein Antagonist?",
+   "correct": "Gegenspieler",
+   "wrong": [
+    "Hauptfigur",
+    "Erzähler",
+    "Nebenfigur"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Krieg und Frieden“?",
+   "correct": "Leo Tolstoi",
+   "wrong": [
+    "Fjodor Dostojewski",
+    "Anton Tschechow",
+    "Maxim Gorki"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was ist eine Ode?",
+   "correct": "Lobgesang",
+   "wrong": [
+    "Spottgedicht",
+    "Erzählung",
+    "Drama"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Macbeth“?",
+   "correct": "William Shakespeare",
+   "wrong": [
+    "Christopher Marlowe",
+    "Ben Jonson",
+    "John Webster"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was ist ein Epilog?",
+   "correct": "Nachwort",
+   "wrong": [
+    "Einleitung",
+    "Hauptteil",
+    "Vorwort"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was ist ein Prolog?",
+   "correct": "Vorwort/Einleitung",
+   "wrong": [
+    "Nachwort",
+    "Hauptteil",
+    "Schluss"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Die Pest“?",
+   "correct": "Albert Camus",
+   "wrong": [
+    "Jean-Paul Sartre",
+    "André Gide",
+    "Louis-Ferdinand Céline"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Hamlet“?",
+   "correct": "William Shakespeare",
+   "wrong": [
+    "Christopher Marlowe",
+    "Ben Jonson",
+    "Thomas Kyd"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was ist eine Elegie?",
+   "correct": "Klagegedicht",
+   "wrong": [
+    "Lobgedicht",
+    "Spottgedicht",
+    "Liebesgedicht"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was ist ein Monolog?",
+   "correct": "Einzelrede",
+   "wrong": [
+    "Dialog",
+    "Erzählung",
+    "Beschreibung"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was ist eine Satire?",
+   "correct": "Spöttische Kritik",
+   "wrong": [
+    "Lobrede",
+    "Tragödie",
+    "Liebesgedicht"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was ist ein Dialog?",
+   "correct": "Wechselrede",
+   "wrong": [
+    "Einzelrede",
+    "Erzählung",
+    "Beschreibung"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Der Untertan“?",
+   "correct": "Heinrich Mann",
+   "wrong": [
+    "Thomas Mann",
+    "Hermann Hesse",
+    "Alfred Döblin"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Aus dem Leben eines Taugenichts“?",
+   "correct": "Joseph von Eichendorff",
+   "wrong": [
+    "Clemens Brentano",
+    "E.T.A. Hoffmann",
+    "Ludwig Tieck"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was ist eine Novelle?",
+   "correct": "Mittellange Erzählung",
+   "wrong": [
+    "Langer Roman",
+    "Kurzes Gedicht",
+    "Drama"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Corpus Delicti“?",
+   "correct": "Juli Zeh",
+   "wrong": [
+    "Daniel Kehlmann",
+    "Cornelia Funke",
+    "Bernhard Schlink"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was ist ein Vergleich?",
+   "correct": "Gleichsetzung mit „wie“",
+   "wrong": [
+    "Metapher",
+    "Übertreibung",
+    "Personifikation"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Die Marquise von O…“?",
+   "correct": "Heinrich von Kleist",
+   "wrong": [
+    "E.T.A. Hoffmann",
+    "Clemens Brentano",
+    "Ludwig Tieck"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was ist eine Personifikation?",
+   "correct": "Vermenschlichung",
+   "wrong": [
+    "Übertreibung",
+    "Vergleich",
+    "Wörtliche Rede"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Die Leiden des jungen Werther“?",
+   "correct": "Johann Wolfgang von Goethe",
+   "wrong": [
+    "Friedrich Schiller",
+    "Friedrich Hölderlin",
+    "Novalis"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was ist eine Hyperbel?",
+   "correct": "Übertreibung",
+   "wrong": [
+    "Untertreibung",
+    "Vergleich",
+    "Wiederholung"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Berlin Alexanderplatz“?",
+   "correct": "Alfred Döblin",
+   "wrong": [
+    "Bertolt Brecht",
+    "Heinrich Mann",
+    "Lion Feuchtwanger"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Der Mann ohne Eigenschaften“?",
+   "correct": "Robert Musil",
+   "wrong": [
+    "Thomas Mann",
+    "Hermann Hesse",
+    "Hermann Broch"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was ist ein Symbol?",
+   "correct": "Sinnbild mit tieferer Bedeutung",
+   "wrong": [
+    "Wörtliche Bedeutung",
+    "Übertreibung",
+    "Vergleich"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was ist eine Parabel?",
+   "correct": "Lehrhafte Gleichniserzählung",
+   "wrong": [
+    "Lustige Geschichte",
+    "Liebesgedicht",
+    "Heldenepos"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Narziss und Goldmund“?",
+   "correct": "Hermann Hesse",
+   "wrong": [
+    "Thomas Mann",
+    "Robert Musil",
+    "Stefan Zweig"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Ein Sommernachtstraum“?",
+   "correct": "William Shakespeare",
+   "wrong": [
+    "Christopher Marlowe",
+    "Ben Jonson",
+    "John Webster"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was ist eine Ballade?",
+   "correct": "Erzählgedicht",
+   "wrong": [
+    "Liebesgedicht",
+    "Spottgedicht",
+    "Naturgedicht"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Tonio Kröger“?",
+   "correct": "Thomas Mann",
+   "wrong": [
+    "Hermann Hesse",
+    "Heinrich Mann",
+    "Arthur Schnitzler"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was ist Ironie?",
+   "correct": "Gemeintes Gegenteil des Gesagten",
+   "wrong": [
+    "Wörtliche Rede",
+    "Übertreibung",
+    "Vergleich"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Andorra“?",
+   "correct": "Max Frisch",
+   "wrong": [
+    "Bertolt Brecht",
+    "Friedrich Dürrenmatt",
+    "Peter Handke"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was ist ein Limerick?",
+   "correct": "Fünfzeiliges humoristisches Gedicht",
+   "wrong": [
+    "Deutsches Gedicht",
+    "Japanisches Gedicht",
+    "Trauriges Gedicht"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was ist eine Anapher?",
+   "correct": "Wiederholung am Satzanfang",
+   "wrong": [
+    "Reimform",
+    "Übertreibung",
+    "Vergleich"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Katz und Maus“?",
+   "correct": "Günter Grass",
+   "wrong": [
+    "Heinrich Böll",
+    "Siegfried Lenz",
+    "Wolfgang Koeppen"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Wo warst du, Adam?“?",
+   "correct": "Heinrich Böll",
+   "wrong": [
+    "Günter Grass",
+    "Siegfried Lenz",
+    "Wolfgang Borchert"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was ist ein Oxymoron?",
+   "correct": "Widersprüchliche Begriffskombination",
+   "wrong": [
+    "Wiederholung",
+    "Übertreibung",
+    "Vergleich"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Emilia Galotti“?",
+   "correct": "Gotthold Ephraim Lessing",
+   "wrong": [
+    "Johann Wolfgang von Goethe",
+    "Friedrich Schiller",
+    "Heinrich von Kleist"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was ist ein Chiasmus?",
+   "correct": "Überkreuzstellung",
+   "wrong": [
+    "Wiederholung",
+    "Übertreibung",
+    "Vergleich"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Draußen vor der Tür“?",
+   "correct": "Wolfgang Borchert",
+   "wrong": [
+    "Heinrich Böll",
+    "Günter Eich",
+    "Paul Celan"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Nathan der Weise“?",
+   "correct": "Gotthold Ephraim Lessing",
+   "wrong": [
+    "Johann Wolfgang von Goethe",
+    "Friedrich Schiller",
+    "Heinrich von Kleist"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was ist ein Enjambement?",
+   "correct": "Zeilensprung",
+   "wrong": [
+    "Endreim",
+    "Strophe",
+    "Versmaß"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Der zerbrochne Krug“?",
+   "correct": "Heinrich von Kleist",
+   "wrong": [
+    "Johann Wolfgang von Goethe",
+    "Friedrich Schiller",
+    "Georg Büchner"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was ist ein Jambus?",
+   "correct": "Versmaß: unbetont-betont",
+   "wrong": [
+    "Reimschema",
+    "Strophenform",
+    "Gedichtart"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb „Wilhelm Tell“?",
+   "correct": "Friedrich Schiller",
+   "wrong": [
+    "Johann Wolfgang von Goethe",
+    "Heinrich von Kleist",
+    "Georg Büchner"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches Instrument spielt man mit einem Bogen?",
+   "correct": "Geige",
+   "wrong": [
+    "Klavier",
+    "Gitarre",
+    "Flöte"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Wie viele Klaviertasten hat ein Standard-Klavier?",
+   "correct": "88",
+   "wrong": [
+    "76",
+    "82",
+    "92"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Was ist ein Crescendo?",
+   "correct": "Lauter werden",
+   "wrong": [
+    "Leiser werden",
+    "Schneller werden",
+    "Langsamer werden"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Was ist ein Fortissimo?",
+   "correct": "Sehr laut",
+   "wrong": [
+    "Sehr leise",
+    "Sehr schnell",
+    "Sehr langsam"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Wie viele Linien hat ein Notensystem?",
+   "correct": "5",
+   "wrong": [
+    "4",
+    "6",
+    "7"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches Holzblasinstrument hat ein Doppelrohrblatt?",
+   "correct": "Oboe",
+   "wrong": [
+    "Klarinette",
+    "Flöte",
+    "Saxophon"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Wer komponierte „Der Nussknacker“?",
+   "correct": "Tschaikowsky",
+   "wrong": [
+    "Rachmaninow",
+    "Strawinsky",
+    "Borodin"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Was bedeutet „Allegro“?",
+   "correct": "Schnell",
+   "wrong": [
+    "Langsam",
+    "Laut",
+    "Leise"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welche Musikrichtung stammt aus Jamaika?",
+   "correct": "Reggae",
+   "wrong": [
+    "Salsa",
+    "Samba",
+    "Flamenco"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Wie viele Ventile hat eine Standard-Trompete?",
+   "correct": "3",
+   "wrong": [
+    "2",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Wer war der Leadgitarrist von The Beatles?",
+   "correct": "George Harrison",
+   "wrong": [
+    "John Lennon",
+    "Paul McCartney",
+    "Ringo Starr"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Was ist ein Metronom?",
+   "correct": "Ein Tempomesser",
+   "wrong": [
+    "Ein Musikinstrument",
+    "Eine Musikrichtung",
+    "Ein Notenblatt"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches ist das höchste Holzblasinstrument?",
+   "correct": "Piccoloflöte",
+   "wrong": [
+    "Oboe",
+    "Klarinette",
+    "Querflöte"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welche Tonart hat keine Vorzeichen?",
+   "correct": "C-Dur",
+   "wrong": [
+    "G-Dur",
+    "D-Dur",
+    "F-Dur"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Was ist ein Decrescendo?",
+   "correct": "Leiser werden",
+   "wrong": [
+    "Lauter werden",
+    "Schneller werden",
+    "Langsamer werden"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Wie viele schwarze Tasten hat eine Klavieroktave?",
+   "correct": "5",
+   "wrong": [
+    "4",
+    "6",
+    "7"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches Instrument spielte Louis Armstrong?",
+   "correct": "Trompete",
+   "wrong": [
+    "Saxophon",
+    "Posaune",
+    "Klarinette"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Was bedeutet „Adagio“?",
+   "correct": "Langsam",
+   "wrong": [
+    "Sehr schnell",
+    "Laut",
+    "Leise"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Wie viele Pedale hat ein Konzertflügel normalerweise?",
+   "correct": "3",
+   "wrong": [
+    "2",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Wer komponierte „Für Elise“?",
+   "correct": "Beethoven",
+   "wrong": [
+    "Mozart",
+    "Chopin",
+    "Liszt"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Was ist ein Akkord?",
+   "correct": "Mehrere gleichzeitig gespielte Töne",
+   "wrong": [
+    "Eine einzelne Note",
+    "Eine Pause",
+    "Ein Rhythmus"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches Genre begründete Elvis Presley mit?",
+   "correct": "Rock 'n' Roll",
+   "wrong": [
+    "Blues",
+    "Country",
+    "Jazz"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Wie viele Saiten hat ein Kontrabass normalerweise?",
+   "correct": "4",
+   "wrong": [
+    "5",
+    "6",
+    "7"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Was ist ein Dirigent?",
+   "correct": "Der Leiter eines Orchesters",
+   "wrong": [
+    "Ein Instrumentenbauer",
+    "Ein Komponist",
+    "Ein Solist"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Was bedeutet „Piano“?",
+   "correct": "Leise",
+   "wrong": [
+    "Laut",
+    "Schnell",
+    "Langsam"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches Instrument hat 47 Saiten und 7 Pedale?",
+   "correct": "Harfe",
+   "wrong": [
+    "Gitarre",
+    "Zither",
+    "Cembalo"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Was ist ein Staccato?",
+   "correct": "Kurz und abgesetzt spielen",
+   "wrong": [
+    "Gebunden spielen",
+    "Laut spielen",
+    "Schnell spielen"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Wie viele Takte hat ein Blues-Schema typischerweise?",
+   "correct": "12",
+   "wrong": [
+    "8",
+    "16",
+    "24"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Wer komponierte „Schwanensee“?",
+   "correct": "Tschaikowsky",
+   "wrong": [
+    "Strawinsky",
+    "Prokofjew",
+    "Rachmaninow"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Was ist eine Oktave?",
+   "correct": "Der Abstand von 8 Tonstufen",
+   "wrong": [
+    "8 Töne",
+    "8 Instrumente",
+    "8 Takte"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Wie nennt man die höchste Frauenstimme?",
+   "correct": "Sopran",
+   "wrong": [
+    "Alt",
+    "Mezzosopran",
+    "Tenor"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Was ist eine Fermate?",
+   "correct": "Ein Haltezeichen",
+   "wrong": [
+    "Ein Wiederholungszeichen",
+    "Ein Taktstrich",
+    "Ein Versetzungszeichen"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches Instrument ist die „Königin der Instrumente“?",
+   "correct": "Orgel",
+   "wrong": [
+    "Klavier",
+    "Geige",
+    "Harfe"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Was ist ein Legato?",
+   "correct": "Gebunden spielen",
+   "wrong": [
+    "Abgehackt spielen",
+    "Laut spielen",
+    "Schnell spielen"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Wie viele Mitglieder hatte die Band ABBA?",
+   "correct": "4",
+   "wrong": [
+    "3",
+    "5",
+    "6"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Was bedeutet „Andante“?",
+   "correct": "Gehend, mäßig langsam",
+   "wrong": [
+    "Sehr langsam",
+    "Schnell",
+    "Sehr schnell"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches Instrument gehört zu den Tasteninstrumenten?",
+   "correct": "Cembalo",
+   "wrong": [
+    "Geige",
+    "Flöte",
+    "Trompete"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Was ist ein Takt?",
+   "correct": "Eine rhythmische Einheit",
+   "wrong": [
+    "Eine Note",
+    "Ein Instrument",
+    "Eine Pause"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Wie nennt man die tiefste Männerstimme?",
+   "correct": "Bass",
+   "wrong": [
+    "Tenor",
+    "Bariton",
+    "Kontratenor"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Wer komponierte „Also sprach Zarathustra“?",
+   "correct": "Richard Strauss",
+   "wrong": [
+    "Wagner",
+    "Mahler",
+    "Bruckner"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Was ist ein Kanon?",
+   "correct": "Eine zeitversetzte Imitation",
+   "wrong": [
+    "Ein Instrument",
+    "Eine Musikrichtung",
+    "Ein Tanz"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches Instrument spielte Charlie Parker?",
+   "correct": "Altsaxophon",
+   "wrong": [
+    "Trompete",
+    "Klavier",
+    "Schlagzeug"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Was bedeutet „Presto“?",
+   "correct": "Sehr schnell",
+   "wrong": [
+    "Langsam",
+    "Mäßig",
+    "Schnell"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Wer sang „Respect“?",
+   "correct": "Aretha Franklin",
+   "wrong": [
+    "Diana Ross",
+    "Tina Turner",
+    "Ella Fitzgerald"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Wie viele Sinfonien komponierte Mozart?",
+   "correct": "41",
+   "wrong": [
+    "27",
+    "35",
+    "50"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Was ist ein Vibrato?",
+   "correct": "Eine Tonschwankung",
+   "wrong": [
+    "Ein Instrument",
+    "Eine Pause",
+    "Ein Rhythmus"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welche Band sang „Yesterday“?",
+   "correct": "The Beatles",
+   "wrong": [
+    "The Rolling Stones",
+    "The Who",
+    "The Kinks"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Was ist eine Sonate?",
+   "correct": "Eine mehrsätzige Instrumentalkomposition",
+   "wrong": [
+    "Ein Tanzstück",
+    "Ein Chorstück",
+    "Eine Oper"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Was bedeutet „Moderato“?",
+   "correct": "Mäßig, gemäßigt",
+   "wrong": [
+    "Sehr langsam",
+    "Schnell",
+    "Sehr schnell"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches Instrument spielte Miles Davis?",
+   "correct": "Trompete",
+   "wrong": [
+    "Saxophon",
+    "Posaune",
+    "Klavier"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Was ist ein Pizzicato?",
+   "correct": "Saiten zupfen",
+   "wrong": [
+    "Mit dem Bogen spielen",
+    "Blasen",
+    "Schlagen"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Wer sang „What a Wonderful World“?",
+   "correct": "Louis Armstrong",
+   "wrong": [
+    "Nat King Cole",
+    "Frank Sinatra",
+    "Ella Fitzgerald"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Was ist eine Arie?",
+   "correct": "Ein Solostück in einer Oper",
+   "wrong": [
+    "Ein Tanzstück",
+    "Ein Chorstück",
+    "Ein Instrumentalstück"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welche Band sang „Paint It Black“?",
+   "correct": "The Rolling Stones",
+   "wrong": [
+    "The Beatles",
+    "The Who",
+    "The Animals"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Was bedeutet „Largo“?",
+   "correct": "Sehr langsam und breit",
+   "wrong": [
+    "Schnell",
+    "Mäßig",
+    "Lebhaft"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Wer komponierte „Die Walküre“?",
+   "correct": "Wagner",
+   "wrong": [
+    "Verdi",
+    "Strauss",
+    "Mozart"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Was ist ein Fugato?",
+   "correct": "Ein fugenartiger Abschnitt",
+   "wrong": [
+    "Ein Instrument",
+    "Ein Tanz",
+    "Eine Pause"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches Instrument spielte Django Reinhardt?",
+   "correct": "Gitarre",
+   "wrong": [
+    "Violine",
+    "Klavier",
+    "Saxophon"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Was bedeutet „Vivace“?",
+   "correct": "Lebhaft und schnell",
+   "wrong": [
+    "Langsam",
+    "Mäßig",
+    "Sehr laut"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Wer sang „My Way“?",
+   "correct": "Frank Sinatra",
+   "wrong": [
+    "Dean Martin",
+    "Tony Bennett",
+    "Sammy Davis Jr."
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Was ist ein Ritardando?",
+   "correct": "Langsamer werden",
+   "wrong": [
+    "Schneller werden",
+    "Lauter werden",
+    "Leiser werden"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welche Band sang „Satisfaction“?",
+   "correct": "The Rolling Stones",
+   "wrong": [
+    "The Beatles",
+    "The Kinks",
+    "The Who"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Was ist eine Fuge?",
+   "correct": "Eine polyphone Kompositionsform",
+   "wrong": [
+    "Ein Tanz",
+    "Ein Solo",
+    "Eine Pause"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Wer komponierte „Karneval der Tiere“?",
+   "correct": "Saint-Saëns",
+   "wrong": [
+    "Debussy",
+    "Ravel",
+    "Satie"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Was bedeutet „Pianissimo“?",
+   "correct": "Sehr leise",
+   "wrong": [
+    "Sehr laut",
+    "Sehr schnell",
+    "Sehr langsam"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches Instrument spielte John Coltrane?",
+   "correct": "Tenorsaxophon",
+   "wrong": [
+    "Trompete",
+    "Klavier",
+    "Schlagzeug"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Was ist ein Accelerando?",
+   "correct": "Schneller werden",
+   "wrong": [
+    "Langsamer werden",
+    "Lauter werden",
+    "Leiser werden"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Was ist ein Duett?",
+   "correct": "Zwei Musiker",
+   "wrong": [
+    "Ein Solo",
+    "Drei Musiker",
+    "Vier Musiker"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welche Band sang „Good Vibrations“?",
+   "correct": "The Beach Boys",
+   "wrong": [
+    "The Beatles",
+    "The Monkees",
+    "The Mamas and the Papas"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Wer komponierte die „Ouvertüre 1812“?",
+   "correct": "Tschaikowsky",
+   "wrong": [
+    "Borodin",
+    "Mussorgsky",
+    "Rimsky-Korsakov"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Was ist eine Synkope?",
+   "correct": "Eine rhythmische Verschiebung",
+   "wrong": [
+    "Eine Pause",
+    "Ein Instrument",
+    "Ein Akkord"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches Instrument spielte Thelonious Monk?",
+   "correct": "Klavier",
+   "wrong": [
+    "Saxophon",
+    "Trompete",
+    "Bass"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist die SI-Einheit für Kraft?",
+   "correct": "Newton",
+   "wrong": [
+    "Joule",
+    "Watt",
+    "Pascal"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was besagt der erste Hauptsatz der Thermodynamik?",
+   "correct": "Energie bleibt in einem geschlossenen System erhalten",
+   "wrong": [
+    "Energie kann vernichtet werden",
+    "Energie kann erzeugt werden",
+    "Wärme fließt von kalt nach warm"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Teilchen trägt eine positive elektrische Ladung?",
+   "correct": "Proton",
+   "wrong": [
+    "Elektron",
+    "Neutron",
+    "Photon"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie nennt man die Änderung der Richtung von Licht beim Übergang in ein anderes Medium (z.B. Luft zu Wasser)?",
+   "correct": "Brechung",
+   "wrong": [
+    "Reflexion",
+    "Beugung",
+    "Absorption"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wofür steht das „E“ in Einsteins Formel E=mc²?",
+   "correct": "Energie",
+   "wrong": [
+    "Elektron",
+    "Elektrizität",
+    "Erde"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Gerät wird verwendet, um elektrischen Strom zu messen?",
+   "correct": "Amperemeter",
+   "wrong": [
+    "Voltmeter",
+    "Barometer",
+    "Thermometer"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Warum fällt ein Apfel zu Boden?",
+   "correct": "Erdanziehungskraft",
+   "wrong": [
+    "Luftdruck",
+    "Magnetismus",
+    "Fliehkraft"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welche Farbe hat Sonnenlicht?",
+   "correct": "Weiß",
+   "wrong": [
+    "Gelb",
+    "Rot",
+    "Blau"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Kann sich Schall im Weltraum ausbreiten?",
+   "correct": "Nein",
+   "wrong": [
+    "Ja, sehr schnell",
+    "Ja, aber langsam",
+    "Nur bei Sonneneinstrahlung"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was passiert, wenn man einen Magneten in der Mitte zerbricht?",
+   "correct": "Man erhält zwei neue Magneten mit je Nord- und Südpol",
+   "wrong": [
+    "Er verliert seine Kraft",
+    "Man hat einen reinen Nordpol und einen reinen Südpol",
+    "Er explodiert"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Gesetz besagt: „Actio gleich Reactio“?",
+   "correct": "3. Newtonsches Gesetz",
+   "wrong": [
+    "1. Newtonsches Gesetz",
+    "2. Newtonsches Gesetz",
+    "Ohmsches Gesetz"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was misst ein Barometer?",
+   "correct": "Luftdruck",
+   "wrong": [
+    "Temperatur",
+    "Luftfeuchtigkeit",
+    "Windgeschwindigkeit"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie nennt man Energie, die aufgrund von Bewegung vorhanden ist?",
+   "correct": "Kinetische Energie",
+   "wrong": [
+    "Potenzielle Energie",
+    "Chemische Energie",
+    "Thermische Energie"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was versteht man unter „Dichte“?",
+   "correct": "Masse pro Volumen",
+   "wrong": [
+    "Gewicht pro Fläche",
+    "Kraft pro Weg",
+    "Volumen pro Zeit"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie viele Pole hat ein Magnet mindestens?",
+   "correct": "2",
+   "wrong": [
+    "1",
+    "3",
+    "4"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wodurch entsteht Reibung?",
+   "correct": "Durch Berührung von Oberflächen",
+   "wrong": [
+    "Durch glatte Oberflächen",
+    "Durch Vakuum",
+    "Durch Licht"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welche Strahlung verursacht Sonnenbrand?",
+   "correct": "UV-Strahlung",
+   "wrong": [
+    "Infrarotstrahlung",
+    "Mikrowellen",
+    "Radiowellen"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie lautet die Formel für Geschwindigkeit?",
+   "correct": "Weg / Zeit",
+   "wrong": [
+    "Weg * Zeit",
+    "Zeit / Weg",
+    "Masse * Beschleunigung"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Prinzip nutzt ein Hebel?",
+   "correct": "Kraft * Kraftarm = Last * Lastarm",
+   "wrong": [
+    "Kraft = Masse * Weg",
+    "Energie = Arbeit * Zeit",
+    "Druck = Kraft / Fläche"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Teilchen hat fast keine Masse?",
+   "correct": "Elektron",
+   "wrong": [
+    "Proton",
+    "Neutron",
+    "Atomkern"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist ein Vakuum?",
+   "correct": "Ein Raum ohne Materie",
+   "wrong": [
+    "Ein Raum mit sehr viel Luft",
+    "Ein magnetisches Feld",
+    "Eine Flüssigkeit"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie nennt man die Schwingungsausbreitung in einem Medium?",
+   "correct": "Welle",
+   "wrong": [
+    "Teilchen",
+    "Strahl",
+    "Quant"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Gerät wandelt mechanische Energie in elektrische Energie um?",
+   "correct": "Generator",
+   "wrong": [
+    "Motor",
+    "Batterie",
+    "Lampe"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was beschreibt die Einheit „Pascal“?",
+   "correct": "Druck",
+   "wrong": [
+    "Kraft",
+    "Leistung",
+    "Spannung"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist die Hauptursache für die Gezeiten (Ebbe und Flut)?",
+   "correct": "Mondanziehungskraft",
+   "wrong": [
+    "Erdrotation",
+    "Wind",
+    "Sonnenlicht"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "In welcher Einheit wird Arbeit gemessen?",
+   "correct": "Joule",
+   "wrong": [
+    "Watt",
+    "Newton",
+    "Hertz"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was geschieht bei der Kernspaltung?",
+   "correct": "Ein Atomkern teilt sich",
+   "wrong": [
+    "Atome verschmelzen",
+    "Elektronen werden entfernt",
+    "Wasser verdampft"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist ein Photon?",
+   "correct": "Ein Lichtteilchen",
+   "wrong": [
+    "Ein Atomkern",
+    "Ein Elektron",
+    "Ein Magnet"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Warum schwimmt Holz auf Wasser?",
+   "correct": "Weil seine Dichte geringer ist als die von Wasser",
+   "wrong": [
+    "Weil es leichter ist als Luft",
+    "Weil es magnetisch ist",
+    "Weil Wasser fest ist"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welche Farbe wird von einem roten Gegenstand reflektiert?",
+   "correct": "Rot",
+   "wrong": [
+    "Blau",
+    "Grün",
+    "Alle Farben"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist die „brownsche Molekularbewegung“?",
+   "correct": "Zufällige Bewegung von Teilchen",
+   "wrong": [
+    "Tanzbewegung",
+    "Geordnete Strömung",
+    "Elektrischer Strom"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welcher Planet in unserem Sonnensystem hat die stärkste Gravitation?",
+   "correct": "Jupiter",
+   "wrong": [
+    "Erde",
+    "Mars",
+    "Venus"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was besagt das Trägheitsgesetz?",
+   "correct": "Ein Körper bleibt in Ruhe oder Bewegung, solange keine Kraft wirkt",
+   "wrong": [
+    "Kraft ist Masse mal Beschleunigung",
+    "Actio gleich Reactio",
+    "Energie geht verloren"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie nennt man Materialien, die Strom nicht leiten?",
+   "correct": "Isolatoren",
+   "wrong": [
+    "Leiter",
+    "Halbleiter",
+    "Supraleiter"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist Zentrifugalkraft?",
+   "correct": "Fliehkraft nach außen",
+   "wrong": [
+    "Kraft zur Mitte",
+    "Erdanziehung",
+    "Reibung"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Instrument misst Radioaktivität?",
+   "correct": "Geigerzähler",
+   "wrong": [
+    "Seismograph",
+    "Barometer",
+    "Oszilloskop"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist ein Laser?",
+   "correct": "Gebündeltes, gleichphasiges Licht",
+   "wrong": [
+    "Radioaktive Strahlung",
+    "Schallwellen",
+    "Ein Magnet"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie verhält sich der Luftdruck in großer Höhe?",
+   "correct": "Er sinkt",
+   "wrong": [
+    "Er steigt",
+    "Er bleibt gleich",
+    "Er schwankt extrem"
+   ]
+  }
+ ]
+}

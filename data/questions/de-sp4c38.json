@@ -1,0 +1,447 @@
+{
+ "language": "de",
+ "source": "sp4c38/WerWirdMillionaer (https://github.com/sp4c38/WerWirdMillionaer)",
+ "license": "unklar (keine Lizenzangabe)",
+ "questions": [
+  {
+   "category": "politik",
+   "text": "Was ist ein anerkannter Ausbildungsberuf?",
+   "correct": "Fotograf",
+   "wrong": [
+    "Gemäldekaiser",
+    "Bildkönig",
+    "Diafürst"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Woran schwingt sich Tarzan durch den Wald?",
+   "correct": "Liane",
+   "wrong": [
+    "Diane",
+    "Ariane",
+    "Christiane"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wie nennt man eine äußerst mitteilungsbedürftige Person?",
+   "correct": "Plaudertasche",
+   "wrong": [
+    "Tratschbeutel",
+    "Labertornister",
+    "Schwatzmensch"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Schon in der Antike tröstete man sich mit der Erkenntnis „Irren ist …“?",
+   "correct": "Menschlich",
+   "wrong": [
+    "Männlich",
+    "Verzeihlich",
+    "Nebensächlich"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Was wird strafrechtlich verfolgt?",
+   "correct": "Diebstahl",
+   "wrong": [
+    "Diebeisen",
+    "Diebblech",
+    "Diebchrom"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie wird der am Hals hervortretende Kehlkopf umgangssprachlich genannt?",
+   "correct": "Adamsapfel",
+   "wrong": [
+    "Bertsbanane",
+    "Waltersweintraube",
+    "Williamsbirne"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer keinerlei Interesse zeigt, der hat „null …“?",
+   "correct": "Bock",
+   "wrong": [
+    "Hengst",
+    "Rammler",
+    "Keiler"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Von wem ist seit Juli 2003 kein Nachwuchs mehr zu erwarten?",
+   "correct": "VW Käfer",
+   "wrong": [
+    "Marienkäfer",
+    "Hirschkäfer",
+    "Borkenkäfer"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer sich nur mühsam äußern kann, der muss um …",
+   "correct": "Wörter ringen",
+   "wrong": [
+    "Sätze fechten",
+    "Silben catchen",
+    "Buchstaben boxen"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wenn etwas keinerlei Qualitätsanspruch erfüllt, dann ist es …",
+   "correct": "grottenschlecht",
+   "wrong": [
+    "tunnelelend",
+    "kanalfaul",
+    "höhlenmies"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welchem radioaktiv verseuchten Atoll hat eine zweiteilige Badebekleidung für Damen ihren Namen zu verdanken?",
+   "correct": "Bikini",
+   "wrong": [
+    "Mamamia",
+    "Eiapopeia",
+    "Gregogisi"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb die „Winnetou“-Romane?",
+   "correct": "Karl May",
+   "wrong": [
+    "Gary Lassiter",
+    "Pierre Brice",
+    "Donald John Trump"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Was gehört nicht zu den drei Staatsgewalten?",
+   "correct": "Palmolive",
+   "wrong": [
+    "Legislative",
+    "Exekutive",
+    "Judikative"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was sucht man in einer Cola Light vergeblich?",
+   "correct": "Kristallzucker",
+   "wrong": [
+    "Koffein",
+    "Wasser",
+    "Kohlensäure"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "An welches Land grenzt Deutschland im Norden?",
+   "correct": "Dänemark",
+   "wrong": [
+    "England",
+    "Schweden",
+    "Norwegen"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Welcher dieser Bäume trägt Nadeln?",
+   "correct": "Lärche",
+   "wrong": [
+    "Eiche",
+    "Birke",
+    "Erle"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie nennt man eine ideal besetzte Sportmannschaft?",
+   "correct": "Dreamteam",
+   "wrong": [
+    "Bodysnatcher",
+    "Powerranger",
+    "Super Trouper"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Zlatko sang sich an die Spitze der Charts mit dem Titel “Ich vermisse dich wie die …“?",
+   "correct": "Hölle",
+   "wrong": [
+    "Krätze",
+    "Galle",
+    "Manu"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welche Farbe haben die Helme der UN-Soldaten?",
+   "correct": "Blau",
+   "wrong": [
+    "Schwarz",
+    "Violett",
+    "Gelb"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "In welchem Fastenmonat ist gläubigen Muslims tagsüber jeder leibliche Genuss untersagt?",
+   "correct": "Ramadan",
+   "wrong": [
+    "Koran",
+    "Schador",
+    "Muezzin"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was ist eine Machete?",
+   "correct": "Buschmesser",
+   "wrong": [
+    "unattraktive Dame",
+    "Kleinkalibergewehr",
+    "Karneval auf Korsika"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was ist Tofu?",
+   "correct": "Sojaquark",
+   "wrong": [
+    "Schafskäse",
+    "Eierstich",
+    "Fischpaste"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Mit welchem Begriff wird in der Physik die gegenseitige Anziehung von Massen bezeichnet?",
+   "correct": "Gravitation",
+   "wrong": [
+    "Gratifikation",
+    "Gravur",
+    "Gräzistik"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wie nannten die Griechen der Antike den Ort, an dem man mit nacktem Körper Sport trieb?",
+   "correct": "Gymnásion",
+   "wrong": [
+    "Sauna",
+    "Brodellos",
+    "Sodom"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Wort benutzten die Alchemisten für Weingeist?",
+   "correct": "Spiritus",
+   "wrong": [
+    "Rizinus",
+    "Terpentin",
+    "Ammoniak"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Worin besteht der kleine genetische Unterschied zwischen Mann und Frau?",
+   "correct": "Y-Chromosom",
+   "wrong": [
+    "Beta-Blocker",
+    "Vitamin C",
+    "Gamma-Strahlen"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was lässt sich in grammatikalischer Hinsicht mit einem Verb machen?",
+   "correct": "Konjugieren",
+   "wrong": [
+    "Deklinieren",
+    "Extrahieren",
+    "Tranchieren"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Welcher der folgenden Ausdrücke wird nicht für Pferde benutzt?",
+   "correct": "Bache",
+   "wrong": [
+    "Mähre",
+    "Klepper",
+    "Gaul"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welcher Begriff gab dem Pfifferling seinen Namen?",
+   "correct": "Pfeffer",
+   "wrong": [
+    "Pfeifer",
+    "Pfeiler",
+    "Pfaffe"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches der folgenden Metalle ist nicht radioaktiv?",
+   "correct": "Vanadium",
+   "wrong": [
+    "Radium",
+    "Plutonium",
+    "Uran"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie heißt die flächenmäßig größte Landschaft Finnlands?",
+   "correct": "Lappland",
+   "wrong": [
+    "Karelien",
+    "Savo",
+    "Österbotten"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie lange dauert eine Amtsperiode des französischen Staatspräsidenten?",
+   "correct": "Fünf Jahre",
+   "wrong": [
+    "Sieben Jahre",
+    "Vier Jahre",
+    "Sechs Jahre"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie hieß der Namensgeber der Alzheimerkrankheit mit Vornamen?",
+   "correct": "Alois",
+   "wrong": [
+    "Bernhard",
+    "Werner",
+    "Hartmut"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was sind Agrumen?",
+   "correct": "Zitrusfrüchte",
+   "wrong": [
+    "Pfluggeräte",
+    "Ackergäule",
+    "Römische Seher"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was entwickelte Tim Berners-Lee 1989 am Forschungszentrum CERN?",
+   "correct": "World Wide Web",
+   "wrong": [
+    "Auto mit Uran-Antrieb",
+    "Marssonde",
+    "CD-Rom"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wer gründete 1835 Melbourne?",
+   "correct": "John Batman",
+   "wrong": [
+    "William Superman",
+    "George Spiderman",
+    "Tom Fatman"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wie lautet der althochdeutsche Wortursprung von Mittwoch?",
+   "correct": "mittawehha",
+   "wrong": [
+    "mettiwich",
+    "middilwech",
+    "muddewach"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Wer legte 1954 den Grundstein für den Restaurant Konzern McDonald’s?",
+   "correct": "Ray Kroc",
+   "wrong": [
+    "Ronald McDonald",
+    "Dick van Mac",
+    "Archie Macmillan"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer gründete 1964 in Frankreich das politische engagierte Théâtre du Soleil?",
+   "correct": "Ariane Mnouchkine",
+   "wrong": [
+    "Jean-Baptiste Poquelin",
+    "Dario Fo",
+    "Eugène Ionesco"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie heißt die Währung von Vietnam?",
+   "correct": "Dong",
+   "wrong": [
+    "Ding",
+    "Dang",
+    "Dung"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "An welchem internationalen Kfz-Kennzeichen erkennt man Fahrzeugen aus Madagaskar?",
+   "correct": "RM",
+   "wrong": [
+    "MA",
+    "MD",
+    "KMA"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welcher Quäker war mit 9 Jahren Vollwaise, wurde später Bauingenieur und schließlich US-Präsident?",
+   "correct": "Herbert Hoover",
+   "wrong": [
+    "Franklin D. Roosevelt",
+    "Jimmy Carter",
+    "Harry S. Truman"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches Tier ernährte in der nordischen Mythologie den Urriesen Ymir mit seiner Milch?",
+   "correct": "Kuh",
+   "wrong": [
+    "Affe",
+    "Schlange",
+    "Kaninchen"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Zu welcher Pflanzenfamilie gehören Runkelrübe und Spinat?",
+   "correct": "Gänsefußgewächse",
+   "wrong": [
+    "Wolfsmilchgewächse",
+    "Sauergräser",
+    "Liliengewächse"
+   ]
+  }
+ ]
+}
