@@ -47,6 +47,11 @@ Jede Frage trägt ihre Quelle im Feld `source`.
 | `de-quizfragen.json` | 491 | [nicoruti/quizfragen](https://github.com/nicoruti/quizfragen), gesammelt aus Wer-wird-Millionär-Nachbauten (Patrick-DE/OOT_WWM, PatrikLeg/WerWirdMillionaer); Schweizer Schreibweise angepasst, falsche Lösungen der Vorlage korrigiert | **unklar** (keine Lizenzangabe) |
 | `en-opentriviaqa.json` | 9872 | [OpenTriviaQA](https://github.com/uberspot/OpenTriviaQA); ohne Musik/Film/TV, US-spezifische, zeitabhängige und Wahr/Falsch-Fragen | CC BY-SA 4.0 laut Repository, **Herkunft der Fragen unklar** |
 | `de-opentriviaqa.json` | 2478 | OpenTriviaQA, ins Deutsche übersetzt (deutsche Titel und Namen), für ein deutsches Publikum ausgewählt; falsche Angaben der Vorlage korrigiert | CC BY-SA 4.0 laut Repository, **Herkunft der Fragen unklar** |
+| `de-obmannskinder.json` | 979 | [ThomasAchatz/obmanns-kinder](https://github.com/ThomasAchatz/obmanns-kinder), Fragenpakete aus den Datenbankmigrationen | **unklar** (keine Lizenzangabe) |
+| `de-quizzie.json` | 608 | [bym0/quizzie](https://github.com/bym0/quizzie) | MIT laut README, **Herkunft der Fragen unklar** |
+| `de-zepcon.json` | 220 | [Zepcon/quiz](https://github.com/Zepcon/quiz) | MIT laut Repository, **Herkunft der Fragen unklar** |
+| `de-sp4c38.json` | 44 | [sp4c38/WerWirdMillionaer](https://github.com/sp4c38/WerWirdMillionaer), ein Wer-wird-Millionär-Nachbau | **unklar** (keine Lizenzangabe) |
+| `de-gerritkainz.json` | 451 | [GerritKainz/wer_wird_millionaer](https://github.com/GerritKainz/wer_wird_millionaer); Umlaute wiederhergestellt | GPL-3.0 laut Repository, **Fragen offenbar aus der Fernsehsendung „Wer wird Millionär?“** |
 
 Bereits in den Startdateien enthaltene Fragen und inhaltliche Dubletten zwischen den Dateien sind entfernt.
 `packages/server/test/question-files.test.ts` prüft alle Dateien hier (Format, Kategorien, Dubletten je Sprache).
@@ -62,10 +67,13 @@ Monden, Opern und Welterbestätten sind entfernt; Namen stehen in gebräuchliche
 zusätzlich Fragen zu US-Bundesstaaten, Wortspiele, die nur auf Englisch funktionieren, und veraltete Angaben
 entfernt; fehlerhafte Angaben der Vorlage sind korrigiert oder die Frage ist entfernt.
 
+Die Dateien `de-obmannskinder.json`, `de-quizzie.json`, `de-zepcon.json`, `de-sp4c38.json` und `de-gerritkainz.json`
+sind auf Dubletten und Richtigkeit durchgesehen und den Kategorien zugeordnet. Die Richtigkeit wurde nach Allgemeinwissen
+beurteilt, nicht Frage für Frage an Quellen belegt. Die beiden Wer-wird-Millionär-Sammlungen enthalten weiterhin leichte
+Fragen mit Wortwitz und absichtlich albernen falschen Antworten.
+
 ### Quellen mit unklarer Lizenz
 
-`de-quizfragen.json`, `en-opentriviaqa.json` und `de-opentriviaqa.json` stammen aus Sammlungen, deren Rechtelage nicht geklärt ist
-(siehe Spalte „Lizenz“; der Hinweis steht auch in jeder importierten Frageversion). Vor einer Veröffentlichung
-sollte geprüft werden, ob sie verwendet werden dürfen; im Zweifel die Dateien nicht importieren.
-Nicht aufgenommen wurden Quellen, deren Lizenz die Nutzung ausdrücklich ausschließt (z. B. Europaquiz) und
-Mitschriften der Fernsehsendung „Wer wird Millionär?“.
+`de-quizfragen.json`, `en-opentriviaqa.json`, `de-opentriviaqa.json`, `de-obmannskinder.json`, `de-quizzie.json`,
+`de-zepcon.json`, `de-sp4c38.json` und `de-gerritkainz.json` stammen aus Sammlungen, deren Rechtelage nicht geklärt ist
+(siehe Spalte „Lizenz“; der Hinweis steht auch in jeder importierten Frageversion).

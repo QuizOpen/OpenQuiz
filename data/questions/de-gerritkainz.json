@@ -1,0 +1,4517 @@
+{
+ "language": "de",
+ "source": "GerritKainz/wer_wird_millionaer (https://github.com/GerritKainz/wer_wird_millionaer)",
+ "license": "unklar (GPL-3.0 laut Repository, Fragen offenbar aus der Fernsehsendung „Wer wird Millionär?“)",
+ "questions": [
+  {
+   "category": "literatur",
+   "text": "Ein bekanntes Sprichwort heißt: „Alter …?“?",
+   "correct": "Schwede",
+   "wrong": [
+    "Norweger",
+    "Däne",
+    "Engländer"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was haben verliebte Menschen redensartlich in den Augen?",
+   "correct": "Herzerl",
+   "wrong": [
+    "Pickerl",
+    "Fleckerl",
+    "Mascherl"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer völlig außer Atem ist, der …?",
+   "correct": "schnappt nach Luft",
+   "wrong": [
+    "greift nach den Sternen",
+    "fasst sich ein Herz",
+    "beißt ein Gras"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was setzt man redensartlich in Bewegung, um etwas unbedingt zu erreichen?",
+   "correct": "Himmel und Hölle",
+   "wrong": [
+    "Alt und Jung",
+    "Hals- und Beinbruch",
+    "Saus und Braus"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Wie wird das Nest des Adlers bezeichnet?",
+   "correct": "Horst",
+   "wrong": [
+    "Heinz",
+    "Hans",
+    "Hugo"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In München steht ein …?",
+   "correct": "Hofbräuhaus",
+   "wrong": [
+    "schiefer Turm",
+    "Kölner Dom",
+    "Riesenrad"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was ließ Gott der Bibel zufolge vom Himmel fallen?",
+   "correct": "Manna",
+   "wrong": [
+    "Lasagne",
+    "Käsecracker",
+    "Sushi"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was liegt dicht an dicht in der Dose?",
+   "correct": "Ölsardinen",
+   "wrong": [
+    "Benzinforellen",
+    "Dieselmakrelen",
+    "Petroleumgarnelen"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Bei welcher Mondphase heulen in Horrorfilmen Werwölfe den Mond an?",
+   "correct": "Vollmond",
+   "wrong": [
+    "Abnehmender Mond",
+    "Neumond",
+    "Zunehmender Mond"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was blüht manchem im Gesicht?",
+   "correct": "Veilchen",
+   "wrong": [
+    "Rose",
+    "Tulpe",
+    "Primel"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "„Arm wie eine …“?",
+   "correct": "Kirchenmaus",
+   "wrong": [
+    "Kirchenlaus",
+    "Kirchentaube",
+    "Kirchenwespe"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Die Erde ist auch bekannt als …?",
+   "correct": "blauer Planet",
+   "wrong": [
+    "grüner Planet",
+    "roter Planet",
+    "gelber Planet"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wie wird das Geräusch des Niesens lautmalerisch wiedergegeben?",
+   "correct": "Hatschi",
+   "wrong": [
+    "halef!",
+    "omar!",
+    "ben!"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Wie viele Luftballons spielen in einem Hit von Nena eine entscheidende Rolle?",
+   "correct": "99",
+   "wrong": [
+    "66",
+    "77",
+    "88"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Manchmal sieht man den Wald vor lauter …?",
+   "correct": "Bäumen nicht",
+   "wrong": [
+    "Äpfeln nicht",
+    "Sträuchern nicht",
+    "Moosen nicht"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Redensartlich sind intelligente Menschen nicht …?",
+   "correct": "auf den Kopf gefallen",
+   "wrong": [
+    "mit dem Fuß umgeknickt",
+    "am Hintern gelandet",
+    "aufs Knie gestürzt"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Redselige Leute plaudern gerne aus dem …?",
+   "correct": "Nähkästchen",
+   "wrong": [
+    "Oberstübchen",
+    "Vogelhäuschen",
+    "Milchkännchen"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welche „handwerkliche“ Fertigkeit beherrschen Schnarcher im Schlaf?",
+   "correct": "sägen",
+   "wrong": [
+    "hobeln",
+    "fräsen",
+    "schnitzen"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Berühmt und berüchtigt waren die Wikinger im frühen Mittelalter wegen ihrer …?",
+   "correct": "Raubzüge",
+   "wrong": [
+    "Elektroautos",
+    "Lastenfahrräder",
+    "Omnibusse"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Der Name welcher Stadt klingt wie eine Arbeitsaufforderung am Bauernhof?",
+   "correct": "Melk!",
+   "wrong": [
+    "Stams!",
+    "Linz!",
+    "Imst!"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Das menschliche Großhirn ähnelt mit seinen zwei Hälften und den Falten und Furchen …?",
+   "correct": "einem Walnusskern",
+   "wrong": [
+    "einem Apfelbutzen",
+    "einer Birnenhälfte",
+    "einer Pfirsichspalte"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was soll man sich redensartlich aus unnötiger Sorge nicht wachsen lassen?",
+   "correct": "Graue Haare",
+   "wrong": [
+    "Koteletten",
+    "Einen Schnurrbart",
+    "Einen langen Pony"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was kann man aufsetzen, um sein Bedauern auszudrücken?",
+   "correct": "Dackelblick",
+   "wrong": [
+    "Pudelhaube",
+    "Boxershorts",
+    "Spitzenhöschen"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Menschen, die sich nur schwer von ihrer Mutter lösen können, hängen redensartlich an ihrem …?",
+   "correct": "Rockzipfel",
+   "wrong": [
+    "Hosensaum",
+    "Strumpfband",
+    "Halstuch"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer sich unbeliebt gemacht hat, der ist …?",
+   "correct": "unten durch",
+   "wrong": [
+    "nebenher",
+    "mittendrin",
+    "oben ohne"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was hat Morgenstund redensartlich im Mund?",
+   "correct": "Gold",
+   "wrong": [
+    "Kaffee",
+    "Brot",
+    "Knoppers"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Worum handelt es sich, wenn man eine Ware direkt bei Übergabe des Pakets bezahlt?",
+   "correct": "Nachnahme",
+   "wrong": [
+    "Vornahme",
+    "Kosenahme",
+    "Taufnahme"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "In welchem Grimm-Märchen wäre eine Heckenschere für viele Königssöhne eine große Hilfe gewesen?",
+   "correct": "Dornröschen",
+   "wrong": [
+    "Aschenputtel",
+    "Schneewittchen",
+    "Rotkäppchen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welche Stadt wird mit einem Buchstaben weniger - zu einem markanten Organ des Elefanten?",
+   "correct": "Brüssel",
+   "wrong": [
+    "Madrid",
+    "Rom",
+    "Athen"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Jetzt ist der Richter in Pension gegangen, aber bis vor kurzem war er noch in „Amt und …“?",
+   "correct": "Würden",
+   "wrong": [
+    "Könnten",
+    "Sollten",
+    "Dürften"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Die Briten schickten vor einigen Jahrhunderten ihre Bösewichte in welches Land?",
+   "correct": "Australien",
+   "wrong": [
+    "Russland",
+    "Mongolei",
+    "Luxemburg"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Was sind Pinguine?",
+   "correct": "Vögel",
+   "wrong": [
+    "Säugetiere",
+    "Fische",
+    "Amphibien"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Artikel wie Garn, Knöpfe und Nähnadeln nennt man …?",
+   "correct": "Kurzwaren",
+   "wrong": [
+    "Dickdinger",
+    "Dünnartikel",
+    "Langprodukte"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Stille Wasser sind …?",
+   "correct": "tief",
+   "wrong": [
+    "niedrig",
+    "kalt",
+    "warm"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wie nennt man einen langen, schmalen Teppich?",
+   "correct": "Läufer",
+   "wrong": [
+    "Springer",
+    "Bauer",
+    "Turm"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "In Österreich sagt man nicht „Kasse“, sondern …?",
+   "correct": "Kassa",
+   "wrong": [
+    "Kassi",
+    "Kasso",
+    "Kassu"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Die Puppen die bei simulierten Autounfällen den Kopf hinhalten müssen heißen …?",
+   "correct": "Dummies",
+   "wrong": [
+    "Blondies",
+    "Hirnies",
+    "Doofies"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer moderiert die Quizshow „Wer weiß denn sowas“ aus der ARD?",
+   "correct": "Kai Pflaume",
+   "wrong": [
+    "Alexander Bommes",
+    "Jörg Pilawa",
+    "Thomas Gottschalk"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wenn einem etwas einfach nicht einfallen will, sagt man öfters „es liegt mir auf der …“?",
+   "correct": "Zunge",
+   "wrong": [
+    "Nase",
+    "Hand",
+    "Schulter"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist keine Blutgruppe?",
+   "correct": "C",
+   "wrong": [
+    "0",
+    "A",
+    "B"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Einen Jäger oder Förster bezeichnet man scherzhaft auch als …?",
+   "correct": "Grünrock",
+   "wrong": [
+    "Schwarzkittel",
+    "Blaumann",
+    "Rotkehlchen"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer ist geizig?",
+   "correct": "Pfennigfuchser",
+   "wrong": [
+    "Markdachser",
+    "Groschenlachser",
+    "Euroluchser"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Im Wiener Prater steht seit 1897 nachweislich ein …?",
+   "correct": "Riesenrad",
+   "wrong": [
+    "Fahrrad",
+    "Motorrad",
+    "Dreirad"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie wurden Planeten früher genannt?",
+   "correct": "Wandelsterne",
+   "wrong": [
+    "Pendeltrabanten",
+    "Schaukelsatelliten",
+    "Wankelsonne"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wobei handelt es sich nicht zwangsläufig um einen Vierbeiner?",
+   "correct": "Automarder",
+   "wrong": [
+    "Waldiltis",
+    "Mauswiesel",
+    "Silberdachs"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Neuerungen sorgen im Idealfall für …?",
+   "correct": "frischen Wind",
+   "wrong": [
+    "kalte Brisen",
+    "heftige Stürme",
+    "starke Orkane"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Das Ende eines Funkspruchs signalisiert man mit „…“?",
+   "correct": "over",
+   "wrong": [
+    "somewhere",
+    "the",
+    "rainbow"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer heute lieber seine Freizeit genießt, lässt die Arbeit einfach einmal …?",
+   "correct": "sausen",
+   "wrong": [
+    "rennen",
+    "eilen",
+    "hetzen"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Eine Abweichung von der biologischen Norm bezeichnet man gerne als …?",
+   "correct": "Laune der Natur",
+   "wrong": [
+    "Idee des Universums",
+    "Einfall der Schöpfung",
+    "Flause der Evolution"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Was soll Sankt Martin der Legende nach mit einem Bettler geteilt haben?",
+   "correct": "Mantel",
+   "wrong": [
+    "Gänsebraten",
+    "Nachtlager",
+    "Ersparnisse"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Feiertage, die sich nach dem Mond richten, sind …?",
+   "correct": "beweglich",
+   "wrong": [
+    "elastisch",
+    "biegsam",
+    "gelenkig"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Um ein Verb handelt es sich bei …?",
+   "correct": "tigern",
+   "wrong": [
+    "löwen",
+    "leoparden",
+    "pumas"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer nicht wagt, der nicht …?",
+   "correct": "gewinnt",
+   "wrong": [
+    "lebt",
+    "verliert",
+    "spielt"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Womit werden Eisenbahnwaggons professionell abgebremst?",
+   "correct": "Hemmschuh",
+   "wrong": [
+    "Riemchensandale",
+    "Lederstiefel",
+    "Badeschlapfen"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Für besonders langsame Autobahnbenutzer gibt es streckenweise ganz rechts …?",
+   "correct": "die Kriechspur",
+   "wrong": [
+    "die Bummelbahn",
+    "den Bremsstreifen",
+    "den Schleichweg"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Anschaffungen, für die man jeden Cent zurücklegen musste, hat man sich redensartlich …?",
+   "correct": "vom Munde abgespart",
+   "wrong": [
+    "aus der Nase gezogen",
+    "von der Backe geputzt",
+    "hinter die Ohren geschrieben"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Fern von Pflichten und strengem Hofzeremonielle wohnten Herrscher früher häufig in …?",
+   "correct": "Lustschlössern",
+   "wrong": [
+    "Eispalästen",
+    "Bettenburgen",
+    "Bauruinen"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Charakteristisch für Viren ist ihre in eine Proteinhülle verpackte …?",
+   "correct": "Erbinformation",
+   "wrong": [
+    "Testamentseröffnung",
+    "Nachlassmeldung",
+    "Vermächtnisverwaltung"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "„Klappe zu …“?",
+   "correct": "Affe tot",
+   "wrong": [
+    "Maus tot",
+    "Katze tot",
+    "Elefant tot"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wer soll im Sterben gesagt haben: „Auch du, mein Sohn Brutus!“?",
+   "correct": "Caesar",
+   "wrong": [
+    "Napoleon",
+    "Nero",
+    "Goethe"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Worin bewahrt man teures Parfüm auf?",
+   "correct": "Flakon",
+   "wrong": [
+    "Flanell",
+    "Flunsch",
+    "Flaubert"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Einem beliebten Zungenbrecher nach zwitschern zwei Schwalben zwischen zwei …?",
+   "correct": "Zwetschkenzweigen",
+   "wrong": [
+    "Zwiebeltürmen",
+    "Zwergpudeln",
+    "Zwillingsreifen"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher Film von 1942 gilt vielen als der Kultfilm schlechthin?",
+   "correct": "Casablanca",
+   "wrong": [
+    "Rabat",
+    "Fes",
+    "Marrakesch"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Dein Wort in Gottes …?",
+   "correct": "Ohr",
+   "wrong": [
+    "Auge",
+    "Hand",
+    "Nase"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Was spielen Mannschaften wie die Braunschweig Lions und Hamburger Blue Devils?",
+   "correct": "American Football",
+   "wrong": [
+    "Italian Baseball",
+    "Australian Basketball",
+    "Mexican Volleyball"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "In welcher heutigen Region Frankreichs liegt das Dorf von Asterix und Obelix?",
+   "correct": "Bretagne",
+   "wrong": [
+    "Normandie",
+    "Hauts-de-France",
+    "Pays de la Loire"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem Land wird der Großteil des weltweiten Feuerwerks hergestellt?",
+   "correct": "China",
+   "wrong": [
+    "Kasachstan",
+    "Russland",
+    "Australien"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welchem Land findet das „Hahnenkammrennen“ statt?",
+   "correct": "Österreich",
+   "wrong": [
+    "Deutschland",
+    "Schweiz",
+    "Italien"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "In welchem Bundesland wird die TV-Serie „Die Rosenheim-Cops“ gedreht?",
+   "correct": "Bayern",
+   "wrong": [
+    "Baden-Württemberg",
+    "Hessen",
+    "Thüringen"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Wen gibt es wirklich?",
+   "correct": "Hammerhai",
+   "wrong": [
+    "Schraubenhai",
+    "Bohrerhai",
+    "Zangenhai"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie heißt eine große portugiesische Hafenstadt?",
+   "correct": "Porto",
+   "wrong": [
+    "Paket",
+    "Post",
+    "Päckchen"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Aus wie vielen rechteckigen Seitenflächen besteht ein Quader?",
+   "correct": "6",
+   "wrong": [
+    "3",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Statt die „Daumen zu drücken“ hält der Engländer seine …?",
+   "correct": "fingers crossed",
+   "wrong": [
+    "feet mixed",
+    "toes touched",
+    "hands snapped"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welcher Stadt steht die „Davidwache“?",
+   "correct": "Hamburg",
+   "wrong": [
+    "Köln",
+    "München",
+    "Berlin"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was wird schon mal von einer Marktfrau verlangt, wenn es um Kräuter geht?",
+   "correct": "Beifuß",
+   "wrong": [
+    "Sitz",
+    "Platz",
+    "Fass"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welches Gerät wurde früher bei der Getreideverarbeitung verwendet?",
+   "correct": "Dreschflegel",
+   "wrong": [
+    "Erntebengel",
+    "Mahlstrolch",
+    "Backlümmel"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Auf welche Wetterlage lässt „das himmlische Kind“ in „Hänsel und Gretel“ schließen?",
+   "correct": "windig",
+   "wrong": [
+    "sonnig",
+    "regnerisch",
+    "wechselhaft"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wen wird man im Stammbuch von Harry Potter nicht finden?",
+   "correct": "Bilbo Beutlin",
+   "wrong": [
+    "Ron Weasley",
+    "Neville Longbottom",
+    "Hermine Granger"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was wird üblicherweise in einem Stanitzel gereicht?",
+   "correct": "gebratene Maroni",
+   "wrong": [
+    "Gegrillte Käsekrainer",
+    "Heiße Gulaschsuppe",
+    "Warme Leberkässemmel"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Auch innerhalb von Parteien kommt es teilweise zu …?",
+   "correct": "Grabenkämpfen",
+   "wrong": [
+    "Stollengängen",
+    "Tunnelbahnen",
+    "Schachtgruben"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Lieber den Spatz in der Hand, als die Taube …?",
+   "correct": "auf dem Dach",
+   "wrong": [
+    "im Wald",
+    "im Nest",
+    "im Mund"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Der 24. Juni ist traditionell das Ende der …?",
+   "correct": "Spargelsaison",
+   "wrong": [
+    "Fastenzeit",
+    "Badesaison",
+    "Weidezeit"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Womit arbeiten Kernphysiker?",
+   "correct": "Teilchenbeschleuniger",
+   "wrong": [
+    "Kuchenkatapult",
+    "Windbeutelkanone",
+    "Brezendüse"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wobei handelt es sich nicht um einen Beruf?",
+   "correct": "Kognakschwenker",
+   "wrong": [
+    "Weinkellner",
+    "Biersieder",
+    "Kaffeeröster"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer sich aufregt, der …?",
+   "correct": "kriegt einen Föhn",
+   "wrong": [
+    "erhält einen Rasierapparat",
+    "bekommt eine Haarbürste",
+    "gewinnt eine Duschhaube"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem österreichischen Bundesland steckt der Vorname des Facebook-Mitbegründers Zuckerberg?",
+   "correct": "Steiermark",
+   "wrong": [
+    "Vorarlberg",
+    "Burgenland",
+    "Oberösterreich"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was soll Gott in einer Redensart sprichwörtlich erhalten?",
+   "correct": "Hopfen und Malz",
+   "wrong": [
+    "Zucker und Salz",
+    "Wasser und Erde",
+    "Strom und WLAN"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wovon hat man üblicherweise nicht mehr als vier?",
+   "correct": "Urgroßväter",
+   "wrong": [
+    "Enkel",
+    "Cousins",
+    "Onkel"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Die früheren größeren „Handys“ hießen wie?",
+   "correct": "Knochen",
+   "wrong": [
+    "Zungen",
+    "Zehen",
+    "Beine"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "An welchem Gleis startet der Hogwarts-Express in den Harry-Potter-Geschichten?",
+   "correct": "9 3/4",
+   "wrong": [
+    "2 7/8",
+    "4 3/7",
+    "7 6/7"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Nach wem ist eine Birnensorte benannt?",
+   "correct": "William",
+   "wrong": [
+    "Charles",
+    "Philipp",
+    "Harry"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Aus den Kernen welcher Frucht kann man Juckpulver herstellen?",
+   "correct": "Hagebutte",
+   "wrong": [
+    "Kirsche",
+    "Granatapfel",
+    "Pfirsich"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wass bedeutet Mega in Maßeinheiten?",
+   "correct": "Million",
+   "wrong": [
+    "Hundert",
+    "Tausend",
+    "Milliarde"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Wobei handelt es sich um ein Saiteninstrument?",
+   "correct": "Hackbrett",
+   "wrong": [
+    "Reißbrett",
+    "Sprungbrett",
+    "Bügelbrett"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "In Goethes „Zauberlehrling“ sollen dem Titelhelden die Geister helfen - und zwar beim …?",
+   "correct": "Wasserholen",
+   "wrong": [
+    "Vokabellernen",
+    "Brotbacken",
+    "Hemdenbügeln"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wovor soll die sogenannte MMR-Impfung schützen?",
+   "correct": "Masern, Mumps, Röteln",
+   "wrong": [
+    "Mücken, Motten, Ratten",
+    "Martini, Mojito, Rum",
+    "Mistkerle, Machos, Rüpel"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Cannes und Nizza liegen ander französischen …?",
+   "correct": "Riviera",
+   "wrong": [
+    "Habanera",
+    "Caldera",
+    "Gondoliera"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Regt sich jemand sehr auf, ist er sprichwörtlich …?",
+   "correct": "auf hundertachtzig",
+   "wrong": [
+    "um achtzig",
+    "unter hundert",
+    "bei zweihundertzwanzig"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Einen Widerruf einer Behauptung bezeichnet man als …?",
+   "correct": "Dementi",
+   "wrong": [
+    "Avanti",
+    "Chianti",
+    "Visconti"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Normalerweise arbeitet kein …?",
+   "correct": "Restaurator im Restaurant",
+   "wrong": [
+    "Apotheker in der Apotheke",
+    "Konditot in der Konditorei",
+    "Archivar im Archiv"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was ist Gänsewein?",
+   "correct": "Wasser",
+   "wrong": [
+    "Weißwein",
+    "Rotwein",
+    "Wodka"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer zuerst kommt, …?",
+   "correct": "mahlt zuerst",
+   "wrong": [
+    "isst zuerst",
+    "kassiert zuerst",
+    "geht zuerst"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist die absolute Nummer 1 im Periodensystem der Elemente?",
+   "correct": "Wasserstoff",
+   "wrong": [
+    "Sauerstoff",
+    "Kohlenstoff",
+    "Stickstoff"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Wie nennt man einen Fachmann, der beschädigte Kunstwerke ausbessert und wiederherstellt?",
+   "correct": "Restaurator",
+   "wrong": [
+    "Revisor",
+    "Resonator",
+    "Respirator"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Was bekommen frisch geborene Kälbchen von ihrer Mutter?",
+   "correct": "Biestmilch",
+   "wrong": [
+    "Zickenkaffee",
+    "Luderkakao",
+    "Schlampentee"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Die Gewerkschaft NGG vertritt Beschäftigte der Bereiche Nahrung, Genuss und …?",
+   "correct": "Gaststätten",
+   "wrong": [
+    "Geschmack",
+    "Getränkehandel",
+    "Getreideanbau"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Ein Spätwerk des Komponisten Johann Sebastian Bach heißt „Die Kunst der …“?",
+   "correct": "Fuge",
+   "wrong": [
+    "Ritze",
+    "Rille",
+    "Furche"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welche „Gangart“ empfiehlt sich beim Wassertreten?",
+   "correct": "Storchenschritt",
+   "wrong": [
+    "Rösselsprung",
+    "Bienentanz",
+    "Froschhüpfer"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Zum UNESCO-Weltkulturerbe gehört die Altstadt von …?",
+   "correct": "Split",
+   "wrong": [
+    "Kiess",
+    "Sant",
+    "Asfalt"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Was darf man in Deutschland in der Regel nur an den letzten Werktagen im Jahr kaufen?",
+   "correct": "Silvesterfeuerwerk",
+   "wrong": [
+    "Sekt",
+    "Spielzeug",
+    "Glücksbringer"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Beim Bau welchen bayerischen Schlosses hat man sich an Versailles orientiert?",
+   "correct": "Herrenchiemsee",
+   "wrong": [
+    "Schloss Nymphenburg",
+    "Neuschwanstein",
+    "Schloss Linderhof"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "In welchem Land wurde die Firma LEGO gegründet?",
+   "correct": "Dänemark",
+   "wrong": [
+    "Finnland",
+    "Schweden",
+    "Norwegen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Big Ben ist nicht der Name des Turms sondern …?",
+   "correct": "einer Glocke",
+   "wrong": [
+    "der Uhr",
+    "des Parlaments",
+    "der Busse"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Von welchem Land wurde Tunesien unabhängig?",
+   "correct": "Frankreich",
+   "wrong": [
+    "Deutschland",
+    "Polen",
+    "Großbritannien"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welche beiden Buchstaben muss man im englischen Wort für „Österreich“ einsetzen, um das englische Wort für „Australien“ zu bekommen?",
+   "correct": "L & A",
+   "wrong": [
+    "A & B",
+    "B & L",
+    "C & D"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchen Früchten wird Calvados hergestellt?",
+   "correct": "Äpfel",
+   "wrong": [
+    "Birnen",
+    "Kirschen",
+    "Pfirsiche"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wie heißt ein TV-Mehrteiler mit Richard Chamberlain und Toshiro Mifune?",
+   "correct": "Shogun",
+   "wrong": [
+    "Shiatsu",
+    "Shanghai",
+    "Shiitake"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Farblich gesehen erinnert der im Trend liegende Matcha-Tee an …?",
+   "correct": "Shrek",
+   "wrong": [
+    "Garfield",
+    "Batman",
+    "Snoopy"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Wen wünscht sich Gitte in einem Nr-1-Hit von 1963 als Mann?",
+   "correct": "Cowboy",
+   "wrong": [
+    "Manager",
+    "Quizmaster",
+    "DJ"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wo in der Zeitung sind Verleger und verantwortlicher Redakteur vermerkt?",
+   "correct": "Impressum",
+   "wrong": [
+    "Impresario",
+    "Implantat",
+    "Imperium"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Was wurde UNESCO-Welterbe?",
+   "correct": "Speicherstadt",
+   "wrong": [
+    "Computermetropole",
+    "Prozessordorf",
+    "Internetgemeinde"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Puck, mit dem die Biene Maja Abenteuer bei den Menschen erlebt, ist eine …?",
+   "correct": "Stubenfliege",
+   "wrong": [
+    "Kellerassel",
+    "Küchenschabe",
+    "Hausstaubmilbe"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was steht - wie der Name schon sagt - bei einem heliozentrischen System im Mittelpunkt?",
+   "correct": "Sonne",
+   "wrong": [
+    "Atomkern",
+    "Marktplatz",
+    "die eigene Person"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Mit „La primavera“, „L’estate“, „L’autunno“ und „L’inverno“ porträtiert Antonio Vivaldi die …?",
+   "correct": "Jahreszeiten",
+   "wrong": [
+    "Sternzeichen",
+    "Wochentage",
+    "Pizzabeläge"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Wofür steht die Abkürzung „bpm“?",
+   "correct": "beats per minute",
+   "wrong": [
+    "bass playing monster",
+    "bad pop music",
+    "Bier pro Mann"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Die Alpen sind ein …?",
+   "correct": "Faltengebirge",
+   "wrong": [
+    "Ruckelgebirge",
+    "Felsengebirge",
+    "Plattengebirge"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wie heißt es richtig?",
+   "correct": "privilegiert",
+   "wrong": [
+    "priviligiert",
+    "previligiert",
+    "priveligiert"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was kann man in einem Lokal in New York oder London mit dem Zusatz „over easy“ bestellen?",
+   "correct": "Spiegelei",
+   "wrong": [
+    "Steak",
+    "Chicken Wings",
+    "Kartoffelpuffer"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ergibt 333.337 x 3?",
+   "correct": "1.000.011",
+   "wrong": [
+    "1.000.001",
+    "1.000.111",
+    "1.001.111"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie viele Newtonsche Gesetze gibt es?",
+   "correct": "3",
+   "wrong": [
+    "1",
+    "2",
+    "4"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was hat eine EU-Verordnung zur Senkung des Acrylamidgehalts unter anderem zur Folge?",
+   "correct": "blassere Pommes",
+   "wrong": [
+    "leisere Automotoren",
+    "zuckerärmere Limonaden",
+    "weichere Pullover"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie viele Nachbarländer hat Australien?",
+   "correct": "0",
+   "wrong": [
+    "1",
+    "2",
+    "3"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Die Erste Allgemeine Verunsicherung landete in den Charts mit einem …?",
+   "correct": "Ba-Ba-Banküberfall",
+   "wrong": [
+    "Ta-Ta-Taschenraub",
+    "Au-Au-Autodiebstahl",
+    "La-La-Ladeneinbruch"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Die zum UNESCO-Weltnaturerbe gehörenden Victoriafälle befinden sich an der Grenze zwischen …?",
+   "correct": "Sambia und Simbabwe",
+   "wrong": [
+    "Bangladesch und Myanmar",
+    "Peru und Bolivien",
+    "Albanien und Griechenland"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welcher Politiker prägte den Satz „Die Rente ist sicher“?",
+   "correct": "Norbert Blüm",
+   "wrong": [
+    "Richard von Weizsäcker",
+    "Wolfgang Schäuble",
+    "Oskar Lafontaine"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Worin werden chinesische Teigtaschen üblicherweise gedämpft?",
+   "correct": "Bambuskorb",
+   "wrong": [
+    "Eichenfass",
+    "Tontopf",
+    "Steinofen"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Nicht nur Germanisten wissen, das Wort „sämtliche“ ist ein …?",
+   "correct": "Zahlwort",
+   "wrong": [
+    "Einladungswort",
+    "Kaufwort",
+    "Geschenkwort"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Wer typisch englische „Fish and Chips“ zubereiten möchte, verwendet dafür …?",
+   "correct": "Kabeljau",
+   "wrong": [
+    "Karpfen",
+    "Thunfisch",
+    "Rollmöpse"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie heißen die Holzstäbe vom Barren?",
+   "correct": "Holm",
+   "wrong": [
+    "Holz",
+    "Stab",
+    "Barren"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wie hieß das deutsche Militär während der NS-Zeit?",
+   "correct": "Wehrmacht",
+   "wrong": [
+    "Militär",
+    "Deutscher Militär Bund",
+    "Es gab keinen speziellen Namen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "DD ist das Autokennzeichen von welcher deutschen Stadt?",
+   "correct": "Dresden",
+   "wrong": [
+    "Düsseldorf",
+    "Dortmund",
+    "Dessau"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was versteht der Berliner unter einer Schrippe?",
+   "correct": "Semmel",
+   "wrong": [
+    "Hefezopf",
+    "Vollkornbrot",
+    "Croissant"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "„Vater unser im Himmel geheiligt werde dein …“?",
+   "correct": "Name",
+   "wrong": [
+    "Reich",
+    "Fleisch und Blut",
+    "Wein und Wasser"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wer mit dem Ausflugsboot mitten durch das Herz Berlins fährt, befindet sich auf der …?",
+   "correct": "Spree",
+   "wrong": [
+    "Alster",
+    "Isar",
+    "Mosel"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welche Farbe hat beim Billard die Kugel mit der Nummer 8?",
+   "correct": "schwarz",
+   "wrong": [
+    "blau",
+    "rot",
+    "gelb"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wobei handelt es sich um ein Verb?",
+   "correct": "gebühren",
+   "wrong": [
+    "tarife",
+    "geldbetrag",
+    "endsumme"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Der Impuls berechnet sich in der Physik aus dem Produkt aus Masse und …?",
+   "correct": "Geschwindigkeit",
+   "wrong": [
+    "Kraft",
+    "Drehmoment",
+    "Beschleunigung"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wie endet das grimmsche Märche vom Wolf und den sieben Geißlein für den Wolf?",
+   "correct": "im Brunnen ertrunken",
+   "wrong": [
+    "vom Jäger erschossen",
+    "vom Knüppel erschlagen",
+    "im Ofen verbrannt"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Worin wird Bier serviert?",
+   "correct": "Kölschstange",
+   "wrong": [
+    "Pilslatte",
+    "Exportständer",
+    "Weizenstab"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Das Klimakonzept der Europäischen Kommission heißt …?",
+   "correct": "Green Deal",
+   "wrong": [
+    "Greencard",
+    "Greenhorn",
+    "Greenpeace"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Klapperschlangen zählen zu den …?",
+   "correct": "Grubenottern",
+   "wrong": [
+    "Zechenpythons",
+    "Stollenboas",
+    "Schachtnattern"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Frische, reife Wacholderbeeren ähneln in Form und Farbe …?",
+   "correct": "Heidelbeeren",
+   "wrong": [
+    "Stachelbeeren",
+    "Erdbeeren",
+    "Himbeeren"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Am 31.12. ist …?",
+   "correct": "Silvester",
+   "wrong": [
+    "Sylvester",
+    "Silwester",
+    "Sylwester"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Die Lokomotive „Adler“ fuhr auf der ersten Bahnstrecke in Deutschland von Nürnberg nach …?",
+   "correct": "Fürth",
+   "wrong": [
+    "Regensburg",
+    "Augsburg",
+    "Würzburg"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Entstanden ist der Grog als Mischung aus heißem Wasser, Zucker und …?",
+   "correct": "Rum",
+   "wrong": [
+    "Gin",
+    "Rotwein",
+    "Sekt"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wie viele Kinder erleben die Abenteuer der „Fünf Freunde“?",
+   "correct": "4",
+   "wrong": [
+    "3",
+    "5",
+    "6"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was beschleunigt ein Zyklotron?",
+   "correct": "Teilchen",
+   "wrong": [
+    "Semmeln",
+    "Brezen",
+    "Kuchen"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was wird mithilfe der Richter-Skala gemessen?",
+   "correct": "Erdbeben",
+   "wrong": [
+    "Stürme",
+    "Tsunamis",
+    "Taifune"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Ein bekannter Film mit Mike Krüger heißt „Geld oder …“?",
+   "correct": "Leber",
+   "wrong": [
+    "Leben",
+    "Schmuck",
+    "Fleisch"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Jugendliche streiten nicht, sie haben …?",
+   "correct": "Beef",
+   "wrong": [
+    "Cow",
+    "Dog",
+    "Chicken"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was hatte die Medusa statt Haare auf dem Kopf?",
+   "correct": "Schlangen",
+   "wrong": [
+    "Spinnen",
+    "Echsen",
+    "Mäuse"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Der Quotient aus Spannung und Stromstärke ist in der Physik der elektrische …?",
+   "correct": "Widerstand",
+   "wrong": [
+    "Impuls",
+    "Fluss",
+    "Pol"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer spielt in der Serie „Ein Colt für alle Fälle“ den Stuntman Colt Seavers?",
+   "correct": "Lee Majors",
+   "wrong": [
+    "Daniel Radcliffe",
+    "Daniel Craig",
+    "David Hasselhoff"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer beim Posten im Internet betonen möchte, dass es sich nur um seine eigene Meinung handelt, der schreibt …?",
+   "correct": "IMHO",
+   "wrong": [
+    "HDGDL",
+    "FYI",
+    "ROFL"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Der saftige Burger-Pattie landet gemeinsam mit Salat, Käse und Tomaten auf dem außen knusprigen und innen weichen …?",
+   "correct": "Bun",
+   "wrong": [
+    "Gee",
+    "Jum",
+    "Ping"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wie lautet das Jugendwort des Jahres 2021?",
+   "correct": "Cringe",
+   "wrong": [
+    "Lost",
+    "Wild",
+    "Sus"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wenn beim Schach jemand gleichzeitig an mehreren Brettern spielt, nennt man das …?",
+   "correct": "Simultanspiel",
+   "wrong": [
+    "Parallelspiel",
+    "Analogspiel",
+    "Synchronspiel"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Kinder und Junggebliebene erfreuen sich an Beatrix Potters Kinderbuch über …?",
+   "correct": "Peter Hase",
+   "wrong": [
+    "Martin Hamster",
+    "Paul Maus",
+    "Leo Ratte"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Haben Sonne und Mond von der Erde aus gesehen einen Winkelabstand von 180 Grad, spricht man von einer …?",
+   "correct": "Opposition",
+   "wrong": [
+    "Fraktion",
+    "Regierung",
+    "Koalition"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Das Kürzel „q.e.d.“ am Ende eines mathematischen Beweises steht für „quod erat …“?",
+   "correct": "demonstrandum",
+   "wrong": [
+    "dilettantum",
+    "dividendum",
+    "disputatum"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welche dieser Flaggen hat nicht die zwei Farben rot und weiß?",
+   "correct": "Schweden",
+   "wrong": [
+    "Schweiz",
+    "Österreich",
+    "Polen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie verabschiedete sich Ex-Bayern-Trainer Trapattoni bei der legendären Pressekonferenz im März 1998?",
+   "correct": "Ich habe fertig!",
+   "wrong": [
+    "Danke, Anke!",
+    "Ciao, ciao bambini!",
+    "Alles wird gut!"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Der erste Harry-Potter-Band heißt „Harry Potter und …“?",
+   "correct": "der Stein der Weisen",
+   "wrong": [
+    "die Kammer des Schreckens",
+    "der Gefangene von Askaban",
+    "der Feuerkelch"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Die TV-Serie „Löwengrube - Die Grandauers und ihre Zeit“ spielt in der Stadt …?",
+   "correct": "München",
+   "wrong": [
+    "Nürnberg",
+    "Straubing",
+    "Augsburg"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "In welcher Kunstepoche war der „Dreißigjährige Krieg“?",
+   "correct": "Barock",
+   "wrong": [
+    "Renaissance",
+    "Klassik",
+    "Jugendstil"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welcher dieser Planeten zählt zu den äußeren Planeten?",
+   "correct": "Jupiter",
+   "wrong": [
+    "Merkur",
+    "Venus",
+    "Erde"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Wer an einer Glutenunverträglichkeit leidet, sollte …?",
+   "correct": "kein Weißbrot essen",
+   "wrong": [
+    "nie an Rosinen riechen",
+    "auf Alkohol verzichten",
+    "nicht zu viel fernsehen"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist keine Winkelfunktion?",
+   "correct": "Numerus",
+   "wrong": [
+    "Sinus",
+    "Kosinus",
+    "Tangens"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wer würde Wand an Wand wohnen, wenn das Sonnensystem eine Reihenhaussiedlung wäre?",
+   "correct": "Jupiter und Saturn",
+   "wrong": [
+    "Venus und Uranus",
+    "Erde und Neptun",
+    "Mars und Merkur"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Was macht man, wenn man SUP betreibt?",
+   "correct": "Paddeln im Stehen",
+   "wrong": [
+    "Putzen mit Soda",
+    "Picknicken am See",
+    "Pendeln mit Öffis"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Elementsymbol hat Stickstoff im Periodensystem?",
+   "correct": "N",
+   "wrong": [
+    "S",
+    "St",
+    "A"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Ein James-Bond-Film heißt „Der Mann mit …“?",
+   "correct": "dem goldenen Colt",
+   "wrong": [
+    "den goldenen Zähnen",
+    "dem goldenen Adler",
+    "den goldenen Spezialitäten"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Flan ist ein typisch …?",
+   "correct": "spanisches Dessert",
+   "wrong": [
+    "tschechischer Branntwein",
+    "dänischer Käse",
+    "polnisches Gebäck"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welche Samenkörner werden als Superfood angepriesen und in Smoothies, Marmeladen und Brotteigen verarbeitet?",
+   "correct": "Chia",
+   "wrong": [
+    "Senf",
+    "Mohn",
+    "Kümmel"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was wird in Sievert gemessen?",
+   "correct": "Strahlenbelastung",
+   "wrong": [
+    "Luftdruck",
+    "Gehirnströme",
+    "Negative Kalorien"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was hat sicherlich fast jeder Österreicher in der Küche?",
+   "correct": "Eiskasten",
+   "wrong": [
+    "Desserttruhe",
+    "Cremebox",
+    "Schokoladenkiste"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was ist neben Cassislikör Bestandteil eines Kir royal?",
+   "correct": "Champagner",
+   "wrong": [
+    "Wodka",
+    "Burgunder",
+    "Limonade"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches Märchen beginnt, bevor die Titelfigur überhaupt geboren ist?",
+   "correct": "Dornröschen",
+   "wrong": [
+    "Aschenputtel",
+    "Rotkäppchen",
+    "Frau Holle"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie viele Kinder gehen insgesamt in einer Polonaise mit, wenn das elfte Kind von vorne zugleich das neunte von hinten ist?",
+   "correct": "19",
+   "wrong": [
+    "18",
+    "20",
+    "21"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Vertreter welches Sternzeichens können sowohl am Jahresanfang als auch am Jahresende geboren sein?",
+   "correct": "Steinbock",
+   "wrong": [
+    "Schütze",
+    "Skorpion",
+    "Wassermann"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "In welcher Stadt gab es 1918 einen Matrosenaufstand?",
+   "correct": "Kiel",
+   "wrong": [
+    "Hamburg",
+    "Schwerin",
+    "Elmshorn"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welches Gemälde wurde 2022 im Louvre mit Torte beschmiert?",
+   "correct": "Mona Lisa",
+   "wrong": [
+    "Das Abendmahl",
+    "Der Schrei",
+    "Das Mädchen mit dem Perlenohrring"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie viele Bundesländer von Österreich muss man mindestens durchfahren, wenn man von Deutschland nach Italien will?",
+   "correct": "eins",
+   "wrong": [
+    "zwei",
+    "drei",
+    "alle"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Die 1914 vollendete Ankeruhr in Wien mit ihren wandernden Figuren ist ein Werk des …?",
+   "correct": "Jugendstils",
+   "wrong": [
+    "Rokokos",
+    "Barocks",
+    "Biedermeiers"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "In welchem literarischen Werk herrscht die Kindliche Kaiserin?",
+   "correct": "Die unendliche Geschichte",
+   "wrong": [
+    "Der Herr der Ringe",
+    "Die Chroniken von Narnia",
+    "Der dunkle Turm"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Das französische Wort für „gestern“ ist …?",
+   "correct": "hier",
+   "wrong": [
+    "morgen",
+    "da",
+    "hinten"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Bei welchem Himmelskörper vergrößert sich der Abstand zur Erde jährlich um ca. 3,8 cm?",
+   "correct": "Mond",
+   "wrong": [
+    "Sonne",
+    "Venus",
+    "Mars"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "In welchem Jahr wurde Leo Tolstoi geboren?",
+   "correct": "1828",
+   "wrong": [
+    "1628",
+    "1728",
+    "1928"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "„Mr. und Mrs. Dursley im Ligusterweg Nummer 4 waren stolz darauf, ganz und gar normal zu sein“ – so beginnt die …?",
+   "correct": "Harry Potter-Saga",
+   "wrong": [
+    "Twilight-Romane",
+    "Krieg-der-Sterne-Filme",
+    "Herr-der-Ringe-Trilogie"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wie lautet das Jugendwort des Jahres 2020?",
+   "correct": "Lost",
+   "wrong": [
+    "Cringe",
+    "Wild",
+    "Ehrenmann/frau"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wie wird die flämische Sprache auch bezeichnet?",
+   "correct": "belgisches Niederländisch",
+   "wrong": [
+    "friesisches Dänisch",
+    "wallonisches Deutsch",
+    "holländisches Französisch"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wie heißen die putzigen Weltraumtierchen, die sich auf dem „Raumschiff Enterprise“ ausbreiten?",
+   "correct": "Tribbles",
+   "wrong": [
+    "Fraggles",
+    "Gremlins",
+    "Muggels"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Phobos und Deimos …?",
+   "correct": "umkreisen den Mars",
+   "wrong": [
+    "gründeten Paris",
+    "halten den Fuß zusammen",
+    "haben gelbe Blüten"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was isst man in Frankreich, wenn man „barbe à papa“, also „Papas Bart“, verspeist?",
+   "correct": "Zuckerwatte",
+   "wrong": [
+    "Softeis",
+    "Lakritzschnecke",
+    "Popcorn"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Die Jakobsmuschel gilt als Erkennungszeichen der …?",
+   "correct": "christlichen Pilger",
+   "wrong": [
+    "Sterneköche",
+    "Fischer",
+    "singenden Pudelfrauchen"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was bedeutet der französische Schlossname „Sanssouci“ auf Deutsch?",
+   "correct": "Ohne Sorgen",
+   "wrong": [
+    "Kein Krieg",
+    "Keine Hungersnot",
+    "Deutschland für immer!"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Bei welcher mathematischen Denkaufgabe steht ein Kandidat vor dem Rätsel der drei Türen?",
+   "correct": "Ziegenproblem",
+   "wrong": [
+    "Katzenproblem",
+    "Hasenproblem",
+    "Putenproblem"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Fluor und Chlor sind beide …?",
+   "correct": "Halogene",
+   "wrong": [
+    "Alkalimetalle",
+    "Erdalkalimetalle",
+    "Edelgase"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welcher pH-Wert ist der sauerste?",
+   "correct": "0",
+   "wrong": [
+    "5",
+    "9",
+    "14"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Der Stern „Beteigeuze“ ist im Sternbild …?",
+   "correct": "Orion",
+   "wrong": [
+    "Luftpumpe",
+    "Rabe",
+    "Kleiner Bär"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welche Kunstepoche prägte den Anfang des 20. Jahrhunderts?",
+   "correct": "Jugendstil",
+   "wrong": [
+    "Barock",
+    "Renaissance",
+    "Klassik"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welches dieser Ereignisse geschah nicht an einem 9. November?",
+   "correct": "Der Baubeginn der Berliner Mauer",
+   "wrong": [
+    "Die Ausrufung der Republik 1918",
+    "Die Reichspogromnacht",
+    "Der Mauerfall"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Den wievielten Hochzeitstag feiert ein Paar, wenn es die Rosenhochzeit feiert?",
+   "correct": "10.",
+   "wrong": [
+    "1.",
+    "5.",
+    "8."
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wobei handelt es sich nicht um einen Wirbelsturm?",
+   "correct": "Monsun",
+   "wrong": [
+    "Taifun",
+    "Hurrikan",
+    "Tornado"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches Land verrät durch seinen Namen, an welchem Breitengrad es liegt?",
+   "correct": "Ecuador",
+   "wrong": [
+    "Brasilien",
+    "Paraguay",
+    "Venezuela"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches ist eine Primzahl, deren Quersumme ebenfalls eine Primzahl ist?",
+   "correct": "67",
+   "wrong": [
+    "37",
+    "81",
+    "59"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was gibt man laut Hausfrauentipp mit in den Wäschetrockner, damit Daunenjacken nach dem Waschen wieder fluffig werden?",
+   "correct": "Tennisbälle",
+   "wrong": [
+    "Federbälle",
+    "Schmetterbälle",
+    "Schneebälle"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was versteht man in Österreich unter Paradeiser?",
+   "correct": "Tomate",
+   "wrong": [
+    "Kondom",
+    "Fallschirm",
+    "Gletscher"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Tortilla ist die typische spanische Variante …?",
+   "correct": "des Omeletts",
+   "wrong": [
+    "des Apfelstrudels",
+    "der Lasagne",
+    "der Maultasche"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Auf einem Odontologen-Kongress kreisen die Themen um …?",
+   "correct": "Zähne",
+   "wrong": [
+    "Augen",
+    "Ohren",
+    "Nasen"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Wo unterscheidet man zwischen dorischer, ionischer und korinthischer Ordnung?",
+   "correct": "Baukunst",
+   "wrong": [
+    "Mathematik",
+    "Ringkampf",
+    "Bibliothekswesen"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Agatha Christies Meisterdetektiv Hercule Poirot, der 1920 erstmals ermittelte, emigrierte im 1. Weltkrieg von Belgien nach …?",
+   "correct": "Großbritannien",
+   "wrong": [
+    "Italien",
+    "Amerika",
+    "Frankreich"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wo findet man den zur Farbenherstellung verwendeten Ocker?",
+   "correct": "Erdboden",
+   "wrong": [
+    "Eidotter",
+    "Blütenstaub",
+    "Fischrogen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher Kleinstaat in Europa liegt in den Pyrenäen?",
+   "correct": "Andorra",
+   "wrong": [
+    "Liechtenstein",
+    "San Marino",
+    "Vatikan-Stadt"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem Land ist, wie in Großbritannien, Linksverkehr?",
+   "correct": "Japan",
+   "wrong": [
+    "Griechenland",
+    "Schweiz",
+    "USA"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wenn ein Mensch 90 Jahre alt wird, hat er 30 Jahre seines Lebens womit verbracht?",
+   "correct": "Schlafen",
+   "wrong": [
+    "Essen",
+    "Duschen",
+    "Zähne putzen"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie lang ist die reguläre Probezeit beim Führerschein?",
+   "correct": "2 Jahre",
+   "wrong": [
+    "6 Monate",
+    "1 Jahr",
+    "3 Jahre"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "In welchem Märchen passen in der Urfassung der Hauptfigur infolge einer Affäre die Kleider nicht mehr?",
+   "correct": "Rapunzel",
+   "wrong": [
+    "Aschenputter",
+    "Schneewittchen",
+    "Dornröschen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Jahreszeit fand die Fußball-WM 2022 in Katar statt?",
+   "correct": "Winter",
+   "wrong": [
+    "Frühling",
+    "Sommer",
+    "Herbst"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "In welchem Land befindet sich die Hogwarts Schule?",
+   "correct": "Schottland",
+   "wrong": [
+    "England",
+    "Wales",
+    "Nordirland"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "In welchem Jahr gab es in Deutschland zwei Nationalfeiertage?",
+   "correct": "1990",
+   "wrong": [
+    "1953",
+    "1961",
+    "1989"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wieviele Monde hat der Planet Mars?",
+   "correct": "zwei",
+   "wrong": [
+    "gar keinen",
+    "einen",
+    "drei"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher Längengrad ist für die Mitteleuropäische Zeit maßgeblich?",
+   "correct": "15 Grad Ost",
+   "wrong": [
+    "5 Grad West",
+    "50 Grad West",
+    "150 Grad Ost"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Die längste Zeit, die ein Astronaut bislang zwischen Landung und Abflug auf dem Mond verbracht hat, beträgt gut …?",
+   "correct": "3 Tage",
+   "wrong": [
+    "3 Minuten",
+    "3 Stunden",
+    "3 Wochen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie viele 8000er Berge gibt es?",
+   "correct": "14",
+   "wrong": [
+    "10",
+    "12",
+    "16"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wie viele Miss-Marple-Filme gab es mit Margaret Rutherford in der Titelrolle?",
+   "correct": "4",
+   "wrong": [
+    "3",
+    "5",
+    "6"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer erreichte unter anderem durch den Dialog „Nein! – Doch! – Ohhh!“ Kultstatus?",
+   "correct": "Louis de Funès",
+   "wrong": [
+    "Heinz Erhardt",
+    "Bud Spencer",
+    "Rudi Carell"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Was antworten Abahachi und Ranger, als einer von Santa Marias Männern in „Der Schuh des Manitu“ laut „Indianer!“ schreit?",
+   "correct": "Servus!",
+   "wrong": [
+    "Grüß Gott!",
+    "Pfiat di!",
+    "Saupreiß, damischer!"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Was ist auf der argentinischen Flagge abgebildet?",
+   "correct": "Sonne",
+   "wrong": [
+    "Planet",
+    "Komet",
+    "Umriss von Argentinien"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Ein Kreis mit einem Umfang von 3.141,6 Metern hat einen Durchmesser von ziemlich genau …?",
+   "correct": "1 km",
+   "wrong": [
+    "0,1 km",
+    "10 km",
+    "100 km"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was kennzeichnet Probiotika, die beispielweise in probiotischen Joghurts zu finden sind?",
+   "correct": "Lebende Mikroorganismen",
+   "wrong": [
+    "laktosefreie Traubenzucker",
+    "aufbereitete Tierfette",
+    "linksdrehende Hefepilze"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welcher griechische Sagenheld bestraft sich selbst für seine Taten, indem er sich die Augen aussticht?",
+   "correct": "Ödipus",
+   "wrong": [
+    "Achilles",
+    "Paris",
+    "Odysseus"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Für die Hauptrolle in welchem Film wurde Natalie Portman mit dem Oscar ausgezeichnet?",
+   "correct": "Black Swan",
+   "wrong": [
+    "Blue Bird",
+    "White Eagle",
+    "Pink Duck"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In welchem Land regiert der „POTUS“?",
+   "correct": "USA",
+   "wrong": [
+    "Frankreich",
+    "Russland",
+    "China"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Für was steht der Buchstabe „M“ im Name des Schiffs „RMS Titanic“?",
+   "correct": "Mail",
+   "wrong": [
+    "Military",
+    "Monarch",
+    "Medical"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Der hellste Stern im Sternbild Orion heißt …?",
+   "correct": "Rigel",
+   "wrong": [
+    "Schlüssel",
+    "Schloss",
+    "Gitter"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "„Noli turbare circulos meos“ waren die letzten Worte von …?",
+   "correct": "Archimedes",
+   "wrong": [
+    "Pythagoras",
+    "Aristoteles",
+    "Sokrates"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "In welcher Serie bastelt sich der „Held“ Hilfsmittel, die er gesammelt hat?",
+   "correct": "MacGyver",
+   "wrong": [
+    "Ein Colt für alle Fälle",
+    "Magnum",
+    "Knight Rider"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "In welchem Jahr war der D-Day?",
+   "correct": "1944",
+   "wrong": [
+    "1940",
+    "1942",
+    "1946"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Zu wem „sagte“ Michail Gorbatschow den berühmten Satz „Wer zu spät kommt, den bestraft das Leben“?",
+   "correct": "Erich Honecker",
+   "wrong": [
+    "Hans-Dietrich Genscher",
+    "Walter Ulbricht",
+    "Helmut Kohl"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Was ist das Zunftzeichen von Bäckereien?",
+   "correct": "Breze",
+   "wrong": [
+    "Croissant",
+    "Semmel",
+    "Ofen"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wer starb durch ein Attentat?",
+   "correct": "Kaiserin Sisi",
+   "wrong": [
+    "Katharina die Große",
+    "Queen Victoria",
+    "Maria Theresia"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer spielte Tracy di Vicenzo, die James Bond in „Im Geheimdienst Ihrer Majestät“ heiratet?",
+   "correct": "Diana Rigg",
+   "wrong": [
+    "Honor Blackman",
+    "Ursula Andress",
+    "Eva Green"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Das Jahr 2022 ist laut chinesischer Astrologie das Jahr …?",
+   "correct": "des Tigers",
+   "wrong": [
+    "der Schlange",
+    "der Ratte",
+    "des Drachen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie nennt man im Tennis den Gewinn eines gegnerischen Aufschlagspiels?",
+   "correct": "Break",
+   "wrong": [
+    "Slice",
+    "Volley",
+    "Topspin"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Auf welchen Namen wurde das chemische Element mit der Ordnungszahl 110 im Jahr 2003 getauft?",
+   "correct": "Darmstadtium",
+   "wrong": [
+    "Bonnium",
+    "Oldenburgium",
+    "Weimarium"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Das Jahr 2021 ist laut chinesischem Horoskop das Jahr …?",
+   "correct": "des Büffels",
+   "wrong": [
+    "der Schlange",
+    "des Hasen",
+    "des Hahns"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Ernie und Bert sind populäre Beispiele für sogennante …?",
+   "correct": "Klappmaulfiguren",
+   "wrong": [
+    "Plappermaulpuppen",
+    "Breitmaulköpfe",
+    "Schleckermaulmarionetten"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Auf welcher Insel lebt das Urmel aus dem Eis?",
+   "correct": "Titiwu",
+   "wrong": [
+    "Liliput",
+    "Lummerland",
+    "Taka-Tuka-Land"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was liegt bei einem Regenbogen - in der vereinfachten Darstellung mit den sieben Spektralfarben - nicht direkt nebeneinander?",
+   "correct": "Blau und Rot",
+   "wrong": [
+    "Gelb und Grün",
+    "Rot und Orange",
+    "Grün und Blau"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welcher umgangssprachliche Ausdruck hat sich für ein ziemlich kleines Display eingebürgert?",
+   "correct": "Mäusekino",
+   "wrong": [
+    "Ameisenbildschirm",
+    "Mottscheibe",
+    "Floh-TV"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wieviele Bundesländer hat Österreich?",
+   "correct": "9",
+   "wrong": [
+    "10",
+    "11",
+    "12"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wer hat den ersten Physik-Nobelpreis gewonnen?",
+   "correct": "Wilhelm Conrad Röntgen",
+   "wrong": [
+    "Niels Bohr",
+    "Marie Curie",
+    "Otto Hahn"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Der wievielte Bundeskanzler der Bundesrepublik Deutschland war Olaf Scholz?",
+   "correct": "9.",
+   "wrong": [
+    "3.",
+    "5.",
+    "7."
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "„Der Sandmann“ ist eine Novelle von …?",
+   "correct": "E. T. A. Hoffmann",
+   "wrong": [
+    "Friedrich Schiller",
+    "Coppelius",
+    "Johann Wolfgang v. Goethe"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "In welche Literaturepoche muss man Joseph von Eichendorff einordnen?",
+   "correct": "Romantik",
+   "wrong": [
+    "Klassik",
+    "Moderne",
+    "Mittelalter"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem Land befindet sich der Krüger Nationalpark?",
+   "correct": "Südafrika",
+   "wrong": [
+    "Australien",
+    "Vietnam",
+    "Tschechien"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Ein Song von ABBA heißt „Lay all your love on …“?",
+   "correct": "Me",
+   "wrong": [
+    "You",
+    "Him",
+    "Her"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Zu den fünf Disziplinen des Pentathlons im antiken Griechenland zählten Lauf, Weitsprung, Diskuswurf, Ringen und …?",
+   "correct": "der Speerwurf",
+   "wrong": [
+    "das Lanzenstechen",
+    "das Bogenschießen",
+    "der Schwertkampf"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "International berühmt wurde Emilia Clarke durch die Erfolgsserie „Game of Thrones“ mit ihrer Rolle als…",
+   "correct": "Daenerys Targaryen",
+   "wrong": [
+    "Bellatrix Lestrange",
+    "Dolores Umbridge",
+    "Fleur Delacour"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Betragen die Seitenlängen bei einem Dreieck 3, 4 und 5 cm, dann handelt es sich definitiv um welches Dreieck?",
+   "correct": "rechtwinkliges",
+   "wrong": [
+    "spitzwinkliges",
+    "stumpfwinkliges",
+    "gleichwinkliges"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Eine der vier Grundkräfte der Physik ist die …?",
+   "correct": "Gravitation",
+   "wrong": [
+    "Corioliskraft",
+    "Wärmeleitung",
+    "Elektrizität"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Für welches Buch bekam Thomas Mann 1929 den Literaturnobelpreis?",
+   "correct": "Buddenbrooks",
+   "wrong": [
+    "Doktor Faustus",
+    "Der Zauberberg",
+    "der Tod von Venedig"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Mit welcher Tastenkombination kann man ein Computerprogramm schließen?",
+   "correct": "Alt+F4",
+   "wrong": [
+    "Strg+C",
+    "Leertaste+Enter",
+    "Entf+X"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In wie viele Arrondissements ist Paris aufgeteilt?",
+   "correct": "20",
+   "wrong": [
+    "5",
+    "10",
+    "15"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Die Zeile „Drum prüfe, wer sich ewig bindet“ stammt aus einem Gedicht von …?",
+   "correct": "Schiller",
+   "wrong": [
+    "Heine",
+    "Goethe",
+    "Mörike"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Zu den bekanntesten Anlagemünzen der Welt zählt der kanadische „…“?",
+   "correct": "Maple Leaf",
+   "wrong": [
+    "Karibu",
+    "Canada Day",
+    "Lumberjack"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Gimpel-Männchen beeindrucken die Weibchen mit ihrer auffälligen Brustfärbung in …?",
+   "correct": "Rosenrot",
+   "wrong": [
+    "Erbsengrün",
+    "Sonnengelb",
+    "Veilchenblau"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welche Stadt ist laut Nibelungenlied die Heimat des Helden Siegfried?",
+   "correct": "Xanten",
+   "wrong": [
+    "Trier",
+    "Koblenz",
+    "Speyer"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "„Radieschen“ stammt von „radix“, dem lateinischen Wort für …?",
+   "correct": "Wurzel",
+   "wrong": [
+    "rot",
+    "klein",
+    "Gurke"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Das einzige Nachbarbundesland von Wien ist …?",
+   "correct": "Niederösterreich",
+   "wrong": [
+    "Oberösterreich",
+    "Tirol",
+    "Burgenland"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "An welchem Breitengrad wurde Vietnam geteilt?",
+   "correct": "17.",
+   "wrong": [
+    "7.",
+    "27.",
+    "37."
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welche Elementarteilchen werden bei einer Säure-Base-Reaktion „übertragen“?",
+   "correct": "Protonen",
+   "wrong": [
+    "Ganze Atome",
+    "Elektronen",
+    "Neutronen"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wie hieß die erste Frau von Heinrich VIII?",
+   "correct": "Katharina von Aragon",
+   "wrong": [
+    "Anne Boleyn",
+    "Jane Seymour",
+    "Anna von Kleve"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welcher Politiker hat den legendären Satz „Niemand hat die Absicht eine Mauer zu bauen“ gesagt?",
+   "correct": "Walter Ulbricht",
+   "wrong": [
+    "Hans-Dietrich Genscher",
+    "Erich Honecker",
+    "Helmut Kohl"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Das niederschlagsreiche Winterregengebiet im Norden der Arabischen Halbinsel heißt auch „Fruchtbarer …“?",
+   "correct": "Halbmond",
+   "wrong": [
+    "Saturnring",
+    "Sonnenstrahl",
+    "Venussatellit"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Nach welchen beiden Kontinenten wurden zwei chemische Elemente benannt?",
+   "correct": "Amerika und Europa",
+   "wrong": [
+    "Amerika und Asien",
+    "Europa und Asien",
+    "Südamerika und Europa"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welche Antikörper hat die Blutgruppe 0?",
+   "correct": "A und B",
+   "wrong": [
+    "A",
+    "B",
+    "gar keine"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wo muss man hinreisen, um Syrakus, die Geburtsstadt von Archimedes, zu besichtigen?",
+   "correct": "Sizilien",
+   "wrong": [
+    "Kreta",
+    "Djerba",
+    "Cres"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie lautet die chemische Formel für Propan?",
+   "correct": "C3H8",
+   "wrong": [
+    "CH4",
+    "C2H6",
+    "C4H10"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Ein Buch von Friedrich Dürrenmatt heißt „Der Richter und sein …“?",
+   "correct": "Henker",
+   "wrong": [
+    "Polizist",
+    "Vollstrecker",
+    "Begleiter"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Als Publikumsmagnet erwies sich 2014 der französische Kinofilm „Monsieur Claude und …“?",
+   "correct": "seine Töchter",
+   "wrong": [
+    "der Duft von Curry",
+    "die Suche nach dem Glück",
+    "das Flüstern der Ewigkeit"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was besteht aus Somata, Axonen und Dendriten?",
+   "correct": "Nervenzellen",
+   "wrong": [
+    "Stromkabel",
+    "Milchstraße",
+    "Homers 'Ilias'"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem Land befindet sich die Stadt Bangalore?",
+   "correct": "Indien",
+   "wrong": [
+    "Togo",
+    "Frankreich",
+    "Mexico"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was ist in dem Satz „Ich habe die Antwort gewusst“ das Perfektpartizip?",
+   "correct": "gewusst",
+   "wrong": [
+    "ich",
+    "habe",
+    "die Antwort"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Ein Buch von Edgar Wallace heißt „Bei den drei …?“?",
+   "correct": "Eichen",
+   "wrong": [
+    "Buchen",
+    "Birken",
+    "Linden"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Bei welcher berühmten Organisation verbirgt sich hinter einem der Buchstaben der Name eines Weltmeeres?",
+   "correct": "NATO",
+   "wrong": [
+    "EU",
+    "UNO",
+    "OPEC"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Der Vater von Hänsel und Gretel war ein armer …?",
+   "correct": "Holzhacker",
+   "wrong": [
+    "Schneider",
+    "Schuster",
+    "Müller"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Botanisch gesehen ist die Banane …?",
+   "correct": "eine Beere",
+   "wrong": [
+    "eine Nuss",
+    "eine Steinfrucht",
+    "eine Schote"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welcher US-Präsident war bisher der einzige, der von seinem Amt zurücktrat?",
+   "correct": "Richard Nixon",
+   "wrong": [
+    "Grover Cleveland",
+    "Harry S. Truman",
+    "Gerald Ford"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches dieser chemischen Elemente ist kein Edelgas?",
+   "correct": "Kohlenstoff",
+   "wrong": [
+    "Xenon",
+    "Helium",
+    "Neon"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welcher ehemalige französische Staatspräsident wollte aus Frankreich eine Atommacht machen?",
+   "correct": "Charles de Gaulle",
+   "wrong": [
+    "Georges Pompidou",
+    "Valerie Giscard d'Estaing",
+    "Francois Mitterand"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Der Song „Perfect“ wurde gesungen von …?",
+   "correct": "Ed Sheeran",
+   "wrong": [
+    "Olivia Rodrigo",
+    "Dylan Conrique",
+    "David Guetta"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Die Paukentreppe findet man im …?",
+   "correct": "menschlichen Innenohr",
+   "wrong": [
+    "Uhrwerk",
+    "Schloss Hellbrunn",
+    "Viertaktmotor"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Fachleute unterscheiden zwischen bürgerlicher, nautischer und astronomischer…",
+   "correct": "Dämmerung",
+   "wrong": [
+    "Sommerzeit",
+    "Wolkenbildung",
+    "Mondphase"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie beginnt die Fibonacci-Folge?",
+   "correct": "1, 1, 2, 3, 5",
+   "wrong": [
+    "1, 2, 3, 4, 5",
+    "1, 3, 5, 7, 9",
+    "1, 1, 2, 2, 3"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "In welcher Stadt wurde Karl der Große zum Kaiser gekrönt?",
+   "correct": "Rom",
+   "wrong": [
+    "Köln",
+    "Aachen",
+    "München"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Was steht auf dem Nummernschild des DeLoreans im Film „Zurück in die Zukunft I“?",
+   "correct": "OUTATIME",
+   "wrong": [
+    "2COOL4SCHOOL",
+    "HEREWEGO",
+    "2FAST4YOU"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In der Welt des Sports ist Heptathlon die internationale Bezeichnung für den …?",
+   "correct": "Siebenkampf",
+   "wrong": [
+    "Dreisprung",
+    "modernen Fünfkampf",
+    "Zehnkampf"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wie viele seiner sechs Ehefrauen ließ Heinrich VIII. hinrichten?",
+   "correct": "zwei",
+   "wrong": [
+    "eine",
+    "vier",
+    "alle sechs"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer war bereits im zarten Alter von 14 Jahren erstmals für den Oscar nominiert?",
+   "correct": "Jodie Foster",
+   "wrong": [
+    "Meryl Streep",
+    "Angelina Jolie",
+    "Scarlett Johansson"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Zu den besten Reiterinnen ihrer Zeit zählte man vor über 140 Jahren …?",
+   "correct": "Kaiserin Sisi",
+   "wrong": [
+    "Johanna von Orleans",
+    "Marie Curie",
+    "Constanze Mozart"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Auf Höhe welchen Breitengrades befindet sich die Demarkationslinie, die Nord- und Südkorea teilt?",
+   "correct": "38.",
+   "wrong": [
+    "18.",
+    "28.",
+    "48."
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welcher Versuch gilt als eines der am längsten laufenden Laborexperimente der Welt?",
+   "correct": "Pechtropfenexperiment",
+   "wrong": [
+    "Goldtropfexperiment",
+    "Eisentropfexperiment",
+    "Platintropfexperiment"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Die Titelmusik zum Film Titanic heißt „My Heart will go on“ und wurde gesungen von …?",
+   "correct": "Celine Dion",
+   "wrong": [
+    "Adele",
+    "Rihanna",
+    "Whitney Houston"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welche chemische Verbindung ist nichts anderes als „Wasserstoffcarbonat“?",
+   "correct": "Kohlensäure",
+   "wrong": [
+    "Salpetersäure",
+    "Schwefelsäure",
+    "Phosphorsäure"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem Land starb Erich Honecker?",
+   "correct": "Chile",
+   "wrong": [
+    "Brasilien",
+    "Argentinien",
+    "Bolivien"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Die EURion-Konstellation verhindert das …?",
+   "correct": "Kopieren von Geldscheinen",
+   "wrong": [
+    "Fahren ohne Führerschein",
+    "Hinterziehen von Steuern",
+    "Hacken von Computer"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Für wessen Rechte kämpfte Rosa Parks?",
+   "correct": "Schwarze",
+   "wrong": [
+    "Juden",
+    "Frauen",
+    "Kinder"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welche Blutgruppe ist weltweit besonders selten?",
+   "correct": "AB-",
+   "wrong": [
+    "0+",
+    "A+",
+    "B+"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Welches Tier zählt zur selben zoologischen Klasse wie der Delfin?",
+   "correct": "Goldhamster",
+   "wrong": [
+    "Goldfasan",
+    "Goldkäfer",
+    "Goldfisch"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wenn man die Salinität ermittelt, ist man von Beruf am ehesten …?",
+   "correct": "Meeresforscher",
+   "wrong": [
+    "Aktienhändler",
+    "Kfz-Meister",
+    "Staatsanwalt"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie nennt man ein übers Internet verabredetes Treffen Hunderter von Menschen?",
+   "correct": "Flashmob",
+   "wrong": [
+    "Flashback",
+    "Flashlight",
+    "Flashgordon"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wie heißt der kleine Drache aus „Harry Potter“, dessen Ei Hagrid beim Spielen gewonnen hat?",
+   "correct": "Norbert",
+   "wrong": [
+    "Rüdiger",
+    "Karlheinz",
+    "Manfred"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie lautet der zweite Vorname des US-Ex-Präsidenten George W. Bush?",
+   "correct": "Walker",
+   "wrong": [
+    "Walter",
+    "Washington",
+    "William"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Europa ist ein Mond des …?",
+   "correct": "Jupiters",
+   "wrong": [
+    "Mars",
+    "Saturns",
+    "Merkurs"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Die „Axe historique“ befindet sich in welcher französischen Stadt?",
+   "correct": "Paris",
+   "wrong": [
+    "Marseille",
+    "Lille",
+    "Rennes"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Bis zu wie vielen Minuten gilt das Stehenlassen eines Fahrzeugs laut Straßenverkehrsordnung noch als Halten?",
+   "correct": "3 Minuten",
+   "wrong": [
+    "1 Minute",
+    "2 Minuten",
+    "5 Minuten"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches Bauwerk wurde 2022 durch eine neue Antenne um 6 Meter höher?",
+   "correct": "Eiffelturm",
+   "wrong": [
+    "Freiheitsstatue",
+    "Cheops-Pyramide",
+    "Brandenburger Tor"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "In welcher Grotte in Rom wurden Romulus und Remus angeblich von einer Wölfin aufgezogen?",
+   "correct": "Lupercal",
+   "wrong": [
+    "Cuniculus",
+    "Ursalia",
+    "Vulpecula"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie endete das Fußball-WM-Finale 2018 zwischen Frankreich und Kroatien?",
+   "correct": "4:2",
+   "wrong": [
+    "2:1",
+    "3:1",
+    "3:2"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welcher dieser Planeten ist von der Erde aus für gewöhnlich nicht um Mitternacht zu sehen?",
+   "correct": "Venus",
+   "wrong": [
+    "Jupiter",
+    "Saturn",
+    "Mars"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welcher Stadt befindet sich der Hauptsitz der UNESCO?",
+   "correct": "Paris",
+   "wrong": [
+    "Berlin",
+    "Moskau",
+    "London"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Manch ein Englischschüler erinnert sich: „I am looking forward …“?",
+   "correct": "to going home",
+   "wrong": [
+    "going home",
+    "to go home",
+    "to went home"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Binnenländer ist komplett in einem anderen Land „eingeschlossen“?",
+   "correct": "Lesotho",
+   "wrong": [
+    "Burkina Faso",
+    "Mongolei",
+    "Luxemburg"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was wird im DESY in Hamburg erforscht?",
+   "correct": "Elementarteilchen",
+   "wrong": [
+    "Meeresströmungen",
+    "Tropenkrankheiten",
+    "DNS"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Wolfgang Amadeus Mozarts Ehefrau Constanze war die Cousine des Komponisten …?",
+   "correct": "Carl Maria von Weber",
+   "wrong": [
+    "Georg Friedrich Händel",
+    "Gustav Mahler",
+    "Robert Schumann"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wer führte die Regierung der Republik China an, als sie sich 1949 nach Taiwan zurückzog?",
+   "correct": "Chiang Kai-Shek",
+   "wrong": [
+    "Mao Zedong",
+    "Ho Chi Minh",
+    "Zhou Enlai"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wer war die erste Frau, die mit dem Nobelpreis ausgezeichnet wurde?",
+   "correct": "Marie Curie",
+   "wrong": [
+    "Bertha von Suttner",
+    "Selma Lagerlöf",
+    "Else Lasker-Schüler"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Von welchem Krieg handelt der Anti-Kriegs-Film „Apocalypse Now“?",
+   "correct": "Vietnam-Krieg",
+   "wrong": [
+    "Korea-Krieg",
+    "1. Weltkrieg",
+    "2. Weltkrieg"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Die Behausung des Philosophen Diogenes war …?",
+   "correct": "eine Tonne",
+   "wrong": [
+    "ein Hühnerstall",
+    "ein Kamin",
+    "ein Treibhaus"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "„Pun“ ist das englische Wort für …?",
+   "correct": "ein Wortspiel",
+   "wrong": [
+    "altes Brot",
+    "ein Theaterstück",
+    "das Periodensystem der Elemente"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Mit welchem Zeichen signalisierte der Komplize des Quizbetrügers Charles Ingram in der englischen Version von „Wer wird Millionär?“ die richtige Antwort?",
+   "correct": "Husten",
+   "wrong": [
+    "Niesen",
+    "Räuspern",
+    "Gähnen"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wie hieß die Bretagne in der Antike?",
+   "correct": "Aremorica",
+   "wrong": [
+    "Aquitania",
+    "Belgica",
+    "Lusitania"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was ist Taboule?",
+   "correct": "Salat",
+   "wrong": [
+    "Vorspeise",
+    "Nachspeise",
+    "Fleischgericht"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welchen Beruf übte Ronald Reagan aus, bevor er in die Politik ging?",
+   "correct": "Schauspieler",
+   "wrong": [
+    "Wissenschaftler",
+    "Historiker",
+    "Bäcker"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welche Stadt hieß bis 1924 „Kristiania“?",
+   "correct": "Oslo",
+   "wrong": [
+    "Kopenhagen",
+    "Stockholm",
+    "Helsinki"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wer war Bartholomew Roberts (1682-1722)?",
+   "correct": "Pirat",
+   "wrong": [
+    "Gouverneur",
+    "Missionar",
+    "Erfinder"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Die Verzweiflung über seine zunehmende Taubheit beschrieb Beethoven in einem Brief an seine Brüder, dem sogenannten …?",
+   "correct": "Heiligenstädter Testament",
+   "wrong": [
+    "Asperner Manifest",
+    "Siebenhirtner Vermächtnis",
+    "Lainzer Dokument"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welcher Literaturklassiker stammt aus der Feder eines Mannes?",
+   "correct": "Emilia Galotti",
+   "wrong": [
+    "Onkel Toms Hütte",
+    "Stolz und Vorurteil",
+    "Frankenstein"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wer schrieb das Nibelungenlied?",
+   "correct": "Es ist kein Autor bekannt",
+   "wrong": [
+    "Thomas Mann",
+    "Gotthold Ephraim Lessing",
+    "Pearl. S. Buck"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Die Berliner Mauer hatte Mitte 1989 insgesamt eine Länge von etwa …?",
+   "correct": "155 km",
+   "wrong": [
+    "70 km",
+    "325 km",
+    "420 km"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Welche Qualle ist giftig?",
+   "correct": "Kompassqualle",
+   "wrong": [
+    "Helmqualle",
+    "Fernrohrqualle",
+    "Zeltqualle"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Die Stifte Melk, Göttweig, Seitenstetten und Admont sind Klöster der ..?",
+   "correct": "Benediktiner",
+   "wrong": [
+    "Dominikaner",
+    "Jesuiten",
+    "Franziskaner"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Als 13-Jähriger entschied sich „Kaiser Franz“ für Bayern München und gegen 1860 wegen einer …?",
+   "correct": "Watschn",
+   "wrong": [
+    "Brezn",
+    "Lederhosn",
+    "Maß"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welche berühmte Straße ist über 20 km lang?",
+   "correct": "Broadway",
+   "wrong": [
+    "Avenue des Champs-Elysees",
+    "Unter den Linden",
+    "Downing Street"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welcher Komponist gehörte zu den Gründervätern der Salzburger Festspiele?",
+   "correct": "Richard Strauss",
+   "wrong": [
+    "Johann Strauss",
+    "Anton Bruckner",
+    "Richard Wagner"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "In welchem Ort sind Mark Twains Helden Tom Sawyer und Huckleberry Finn zu Hause?",
+   "correct": "St. Petersburg",
+   "wrong": [
+    "St. Pauli",
+    "St. Moritz",
+    "St. Nimmerlein"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "In welchem Jahr wurde Schillers „Die Räuber“ uraufgeführt?",
+   "correct": "1782",
+   "wrong": [
+    "1700",
+    "1734",
+    "1800"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus wie vielen verschiedenen Kräutern und anderen Pflanzenteilen besteht Jägermeister?",
+   "correct": "56",
+   "wrong": [
+    "45",
+    "49",
+    "52"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "In welchem Weinanbaugebiet befindet man sich, wenn man einen „Nacktarsch“ trinkt?",
+   "correct": "Mosel",
+   "wrong": [
+    "Rheingau",
+    "Rheinhessen",
+    "Franken"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welche britische Stadt kommt im ABBA-Song „Super Trouper“ vor?",
+   "correct": "Glasgow",
+   "wrong": [
+    "Liverpool",
+    "Manchester",
+    "London"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welcher weltberühmte Komponist und Geigenlehrer wurde „roter Priester“ genannt und starb verarmt in Wien?",
+   "correct": "Antonio Vivaldi",
+   "wrong": [
+    "Gaetano Donizetti",
+    "Niccolò Paganini",
+    "Giuseppe Verdi"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welches Land hat 2015 seine Kandidatur für eine EU-Mitgliedschaft offiziell zurückgezogen?",
+   "correct": "Island",
+   "wrong": [
+    "Norwegen",
+    "Monaco",
+    "Ukraine"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Von wem stammt das Zitat „Geh mir aus der Sonne“?",
+   "correct": "Diogenes",
+   "wrong": [
+    "Nero",
+    "Hitler",
+    "Sokrates"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Was ist kein chemisches Element?",
+   "correct": "Cornus",
+   "wrong": [
+    "Niob",
+    "Thulium",
+    "Tantal"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Das spanische Wort für Geschenk ist …?",
+   "correct": "Regalo",
+   "wrong": [
+    "Schranko",
+    "Kasteno",
+    "Tischo"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Aus welchem Gedicht von Friedrich Schiller stammt der Ausdruck „Wehe, wenn sie losgelassen“?",
+   "correct": "Die Glocke",
+   "wrong": [
+    "Der Erlkönig",
+    "Die Bürgschaft",
+    "Der Handschuh"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wer war der dritte Mann neben Caesar und Pompeius im sogenannten 1. Triumvirat?",
+   "correct": "Crassus",
+   "wrong": [
+    "Lucullus",
+    "Lepidus",
+    "Brutus"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wer oder was wird vom Karolinska-Institut bestimmt?",
+   "correct": "Medizinnobelpreisträger",
+   "wrong": [
+    "Zeitzonen",
+    "Top-Level-Domains",
+    "Namen von Planeten"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wo hilft die AIDA-Regel?",
+   "correct": "Werbung",
+   "wrong": [
+    "Kreuzfahrtschiffen",
+    "Opern",
+    "Schulbücher"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wie viele Stufen der Moralentwicklung unterscheidet das Modell von Lawrence Kohlberg?",
+   "correct": "6",
+   "wrong": [
+    "4",
+    "5",
+    "7"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Was produzierte die Firma LEGO ursprünglich?",
+   "correct": "Holzspielzeug",
+   "wrong": [
+    "Plastikflugzeuge",
+    "Teddybären",
+    "Stifte"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Seinem Wortursprung nach bedeutet „Salat“ so viel wie …?",
+   "correct": "gesalzen",
+   "wrong": [
+    "gepfeffert",
+    "gezuckert",
+    "Rosmarin"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welche Zarentochter der Romanows soll der Legende nach die Erschießung im Keller überlebt haben?",
+   "correct": "Anastasia",
+   "wrong": [
+    "Olga",
+    "Tatjana",
+    "Marija"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Der „Investiturstreit“ ging von den Jahren …?",
+   "correct": "1076 - 1122",
+   "wrong": [
+    "1176 - 1222",
+    "1276 - 1322",
+    "1376 - 1422"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "„Wie ein Bäcker“ sähe so ein Bildhauer aus - so lästerte um 1500 Leonardo da Vinci über seinen zeitgenössischen Rivalen …?",
+   "correct": "Michelangelo",
+   "wrong": [
+    "Caravaggio",
+    "Francisco de Goya",
+    "El Greco"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welche Farbe ergeben Strontium-Salze beim Feuerwerk?",
+   "correct": "Rot",
+   "wrong": [
+    "Gelb",
+    "Blau",
+    "Grün"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Was hat geografisch betrachtet genau 9 Anrainerstaaten?",
+   "correct": "Ostsee",
+   "wrong": [
+    "Victoriasee",
+    "Mittelmeer",
+    "Atlantik"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welchem Land wurde Celine Dion geboren?",
+   "correct": "Kanada",
+   "wrong": [
+    "Frankreich",
+    "Russland",
+    "Neuseeland"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wem würde der Zauberspruch „Alohomora“ aus den Harry-Potter-Geschichten am meisten bringen?",
+   "correct": "Einem Einbrecher",
+   "wrong": [
+    "Einem Lehrer",
+    "Einem Bauern",
+    "Einem Handwerker"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wen verspottete man als „GröFaZ“?",
+   "correct": "Adolf Hitler",
+   "wrong": [
+    "Cleopatra",
+    "Karl der Große",
+    "Heinrich VIII"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Wo sorgt ein verlängerter Handwurzelknochen für einen zusätzlichen „falschen Daumen“?",
+   "correct": "Großer Panda",
+   "wrong": [
+    "Orang-Utan",
+    "Riesenkänguru",
+    "Faultier"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wie nennt man die großen Steine, die im bretonischen Carnac aufgestellt sind?",
+   "correct": "Menhire",
+   "wrong": [
+    "Stalagmiten",
+    "Ammoniten",
+    "Obelisken"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welche Farben haben die beiden unteren der fünf olympischen Ringe?",
+   "correct": "Gelb und Grün",
+   "wrong": [
+    "Gelb und Rot",
+    "Schwarz und Grün",
+    "Schwarz und Rot"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher ist der einzige US-Bundesstaat, bei dem der Name der Hauptstadt aus drei Wörtern besteht?",
+   "correct": "Utah",
+   "wrong": [
+    "Kalifornien",
+    "Massachusetts",
+    "Texas"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welcher dieser Sterne gehört nicht zum Frühlingsdreieck?",
+   "correct": "Gemma",
+   "wrong": [
+    "Arktur",
+    "Spika",
+    "Regulus"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "In welchem Jahr fanden die ersten Olympischen Spiele der Antike statt?",
+   "correct": "776 v.Chr.",
+   "wrong": [
+    "576 v.Chr.",
+    "676 v.Chr.",
+    "876 v.Chr."
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wofür steht das „H“ am Ende eines Kfz-Kennzeichens?",
+   "correct": "Historisch",
+   "wrong": [
+    "Hybrid",
+    "Hänger",
+    "Hansestadt"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Aus der Geschichte welchen Fachs ist der Name Guido von Arezzo nicht wegzudenken?",
+   "correct": "Musik",
+   "wrong": [
+    "Kunst",
+    "Philosophie",
+    "Physik"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "In welchem Jahr starb Mao Zedong?",
+   "correct": "1976",
+   "wrong": [
+    "1972",
+    "1974",
+    "1978"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wo hat der „Break-even-point“ eine wichtige Rolle?",
+   "correct": "Wirtschaft",
+   "wrong": [
+    "Sport",
+    "Chemie",
+    "Informatik"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Zu welchem medizinischen Zweck musste früher der Krallenfrosch herhalten?",
+   "correct": "Schwangerschaftstest",
+   "wrong": [
+    "Blutgruppenbestimmung",
+    "Kariesprophylaxe",
+    "Augenlidkorrektur"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Auf der Verpackung welchen Produkts ist häufig das sogenannte FSC-Logo abgebildet?",
+   "correct": "Papiertaschentücher",
+   "wrong": [
+    "Heringssalat",
+    "Reißzwecken",
+    "Nagellackentferner"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Was beschreibt der Schmidt-Index?",
+   "correct": "Schmerz von Insektenstichen",
+   "wrong": [
+    "Lautstärke von Flugzeugen",
+    "Größe von Vögeln",
+    "Leuchtkraft von Glühlampen"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Was blüht in vielen deutschen Gärten?",
+   "correct": "Elfenspiegel",
+   "wrong": [
+    "Föhnmähne",
+    "Koboldkamm",
+    "Zwergenbürste"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Bundesland ist seit 1997 Namensgeber eines chemischen Elements?",
+   "correct": "Hessen",
+   "wrong": [
+    "Sachsen",
+    "Bayern",
+    "Brandenburg"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Die Entfernung von Berlin zum Erdmittelpunkt entspricht etwa der Entfernung Berlins zu welcher Stadt?",
+   "correct": "Mumbai",
+   "wrong": [
+    "London",
+    "Seattle",
+    "Tokio"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Am 31. Dezember feiern wir Silvester, weil der gleichnamige Heilige an diesem Tag …?",
+   "correct": "gestorben ist",
+   "wrong": [
+    "Geburtstag hat",
+    "Papst wurde",
+    "getauft wurde"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wer bekam im selben Jahr den Physiknobelpreis und einen Sohn, der 53 Jahre später ebenfalls Physiknobelpreisträger wurde?",
+   "correct": "Niels Bohr",
+   "wrong": [
+    "Wilhelm Conrad Röntgen",
+    "Pierre Curie",
+    "Max Planck"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Ein unvorhersehbares, aber wirkungsstarkes Ereignis nennt man an der Börse …?",
+   "correct": "Schwarzer Schwan",
+   "wrong": [
+    "Roter Stier",
+    "Blauer Adler",
+    "Gelbes Schwein"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Aus welchen Listen ist der Name Jeff Kinney seit einigen Jahren kaum noch wegzudenken?",
+   "correct": "Jugendbuch-Bestseller",
+   "wrong": [
+    "Weltbestzeiten über 100 m",
+    "Single-Charts",
+    "Sexiest Men Alive"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wie lautet der Titel des ersten „Lustigen Taschenbuches“?",
+   "correct": "Der Kolumbusfalter",
+   "wrong": [
+    "Die Zebramuschel",
+    "Der Gespensterschatz",
+    "Donald im Jahr 2001"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie heißt der Gründer der Firma LEGO?",
+   "correct": "Ole Kirk Christiansen",
+   "wrong": [
+    "Kirk Christiansen",
+    "Ole Kristiansen",
+    "Christian Christiansen"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Der deutsche Begriff für das englische Wort „crank“ ist nicht „krank“ sondern …?",
+   "correct": "Kurbel",
+   "wrong": [
+    "Kran",
+    "Schraube",
+    "Schalter"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie heißt ein Fluss in Afrika?",
+   "correct": "Ebola",
+   "wrong": [
+    "Pest",
+    "Cholera",
+    "Typhus"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Der erste Impfstoff gegen die Tollwut geht auf das Konto von …?",
+   "correct": "Louis Pasteur",
+   "wrong": [
+    "Robert Koch",
+    "Alexander Fleming",
+    "Ignaz Semmelweis"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welcher deutsche Bundeskanzler galt auch als „deutscher Kennedy“?",
+   "correct": "Willy Brandt",
+   "wrong": [
+    "Konrad Adenauer",
+    "Helmut Schmidt",
+    "Gerhard Schröder"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Zum Symbol der Sklavenbefreiung wurde in den 1830ern die Liberty Bell in der Independence Hall in …?",
+   "correct": "Philadelphia",
+   "wrong": [
+    "Washington D.C.",
+    "New York",
+    "Boston"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Zwischen welchen beiden benachbarten Planeten unseres Sonnensystems liegt die größte Entfernung?",
+   "correct": "Uranus und Neptun",
+   "wrong": [
+    "Merkur und Venus",
+    "Erde und Mars",
+    "Jupiter und Saturn"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Wie heißt ein Kletterstrauch, dessen giftige Samen zu Rosenkränzen verarbeitet werden?",
+   "correct": "Paternostererbse",
+   "wrong": [
+    "Avamariabohne",
+    "Corpuschristilinse",
+    "Hallelujaschote"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welchen Spitznamen tragen die preisgekrönten kanadischen Wolkenkratzer Absolute World Tower wegen ihrer kurvigen Form?",
+   "correct": "Marilyn Monroe",
+   "wrong": [
+    "Knife and Fork",
+    "Spaceship Enterprise",
+    "The Chocolate Box"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Was wurde unter der Regentschaft von Karl dem Großen eingeführt?",
+   "correct": "Kleinschreibung",
+   "wrong": [
+    "Krankenstand",
+    "Händeschütteln",
+    "Tischgebet"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches Sternbild gibt es nicht?",
+   "correct": "Lupe",
+   "wrong": [
+    "Kompass",
+    "Fernrohr",
+    "Sextant"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie heißt die Hauptstadt des US-Bundesstaates Michigan?",
+   "correct": "Lansing",
+   "wrong": [
+    "Rosenheim",
+    "Bayerkofen",
+    "Wolfratshausen"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welche Reihenfolge ist richtig, wenn man die ersten vier US-Präsidenten aufzählt?",
+   "correct": "Washington, Adams, Jefferson, Madison",
+   "wrong": [
+    "Washington, Madison, Adams, Jefferson",
+    "Washington, Adams, Madison, Jefferson",
+    "Washington, Jefferson, Madison, Adams"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wie heißt die Verlobte von Nathanael in „Der Sandmann“?",
+   "correct": "Clara",
+   "wrong": [
+    "Emma",
+    "Lara",
+    "Lotte"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wer besitzt in der Regel einen Ulmer Koffer?",
+   "correct": "Arzt",
+   "wrong": [
+    "Fahrlehrer",
+    "Anwalt",
+    "Metzger"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Wie heißt der Sohn von Büchners Theaterstück-Figur Woyzeck und Marie?",
+   "correct": "Christian",
+   "wrong": [
+    "Georg",
+    "Johann",
+    "Friedrich"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Würde man den Namen des berühmten Pariser Theaters „Moulin Rouge“ übersetzen würde es wie heißen?",
+   "correct": "Rote Mühle",
+   "wrong": [
+    "Rotes Messer",
+    "Rote Küche",
+    "Rotes Theater"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Von wem ist das Gedicht, das mit den Worten „Wie jede Blüte welkt“ beginnt?",
+   "correct": "Hermann Hesse",
+   "wrong": [
+    "Johann Wolfgang v. Goethe",
+    "Heinrich Heine",
+    "Rainer Maria Rilke"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welche chemische Verbindung entsteht als Nebenprodukt bei einer Veresterung?",
+   "correct": "Wasser",
+   "wrong": [
+    "Natriumchlorid",
+    "Salpetersäure",
+    "Ascorbinsäure"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welcher US-Präsident war der erste, der während seiner Amtszeit starb?",
+   "correct": "William Henry Harrison",
+   "wrong": [
+    "Zachary Taylor",
+    "Warren G. Harding",
+    "Franklin D. Roosevelt"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Wie viele Schiffsunglücke hat Violet Jessop alias „Miss unsinkable“ überlebt?",
+   "correct": "3",
+   "wrong": [
+    "1",
+    "2",
+    "4"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Was bezeichnet der Begriff „Peripetie“?",
+   "correct": "Den Wendepunkt in einem Drama",
+   "wrong": [
+    "Eine chemische Reaktion",
+    "Einen Tablet-Computer",
+    "Eine Kaffeebohne"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welcher katholische Feiertag geht auf Visionen der Nonne Juliana von Lüttich im 13. Jahrhundert zurück?",
+   "correct": "Fronleichnam",
+   "wrong": [
+    "Allerheiligen",
+    "Pfingstmontag",
+    "Christi Himmelfahrt"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Die Hauptstadt welchen Landes heißt übersetzt „Rauchbucht“?",
+   "correct": "Island",
+   "wrong": [
+    "Norwegen",
+    "Schweden",
+    "Dänemark"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welche beiden Komponisten wurden im selben Jahr geboren?",
+   "correct": "Bach & Händel",
+   "wrong": [
+    "Bach & Haydn",
+    "Haydn & Händel",
+    "Bach & Mozart"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches Land feiert am 3. März ihren Nationalfeiertag?",
+   "correct": "Bulgarien",
+   "wrong": [
+    "Ungarn",
+    "Andorra",
+    "Belarus"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie heißt eine Metro-Station in Paris?",
+   "correct": "Oberkampf",
+   "wrong": [
+    "Kochstreit",
+    "Kellnerfehde",
+    "Gastschlacht"
+   ]
+  },
+  {
+   "category": "natur",
+   "text": "Welches dieser Tiere legt keine Eier, sondern bringt seine Jungen lebend zur Welt?",
+   "correct": "Alpensalamander",
+   "wrong": [
+    "Grüner Leguan",
+    "Zauneidechse",
+    "Geburtshelferkröte"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "In welchem berühmten Anti-Kriegs-Film kommt der „Ritt der Walküren“ vor?",
+   "correct": "Apocalypse Now",
+   "wrong": [
+    "Waltz with Bashir",
+    "Full Metal Jacket",
+    "Der schmale Grat"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie spät ist es in Hanoi, wenn es in Deutschland im Winter 18 Uhr ist?",
+   "correct": "Mitternacht",
+   "wrong": [
+    "23 Uhr",
+    "1 Uhr",
+    "2 Uhr"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wer konstruierte den ersten in Großserie gebauten Hubschrauber?",
+   "correct": "Igor Sikorsky",
+   "wrong": [
+    "Elmer Sperry",
+    "Ferdinand von Zeppelin",
+    "Gottlieb Daimler"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Eine Freundschaftsstadt von Würzburg ist …?",
+   "correct": "Nagasaki",
+   "wrong": [
+    "Moskau",
+    "London",
+    "Denver"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "In welchem Jahr wurde Herbert Hoover Präsident der Vereinigten Staaten?",
+   "correct": "1929",
+   "wrong": [
+    "1925",
+    "1933",
+    "1937"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer moderierte nie die Amerikanische Quizshow „Who Wants to Be a Millionaire“?",
+   "correct": "Chris Tarrant",
+   "wrong": [
+    "Regis Philbin",
+    "Meredith Vieira",
+    "Chris Harrison"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welcher Bundespräsident war von 1974 bis 1979 im Amt?",
+   "correct": "Walter Scheel",
+   "wrong": [
+    "Gustav Heinemann",
+    "Karl Carstens",
+    "Richard von Weizsäcker"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Mit der Drake-Gleichung berechnet man die Wahrscheinlichkeit von …?",
+   "correct": "außerirdischer Intelligenz",
+   "wrong": [
+    "Vierlingsgeburten",
+    "Erdbeben",
+    "Lottogewinnen"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wer war der Vizepräsident des ersten US-Präsidenten George Washington?",
+   "correct": "John Adams",
+   "wrong": [
+    "Thomas Jefferson",
+    "Aaron Burr",
+    "George Clinton"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Namensgebend für die „Waldorfschule“ war eine …?",
+   "correct": "Zigarettenfirma",
+   "wrong": [
+    "Märchensammlung",
+    "Reformpädagogin",
+    "Glaubensgemeinschaft"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Wieviele Kilometer ist der Planet Jupiter von der Sonne entfernt?",
+   "correct": "778 Mio.",
+   "wrong": [
+    "514 Mio.",
+    "687 Mio.",
+    "899 Mio."
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welches Getränk wird in „Dinner for One“ zuletzt serviert?",
+   "correct": "Portwein",
+   "wrong": [
+    "Champagner",
+    "Weißwein",
+    "Sherry"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Aus welchem Film-Klassiker stammt der Ausdruck „Die üblichen Verdächtigen“?",
+   "correct": "Casablanca",
+   "wrong": [
+    "Doktor Schiwago",
+    "Apocalypse Now",
+    "Fluch der Karibik"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher Staat hat die Ländervorwahl +377?",
+   "correct": "Monaco",
+   "wrong": [
+    "Andorra",
+    "Liechtenstein",
+    "Zypern"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welchem Jahr war die Erstbesteigung des 8000er Berg Qogir, besser bekannt als K2?",
+   "correct": "1954",
+   "wrong": [
+    "1934",
+    "1974",
+    "1994"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Was passierte nicht im Jahr 1986?",
+   "correct": "„Das Parfum“ erscheint",
+   "wrong": [
+    "Die Raumfähre „Challenger“ explodiert",
+    "Das Reaktorunglück von Tschernobyl",
+    "Gorbatschow wirbt für Glasnost"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Von welcher Stadt ließ man sich inspirieren, als Baron Haussmann Paris im 19. Jahrhundert umgestaltete?",
+   "correct": "London",
+   "wrong": [
+    "Berlin",
+    "Rom",
+    "Madrid"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "In welcher Stadt befördert die städtische Seilbahn täglich tausende Menschen?",
+   "correct": "La Paz",
+   "wrong": [
+    "Kairo",
+    "Melbourne",
+    "Shanghai"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wie heißt Dr. Emmett Brown aus Zurück in die Zukunft mit Zweitnamen?",
+   "correct": "Lathrop",
+   "wrong": [
+    "Luke",
+    "Linus",
+    "Lewis"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "In welchem Monat des Jahres 1940 machte Charles de Gaulle seinen berühmten „Aufruf zum Widerstand“?",
+   "correct": "Juni",
+   "wrong": [
+    "Mai",
+    "Juli",
+    "August"
+   ]
+  }
+ ]
+}
