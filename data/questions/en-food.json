@@ -1,0 +1,1127 @@
+{
+ "language": "en",
+ "source": "OpenQuiz project (original questions on food and drink)",
+ "license": "CC BY-SA 4.0",
+ "questions": [
+  {
+   "category": "essen",
+   "text": "Which cocktail is made of white rum, lime, mint, sugar and soda water?",
+   "correct": "Mojito",
+   "wrong": [
+    "Daiquiri",
+    "Caipirinha",
+    "Cuba Libre"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which cocktail is made of cachaça, lime and cane sugar?",
+   "correct": "Caipirinha",
+   "wrong": [
+    "Mojito",
+    "Daiquiri",
+    "Margarita"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which cocktail is made of tequila, orange liqueur and lime juice?",
+   "correct": "Margarita",
+   "wrong": [
+    "Tequila Sunrise",
+    "Paloma",
+    "Daiquiri"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which cocktail is made of rum, cream of coconut and pineapple juice?",
+   "correct": "Piña Colada",
+   "wrong": [
+    "Mai Tai",
+    "Zombie",
+    "Sex on the Beach"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which cocktail is made of gin, Campari and sweet vermouth?",
+   "correct": "Negroni",
+   "wrong": [
+    "Americano",
+    "Martini",
+    "Singapore Sling"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which cocktail is made of prosecco, Aperol and soda water?",
+   "correct": "Aperol Spritz",
+   "wrong": [
+    "Hugo",
+    "Bellini",
+    "Kir Royal"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which cocktail is made of prosecco, elderflower syrup, mint and soda water?",
+   "correct": "Hugo",
+   "wrong": [
+    "Aperol Spritz",
+    "Bellini",
+    "Mojito"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which cocktail is made of prosecco and peach purée?",
+   "correct": "Bellini",
+   "wrong": [
+    "Mimosa",
+    "Kir Royal",
+    "Hugo"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which cocktail is made of champagne and orange juice?",
+   "correct": "Mimosa",
+   "wrong": [
+    "Bellini",
+    "Kir Royal",
+    "Tequila Sunrise"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which cocktail is made of champagne and crème de cassis?",
+   "correct": "Kir Royal",
+   "wrong": [
+    "Mimosa",
+    "Bellini",
+    "French 75"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which cocktail is made of vodka, tomato juice, Tabasco and Worcestershire sauce?",
+   "correct": "Bloody Mary",
+   "wrong": [
+    "Screwdriver",
+    "Cosmopolitan",
+    "Moscow Mule"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which cocktail is made of vodka, ginger beer and lime?",
+   "correct": "Moscow Mule",
+   "wrong": [
+    "Dark ’n’ Stormy",
+    "Caipiroska",
+    "Screwdriver"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which cocktail is made of tequila, orange juice and grenadine?",
+   "correct": "Tequila Sunrise",
+   "wrong": [
+    "Margarita",
+    "Screwdriver",
+    "Sex on the Beach"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which cocktail is made of vodka, coffee liqueur and cream?",
+   "correct": "White Russian",
+   "wrong": [
+    "Black Russian",
+    "Irish Coffee",
+    "Espresso Martini"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which cocktail is made of vodka, cranberry juice, orange liqueur and lime juice?",
+   "correct": "Cosmopolitan",
+   "wrong": [
+    "Sex on the Beach",
+    "Kamikaze",
+    "Martini"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which cocktail is made of whiskey, sugar and Angostura bitters?",
+   "correct": "Old Fashioned",
+   "wrong": [
+    "Manhattan",
+    "Whiskey Sour",
+    "Mint Julep"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which cocktail is made of whiskey, sweet vermouth and Angostura bitters?",
+   "correct": "Manhattan",
+   "wrong": [
+    "Old Fashioned",
+    "Negroni",
+    "Whiskey Sour"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which cocktail is made of gin and dry vermouth, often served with an olive?",
+   "correct": "Martini",
+   "wrong": [
+    "Negroni",
+    "Gimlet",
+    "Tom Collins"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which spirit is the base of a Cuba Libre?",
+   "correct": "Rum",
+   "wrong": [
+    "Vodka",
+    "Gin",
+    "Tequila"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which spirit is the base of a Mojito?",
+   "correct": "Rum",
+   "wrong": [
+    "Gin",
+    "Cachaça",
+    "Vodka"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which spirit is the base of a Margarita?",
+   "correct": "Tequila",
+   "wrong": [
+    "Rum",
+    "Gin",
+    "Vodka"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which spirit is the base of a Caipirinha?",
+   "correct": "Cachaça",
+   "wrong": [
+    "White rum",
+    "Pisco",
+    "Tequila"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which spirit is the base of a Moscow Mule?",
+   "correct": "Vodka",
+   "wrong": [
+    "Gin",
+    "Rum",
+    "Whiskey"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which spirit is the base of a Negroni?",
+   "correct": "Gin",
+   "wrong": [
+    "Vodka",
+    "Rum",
+    "Brandy"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which spirit is the base of a Mint Julep?",
+   "correct": "Bourbon",
+   "wrong": [
+    "Rum",
+    "Gin",
+    "Tequila"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which spirit is the base of a Singapore Sling?",
+   "correct": "Gin",
+   "wrong": [
+    "Rum",
+    "Vodka",
+    "Whiskey"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which spirit is the base of a Mai Tai?",
+   "correct": "Rum",
+   "wrong": [
+    "Gin",
+    "Vodka",
+    "Tequila"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which of these spirits is not part of a classic Long Island Iced Tea?",
+   "correct": "Whiskey",
+   "wrong": [
+    "Vodka",
+    "Gin",
+    "Tequila"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which ingredient turns a Black Russian into a White Russian?",
+   "correct": "Cream",
+   "wrong": [
+    "Coconut milk",
+    "White rum",
+    "Egg white"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "What is the vodka mixed with in a Screwdriver?",
+   "correct": "Orange juice",
+   "wrong": [
+    "Tomato juice",
+    "Cranberry juice",
+    "Tonic water"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which substance gives tonic water its bitter taste?",
+   "correct": "Quinine",
+   "wrong": [
+    "Caffeine",
+    "Taurine",
+    "Menthol"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which berry gives gin its typical flavour?",
+   "correct": "Juniper",
+   "wrong": [
+    "Elderberry",
+    "Sloe",
+    "Sea buckthorn"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which country does the caipirinha come from?",
+   "correct": "Brazil",
+   "wrong": [
+    "Cuba",
+    "Mexico",
+    "Peru"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which drink does James Bond famously order \"shaken, not stirred\"?",
+   "correct": "Vodka martini",
+   "wrong": [
+    "Manhattan",
+    "Gin and tonic",
+    "Whiskey sour"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which country does the beer brand \"Corona\" come from?",
+   "correct": "Mexico",
+   "wrong": [
+    "Spain",
+    "United States",
+    "Argentina"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which country does the beer brand \"Heineken\" come from?",
+   "correct": "Netherlands",
+   "wrong": [
+    "Belgium",
+    "Denmark",
+    "Germany"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which country does the beer brand \"Carlsberg\" come from?",
+   "correct": "Denmark",
+   "wrong": [
+    "Sweden",
+    "Germany",
+    "Netherlands"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which country does the beer brand \"Stella Artois\" come from?",
+   "correct": "Belgium",
+   "wrong": [
+    "France",
+    "Italy",
+    "Netherlands"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which country does the beer brand \"Pilsner Urquell\" come from?",
+   "correct": "Czechia",
+   "wrong": [
+    "Austria",
+    "Poland",
+    "Slovakia"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which country does the beer brand \"Desperados\" come from?",
+   "correct": "France",
+   "wrong": [
+    "Mexico",
+    "Spain",
+    "Cuba"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which country does the beer brand \"Foster’s\" come from?",
+   "correct": "Australia",
+   "wrong": [
+    "New Zealand",
+    "England",
+    "South Africa"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which country does the beer brand \"Tsingtao\" come from?",
+   "correct": "China",
+   "wrong": [
+    "Japan",
+    "South Korea",
+    "Vietnam"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which country does the beer brand \"Asahi\" come from?",
+   "correct": "Japan",
+   "wrong": [
+    "China",
+    "South Korea",
+    "Thailand"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which country does the beer brand \"Singha\" come from?",
+   "correct": "Thailand",
+   "wrong": [
+    "India",
+    "Vietnam",
+    "Indonesia"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which country does the beer brand \"Peroni\" come from?",
+   "correct": "Italy",
+   "wrong": [
+    "Spain",
+    "Greece",
+    "Portugal"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which country does the beer brand \"Super Bock\" come from?",
+   "correct": "Portugal",
+   "wrong": [
+    "Spain",
+    "Austria",
+    "Brazil"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which country does the beer brand \"Efes\" come from?",
+   "correct": "Turkey",
+   "wrong": [
+    "Greece",
+    "Bulgaria",
+    "Egypt"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which country does the beer brand \"Kingfisher\" come from?",
+   "correct": "India",
+   "wrong": [
+    "Sri Lanka",
+    "Thailand",
+    "Kenya"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which country does the beer brand \"Quilmes\" come from?",
+   "correct": "Argentina",
+   "wrong": [
+    "Chile",
+    "Mexico",
+    "Spain"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which country does the beer brand \"Red Stripe\" come from?",
+   "correct": "Jamaica",
+   "wrong": [
+    "Cuba",
+    "Barbados",
+    "United States"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which country does the beer brand \"Tusker\" come from?",
+   "correct": "Kenya",
+   "wrong": [
+    "South Africa",
+    "Namibia",
+    "Nigeria"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which country does the beer brand \"Żywiec\" come from?",
+   "correct": "Poland",
+   "wrong": [
+    "Czechia",
+    "Ukraine",
+    "Lithuania"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which beer style is typical of Düsseldorf?",
+   "correct": "Altbier",
+   "wrong": [
+    "Kölsch",
+    "Wheat beer",
+    "Helles"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which beer speciality is Bamberg especially known for?",
+   "correct": "Smoked beer",
+   "wrong": [
+    "Altbier",
+    "Berliner Weisse",
+    "Gose"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "How much beer does a Bavarian \"Maß\" hold?",
+   "correct": "1 litre",
+   "wrong": [
+    "0.5 litres",
+    "0.75 litres",
+    "2 litres"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "What is added to a Berliner Weisse \"with a shot\"?",
+   "correct": "Raspberry or woodruff syrup",
+   "wrong": [
+    "Grain schnapps",
+    "Cola",
+    "Lemonade"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which German city is the beer brand \"Beck's\" from?",
+   "correct": "Bremen",
+   "wrong": [
+    "Hamburg",
+    "Hanover",
+    "Dortmund"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which plant gives beer its typical bitterness?",
+   "correct": "Hops",
+   "wrong": [
+    "Barley",
+    "Wheat",
+    "Wormwood"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which country does Manchego cheese come from?",
+   "correct": "Spain",
+   "wrong": [
+    "Italy",
+    "Portugal",
+    "Mexico"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which country does Halloumi cheese come from?",
+   "correct": "Cyprus",
+   "wrong": [
+    "Turkey",
+    "Lebanon",
+    "Bulgaria"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which country does Cheddar cheese come from?",
+   "correct": "England",
+   "wrong": [
+    "Ireland",
+    "United States",
+    "Netherlands"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which country does Gruyère cheese come from?",
+   "correct": "Switzerland",
+   "wrong": [
+    "Germany",
+    "Belgium",
+    "Austria"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which country does Havarti cheese come from?",
+   "correct": "Denmark",
+   "wrong": [
+    "Norway",
+    "Finland",
+    "Netherlands"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which country does Gorgonzola cheese come from?",
+   "correct": "Italy",
+   "wrong": [
+    "France",
+    "Spain",
+    "Greece"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which milk is Roquefort made from?",
+   "correct": "Sheep's milk",
+   "wrong": [
+    "Cow's milk",
+    "Goat's milk",
+    "Buffalo milk"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which milk is Italian pecorino made from?",
+   "correct": "Sheep's milk",
+   "wrong": [
+    "Cow's milk",
+    "Goat's milk",
+    "Buffalo milk"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which animal gives the milk for French \"chèvre\" cheese?",
+   "correct": "Goat",
+   "wrong": [
+    "Sheep",
+    "Cow",
+    "Buffalo"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "What causes the holes in Emmental cheese?",
+   "correct": "Gas produced by bacteria during ripening",
+   "wrong": [
+    "Piercing with needles",
+    "Mice in the cellar",
+    "Trapped drops of water"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which of these is a blue cheese?",
+   "correct": "Gorgonzola",
+   "wrong": [
+    "Camembert",
+    "Feta",
+    "Appenzeller"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which cheese is used in a classic tiramisu?",
+   "correct": "Mascarpone",
+   "wrong": [
+    "Ricotta",
+    "Mozzarella",
+    "Fresh goat cheese"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which French region does Camembert come from?",
+   "correct": "Normandy",
+   "wrong": [
+    "Brittany",
+    "Provence",
+    "Burgundy"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which cheese can be grilled or fried without melting away?",
+   "correct": "Halloumi",
+   "wrong": [
+    "Mozzarella",
+    "Gouda",
+    "Raclette"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which of these grape varieties is typically used for red wine?",
+   "correct": "Merlot",
+   "wrong": [
+    "Riesling",
+    "Chardonnay",
+    "Silvaner"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which of these is a white grape variety?",
+   "correct": "Riesling",
+   "wrong": [
+    "Syrah",
+    "Dornfelder",
+    "Tempranillo"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "By which French name is the German \"Spätburgunder\" grape known?",
+   "correct": "Pinot Noir",
+   "wrong": [
+    "Merlot",
+    "Cabernet Franc",
+    "Gamay"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "What is the Italian name for the Pinot Gris grape?",
+   "correct": "Pinot Grigio",
+   "wrong": [
+    "Pinot Bianco",
+    "Trebbiano",
+    "Verdicchio"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which grape is Chianti mainly made from?",
+   "correct": "Sangiovese",
+   "wrong": [
+    "Nebbiolo",
+    "Barbera",
+    "Montepulciano"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "In which Italian region is Chianti produced?",
+   "correct": "Tuscany",
+   "wrong": [
+    "Piedmont",
+    "Veneto",
+    "Sicily"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which country does the sparkling wine cava come from?",
+   "correct": "Spain",
+   "wrong": [
+    "France",
+    "Italy",
+    "Portugal"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which country does sherry come from?",
+   "correct": "Spain",
+   "wrong": [
+    "Portugal",
+    "England",
+    "Italy"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which French region does Chablis come from?",
+   "correct": "Burgundy",
+   "wrong": [
+    "Bordeaux",
+    "Alsace",
+    "Loire Valley"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "What is the Greek wine retsina flavoured with?",
+   "correct": "Pine resin",
+   "wrong": [
+    "Anise",
+    "Honey",
+    "Figs"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which red grape is Argentina especially known for?",
+   "correct": "Malbec",
+   "wrong": [
+    "Pinotage",
+    "Nebbiolo",
+    "Zweigelt"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "How many standard 0.75-litre bottles does a magnum hold?",
+   "correct": "2",
+   "wrong": [
+    "3",
+    "4",
+    "6"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "What is hot espresso poured over in an \"affogato\"?",
+   "correct": "A scoop of vanilla ice cream",
+   "wrong": [
+    "A piece of chocolate",
+    "Whipped cream",
+    "An amaretti biscuit"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "What is an espresso topped up with hot water called?",
+   "correct": "Americano",
+   "wrong": [
+    "Ristretto",
+    "Cortado",
+    "Macchiato"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "What goes into the glass first for a classic latte macchiato?",
+   "correct": "The milk",
+   "wrong": [
+    "The espresso",
+    "The syrup",
+    "The cocoa powder"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "What is a very concentrated espresso made with less water called?",
+   "correct": "Ristretto",
+   "wrong": [
+    "Lungo",
+    "Doppio",
+    "Americano"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which coffee species contains considerably more caffeine than arabica?",
+   "correct": "Robusta",
+   "wrong": [
+    "Maragogype",
+    "Bourbon",
+    "Typica"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "What is the name \"cappuccino\" said to refer to?",
+   "correct": "The brown habit of the Capuchin friars",
+   "wrong": [
+    "The island of Capri",
+    "An Italian bar owner",
+    "A bonnet of milk foam"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "What does \"blanching\" mean in cooking?",
+   "correct": "Briefly boiling, then cooling in cold water",
+   "wrong": [
+    "Frying in hot fat until golden",
+    "Slowly cooking over steam",
+    "Dusting with flour and searing"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "What does \"flambéing\" mean in cooking?",
+   "correct": "Pouring alcohol over food and setting it alight",
+   "wrong": [
+    "Browning under the grill",
+    "Smoking over a wood fire",
+    "Peeling skin with a blowtorch"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "What does \"poaching\" mean in cooking?",
+   "correct": "Cooking in liquid just below boiling point",
+   "wrong": [
+    "Searing in a little fat",
+    "Baking with a crust in the oven",
+    "Curing in salt"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "What do you do when you trim a piece of meat for cooking?",
+   "correct": "Cutting away sinew and fat",
+   "wrong": [
+    "Pounding it thin",
+    "Larding it with bacon",
+    "Salting it before frying"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "How are vegetables cut when they are cut \"julienne\"?",
+   "correct": "Into thin strips",
+   "wrong": [
+    "Into large cubes",
+    "Into thick slices",
+    "Into balls"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "What is the culinary term for very fine vegetable dice?",
+   "correct": "Brunoise",
+   "wrong": [
+    "Julienne",
+    "Chiffonade",
+    "Tourné"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "What does \"al dente\" literally mean?",
+   "correct": "To the tooth",
+   "wrong": [
+    "From the pot",
+    "With a pinch of salt",
+    "House style"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "What happens when you \"deglaze\" a pan?",
+   "correct": "Liquid is added to loosen the browned bits",
+   "wrong": [
+    "The flame is smothered with a lid",
+    "The fat is poured off",
+    "The meat is put into iced water"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "What is cooking vacuum-sealed food in a low-temperature water bath called?",
+   "correct": "Sous vide",
+   "wrong": [
+    "Bain-marie",
+    "Confit",
+    "Steaming"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "What does the kitchen principle \"mise en place\" mean?",
+   "correct": "Having all ingredients prepared before cooking",
+   "wrong": [
+    "Arranging the plate decoratively",
+    "Tidying up right after cooking",
+    "Seating guests by rank"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "What happens to a dish that is \"gratinated\"?",
+   "correct": "It is browned under strong top heat",
+   "wrong": [
+    "It is coated in jelly",
+    "It is chilled in iced water",
+    "It is pressed through a sieve"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which nuts go into a classic pesto alla genovese?",
+   "correct": "Pine nuts",
+   "wrong": [
+    "Pumpkin seeds",
+    "Sunflower seeds",
+    "Pistachios"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which ingredient gives aioli its characteristic taste?",
+   "correct": "Garlic",
+   "wrong": [
+    "Saffron",
+    "Mustard",
+    "Capers"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which vegetable goes into classic tzatziki?",
+   "correct": "Cucumber",
+   "wrong": [
+    "Courgette",
+    "Bell pepper",
+    "Aubergine"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "What is a classic béchamel sauce made of?",
+   "correct": "Butter, flour and milk",
+   "wrong": [
+    "Egg yolk, oil and mustard",
+    "Cream, cheese and white wine",
+    "Butter, egg yolk and lemon"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which two ingredients form the base of hollandaise sauce?",
+   "correct": "Egg yolk and butter",
+   "wrong": [
+    "Cream and flour",
+    "Egg white and oil",
+    "Milk and mustard"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which herb is characteristic of béarnaise sauce?",
+   "correct": "Tarragon",
+   "wrong": [
+    "Dill",
+    "Sage",
+    "Marjoram"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which fruit is the basis of tapenade?",
+   "correct": "Olive",
+   "wrong": [
+    "Date",
+    "Fig",
+    "Tomato"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "What is tahini made from?",
+   "correct": "Sesame",
+   "wrong": [
+    "Chickpeas",
+    "Peanuts",
+    "Almonds"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which fish is an ingredient of Worcestershire sauce?",
+   "correct": "Anchovy",
+   "wrong": [
+    "Tuna",
+    "Salmon",
+    "Cod"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "What is the Japanese seasoning paste miso mainly made from?",
+   "correct": "Fermented soybeans",
+   "wrong": [
+    "Dried fish",
+    "Pickled radish",
+    "Roasted seaweed"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Which country does chimichurri sauce come from?",
+   "correct": "Argentina",
+   "wrong": [
+    "Mexico",
+    "Spain",
+    "Peru"
+   ]
+  }
+ ]
+}

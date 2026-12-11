@@ -831,8 +831,8 @@ def quoted(s):
 def load_existing(lang):
     """Liest alle vorhandenen Fragen der Sprache: richtige Antwort -> Fragetexte, dazu die Häufigkeit jedes Worts."""
     pool, df = {}, {}
-    # Die später ergänzten Quellen aus unclear_build.py haben Nachrang: Sie weichen den Quiz-Fragen, nicht umgekehrt
-    later = {f'{lang}-{n}.json' for n in ('obmannskinder', 'quizzie', 'zepcon', 'sp4c38', 'gerritkainz')}
+    # Die später ergänzten Dateien (unclear_build.py, food_build.py) haben Nachrang: Sie weichen den Quiz-Fragen, nicht umgekehrt
+    later = {f'{lang}-{n}.json' for n in ('obmannskinder', 'quizzie', 'zepcon', 'sp4c38', 'gerritkainz', 'food')}
     for f in sorted(os.listdir(out)):
         if f.startswith(lang + '-') and f.endswith('.json') and f != f'{lang}-quiz.json' and f not in later:
             for q in json.load(open(os.path.join(out, f), encoding='utf-8'))['questions']:
