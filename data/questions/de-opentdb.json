@@ -5,16 +5,6 @@
  "questions": [
   {
    "category": "literatur",
-   "text": "Wer schrieb das Buch „Der kleine Prinz“?",
-   "correct": "Antoine de Saint-Exupéry",
-   "wrong": [
-    "Miguel de Cervantes",
-    "Jane Austen",
-    "F. Scott Fitzgerald"
-   ]
-  },
-  {
-   "category": "literatur",
    "text": "Wie heißt der erste Sherlock-Holmes-Roman von Arthur Conan Doyle?",
    "correct": "Eine Studie in Scharlachrot",
    "wrong": [
@@ -285,16 +275,6 @@
   },
   {
    "category": "literatur",
-   "text": "Welcher Roman beginnt mit dem Satz „Nennt mich Ismael“?",
-   "correct": "Moby Dick",
-   "wrong": [
-    "Die Schatzinsel",
-    "Robinson Crusoe",
-    "Sturmhöhe"
-   ]
-  },
-  {
-   "category": "literatur",
    "text": "Welches historische Geschehen inspirierte George Orwells „Farm der Tiere“?",
    "correct": "Die Russische Revolution und der Stalinismus",
    "wrong": [
@@ -391,16 +371,6 @@
     "T-1000",
     "T-888",
     "T-X"
-   ]
-  },
-  {
-   "category": "film",
-   "text": "In welchem Film mit Bruce Willis fällt der Satz „Ich sehe tote Menschen“?",
-   "correct": "The Sixth Sense",
-   "wrong": [
-    "Das fünfte Element",
-    "Stirb langsam",
-    "Armageddon"
    ]
   },
   {
@@ -581,16 +551,6 @@
     "1995",
     "1998",
     "1999"
-   ]
-  },
-  {
-   "category": "film",
-   "text": "Wie heißt die Insel, auf der der „Jurassic Park“ gebaut wurde?",
-   "correct": "Isla Nublar",
-   "wrong": [
-    "Isla Sorna",
-    "Isla Muerta",
-    "Isla Pena"
    ]
   },
   {
@@ -875,16 +835,6 @@
   },
   {
    "category": "film",
-   "text": "Welcher ist der älteste abendfüllende Disney-Zeichentrickfilm?",
-   "correct": "Schneewittchen und die sieben Zwerge",
-   "wrong": [
-    "Pinocchio",
-    "Dumbo",
-    "Fantasia"
-   ]
-  },
-  {
-   "category": "film",
    "text": "Wer ist der Hauptgegenspieler in Christopher Nolans „The Dark Knight Rises“ (2012)?",
    "correct": "Bane",
    "wrong": [
@@ -911,16 +861,6 @@
     "Runaway",
     "Android",
     "Der Terminator"
-   ]
-  },
-  {
-   "category": "film",
-   "text": "Wie lautet der richtige Name von ALF aus der gleichnamigen Fernsehserie?",
-   "correct": "Gordon Shumway",
-   "wrong": [
-    "Gordon Milipp",
-    "Gordon Foster",
-    "Gordon Tanner"
    ]
   },
   {
@@ -2085,16 +2025,6 @@
   },
   {
    "category": "wissenschaft",
-   "text": "Wie hieß der erste künstliche Erdsatellit, den die Sowjetunion 1957 startete?",
-   "correct": "Sputnik 1",
-   "wrong": [
-    "Wostok 1",
-    "Sojus 1",
-    "Mir"
-   ]
-  },
-  {
-   "category": "wissenschaft",
    "text": "Welcher Stoff im Tabak macht vor allem süchtig?",
    "correct": "Nikotin",
    "wrong": [
@@ -2554,26 +2484,6 @@
    ]
   },
   {
-   "category": "wissenschaft",
-   "text": "Welcher ist der längste Knochen des Menschen?",
-   "correct": "Oberschenkelknochen",
-   "wrong": [
-    "Schienbein",
-    "Oberarmknochen",
-    "Wadenbein"
-   ]
-  },
-  {
-   "category": "wissenschaft",
-   "text": "Welches Mineral hat auf der Mohs-Härteskala den niedrigsten Wert?",
-   "correct": "Talk",
-   "wrong": [
-    "Quarz",
-    "Gips",
-    "Diamant"
-   ]
-  },
-  {
    "category": "natur",
    "text": "Wie lautet der wissenschaftliche Name des Rotfuchses?",
    "correct": "Vulpes vulpes",
@@ -2875,16 +2785,6 @@
   },
   {
    "category": "wissenschaft",
-   "text": "Aus welchem Element entstehen unter extremer Hitze und hohem Druck Diamanten?",
-   "correct": "Kohlenstoff",
-   "wrong": [
-    "Stickstoff",
-    "Silizium",
-    "Wasserstoff"
-   ]
-  },
-  {
-   "category": "wissenschaft",
    "text": "Wie heißt die dünne äußerste Schicht der festen Erde?",
    "correct": "Erdkruste",
    "wrong": [
@@ -3145,16 +3045,6 @@
   },
   {
    "category": "wissenschaft",
-   "text": "Wie heißt die Einheit des elektrischen Widerstands?",
-   "correct": "Ohm",
-   "wrong": [
-    "Ampere",
-    "Tesla",
-    "Joule"
-   ]
-  },
-  {
-   "category": "wissenschaft",
    "text": "Welches chemische Element wurde ursprünglich als „Alabamine“ gemeldet?",
    "correct": "Astat",
    "wrong": [
@@ -3271,16 +3161,6 @@
     "Challenger",
     "Discovery",
     "Endeavour"
-   ]
-  },
-  {
-   "category": "wissenschaft",
-   "text": "Wie viele Kammern hat das menschliche Herz (Vorhöfe mitgezählt)?",
-   "correct": "4",
-   "wrong": [
-    "2",
-    "6",
-    "3"
    ]
   },
   {
@@ -4515,16 +4395,6 @@
   },
   {
    "category": "wissenschaft",
-   "text": "Wer bewies 1994 den Großen Fermatschen Satz?",
-   "correct": "Andrew Wiles",
-   "wrong": [
-    "Leonhard Euler",
-    "Carl Friedrich Gauß",
-    "Grigori Perelman"
-   ]
-  },
-  {
-   "category": "wissenschaft",
    "text": "Innerhalb wie vieler Standardabweichungen um den Mittelwert liegen bei einer Normalverteilung rund 95 % der Werte?",
    "correct": "2",
    "wrong": [
@@ -4561,16 +4431,6 @@
     "8",
     "6",
     "5"
-   ]
-  },
-  {
-   "category": "wissenschaft",
-   "text": "Welchen ungefähren Wert hat die eulersche Zahl e?",
-   "correct": "2,72",
-   "wrong": [
-    "3,14",
-    "1,62",
-    "1,41"
    ]
   },
   {
@@ -5515,16 +5375,6 @@
   },
   {
    "category": "sport",
-   "text": "Wer gewann 1999 das Champions-League-Finale gegen den FC Bayern München?",
-   "correct": "Manchester United",
-   "wrong": [
-    "FC Barcelona",
-    "Real Madrid",
-    "FC Liverpool"
-   ]
-  },
-  {
-   "category": "sport",
    "text": "Wie viele Spieler stehen bei einem Fußballspiel insgesamt auf dem Platz?",
    "correct": "22",
    "wrong": [
@@ -5561,16 +5411,6 @@
     "Ayrton Senna",
     "Niki Lauda",
     "Emerson Fittipaldi"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Wie viele Spieler hat eine Fußballmannschaft auf dem Feld?",
-   "correct": "11",
-   "wrong": [
-    "10",
-    "9",
-    "12"
    ]
   },
   {
@@ -5925,16 +5765,6 @@
   },
   {
    "category": "geografie",
-   "text": "Wie nennt man ein ringförmiges Korallenriff mit Lagune in der Mitte?",
-   "correct": "Atoll",
-   "wrong": [
-    "Halbinsel",
-    "Landenge",
-    "Delta"
-   ]
-  },
-  {
-   "category": "geografie",
    "text": "Wie heißen die Ureinwohner Neuseelands?",
    "correct": "Māori",
    "wrong": [
@@ -6265,16 +6095,6 @@
   },
   {
    "category": "geografie",
-   "text": "Welcher Fluss gilt meist als längster der Welt?",
-   "correct": "Nil",
-   "wrong": [
-    "Amazonas",
-    "Jangtse",
-    "Mississippi"
-   ]
-  },
-  {
-   "category": "geografie",
    "text": "Welche Sprache ist die Nationalsprache Pakistans?",
    "correct": "Urdu",
    "wrong": [
@@ -6451,16 +6271,6 @@
     "Nur Europa",
     "Europa und Asien",
     "Europa, Afrika und Südamerika"
-   ]
-  },
-  {
-   "category": "geografie",
-   "text": "Welches Land hat ein Ahornblatt auf der Flagge?",
-   "correct": "Kanada",
-   "wrong": [
-    "Mexiko",
-    "Schweden",
-    "Neuseeland"
    ]
   },
   {
@@ -7405,16 +7215,6 @@
   },
   {
    "category": "geschichte",
-   "text": "In welchem Jahr eroberte Wilhelm der Eroberer England?",
-   "correct": "1066",
-   "wrong": [
-    "1123",
-    "1205",
-    "901"
-   ]
-  },
-  {
-   "category": "geschichte",
    "text": "Wer war der letzte Kaiser von Mexiko?",
    "correct": "Maximilian I. (Ferdinand Maximilian von Österreich)",
    "wrong": [
@@ -7605,16 +7405,6 @@
   },
   {
    "category": "geschichte",
-   "text": "Welche Stadt wurde 1453 von den Osmanen erobert?",
-   "correct": "Konstantinopel",
-   "wrong": [
-    "Rom",
-    "Wien",
-    "Athen"
-   ]
-  },
-  {
-   "category": "geschichte",
    "text": "Wer war während des größten Teils des Zweiten Weltkriegs britischer Premierminister?",
    "correct": "Winston Churchill",
    "wrong": [
@@ -7791,16 +7581,6 @@
     "Konstantin der Große",
     "Theodosius I.",
     "Basileios II."
-   ]
-  },
-  {
-   "category": "geschichte",
-   "text": "Wer war der Lehrer Alexanders des Großen?",
-   "correct": "Aristoteles",
-   "wrong": [
-    "Sokrates",
-    "Platon",
-    "Diogenes"
    ]
   },
   {
@@ -8585,16 +8365,6 @@
   },
   {
    "category": "geschichte",
-   "text": "In welchem Jahr fand die Schlacht bei Hastings statt?",
-   "correct": "1066",
-   "wrong": [
-    "911",
-    "1204",
-    "1415"
-   ]
-  },
-  {
-   "category": "geschichte",
    "text": "Welches Land war früher die Kolonialmacht in Brasilien?",
    "correct": "Portugal",
    "wrong": [
@@ -8621,16 +8391,6 @@
     "Belgien",
     "Deutschland",
     "Italien"
-   ]
-  },
-  {
-   "category": "essen",
-   "text": "Wo wurden Kartoffeln ursprünglich angebaut?",
-   "correct": "In Südamerika (Anden)",
-   "wrong": [
-    "In Irland",
-    "In Nordamerika",
-    "In Indien"
    ]
   },
   {
@@ -9335,16 +9095,6 @@
   },
   {
    "category": "geschichte",
-   "text": "Auf welche Insel wurde Napoleon nach der Niederlage bei Waterloo verbannt?",
-   "correct": "St. Helena",
-   "wrong": [
-    "Elba",
-    "Korsika",
-    "Malta"
-   ]
-  },
-  {
-   "category": "geschichte",
    "text": "Wie hieß Sri Lanka bis 1972?",
    "correct": "Ceylon",
    "wrong": [
@@ -9855,16 +9605,6 @@
   },
   {
    "category": "kunst",
-   "text": "Welcher Maler schrieb unter das Bild einer Pfeife „Ceci n’est pas une pipe“?",
-   "correct": "René Magritte",
-   "wrong": [
-    "Henri Matisse",
-    "Amedeo Modigliani",
-    "Marcel Duchamp"
-   ]
-  },
-  {
-   "category": "kunst",
    "text": "Zu welcher Kunstrichtung zählt van Goghs „Sternennacht“?",
    "correct": "Postimpressionismus",
    "wrong": [
@@ -9921,16 +9661,6 @@
     "Bilder, die nur aus Farbflächen bestehen",
     "Skulpturen aus gegossenem Stahl",
     "Fotografien von Gemälden"
-   ]
-  },
-  {
-   "category": "kunst",
-   "text": "Wer malte „Guernica“?",
-   "correct": "Pablo Picasso",
-   "wrong": [
-    "Francisco de Goya",
-    "Salvador Dalí",
-    "Joan Miró"
    ]
   },
   {
@@ -10265,16 +9995,6 @@
   },
   {
    "category": "natur",
-   "text": "Welches ist das schnellste Tier der Welt (im Sturzflug)?",
-   "correct": "Wanderfalke",
-   "wrong": [
-    "Steinadler",
-    "Gepard",
-    "Mauersegler"
-   ]
-  },
-  {
-   "category": "natur",
    "text": "Wo lebte der ausgestorbene Beutelwolf zuletzt?",
    "correct": "Tasmanien",
    "wrong": [
@@ -10311,16 +10031,6 @@
     "Delfin",
     "Wal",
     "Krake"
-   ]
-  },
-  {
-   "category": "natur",
-   "text": "Welche Farbe hat die Haut eines Eisbären?",
-   "correct": "Schwarz",
-   "wrong": [
-    "Weiß",
-    "Rosa",
-    "Gelb"
    ]
   },
   {
@@ -12085,16 +11795,6 @@
   },
   {
    "category": "film",
-   "text": "Wer komponierte die Titelmelodie der „Simpsons“?",
-   "correct": "Danny Elfman",
-   "wrong": [
-    "John Williams",
-    "Hans Zimmer",
-    "Ennio Morricone"
-   ]
-  },
-  {
-   "category": "film",
    "text": "Wer spielt die Hauptrolle Jack Bauer in der Serie „24“?",
    "correct": "Kiefer Sutherland",
    "wrong": [
@@ -12221,16 +11921,6 @@
     "Asien",
     "Afrika",
     "Nordamerika"
-   ]
-  },
-  {
-   "category": "geografie",
-   "text": "Wie heißt die Hauptstadt des US-Bundesstaats New York?",
-   "correct": "Albany",
-   "wrong": [
-    "New York City",
-    "Buffalo",
-    "Rochester"
    ]
   },
   {

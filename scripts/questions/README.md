@@ -15,6 +15,7 @@ Von Hand erarbeitete Eingaben liegen in `data/`:
 - `unclear-decisions.txt`: Kategorie oder Streichung je Kandidat der fünf Quellen von `unclear_build.py`, dazu
   Korrekturen (Format im Dateikopf).
 - `unclear-umlaute.txt`: Wortpaare, die in den Fragen von GerritKainz Umlaute und ß wiederherstellen.
+- `obmanns-tausch.txt`: Fragen, die eine Formulierung aus „Obmanns Kinder“ ersetzt; `swap.py` entfernt sie.
 
 Die übrigen redaktionellen Entscheidungen stehen direkt in den Skripten (`own_build.py`, `lc_build.py`,
 `wd_build.py`, `wd_review_de.py`).
@@ -49,6 +50,8 @@ python3 -I scripts/questions/unclear_build.py build $DL/unclear data/questions $
 
 # Dubletten gegenüber den Startdateien und zwischen den Dateien entfernen, nach data/questions schreiben
 python3 -I scripts/questions/assemble.py $OUT data/questions
+# Zuletzt, auch nach quiz_build.py: durch „Obmanns Kinder“ ersetzte Fragen entfernen
+python3 -I scripts/questions/swap.py data/questions
 ```
 
 `quiz_build.py <data/questions>` erzeugt `de-quiz.json` und `en-quiz.json` aus Tabellen im Skript (Nachbarländer werden gegen

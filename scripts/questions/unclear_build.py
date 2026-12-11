@@ -146,6 +146,9 @@ def load(src, repo):
     umlaut = umlaut_fixer({w.lower() for t in texts for w in re.findall(r'[A-Za-zÄÖÜäöüß]+', t)})
 
     seen = {norm(q['text']) for q in existing}
+    # Ersetzte Fragen (swap.py) zählen weiter als vorhanden, sonst entstünden nach dem Tausch neue Kandidaten
+    with open(os.path.join(DATA, 'obmanns-tausch.txt'), encoding='utf8') as f:
+        seen |= {norm(line.rstrip('\n').split('|', 1)[1]) for line in f if line.strip() and not line.startswith('#')}
     by_answer = {}
     for q in existing:
         by_answer.setdefault(norm(q['correct']), []).append((q['text'], tokens(q['text'])))

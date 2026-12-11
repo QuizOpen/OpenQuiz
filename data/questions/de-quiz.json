@@ -1325,16 +1325,6 @@
   },
   {
    "category": "wissenschaft",
-   "text": "Welches Element ist nach Marie Curies Heimatland Polen benannt?",
-   "correct": "Polonium",
-   "wrong": [
-    "Francium",
-    "Germanium",
-    "Europium"
-   ]
-  },
-  {
-   "category": "wissenschaft",
    "text": "Welches Element ist nach dem Donnergott Thor benannt?",
    "correct": "Thorium",
    "wrong": [

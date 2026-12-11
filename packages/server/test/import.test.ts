@@ -49,10 +49,10 @@ describe('Fragen-Import', () => {
     const file = JSON.parse(readFileSync(new URL('../../../data/questions/de-seed.json', import.meta.url), 'utf8')) as ImportFile;
     const r = await importQuestions(env.deps.db, file, { status: 'approved' });
     expect(r.invalid).toEqual([]);
-    expect(r.imported).toBe(120);
+    expect(r.imported).toBe(119); // eine Naturfrage ist durch eine aus „Obmanns Kinder“ ersetzt
     const { rows } = await env.deps.db.query("SELECT category_id, count(*)::int AS n FROM questions GROUP BY category_id");
     expect(rows).toHaveLength(12);
-    expect(rows.every((r) => r.n === 10)).toBe(true);
+    expect(rows.every((r) => r.n === (r.category_id === 'natur' ? 9 : 10))).toBe(true);
   });
 
   it('akzeptiert die englische Startdatei vollständig, getrennt von der deutschen', async () => {
