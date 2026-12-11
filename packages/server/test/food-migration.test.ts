@@ -5,8 +5,8 @@ import type { Db } from '../src/db/types';
 import { importQuestions, type ImportFile } from '../src/questions';
 import { MIGRATIONS_DIR, createTestEnv, seedQuestions } from './helpers';
 
-// Migration 0025 spielt die Fragen zu Essen und Trinken (data/questions/*-food.json) auf bestehenden Instanzen ein.
-const sql = readFileSync(join(MIGRATIONS_DIR, '0025_food_questions.sql'), 'utf8');
+// Migration 0026 spielt die Fragen zu Essen und Trinken (data/questions/*-food.json) auf bestehenden Instanzen ein.
+const sql = readFileSync(join(MIGRATIONS_DIR, '0026_food_questions.sql'), 'utf8');
 const [de, en] = (['de', 'en'] as const).map(
   (l) => JSON.parse(readFileSync(new URL(`../../../data/questions/${l}-food.json`, import.meta.url), 'utf8')) as ImportFile,
 ) as [ImportFile, ImportFile];
@@ -22,7 +22,7 @@ beforeEach(async () => {
 const count = async () => (await db.query<{ n: number }>('SELECT count(*)::int AS n FROM questions')).rows[0]!.n;
 const finishInitialImport = () => db.exec('INSERT INTO initial_question_import (started_at, finished_at) VALUES (now(), now())');
 
-describe('Migration 0025 (Essen und Trinken)', () => {
+describe('Migration 0026 (Essen und Trinken)', () => {
   it('lässt eine neue Datenbank in Ruhe, die kommt über die Erstbefüllung', async () => {
     await db.exec(sql);
     expect(await count()).toBe(0);

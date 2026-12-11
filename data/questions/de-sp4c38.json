@@ -14,6 +14,16 @@
    ]
   },
   {
+   "category": "technik",
+   "text": "Welches Videospiel war 2018 am beliebtesten?",
+   "correct": "Fortnite",
+   "wrong": [
+    "Tetris",
+    "Minecraft",
+    "Snake"
+   ]
+  },
+  {
    "category": "literatur",
    "text": "Woran schwingt sich Tarzan durch den Wald?",
    "correct": "Liane",

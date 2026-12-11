@@ -345,17 +345,6 @@
    "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
   },
   {
-   "category": "natur",
-   "text": "Wie viele Zähne hat ein erwachsener Mensch normalerweise?",
-   "correct": "32",
-   "wrong": [
-    "26",
-    "30",
-    "36"
-   ],
-   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
-  },
-  {
    "category": "geschichte",
    "text": "Was soll Cäsar gesagt haben, als er den Rubikon überquerte?",
    "correct": "alea iacta est",
@@ -407,17 +396,6 @@
     "Silbersonne",
     "Bronzewolke",
     "Platindürre"
-   ],
-   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
-  },
-  {
-   "category": "wissenschaft",
-   "text": "Wer begründete das heliozentrische Weltbild der Neuzeit?",
-   "correct": "Nikolaus Kopernikus",
-   "wrong": [
-    "Galileo Galilei",
-    "Leonardo da Vinci",
-    "Aristoteles"
    ],
    "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
   },
@@ -506,17 +484,6 @@
     "Kronen",
     "Zloty",
     "Euro"
-   ],
-   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
-  },
-  {
-   "category": "film",
-   "text": "Wie heißt der erste vollständig computeranimierte Kinofilm?",
-   "correct": "Toy Story",
-   "wrong": [
-    "Shrek",
-    "Findet Nemo",
-    "Horton hört ein Hu"
    ],
    "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
   },
@@ -627,28 +594,6 @@
     "Buche",
     "Eiche",
     "Birke"
-   ],
-   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
-  },
-  {
-   "category": "geografie",
-   "text": "Welches Land hat als einziges keine rechteckige Nationalflagge?",
-   "correct": "Nepal",
-   "wrong": [
-    "Kasachstan",
-    "Bangladesh",
-    "Mongolei"
-   ],
-   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
-  },
-  {
-   "category": "geschichte",
-   "text": "Welcher König ist auch als „Sonnenkönig“ bekannt?",
-   "correct": "Ludwig XIV.",
-   "wrong": [
-    "Karl der Kahle",
-    "Iwan der Schreckliche",
-    "Ludwig VII."
    ],
    "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
   },
@@ -873,17 +818,6 @@
    "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
   },
   {
-   "category": "geschichte",
-   "text": "Welches Schiff rammte 1912 einen Eisberg und sank?",
-   "correct": "Titanic",
-   "wrong": [
-    "Hindenburg",
-    "Bounty",
-    "Kon-Tiki"
-   ],
-   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
-  },
-  {
    "category": "literatur",
    "text": "Wenn das Wetter gut ist, wird der Bauer bestimmt den Eber, das Ferkel und …?",
    "correct": "...die Sau rauslassen",
@@ -979,17 +913,6 @@
     "Dezember",
     "April",
     "Juni"
-   ],
-   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
-  },
-  {
-   "category": "sport",
-   "text": "Wie hieß Muhammad Ali, bevor er zum Islam konvertierte?",
-   "correct": "Cassius Clay",
-   "wrong": [
-    "Dale Carnegie",
-    "Samuel L. Jackson",
-    "Will Smith"
    ],
    "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
   },
@@ -1687,17 +1610,6 @@
    "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
   },
   {
-   "category": "film",
-   "text": "Wie heißt der Mitbewohner von Ernie in der Sesamstraße?",
-   "correct": "Bert",
-   "wrong": [
-    "Bart",
-    "Brot",
-    "Brett"
-   ],
-   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
-  },
-  {
    "category": "geschichte",
    "text": "Nach welchem Atoll, auf dem Atombomben getestet wurden, ist eine zweiteilige Damenbadebekleidung benannt?",
    "correct": "Bikini",
@@ -2094,17 +2006,6 @@
    "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
   },
   {
-   "category": "essen",
-   "text": "Woraus wird Rum hergestellt?",
-   "correct": "Zuckerrohr",
-   "wrong": [
-    "Pflaumen",
-    "Getreide",
-    "Kartoffeln"
-   ],
-   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
-  },
-  {
    "category": "literatur",
    "text": "Was du heute kannst besorgen, das …",
    "correct": "verschiebe nicht auf morgen",
@@ -2156,17 +2057,6 @@
     "Hühnerauge",
     "Pfauenauge",
     "Tigerauge"
-   ],
-   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
-  },
-  {
-   "category": "geografie",
-   "text": "Zu welchem Staat gehören die Kanarischen Inseln?",
-   "correct": "Spanien",
-   "wrong": [
-    "Portugal",
-    "Frankreich",
-    "Tunesien"
    ],
    "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
   },
@@ -2552,17 +2442,6 @@
     "Hamster",
     "Frosch",
     "Falke"
-   ],
-   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
-  },
-  {
-   "category": "geschichte",
-   "text": "Wer wurde an den Iden des Märzes des Jahres 44 v. Chr. ermordet?",
-   "correct": "Caesar",
-   "wrong": [
-    "Nero",
-    "Brutus",
-    "Cassius"
    ],
    "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
   },
@@ -3597,17 +3476,6 @@
     "bilingual",
     "bisexuell",
     "bipolar"
-   ],
-   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
-  },
-  {
-   "category": "natur",
-   "text": "Zu welcher Tierunterordnung gehört die Blindschleiche?",
-   "correct": "Echsen",
-   "wrong": [
-    "Schlangen",
-    "Kröten",
-    "Würmer"
    ],
    "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
   },
@@ -5390,17 +5258,6 @@
     "Drache",
     "Rabe",
     "Schlange"
-   ],
-   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
-  },
-  {
-   "category": "geschichte",
-   "text": "Wer flog am 16. Juni 1963 als erste Frau ins Weltall?",
-   "correct": "Walentina Tereschkowa",
-   "wrong": [
-    "Tatjana Vinnik",
-    "Nancy Akers",
-    "Jo-Berth Williams"
    ],
    "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
   }

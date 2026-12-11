@@ -159,17 +159,6 @@
   },
   {
    "category": "geografie",
-   "text": "Wie heißt die Hauptstadt des Staates Marokko?",
-   "correct": "Rabat",
-   "wrong": [
-    "Harare",
-    "Moroni",
-    "Kairo"
-   ],
-   "source": "Wikidata (Q3551)"
-  },
-  {
-   "category": "geografie",
    "text": "Wie heißt die Hauptstadt des Staates Mosambik?",
    "correct": "Maputo",
    "wrong": [
@@ -280,28 +269,6 @@
   },
   {
    "category": "geografie",
-   "text": "Wie heißt die Hauptstadt des Staates Kenia?",
-   "correct": "Nairobi",
-   "wrong": [
-    "Chartum",
-    "Praia",
-    "Algier"
-   ],
-   "source": "Wikidata (Q3870)"
-  },
-  {
-   "category": "geografie",
-   "text": "Wie heißt die Hauptstadt des Staates Äthiopien?",
-   "correct": "Addis Abeba",
-   "wrong": [
-    "Bissau",
-    "Maseru",
-    "Lilongwe"
-   ],
-   "source": "Wikidata (Q3624)"
-  },
-  {
-   "category": "geografie",
    "text": "Wie heißt die Hauptstadt des Staates Ghana?",
    "correct": "Accra",
    "wrong": [
@@ -368,17 +335,6 @@
   },
   {
    "category": "geografie",
-   "text": "Wie heißt die Hauptstadt des Staates Kanada?",
-   "correct": "Ottawa",
-   "wrong": [
-    "Panama-Stadt",
-    "Washington, D.C.",
-    "Basseterre"
-   ],
-   "source": "Wikidata (Q1930)"
-  },
-  {
-   "category": "geografie",
    "text": "Wie heißt die Hauptstadt des Staates Japan?",
    "correct": "Tokio",
    "wrong": [
@@ -409,17 +365,6 @@
     "Budapest"
    ],
    "source": "Wikidata (Q2280)"
-  },
-  {
-   "category": "geografie",
-   "text": "Wie heißt die Hauptstadt des Staates Island?",
-   "correct": "Reykjavík",
-   "wrong": [
-    "Tirana",
-    "London",
-    "Vaduz"
-   ],
-   "source": "Wikidata (Q1764)"
   },
   {
    "category": "geografie",
@@ -478,17 +423,6 @@
   },
   {
    "category": "geografie",
-   "text": "Wie heißt die Hauptstadt des Staates Slowenien?",
-   "correct": "Ljubljana",
-   "wrong": [
-    "Vilnius",
-    "Belgrad",
-    "Stockholm"
-   ],
-   "source": "Wikidata (Q437)"
-  },
-  {
-   "category": "geografie",
    "text": "Wie heißt die Hauptstadt des Staates Moldau?",
    "correct": "Kischinau",
    "wrong": [
@@ -511,17 +445,6 @@
   },
   {
    "category": "geografie",
-   "text": "Wie heißt die Hauptstadt des Staates Bulgarien?",
-   "correct": "Sofia",
-   "wrong": [
-    "Podgorica",
-    "Athen",
-    "Bratislava"
-   ],
-   "source": "Wikidata (Q472)"
-  },
-  {
-   "category": "geografie",
    "text": "Wie heißt die Hauptstadt des Staates Nordmazedonien?",
    "correct": "Skopje",
    "wrong": [
@@ -530,17 +453,6 @@
     "Madrid"
    ],
    "source": "Wikidata (Q384)"
-  },
-  {
-   "category": "geografie",
-   "text": "Wie heißt die Hauptstadt des Staates Albanien?",
-   "correct": "Tirana",
-   "wrong": [
-    "Belgrad",
-    "Kischinau",
-    "Zagreb"
-   ],
-   "source": "Wikidata (Q19689)"
   },
   {
    "category": "geografie",
@@ -797,17 +709,6 @@
   },
   {
    "category": "geografie",
-   "text": "Wie heißt die Hauptstadt des Staates Litauen?",
-   "correct": "Vilnius",
-   "wrong": [
-    "Sofia",
-    "Bratislava",
-    "Belgrad"
-   ],
-   "source": "Wikidata (Q216)"
-  },
-  {
-   "category": "geografie",
    "text": "Wie heißt die Hauptstadt des Staates Italien?",
    "correct": "Rom",
    "wrong": [
@@ -915,17 +816,6 @@
     "Naypyidaw"
    ],
    "source": "Wikidata (Q1850)"
-  },
-  {
-   "category": "geografie",
-   "text": "Wie heißt die Hauptstadt des Staates Türkei?",
-   "correct": "Ankara",
-   "wrong": [
-    "Kopenhagen",
-    "Warschau",
-    "Athen"
-   ],
-   "source": "Wikidata (Q3640)"
   },
   {
    "category": "geografie",
@@ -1259,17 +1149,6 @@
   },
   {
    "category": "geografie",
-   "text": "Wie heißt die Hauptstadt des Staates Kirgisistan?",
-   "correct": "Bischkek",
-   "wrong": [
-    "Aschgabat",
-    "Kuala Lumpur",
-    "Peking"
-   ],
-   "source": "Wikidata (Q9361)"
-  },
-  {
-   "category": "geografie",
    "text": "Wie heißt die Hauptstadt des Staates Laos?",
    "correct": "Vientiane",
    "wrong": [
@@ -1432,17 +1311,6 @@
     "Baku"
    ],
    "source": "Wikidata (Q23438)"
-  },
-  {
-   "category": "geografie",
-   "text": "Wie heißt die Hauptstadt des Staates Vereinigte Arabische Emirate?",
-   "correct": "Abu Dhabi",
-   "wrong": [
-    "Doha",
-    "Taschkent",
-    "Thimphu"
-   ],
-   "source": "Wikidata (Q1519)"
   },
   {
    "category": "geografie",
@@ -2282,17 +2150,6 @@
   },
   {
    "category": "literatur",
-   "text": "Wer schrieb den Roman „Don Quijote“?",
-   "correct": "Miguel de Cervantes",
-   "wrong": [
-    "Stephen King",
-    "Emily Brontë",
-    "James Fenimore Cooper"
-   ],
-   "source": "Wikidata (Q5682)"
-  },
-  {
-   "category": "literatur",
    "text": "Wer schrieb den Roman „Alice im Wunderland“?",
    "correct": "Lewis Carroll",
    "wrong": [
@@ -2359,17 +2216,6 @@
   },
   {
    "category": "literatur",
-   "text": "Wer schrieb den Roman „Hundert Jahre Einsamkeit“?",
-   "correct": "Gabriel García Márquez",
-   "wrong": [
-    "Michael Ende",
-    "Jack Kerouac",
-    "Rick Riordan"
-   ],
-   "source": "Wikidata (Q5878)"
-  },
-  {
-   "category": "literatur",
    "text": "Wer schrieb den Roman „Stolz und Vorurteil“?",
    "correct": "Jane Austen",
    "wrong": [
@@ -2433,17 +2279,6 @@
     "Walter Scott"
    ],
    "source": "Wikidata (Q38337)"
-  },
-  {
-   "category": "literatur",
-   "text": "Wer schrieb den Roman „Frankenstein“?",
-   "correct": "Mary Shelley",
-   "wrong": [
-    "John Green",
-    "Thomas Mann",
-    "Lewis Carroll"
-   ],
-   "source": "Wikidata (Q47152)"
   },
   {
    "category": "literatur",
@@ -2598,17 +2433,6 @@
     "Ayn Rand"
    ],
    "source": "Wikidata (Q7934)"
-  },
-  {
-   "category": "literatur",
-   "text": "Wer schrieb den Roman „Die Abenteuer des Tom Sawyer“?",
-   "correct": "Mark Twain",
-   "wrong": [
-    "L. Frank Baum",
-    "Dan Brown",
-    "Lewis Carroll"
-   ],
-   "source": "Wikidata (Q7245)"
   },
   {
    "category": "literatur",
@@ -2997,28 +2821,6 @@
   },
   {
    "category": "kunst",
-   "text": "Wer malte das Bild „Sternennacht“?",
-   "correct": "Vincent van Gogh",
-   "wrong": [
-    "Francisco de Goya",
-    "Gustav Klimt",
-    "Paolo Veronese"
-   ],
-   "source": "Wikidata (Q5582)"
-  },
-  {
-   "category": "kunst",
-   "text": "Wer malte das Bild „Das Mädchen mit dem Perlenohrring“?",
-   "correct": "Jan Vermeer",
-   "wrong": [
-    "William Turner",
-    "Paul Gauguin",
-    "Ilja Repin"
-   ],
-   "source": "Wikidata (Q41264)"
-  },
-  {
-   "category": "kunst",
    "text": "Wer malte das Bild „Die Freiheit führt das Volk“?",
    "correct": "Eugène Delacroix",
    "wrong": [
@@ -3027,39 +2829,6 @@
     "Thomas Gainsborough"
    ],
    "source": "Wikidata (Q33477)"
-  },
-  {
-   "category": "kunst",
-   "text": "Wer malte das Bild „Die Nachtwache“?",
-   "correct": "Rembrandt van Rijn",
-   "wrong": [
-    "Édouard Manet",
-    "Raffael",
-    "El Greco"
-   ],
-   "source": "Wikidata (Q5598)"
-  },
-  {
-   "category": "kunst",
-   "text": "Wer malte das Bild „Die Geburt der Venus“?",
-   "correct": "Sandro Botticelli",
-   "wrong": [
-    "Gustave Courbet",
-    "Caspar David Friedrich",
-    "Vincent van Gogh"
-   ],
-   "source": "Wikidata (Q5669)"
-  },
-  {
-   "category": "kunst",
-   "text": "Wer malte das Bild „Las Meninas“?",
-   "correct": "Diego Velázquez",
-   "wrong": [
-    "Jan Vermeer",
-    "Andy Warhol",
-    "Caravaggio"
-   ],
-   "source": "Wikidata (Q297)"
   },
   {
    "category": "kunst",
@@ -3082,17 +2851,6 @@
     "Paolo Veronese"
    ],
    "source": "Wikidata (Q296)"
-  },
-  {
-   "category": "kunst",
-   "text": "Wer malte das Bild „Der Kuss“?",
-   "correct": "Gustav Klimt",
-   "wrong": [
-    "John Constable",
-    "Georges Seurat",
-    "Andrea Mantegna"
-   ],
-   "source": "Wikidata (Q34661)"
   },
   {
    "category": "kunst",
@@ -3126,17 +2884,6 @@
     "Edgar Degas"
    ],
    "source": "Wikidata (Q5577)"
-  },
-  {
-   "category": "kunst",
-   "text": "Wer malte das Bild „Wanderer über dem Nebelmeer“?",
-   "correct": "Caspar David Friedrich",
-   "wrong": [
-    "Grant Wood",
-    "Pieter Bruegel der Ältere",
-    "Joseph Wright of Derby"
-   ],
-   "source": "Wikidata (Q104884)"
   },
   {
    "category": "kunst",
@@ -3195,39 +2942,6 @@
   },
   {
    "category": "kunst",
-   "text": "Wer malte das Bild „Die Arnolfini-Hochzeit“?",
-   "correct": "Jan van Eyck",
-   "wrong": [
-    "Edward Hopper",
-    "Grant Wood",
-    "Tizian"
-   ],
-   "source": "Wikidata (Q102272)"
-  },
-  {
-   "category": "kunst",
-   "text": "Wer malte das Bild „Venus von Urbino“?",
-   "correct": "Tizian",
-   "wrong": [
-    "Grant Wood",
-    "Hans Holbein der Jüngere",
-    "William Turner"
-   ],
-   "source": "Wikidata (Q47551)"
-  },
-  {
-   "category": "kunst",
-   "text": "Wer malte das Bild „Die Jäger im Schnee“?",
-   "correct": "Pieter Bruegel der Ältere",
-   "wrong": [
-    "Diego Velázquez",
-    "Konstantin Apollonowitsch Sawizki",
-    "Paul Gauguin"
-   ],
-   "source": "Wikidata (Q43270)"
-  },
-  {
-   "category": "kunst",
    "text": "Wer malte das Bild „Knabe in Blau“?",
    "correct": "Thomas Gainsborough",
    "wrong": [
@@ -3250,17 +2964,6 @@
   },
   {
    "category": "kunst",
-   "text": "Wer malte das Bild „Nighthawks“?",
-   "correct": "Edward Hopper",
-   "wrong": [
-    "Pieter Bruegel der Ältere",
-    "Gustav Klimt",
-    "Théodore Géricault"
-   ],
-   "source": "Wikidata (Q203401)"
-  },
-  {
-   "category": "kunst",
    "text": "Wer malte das Bild „Die neunte Welle“?",
    "correct": "Iwan Aiwasowski",
    "wrong": [
@@ -3280,17 +2983,6 @@
     "Pierre-Auguste Renoir"
    ],
    "source": "Wikidata (Q130777)"
-  },
-  {
-   "category": "kunst",
-   "text": "Wer malte das Bild „Ein Sonntagnachmittag auf der Insel La Grande Jatte“?",
-   "correct": "Georges Seurat",
-   "wrong": [
-    "Diego Velázquez",
-    "Giorgione",
-    "Rogier van der Weyden"
-   ],
-   "source": "Wikidata (Q34013)"
   },
   {
    "category": "kunst",
@@ -3489,28 +3181,6 @@
     "Jules Massenet"
    ],
    "source": "Wikidata (Q7311)"
-  },
-  {
-   "category": "musik",
-   "text": "Wer komponierte die Oper „Aida“?",
-   "correct": "Giuseppe Verdi",
-   "wrong": [
-    "Giovanni Battista Pergolesi",
-    "Giacomo Puccini",
-    "Dmitri Schostakowitsch"
-   ],
-   "source": "Wikidata (Q7317)"
-  },
-  {
-   "category": "musik",
-   "text": "Wer komponierte die Oper „Der Ring des Nibelungen“?",
-   "correct": "Richard Wagner",
-   "wrong": [
-    "Gaetano Donizetti",
-    "Richard Strauss",
-    "Dmitri Schostakowitsch"
-   ],
-   "source": "Wikidata (Q1511)"
   },
   {
    "category": "musik",
@@ -3808,17 +3478,6 @@
     "Richard Wagner"
    ],
    "source": "Wikidata (Q80135)"
-  },
-  {
-   "category": "musik",
-   "text": "Wer komponierte die Oper „Hänsel und Gretel“?",
-   "correct": "Engelbert Humperdinck",
-   "wrong": [
-    "Jacques Offenbach",
-    "Johann Strauss (Sohn)",
-    "Dmitri Schostakowitsch"
-   ],
-   "source": "Wikidata (Q55010)"
   },
   {
    "category": "musik",
@@ -4193,17 +3852,6 @@
     "Tim Miller"
    ],
    "source": "Wikidata (Q59821)"
-  },
-  {
-   "category": "wissenschaft",
-   "text": "Um welchen Planeten kreist der Mond Titan?",
-   "correct": "Saturn",
-   "wrong": [
-    "Jupiter",
-    "Neptun",
-    "Mars"
-   ],
-   "source": "Wikidata (Q193)"
   },
   {
    "category": "wissenschaft",
@@ -4845,17 +4493,6 @@
   },
   {
    "category": "kunst",
-   "text": "In welchem Land befindet sich die Welterbestätte „Petra“?",
-   "correct": "Jordanien",
-   "wrong": [
-    "Philippinen",
-    "Palästina",
-    "Bhutan"
-   ],
-   "source": "Wikidata (Q810)"
-  },
-  {
-   "category": "kunst",
    "text": "In welchem Land befindet sich die Welterbestätte „Bath“?",
    "correct": "Vereinigtes Königreich",
    "wrong": [
@@ -5296,17 +4933,6 @@
   },
   {
    "category": "literatur",
-   "text": "Wer erhielt im Jahr 1902 den Nobelpreis für Literatur?",
-   "correct": "Theodor Mommsen",
-   "wrong": [
-    "Hermann Hesse",
-    "Albert Camus",
-    "Alice Munro"
-   ],
-   "source": "Wikidata (Q25351)"
-  },
-  {
-   "category": "literatur",
    "text": "Wer erhielt im Jahr 1909 den Nobelpreis für Literatur?",
    "correct": "Selma Lagerlöf",
    "wrong": [
@@ -5362,17 +4988,6 @@
   },
   {
    "category": "literatur",
-   "text": "Wer erhielt im Jahr 1929 den Nobelpreis für Literatur?",
-   "correct": "Thomas Mann",
-   "wrong": [
-    "Doris Lessing",
-    "T. S. Eliot",
-    "Peter Handke"
-   ],
-   "source": "Wikidata (Q37030)"
-  },
-  {
-   "category": "literatur",
    "text": "Wer erhielt im Jahr 1946 den Nobelpreis für Literatur?",
    "correct": "Hermann Hesse",
    "wrong": [
@@ -5403,17 +5018,6 @@
     "Nelly Sachs"
    ],
    "source": "Wikidata (Q38392)"
-  },
-  {
-   "category": "literatur",
-   "text": "Wer erhielt im Jahr 1953 den Nobelpreis für Literatur?",
-   "correct": "Winston Churchill",
-   "wrong": [
-    "Wisława Szymborska",
-    "Kazuo Ishiguro",
-    "Toni Morrison"
-   ],
-   "source": "Wikidata (Q8016)"
   },
   {
    "category": "literatur",
@@ -5681,17 +5285,6 @@
   },
   {
    "category": "geografie",
-   "text": "Wie heißt die Landeshauptstadt des deutschen Bundeslandes Mecklenburg-Vorpommern?",
-   "correct": "Schwerin",
-   "wrong": [
-    "Rostock",
-    "Stralsund",
-    "Greifswald"
-   ],
-   "source": "Wikidata (Q1709)"
-  },
-  {
-   "category": "geografie",
    "text": "Wie heißt die Landeshauptstadt des deutschen Bundeslandes Niedersachsen?",
    "correct": "Hannover",
    "wrong": [
@@ -5791,17 +5384,6 @@
   },
   {
    "category": "geografie",
-   "text": "Wie heißt die Landeshauptstadt des deutschen Bundeslandes Bayern?",
-   "correct": "München",
-   "wrong": [
-    "Nürnberg",
-    "Augsburg",
-    "Regensburg"
-   ],
-   "source": "Wikidata (Q1726)"
-  },
-  {
-   "category": "geografie",
    "text": "Wie heißt die Landeshauptstadt des deutschen Bundeslandes Baden-Württemberg?",
    "correct": "Stuttgart",
    "wrong": [
@@ -5854,17 +5436,6 @@
     "Ried im Innkreis"
    ],
    "source": "Wikidata (Q41329)"
-  },
-  {
-   "category": "geografie",
-   "text": "Wie heißt die Landeshauptstadt des österreichischen Bundeslandes Niederösterreich?",
-   "correct": "St. Pölten",
-   "wrong": [
-    "Wiener Neustadt",
-    "Krems an der Donau",
-    "Baden bei Wien"
-   ],
-   "source": "Wikidata (Q82500)"
   },
   {
    "category": "geografie",

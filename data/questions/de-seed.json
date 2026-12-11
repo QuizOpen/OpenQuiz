@@ -305,16 +305,6 @@
   },
   {
    "category": "natur",
-   "text": "Welches ist das größte lebende Landtier?",
-   "correct": "Afrikanischer Elefant",
-   "wrong": [
-    "Nashorn",
-    "Giraffe",
-    "Flusspferd"
-   ]
-  },
-  {
-   "category": "natur",
    "text": "Wie viele Beine hat eine Spinne?",
    "correct": "Acht",
    "wrong": [
