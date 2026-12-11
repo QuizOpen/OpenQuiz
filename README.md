@@ -234,7 +234,7 @@ apps/android     Android shell (Capacitor) with the fdroid and play flavours
 data/questions   Starting questions and import format
 ```
 
-Further reading: [development environment](docs/dev.md), [glossary](GLOSSARY.md), [decisions](docs/adr/),
+Further reading: [development environment](docs/dev.md), [database schema](docs/datenbank.md), [glossary](GLOSSARY.md), [decisions](docs/adr/),
 [operation](docs/deploy.md), [load and performance](docs/performance.md), [Android app and signing](docs/android.md),
 [versions and releases](docs/release.md).
 
