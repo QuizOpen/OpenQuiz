@@ -31,6 +31,7 @@ Eine Ausnahme sind `de-quiz.json` und `en-quiz.json`: Sie spielt die Migration `
 auf bestehenden Instanzen ein (freigegeben, ohne Dubletten). Dieselbe Migration ersetzt die falschen Antworten der
 Landeshauptstadt-Fragen aus `de-wikidata.json` und `en-wikidata.json`, solange niemand sie von Hand geändert hat. Die
 Migration ist eine Momentaufnahme; spätere Änderungen an den JSON-Dateien erreichen bestehende Instanzen nur über eine neue.
+Ebenso spielt `0025_food_questions.sql` die Fragen aus `de-food.json` und `en-food.json` ein.
 
 ## Zusätzliche Fragen
 
@@ -40,6 +41,7 @@ Jede Frage trägt ihre Quelle im Feld `source`.
 | --- | --- | --- | --- |
 | `de-extra.json` / `en-extra.json` | 202 / 199 | Eigene Fragen (Schwerpunkt Deutschland/DACH, Olympia, Fußball-WM), Fakten anhand Wikipedia geprüft | CC BY-SA 4.0 |
 | `de-quiz.json` / `en-quiz.json` | 437 / 394 | Eigene Fragen nach festen Mustern (Nachbarländer und Landgrenzen, fehlende Hauptstädte, Elementsymbole und -namen, Regie, „In welchem Film nicht?“, Interpreten, Erscheinungsjahre, Autoren, „Welches Buch nicht?“, Erfinder, Herkunft von Speisen und Instrumenten, Rekorde und Flüsse, Tierfakten, Amtssprachen, Serienhauptrollen), gegen vorhandene Fragen auf Dubletten geprüft; erzeugt mit `scripts/questions/quiz_build.py` | CC BY-SA 4.0 |
+| `de-food.json` / `en-food.json` | 128 / 112 | Eigene Fragen zu Essen und Trinken (Cocktails und Zutaten, Biermarken und Bierwissen, Käse, Wein, Kaffee, Küchenbegriffe, Saucen, regionale Namen in Deutschland, Österreich und der Schweiz – diese nur deutsch), erzeugt mit `scripts/questions/food_build.py` | CC BY-SA 4.0 |
 | `de-learnclash.json` / `en-learnclash.json` | je 69 | [LearnClash Open Trivia](https://github.com/Pluxia-GmbH/learnclash-open-trivia): kuratierte Auswahl, Antworten gekürzt, falsche Antworten ergänzt | CC BY 4.0 |
 | `de-wikidata.json` / `en-wikidata.json` | 554 / 646 | Aus [Wikidata](https://www.wikidata.org) erzeugt (Hauptstädte, Währungen, Elemente, Romane, Gemälde, Opern, Filme, Monde, Berge, Welterbe, Literaturnobelpreis, Landeshauptstädte, Flüsse) | CC0 1.0 |
 | `en-opentdb.json` | 2353 | [Open Trivia Database](https://opentdb.com), nur geprüfte Fragen; ohne zeitabhängige, „All of the above“- und sehr spezielle Popkultur-Fragen | CC BY-SA 4.0 |

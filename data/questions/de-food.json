@@ -1,0 +1,1287 @@
+{
+ "language": "de",
+ "source": "OpenQuiz-Projekt (eigene Fragen zu Essen und Trinken)",
+ "license": "CC BY-SA 4.0",
+ "questions": [
+  {
+   "category": "essen",
+   "text": "Welcher Cocktail besteht aus weißem Rum, Limette, Minze, Zucker und Sodawasser?",
+   "correct": "Mojito",
+   "wrong": [
+    "Daiquiri",
+    "Caipirinha",
+    "Cuba Libre"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welcher Cocktail besteht aus Cachaça, Limette und Rohrzucker?",
+   "correct": "Caipirinha",
+   "wrong": [
+    "Mojito",
+    "Daiquiri",
+    "Margarita"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welcher Cocktail besteht aus Tequila, Orangenlikör und Limettensaft?",
+   "correct": "Margarita",
+   "wrong": [
+    "Tequila Sunrise",
+    "Paloma",
+    "Daiquiri"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welcher Cocktail besteht aus Rum, Kokosnusscreme und Ananassaft?",
+   "correct": "Piña Colada",
+   "wrong": [
+    "Mai Tai",
+    "Zombie",
+    "Sex on the Beach"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welcher Cocktail besteht aus Gin, Campari und rotem Wermut?",
+   "correct": "Negroni",
+   "wrong": [
+    "Americano",
+    "Martini",
+    "Singapore Sling"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welcher Cocktail besteht aus Prosecco, Aperol und Sodawasser?",
+   "correct": "Aperol Spritz",
+   "wrong": [
+    "Hugo",
+    "Bellini",
+    "Kir Royal"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welcher Cocktail besteht aus Prosecco, Holunderblütensirup, Minze und Sodawasser?",
+   "correct": "Hugo",
+   "wrong": [
+    "Aperol Spritz",
+    "Bellini",
+    "Mojito"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welcher Cocktail besteht aus Prosecco und Pfirsichpüree?",
+   "correct": "Bellini",
+   "wrong": [
+    "Mimosa",
+    "Kir Royal",
+    "Hugo"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welcher Cocktail besteht aus Champagner und Orangensaft?",
+   "correct": "Mimosa",
+   "wrong": [
+    "Bellini",
+    "Kir Royal",
+    "Tequila Sunrise"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welcher Cocktail besteht aus Wodka, Tomatensaft, Tabasco und Worcestershiresauce?",
+   "correct": "Bloody Mary",
+   "wrong": [
+    "Screwdriver",
+    "Cosmopolitan",
+    "Moscow Mule"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welcher Cocktail besteht aus Wodka, Ginger Beer und Limette?",
+   "correct": "Moscow Mule",
+   "wrong": [
+    "Dark ’n’ Stormy",
+    "Caipiroska",
+    "Screwdriver"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welcher Cocktail besteht aus Tequila, Orangensaft und Grenadine?",
+   "correct": "Tequila Sunrise",
+   "wrong": [
+    "Margarita",
+    "Screwdriver",
+    "Sex on the Beach"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welcher Cocktail besteht aus Wodka, Kaffeelikör und Sahne?",
+   "correct": "White Russian",
+   "wrong": [
+    "Black Russian",
+    "Irish Coffee",
+    "Espresso Martini"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welcher Cocktail besteht aus Wodka, Cranberrysaft, Orangenlikör und Limettensaft?",
+   "correct": "Cosmopolitan",
+   "wrong": [
+    "Sex on the Beach",
+    "Kamikaze",
+    "Martini"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welcher Cocktail besteht aus Whiskey, Zucker und Angosturabitter?",
+   "correct": "Old Fashioned",
+   "wrong": [
+    "Manhattan",
+    "Whiskey Sour",
+    "Mint Julep"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welcher Cocktail besteht aus Whiskey, rotem Wermut und Angosturabitter?",
+   "correct": "Manhattan",
+   "wrong": [
+    "Old Fashioned",
+    "Negroni",
+    "Whiskey Sour"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welcher Cocktail besteht aus Gin und trockenem Wermut, oft mit Olive serviert?",
+   "correct": "Martini",
+   "wrong": [
+    "Negroni",
+    "Gimlet",
+    "Tom Collins"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welche Spirituose ist die Basis des Drinks „Cuba Libre“?",
+   "correct": "Rum",
+   "wrong": [
+    "Wodka",
+    "Gin",
+    "Tequila"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welche Spirituose ist die Basis des Drinks „Mojito“?",
+   "correct": "Rum",
+   "wrong": [
+    "Gin",
+    "Cachaça",
+    "Wodka"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welche Spirituose ist die Basis des Drinks „Margarita“?",
+   "correct": "Tequila",
+   "wrong": [
+    "Rum",
+    "Gin",
+    "Wodka"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welche Spirituose ist die Basis des Drinks „Caipirinha“?",
+   "correct": "Cachaça",
+   "wrong": [
+    "Weißer Rum",
+    "Pisco",
+    "Tequila"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welche Spirituose ist die Basis des Drinks „Moscow Mule“?",
+   "correct": "Wodka",
+   "wrong": [
+    "Gin",
+    "Rum",
+    "Whiskey"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welche Spirituose ist die Basis des Drinks „Negroni“?",
+   "correct": "Gin",
+   "wrong": [
+    "Wodka",
+    "Rum",
+    "Brandy"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welche Spirituose ist die Basis des Drinks „Mint Julep“?",
+   "correct": "Bourbon",
+   "wrong": [
+    "Rum",
+    "Gin",
+    "Tequila"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welche Spirituose ist die Basis des Drinks „Singapore Sling“?",
+   "correct": "Gin",
+   "wrong": [
+    "Rum",
+    "Wodka",
+    "Whiskey"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welche Spirituose ist die Basis des Drinks „Mai Tai“?",
+   "correct": "Rum",
+   "wrong": [
+    "Gin",
+    "Wodka",
+    "Tequila"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welche dieser Spirituosen gehört nicht in einen klassischen Long Island Iced Tea?",
+   "correct": "Whiskey",
+   "wrong": [
+    "Wodka",
+    "Gin",
+    "Tequila"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welche Zutat macht aus einem Black Russian einen White Russian?",
+   "correct": "Sahne",
+   "wrong": [
+    "Kokosmilch",
+    "Weißer Rum",
+    "Eiweiß"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Womit wird der Wodka in einem „Screwdriver“ gemischt?",
+   "correct": "Orangensaft",
+   "wrong": [
+    "Tomatensaft",
+    "Cranberrysaft",
+    "Tonic Water"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welcher Stoff gibt Tonic Water seinen bitteren Geschmack?",
+   "correct": "Chinin",
+   "wrong": [
+    "Koffein",
+    "Taurin",
+    "Menthol"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land stammt der Cocktail Caipirinha?",
+   "correct": "Brasilien",
+   "wrong": [
+    "Kuba",
+    "Mexiko",
+    "Peru"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land stammt die Biermarke „Corona“?",
+   "correct": "Mexiko",
+   "wrong": [
+    "Spanien",
+    "USA",
+    "Argentinien"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land stammt die Biermarke „Heineken“?",
+   "correct": "Niederlande",
+   "wrong": [
+    "Belgien",
+    "Dänemark",
+    "Deutschland"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land stammt die Biermarke „Carlsberg“?",
+   "correct": "Dänemark",
+   "wrong": [
+    "Schweden",
+    "Deutschland",
+    "Niederlande"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land stammt die Biermarke „Stella Artois“?",
+   "correct": "Belgien",
+   "wrong": [
+    "Frankreich",
+    "Italien",
+    "Niederlande"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land stammt die Biermarke „Pilsner Urquell“?",
+   "correct": "Tschechien",
+   "wrong": [
+    "Österreich",
+    "Polen",
+    "Slowakei"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land stammt die Biermarke „Desperados“?",
+   "correct": "Frankreich",
+   "wrong": [
+    "Mexiko",
+    "Spanien",
+    "Kuba"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land stammt die Biermarke „Foster’s“?",
+   "correct": "Australien",
+   "wrong": [
+    "Neuseeland",
+    "England",
+    "Südafrika"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land stammt die Biermarke „Tsingtao“?",
+   "correct": "China",
+   "wrong": [
+    "Japan",
+    "Südkorea",
+    "Vietnam"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land stammt die Biermarke „Asahi“?",
+   "correct": "Japan",
+   "wrong": [
+    "China",
+    "Südkorea",
+    "Thailand"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land stammt die Biermarke „Singha“?",
+   "correct": "Thailand",
+   "wrong": [
+    "Indien",
+    "Vietnam",
+    "Indonesien"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land stammt die Biermarke „Peroni“?",
+   "correct": "Italien",
+   "wrong": [
+    "Spanien",
+    "Griechenland",
+    "Portugal"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land stammt die Biermarke „Super Bock“?",
+   "correct": "Portugal",
+   "wrong": [
+    "Spanien",
+    "Österreich",
+    "Brasilien"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land stammt die Biermarke „Efes“?",
+   "correct": "Türkei",
+   "wrong": [
+    "Griechenland",
+    "Bulgarien",
+    "Ägypten"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land stammt die Biermarke „Kingfisher“?",
+   "correct": "Indien",
+   "wrong": [
+    "Sri Lanka",
+    "Thailand",
+    "Kenia"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land stammt die Biermarke „Quilmes“?",
+   "correct": "Argentinien",
+   "wrong": [
+    "Chile",
+    "Mexiko",
+    "Spanien"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land stammt die Biermarke „Red Stripe“?",
+   "correct": "Jamaika",
+   "wrong": [
+    "Kuba",
+    "Barbados",
+    "USA"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land stammt die Biermarke „Tusker“?",
+   "correct": "Kenia",
+   "wrong": [
+    "Südafrika",
+    "Namibia",
+    "Nigeria"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land stammt die Biermarke „Żywiec“?",
+   "correct": "Polen",
+   "wrong": [
+    "Tschechien",
+    "Ukraine",
+    "Litauen"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welche Biersorte ist typisch für die Düsseldorfer Altstadt?",
+   "correct": "Altbier",
+   "wrong": [
+    "Kölsch",
+    "Weizenbier",
+    "Export"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Wie viel Bier fasst eine bayerische Maß?",
+   "correct": "1 Liter",
+   "wrong": [
+    "0,5 Liter",
+    "0,75 Liter",
+    "2 Liter"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Womit wird eine „Berliner Weiße mit Schuss“ serviert?",
+   "correct": "Himbeer- oder Waldmeistersirup",
+   "wrong": [
+    "Korn",
+    "Cola",
+    "Zitronenlimonade"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Wie nennt man in Norddeutschland ein Getränk aus Bier und Zitronenlimonade?",
+   "correct": "Alsterwasser",
+   "wrong": [
+    "Diesel",
+    "Krefelder",
+    "Herrengedeck"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was ist eine „Russ’n-Maß“ in Bayern?",
+   "correct": "Weißbier mit Zitronenlimonade",
+   "wrong": [
+    "Helles mit Cola",
+    "Bier mit Wodka",
+    "Dunkles mit Orangenlimonade"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welcher Stadt kommt die Biermarke „Beck’s“?",
+   "correct": "Bremen",
+   "wrong": [
+    "Hamburg",
+    "Hannover",
+    "Dortmund"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "In welchem Bundesland wird das „Tannenzäpfle“ der Brauerei Rothaus gebraut?",
+   "correct": "Baden-Württemberg",
+   "wrong": [
+    "Bayern",
+    "Thüringen",
+    "Hessen"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welche Pflanze gibt Bier seine typische Bitterkeit?",
+   "correct": "Hopfen",
+   "wrong": [
+    "Gerste",
+    "Weizen",
+    "Wermut"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Wo heißt der „Berliner“ auch „Krapfen“?",
+   "correct": "Bayern",
+   "wrong": [
+    "Hamburg",
+    "Niedersachsen",
+    "Schleswig-Holstein"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Wie heißt in Berlin das Gebäck, das anderswo „Berliner“ genannt wird?",
+   "correct": "Pfannkuchen",
+   "wrong": [
+    "Krapfen",
+    "Kreppel",
+    "Windbeutel"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "In welchem Bundesland nennt man den Berliner „Kreppel“?",
+   "correct": "Hessen",
+   "wrong": [
+    "Sachsen",
+    "Mecklenburg-Vorpommern",
+    "Bremen"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was sind in Süddeutschland „Wecken“?",
+   "correct": "Brötchen",
+   "wrong": [
+    "Brezeln",
+    "Hörnchen",
+    "Plätzchen"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "In welcher Stadt ist „Rundstück“ ein traditionelles Wort für Brötchen?",
+   "correct": "Hamburg",
+   "wrong": [
+    "Köln",
+    "Dresden",
+    "Nürnberg"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was bekommt man in Köln, wenn man einen „Halven Hahn“ bestellt?",
+   "correct": "Ein Roggenbrötchen mit Käse",
+   "wrong": [
+    "Ein halbes Brathähnchen",
+    "Ein Mettbrötchen",
+    "Ein kleines Kölsch"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was verbirgt sich in Köln hinter „Kölsch Kaviar“?",
+   "correct": "Blutwurst mit Brötchen",
+   "wrong": [
+    "Fischrogen auf Toast",
+    "Linsen mit Speck",
+    "Mett mit Zwiebeln"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchen beiden Hauptzutaten besteht das rheinische „Himmel un Ääd“?",
+   "correct": "Äpfel und Kartoffeln",
+   "wrong": [
+    "Birnen und Bohnen",
+    "Möhren und Kartoffeln",
+    "Pflaumen und Klöße"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was ist beim hessischen „Handkäs mit Musik“ die „Musik“?",
+   "correct": "Eine Marinade mit Zwiebeln",
+   "wrong": [
+    "Ein Glas Apfelwein",
+    "Scharfer Senf",
+    "Eine Scheibe Wurst"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was sind in der Pfalz „Grumbeere“?",
+   "correct": "Kartoffeln",
+   "wrong": [
+    "Stachelbeeren",
+    "Brombeeren",
+    "Johannisbeeren"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Wie nennt man die Frikadelle in Berlin?",
+   "correct": "Bulette",
+   "wrong": [
+    "Fleischpflanzerl",
+    "Fleischküchle",
+    "Frikandel"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was ist in Bayern ein „Fleischpflanzerl“?",
+   "correct": "Eine Frikadelle",
+   "wrong": [
+    "Eine Roulade",
+    "Ein Fleischspieß",
+    "Eine Scheibe Leberkäse"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was ist ein „Broiler“, wie man ihn vor allem in Ostdeutschland kennt?",
+   "correct": "Ein Brathähnchen",
+   "wrong": [
+    "Ein Grillwürstchen",
+    "Ein Toaster-Sandwich",
+    "Ein Kotelett"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was sind „Reiberdatschi“?",
+   "correct": "Kartoffelpuffer",
+   "wrong": [
+    "Zwetschgenkuchen",
+    "Käsespätzle",
+    "Semmelknödel"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was ist im Süden Deutschlands „Blaukraut“?",
+   "correct": "Rotkohl",
+   "wrong": [
+    "Grünkohl",
+    "Wirsing",
+    "Mangold"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was ist eine „Stulle“?",
+   "correct": "Eine Scheibe Brot, meist belegt",
+   "wrong": [
+    "Ein Stück Streuselkuchen",
+    "Ein Becher Brühe",
+    "Eine kleine Bratwurst"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Woraus besteht ein „Strammer Max“ typischerweise?",
+   "correct": "Brot mit Schinken und Spiegelei",
+   "wrong": [
+    "Brötchen mit Mett und Zwiebeln",
+    "Toast mit Ananas und Käse",
+    "Brot mit Leberwurst und Gurke"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was ist ein Hamburger „Franzbrötchen“?",
+   "correct": "Ein flaches Zimtgebäck",
+   "wrong": [
+    "Ein Stück Baguette",
+    "Ein Käsebrötchen",
+    "Ein Rosinenbrot"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was ist die wichtigste Zutat im bayerischen „Obazda“?",
+   "correct": "Camembert",
+   "wrong": [
+    "Quark",
+    "Emmentaler",
+    "Leberwurst"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welches Obst heißt in Österreich „Marille“?",
+   "correct": "Aprikose",
+   "wrong": [
+    "Pflaume",
+    "Pfirsich",
+    "Mirabelle"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was ist in Österreich „Topfen“?",
+   "correct": "Quark",
+   "wrong": [
+    "Eintopf",
+    "Frischer Rahm",
+    "Grießbrei"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was ist in Österreich „Kukuruz“?",
+   "correct": "Mais",
+   "wrong": [
+    "Kürbis",
+    "Buchweizen",
+    "Gurke"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was kauft man in Österreich, wenn man „Faschiertes“ verlangt?",
+   "correct": "Hackfleisch",
+   "wrong": [
+    "Gulaschfleisch",
+    "Aufschnitt",
+    "Geschnetzeltes"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was sind in Österreich „Fisolen“?",
+   "correct": "Grüne Bohnen",
+   "wrong": [
+    "Linsen",
+    "Zuckerschoten",
+    "Radieschen"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welcher Salat heißt in Österreich „Vogerlsalat“?",
+   "correct": "Feldsalat",
+   "wrong": [
+    "Rucola",
+    "Endivie",
+    "Kopfsalat"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was ist in Österreich „Schlagobers“?",
+   "correct": "Schlagsahne",
+   "wrong": [
+    "Eischnee",
+    "Vanillesoße",
+    "Buttercreme"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was sind in der Schweiz „Rüebli“?",
+   "correct": "Karotten",
+   "wrong": [
+    "Rübensirup",
+    "Radieschen",
+    "Rote Bete"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was bekommt man in der Schweiz, wenn man eine „Glace“ bestellt?",
+   "correct": "Speiseeis",
+   "wrong": [
+    "Kuchenglasur",
+    "Eiswürfel",
+    "Götterspeise"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land stammt der Käse „Manchego“?",
+   "correct": "Spanien",
+   "wrong": [
+    "Italien",
+    "Portugal",
+    "Mexiko"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land stammt der Käse „Cheddar“?",
+   "correct": "England",
+   "wrong": [
+    "Irland",
+    "USA",
+    "Niederlande"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land stammt der Käse „Gruyère“?",
+   "correct": "Schweiz",
+   "wrong": [
+    "Deutschland",
+    "Belgien",
+    "Österreich"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land stammt der Käse „Havarti“?",
+   "correct": "Dänemark",
+   "wrong": [
+    "Norwegen",
+    "Finnland",
+    "Niederlande"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welcher Milch wird italienischer Pecorino hergestellt?",
+   "correct": "Schafsmilch",
+   "wrong": [
+    "Kuhmilch",
+    "Ziegenmilch",
+    "Büffelmilch"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Von welchem Tier stammt die Milch für einen französischen „Chèvre“?",
+   "correct": "Ziege",
+   "wrong": [
+    "Schaf",
+    "Kuh",
+    "Büffel"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Wodurch entstehen die Löcher im Emmentaler?",
+   "correct": "Durch Gas, das Bakterien beim Reifen bilden",
+   "wrong": [
+    "Durch Einstechen mit Nadeln",
+    "Durch Mäusefraß im Lagerkeller",
+    "Durch eingeschlossene Wassertropfen"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welcher französischen Region stammt der Camembert?",
+   "correct": "Normandie",
+   "wrong": [
+    "Bretagne",
+    "Provence",
+    "Burgund"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welcher Käse lässt sich grillen oder braten, ohne zu zerlaufen?",
+   "correct": "Halloumi",
+   "wrong": [
+    "Mozzarella",
+    "Gouda",
+    "Raclette"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welche dieser Rebsorten ergibt typischerweise Rotwein?",
+   "correct": "Merlot",
+   "wrong": [
+    "Riesling",
+    "Chardonnay",
+    "Silvaner"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welche dieser Rebsorten ist eine weiße?",
+   "correct": "Riesling",
+   "wrong": [
+    "Syrah",
+    "Dornfelder",
+    "Tempranillo"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Unter welchem französischen Namen ist der Spätburgunder bekannt?",
+   "correct": "Pinot Noir",
+   "wrong": [
+    "Merlot",
+    "Cabernet Franc",
+    "Gamay"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welche italienische Bezeichnung trägt der Grauburgunder?",
+   "correct": "Pinot Grigio",
+   "wrong": [
+    "Pinot Bianco",
+    "Trebbiano",
+    "Verdicchio"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welcher Rebsorte wird Chianti hauptsächlich gekeltert?",
+   "correct": "Sangiovese",
+   "wrong": [
+    "Nebbiolo",
+    "Barbera",
+    "Montepulciano"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "In welcher italienischen Region wird Chianti angebaut?",
+   "correct": "Toskana",
+   "wrong": [
+    "Piemont",
+    "Venetien",
+    "Sizilien"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land stammt der Schaumwein Cava?",
+   "correct": "Spanien",
+   "wrong": [
+    "Frankreich",
+    "Italien",
+    "Portugal"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welcher französischen Region kommt der Weißwein Chablis?",
+   "correct": "Burgund",
+   "wrong": [
+    "Bordeaux",
+    "Elsass",
+    "Loire-Tal"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Womit wird der griechische Wein Retsina aromatisiert?",
+   "correct": "Mit Kiefernharz",
+   "wrong": [
+    "Mit Anis",
+    "Mit Honig",
+    "Mit Feigen"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Für welche Rotweinrebe ist Argentinien besonders bekannt?",
+   "correct": "Malbec",
+   "wrong": [
+    "Pinotage",
+    "Nebbiolo",
+    "Zweigelt"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Wie viele normale Weinflaschen (0,75 Liter) passen in eine Magnumflasche?",
+   "correct": "2",
+   "wrong": [
+    "3",
+    "4",
+    "6"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was wird bei einem „Affogato“ mit heißem Espresso übergossen?",
+   "correct": "Eine Kugel Vanilleeis",
+   "wrong": [
+    "Ein Stück Schokolade",
+    "Geschlagene Sahne",
+    "Ein Amaretto-Keks"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Wie heißt ein Espresso, der mit heißem Wasser aufgefüllt wird?",
+   "correct": "Americano",
+   "wrong": [
+    "Ristretto",
+    "Cortado",
+    "Macchiato"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was kommt bei einem klassischen Latte macchiato zuerst ins Glas?",
+   "correct": "Die Milch",
+   "wrong": [
+    "Der Espresso",
+    "Der Sirup",
+    "Das Kakaopulver"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Woran soll der Name „Cappuccino“ erinnern?",
+   "correct": "An die braune Kutte der Kapuzinermönche",
+   "wrong": [
+    "An die Insel Capri",
+    "An einen italienischen Barbesitzer",
+    "An eine Mütze aus Milchschaum"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welche Spirituose steckt im nordfriesischen „Pharisäer“?",
+   "correct": "Rum",
+   "wrong": [
+    "Korn",
+    "Whiskey",
+    "Weinbrand"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was ist in Wien ein „Einspänner“?",
+   "correct": "Mokka im Glas mit Schlagobers",
+   "wrong": [
+    "Ein doppelter Espresso ohne alles",
+    "Kaffee mit Eierlikör",
+    "Milchkaffee in der großen Schale"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was bedeutet in der Küche „flambieren“?",
+   "correct": "Mit Alkohol übergießen und anzünden",
+   "wrong": [
+    "Unter dem Grill überbacken",
+    "Über offenem Holzfeuer räuchern",
+    "Mit dem Gasbrenner Haut abziehen"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was bedeutet in der Küche „pochieren“?",
+   "correct": "In Flüssigkeit knapp unter dem Siedepunkt garen",
+   "wrong": [
+    "In wenig Fett scharf anbraten",
+    "Im Ofen mit Kruste backen",
+    "In Salz einlegen"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was macht man, wenn man in der Küche Fleisch „pariert“?",
+   "correct": "Sehnen und Fett wegschneiden",
+   "wrong": [
+    "Dünn klopfen",
+    "Mit Speckstreifen spicken",
+    "Vor dem Braten salzen"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Wie ist Gemüse geschnitten, das „à la julienne“ zubereitet wird?",
+   "correct": "In feine Streifen",
+   "wrong": [
+    "In grobe Würfel",
+    "In dicke Scheiben",
+    "In Kugeln"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was bedeutet „al dente“ wörtlich?",
+   "correct": "Für den Zahn",
+   "wrong": [
+    "Aus dem Topf",
+    "Mit Biss und Salz",
+    "Nach Art des Hauses"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was passiert beim „Ablöschen“ in der Pfanne?",
+   "correct": "Der Bratensatz wird mit Flüssigkeit gelöst",
+   "wrong": [
+    "Die Flamme wird mit einem Deckel erstickt",
+    "Das Fett wird abgegossen",
+    "Das Fleisch wird in Eiswasser gelegt"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Wie nennt man das Garen von vakuumierten Lebensmitteln im Wasserbad bei niedriger Temperatur?",
+   "correct": "Sous-vide",
+   "wrong": [
+    "Bain-marie",
+    "Confieren",
+    "Dämpfen"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Was geschieht mit einem Gericht, wenn man es „gratiniert“?",
+   "correct": "Es wird bei starker Oberhitze überbacken",
+   "wrong": [
+    "Es wird mit Gelee überzogen",
+    "Es wird in Eiswasser abgeschreckt",
+    "Es wird durch ein Sieb gestrichen"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welche Zutat gibt Aioli den charakteristischen Geschmack?",
+   "correct": "Knoblauch",
+   "wrong": [
+    "Safran",
+    "Senf",
+    "Kapern"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welches Gemüse gehört in klassisches Tzatziki?",
+   "correct": "Gurke",
+   "wrong": [
+    "Zucchini",
+    "Paprika",
+    "Aubergine"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Woraus besteht eine klassische Béchamelsauce?",
+   "correct": "Butter, Mehl und Milch",
+   "wrong": [
+    "Eigelb, Öl und Senf",
+    "Sahne, Käse und Weißwein",
+    "Butter, Eigelb und Zitrone"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welches Kraut prägt eine Sauce béarnaise?",
+   "correct": "Estragon",
+   "wrong": [
+    "Dill",
+    "Salbei",
+    "Majoran"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welche Frucht ist die Grundlage einer Tapenade?",
+   "correct": "Olive",
+   "wrong": [
+    "Dattel",
+    "Feige",
+    "Tomate"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Woraus wird die Paste Tahin hergestellt?",
+   "correct": "Sesam",
+   "wrong": [
+    "Kichererbsen",
+    "Erdnüsse",
+    "Mandeln"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Welcher Fisch steckt in der Worcestershiresauce?",
+   "correct": "Sardelle",
+   "wrong": [
+    "Thunfisch",
+    "Lachs",
+    "Kabeljau"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Woraus wird die japanische Würzpaste Miso hauptsächlich hergestellt?",
+   "correct": "Aus fermentierten Sojabohnen",
+   "wrong": [
+    "Aus getrocknetem Fisch",
+    "Aus eingelegtem Rettich",
+    "Aus gerösteten Algen"
+   ]
+  },
+  {
+   "category": "essen",
+   "text": "Aus welchem Land stammt die Kräutersauce Chimichurri?",
+   "correct": "Argentinien",
+   "wrong": [
+    "Mexiko",
+    "Spanien",
+    "Peru"
+   ]
+  }
+ ]
+}
