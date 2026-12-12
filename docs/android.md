@@ -88,7 +88,16 @@ Der Link `https://<Domain>/login/verify?token=…` öffnet die App statt des Bro
   „Bestätigen“ den Link einlöst, wie im Browser.
 
 Android prüft die Datei bei der Installation. Der Fingerabdruck muss also zu dem Schlüssel passen, mit dem die APK signiert
-ist. Die Release-Schlüssel zeigt `keytool -list -v -keystore openquiz-release.jks`. `scripts/android-build.sh` signiert
+ist.
+
+Aus Play installierte Apps signiert Google selbst (Play App Signing), nicht mit dem Upload-Schlüssel. Google kann mehrere
+App-Signaturschlüssel führen (klassisch, Post-Quanten, bisherige). In `ANDROID_CERT_SHA256` gehören die SHA-256-Fingerabdrücke
+**aller** dieser Schlüssel; fehlt einer, öffnet sich auf manchen Geräten weiter der Browser. Die Play Console zeigt sie bei der
+App unter „Protected with Play“ → Play Store-Schutz → Play App-Signatur verwalten (ältere Console: Testen und veröffentlichen
+→ App-Integrität). Nach einer Änderung am Server die App neu installieren. Ob der Link verifiziert ist, steht auf dem Gerät
+unter Einstellungen → Apps → OpenQuiz → „Standardmäßig öffnen“.
+
+Die Release-Schlüssel zeigt `keytool -list -v -keystore openquiz-release.jks`. `scripts/android-build.sh` signiert
 Debug-Builds mit einem Schlüssel, der unter `~/.cache/openquiz-gradle/android/debug.keystore` bleibt:
 
 ```bash
@@ -96,7 +105,7 @@ keytool -list -v -keystore ~/.cache/openquiz-gradle/android/debug.keystore -stor
 ```
 
 Wer nur testen will, trägt den Debug-Fingerabdruck zusätzlich in `ANDROID_CERT_SHA256` ein. Ob Android den Link verifiziert hat,
-zeigt auf dem Gerät `adb shell pm get-app-links de.openquiz.app` (`verified` bei `www.openquiz.de`). Schlägt das fehl, lässt sich der Link
+zeigt auf dem Gerät `adb shell pm get-app-links de.openquiz.app` (Play-Variante: `de.openquiz.app.play`; `verified` bei `www.openquiz.de`). Schlägt das fehl, lässt sich der Link
 unter Einstellungen → Apps → OpenQuiz → „Standardmäßig öffnen“ → Links hinzufügen von Hand freigeben. Ohne die App öffnet der
 Link wie bisher die Web-Oberfläche. Der Code aus der E-Mail funktioniert weiterhin.
 
