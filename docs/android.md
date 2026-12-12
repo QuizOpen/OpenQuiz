@@ -76,16 +76,17 @@ Play-Variante mit FCM: `google-services.json` (Paketname `de.openquiz.app.play`)
 
 Auf dem Server dazu `FCM_SERVICE_ACCOUNT` setzen (siehe `.env.example`).
 
-## App Links (Anmeldelink aus der E-Mail)
+## App Links (Anmelde- und Einladungslink)
 
-Der Link `https://<Domain>/login/verify?token=…` öffnet die App statt des Browsers. Dafür gehören drei Dinge zusammen:
+Die Links `https://<Domain>/login/verify?token=…` (Anmeldung per E-Mail) und `https://<Domain>/join/<Code>` (Herausforderung)
+öffnen die App statt des Browsers. Dafür gehören drei Dinge zusammen:
 
-- Das Manifest hat einen Filter mit `autoVerify` für genau diesen Pfad. Die Domain ist der Platzhalter `appLinkHost`
+- Das Manifest hat einen Filter mit `autoVerify` für genau diese Pfade. Die Domain ist der Platzhalter `appLinkHost`
   (Standard `www.openquiz.de`; andere Instanz: `-PAPP_LINK_HOST=<Domain>`, z. B. `scripts/android-build.sh assembleFdroidDebug -PAPP_LINK_HOST=…`).
 - Der Server liefert `/.well-known/assetlinks.json` für `de.openquiz.app` und `de.openquiz.app.play` aus. Die Fingerabdrücke
   der Signaturzertifikate stehen in `ANDROID_CERT_SHA256` in der `.env` (durch Komma getrennt, siehe `.env.example`).
-- `NotifyPlugin` meldet der Oberfläche den Link (`linkOpened`), `+layout.svelte` springt zur Seite `/login/verify`, wo
-  „Bestätigen“ den Link einlöst, wie im Browser.
+- `NotifyPlugin` meldet der Oberfläche den Link (`linkOpened`), `+layout.svelte` springt zur passenden Seite. Eingelöst
+  wird dort erst nach einem Tipp („Bestätigen“ bzw. „Annehmen“), wie im Browser.
 
 Android prüft die Datei bei der Installation. Der Fingerabdruck muss also zu dem Schlüssel passen, mit dem die APK signiert
 ist.

@@ -42,7 +42,7 @@ export async function syncNative(token: string | null): Promise<void> {
   }
 }
 
-/** Ruft `open` mit dem Pfad auf, wenn die App über einen Anmeldelink oder eine Benachrichtigung geöffnet wird. Gibt die Abmeldung zurück. */
+/** Ruft `open` mit dem Pfad auf, wenn die App über einen Anmeldelink, einen Einladungslink oder eine Benachrichtigung geöffnet wird. Gibt die Abmeldung zurück. */
 export async function onAppLink(open: (path: string) => void): Promise<() => void> {
   if (!APP_MODE) return () => {};
   try {

@@ -18,6 +18,20 @@ describe('Anmeldelink in der App', () => {
   });
 });
 
+describe('Einladungslink in der App', () => {
+  it('führt zur Einladung', () => {
+    expect(appPathForLink('https://www.openquiz.de/join/KmDVrGhm_Q9l')).toBe('/join/KmDVrGhm_Q9l');
+    expect(appPathForLink('https://www.openquiz.de/join/ab-CD_12?utm_source=chat')).toBe('/join/ab-CD_12');
+  });
+
+  it('ignoriert Adressen ohne gültigen Code', () => {
+    expect(appPathForLink('https://www.openquiz.de/join')).toBeNull();
+    expect(appPathForLink('https://www.openquiz.de/join/')).toBeNull();
+    expect(appPathForLink('https://www.openquiz.de/join/abc/def')).toBeNull();
+    expect(appPathForLink('https://www.openquiz.de/join/..%2Flogin')).toBeNull();
+  });
+});
+
 describe('Benachrichtigung in der App', () => {
   const id = '1b4e28ba-2fa1-11d2-883f-0016d3cca427';
 
