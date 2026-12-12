@@ -569,13 +569,33 @@ s_play_listing() {
   offer_text "Ausführliche Beschreibung" "$desc"
   pause "Eingefügt? Enter für die Grafiken."
   printf '\n'
-  step "App-Symbol (512×512): $meta/images/icon.png"
-  step "Screenshots (mindestens 2, Hochformat): docs/screenshots/, z. B. 01-start, 05-frage, 07-sieg, 14-rangliste-woche"
+  step "App-Symbol (512×512, volles Quadrat ohne Rundung): $meta/images/icon.png"
+  step "Telefon-Screenshots (1080×1920, 9:16; Play will mindestens vier): $meta/images/phoneScreenshots/1.png bis 6.png"
+  step "Tablets (optional, 9:16): $meta/images/sevenInchScreenshots und tenInchScreenshots"
+  note "Neu aufnehmen: scripts/play-screenshots.sh (Umgebung mit scripts/dev.sh start)."
   note "Lehnt Play die PNGs ab, hilft: convert datei.png -type TrueColor neu.png"
   step "Grafik für Funktionen (1024×500): $meta/images/featureGraphic.jpg (Quelle: branding/feature-graphic.svg)"
   step "Kategorie: Spiele → Trivia. Kontakt-E-Mail und Website ($BASE_URL) eintragen."
-  open_url "$(pwd)/docs/screenshots"
+  open_url "$(pwd)/$meta/images/phoneScreenshots"
   pause "Eintrag gespeichert? Weiter mit Enter."
+  if confirm "Englische Übersetzung (Englisch (USA)) anlegen? Optional."; then
+    local en=docs/store/play-en-US
+    say "Unter „Übersetzungen verwalten“ Englisch (USA) hinzufügen, ohne automatische Übersetzung. Texte aus $en:"
+    printf '\n'
+    step "App-Name"
+    offer_text "Title" "$(<"$en/title.txt")"
+    pause "Eingefügt? Enter für die nächste Angabe."
+    step "Kurzbeschreibung (max. 80 Zeichen)"
+    offer_text "Short description" "$(<"$en/short_description.txt")"
+    pause "Eingefügt? Enter für die nächste Angabe."
+    step "Ausführliche Beschreibung"
+    offer_text "Full description" "$(<"$en/full_description.txt")"
+    pause "Eingefügt? Enter für die Grafiken."
+    step "Screenshots (Telefon, 7-Zoll, 10-Zoll): fastlane/metadata/android/en-US/images/{phone,sevenInch,tenInch}Screenshots"
+    note "Symbol und Funktionsgrafik (deutscher Text) lassen sich von der Standardsprache übernehmen."
+    open_url "$(pwd)/fastlane/metadata/android/en-US/images/phoneScreenshots"
+    pause "Übersetzung gespeichert? Weiter mit Enter."
+  fi
 }
 
 s_build_aab() {
