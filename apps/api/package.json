@@ -14,7 +14,7 @@
     "dev-session": "node --import tsx --env-file=../../.env src/cli/dev-session.ts"
   },
   "devDependencies": {
-    "@types/node": "^24.0.0",
+    "@types/node": "^26.0.0",
     "tsx": "^4.23.15"
   },
   "dependencies": {
