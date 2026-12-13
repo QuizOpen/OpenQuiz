@@ -22,7 +22,7 @@ email address if you want to keep your progress or continue on a second device.
   </tr>
 </table>
 
-> All screenshots are from test instances with made-up players. Some of them still show the German interface.
+> All screenshots are from test instances with made-up players.
 
 ## Contents
 
@@ -44,8 +44,8 @@ you do not wait, you carry on with your next game. The clock only starts when yo
 <table>
   <tr>
     <td align="center"><img src="docs/screenshots/en/02-kategorie.png" width="210" alt="Choosing one of three categories"><br><sub><b>1.</b> Whoever opens a round picks one of three categories.</sub></td>
-    <td align="center"><img src="docs/screenshots/03-duell-intro.png" width="210" alt="Animated announcement of the chosen category"><br><sub><b>2.</b> The category is announced …</sub></td>
-    <td align="center"><img src="docs/screenshots/04-zug-starten.png" width="210" alt="Your turn again, start turn"><br><sub><b>3.</b> … or, if your opponent has already chosen, you see the category and start your turn.</sub></td>
+    <td align="center"><img src="docs/screenshots/en/03-duell-intro.png" width="210" alt="Animated announcement of the chosen category"><br><sub><b>2.</b> The category is announced …</sub></td>
+    <td align="center"><img src="docs/screenshots/en/04-zug-starten.png" width="210" alt="Your turn again, start turn"><br><sub><b>3.</b> … or, if your opponent has already chosen, you see the category and start your turn.</sub></td>
   </tr>
   <tr>
     <td align="center"><img src="docs/screenshots/en/05-frage.png" width="210" alt="Question with four answers and a progress bar"><br><sub><b>4.</b> Three questions per round, 20 seconds each.</sub></td>
@@ -75,7 +75,7 @@ you do not wait, you carry on with your next game. The clock only starts when yo
 
 <table>
   <tr>
-    <td align="center"><img src="docs/screenshots/08-rueckblick.png" width="210" alt="Review of a round with the report function"><br><sub>Round review: both players' answers, report questions</sub></td>
+    <td align="center"><img src="docs/screenshots/en/08-rueckblick.png" width="210" alt="Review of a round with the report function"><br><sub>Round review: both players' answers, report questions</sub></td>
     <td align="center"><img src="docs/screenshots/01-start.png" width="210" alt="Start page in German"><br><sub>The interface is also available in German</sub></td>
   </tr>
 </table>
@@ -97,10 +97,10 @@ just for fun.
 
 <table>
   <tr>
-    <td align="center"><img src="docs/screenshots/09-einladung.png" width="190" alt="Sharing an invite link"><br><sub>Share the link</sub></td>
-    <td align="center"><img src="docs/screenshots/10-herausforderung.png" width="190" alt="Lena challenges you"><br><sub>Your friend accepts – no account needed</sub></td>
-    <td align="center"><img src="docs/screenshots/12-warten.png" width="190" alt="Jonas's turn"><br><sub>Waiting for your opponent</sub></td>
-    <td align="center"><img src="docs/screenshots/11-freunde.png" width="190" alt="Friends list and invite link"><br><sub>Friends and your link</sub></td>
+    <td align="center"><img src="docs/screenshots/en/09-einladung.png" width="190" alt="Sharing an invite link"><br><sub>Share the link</sub></td>
+    <td align="center"><img src="docs/screenshots/en/10-herausforderung.png" width="190" alt="Emma challenges you"><br><sub>Your friend accepts – no account needed</sub></td>
+    <td align="center"><img src="docs/screenshots/en/12-warten.png" width="190" alt="Jack's turn"><br><sub>Waiting for your opponent</sub></td>
+    <td align="center"><img src="docs/screenshots/en/11-freunde.png" width="190" alt="Friends list and invite link"><br><sub>Friends and your link</sub></td>
   </tr>
 </table>
 
@@ -115,7 +115,7 @@ beating a weaker one.
 
 <table>
   <tr>
-    <td align="center"><img src="docs/screenshots/13-suche.png" width="210" alt="Searching for a random opponent"><br><sub>Searching for an opponent</sub></td>
+    <td align="center"><img src="docs/screenshots/en/13-suche.png" width="210" alt="Searching for a random opponent"><br><sub>Searching for an opponent</sub></td>
     <td align="center"><img src="docs/screenshots/en/01-start.png" width="210" alt="Start page: your turn, waiting for opponent, open invitations, finished"><br><sub>All your games at a glance</sub></td>
   </tr>
 </table>
@@ -136,26 +136,26 @@ beating a weaker one.
 <table>
   <tr>
     <td align="center"><img src="docs/screenshots/en/14-rangliste-woche.png" width="190" alt="Weekly leaderboard"><br><sub>This week</sub></td>
-    <td align="center"><img src="docs/screenshots/15-rangliste-elo.png" width="190" alt="Overall leaderboard by Elo"><br><sub>Overall (Elo)</sub></td>
-    <td align="center"><img src="docs/screenshots/16-rangliste-autoren.png" width="190" alt="Authors' leaderboard"><br><sub>Authors</sub></td>
+    <td align="center"><img src="docs/screenshots/en/15-rangliste-elo.png" width="190" alt="Overall leaderboard by Elo"><br><sub>Overall (Elo)</sub></td>
+    <td align="center"><img src="docs/screenshots/en/16-rangliste-autoren.png" width="190" alt="Authors' leaderboard"><br><sub>Authors</sub></td>
     <td align="center"><img src="docs/screenshots/en/17-statistik.png" width="190" alt="Personal statistics with hit rate and categories"><br><sub>Your statistics</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/31-statistik-flop.png" width="190" alt="Categories with the weakest three in red"><br><sub>Strengths and weaknesses</sub></td>
-    <td align="center"><img src="docs/screenshots/26-statistik-wahl.png" width="190" alt="Most and least chosen category"><br><sub>Category choice</sub></td>
-    <td align="center"><img src="docs/screenshots/27-start-statistik.png" width="190" alt="Compact statistics on the start page"><br><sub>Start page</sub></td>
-    <td align="center"><img src="docs/screenshots/30-sieg-pokal.png" width="190" alt="Victory with a trophy in front of the avatar"><br><sub>Victory with trophy</sub></td>
+    <td align="center"><img src="docs/screenshots/en/31-statistik-flop.png" width="190" alt="Categories with the weakest three in red"><br><sub>Strengths and weaknesses</sub></td>
+    <td align="center"><img src="docs/screenshots/en/26-statistik-wahl.png" width="190" alt="Most and least chosen category"><br><sub>Category choice</sub></td>
+    <td align="center"><img src="docs/screenshots/en/27-start-statistik.png" width="190" alt="Compact statistics on the start page"><br><sub>Start page</sub></td>
+    <td align="center"><img src="docs/screenshots/en/30-sieg-pokal.png" width="190" alt="Victory with a trophy in front of the avatar"><br><sub>Victory with trophy</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/28-revanche-einladung.png" width="190" alt="Rematch invitation with a decline button"><br><sub>Rematch invitation</sub></td>
-    <td align="center"><img src="docs/screenshots/29-revanche-abgelehnt.png" width="190" alt="Cancelled game after a declined rematch"><br><sub>Rematch declined</sub></td>
+    <td align="center"><img src="docs/screenshots/en/28-revanche-einladung.png" width="190" alt="Rematch invitation with a decline button"><br><sub>Rematch invitation</sub></td>
+    <td align="center"><img src="docs/screenshots/en/29-revanche-abgelehnt.png" width="190" alt="Cancelled game after a declined rematch"><br><sub>Rematch declined</sub></td>
     <td></td>
     <td></td>
   </tr>
   <tr>
     <td align="center"><img src="docs/screenshots/en/18-avatar.png" width="190" alt="Avatar editor"><br><sub>Design your avatar</sub></td>
-    <td align="center"><img src="docs/screenshots/19-menue.png" width="190" alt="User menu"><br><sub>User menu</sub></td>
-    <td align="center"><img src="docs/screenshots/24-anmelden.png" width="190" alt="Signing in with an email link"><br><sub>Secure your account</sub></td>
+    <td align="center"><img src="docs/screenshots/en/19-menue.png" width="190" alt="User menu"><br><sub>User menu</sub></td>
+    <td align="center"><img src="docs/screenshots/en/24-anmelden.png" width="190" alt="Signing in with an email link"><br><sub>Secure your account</sub></td>
     <td></td>
   </tr>
 </table>
@@ -190,10 +190,10 @@ rounds whose category is chosen afterwards.
 
 <table>
   <tr>
-    <td align="center"><img src="docs/screenshots/20-beitrag.png" width="190" alt="Submitting a new question"><br><sub>Submit a question</sub></td>
-    <td align="center"><img src="docs/screenshots/21-review.png" width="190" alt="Review queue"><br><sub>Review: approve or reject</sub></td>
-    <td align="center"><img src="docs/screenshots/22-admin-fragen.png" width="190" alt="Question administration"><br><sub>Administration: questions</sub></td>
-    <td align="center"><img src="docs/screenshots/23-admin-statistik.png" width="190" alt="Administration: question statistics"><br><sub>Administration: statistics</sub></td>
+    <td align="center"><img src="docs/screenshots/en/20-beitrag.png" width="190" alt="Submitting a new question"><br><sub>Submit a question</sub></td>
+    <td align="center"><img src="docs/screenshots/en/21-review.png" width="190" alt="Review queue"><br><sub>Review: approve or reject</sub></td>
+    <td align="center"><img src="docs/screenshots/en/22-admin-fragen.png" width="190" alt="Question administration"><br><sub>Administration: questions</sub></td>
+    <td align="center"><img src="docs/screenshots/en/23-admin-statistik.png" width="190" alt="Administration: question statistics"><br><sub>Administration: statistics</sub></td>
   </tr>
 </table>
 
