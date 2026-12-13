@@ -48,6 +48,8 @@ export interface ReportConfig {
   lockThreshold: number;
   /** Schutzfrist nach Freigabe durch einen Reviewer. */
   protectionDays: number;
+  /** So viele Fragen kann ein Konto in 24 Stunden melden, damit niemand allein den Katalog leer sperrt. */
+  maxReportsPerDay: number;
 }
 
 export const DEFAULT_REPORT_CONFIG: ReportConfig = {
@@ -56,4 +58,5 @@ export const DEFAULT_REPORT_CONFIG: ReportConfig = {
   registeredWeight: 2,
   lockThreshold: 4,
   protectionDays: 30,
+  maxReportsPerDay: 10,
 };

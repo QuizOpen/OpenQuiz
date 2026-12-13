@@ -101,7 +101,7 @@ Niemand entscheidet als Reviewer über den eigenen **Beitrag**.
 _Avoid_: Selbstfreigabe (als erlaubter Fall)
 
 **Meldung**:
-Der Hinweis eines **Spielers**, dass eine Frage falsch, veraltet, unklar oder anstößig ist; pro **Spieler** und Frage zählt eine.
+Der Hinweis eines **Spielers**, dass eine Frage falsch, veraltet, unklar oder anstößig ist; pro **Spieler** und Frage zählt eine. Ein **Spieler** kann höchstens 10 Fragen in 24 Stunden melden.
 _Avoid_: Report, Beschwerde, Flag
 
 **Gewicht**:
@@ -109,7 +109,7 @@ Wie stark eine **Meldung** zählt: registrierte **Spieler** mehr als **Gäste**,
 _Avoid_: Punkte, Score
 
 **Gesperrt**:
-Der Zustand einer Frage, deren **Meldungen** zusammen die Sperrschwelle erreicht haben; sie kommt bis zur Prüfung nicht mehr in **Partien**.
+Der Zustand einer Frage, deren **Meldungen** zusammen die Sperrschwelle erreicht haben; sie kommt bis zur Prüfung nicht mehr in **Partien**. **Meldungen** sperren nie so viel, dass eine **Kategorie** aus dem Spiel fällt.
 _Avoid_: deaktiviert, blockiert
 
 **Schutzfrist**:

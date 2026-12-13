@@ -1,6 +1,6 @@
-import { generateKeyPairSync } from 'node:crypto';
+import { createECDH, generateKeyPairSync, randomBytes } from 'node:crypto';
 import http from 'node:http';
-import type { AddressInfo } from 'node:net';
+import net, { type AddressInfo } from 'node:net';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
   PushError,
@@ -90,6 +90,58 @@ describe('Netzwerk-Schutz', () => {
       const res = await postSafe(url, '{"a":1}', { 'content-type': 'application/json' }, { allowPrivate: true });
       expect(res.status).toBe(200);
       expect(received[0]!.body).toBe('{"a":1}');
+    });
+
+    it('bricht eine endlose Antwort ab, sobald der Status da ist', async () => {
+      let closed!: () => void;
+      const connectionClosed = new Promise<void>((r) => (closed = r));
+      server.removeAllListeners('request');
+      server.on('request', (_req, res) => {
+        res.writeHead(200);
+        const timer = setInterval(() => res.write('x'.repeat(1024)), 5);
+        res.on('close', () => {
+          clearInterval(timer);
+          closed();
+        });
+      });
+      expect((await postSafe(url, '{}', {}, { allowPrivate: true })).status).toBe(200);
+      await connectionClosed;
+    });
+
+    it('hält eine Gesamtfrist ein, auch wenn die Antwort tröpfelt', async () => {
+      // Jedes Byte setzt das Leerlauf-Zeitlimit zurück, die Kopfzeilen werden so nie fertig.
+      const sockets = new Set<net.Socket>();
+      const slow = net.createServer((socket) => {
+        sockets.add(socket);
+        socket.on('error', () => {});
+        socket.write('HTTP/1.1 200 OK\r\nX-Slow: ');
+        const timer = setInterval(() => socket.write('a'), 20);
+        socket.on('close', () => clearInterval(timer));
+      });
+      await new Promise<void>((r) => slow.listen(0, '127.0.0.1', r));
+      const slowUrl = new URL(`http://127.0.0.1:${(slow.address() as AddressInfo).port}/`);
+      try {
+        await expect(postSafe(slowUrl, '{}', {}, { allowPrivate: true, timeoutMs: 200 })).rejects.toThrow('Zeitüberschreitung');
+      } finally {
+        for (const s of sockets) s.destroy();
+        await new Promise<void>((r) => slow.close(() => r()));
+      }
+    }, 2000);
+
+    it('Web-Push sendet verschlüsselt und wertet nur den Status aus', async () => {
+      const ecdh = createECDH('prime256v1');
+      const keys = { p256dh: ecdh.generateKeys().toString('base64url'), auth: randomBytes(16).toString('base64url') };
+      const send = createWebPushSender({ ...generateVapidKeys(), subject: 'mailto:test@example.org' }, { allowPrivate: true });
+      const target = sub({ channel: 'webpush', endpoint: url.href, keys });
+
+      expect(await send(target, payload)).toBe('ok');
+      expect(received[0]!.headers['content-encoding']).toBe('aes128gcm');
+      expect(received[0]!.headers.authorization).toMatch(/^vapid /);
+      expect(received[0]!.body).not.toContain('Alice');
+      status = 410;
+      expect(await send(target, payload)).toBe('gone');
+      status = 500;
+      expect(await send(target, payload)).toBe('error');
     });
 
     it('UnifiedPush-Sender schickt nur Art und Partie, keinen Namen', async () => {

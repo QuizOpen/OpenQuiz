@@ -105,6 +105,8 @@ const CATALOG = {
   'Diese Frage kann nicht korrigiert werden': 'This question cannot be corrected',
   'Du hast für diese Frage schon eine Korrektur eingereicht': 'You have already submitted a correction for this question',
   'Die Korrektur ändert nichts': 'The correction does not change anything',
+  'Du kannst höchstens {limit} Fragen am Tag melden. Bitte versuch es später wieder.':
+    'You can report at most {limit} questions per day. Please try again later.',
   'Du hast schon {limit} Beiträge in Prüfung. Bitte warte, bis einige bearbeitet sind.':
     'You already have {limit} contributions in review. Please wait until some have been processed.',
   'Dieser Beitrag wurde schon entschieden': 'This contribution has already been decided',
