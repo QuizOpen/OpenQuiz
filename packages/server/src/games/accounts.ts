@@ -3,8 +3,8 @@ import type { AccountTransfer } from '../db/types';
 /**
  * Partien, Blockierungen, Freunde, Gegnersuche und persönliche Einladungslinks eines Kontos gehen auf ein anderes über.
  * Die Links des alten Kontos bleiben so gültig und führen zum neuen.
- * Partien beider Konten gegeneinander bleiben beim alten Konto (eine Partie gegen sich selbst
- * gibt es nicht) und zeigen nach dessen Löschung einen gelöschten Gegner.
+ * Eine Partie gegen sich selbst gibt es nicht: Laufende Partien beider Konten gegeneinander werden gelöscht,
+ * beendete bleiben beim alten Konto und zeigen nach dessen Löschung einen gelöschten Gegner.
  */
 export const gameAccountTransfer: AccountTransfer = {
   columns: [
@@ -12,6 +12,12 @@ export const gameAccountTransfer: AccountTransfer = {
     'friends.account_id', 'friends.friend_id',
   ],
   async transfer(tx, fromId, toId) {
+    await tx.query(
+      `DELETE FROM games
+        WHERE status = 'active'
+          AND ((player0_id = $1 AND player1_id = $2) OR (player0_id = $2 AND player1_id = $1))`,
+      [fromId, toId],
+    );
     for (const [slot, col, other] of [[0, 'player0_id', 'player1_id'], [1, 'player1_id', 'player0_id']] as const) {
       await tx.query(
         `UPDATE games

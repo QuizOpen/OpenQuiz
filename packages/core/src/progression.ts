@@ -18,7 +18,7 @@ export const XP = {
 } as const;
 
 /** Mindestanzahl Partien, bevor ein Spieler in Ranglisten erscheint. */
-export const LEADERBOARD_MIN_GAMES = 10;
+export const LEADERBOARD_MIN_GAMES = 3;
 
 export const DEFAULT_TIME_ZONE = 'Europe/Berlin';
 

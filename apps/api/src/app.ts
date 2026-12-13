@@ -2,6 +2,7 @@ import { Hono, type Context, type MiddlewareHandler } from 'hono';
 import { cors } from 'hono/cors';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { z, ZodError } from 'zod';
+import { assetLinks } from './app-links';
 import { pickLanguage } from './i18n';
 import { REPORT_REASONS, activeStreak, avatarOf, dayKey, formatAvatar, levelProgress, permissionsOf } from '@openquiz/core';
 import {
@@ -16,11 +17,13 @@ import {
   chooseCategory,
   createFriendGame,
   createGuest,
+  deleteAccount,
   deleteSession,
   findRandomOpponent,
   forfeitGame,
   startQuestion,
   startRematch,
+  declineRematch,
   getGame,
   getInvite,
   getInviteLink,
@@ -28,6 +31,7 @@ import {
   joinFriendGame,
   leaveQueue,
   listGames,
+  markResultSeen,
   pollMatch,
   redeemCode,
   redeemLink,
@@ -46,10 +50,13 @@ import {
   addSubscription,
   removeSubscription,
   listNotifications,
+  waitForNotifications,
   getPlayerStats,
+  ADMIN_QUESTION_SORTS,
+  adminDeleteAccount,
   adminEditQuestion,
+  adminListAccounts,
   adminListQuestions,
-  adminSearchAccounts,
   adminQuestionStats,
   adminStatsOverview,
   adminSetQuestionStatus,
@@ -65,6 +72,8 @@ import {
   submitQuestion,
 } from '@openquiz/server';
 
+import type { Operator } from './operator';
+
 export interface ApiContext {
   /** Alle Module der Instanz (`createServices`); Uhr und Zeitzone kommen nur von dort. */
   services: Services;
@@ -73,6 +82,10 @@ export interface ApiContext {
   /** Hinter einem Reverse-Proxy: Client-IP aus X-Forwarded-For lesen. */
   trustProxy: boolean;
   cookieSecure: boolean;
+  /** Angaben für Impressum und Datenschutzerklärung (OPERATOR_* in der .env); ohne Angabe liefert die API `null`. */
+  operator?: Operator | null;
+  /** SHA-256-Fingerabdrücke der Signaturzertifikate der App (ANDROID_CERT_SHA256); ohne Angabe verifiziert Android keine App Links. */
+  androidCertSha256?: string[];
   /** Push-Einstellungen des Betreibers; ohne Angabe sind nur Postfach-Abfragen (Polling) möglich. */
   push?: { vapidPublicKey?: string | null; fcmEnabled?: boolean; allowPrivateEndpoints?: boolean };
 }
@@ -114,13 +127,13 @@ export function createApp(ctx: ApiContext) {
       origin: (origin) => (ctx.corsOrigins.includes(origin) ? origin : null),
       credentials: true,
       allowHeaders: ['Content-Type', 'Authorization', 'Accept-Language'],
-      allowMethods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
+      allowMethods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
       maxAge: 600,
     }),
   );
 
   // CSRF-Schutz: CORS verbirgt nur die Antwort, ein fremdes Formular-POST würde trotzdem ausgeführt.
-  // Browser schicken bei POST, PATCH und DELETE immer einen Origin-Header mit; Anfragen ohne Origin
+  // Browser schicken bei POST, PUT, PATCH und DELETE immer einen Origin-Header mit; Anfragen ohne Origin
   // (curl, Skripte) kommen nicht aus einem Browser und tragen kein Cookie eines Opfers.
   app.use('/api/*', async (c, next) => {
     const origin = c.req.header('origin');
@@ -144,7 +157,9 @@ export function createApp(ctx: ApiContext) {
     const header = c.req.header('authorization');
     const token = header?.startsWith('Bearer ') ? header.slice(7).trim() : (getCookie(c, SESSION_COOKIE) ?? null);
     c.set('token', token);
-    c.set('account', token ? await getSessionAccount(services.db, token, now()) : null);
+    // Das Postfach fragt die F-Droid-App im Hintergrund ab (die Weboberfläche nie): keine Aktivität des Spielers.
+    const background = c.req.path === '/api/notifications';
+    c.set('account', token ? await getSessionAccount(services.db, token, now(), { background }) : null);
     await next();
   };
   app.use('/api/*', loadSession);
@@ -225,6 +240,12 @@ export function createApp(ctx: ApiContext) {
   const routes = app
     .get('/api/health', (c) => c.json({ ok: true }))
 
+    // Android prüft hier, ob die App Links dieser Domain öffnen darf (Anmeldelink aus der E-Mail).
+    .get('/.well-known/assetlinks.json', (c) => c.json(assetLinks(ctx.androidCertSha256 ?? [])))
+
+    // Öffentlich: steht ohnehin im Impressum. Kommt aus der .env, damit die Angaben nicht im Repository liegen.
+    .get('/api/operator', (c) => c.json({ operator: ctx.operator ?? null }))
+
     // --- Konto und Anmeldung -------------------------------------------------
 
     .post('/api/guest', async (c) => {
@@ -300,6 +321,13 @@ export function createApp(ctx: ApiContext) {
       return c.json({ account: view(updated) });
     })
 
+    // Konto endgültig löschen (Gast oder registriert); die Sitzung endet damit ebenfalls.
+    .delete('/api/me', async (c) => {
+      await deleteAccount(services, requireAccount(c).id);
+      deleteCookie(c, SESSION_COOKIE, { path: '/' });
+      return c.json({ ok: true });
+    })
+
     // --- Benachrichtigungen -----------------------------------------------------
 
     .get('/api/push/config', (c) =>
@@ -322,10 +350,13 @@ export function createApp(ctx: ApiContext) {
     })
 
     // Postfach zum Abfragen (F-Droid-App ohne Google-Dienste): nur Neues seit der letzten ID.
+    // Mit `wait=<Sekunden>` (höchstens 30) hält der Server die Anfrage offen, bis etwas Neues da ist.
     .get('/api/notifications', async (c) => {
       const account = requireAccount(c);
       const after = Math.max(0, Number(c.req.query('after') ?? 0) || 0);
-      return c.json(await listNotifications(services.db, account.id, after));
+      const wait = Math.min(Math.max(Number(c.req.query('wait') ?? 0) || 0, 0), 30);
+      if (wait === 0) return c.json(await listNotifications(services.db, account.id, after));
+      return c.json(await waitForNotifications(services.db, account.id, after, { waitMs: wait * 1000, signal: c.req.raw.signal }));
     })
 
     // --- Blockieren -------------------------------------------------------------
@@ -416,8 +447,16 @@ export function createApp(ctx: ApiContext) {
       c.json(await forfeitGame(services.games, gameId(c), requireAccount(c).id)),
     )
 
+    // Das Ergebnis wurde angezeigt: die Partie steht danach nicht mehr unter „Neue Ergebnisse“.
+    .post('/api/games/:id/seen', async (c) => {
+      await markResultSeen(services.games, gameId(c), requireAccount(c).id);
+      return c.json({ ok: true });
+    })
+
     // Revanche: startet sofort eine neue Freundespartie gegen denselben Gegner.
     .post('/api/games/:id/rematch', async (c) => c.json(await startRematch(services.games, gameId(c), requireAccount(c).id), 201))
+    // Der Eingeladene lehnt die Revanche ab: die Partie ist abgebrochen und geht in keine Statistik ein.
+    .post('/api/games/:id/rematch/decline', async (c) => c.json(await declineRematch(services.games, gameId(c), requireAccount(c).id)))
 
     // --- Zufallsgegner ---------------------------------------------------------
 
@@ -485,9 +524,12 @@ export function createApp(ctx: ApiContext) {
     .get('/api/admin/questions', async (c) => {
       const q = c.req.query();
       const status = q.status ? z.enum(QUESTION_STATUSES).parse(q.status) : undefined;
+      const sort = q.sort ? z.enum(ADMIN_QUESTION_SORTS).parse(q.sort) : undefined;
       return c.json(
         await adminListQuestions(services.questions, requireAccount(c).id, {
           status,
+          sort,
+          language: q.language || undefined,
           categoryId: q.categoryId || undefined,
           search: q.search || undefined,
           limit: q.limit ? Number(q.limit) : undefined,
@@ -508,9 +550,26 @@ export function createApp(ctx: ApiContext) {
       return c.json({ ok: true });
     })
 
-    .get('/api/admin/accounts', async (c) =>
-      c.json({ accounts: await adminSearchAccounts(services.questions, requireAccount(c).id, c.req.query('search') ?? '') }),
-    )
+    .get('/api/admin/accounts', async (c) => {
+      const games = z.coerce.number().int().min(0).max(1_000_000).optional();
+      const q = z
+        .object({
+          search: z.string().max(200).optional(),
+          status: z.enum(['guest', 'registered']).optional(),
+          role: z.enum(['player', 'author', 'reviewer', 'admin']).optional(),
+          minGames: games,
+          maxGames: games,
+          limit: z.coerce.number().int().optional(),
+          offset: z.coerce.number().int().optional(),
+        })
+        .parse(c.req.query());
+      return c.json(await adminListAccounts(services.questions, requireAccount(c).id, q));
+    })
+
+    .delete('/api/admin/accounts/:id', async (c) => {
+      await adminDeleteAccount(services, requireAccount(c).id, uuid(c, 'id'));
+      return c.json({ ok: true });
+    })
 
     .post('/api/admin/accounts/:id/admin', async (c) => {
       const { isAdmin } = await json(c, z.object({ isAdmin: z.boolean() }));

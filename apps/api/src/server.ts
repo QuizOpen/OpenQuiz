@@ -2,7 +2,6 @@ import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { serve } from '@hono/node-server';
-import { serveStatic } from '@hono/node-server/serve-static';
 import {
   authConfig,
   cleanupInactiveGuests,
@@ -22,10 +21,15 @@ import {
   processInactivity,
   purgeRateLimitEvents,
   purgeStaleQueue,
+  remindIdlePlayers,
   smtpConfigFromEnv,
   type Mailer,
 } from '@openquiz/server';
 import { createApp } from './app';
+import { certFingerprintsFromEnv } from './app-links';
+import { serveInfo } from './info';
+import { operatorFromEnv } from './operator';
+import { serveWeb } from './web';
 
 function required(name: string): string {
   const value = process.env[name];
@@ -81,14 +85,16 @@ async function main() {
     corsOrigins,
     trustProxy: process.env.TRUST_PROXY === 'true',
     cookieSecure: baseUrl.startsWith('https://'),
+    operator: operatorFromEnv(process.env),
+    androidCertSha256: certFingerprintsFromEnv(process.env),
     push: { vapidPublicKey: vapid?.publicKey ?? null, fcmEnabled: Boolean(fcmJson), allowPrivateEndpoints: allowPrivate },
   });
 
-  // Gebauten Web-Client ausliefern (Single-Page-App mit Fallback auf index.html).
+  serveInfo(app, baseUrl);
+
   const webDist = resolve(process.env.WEB_DIST ?? fileURLToPath(new URL('../../web/build', import.meta.url)));
   if (existsSync(webDist)) {
-    app.use('/*', serveStatic({ root: webDist }));
-    app.get('/*', serveStatic({ path: resolve(webDist, 'index.html') }));
+    serveWeb(app, webDist, baseUrl);
   } else {
     console.warn(`Kein Web-Build unter ${webDist}; es wird nur die API ausgeliefert.`);
   }
@@ -110,6 +116,9 @@ async function main() {
   every(10 * 60_000, 'Inaktivität', async () => {
     const r = await processInactivity(games);
     if (r.reminded || r.expired) console.log('Inaktivität:', r);
+    // Nach dem Verfall, damit niemand an eine gerade beendete Partie erinnert wird.
+    const idle = await remindIdlePlayers(games);
+    if (idle) console.log(`Abwesende Spieler erinnert: ${idle}`);
   });
   every(60_000, 'Warteschlange', () => purgeStaleQueue(games));
   every(60 * 60_000, 'Rate-Limits', () => purgeRateLimitEvents(db, new Date(Date.now() - 2 * 86_400_000)));

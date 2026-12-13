@@ -21,7 +21,7 @@ export class GameError extends DomainError<GameErrorCode> {
   }
 }
 
-export type NotificationKind = 'game_started' | 'your_turn' | 'reminder' | 'game_finished';
+export type NotificationKind = 'game_started' | 'your_turn' | 'reminder' | 'game_finished' | 'idle' | 'last_call';
 
 /** Wird vom Benachrichtigungsdienst (Web-Push, UnifiedPush, FCM) implementiert. */
 export interface Notifier {
@@ -42,6 +42,8 @@ export interface GamesConfig {
   maxActiveGamesRegistered: number;
   /** Nach so vielen Tagen verfällt eine nicht angenommene Einladung. */
   inviteTtlDays: number;
+  /** So lange steht ein ungesehenes Ergebnis als neu auf der Startseite, danach nur noch unter den beendeten. */
+  newResultDays: number;
 }
 
 export const DEFAULT_GAMES_CONFIG: GamesConfig = {
@@ -49,8 +51,9 @@ export const DEFAULT_GAMES_CONFIG: GamesConfig = {
   timeZone: 'Europe/Berlin',
   minQuestionsPerCategory: 6,
   maxActiveGamesGuest: 3,
-  maxActiveGamesRegistered: 20,
+  maxActiveGamesRegistered: 30,
   inviteTtlDays: 7,
+  newResultDays: 7,
 };
 
 export interface GameDeps {
@@ -70,9 +73,15 @@ export interface OpponentInfo {
 
 export interface GameDetail {
   id: string;
-  status: 'waiting' | 'active' | 'finished' | 'forfeited';
+  status: 'waiting' | 'active' | 'finished' | 'forfeited' | 'cancelled';
   mode: 'friend' | 'random';
   inviteCode: string | null;
+  /** Die Partie ist eine Revanche. */
+  rematch: boolean;
+  /** Abgebrochen durch Verfall vor der ersten gemeinsamen Runde (sonst bei `cancelled`: Revanche abgelehnt). */
+  lapsed: boolean;
+  /** Der Spieler ist zur Revanche eingeladen, hat noch nicht gespielt und kann sie ablehnen. */
+  canDeclineRematch: boolean;
   /** `null`, wenn der Gegner (noch) fehlt oder sein Konto gelöscht wurde. */
   opponent: OpponentInfo | null;
   /** Der Gegner steht in der Freundesliste des Spielers. */
@@ -88,12 +97,17 @@ export interface GameSummary {
   id: string;
   status: GameDetail['status'];
   mode: GameDetail['mode'];
+  lapsed: GameDetail['lapsed'];
+  /** Aus dieser Partie ist eine Revanche entstanden, die läuft oder zu Ende gespielt wurde (nicht abgebrochen). */
+  rematched: boolean;
   inviteCode: string | null;
   opponent: OpponentInfo | null;
   myTurn: boolean;
   scores: [number, number] | null;
   mySlot: 0 | 1;
   winner: 0 | 1 | 'draw' | null;
+  /** Die Partie ist zu Ende und der Spieler hat das Ergebnis noch nicht gesehen (höchstens `newResultDays` lang). */
+  newResult: boolean;
   lastActivityAt: Date;
 }
 

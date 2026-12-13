@@ -11,9 +11,9 @@
   <div class="prompt stack" role="region" aria-label={t('notify.askTitle')}>
     <strong>{t('notify.askTitle')}</strong>
     <p class="muted">{t('notify.askText')}</p>
+    <p class="muted">{t('notify.askWhy')}</p>
     <div class="row wrap">
       <button disabled={notifications.busy} onclick={() => notifications.enable()}>{t('notify.askYes')}</button>
-      <button class="secondary" onclick={() => notifications.dismiss()}>{t('notify.askNo')}</button>
     </div>
     {#if notifications.error}<p class="error">{notifications.error}</p>{/if}
   </div>

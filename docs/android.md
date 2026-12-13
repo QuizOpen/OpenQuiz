@@ -8,14 +8,35 @@ Der Server ist in der App einstellbar. Standardserver ist `https://www.openquiz.
 
 | Variante | applicationId | Benachrichtigungen | Google-Bibliotheken |
 | --- | --- | --- | --- |
-| `fdroid` | `de.openquiz.app` | Abruf im Hintergrund (WorkManager, ca. alle 15 Minuten) über `GET /api/notifications` | keine |
+| `fdroid` | `de.openquiz.app` | Abruf im Hintergrund (WorkManager, frühestens alle 15 Minuten) über `GET /api/notifications`; optional sofort über den Vordergrunddienst (siehe unten) | keine |
 | `play` | `de.openquiz.app.play` | Firebase Cloud Messaging (nur Art und Partie, kein Klartext) | ja (`firebase-messaging`) |
 
 Die applicationId folgt der Domain des Standardservers in umgekehrter Schreibweise (`openquiz.de` → `de.openquiz`).
 Nach der ersten Veröffentlichung bleibt sie fest: Mit einer neuen ID gilt die App für Android, Play und F-Droid als
 eine andere App, bestehende Installationen bekommen keine Updates mehr.
 
+### Sofort-Benachrichtigung (nur `fdroid`, optional)
+
+Der WorkManager darf höchstens alle 15 Minuten abfragen, im Standby (Doze) oft viel seltener. Wer schneller benachrichtigt
+werden will, schaltet im Nutzermenü „Sofort benachrichtigen“ ein (Standard: aus). Dann läuft `ListenService`, ein
+Vordergrunddienst (Typ `specialUse`, dauerhafte Meldung in der Leiste, Kanal „Verbindung zum Server“ mit der niedrigsten
+Wichtigkeit). Er fragt `GET /api/notifications?after=<id>&wait=25` ab; der Server hält die Anfrage bis zu 25 Sekunden offen
+(Long-Polling, höchstens 30) und antwortet, sobald etwas im Postfach liegt (Prüfung alle 2 Sekunden). Bei Fehlern wartet der
+Dienst mit Backoff (bis 2 Minuten). Die Abfrage des WorkManagers läuft als Rückfall weiter; `Inbox` sorgt dafür, dass ein
+Eintrag nicht doppelt angezeigt wird.
+
+- Der Schalter steht in den SharedPreferences (`live`) und gehört zum Gerät: Abmelden stoppt den Dienst, der nächste Login
+  startet ihn wieder. `BootReceiver` startet ihn nach dem Hochfahren und nach einem App-Update.
+- Beim Einschalten bittet die App um die Ausnahme von der Akku-Optimierung (`REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`); ohne sie
+  sperrt Android im Standby das Netz, und die Meldungen kommen verspätet.
+- Dienst, Berechtigungen und Receiver stehen nur in `app/src/fdroid/AndroidManifest.xml`. Die Play-Variante ändert sich nicht.
+- Ein Reverse-Proxy muss Anfragen mindestens 30 Sekunden offen halten (Caddy tut das standardmäßig).
+
 UnifiedPush ist serverseitig vorbereitet (`channel: "unifiedpush"`), die App nutzt es noch nicht.
+
+Ein Tipp auf eine Benachrichtigung öffnet die Partie: `NotificationHelper` gibt dem Intent `openquiz://game/<id>` mit,
+`NotifyPlugin` meldet ihn wie einen App Link an die Oberfläche (`app-link.ts` lässt nur eine Partie-ID zu). Dafür steht kein
+Filter im Manifest, der Intent geht direkt an `MainActivity`.
 
 ## Bauen
 
@@ -26,13 +47,17 @@ scripts/android-build.sh                         # Debug-APKs beider Varianten
 scripts/android-build.sh assembleFdroidRelease   # beliebige Gradle-Tasks, OQ_KEYSTORE* werden durchgereicht
 ```
 
-Das Skript baut das Image `oq-androidbox:<hash>` aus `apps/android/build.Dockerfile` (JDK 21, SDK 35), aber nur,
+Das Skript baut das Image `oq-androidbox:<hash>` aus `apps/android/build.Dockerfile` (JDK 21, SDK 37), aber nur,
 wenn es zu diesem Dockerfile noch keins gibt (der Tag ist der Hash der Datei). Den Gradle-Cache hält es in
 `~/.cache/openquiz-gradle`. Der erste Lauf lädt SDK und Gradle (über 1 GB), danach dauert ein Build unter einer Minute. Der Container nutzt das Host-Netz, weil Downloads aus dem
 Docker-Standardnetz unter WSL hängen bleiben können. Die APKs liegen danach unter
 `apps/android/android/app/build/outputs/apk/<variante>/<typ>/`.
 
-Mit eigener Toolchain: JDK 21, Android SDK (API 35), Node 24.
+Mit eigener Toolchain: JDK 21, Android SDK (API 37), Node 24.
+
+Die App läuft ab Android 8.0 (`minSdkVersion` 26, Vorgabe von Capacitor 9). Die Gradle-Dateien unter
+`apps/android/android/` hebt Renovate nicht; sie folgen den Migrationsanleitungen von Capacitor
+(capacitorjs.com/docs/updating), zusammen mit dem Update der Capacitor-Pakete.
 
 ```bash
 npm install
@@ -51,6 +76,52 @@ Play-Variante mit FCM: `google-services.json` (Paketname `de.openquiz.app.play`)
 
 Auf dem Server dazu `FCM_SERVICE_ACCOUNT` setzen (siehe `.env.example`).
 
+## App Links (Anmelde- und Einladungslink)
+
+Die Links `https://<Domain>/login/verify?token=…` (Anmeldung per E-Mail) und `https://<Domain>/join/<Code>` (Herausforderung)
+öffnen die App statt des Browsers. Dafür gehören drei Dinge zusammen:
+
+- Das Manifest hat einen Filter mit `autoVerify` für genau diese Pfade. Die Domain ist der Platzhalter `appLinkHost`
+  (Standard `www.openquiz.de`; andere Instanz: `-PAPP_LINK_HOST=<Domain>`, z. B. `scripts/android-build.sh assembleFdroidDebug -PAPP_LINK_HOST=…`).
+- Der Server liefert `/.well-known/assetlinks.json` für `de.openquiz.app` und `de.openquiz.app.play` aus. Die Fingerabdrücke
+  der Signaturzertifikate stehen in `ANDROID_CERT_SHA256` in der `.env` (durch Komma getrennt, siehe `.env.example`).
+- `NotifyPlugin` meldet der Oberfläche den Link (`linkOpened`), `+layout.svelte` springt zur passenden Seite. Eingelöst
+  wird dort erst nach einem Tipp („Bestätigen“ bzw. „Annehmen“), wie im Browser.
+
+Android prüft die Datei bei der Installation. Der Fingerabdruck muss also zu dem Schlüssel passen, mit dem die APK signiert
+ist.
+
+Aus Play installierte Apps signiert Google selbst (Play App Signing), nicht mit dem Upload-Schlüssel. Google kann mehrere
+App-Signaturschlüssel führen (klassisch, Post-Quanten, bisherige). In `ANDROID_CERT_SHA256` gehören die SHA-256-Fingerabdrücke
+**aller** dieser Schlüssel; fehlt einer, öffnet sich auf manchen Geräten weiter der Browser. Die Play Console zeigt sie bei der
+App unter „Protected with Play“ → Play Store-Schutz → Play App-Signatur verwalten (ältere Console: Testen und veröffentlichen
+→ App-Integrität). Nach einer Änderung am Server die App neu installieren. Ob der Link verifiziert ist, steht auf dem Gerät
+unter Einstellungen → Apps → OpenQuiz → „Standardmäßig öffnen“.
+
+Die Release-Schlüssel zeigt `keytool -list -v -keystore openquiz-release.jks`. `scripts/android-build.sh` signiert
+Debug-Builds mit einem Schlüssel, der unter `~/.cache/openquiz-gradle/android/debug.keystore` bleibt:
+
+```bash
+keytool -list -v -keystore ~/.cache/openquiz-gradle/android/debug.keystore -storepass android | grep SHA256
+```
+
+Wer nur testen will, trägt den Debug-Fingerabdruck zusätzlich in `ANDROID_CERT_SHA256` ein. Ob Android den Link verifiziert hat,
+zeigt auf dem Gerät `adb shell pm get-app-links de.openquiz.app` (Play-Variante: `de.openquiz.app.play`; `verified` bei `www.openquiz.de`). Schlägt das fehl, lässt sich der Link
+unter Einstellungen → Apps → OpenQuiz → „Standardmäßig öffnen“ → Links hinzufügen von Hand freigeben. Ohne die App öffnet der
+Link wie bisher die Web-Oberfläche. Der Code aus der E-Mail funktioniert weiterhin.
+
+## Lizenzen
+
+Die APK enthält zwei Lizenzlisten, beide im Impressum der App verlinkt: `licenses.txt` (npm-Pakete der Oberfläche und
+Capacitor, erzeugt vom Web-Build, siehe [deploy.md](deploy.md)) und `android-licenses.txt` (AndroidX, WorkManager, bei
+`play` Firebase). Die zweite schreibt `app/licenses.gradle` beim Bauen aus den POM-Dateien der aufgelösten Abhängigkeiten,
+ohne zusätzliches Gradle-Plugin, damit F-Droid unverändert baut. Den Text der Apache-Lizenz liefert
+`app/licenses/Apache-2.0.txt`. Eine neue Bibliothek taucht ohne weiteres Zutun in der Liste auf.
+
+## Version
+
+`versionName` und `versionCode` kommen aus dem Git-Tag (`APP_VERSION`, siehe [release.md](release.md)); `scripts/android-build.sh` setzt sie selbst.
+
 ## Signieren
 
 Den Schlüssel erzeugst du selbst und hältst ihn geheim; er gehört nie ins Repository:
@@ -60,6 +131,19 @@ keytool -genkeypair -v -keystore openquiz-release.jks -alias openquiz -keyalg RS
 ```
 
 Beim Bauen per Umgebungsvariablen übergeben: `OQ_KEYSTORE`, `OQ_KEYSTORE_PASSWORD`, `OQ_KEY_ALIAS`, `OQ_KEY_PASSWORD`.
+
+## In die Stores bringen
+
+`scripts/store-setup.sh` führt in 15 Stufen durch F-Droid (Merge Request an fdroiddata) und Google Play (Konto, Firebase, Upload-Schlüssel,
+Store-Eintrag, App Bundle, Test, `ANDROID_CERT_SHA256`). Es muss auf einem Checkout des neuesten Release-Tags laufen
+(`git checkout --detach <tag>`), damit F-Droid und Play denselben Stand bekommen. Schlüssel und Passwörter legt es in
+`~/.openquiz-signing/` ab, Zeilen für die `.env` des Servers in `server.env` daneben. Ab einer bestimmten Stufe weitermachen:
+`START_AT=13 scripts/store-setup.sh`. Der F-Droid-Fingerabdruck (Stufe 13) steht erst nach der ersten Veröffentlichung fest.
+
+Die Screenshots für Play entstehen mit `scripts/play-screenshots.sh` (alle 9:16): Telefon `phoneScreenshots/` (1080×1920), 7-Zoll-Tablet
+`sevenInchScreenshots/` (1080×1920) und 10-Zoll-Tablet `tenInchScreenshots/` (1440×2560) unter `fastlane/metadata/android/de-DE/images/`. Das Skript (`SHOT_LANG=en` für Englisch nach `en-US/images/`) legt über `apps/api/src/cli/screenshot-seed.ts` erfundene Spieler und Partien in der lokalen Datenbank an
+(Konten `screenshots-*@openquiz.test`, frühere Läufe räumt es ab) und fotografiert sie mit Playwright. Die englischen Store-Texte für Play stehen in `docs/store/play-en-US/`. Voraussetzung ist die laufende Umgebung
+(`scripts/dev.sh start`) mit Fragen. Play verlangt 9:16 (oder 16:9), mindestens 1080 Pixel und vier Bilder; die Bilder in `docs/screenshots/` erfüllen das nicht.
 
 ## Stand
 

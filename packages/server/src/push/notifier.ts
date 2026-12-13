@@ -1,3 +1,4 @@
+import { GAME_CONFIG } from '@openquiz/core';
 import type { Db } from '../db/types';
 import { renderMessage, type Language, type Message } from '../messages';
 import type { NotificationKind, Notifier } from '../games/types';
@@ -21,8 +22,13 @@ const TEXTS: Record<NotificationKind, { title: Message; body: Message }> = {
   game_started: { title: 'Es geht los!', body: '{name} hat deine Herausforderung angenommen. Wähle die erste Kategorie.' },
   your_turn: { title: 'Du bist dran', body: '{name} hat gespielt.' },
   reminder: { title: 'Erinnerung', body: '{name} wartet auf deinen Zug.' },
-  game_finished: { title: 'Partie beendet', body: 'Sieh dir das Ergebnis gegen {name} an.' },
+  game_finished: { title: 'Partie beendet', body: 'Gewonnen oder verloren? Sieh dir das Ergebnis gegen {name} an.' },
+  idle: { title: 'Lange nicht gesehen', body: 'Du bist in deiner Partie gegen {name} am Zug.' },
+  last_call: { title: 'Letzte Chance', body: 'Dir bleiben weniger als {hours} Stunden für deinen Zug gegen {name}.' },
 };
+
+/** `game_finished` meldet auch den frühen Verfall: Dort gibt es keinen Ausgang, nach dem man fragen könnte. */
+const LAPSED_BODY: Message = 'Deine Partie gegen {name} ist verfallen.';
 
 const FALLBACK_NAME: Record<Language, string> = { de: 'Dein Gegner', en: 'Your opponent' };
 
@@ -42,21 +48,22 @@ export function createNotifier(opts: NotifierOptions): BackgroundNotifier {
     if (subs.length === 0) return;
 
     // Konten haben keine Sprache; die Partie hat eine, und in ihr spielt der Empfänger gerade.
-    const game = await db.query<{ language: string; nickname: string | null }>(
-      `SELECT g.language, a.nickname FROM games g
+    const game = await db.query<{ language: string; status: string; nickname: string | null }>(
+      `SELECT g.language, g.status, a.nickname FROM games g
          LEFT JOIN accounts a ON a.id = CASE WHEN g.player0_id = $2 THEN g.player1_id ELSE g.player0_id END
         WHERE g.id = $1`,
       [gameId, accountId],
     );
     const language: Language = game.rows[0]?.language === 'en' ? 'en' : 'de';
     const name = game.rows[0]?.nickname ?? FALLBACK_NAME[language];
-    const { title, body } = TEXTS[kind];
+    const { title } = TEXTS[kind];
+    const body = kind === 'game_finished' && game.rows[0]?.status === 'cancelled' ? LAPSED_BODY : TEXTS[kind].body;
     const payload: PushPayload = {
       kind,
       gameId,
       url: `/game/${gameId}`,
       title: renderMessage(title, language),
-      body: renderMessage(body, language, { name }),
+      body: renderMessage(body, language, { name, hours: GAME_CONFIG.lastCallBeforeForfeitHours }),
     };
 
     await Promise.all(
@@ -116,6 +123,35 @@ export async function listNotifications(
     items: rows.map((r) => ({ id: Number(r.id), kind: r.kind, gameId: r.game_id ?? null, createdAt: new Date(r.created_at) })),
     latestId: latest.rows[0]?.id ?? 0,
   };
+}
+
+/**
+ * Wie `listNotifications`, wartet aber bis zu `waitMs`, wenn noch nichts Neues da ist (Long-Polling für den
+ * Vordergrunddienst der F-Droid-App). Prüft alle `pollMs` das Postfach, das geht auch über mehrere API-Prozesse hinweg.
+ * Ein abgebrochenes `signal` (Verbindung getrennt) beendet das Warten sofort und liefert das leere Ergebnis.
+ */
+export async function waitForNotifications(
+  db: Db,
+  accountId: string,
+  afterId: number,
+  opts: { waitMs: number; pollMs?: number; signal?: AbortSignal },
+): Promise<{ items: InboxItem[]; latestId: number }> {
+  const pollMs = opts.pollMs ?? 2000;
+  const deadline = Date.now() + opts.waitMs;
+  while (!opts.signal?.aborted && Date.now() < deadline) {
+    const fresh = await db.query('SELECT 1 FROM notifications WHERE account_id = $1 AND id > $2 LIMIT 1', [accountId, afterId]);
+    if (fresh.rows.length > 0) break;
+    await new Promise<void>((resolve) => {
+      const done = () => {
+        clearTimeout(timer);
+        opts.signal?.removeEventListener('abort', done);
+        resolve();
+      };
+      const timer = setTimeout(done, Math.min(pollMs, Math.max(deadline - Date.now(), 0)));
+      opts.signal?.addEventListener('abort', done);
+    });
+  }
+  return listNotifications(db, accountId, afterId);
 }
 
 export async function purgeNotifications(db: Db, olderThan: Date): Promise<number> {

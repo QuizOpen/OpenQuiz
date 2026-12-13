@@ -1,0 +1,11 @@
+# Gliederung der automatisch erzeugten Release-Notizen (docs/release.md).
+changelog:
+  categories:
+    - title: Breaking changes
+      labels: [breaking]
+    - title: New
+      labels: [enhancement]
+    - title: Bug fixes
+      labels: [bug]
+    - title: Other changes
+      labels: ['*']

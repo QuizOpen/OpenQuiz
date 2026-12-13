@@ -216,6 +216,30 @@ for y, xs in sorted(by_year.items()):
          (qid(x['p']), x['pDe'], x['pEn']), [list(laureates.values())])
 
 # --- Landeshauptstädte (Deutschland, Österreich) ---
+# Falsche Antworten: größere Städte desselben Bundeslands (deutsch, englisch). Fehlt ein Bundesland, zieht emit
+# andere Landeshauptstädte desselben Staats.
+BIG_CITIES = {
+    'Schleswig-Holstein': (['Lübeck', 'Flensburg', 'Neumünster'], ['Lübeck', 'Flensburg', 'Neumünster']),
+    'Nordrhein-Westfalen': (['Köln', 'Dortmund', 'Essen'], ['Cologne', 'Dortmund', 'Essen']),
+    'Hessen': (['Frankfurt am Main', 'Kassel', 'Darmstadt'], ['Frankfurt', 'Kassel', 'Darmstadt']),
+    'Rheinland-Pfalz': (['Ludwigshafen am Rhein', 'Koblenz', 'Trier'], ['Ludwigshafen', 'Koblenz', 'Trier']),
+    'Sachsen': (['Leipzig', 'Chemnitz', 'Zwickau'], ['Leipzig', 'Chemnitz', 'Zwickau']),
+    'Brandenburg': (['Cottbus', 'Brandenburg an der Havel', 'Frankfurt (Oder)'], ['Cottbus', 'Brandenburg an der Havel', 'Frankfurt (Oder)']),
+    'Bayern': (['Nürnberg', 'Augsburg', 'Regensburg'], ['Nuremberg', 'Augsburg', 'Regensburg']),
+    'Niedersachsen': (['Braunschweig', 'Osnabrück', 'Oldenburg'], ['Brunswick', 'Osnabrück', 'Oldenburg']),
+    'Mecklenburg-Vorpommern': (['Rostock', 'Stralsund', 'Greifswald'], ['Rostock', 'Stralsund', 'Greifswald']),
+    'Saarland': (['Neunkirchen', 'Homburg', 'Völklingen'], ['Neunkirchen', 'Homburg', 'Völklingen']),
+    'Thüringen': (['Jena', 'Gera', 'Weimar'], ['Jena', 'Gera', 'Weimar']),
+    'Sachsen-Anhalt': (['Halle (Saale)', 'Dessau-Roßlau', 'Wittenberg'], ['Halle', 'Dessau-Roßlau', 'Wittenberg']),
+    'Baden-Württemberg': (['Mannheim', 'Karlsruhe', 'Freiburg im Breisgau'], ['Mannheim', 'Karlsruhe', 'Freiburg']),
+    'Kärnten': (['Villach', 'Spittal an der Drau', 'Wolfsberg'], ['Villach', 'Spittal an der Drau', 'Wolfsberg']),
+    'Oberösterreich': (['Wels', 'Steyr', 'Ried im Innkreis'], ['Wels', 'Steyr', 'Ried im Innkreis']),
+    'Niederösterreich': (['Wiener Neustadt', 'Krems an der Donau', 'Baden bei Wien'], ['Wiener Neustadt', 'Krems an der Donau', 'Baden bei Wien']),
+    'Tirol': (['Kufstein', 'Lienz', 'Schwaz'], ['Kufstein', 'Lienz', 'Schwaz']),
+    'Vorarlberg': (['Dornbirn', 'Feldkirch', 'Bludenz'], ['Dornbirn', 'Feldkirch', 'Bludenz']),
+    'Burgenland': (['Neusiedl am See', 'Oberwart', 'Mattersburg'], ['Neusiedl am See', 'Oberwart', 'Mattersburg']),
+    'Steiermark': (['Leoben', 'Kapfenberg', 'Bruck an der Mur'], ['Leoben', 'Kapfenberg', 'Bruck an der Mur']),
+}
 rows = load('bundeslaender')
 for country, label_de, label_en in (('Q183', 'deutschen Bundeslandes', 'German state'), ('Q40', 'österreichischen Bundeslandes', 'Austrian state')):
     xs = [x for x in rows if qid(x['c']) == country]
@@ -226,7 +250,8 @@ for country, label_de, label_en in (('Q183', 'deutschen Bundeslandes', 'German s
         done.add(x['s'])
         emit('states', 'geografie', 'easy' if x['sDe'] in ('Bayern', 'Nordrhein-Westfalen', 'Hessen', 'Baden-Württemberg', 'Sachsen', 'Tirol') else 'medium',
              f'Wie heißt die Landeshauptstadt des {label_de} {x["sDe"]}?', f'What is the capital of the {label_en} of {x["sEn"]}?',
-             (qid(x['cap']), x['capDe'], x['capEn']), [list(pool.values())])
+             (qid(x['cap']), x['capDe'], x['capEn']),
+             [[(f'big:{d}', d, e) for d, e in zip(*BIG_CITIES[x['sDe']])]] if x['sDe'] in BIG_CITIES else [list(pool.values())])
 
 # --- Städte an großen Flüssen (DACH) ---
 MAJOR = {'Rhein','Elbe','Donau','Main','Neckar','Weser','Spree','Havel','Ruhr','Mosel','Isar','Inn','Saale','Oder','Ems','Aller','Leine',

@@ -1,71 +1,271 @@
 # OpenQuiz
 
-Open-Source-Variante eines rundenbasierten Quizduells: Kategorien, Duelle gegen Freunde oder
-Zufallsgegner, Ranglisten, und ein Fragenkatalog, den die Community pflegt.
+**English** | [Deutsch](README.de.md)
 
-> Status: funktionsfähig, noch nicht in der Praxis erprobt. Die Android-App ist geschrieben, aber noch nicht
-> kompiliert (siehe [docs/android.md](docs/android.md)).
+**The free knowledge duel: two players, six rounds, 18 questions – and a question catalogue that everyone looks after together.**
 
-## Umfang
+Play against friends or random opponents, whenever and wherever it suits you: each player moves when they have time, and
+nobody has to sit in front of the screen waiting for the other. The source code is open, and anyone can run their own
+server.
 
-- **Spiel:** 6 Runden à 3 Fragen, Kategorie aus 3 Angeboten, 20 s pro Frage, abwechselnd und asynchron.
-- **Gegner:** Einladungslink für Freunde oder Zufallsgegner nach Elo. Gastzugang ohne E-Mail, Sicherung per Magic Link.
-- **Community:** Spieler melden falsche Fragen, Autoren reichen Fragen ein und korrigieren, Reviewer geben frei, Admins verwalten alles.
-- **Motivation:** XP, Level, Wochen- und Gesamtrangliste, Autoren-Rangliste, tägliche Serien.
-- **Plattformen:** PWA (Web-Push) und Android-APK (Capacitor) mit zwei Varianten:
-  `fdroid` (ohne Google-Bibliotheken, Abruf im Hintergrund) und `play` (mit FCM).
+### Play now: [www.openquiz.de](https://www.openquiz.de)
 
-## Aufbau
+This is the project's public instance. You do not need an account: open the page and start playing. You only link an
+email address if you want to keep your progress or continue on a second device.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/en/01-start.png" width="210" alt="Start page with running games"><br><sub>Start page</sub></td>
+    <td align="center"><img src="docs/screenshots/en/05-frage.png" width="210" alt="A question with four answers and a countdown"><br><sub>Question with countdown</sub></td>
+    <td align="center"><img src="docs/screenshots/en/07-sieg.png" width="210" alt="Victory screen with Elo gain"><br><sub>Victory</sub></td>
+    <td align="center"><img src="docs/screenshots/en/14-rangliste-woche.png" width="210" alt="Weekly leaderboard"><br><sub>Leaderboard</sub></td>
+  </tr>
+</table>
+
+> All screenshots are from test instances with made-up players. Some of them still show the German interface.
+
+## Contents
+
+- [How a game works](#how-a-game-works)
+- [Who you play against](#who-you-play-against)
+- [Progress, leaderboards and avatar](#progress-leaderboards-and-avatar)
+- [The question catalogue: report mistakes, contribute questions](#the-question-catalogue-report-mistakes-contribute-questions)
+- [On your phone, with notifications](#on-your-phone-with-notifications)
+- [Your own instance, development and operation](#your-own-instance-development-and-operation)
+
+## How a game works
+
+A game has **6 rounds** of **3 questions** each. Every question has **four answers** and a **20 second** limit; if time
+runs out, it counts as wrong. Whoever answers more of the 18 questions correctly wins.
+
+Games are **asynchronous**: you and your opponent do not need to be online at the same time. Once you have played a round
+you do not wait, you carry on with your next game. The clock only starts when you tap “Start turn”.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/en/02-kategorie.png" width="210" alt="Choosing one of three categories"><br><sub><b>1.</b> Whoever opens a round picks one of three categories.</sub></td>
+    <td align="center"><img src="docs/screenshots/03-duell-intro.png" width="210" alt="Animated announcement of the chosen category"><br><sub><b>2.</b> The category is announced …</sub></td>
+    <td align="center"><img src="docs/screenshots/04-zug-starten.png" width="210" alt="Your turn again, start turn"><br><sub><b>3.</b> … or, if your opponent has already chosen, you see the category and start your turn.</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/en/05-frage.png" width="210" alt="Question with four answers and a progress bar"><br><sub><b>4.</b> Three questions per round, 20 seconds each.</sub></td>
+    <td align="center"><img src="docs/screenshots/en/06-antwort.png" width="210" alt="Correct answer marked green, the opponent's guess shown as an avatar"><br><sub><b>5.</b> The solution right away – and what your opponent picked.</sub></td>
+    <td align="center"><img src="docs/screenshots/en/07-sieg.png" width="210" alt="Victory with Elo change and round overview"><br><sub><b>6.</b> After the sixth round the result is final.</sub></td>
+  </tr>
+</table>
+
+**Good to know**
+
+- Every round mixes easy, medium and hard questions. How hard a question is follows from how often all players answer it
+  correctly, not from an estimate.
+- A category is played only once per game. The categories are Geography, History, Science, Nature & Animals, Sports,
+  Art & Culture, Music, Film & TV, Literature, Food & Drink, Technology & Computers, and Politics & Society.
+- After each round you can look at the questions again and report wrong or unclear ones
+  (see [the question catalogue](#the-question-catalogue-report-mistakes-contribute-questions)).
+- After 24 hours without a move there is a reminder and another one 4 hours before time runs out; after 72 hours the game
+  counts as given up. If both players have not
+  yet played the first round by then, it is cancelled instead: no winner, no rating, no XP. You can also give up yourself;
+  that always counts as a loss.
+- If it has been your turn for 12 hours and you have not been around in that time, you get one notification.
+- If your opponent finishes the game, it appears at the top of your home page under “New results”, without giving away
+  the outcome, until you have looked at it (seven days at most).
+- Guests can play 3 games at once, players with a secured account 30, admins any number.
+- You can play in **English or German**; switch the language with the flag at the top. Questions only appear in games of
+  the same language.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/08-rueckblick.png" width="210" alt="Review of a round with the report function"><br><sub>Round review: both players' answers, report questions</sub></td>
+    <td align="center"><img src="docs/screenshots/01-start.png" width="210" alt="Start page in German"><br><sub>The interface is also available in German</sub></td>
+  </tr>
+</table>
+
+## Who you play against
+
+### Friends, by invite link
+
+“Play a friend” gives you your **personal invite link**. Send it by messenger or email (on a phone, “Share” opens the
+share menu directly): anyone who opens it can accept the challenge right away – **without an account**. The link never
+expires and can be used any number of times; every new visitor starts a new game against you.
+
+After a game together you can **save your opponent as a friend**. Your friends list shows running games and lets you
+challenge again with one tap; after a friend game you can also start a **rematch** directly. Whoever is invited to a
+rematch can **decline** it as long as they have not answered a question yet: the game is then cancelled and does not count
+in any statistics. The inviting player may already play in the meantime. Friend games do not change any rating, they are
+just for fun.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/09-einladung.png" width="190" alt="Sharing an invite link"><br><sub>Share the link</sub></td>
+    <td align="center"><img src="docs/screenshots/10-herausforderung.png" width="190" alt="Lena challenges you"><br><sub>Your friend accepts – no account needed</sub></td>
+    <td align="center"><img src="docs/screenshots/12-warten.png" width="190" alt="Jonas's turn"><br><sub>Waiting for your opponent</sub></td>
+    <td align="center"><img src="docs/screenshots/11-freunde.png" width="190" alt="Friends list and invite link"><br><sub>Friends and your link</sub></td>
+  </tr>
+</table>
+
+### Random opponents
+
+No friend at hand? OpenQuiz finds you an opponent with the **same language and a similar strength**. You do not have to
+wait: leave the page open or come back later, the game starts as soon as someone is found. The search runs for up to
+24 hours.
+
+Only random games change your **Elo rating**, your playing strength. Beating a stronger opponent raises it more than
+beating a weaker one.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/13-suche.png" width="210" alt="Searching for a random opponent"><br><sub>Searching for an opponent</sub></td>
+    <td align="center"><img src="docs/screenshots/en/01-start.png" width="210" alt="Start page: your turn, waiting for opponent, open invitations, finished"><br><sub>All your games at a glance</sub></td>
+  </tr>
+</table>
+
+## Progress, leaderboards and avatar
+
+- **XP and levels:** every game earns experience points, wins more than losses. Playing on consecutive days builds a
+  **streak** with bonus XP. Accepted questions and corrections earn XP too.
+- **Leaderboards:** the **weekly leaderboard** (XP, reset every Monday at midnight), the **overall leaderboard** by Elo and
+  the **authors' leaderboard** (accepted questions). You appear after 3 games. “Secured accounts only” hides guests.
+- **Statistics:** the start page shows games, win rate and hit rate; “More statistics” opens a page with wins, losses and
+  draws, your **overall hit rate** and all categories from best to worst (the best and weakest three highlighted), your
+  most and least chosen category, and the opponents you have beaten or lost to most often.
+- **Avatar:** choose from more than 20 drawn animals, 10 background colours and accessories such as glasses, a crown or a
+  party hat – or roll the dice.
+- **Nickname:** guests get a random name, which you can change in the user menu at any time.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/en/14-rangliste-woche.png" width="190" alt="Weekly leaderboard"><br><sub>This week</sub></td>
+    <td align="center"><img src="docs/screenshots/15-rangliste-elo.png" width="190" alt="Overall leaderboard by Elo"><br><sub>Overall (Elo)</sub></td>
+    <td align="center"><img src="docs/screenshots/16-rangliste-autoren.png" width="190" alt="Authors' leaderboard"><br><sub>Authors</sub></td>
+    <td align="center"><img src="docs/screenshots/en/17-statistik.png" width="190" alt="Personal statistics with hit rate and categories"><br><sub>Your statistics</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/31-statistik-flop.png" width="190" alt="Categories with the weakest three in red"><br><sub>Strengths and weaknesses</sub></td>
+    <td align="center"><img src="docs/screenshots/26-statistik-wahl.png" width="190" alt="Most and least chosen category"><br><sub>Category choice</sub></td>
+    <td align="center"><img src="docs/screenshots/27-start-statistik.png" width="190" alt="Compact statistics on the start page"><br><sub>Start page</sub></td>
+    <td align="center"><img src="docs/screenshots/30-sieg-pokal.png" width="190" alt="Victory with a trophy in front of the avatar"><br><sub>Victory with trophy</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/28-revanche-einladung.png" width="190" alt="Rematch invitation with a decline button"><br><sub>Rematch invitation</sub></td>
+    <td align="center"><img src="docs/screenshots/29-revanche-abgelehnt.png" width="190" alt="Cancelled game after a declined rematch"><br><sub>Rematch declined</sub></td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/en/18-avatar.png" width="190" alt="Avatar editor"><br><sub>Design your avatar</sub></td>
+    <td align="center"><img src="docs/screenshots/19-menue.png" width="190" alt="User menu"><br><sub>User menu</sub></td>
+    <td align="center"><img src="docs/screenshots/24-anmelden.png" width="190" alt="Signing in with an email link"><br><sub>Secure your account</sub></td>
+    <td></td>
+  </tr>
+</table>
+
+### Secure your account, if you like
+
+As a guest, your progress is tied to your device. With **“Sign in”**, OpenQuiz emails you a link and a code – there is no
+password. The first time you sign in, your guest account is carried over with its games, XP and Elo; on a second device
+you sign in the same way.
+
+If you want to stop, you delete your account yourself: user menu → **“Delete account”**. Your profile, email address and
+progress disappear immediately. Finished games stay visible to your opponents, showing “Deleted player”.
+
+## The question catalogue: report mistakes, contribute questions
+
+The more than **18,000 questions** in English and German come from public collections (Open Trivia DB among others) and from
+players' contributions, and they keep growing. Everyone can help to keep them good:
+
+1. **Report questions.** If a question is wrong, outdated, unclear or offensive, report it after the round. Players who
+   have seen the question in a game can report it; reports from registered players weigh more than those from guests.
+   Enough reports **lock** a question until someone has checked it.
+2. **Submit questions and corrections.** With at least 15 games played, a secured account and 7 days of membership you
+   become an **author** and may propose new questions or correct existing ones.
+3. **Review and approve.** Authors with at least 20 accepted contributions and an acceptance rate of 80 % become
+   **reviewers**. They approve contributions or reject them with a note, and decide on locked questions. Nobody reviews
+   their own contribution (four-eyes principle).
+4. **Administration.** Admins manage questions, accounts and roles and see analytics: hit rate per question and category,
+   so that questions that are too easy or too hard stand out.
+
+A correction does not change a running game at once: a **round in progress stays as it is**; the new version applies to
+rounds whose category is chosen afterwards.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/20-beitrag.png" width="190" alt="Submitting a new question"><br><sub>Submit a question</sub></td>
+    <td align="center"><img src="docs/screenshots/21-review.png" width="190" alt="Review queue"><br><sub>Review: approve or reject</sub></td>
+    <td align="center"><img src="docs/screenshots/22-admin-fragen.png" width="190" alt="Question administration"><br><sub>Administration: questions</sub></td>
+    <td align="center"><img src="docs/screenshots/23-admin-statistik.png" width="190" alt="Administration: question statistics"><br><sub>Administration: statistics</sub></td>
+  </tr>
+</table>
+
+The questions are licensed under **CC BY-SA 4.0**, like the Open Trivia DB collection from which many of them come.
+
+## On your phone, with notifications
+
+- **In the browser:** the interface is built for phones and can be added to your home screen as a **web app (PWA)**. It
+  then notifies you by Web Push when it is your turn, an invitation has been accepted or a game has ended. You switch
+  notifications on and off in the user menu.
+- **Android app:** the same interface as an app, in two flavours: `fdroid` without any Google library (the app checks in
+  the background about every 15 minutes) and `play` with Firebase notifications. The app connects to
+  [www.openquiz.de](https://www.openquiz.de) without any setup; you can enter another instance in the settings. Building
+  and signing is described in [docs/android.md](docs/android.md).
+
+## Your own instance, development and operation
+
+The rest is for people who run OpenQuiz themselves or work on it. The documents under `docs/`, the glossary and the code
+comments are written in German.
+
+### Run your own instance
+
+OpenQuiz runs with Docker on your own server: database, app and daily backup are managed by `docker compose`, and the
+starting questions are loaded automatically on first start. The steps are in [docs/deploy.md](docs/deploy.md), figures on
+how many players an instance can carry in [docs/performance.md](docs/performance.md).
+
+You can also choose your own instance in the Android app, or set it at build time
+(see [docs/android.md](docs/android.md)).
+
+### Layout
 
 ```
-packages/core    Reine Spiellogik in TypeScript, ohne I/O: Partie, Elo, Rollen, Meldungen, XP
-packages/db      PostgreSQL-Migrationen
-packages/server  Konten, Partien, Fragen, Review, Ranglisten, Benachrichtigungen (ohne Web-Framework)
-apps/api         HTTP-API (Hono) und Auslieferung der Web-Oberfläche
-apps/web         Oberfläche (SvelteKit, Single-Page-App/PWA)
-apps/android     Android-Hülle (Capacitor) mit den Varianten fdroid und play
-data/questions   Startfragen und Importformat
+packages/core    Pure game logic in TypeScript, no I/O: games, Elo, roles, reports, XP
+packages/db      PostgreSQL migrations
+packages/server  Accounts, games, questions, review, leaderboards, notifications (no web framework)
+apps/api         HTTP API (Hono) and delivery of the web interface
+apps/web         Interface (SvelteKit, single-page app/PWA)
+apps/android     Android shell (Capacitor) with the fdroid and play flavours
+data/questions   Starting questions and import format
 ```
 
-Weiterführend: [Betrieb](docs/deploy.md), [Android-App und Signieren](docs/android.md).
+Further reading: [development environment](docs/dev.md), [database schema](docs/datenbank.md), [glossary](GLOSSARY.md), [decisions](docs/adr/),
+[operation](docs/deploy.md), [load and performance](docs/performance.md), [Android app and signing](docs/android.md),
+[versions and releases](docs/release.md).
 
-## Standardserver
+### Development
 
-Die öffentliche Instanz läuft unter [www.openquiz.de](https://www.openquiz.de). Die Android-App verbindet sich
-ohne weitere Einstellung mit ihr; eine eigene Instanz lässt sich in der App eintragen oder beim Bauen festlegen
-(siehe [docs/android.md](docs/android.md)).
-
-## Entwicklung
-
-Voraussetzung: Node.js 24 oder neuer.
+Requires Node.js 24 or newer.
 
 ```bash
 npm install
-npm test          # Tests laufen gegen PGlite (Postgres im Prozess), kein Docker nötig
+npm test          # tests run against PGlite (in-process Postgres), no Docker needed
 npm run typecheck
 ```
 
-Gegen ein echtes PostgreSQL testen (legt eine Wegwerf-Datenbank im Dev-Postgres an und löscht sie danach):
+To test against a real PostgreSQL (creates a throwaway database in the dev Postgres and drops it afterwards):
 
 ```bash
 docker compose -f docker-compose.dev.yml up -d
 npm run test:pg
 ```
 
-Lokal starten (Postgres und Mailpit aus `docker-compose.dev.yml`, Einstellungen in `.env` im Projektordner):
+To run locally (Postgres and Mailpit from `docker-compose.dev.yml`, settings in `.env` in the project folder):
 
 ```bash
-scripts/dev.sh start   # API auf Port 3000, Weboberfläche auf Port 5173, beide laden Codeänderungen neu
+scripts/dev.sh start   # API on port 3000, web interface on port 5173, both reload on code changes
 ```
 
-`scripts/dev.sh stop`, `restart`, `status` und `logs` steuern die Server; ihre Ausgabe liegt in `.logs/`.
-Im Vordergrund geht es auch einzeln mit `npm run dev:api` und `npm run dev:web`.
+`scripts/dev.sh stop`, `restart`, `status` and `logs` control the servers; their output is in `.logs/`. You can also run
+them individually in the foreground with `npm run dev:api` and `npm run dev:web`. Signing in without email, database
+access, check commands and working with several worktrees: [docs/dev.md](docs/dev.md).
 
-## Lizenz
+### License
 
 - Code: [AGPL-3.0-or-later](LICENSE)
-- Fragen: CC BY-SA 4.0 (kompatibel zur Open Trivia DB)
-
-## Lizenz
-
-Code: AGPL-3.0-or-later (siehe `LICENSE`). Fragen unter `data/questions`: CC BY-SA 4.0.
+- Questions in `data/questions`: our own questions are CC BY-SA 4.0 (compatible with the Open Trivia DB). Questions from third-party sources keep their own license, and for several files the rights are unclear; see [data/questions/README.md](data/questions/README.md) (German)

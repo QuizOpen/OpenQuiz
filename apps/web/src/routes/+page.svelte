@@ -1,16 +1,27 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
   import { onMount } from 'svelte';
-  import { ApiError, api, APP_MODE, DEFAULT_APP_SERVER, serverUrl, setServerUrl, type GameSummary } from '#lib/api.ts';
+  import { ApiError, api, APP_MODE, DEFAULT_APP_SERVER, serverUrl, setServerUrl, type GameSummary, type PlayerStats } from '#lib/api.ts';
   import { session } from '#lib/session.svelte.ts';
   import NotifyButton from '#lib/NotifyButton.svelte';
   import NotifyPrompt from '#lib/NotifyPrompt.svelte';
   import { watchTurns } from '#lib/notifications.svelte.ts';
   import RankCard from '#lib/RankCard.svelte';
   import Avatar from '#lib/Avatar.svelte';
-  import { i18n, languageName, t } from '#lib/i18n.svelte.ts';
+  import { i18n, languageName, rulesPath, t } from '#lib/i18n.svelte.ts';
+  import { pct } from '#lib/stats.ts';
+  import { isBot } from '#lib/bot.ts';
+
+  /** So viele Partien zeigen die gekürzten Listen zugeklappt. */
+  const COLLAPSED = 3;
+  /** So viele beendete zeigt die Liste aufgeklappt; die wartenden zeigt sie dann alle. */
+  const FINISHED_EXPANDED = 10;
 
   let games = $state<GameSummary[]>([]);
+  let allWaiting = $state(false);
+  let allFinished = $state(false);
+  /** Kurzstatistik für die Startseite; fehlt sie (Netz, Fehler), erscheint die Karte einfach nicht. */
+  let stats = $state<PlayerStats | null>(null);
   let loading = $state(true);
   let error = $state('');
   /** Fehler beim Nachladen der Liste; verschwindet mit dem nächsten erfolgreichen Abruf. */
@@ -20,6 +31,8 @@
   let searching = $state(false);
   let serverInput = $state(serverUrl());
   let poll: ReturnType<typeof setInterval> | undefined;
+  /** Die Seite ist verlassen: Eine Anfrage, die erst jetzt zurückkommt, startet keine Abfrage mehr. */
+  let left = false;
 
   const fail = (e: unknown) => (error = e instanceof Error ? e.message : t('common.error'));
 
@@ -49,15 +62,35 @@
 
   const isNetworkError = (e: unknown) => e instanceof ApiError && e.code === 'network';
 
+  const FIRST_START_KEY = 'oq_first_start_done';
+
+  /**
+   * Ist das der erste Start der App auf diesem Gerät? Merkt sich den Start, damit es nur einmal stimmt;
+   * ohne Speicher gilt es nie, sonst würde bei jedem Besuch gesucht.
+   */
+  function consumeFirstStart(): boolean {
+    try {
+      if (localStorage.getItem(FIRST_START_KEY)) return false;
+      localStorage.setItem(FIRST_START_KEY, '1');
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   onMount(() => {
     (async () => {
       try {
         await session.ensure();
         await load();
+        void api('GET', '/me/stats').then((s) => (stats = s), () => {});
         // War eine Suche offen (z. B. Seite neu geladen)?
         const m = await api('GET', '/matchmaking');
         if (m.matched) await goto(`/game/${m.gameId}`);
         else if (m.waiting) startSearchPolling();
+        // Erster Start ohne Partie: gleich einen Zufallsgegner suchen, damit man sofort losspielen kann.
+        // Nicht für Bots: Sie bekämen einen echten Spieler zugeteilt und würden nie ziehen.
+        else if (consumeFirstStart() && !games.length && !isBot(navigator.userAgent)) await findRandom();
       } catch (e) {
         fail(e);
       } finally {
@@ -69,6 +102,7 @@
     const onVisible = () => document.visibilityState === 'visible' && !loading && load();
     document.addEventListener('visibilitychange', onVisible);
     return () => {
+      left = true;
       clearInterval(refresh);
       clearInterval(poll);
       clearTimeout(retry);
@@ -77,6 +111,7 @@
   });
 
   function startSearchPolling() {
+    if (left) return;
     searching = true;
     clearInterval(poll);
     poll = setInterval(async () => {
@@ -121,13 +156,25 @@
   const myTurn = $derived(games.filter((g) => g.status === 'active' && g.myTurn));
   const waitingForOpponent = $derived(games.filter((g) => g.status === 'active' && !g.myTurn));
   const invites = $derived(games.filter((g) => g.status === 'waiting'));
-  const finished = $derived(games.filter((g) => g.status === 'finished' || g.status === 'forfeited'));
+  /** Zu Ende, aber noch nicht angesehen: stehen oben, ohne Stand und Ausgang zu verraten. */
+  const newResults = $derived(games.filter((g) => g.newResult));
+  const finished = $derived(games.filter((g) => !g.newResult && (g.status === 'finished' || g.status === 'forfeited' || g.status === 'cancelled')));
 
   function resultLabel(g: GameSummary) {
+    if (g.status === 'cancelled') return g.lapsed ? t('home.lapsed') : t('home.cancelled');
     if (g.winner === 'draw') return t('home.draw');
     return g.winner === g.mySlot ? t('home.won') : t('home.lost');
   }
 </script>
+
+<!-- Wer noch keine Partie hat (auch Suchmaschinen), erfährt, worum es geht. -->
+{#if !APP_MODE && !loading && !games.length}
+  <section class="intro">
+    <h1>{t('home.introTitle')}</h1>
+    <p class="muted">{t('home.introText')}</p>
+    <a href={rulesPath()} data-sveltekit-reload>{t('footer.rules')}</a>
+  </section>
+{/if}
 
 {#if loading}
   <p class="muted">{t('common.loading')}</p>
@@ -173,6 +220,14 @@
 
     {#if waitingForOpponent.length || invites.length}<NotifyPrompt />{/if}
 
+    {#if newResults.length}
+      <section class="stack">
+        <h2>{t('home.newResults')}</h2>
+        {#each newResults as g (g.id)}
+          {@render gameCard(g)}
+        {/each}
+      </section>
+    {/if}
     {#if myTurn.length}
       <section class="stack">
         <h2>{t('home.yourTurn')}</h2>
@@ -184,9 +239,7 @@
     {#if waitingForOpponent.length}
       <section class="stack">
         <h2>{t('home.waitingForOpponent')}</h2>
-        {#each waitingForOpponent as g (g.id)}
-          {@render gameCard(g)}
-        {/each}
+        {@render shortList(waitingForOpponent, waitingForOpponent.length, allWaiting, () => (allWaiting = !allWaiting))}
       </section>
     {/if}
     {#if invites.length}
@@ -200,9 +253,7 @@
     {#if finished.length}
       <section class="stack">
         <h2>{t('home.finished')}</h2>
-        {#each finished.slice(0, 10) as g (g.id)}
-          {@render gameCard(g)}
-        {/each}
+        {@render shortList(finished, FINISHED_EXPANDED, allFinished, () => (allFinished = !allFinished))}
       </section>
     {/if}
     {#if !games.length}
@@ -211,6 +262,17 @@
 
     <RankCard />
 
+    {#if stats}
+      <section class="card stack" aria-label={t('ps.compact')}>
+        <h2>{t('ps.compact')}</h2>
+        <div class="kpis">
+          <div class="kpi"><span class="kvalue">{stats.played}</span><span class="klabel">{t('ps.played')}</span></div>
+          <div class="kpi"><span class="kvalue">{pct(stats.played ? stats.won / stats.played : null)}</span><span class="klabel">{t('ps.winRate')}</span></div>
+          <div class="kpi"><span class="kvalue">{pct(stats.accuracy)}</span><span class="klabel">{t('ps.accuracyShort')}</span></div>
+        </div>
+        <a class="button secondary" href="/stats">{t('ps.more')}</a>
+      </section>
+    {/if}
 
     <div class="card stack">
       <div class="row profile-head">
@@ -233,20 +295,26 @@
         {t(`role.${session.role}` as const)} · Elo {session.account.elo} · {t('common.games', { n: session.account.gamesPlayed })}
         {#if session.account.streakDays > 0}· {t('home.streak', { n: session.account.streakDays })}{session.account.playedToday ? '' : t('home.streakKeep')}{/if}
       </p>
-      <a href="/stats">{t('ps.open')}</a>
       {#if session.account.isGuest}
         <a class="button" href="/login">{t('menu.login')}</a>
       {/if}
       {#if !APP_MODE}<div class="row wrap"><NotifyButton /></div>{/if}
-      {#if APP_MODE}
-        <label for="server2">Server</label>
-        <div class="row"><input id="server2" bind:value={serverInput} /><button class="secondary" onclick={saveServer}>{t('home.change')}</button></div>
-      {/if}
     </div>
 
     <a class="button secondary" href="/contribute">{t('home.contribute')}</a>
   </div>
 {/if}
+
+{#snippet shortList(list: GameSummary[], max: number, expanded: boolean, toggle: () => void)}
+  {#each list.slice(0, expanded ? max : COLLAPSED) as g (g.id)}
+    {@render gameCard(g)}
+  {/each}
+  {#if list.length > COLLAPSED}
+    <button class="secondary" aria-expanded={expanded} onclick={toggle}>
+      {expanded ? t('home.showLess') : t('home.showMore', { n: Math.min(list.length, max) - COLLAPSED })}
+    </button>
+  {/if}
+{/snippet}
 
 {#snippet gameCard(g: GameSummary)}
   <a class="card row between game" href={`/game/${g.id}`}>
@@ -255,18 +323,23 @@
       <div class="who-text">
       <strong>{g.opponent?.nickname ?? (g.status === 'waiting' ? t('home.waitingForPlayer') : t('common.deletedPlayer'))}</strong>
       <div class="muted">
-        {#if g.status === 'finished' || g.status === 'forfeited'}{resultLabel(g)}{:else if g.status === 'waiting'}{t('home.inviteOpen')}{:else}{g.mode === 'random' ? t('common.randomOpponent') : t('home.friend')}{/if}
+        {#if g.newResult}{t('home.gameOver')}{:else if g.status === 'finished' || g.status === 'forfeited' || g.status === 'cancelled'}{resultLabel(g)}{:else if g.status === 'waiting'}{t('home.inviteOpen')}{:else}{g.mode === 'random' ? t('common.randomOpponent') : t('home.friend')}{/if}
+        {#if g.rematched && !g.newResult}<span class="badge">{t('home.rematched')}</span>{/if}
       </div>
       </div>
     </div>
     <div class="row">
-      {#if g.scores}<span class="score">{g.scores[g.mySlot]} : {g.scores[g.mySlot === 0 ? 1 : 0]}</span>{/if}
+      {#if g.newResult}<span class="badge turn">{t('home.seeResult')}</span>
+      {:else if g.scores}<span class="score">{g.scores[g.mySlot]} : {g.scores[g.mySlot === 0 ? 1 : 0]}</span>{/if}
       {#if g.myTurn && g.status === 'active'}<span class="badge turn">{t('home.turnBadge')}</span>{/if}
     </div>
   </a>
 {/snippet}
 
 <style>
+  .intro { margin-bottom: 1rem; text-align: center; }
+  .intro h1 { font-size: 1.4rem; margin: 0 0 0.25rem; }
+  .intro p { margin: 0; }
   .bar { height: 8px; border-radius: 99px; background: var(--border); overflow: hidden; }
   .fill { height: 100%; background: var(--primary); }
   .game { text-decoration: none; color: var(--text); }
@@ -285,5 +358,9 @@
   @media (prefers-reduced-motion: reduce) {
     .search .me, .unknown { animation: none; }
   }
+  .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+  .kpi { display: grid; gap: 0.1rem; background: var(--bg); border-radius: 10px; padding: 0.6rem 0.75rem; }
+  .kvalue { font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .klabel { font-size: 0.8rem; color: var(--muted); }
   .score { font-weight: 800; font-variant-numeric: tabular-nums; }
 </style>

@@ -151,6 +151,26 @@ describe('Sitzungen', () => {
     expect(await lastSeen()).toBe(env.clock.now.getTime());
   });
 
+  it('zählen Abrufe im Hintergrund nicht als Aktivität des Spielers', async () => {
+    const { account, sessionToken } = await createGuest(env.deps, { ip: '5.5.5.10' });
+    const times = async () =>
+      (await env.deps.db.query<{ seen: Date; active: Date }>(
+        'SELECT last_seen_at AS seen, last_active_at AS active FROM accounts WHERE id = $1',
+        [account.id],
+      )).rows[0]!;
+    const created = env.clock.now.getTime();
+
+    env.clock.advance(61 * MINUTE);
+    await getSessionAccount(env.deps.db, sessionToken, env.clock.now, { background: true });
+    expect((await times()).seen.getTime()).toBe(env.clock.now.getTime());
+    expect((await times()).active.getTime()).toBe(created);
+
+    // Gleich danach öffnet der Spieler die App: zählt, auch wenn `last_seen_at` noch frisch ist.
+    env.clock.advance(MINUTE);
+    await getSessionAccount(env.deps.db, sessionToken, env.clock.now);
+    expect((await times()).active.getTime()).toBe(env.clock.now.getTime());
+  });
+
   it('werden nach Ablauf gelöscht, Login-Token einen Tag später', async () => {
     const { sessionToken } = await createGuest(env.deps, { ip: '5.5.5.9' });
     await requestLogin(env.deps, { email: 'weg@example.com', ip: '5.5.5.9' });
@@ -177,6 +197,34 @@ describe('Magic Link', () => {
     expect(mail.to).toBe('max@example.com');
     expect(mail.text).toContain('https://quiz.example/login/verify?token=');
     expect(lastLogin(env.mailer).code).toMatch(/^\d{6}$/);
+  });
+
+  it('wartet nicht auf den Mailserver', async () => {
+    let release!: () => void;
+    const sent: string[] = [];
+    const slow = {
+      send: (m: { to: string }) =>
+        new Promise<void>((resolve) => {
+          release = () => (sent.push(m.to), resolve());
+        }),
+    };
+    await requestLogin({ ...env.deps, mailer: slow }, { email: 'langsam@example.com', ip: '9.9.9.8' });
+    expect(sent).toEqual([]);
+    release();
+    await Promise.resolve();
+    expect(sent).toEqual(['langsam@example.com']);
+  });
+
+  it('meldet einen Fehler beim Senden, ohne die Anfrage scheitern zu lassen', async () => {
+    const errors: [unknown, string][] = [];
+    const broken = { send: () => Promise.reject(new Error('SMTP down')) };
+    await requestLogin(
+      { ...env.deps, mailer: broken, onMailError: (err, to) => errors.push([err, to]) },
+      { email: 'kaputt@example.com', ip: '9.9.9.7' },
+    );
+    await new Promise((r) => setTimeout(r, 0));
+    expect(errors).toHaveLength(1);
+    expect(errors[0]![1]).toBe('kaputt@example.com');
   });
 
   it('legt über den Link ein neues Konto an', async () => {
@@ -433,6 +481,28 @@ describe('Gast sichern', () => {
     expect(rows).toHaveLength(1);
     // Die Partie bleibt für das bestehende Konto sichtbar; der Gast ist nur noch „Gelöschter Spieler".
     expect(rows[0]).toEqual({ player0_id: null, player1_id: existing.id });
+  });
+
+  // Sonst bliebe eine Partie gegen einen gelöschten Spieler laufen, auf deren Züge man bis zum Verfall wartet.
+  it('entfernt beim Zusammenführen laufende Partien zwischen Gast und Konto, in beiden Richtungen', async () => {
+    const db = env.deps.db;
+    await requestLogin(env.deps, { email: 'alt@example.com', ip: '6.1.1.1' });
+    const existing = (await redeemLink(env.deps, { token: lastLogin(env.mailer).token })).account;
+    const { account: guest } = await createGuest(env.deps, { ip: '6.1.1.2' });
+    const { account: other } = await createGuest(env.deps, { ip: '6.1.1.3' });
+    await db.query(
+      `INSERT INTO games (mode, status, player0_id, player1_id, state)
+       VALUES ('friend', 'active', $1, $2, '{}'::jsonb), ('friend', 'active', $2, $1, '{}'::jsonb),
+              ('friend', 'active', $1, $3, '{}'::jsonb)`,
+      [guest.id, existing.id, other.id],
+    );
+
+    await requestLogin(env.deps, { email: 'alt@example.com', ip: '6.1.1.2', guestAccountId: guest.id });
+    await redeemLink(env.deps, { token: lastLogin(env.mailer).token, currentAccountId: guest.id });
+
+    // Nur die Partie gegen den Dritten bleibt und gehört jetzt dem bestehenden Konto.
+    const { rows } = await db.query('SELECT player0_id, player1_id FROM games');
+    expect(rows).toEqual([{ player0_id: existing.id, player1_id: other.id }]);
   });
 
   it('sichert den Gast auch per Code, wenn er selbst einlöst', async () => {

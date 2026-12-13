@@ -64,12 +64,6 @@ function sessionStart({ cwd }) {
         'Eigene Ports und Datenbank: scripts/dev.sh start richtet sie beim ersten Start ein.',
     );
     if (PROTECTED.has(here.branch)) lines.push('Der Worktree steht auf main: vor der ersten Änderung `git switch -c feature/<name>`.');
-    if (here.branch.startsWith('claude/')) {
-      lines.push(
-        'Den Branch hat Claude Code angelegt. Vor dem ersten Push nach Art der Aufgabe umbenennen, wie scripts/feature.sh es vorgibt: ' +
-          '`git branch -m feature/<name>` (oder fix/, refactor/, docs/, chore/).',
-      );
-    }
     if (!existsSync(resolve(here.top, 'node_modules'))) lines.push('node_modules fehlt: zuerst `npm ci`.');
   }
   const others = (git(here.top, 'worktree', 'list', '--porcelain') ?? '')

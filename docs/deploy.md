@@ -9,7 +9,8 @@
 4. Beim ersten Start mit leerer Datenbank lädt die App alle Fragen aus `data/questions` (Deutsch und Englisch,
    sofort freigegeben). Das läuft im Hintergrund und dauert etwa eine Minute; der Fortschritt steht im Log
    (`docker compose logs -f app`). Wird die App dabei gestoppt, setzt sie beim nächsten Start fort. Bestehende
-   Datenbanken bleiben unverändert. Mit `QUESTIONS_DIR=off` in `.env` entfällt die Erstbefüllung; einzelne Dateien
+   Datenbanken bleiben unverändert (neue Fragen kommen dort über Migrationen, z. B. `0019_quiz_questions.sql`, oder
+   per `import-questions`). Mit `QUESTIONS_DIR=off` in `.env` entfällt die Erstbefüllung; einzelne Dateien
    lassen sich dann von Hand laden:
    ```bash
    docker compose run --rm --no-deps app sh -c 'cd apps/api && node --import tsx src/cli/import-questions.ts ../../data/questions/de-seed.json --approve'
@@ -18,6 +19,36 @@
    ```bash
    docker compose run --rm --no-deps app sh -c 'cd apps/api && node --import tsx src/cli/make-admin.ts name@example.org'
    ```
+
+Wie viele Spieler eine Instanz trägt und was mehr ermöglicht: [performance.md](performance.md).
+
+## Suchmaschinen und Linkvorschau
+
+Titel und Beschreibung stehen in `apps/web/src/app.html`. Die Infoseiten `/spielregeln` und `/en/rules` sind fertiges
+HTML in `apps/web/info/` mit den Screenshots aus `docs/screenshots/`, englische in `en/` (`apps/api/src/info.ts`); ändern sich Regeln oder
+Funktionen, gehören beide READMEs und beide Seiten zusammen angepasst. Was die öffentliche Adresse braucht (Canonical, Vorschaubild,
+`/robots.txt`, `/sitemap.xml`), erzeugt die API beim Ausliefern aus `PUBLIC_BASE_URL` (`apps/api/src/web.ts`).
+Aufgenommen werden nur Startseite, Infoseiten, Impressum und Datenschutzerklärung, alle anderen Seiten tragen `X-Robots-Tag: noindex`.
+Der Reverse-Proxy muss diese Pfade deshalb an die App durchreichen.
+
+## Impressum und Datenschutzerklärung
+
+Die Seiten `/impressum` und `/datenschutz` (im Footer verlinkt) zeigen Name, Anschrift und E-Mail-Adresse des Betreibers.
+Die Angaben stehen nicht im Repository, sondern in der `.env` des Servers (`OPERATOR_NAME`, `OPERATOR_STREET`,
+`OPERATOR_CITY`, optional `OPERATOR_COUNTRY`, `OPERATOR_EMAIL`); die API liefert sie über `GET /api/operator` aus. Fehlt eine
+Pflichtangabe, zeigen die Seiten nur den Hinweis, dass der Betreiber sie noch nicht hinterlegt hat. Wer eine eigene Instanz
+öffentlich betreibt, setzt sie und prüft die Datenschutzerklärung (`apps/web/src/routes/datenschutz/+page.svelte`) gegen den
+eigenen Betrieb: Hosting- und E-Mail-Anbieter, Protokolle des Reverse-Proxys, aktivierte Benachrichtigungswege (Web-Push, FCM)
+und die zuständige Aufsichtsbehörde (`apps/web/src/lib/legal.ts`). Ändert sich etwas an den gespeicherten Daten (neue Tabelle
+mit Personenbezug, neuer Dienst von Dritten), gehört die Erklärung im selben Pull Request angepasst.
+
+## Open-Source-Lizenzen
+
+`/licenses.txt` listet die Open-Source-Komponenten mit Lizenztexten: die Pakete im Bundle der Oberfläche und alle
+Produktions-Abhängigkeiten aus `package-lock.json`. Der Web-Build erzeugt die Datei selbst (`scripts/licenses.ts`, Plugin in
+`apps/web/vite.config.ts`), sie wird also nirgends von Hand gepflegt und ist im Impressum verlinkt. Im Entwicklungsmodus (`vite dev`) fehlen
+die Pakete des Bundles, weil es keins gibt. Die Android-Bibliotheken stehen in `android-licenses.txt` der App
+([android.md](android.md)).
 
 ## Standardserver
 
@@ -32,13 +63,15 @@ Einstellung dorthin (`DEFAULT_APP_SERVER` in `apps/web/src/lib/api.ts`, siehe [a
   www.openquiz.de { reverse_proxy 127.0.0.1:3000 }
   openquiz.de { redir https://www.openquiz.de{uri} permanent }
   ```
-- Ändert sich die Domain, müssen `PUBLIC_BASE_URL`, `DEFAULT_APP_SERVER` und diese Dokumentation zusammen angepasst
-  werden; bereits installierte Apps behalten die alte Adresse, bis sie aktualisiert sind.
+- `ANDROID_CERT_SHA256` enthält die Fingerabdrücke der App-Signatur. Erst damit öffnen der Anmeldelink aus der E-Mail und
+  Einladungslinks die App ([android.md](android.md), „App Links“).
+- Ändert sich die Domain, müssen `PUBLIC_BASE_URL`, `DEFAULT_APP_SERVER`, der Platzhalter `appLinkHost` im Manifest
+  (`apps/android/android/app/build.gradle`) und diese Dokumentation zusammen angepasst werden; bereits installierte Apps behalten die alte Adresse, bis sie aktualisiert sind.
 
 ## Updates (Image aus der CI)
 
 Nach jedem Push auf `main` mit grünen Tests baut die CI das Image und legt es in der GitHub Container Registry ab:
-`ghcr.io/<owner>/<repo>:latest` und zusätzlich `:sha-<commit>` für jede Version. Live geht es erst, wenn du auf dem
+`ghcr.io/<owner>/<repo>:latest`, zusätzlich `:<version>` (z. B. `:0.3.1`, siehe [release.md](release.md)) und `:sha-<commit>` für jeden Stand. Live geht es erst, wenn du auf dem
 Server das Deploy-Skript startest.
 
 Einmalig einrichten:
@@ -65,7 +98,7 @@ dabei automatisch) und prüft `/api/health`. Schlägt die Prüfung fehl, zeigt e
 Zurückrollen. Eine bestimmte Version spielst du so ein:
 
 ```bash
-scripts/deploy.sh sha-1a2b3c4
+scripts/deploy.sh 0.3.1
 ```
 
 Ein späteres `scripts/deploy.sh` ohne Angabe geht wieder auf `latest`. Ändern sich `docker-compose.yml` oder die

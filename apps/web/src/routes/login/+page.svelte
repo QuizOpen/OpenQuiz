@@ -43,7 +43,7 @@
 <div class="card stack">
   <h1>{t('login.title')}</h1>
   {#if step === 'email'}
-    <p class="muted">{t('login.intro')}</p>
+    <p class="muted">{t('login.intro')} {t('login.privacyHint')} <a href="/datenschutz">{t('footer.privacy')}</a></p>
     <form class="stack" onsubmit={request}>
       <div>
         <label for="email">{t('login.email')}</label>
@@ -63,5 +63,5 @@
     </form>
   {/if}
   {#if error}<p class="error">{error}</p>{/if}
-  <a href="/">{t('common.back')}</a>
+  <a class="button secondary" href="/">{t('common.back')}</a>
 </div>

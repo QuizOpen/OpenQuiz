@@ -69,6 +69,10 @@ export interface ReportedQuestionItem {
   reportCount: number;
   /** Summe der Meldegewichte; Gäste mit wenigen Partien zählen 0. */
   weight: number;
+  /** Offene Korrekturen anderer Autoren; sie stehen oben bei den Beiträgen zur Freigabe. */
+  pendingCorrections: number;
+  /** Der Betrachter hat selbst schon eine Korrektur offen (ein anderer Reviewer muss sie freigeben). */
+  ownCorrectionPending: boolean;
   stats: QuestionStats | null;
 }
 
@@ -87,6 +91,10 @@ export interface MyContribution {
   createdAt: Date;
 }
 
+/** Reihenfolge der Fragen in der Administration. */
+export const ADMIN_QUESTION_SORTS = ['newest', 'oldest', 'plays_desc', 'plays_asc', 'reports'] as const;
+export type AdminQuestionSort = (typeof ADMIN_QUESTION_SORTS)[number];
+
 export interface AdminQuestion {
   id: string;
   categoryId: string;
@@ -95,6 +103,8 @@ export interface AdminQuestion {
   origin: string;
   content: QuestionContent;
   reportCount: number;
+  /** In wie vielen Runden die Frage (in irgendeiner Fassung) beantwortet wurde. */
+  plays: number;
   stats: QuestionStats | null;
   createdAt: Date;
 }

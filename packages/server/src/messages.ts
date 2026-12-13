@@ -40,6 +40,10 @@ const CATALOG = {
   'Die Partie hat noch nicht begonnen': 'The game has not started yet',
   'Die Partie läuft bereits': 'The game is already running',
   'Diese Partie ist nicht möglich': 'This game is not possible',
+  'Die Partie wurde abgebrochen': 'The game has been cancelled',
+  'Das ist keine offene Revanche': 'This is not an open rematch',
+  'Nur der Eingeladene kann die Revanche ablehnen': 'Only the invited player can decline the rematch',
+  'Du hast die Revanche schon angenommen': 'You have already accepted the rematch',
   'Diese Einladung gibt es nicht mehr': 'This invitation no longer exists',
   'Diese Einladung ist abgelaufen': 'This invitation has expired',
   'Nur der Einladende kann die Einladung zurückziehen': 'Only the inviting player can withdraw the invitation',
@@ -110,6 +114,10 @@ const CATALOG = {
     '“In review” is only possible for submitted questions with an open contribution',
   'Gäste können keine Admins sein': 'Guests cannot be admins',
   'Es muss mindestens ein Admin bleiben': 'At least one admin must remain',
+  'Dein eigenes Konto kannst du hier nicht löschen. Nimm dafür „Konto löschen“ im Menü.':
+    'You cannot delete your own account here. Use “Delete account” in the menu.',
+  'Du bist der letzte Admin. Gib die Admin-Rechte an jemanden weiter, bevor du dein Konto löschst':
+    'You are the last admin. Pass on the admin rights before you delete your account',
 
   // Berechtigungen (Schwellen kommen aus den Einstellungen)
   'Fragen einreichen darfst du ab {games} Partien mit einem gesicherten Konto, das mindestens {days} Tage alt ist.':
@@ -133,7 +141,13 @@ const CATALOG = {
   'Erinnerung': 'Reminder',
   '{name} wartet auf deinen Zug.': '{name} is waiting for your move.',
   'Partie beendet': 'Game over',
-  'Sieh dir das Ergebnis gegen {name} an.': 'See your result against {name}.',
+  'Letzte Chance': 'Last chance',
+  'Dir bleiben weniger als {hours} Stunden für deinen Zug gegen {name}.':
+    'You have less than {hours} hours left for your move against {name}.',
+  'Lange nicht gesehen': 'Long time no see',
+  'Du bist in deiner Partie gegen {name} am Zug.': 'It is your turn in your game against {name}.',
+  'Gewonnen oder verloren? Sieh dir das Ergebnis gegen {name} an.': 'Won or lost? See your result against {name}.',
+  'Deine Partie gegen {name} ist verfallen.': 'Your game against {name} has expired.',
 } as const satisfies Record<string, string>;
 
 export type Language = 'de' | 'en';

@@ -32,6 +32,8 @@ export interface GameState {
   rounds: RoundState[];
   lastActivityAt: number;
   reminderSent: boolean;
+  /** Die letzte Warnung vor dem Verfall ist raus; fehlt in älteren gespeicherten Partien. */
+  lastCallSent?: boolean;
   winner: Winner;
   forfeitedBy: Slot | null;
   /**
@@ -249,6 +251,7 @@ export function chooseCategory(
   replacePlayedOffers(next.rounds);
   next.lastActivityAt = now;
   next.reminderSent = false;
+  next.lastCallSent = false;
   next.questionStartedAt = null;
   return next;
 }
@@ -316,6 +319,7 @@ export function answerQuestion(
   });
   next.lastActivityAt = now;
   next.reminderSent = false;
+  next.lastCallSent = false;
   next.questionStartedAt = null;
 
   if (next.rounds.every(roundComplete)) finish(next);
@@ -343,16 +347,26 @@ export function forfeit(state: GameState, slot: Slot, now: number): GameState {
 export type InactivityStatus =
   | { kind: 'ok' }
   | { kind: 'reminder'; slot: Slot }
-  | { kind: 'expired'; slot: Slot };
+  /** Kurz vor dem Verfall. */
+  | { kind: 'last_call'; slot: Slot }
+  /** Verfallen: wer am Zug ist, verliert. */
+  | { kind: 'expired'; slot: Slot }
+  /** Verfallen, bevor beide die erste Runde gespielt hatten: Die Partie wird nicht gewertet. */
+  | { kind: 'lapsed'; slot: Slot };
 
 const HOUR_MS = 3_600_000;
 
-/** Prüft, ob der Spieler am Zug erinnert werden soll oder die Partie verfallen ist. */
+/** Prüft, ob der Spieler am Zug erinnert oder gewarnt werden soll oder die Partie verfallen ist (ADR 0003). */
 export function checkInactivity(state: GameState, now: number): InactivityStatus {
   const actor = currentActor(state);
   if (!actor) return { kind: 'ok' };
   const idleMs = now - state.lastActivityAt;
-  if (idleMs >= GAME_CONFIG.forfeitAfterHours * HOUR_MS) return { kind: 'expired', slot: actor.slot };
+  if (idleMs >= GAME_CONFIG.forfeitAfterHours * HOUR_MS) {
+    return { kind: roundComplete(state.rounds[0]!) ? 'expired' : 'lapsed', slot: actor.slot };
+  }
+  if (!state.lastCallSent && idleMs >= (GAME_CONFIG.forfeitAfterHours - GAME_CONFIG.lastCallBeforeForfeitHours) * HOUR_MS) {
+    return { kind: 'last_call', slot: actor.slot };
+  }
   if (!state.reminderSent && idleMs >= GAME_CONFIG.reminderAfterHours * HOUR_MS) {
     return { kind: 'reminder', slot: actor.slot };
   }
@@ -363,7 +377,15 @@ export function markReminderSent(state: GameState): GameState {
   return { ...state, reminderSent: true };
 }
 
-/** Wendet den Verfall an: wer am Zug ist und zu lange wartet, verliert. */
+/** Nach der letzten Warnung käme auch eine noch offene frühere Erinnerung zu spät. */
+export function markLastCallSent(state: GameState): GameState {
+  return { ...state, reminderSent: true, lastCallSent: true };
+}
+
+/**
+ * Wendet den Verfall an: wer am Zug ist und zu lange wartet, verliert. Eine Partie ohne gemeinsame erste Runde
+ * (`lapsed`) bleibt, wie sie ist; der Server bricht sie ab.
+ */
 export function applyExpiry(state: GameState, now: number): GameState {
   const status = checkInactivity(state, now);
   return status.kind === 'expired' ? forfeit(state, status.slot, now) : state;

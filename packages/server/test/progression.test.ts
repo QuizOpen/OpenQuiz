@@ -3,7 +3,7 @@ import { createFriendGame, forfeitGame, joinFriendGame, processInactivity, type 
 import { decideContribution, proposeCorrection, submitQuestion, type QuestionDeps } from '../src/questions';
 import { createLeaderboards, getLeaderboard } from '../src/progression';
 import { getAccount } from '../src/auth';
-import { createTestEnv, makeAccount, makeUser, playFriendGame, seedQuestions, type TestEnv } from './helpers';
+import { createTestEnv, makeAccount, makeUser, playFriendGame, playOut, seedQuestions, type TestEnv } from './helpers';
 
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
@@ -82,7 +82,9 @@ describe('XP und Serie nach Partien', () => {
     const b = await makeAccount(deps.db);
     // b lädt ein, a nimmt an und ist zuerst dran.
     const { inviteCode } = await createFriendGame(deps, b);
-    await joinFriendGame(deps, inviteCode, a);
+    const { gameId } = await joinFriendGame(deps, inviteCode, a);
+    // Runde 1 beide, Runde 2 beginnt b: Danach ist wieder a am Zug.
+    await playOut(deps, gameId, [a, b], [true, true], 11);
     env.clock.advance(73 * HOUR);
     await processInactivity(deps);
     // a war am Zug und ist verfallen: b gewinnt.
@@ -182,13 +184,13 @@ describe('Ranglisten', () => {
     }
   });
 
-  it('zeigt erst ab 10 Partien und nur Spieler mit XP in der Woche', async () => {
-    await player('Neuling', { games: 9, xp: 500 });
+  it('zeigt erst ab 3 Partien und nur Spieler mit XP in der Woche', async () => {
+    await player('Neuling', { games: 2, xp: 500 });
     await player('Faul', { games: 50, xp: 0 });
-    await player('Aktiv', { games: 10, xp: 5 });
+    await player('Aktiv', { games: 3, xp: 5 });
     const board = await getLeaderboard(deps.db, 'weekly', { now: env.clock.now });
     expect(board.entries.map((e) => e.nickname)).toEqual(['Aktiv']);
-    expect(board.minGames).toBe(10);
+    expect(board.minGames).toBe(3);
   });
 
   it('setzt die Wochenliste montags um 0 Uhr (Berlin) zurück', async () => {
@@ -237,7 +239,7 @@ describe('Ranglisten', () => {
     await player('Stark', { elo: 1300 });
     await player('Mittel', { elo: 1100 });
     await player('Schwach', { elo: 900 });
-    await player('Neuling', { elo: 2000, games: 3 });
+    await player('Neuling', { elo: 2000, games: 2 });
     const board = await getLeaderboard(deps.db, 'elo');
     expect(board.entries.map((e) => [e.nickname, e.value])).toEqual([['Stark', 1300], ['Mittel', 1100], ['Schwach', 900]]);
   });

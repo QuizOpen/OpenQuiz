@@ -1,0 +1,177 @@
+# Von Obmanns Kinder ersetzte Fragen (Anwendung: swap.py).
+# Nummer der neuen Frage | ersetzte Frage; „-“ statt Nummer: Dublette, ersatzlos gestrichen.
+e2|Wie viele Felder hat ein Standard-Schachbrett?
+e5|Wie heißt die Landeshauptstadt des deutschen Bundeslandes Bayern?
+e9|Wie viele Zähne hat ein erwachsener Mensch normalerweise?
+e13|Welches Schiff rammte 1912 einen Eisberg und sank?
+e14|Welcher Frankenkönig wurde am 25. Dezember 800 in Rom zum Kaiser gekrönt?
+e17|Wer veröffentlichte 1517 die 95 Thesen gegen den Ablasshandel?
+e23|Wie viele Nachbarstaaten hat Deutschland?
+e25|Welches Land hat ein Ahornblatt auf der Flagge?
+e30|Wie viele Herzen hat ein Krake?
+e37|Wie lange ist ein Elefant ungefähr trächtig?
+e39|Welcher heimische Nadelbaum wirft im Herbst seine Nadeln ab?
+e46|Was ist das häufigste Gas in der Erdatmosphäre?
+e47|Welcher ist der größte Planet des Sonnensystems?
+e48|Wie viele Chromosomen hat der Mensch?
+e50|Wie viele Spieler hat eine Fußballmannschaft auf dem Feld?
+e69|Wie heißt die ARD-Krimireihe, die seit 1970 ausgestrahlt wird?
+e82|Was ist die Hauptzutat in Tofu?
+e84|Aus welchem Land stammt der Käse Gouda?
+e95|Wer hat die Decke der Sixtinischen Kapelle gemalt?
+e111|Welche Krankheit wird durch Vitamin-C-Mangel ausgelöst?
+e124|Wer begründete das heliozentrische Weltbild der Neuzeit?
+e126|Wie heißt die Hauptstadt des Staates Kenia?
+e129|Welcher Fluss gilt meist als längster der Welt?
+e133|Wie heißt die Hauptstadt des US-Bundesstaats New York?
+e134|Was ist die größte Wüste der Welt?
+e135|Wie heißt die Hauptstadt des Staates Kanada?
+e136|In welcher Stadt sitzt die Statue der Kleinen Meerjungfrau am Hafen?
+e137|Welches Land hat als einziges keine rechteckige Nationalflagge?
+e139|Wie heißt die Hauptstadt des Staates Bulgarien?
+e141|Welches ist das schnellste Tier der Welt (im Sturzflug)?
+e149|Wie heißt die Einheit des elektrischen Widerstands?
+e150|Mit welcher Gleichung lässt sich der Satz des Pythagoras beschreiben?
+e151|Welcher Planet ist der heißeste in unserem Sonnensystem?
+e159|In welcher Stadt fanden die Olympischen Sommerspiele 1992 statt?
+e170|Welcher ist der älteste abendfüllende Disney-Zeichentrickfilm?
+e197|Wer komponierte die Oper „Der Ring des Nibelungen“?
+e203|Wer malte das Bild „Sternennacht“?
+e205|Wer schrieb den Roman „Don Quijote“?
+e206|Wer malte das Bild „Das Mädchen mit dem Perlenohrring“?
+e207|Wer schrieb das Buch „Der kleine Prinz“?
+e210|Wer erhielt im Jahr 1929 den Nobelpreis für Literatur?
+e211|Wer malte das Bild „Der Kuss“?
+e214|Welches ist das größte lebende Landtier?
+e215|Wie viele Kammern hat das menschliche Herz (Vorhöfe mitgezählt)?
+e228|Welcher griechische Held starb vor Troja durch einen Pfeil in seine Ferse?
+e235|Wie viele Bücher umfasst das Neue Testament?
+e247|Welcher griechische Geschichtsschreiber gilt als „Vater der Geschichtsschreibung“?
+e248|Welcher Missionar, der „Apostel der Deutschen“, wurde 754 bei Dokkum in Friesland erschlagen?
+e251|Wie heißt die Hauptstadt des Staates Türkei?
+e252|Wie heißt die Hauptstadt des Staates Island?
+e253|Welcher Fluss bildet einen großen Teil der Grenze zwischen Deutschland und Polen?
+e254|Was ist das kleinste Land der Welt nach Fläche?
+e255|Welches Gebirge gilt üblicherweise als Grenze zwischen Europa und Asien?
+e257|Welche ist die größte Insel Deutschlands?
+e258|Welche Meerenge trennt Afrika von Europa?
+e265|Zu welchem Staat gehören die Färöer?
+e271|In welchem Land befindet sich die Welterbestätte „Petra“?
+e273|Welcher Fluss führt das meiste Wasser?
+e287|Welcher Vogel legt die größten Eier?
+e302|Zu welcher Tierunterordnung gehört die Blindschleiche?
+e304|Welche Farbe hat die Haut eines Eisbären?
+e314|Welcher Planet wird „der Rote Planet“ genannt?
+e318|Wie lautet die Kreiszahl π, auf zwei Nachkommastellen gerundet?
+e326|Wie lange braucht das Sonnenlicht ungefähr bis zur Erde?
+e327|Was ist die chemische Formel für Kochsalz?
+e328|Was ist die kleinste Primzahl?
+e330|Um welchen Planeten kreist der Mond Titan?
+e331|Wie hieß der erste künstliche Erdsatellit, den die Sowjetunion 1957 startete?
+e340|Welches Element ist nach Marie Curies Heimatland Polen benannt?
+e345|Wie hieß das Computernetz, das als Vorläufer des Internets gilt?
+e357|Wer gewann 1985 mit 17 Jahren als erster ungesetzter Spieler das Herreneinzel in Wimbledon?
+e377|Welche Nationalmannschaft gewann die Fußball-Weltmeisterschaft der Männer 1930?
+e380|Gegen wen gewann Muhammad Ali 1974 beim „Rumble in the Jungle“?
+e390|In welcher Stadt fanden die Olympischen Winterspiele 1936 statt?
+e404|In welchem Film mit Bruce Willis fällt der Satz „Ich sehe tote Menschen“?
+e406|Wie heißt der erste vollständig computeranimierte Kinofilm?
+e471|Was ist die Hauptzutat in Hummus?
+e475|Woraus wird Rum hergestellt?
+e476|Wo wurden Kartoffeln ursprünglich angebaut?
+e489|Welches Gewürz gibt Curry seine gelbe Farbe?
+e518|Wer war der erste Präsident der Vereinigten Staaten?
+e521|Welche Stadt wurde 1453 von den Osmanen erobert?
+e524|Wie hieß das Schiff, mit dem die Pilgerväter 1620 nach Amerika segelten?
+e528|Wie heißt die Hauptstadt des Staates Marokko?
+e529|Wie heißt die Hauptstadt des Staates Kirgisistan?
+e533|Wer flog am 16. Juni 1963 als erste Frau ins Weltall?
+e536|Wer malte „Guernica“?
+e542|Wer malte das Bild „Die Nachtwache“?
+e548|Womit wurde der aus Franken stammende Levi Strauss zur Zeit des Goldrauschs in den USA reich?
+e555|Wer wurde an den Iden des Märzes des Jahres 44 v. Chr. ermordet?
+e556|Welche antike Zivilisation hat Machu Picchu erbaut?
+e558|Auf welche Insel wurde Napoleon nach der Niederlage bei Waterloo verbannt?
+e562|Wer führte die Sowjetunion während der Kubakrise 1962?
+e563|Wer meldete 1886 den ersten Motorwagen mit Verbrennungsmotor zum Patent an?
+e564|Nach wem ist der heute gültige Gregorianische Kalender benannt?
+e566|Wie heißt die Hauptstadt des Staates Litauen?
+e567|Wie heißt die Hauptstadt des Staates Albanien?
+e573|Wer schrieb und zeichnete „Max und Moritz“?
+e575|Wer malte das Bild „Wanderer über dem Nebelmeer“?
+e575|Welcher deutsche Maler der Romantik schuf „Der Wanderer über dem Nebelmeer“?
+e578|Welcher Roman beginnt mit dem Satz „Nennt mich Ismael“?
+e580|Wer malte das Bild „Die Geburt der Venus“?
+e585|Welcher Artikel des Grundgesetzes beginnt mit „Die Würde des Menschen ist unantastbar“?
+e596|Welcher germanische Anführer besiegte im Jahr 9 n. Chr. die Legionen des Varus?
+e598|Welcher König führte die 300 Spartaner in der Schlacht bei den Thermopylen?
+e602|Wie heißt die Hauptstadt des Staates Slowenien?
+e603|Wie heißt die Hauptstadt des Staates Äthiopien?
+e609|Wer schrieb den Roman „Die Abenteuer des Tom Sawyer“?
+e615|Wer schrieb den Roman „Hundert Jahre Einsamkeit“?
+e617|Welcher Dichter schrieb „Die Lore-Ley“ („Ich weiß nicht, was soll es bedeuten …“)?
+e689|Wer war der Lehrer Alexanders des Großen?
+e694|Welcher König ist auch als „Sonnenkönig“ bekannt?
+e695|Wo wurde Napoleon am 18. Juni 1815 endgültig geschlagen?
+e701|Nach welchem Ort, an dem die Athener 490 v. Chr. die Perser besiegten, ist eine olympische Disziplin benannt?
+e702|In welchem Jahr eroberte Wilhelm der Eroberer England?
+e702|In welchem Jahr fand die Schlacht bei Hastings statt?
+e715|Welches Passagierschiff wurde 1915 vor der irischen Küste von einem deutschen U-Boot versenkt?
+e759|Zu welchem Staat gehören die Kanarischen Inseln?
+e764|Wie heißt eine ringförmige Koralleninsel, die eine Lagune umschließt?
+e764|Wie nennt man ein ringförmiges Korallenriff mit Lagune in der Mitte?
+e766|Wie heißt die Hauptstadt des Staates Vereinigte Arabische Emirate?
+e769|Wie heißt die Landeshauptstadt des deutschen Bundeslandes Mecklenburg-Vorpommern?
+e770|Welcher Fluss mündet in Koblenz in den Rhein?
+e771|Welcher Fluss bildet die Grenze zwischen Texas und Mexiko?
+e777|Welcher See ist der tiefste der Welt?
+e788|Welches ist seit der Teilung des Sudan 2011 das flächengrößte Land Afrikas?
+e800|Wie heißt die Landeshauptstadt des österreichischen Bundeslandes Niederösterreich?
+e813|Welcher Vulkan auf Teneriffa ist der höchste Berg Spaniens?
+e828|Welcher ist der längste Knochen des Menschen?
+e830|Welches ist die größte Pinguinart?
+e833|Was sind die Stoßzähne von Elefanten?
+e877|Von welchem Wildvogel stammen alle Haushühner ab?
+e885|Wie schnell ist Licht im Vakuum ungefähr?
+e885|Wie schnell ist das Licht im Vakuum?
+e887|Aus welchem Element entstehen unter extremer Hitze und hohem Druck Diamanten?
+e888|Welchen pH-Wert hat reines Wasser?
+e891|Wie groß ist die Winkelsumme eines ebenen Dreiecks?
+e902|Welcher Chemiker veröffentlichte 1869 ein Periodensystem der Elemente, das noch unbekannte Elemente vorhersagte?
+e905|Wer entdeckte 1610 die vier größten Monde des Jupiter?
+e906|In welchem Abstand kehrt der Halleysche Komet ungefähr wieder?
+e909|Welchen ungefähren Wert hat die eulersche Zahl e?
+e915|Wer veröffentlichte 1991 die erste Version des Linux-Kernels?
+e938|Wer bewies 1994 den Großen Fermatschen Satz?
+e949|Welches Mineral hat auf der Mohs-Härteskala den niedrigsten Wert?
+e956|Wie viele Formel-1-Weltmeistertitel gewann Michael Schumacher?
+e958|Wie hieß Muhammad Ali, bevor er zum Islam konvertierte?
+e967|Wer gewann 1999 das Champions-League-Finale gegen den FC Bayern München?
+e972|Welcher Skirennläufer wurde „Herminator“ genannt?
+e977|Wie viele Grand-Slam-Titel im Einzel gewann Steffi Graf?
+e981|Wer turnte 1976 als Erste bei Olympia die Höchstnote 10,0?
+e1000|In welcher Stadt fanden die Olympischen Winterspiele 1928 statt?
+e1004|Wer gewann als einziger Tennisspieler zweimal den Grand Slam (alle vier Turniere in einem Jahr)?
+e1026|Wie heißt der Mitbewohner von Ernie in der Sesamstraße?
+e1072|Wie lautet der richtige Name von ALF aus der gleichnamigen Fernsehserie?
+e1074|Wie heißt die Insel, auf der der „Jurassic Park“ gebaut wurde?
+e1077|Wer komponierte die Titelmelodie der „Simpsons“?
+e1095|Von welchem Komponisten stammt das Oratorium „Messiah“ mit dem berühmten Halleluja?
+e1102|Wer komponierte die Oper „Aida“?
+e1130|Wer komponierte die Oper „Hänsel und Gretel“?
+e1154|Aus welchem Teil der Pflanze wird Zimt gewonnen?
+e1215|Welcher französische Maler ist für seine Bilder von Balletttänzerinnen bekannt?
+e1220|Wer schrieb den Roman „Frankenstein“?
+e1226|Wer malte das Bild „Ein Sonntagnachmittag auf der Insel La Grande Jatte“?
+e1228|Wer malte das Bild „Die Jäger im Schnee“?
+e1230|Wer malte das Bild „Las Meninas“?
+e1231|Wer malte das Bild „Venus von Urbino“?
+e1233|Wer malte das Bild „Nighthawks“?
+e1234|Welcher Maler schrieb unter das Bild einer Pfeife „Ceci n’est pas une pipe“?
+e1249|In welchem Roman von Fjodor Dostojewski ist Raskolnikow die Hauptfigur?
+e1252|Wer erhielt im Jahr 1953 den Nobelpreis für Literatur?
+e1258|Wer malte das Bild „Die Arnolfini-Hochzeit“?
+e1277|Wer erhielt im Jahr 1902 den Nobelpreis für Literatur?
+e1280|Welches Organ im menschlichen Körper produziert Insulin?
+-|Wann landete der erste Mensch auf dem Mond?
+-|Wie viele Klaviertasten hat ein Standard-Klavier?

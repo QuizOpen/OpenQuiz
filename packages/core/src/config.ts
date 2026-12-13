@@ -11,7 +11,11 @@ export const GAME_CONFIG = {
   /** Netzwerk-Toleranz, die der Server auf das Zeitlimit aufschlägt. */
   graceMs: 1500,
   reminderAfterHours: 24,
+  /** So lange war ein Spieler nicht da und sein Zug offen, bevor er daran erinnert wird. */
+  idleReminderAfterHours: 12,
   forfeitAfterHours: 72,
+  /** So lange vor dem Verfall wird der Spieler am Zug ein letztes Mal gewarnt. */
+  lastCallBeforeForfeitHours: 4,
 } as const;
 
 export const ELO_CONFIG = {

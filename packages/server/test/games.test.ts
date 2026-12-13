@@ -10,6 +10,7 @@ import {
   removeFriend,
   chooseCategory,
   createFriendGame,
+  declineRematch,
   forfeitGame,
   startQuestion,
   getGame,
@@ -19,12 +20,14 @@ import {
   joinFriendGame,
   listGames,
   processInactivity,
+  remindIdlePlayers,
   startRematch,
   submitAnswer,
   type GameDeps,
   type NotificationKind,
 } from '../src/games';
-import { createTestEnv, makeAccount, playFriendGame, seedQuestions, shownIndex, type TestEnv } from './helpers';
+import { getPlayerStats } from '../src/progression';
+import { createTestEnv, makeAccount, playFriendGame, playOut, seedQuestions, shownIndex, type TestEnv, makeUser } from './helpers';
 
 const MINUTE = 60_000;
 const HOUR = 3_600_000;
@@ -148,6 +151,32 @@ describe('Persönlicher Einladungslink', () => {
     await expectGameError(joinFriendGame(deps, link.inviteCode, guest), 'limit_reached');
   });
 
+  it('lässt Admins beliebig viele Partien laufen, auch wenn andere beitreten', async () => {
+    const admin = await makeUser(deps.db, 'admin');
+    for (let i = 0; i < 31; i++) await createFriendGame(deps, admin);
+    const { inviteCode } = await getInviteLink(deps, admin);
+    await expect(joinFriendGame(deps, inviteCode, await makeAccount(deps.db))).resolves.toBeTruthy();
+
+    // Wer kein Admin ist, behält das Limit.
+    const player = await makeAccount(deps.db);
+    for (let i = 0; i < 30; i++) await createFriendGame(deps, player);
+    await expectGameError(createFriendGame(deps, player), 'limit_reached');
+  });
+
+  it('nennt alle offenen Partien und höchstens 100 beendete', async () => {
+    const admin = await makeUser(deps.db, 'admin');
+    for (const status of ['waiting', 'cancelled']) {
+      await deps.db.query(
+        `INSERT INTO games (mode, status, player0_id, language, last_activity_at, created_at)
+         SELECT 'friend', $2, $1, 'de', $3, $3 FROM generate_series(1, 101)`,
+        [admin, status, env.clock.now],
+      );
+    }
+    const games = await listGames(deps, admin);
+    expect(games.filter((g) => g.status === 'waiting')).toHaveLength(101);
+    expect(games.filter((g) => g.status === 'cancelled')).toHaveLength(100);
+  });
+
   it('spielt in der Sprache, die der Besitzer zuletzt hatte', async () => {
     const a = await makeAccount(deps.db);
     const b = await makeAccount(deps.db);
@@ -218,6 +247,99 @@ describe('Revanche', () => {
     const old = await playFriendGame(deps, a, b, [true, false]);
     await deps.db.query('UPDATE accounts SET deleted_at = $2 WHERE id = $1', [b, env.clock.now]);
     await expectGameError(startRematch(deps, old, a), 'not_found');
+  });
+});
+
+describe('Revanche in der Partienliste', () => {
+  const rematched = async (accountId: string, gameId: string) => (await listGames(deps, accountId)).find((g) => g.id === gameId)?.rematched;
+
+  it('markiert nur die Ausgangspartie, bei beiden Spielern', async () => {
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db);
+    const older = await playFriendGame(deps, a, b, [true, false]);
+    const old = await playFriendGame(deps, a, b, [true, false]);
+    expect(await rematched(a, old)).toBe(false);
+    const { gameId } = await startRematch(deps, old, a);
+    expect(await rematched(a, old)).toBe(true);
+    expect(await rematched(b, old)).toBe(true);
+    expect(await rematched(a, older)).toBe(false);
+    expect(await rematched(a, gameId)).toBe(false);
+  });
+
+  it('nimmt die Markierung zurück, wenn die Revanche abgelehnt wird', async () => {
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db);
+    const old = await playFriendGame(deps, a, b, [true, false]);
+    const { gameId } = await startRematch(deps, old, a);
+    await declineRematch(deps, gameId, b);
+    expect(await rematched(a, old)).toBe(false);
+  });
+});
+
+describe('Revanche ablehnen', () => {
+  async function openRematch() {
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db);
+    const old = await playFriendGame(deps, a, b, [true, false]);
+    const { gameId } = await startRematch(deps, old, a); // a lädt ein, b ist eingeladen
+    return { a, b, gameId };
+  }
+
+  it('bricht die Partie ab; sie fällt aus der Liste der laufenden Partien und aus dem Limit', async () => {
+    const { a, b, gameId } = await openRematch();
+    expect(await getGame(deps, gameId, b)).toMatchObject({ rematch: true, canDeclineRematch: true });
+    expect(await getGame(deps, gameId, a)).toMatchObject({ rematch: true, canDeclineRematch: false });
+    expect(await declineRematch(deps, gameId, b)).toMatchObject({ status: 'cancelled', lapsed: false, canDeclineRematch: false });
+    const mine = (await listGames(deps, a)).find((g) => g.id === gameId);
+    expect(mine).toMatchObject({ status: 'cancelled', myTurn: false, scores: null, winner: null });
+    const { rows } = await deps.db.query<{ n: number }>(
+      `SELECT count(*)::int AS n FROM games WHERE status IN ('waiting', 'active') AND (player0_id = $1 OR player1_id = $1)`,
+      [a],
+    );
+    expect(rows[0]!.n).toBe(0);
+    // Nichts wurde abgerechnet.
+    const { rows: acc } = await deps.db.query<{ games_played: number }>('SELECT games_played FROM accounts WHERE id = $1', [a]);
+    expect(acc[0]!.games_played).toBe(1);
+  });
+
+  it('lässt dem Einladenden das Spielen bis zur Ablehnung', async () => {
+    const { a, b, gameId } = await openRematch();
+    await playOut(deps, gameId, [a, b], [true, true], 4);
+    expect((await getGame(deps, gameId, a)).view?.rounds[0]?.myAnswers).toHaveLength(3);
+    await declineRematch(deps, gameId, b);
+    await expectGameError(chooseCategory(deps, gameId, b, 'x'), 'invalid_state');
+    await expectGameError(forfeitGame(deps, gameId, a), 'invalid_state');
+  });
+
+  it('geht danach nicht mehr, wenn der Eingeladene schon gespielt hat', async () => {
+    const { a, b, gameId } = await openRematch();
+    await playOut(deps, gameId, [a, b], [true, true], 5); // a fertig, b beantwortet eine Frage
+    expect((await getGame(deps, gameId, b)).canDeclineRematch).toBe(false);
+    await expectGameError(declineRematch(deps, gameId, b), 'invalid_state');
+  });
+
+  it('gilt nur für den Eingeladenen einer Revanche', async () => {
+    const { a, gameId } = await openRematch();
+    await expectGameError(declineRematch(deps, gameId, a), 'forbidden');
+    const stranger = await makeAccount(deps.db);
+    await expectGameError(declineRematch(deps, gameId, stranger), 'forbidden');
+    const { gameId: plain, b } = await startedGame();
+    await expectGameError(declineRematch(deps, plain, b), 'invalid_state');
+    await expectGameError(declineRematch(deps, 'ffffffff-ffff-4fff-8fff-ffffffffffff', b), 'not_found');
+  });
+
+  it('lässt sich nicht wiederholen, erlaubt aber eine neue Revanche', async () => {
+    const { a, b, gameId } = await openRematch();
+    await declineRematch(deps, gameId, b);
+    await expectGameError(declineRematch(deps, gameId, b), 'invalid_state');
+    const again = await startRematch(deps, gameId, a);
+    expect(again.gameId).not.toBe(gameId);
+  });
+
+  it('gilt nicht für Partien, die nicht als Revanche angelegt wurden', async () => {
+    const { gameId, a, b } = await startedGame();
+    expect(await getGame(deps, gameId, a)).toMatchObject({ rematch: false, canDeclineRematch: false });
+    expect(await getGame(deps, gameId, b)).toMatchObject({ rematch: false, canDeclineRematch: false });
   });
 });
 
@@ -645,9 +767,82 @@ describe('Übersicht', () => {
   });
 });
 
+describe('Erinnerung an abwesende Spieler', () => {
+  const seen = (id: string) => deps.db.query('UPDATE accounts SET last_active_at = $2 WHERE id = $1', [id, env.clock.now]);
+
+  it('kommt nach 12 Stunden, einmal pro Abwesenheit', async () => {
+    const { gameId, a } = await startedGame();
+    events.length = 0;
+
+    // `last_active_at` ist nur auf eine Stunde genau; früher als 12 Stunden darf nichts kommen.
+    env.clock.advance(12 * HOUR);
+    expect(await remindIdlePlayers(deps)).toBe(0);
+
+    env.clock.advance(1 * HOUR + 1000);
+    expect(await remindIdlePlayers(deps)).toBe(1);
+    expect(events).toEqual([{ accountId: a, gameId, kind: 'idle' }]);
+    expect(await remindIdlePlayers(deps)).toBe(0);
+
+    // Wer wieder da war und erneut verschwindet, wird erneut erinnert.
+    env.clock.advance(HOUR);
+    await seen(a);
+    env.clock.advance(14 * HOUR);
+    expect(await remindIdlePlayers(deps)).toBe(1);
+  });
+
+  it('erinnert nur, wer am Zug ist, und erst, wenn der Zug 12 Stunden offen ist', async () => {
+    const { gameId, a, b } = await startedGame();
+    await seen(a);
+    events.length = 0;
+
+    // b ist lange weg, aber a ist am Zug.
+    env.clock.advance(20 * HOUR);
+    await seen(a);
+    expect(await remindIdlePlayers(deps)).toBe(0);
+
+    // a spielt seine Runde; b bekommt „Du bist dran“ und nicht gleich noch die Erinnerung hinterher.
+    await playOut(deps, gameId, [a, b], [true, true], 4);
+    events.length = 0;
+    expect(await remindIdlePlayers(deps)).toBe(0);
+
+    env.clock.advance(12 * HOUR);
+    await seen(a);
+    expect(await remindIdlePlayers(deps)).toBe(1);
+    expect(events).toEqual([{ accountId: b, gameId, kind: 'idle' }]);
+  });
+
+  it('erinnert nicht an beendete Partien oder offene Einladungen', async () => {
+    const { gameId, a } = await startedGame();
+    await forfeitGame(deps, gameId, a);
+    const waiting = await makeAccount(deps.db);
+    await createFriendGame(deps, waiting);
+    events.length = 0;
+
+    env.clock.advance(14 * HOUR);
+    expect(await remindIdlePlayers(deps)).toBe(0);
+    expect(events).toEqual([]);
+  });
+
+  it('schickt eine Nachricht, zu der Partie, die am längsten auf den Spieler wartet', async () => {
+    const first = await startedGame();
+    env.clock.advance(HOUR);
+    // Zweite Partie, in der derselbe Spieler beginnt.
+    const other = await makeAccount(deps.db);
+    const { inviteCode } = await createFriendGame(deps, other);
+    await joinFriendGame(deps, inviteCode, first.a);
+    events.length = 0;
+
+    env.clock.advance(14 * HOUR);
+    expect(await remindIdlePlayers(deps)).toBe(1);
+    expect(events).toEqual([{ accountId: first.a, gameId: first.gameId, kind: 'idle' }]);
+  });
+});
+
 describe('Inaktivität', () => {
   it('erinnert nach 24 Stunden einmalig und lässt nach 72 Stunden verfallen', async () => {
     const { gameId, a, b } = await startedGame();
+    // Runde 1 beide, Runde 2 beginnt b: Danach ist wieder a am Zug.
+    await playOut(deps, gameId, [a, b], [true, true], 11);
     events.length = 0;
 
     env.clock.advance(23 * HOUR);
@@ -665,6 +860,55 @@ describe('Inaktivität', () => {
     expect(detail.status).toBe('forfeited');
     expect(detail.view?.winner).toBe(1); // Bob gewinnt, Alice war am Zug und hat nicht gespielt
     expect(events.at(-1)).toEqual({ accountId: b, gameId, kind: 'game_finished' });
+  });
+
+  it('warnt 4 Stunden vor dem Verfall noch einmal, auch bei jedem neuen Zug wieder', async () => {
+    const { gameId, a, b } = await startedGame();
+    events.length = 0;
+    env.clock.advance(25 * HOUR);
+    await processInactivity(deps);
+
+    env.clock.advance(42 * HOUR);
+    expect(await processInactivity(deps)).toMatchObject({ reminded: 0, expired: 0 });
+    env.clock.advance(HOUR);
+    expect(await processInactivity(deps)).toMatchObject({ reminded: 1, expired: 0 });
+    expect(events.map((e) => e.kind)).toEqual(['reminder', 'last_call']);
+    expect(events.at(-1)).toEqual({ accountId: a, gameId, kind: 'last_call' });
+    expect(await processInactivity(deps)).toMatchObject({ reminded: 0 });
+
+    // Nach den Zügen von a gilt die Warnung für b neu.
+    await playOut(deps, gameId, [a, b], [true, true], 4);
+    events.length = 0;
+    env.clock.advance(69 * HOUR);
+    expect(await processInactivity(deps)).toMatchObject({ reminded: 1, expired: 0 });
+    expect(events).toEqual([{ accountId: b, gameId, kind: 'last_call' }]);
+  });
+
+  it('bricht eine Partie ohne gemeinsame erste Runde ab, statt sie zu werten', async () => {
+    const { gameId, a, b } = await startedGame();
+    // a spielt die erste Runde, b beantwortet zwei von drei Fragen und verschwindet.
+    await playOut(deps, gameId, [a, b], [true, false], 6);
+    events.length = 0;
+    env.clock.advance(73 * HOUR);
+    expect(await processInactivity(deps)).toMatchObject({ expired: 1 });
+
+    expect(await getGame(deps, gameId, a)).toMatchObject({ status: 'cancelled', lapsed: true, canDeclineRematch: false });
+    for (const id of [a, b]) {
+      expect((await listGames(deps, id))[0]).toMatchObject({ status: 'cancelled', lapsed: true, myTurn: false, scores: null, winner: null });
+      const { rows } = await deps.db.query<{ games_played: number; xp: number }>('SELECT games_played, xp FROM accounts WHERE id = $1', [id]);
+      expect(rows[0]).toEqual({ games_played: 0, xp: 0 });
+      expect(await getPlayerStats(deps.db, id)).toMatchObject({ played: 0, answers: 0 });
+    }
+    expect(events).toEqual([{ accountId: a, gameId, kind: 'game_finished' }]);
+    // Ein zweiter Lauf fasst die Partie nicht mehr an.
+    expect(await processInactivity(deps)).toMatchObject({ expired: 0 });
+  });
+
+  it('wertet Aufgeben auch vor der ersten Runde als Niederlage', async () => {
+    const { gameId, a, b } = await startedGame();
+    await forfeitGame(deps, gameId, a);
+    expect(await getGame(deps, gameId, b)).toMatchObject({ status: 'forfeited', lapsed: false });
+    expect(await getPlayerStats(deps.db, a)).toMatchObject({ played: 1, lost: 1 });
   });
 
   it('nimmt sich nur Partien vor, bei denen etwas fällig ist', async () => {

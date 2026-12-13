@@ -10,6 +10,7 @@ import {
   createGame,
   currentActor,
   forfeit,
+  markLastCallSent,
   markReminderSent,
   questionTimeLeft,
   scoreForSlot0,
@@ -279,11 +280,21 @@ describe('Inaktivität', () => {
     expect(checkInactivity(markReminderSent(g), 30 * HOUR)).toEqual({ kind: 'ok' });
   });
 
+  it('warnt 4 Stunden vor dem Verfall genau einmal', () => {
+    const g = markReminderSent(newGame());
+    expect(checkInactivity(g, 67 * HOUR)).toEqual({ kind: 'ok' });
+    expect(checkInactivity(g, 68 * HOUR)).toEqual({ kind: 'last_call', slot: 0 });
+    expect(checkInactivity(markLastCallSent(g), 70 * HOUR)).toEqual({ kind: 'ok' });
+    // Wurde die erste Erinnerung verpasst (Server aus), kommt nur noch die Warnung.
+    expect(checkInactivity(newGame(), 69 * HOUR)).toEqual({ kind: 'last_call', slot: 0 });
+    expect(checkInactivity(markLastCallSent(newGame()), 69 * HOUR)).toEqual({ kind: 'ok' });
+  });
+
   it('lässt die Partie nach 72 Stunden zugunsten des Wartenden verfallen', () => {
     let g = newGame();
     g = chooseCategory(g, 0, 'geo', questionsFor('geo'), 0);
-    // Slot 0 spielt seine drei Fragen, dann ist Slot 1 am Zug und lässt die Zeit verstreichen.
-    for (let i = 0; i < 3; i++) ({ state: g } = answer(g, 0, 1, 10 * HOUR, 1));
+    // Beide spielen die erste Runde, dann ist Slot 1 am Zug und lässt die Zeit verstreichen.
+    for (const slot of [0, 0, 0, 1, 1, 1] as const) ({ state: g } = answer(g, slot, 1, 10 * HOUR, 1));
     expect(checkInactivity(g, 10 * HOUR + 71 * HOUR).kind).not.toBe('expired');
     const expired = applyExpiry(g, 10 * HOUR + 72 * HOUR);
     expect(expired.status).toBe('forfeited');
@@ -291,11 +302,22 @@ describe('Inaktivität', () => {
     expect(expired.winner).toBe(0);
   });
 
+  it('verfällt ohne Sieger, solange nicht beide die erste Runde gespielt haben', () => {
+    let g = newGame();
+    expect(checkInactivity(g, 72 * HOUR)).toEqual({ kind: 'lapsed', slot: 0 });
+    g = chooseCategory(g, 0, 'geo', questionsFor('geo'), 0);
+    // Slot 1 fehlt noch eine Antwort.
+    for (const slot of [0, 0, 0, 1, 1] as const) ({ state: g } = answer(g, slot, 1, 10 * HOUR, 1));
+    expect(checkInactivity(g, 10 * HOUR + 72 * HOUR)).toEqual({ kind: 'lapsed', slot: 1 });
+    expect(applyExpiry(g, 10 * HOUR + 72 * HOUR)).toBe(g);
+  });
+
   it('setzt Uhr und Erinnerungsmarke bei jeder Aktion zurück', () => {
     let g = newGame();
-    g = markReminderSent(g);
+    g = markLastCallSent(g);
     g = chooseCategory(g, 0, 'geo', questionsFor('geo'), 5 * HOUR);
     expect(g.reminderSent).toBe(false);
+    expect(g.lastCallSent).toBe(false);
     expect(g.lastActivityAt).toBe(5 * HOUR);
   });
 

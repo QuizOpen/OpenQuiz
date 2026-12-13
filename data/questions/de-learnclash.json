@@ -5,26 +5,6 @@
  "questions": [
   {
    "category": "wissenschaft",
-   "text": "Welcher Planet ist der heißeste in unserem Sonnensystem?",
-   "correct": "Venus",
-   "wrong": [
-    "Merkur",
-    "Mars",
-    "Jupiter"
-   ]
-  },
-  {
-   "category": "wissenschaft",
-   "text": "Was ist das häufigste Gas in der Erdatmosphäre?",
-   "correct": "Stickstoff",
-   "wrong": [
-    "Sauerstoff",
-    "Kohlendioxid",
-    "Argon"
-   ]
-  },
-  {
-   "category": "wissenschaft",
    "text": "Was ist der kleinste Knochen im menschlichen Körper?",
    "correct": "Steigbügel",
    "wrong": [
@@ -45,62 +25,12 @@
   },
   {
    "category": "wissenschaft",
-   "text": "Wie viele Chromosomen hat der Mensch?",
-   "correct": "46",
-   "wrong": [
-    "23",
-    "44",
-    "48"
-   ]
-  },
-  {
-   "category": "wissenschaft",
-   "text": "Welches Organ im menschlichen Körper produziert Insulin?",
-   "correct": "Bauchspeicheldrüse",
-   "wrong": [
-    "Leber",
-    "Niere",
-    "Milz"
-   ]
-  },
-  {
-   "category": "wissenschaft",
-   "text": "Was ist die chemische Formel für Kochsalz?",
-   "correct": "NaCl",
-   "wrong": [
-    "KCl",
-    "NaOH",
-    "CaCO₃"
-   ]
-  },
-  {
-   "category": "wissenschaft",
-   "text": "Wie schnell ist das Licht im Vakuum?",
-   "correct": "Etwa 300.000 km/s",
-   "wrong": [
-    "Etwa 30.000 km/s",
-    "Etwa 3.000.000 km/s",
-    "Etwa 343 m/s"
-   ]
-  },
-  {
-   "category": "wissenschaft",
    "text": "Was ist das chemische Symbol für Kalium?",
    "correct": "K",
    "wrong": [
     "P",
     "Ka",
     "Po"
-   ]
-  },
-  {
-   "category": "geografie",
-   "text": "Was ist die größte Wüste der Welt?",
-   "correct": "Antarktis",
-   "wrong": [
-    "Sahara",
-    "Gobi",
-    "Arabische Wüste"
    ]
   },
   {
@@ -125,42 +55,12 @@
   },
   {
    "category": "geografie",
-   "text": "Welcher See ist der tiefste der Welt?",
-   "correct": "Baikalsee",
-   "wrong": [
-    "Tanganjikasee",
-    "Kaspisches Meer",
-    "Lago Maggiore"
-   ]
-  },
-  {
-   "category": "geografie",
    "text": "Was ist die längste Gebirgskette an Land?",
    "correct": "Anden",
    "wrong": [
     "Rocky Mountains",
     "Himalaya",
     "Ural"
-   ]
-  },
-  {
-   "category": "geografie",
-   "text": "Was ist das kleinste Land der Welt nach Fläche?",
-   "correct": "Vatikanstadt",
-   "wrong": [
-    "Monaco",
-    "San Marino",
-    "Liechtenstein"
-   ]
-  },
-  {
-   "category": "geografie",
-   "text": "Welche Meerenge trennt Afrika von Europa?",
-   "correct": "Straße von Gibraltar",
-   "wrong": [
-    "Bosporus",
-    "Straße von Messina",
-    "Ärmelkanal"
    ]
   },
   {
@@ -175,32 +75,12 @@
   },
   {
    "category": "geschichte",
-   "text": "Welche antike Zivilisation hat Machu Picchu erbaut?",
-   "correct": "Inka",
-   "wrong": [
-    "Maya",
-    "Azteken",
-    "Olmeken"
-   ]
-  },
-  {
-   "category": "geschichte",
    "text": "Welcher Krieg dauerte von 1337 bis 1453?",
    "correct": "Hundertjähriger Krieg",
    "wrong": [
     "Dreißigjähriger Krieg",
     "Rosenkriege",
     "Achtzigjähriger Krieg"
-   ]
-  },
-  {
-   "category": "kunst",
-   "text": "Wer hat die Decke der Sixtinischen Kapelle gemalt?",
-   "correct": "Michelangelo",
-   "wrong": [
-    "Raffael",
-    "Leonardo da Vinci",
-    "Botticelli"
    ]
   },
   {
@@ -235,16 +115,6 @@
   },
   {
    "category": "geschichte",
-   "text": "Wie hieß das Schiff, mit dem die Pilgerväter 1620 nach Amerika segelten?",
-   "correct": "Mayflower",
-   "wrong": [
-    "Santa María",
-    "Endeavour",
-    "Bounty"
-   ]
-  },
-  {
-   "category": "geschichte",
    "text": "Wer hat die „I Have a Dream“-Rede geschrieben?",
    "correct": "Martin Luther King Jr.",
    "wrong": [
@@ -274,16 +144,6 @@
    ]
   },
   {
-   "category": "sport",
-   "text": "Wie viele Felder hat ein Standard-Schachbrett?",
-   "correct": "64",
-   "wrong": [
-    "49",
-    "81",
-    "100"
-   ]
-  },
-  {
    "category": "kunst",
    "text": "Welche Sprache hat weltweit die meisten Muttersprachler?",
    "correct": "Mandarin-Chinesisch",
@@ -291,16 +151,6 @@
     "Englisch",
     "Spanisch",
     "Hindi"
-   ]
-  },
-  {
-   "category": "wissenschaft",
-   "text": "Was ist die kleinste Primzahl?",
-   "correct": "2",
-   "wrong": [
-    "1",
-    "3",
-    "0"
    ]
   },
   {
@@ -395,16 +245,6 @@
   },
   {
    "category": "essen",
-   "text": "Was ist die Hauptzutat in Hummus?",
-   "correct": "Kichererbsen",
-   "wrong": [
-    "Linsen",
-    "Weiße Bohnen",
-    "Erbsen"
-   ]
-  },
-  {
-   "category": "essen",
    "text": "Welches Land produziert den meisten Kaffee der Welt?",
    "correct": "Brasilien",
    "wrong": [
@@ -441,26 +281,6 @@
     "Haselnüsse",
     "Walnüsse",
     "Cashewkerne"
-   ]
-  },
-  {
-   "category": "essen",
-   "text": "Was ist die Hauptzutat in Tofu?",
-   "correct": "Sojabohnen",
-   "wrong": [
-    "Reis",
-    "Kichererbsen",
-    "Weizen"
-   ]
-  },
-  {
-   "category": "essen",
-   "text": "Welches Gewürz gibt Curry seine gelbe Farbe?",
-   "correct": "Kurkuma",
-   "wrong": [
-    "Safran",
-    "Paprika",
-    "Kreuzkümmel"
    ]
   },
   {

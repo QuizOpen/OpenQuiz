@@ -13,6 +13,7 @@ import {
   currentActor,
   dayKey,
   forfeit as coreForfeit,
+  markLastCallSent,
   markReminderSent,
   openQuestion,
   other,
@@ -28,6 +29,7 @@ import {
   type Slot,
   type Tally,
 } from '@openquiz/core';
+import { LAST_SEEN_RESOLUTION_MS } from '../auth/sessions';
 import type { Queryable } from '../db/types';
 import { awardXp } from '../progression/xp';
 import { recordProgress } from '../stats/record';
@@ -58,12 +60,16 @@ const rngOf = (deps: GameDeps) => deps.rng ?? Math.random;
 export interface GameRow {
   id: string;
   mode: 'friend' | 'random';
-  status: 'waiting' | 'active' | 'finished' | 'forfeited';
+  status: 'waiting' | 'active' | 'finished' | 'forfeited' | 'cancelled';
   player0_id: string | null;
   player1_id: string | null;
   invite_code: string | null;
   state: GameState | null;
   language: string;
+  /** Als Revanche angelegt: Spieler 0 hat sie gefordert, Spieler 1 kann sie ablehnen. */
+  rematch: boolean;
+  /** Abgebrochen durch Verfall vor der ersten gemeinsamen Runde. */
+  lapsed: boolean;
   elo_before: number[] | null;
   elo_after: number[] | null;
   last_activity_at: Date;
@@ -72,7 +78,7 @@ export interface GameRow {
 
 const GAME_COLUMN_NAMES = [
   'id', 'mode', 'status', 'player0_id', 'player1_id', 'invite_code', 'state',
-  'language', 'elo_before', 'elo_after', 'last_activity_at', 'created_at',
+  'language', 'rematch', 'lapsed', 'elo_before', 'elo_after', 'last_activity_at', 'created_at',
 ] as const;
 const GAME_COLUMNS = GAME_COLUMN_NAMES.join(', ');
 
@@ -95,6 +101,7 @@ function requireState(game: GameRow): GameState {
   if (!game.state || game.status === 'waiting') {
     throw new GameError('invalid_state', 'Die Partie hat noch nicht begonnen');
   }
+  if (game.status === 'cancelled') throw new GameError('invalid_state', 'Die Partie wurde abgebrochen');
   return game.state;
 }
 
@@ -119,11 +126,11 @@ export async function notify(deps: GameDeps, accountId: string | null | undefine
 // Einladungen und Beitritt
 // ---------------------------------------------------------------------------
 
-/** Wie viele laufende oder wartende Partien ein Konto hat und wie viele es haben darf. */
+/** Wie viele laufende oder wartende Partien ein Konto hat und wie viele es haben darf (Admins beliebig viele). */
 async function gameLoad(deps: GameDeps, tx: Queryable, accountId: string): Promise<{ isGuest: boolean; count: number; limit: number }> {
-  const { rows } = await tx.query<{ is_guest: boolean }>('SELECT is_guest FROM accounts WHERE id = $1', [accountId]);
+  const { rows } = await tx.query<{ is_guest: boolean; is_admin: boolean }>('SELECT is_guest, is_admin FROM accounts WHERE id = $1', [accountId]);
   if (!rows[0]) throw new GameError('forbidden', 'Konto nicht gefunden');
-  const isGuest = rows[0].is_guest;
+  const { is_guest: isGuest, is_admin: isAdmin } = rows[0];
   const count = await tx.query<{ n: number }>(
     `SELECT count(*)::int AS n FROM games
       WHERE status IN ('waiting', 'active') AND (player0_id = $1 OR player1_id = $1)`,
@@ -132,7 +139,7 @@ async function gameLoad(deps: GameDeps, tx: Queryable, accountId: string): Promi
   return {
     isGuest,
     count: count.rows[0]?.n ?? 0,
-    limit: isGuest ? cfg(deps).maxActiveGamesGuest : cfg(deps).maxActiveGamesRegistered,
+    limit: isAdmin ? Infinity : isGuest ? cfg(deps).maxActiveGamesGuest : cfg(deps).maxActiveGamesRegistered,
   };
 }
 
@@ -260,6 +267,8 @@ export async function startFriendGameNow(
   second: Player,
   actor: string,
   language: string,
+  /** Ausgangspartie, wenn die neue eine Revanche ist. */
+  rematchOf: string | null = null,
 ): Promise<{ gameId: string; started: boolean }> {
   const now = nowOf(deps);
   if (starter.id === second.id) throw new GameError('self_join', 'Du kannst nicht gegen dich selbst spielen');
@@ -284,9 +293,9 @@ export async function startFriendGameNow(
       });
     }
     const { rows } = await tx.query<{ id: string }>(
-      `INSERT INTO games (mode, status, player0_id, language, last_activity_at, created_at)
-       VALUES ('friend', 'waiting', $1, $2, $3, $3) RETURNING id`,
-      [starter.id, language, now],
+      `INSERT INTO games (mode, status, player0_id, language, rematch, rematch_of, last_activity_at, created_at)
+       VALUES ('friend', 'waiting', $1, $2, $4, $5, $3, $3) RETURNING id`,
+      [starter.id, language, now, rematchOf !== null, rematchOf],
     );
     const game = await loadGame(tx, rows[0]!.id, true);
     await startGame(deps, tx, game, starter.id, second.id, now);
@@ -306,8 +315,46 @@ export async function startRematch(deps: GameDeps, gameId: string, accountId: st
   const me = await loadOpponent(deps.db, accountId);
   const opponent = await loadOpponent(deps.db, slot === 0 ? game.player1_id : game.player0_id);
   if (!me || !opponent) throw new GameError('not_found', 'Dein Gegner hat kein Konto mehr');
-  const { gameId: next } = await startFriendGameNow(deps, me, opponent, accountId, game.language);
+  const { gameId: next } = await startFriendGameNow(deps, me, opponent, accountId, game.language, game.id);
   return { gameId: next };
+}
+
+/** Wie viele Fragen der Spieler in der Partie schon beantwortet hat. */
+const answeredBy = (state: GameState, slot: Slot): number => state.rounds.reduce((n, r) => n + r.answers[slot].length, 0);
+
+/** Ob der Spieler diese Revanche noch ablehnen darf: eingeladen, Partie läuft, selbst noch keine Frage beantwortet. */
+function canDecline(game: GameRow, slot: Slot): boolean {
+  return game.rematch && game.status === 'active' && slot === 1 && !!game.state && answeredBy(game.state, slot) === 0;
+}
+
+/**
+ * Bricht eine laufende Partie ab: kein Sieger, keine Abrechnung. `lapsed` heißt durch Verfall,
+ * sonst durch eine abgelehnte Revanche. Die Zeile muss gesperrt sein.
+ */
+async function cancelGame(tx: Queryable, gameId: string, now: Date, lapsed: boolean): Promise<void> {
+  await tx.query(`UPDATE games SET status = 'cancelled', lapsed = $3, last_activity_at = $2, finished_at = $2 WHERE id = $1`, [
+    gameId,
+    now,
+    lapsed,
+  ]);
+}
+
+/**
+ * Der Eingeladene lehnt eine Revanche ab. Die Partie ist damit abgebrochen: Sie geht in keine Statistik ein
+ * und zählt nicht zum Partie-Limit. Was der Einladende schon beantwortet hat, bleibt in der Fragenstatistik.
+ * Angenommen ist die Revanche, sobald der Eingeladene eine Frage beantwortet hat; dann geht nur noch Aufgeben.
+ */
+export async function declineRematch(deps: GameDeps, gameId: string, accountId: string): Promise<GameDetail> {
+  const now = nowOf(deps);
+  await deps.db.transaction(async (tx) => {
+    const game = await loadGame(tx, gameId, true);
+    const slot = slotFor(game, accountId);
+    if (!game.rematch || game.status !== 'active') throw new GameError('invalid_state', 'Das ist keine offene Revanche');
+    if (slot !== 1) throw new GameError('forbidden', 'Nur der Eingeladene kann die Revanche ablehnen');
+    if (!canDecline(game, slot)) throw new GameError('invalid_state', 'Du hast die Revanche schon angenommen');
+    await cancelGame(tx, gameId, now, false);
+  });
+  return getGame(deps, gameId, accountId);
 }
 
 export interface InviteInfo {
@@ -459,6 +506,9 @@ export async function getGame(deps: GameDeps, gameId: string, accountId: string)
     status: game.status,
     mode: game.mode,
     inviteCode: game.status === 'waiting' ? game.invite_code : null,
+    rematch: game.rematch,
+    lapsed: game.lapsed,
+    canDeclineRematch: canDecline(game, slot),
     opponent: await loadOpponent(deps.db, opponentId),
     opponentIsFriend: await isFriend(deps.db, accountId, opponentId),
     view: state ? toPlayerView(state, slot) : null,
@@ -469,21 +519,43 @@ export async function getGame(deps: GameDeps, gameId: string, accountId: string)
 }
 
 /**
+ * Der Spieler hat das Ergebnis gesehen; die Partie gilt für ihn nicht mehr als neu. Läuft sie noch oder ist sie
+ * abgebrochen, ändert sich nichts.
+ */
+export async function markResultSeen(deps: GameDeps, gameId: string, accountId: string): Promise<void> {
+  const slot = slotFor(await loadGame(deps.db, gameId), accountId);
+  const column = slot === 0 ? 'result_seen0' : 'result_seen1';
+  await deps.db.query(`UPDATE games SET ${column} = true WHERE id = $1 AND status IN ('finished', 'forfeited')`, [gameId]);
+}
+
+/** So viele beendete Partien nennt die Liste höchstens; laufende und wartende nennt sie alle. */
+const ENDED_LIST_LIMIT = 100;
+
+/**
  * Die eigenen Partien für die Startseite, die sie regelmäßig abfragt. Gegner kommen per JOIN in
- * derselben Abfrage, nicht einzeln pro Partie: Die Liste hat bis zu 100 Einträge.
+ * derselben Abfrage, nicht einzeln pro Partie. Offene Partien werden nie abgeschnitten, sonst
+ * verschwände bei Admins (ohne Partie-Limit) ein offener Zug aus der Liste.
  */
 export async function listGames(deps: GameDeps, accountId: string): Promise<GameSummary[]> {
+  const newSince = new Date(nowOf(deps).getTime() - cfg(deps).newResultDays * DAY);
   const { rows } = await deps.db.query<
-    GameRow & { opp_id: string | null; opp_nickname: string; opp_avatar: string | null; opp_is_guest: boolean }
+    GameRow & { opp_id: string | null; opp_nickname: string; opp_avatar: string | null; opp_is_guest: boolean; new_result: boolean; rematched: boolean }
   >(
-    `SELECT ${GAME_COLUMN_NAMES.map((c) => `g.${c}`).join(', ')},
-            o.id AS opp_id, o.nickname AS opp_nickname, o.avatar AS opp_avatar, o.is_guest AS opp_is_guest
-       FROM games g
-       LEFT JOIN accounts o ON o.deleted_at IS NULL
-                           AND o.id = CASE WHEN g.player0_id = $1 THEN g.player1_id ELSE g.player0_id END
-      WHERE g.player0_id = $1 OR g.player1_id = $1
-      ORDER BY (g.status IN ('waiting','active')) DESC, g.last_activity_at DESC, g.id LIMIT 100`,
-    [accountId],
+    `SELECT * FROM (
+       SELECT ${GAME_COLUMN_NAMES.map((c) => `g.${c}`).join(', ')},
+              o.id AS opp_id, o.nickname AS opp_nickname, o.avatar AS opp_avatar, o.is_guest AS opp_is_guest,
+              g.status IN ('waiting','active') AS open,
+              g.status IN ('finished','forfeited') AND coalesce(g.finished_at > $2, false)
+                AND NOT CASE WHEN g.player0_id = $1 THEN g.result_seen0 ELSE g.result_seen1 END AS new_result,
+              EXISTS (SELECT 1 FROM games r WHERE r.rematch_of = g.id AND r.status <> 'cancelled') AS rematched,
+              row_number() OVER (PARTITION BY g.status IN ('waiting','active') ORDER BY g.last_activity_at DESC, g.id) AS pos
+         FROM games g
+         LEFT JOIN accounts o ON o.deleted_at IS NULL
+                             AND o.id = CASE WHEN g.player0_id = $1 THEN g.player1_id ELSE g.player0_id END
+        WHERE g.player0_id = $1 OR g.player1_id = $1) x
+      WHERE open OR pos <= ${ENDED_LIST_LIMIT}
+      ORDER BY open DESC, last_activity_at DESC, id`,
+    [accountId, newSince],
   );
   return rows.map((game) => {
     const slot = slotFor(game, accountId);
@@ -493,14 +565,18 @@ export async function listGames(deps: GameDeps, accountId: string): Promise<Game
       id: game.id,
       status: game.status,
       mode: game.mode,
+      lapsed: game.lapsed,
+      rematched: game.rematched,
       inviteCode: game.status === 'waiting' ? game.invite_code : null,
       opponent: game.opp_id
         ? { id: game.opp_id, nickname: game.opp_nickname, avatar: game.opp_avatar, isGuest: game.opp_is_guest }
         : null,
-      myTurn: actor?.slot === slot,
-      scores: state ? toPlayerView(state, slot).scores : null,
+      myTurn: game.status === 'active' && actor?.slot === slot,
+      // Eine abgebrochene Partie hat weder Stand noch Sieger.
+      scores: state && game.status !== 'cancelled' ? toPlayerView(state, slot).scores : null,
       mySlot: slot,
-      winner: state?.winner ?? null,
+      winner: game.status === 'cancelled' ? null : (state?.winner ?? null),
+      newResult: game.new_result,
       lastActivityAt: new Date(game.last_activity_at),
     };
   });
@@ -795,16 +871,18 @@ export async function processInactivity(
   let expired = 0;
 
   // Nur Partien, bei denen `checkInactivity` etwas tun kann: lange genug ohne Zug und noch nicht erinnert,
-  // oder schon verfallen. `last_activity_at` folgt dem Zustand (`saveState`), der Index deckt die Bedingung.
+  // kurz vor dem Verfall und noch nicht gewarnt, oder schon verfallen. `last_activity_at` folgt dem Zustand (`saveState`), der Index deckt die Bedingung.
   // Alle aktiven Partien einzeln zu sperren und zu laden, kostete mit vielen Spielern jeden Lauf viel Zeit.
   const { rows } = await deps.db.query<{ id: string }>(
     `SELECT id FROM games
       WHERE status = 'active' AND last_activity_at <= $1
-        AND (last_activity_at <= $2 OR NOT coalesce((state->>'reminderSent')::boolean, false))
+        AND (last_activity_at <= $2 OR NOT coalesce((state->>'reminderSent')::boolean, false)
+             OR (last_activity_at <= $3 AND NOT coalesce((state->>'lastCallSent')::boolean, false)))
       ORDER BY last_activity_at, id`,
     [
       new Date(now.getTime() - Math.min(GAME_CONFIG.reminderAfterHours, GAME_CONFIG.forfeitAfterHours) * HOUR),
       new Date(now.getTime() - GAME_CONFIG.forfeitAfterHours * HOUR),
+      new Date(now.getTime() - (GAME_CONFIG.forfeitAfterHours - GAME_CONFIG.lastCallBeforeForfeitHours) * HOUR),
     ],
   );
   for (const { id } of rows) {
@@ -817,9 +895,19 @@ export async function processInactivity(
         reminded++;
         return [{ accountId: playerId(game, status.slot), kind: 'reminder' }];
       }
+      if (status.kind === 'last_call') {
+        await saveState(tx, game.id, markLastCallSent(game.state));
+        reminded++;
+        return [{ accountId: playerId(game, status.slot), kind: 'last_call' }];
+      }
       if (status.kind === 'expired') {
         expired++;
         return commit(deps, tx, game, status.slot, game.state, applyExpiry(game.state, now.getTime()), now);
+      }
+      if (status.kind === 'lapsed') {
+        expired++;
+        await cancelGame(tx, game.id, now, true);
+        return [{ accountId: playerId(game, other(status.slot)), kind: 'game_finished' }];
       }
       return [];
     });
@@ -829,6 +917,46 @@ export async function processInactivity(
   const cutoff = new Date(now.getTime() - cfg(deps).inviteTtlDays * DAY);
   const removed = await deps.db.query(`DELETE FROM games WHERE status = 'waiting' AND created_at < $1`, [cutoff]);
   return { reminded, expired, invitesRemoved: removed.rowCount };
+}
+
+/**
+ * Erinnert Spieler, die seit `idleReminderAfterHours` nicht da waren und am Zug sind, einmal pro Abwesenheit.
+ * Auch der Zug muss so lange offen sein: Sonst folgte auf „Du bist dran“ Minuten später schon die Erinnerung.
+ * Die Nachricht führt zu der Partie, die am längsten auf den Spieler wartet.
+ */
+export async function remindIdlePlayers(deps: GameDeps): Promise<number> {
+  const now = nowOf(deps);
+  const waitingSince = new Date(now.getTime() - GAME_CONFIG.idleReminderAfterHours * HOUR);
+  // `last_active_at` hinkt bis zu seiner Auflösung hinterher; ohne den Aufschlag käme die Erinnerung zu früh.
+  const idleSince = new Date(waitingSince.getTime() - LAST_SEEN_RESOLUTION_MS);
+  const { rows } = await deps.db.query<{ account_id: string; game_id: string; player0_id: string | null; state: GameState }>(
+    `SELECT a.id AS account_id, g.id AS game_id, g.player0_id, g.state
+       FROM games g JOIN accounts a ON a.id = g.player0_id OR a.id = g.player1_id
+      WHERE g.status = 'active' AND g.last_activity_at <= $1
+        AND a.deleted_at IS NULL AND a.last_active_at <= $2
+        AND (a.idle_notified_at IS NULL OR a.idle_notified_at < a.last_active_at)
+      ORDER BY g.last_activity_at, g.id`,
+    [waitingSince, idleSince],
+  );
+  // Wer am Zug ist, steht nur in core. Je Spieler zählt die erste (am längsten wartende) Partie.
+  const due = new Map<string, string>();
+  for (const r of rows) {
+    const myTurn = currentActor(r.state)?.slot === (r.player0_id === r.account_id ? 0 : 1);
+    if (myTurn && !due.has(r.account_id)) due.set(r.account_id, r.game_id);
+  }
+  let reminded = 0;
+  for (const [accountId, gameId] of due) {
+    // Erst vermerken, dann senden, damit zwei API-Prozesse niemanden doppelt erinnern.
+    const claimed = await deps.db.query(
+      `UPDATE accounts SET idle_notified_at = $2
+        WHERE id = $1 AND (idle_notified_at IS NULL OR idle_notified_at < last_active_at)`,
+      [accountId, now],
+    );
+    if (!claimed.rowCount) continue;
+    await notify(deps, accountId, gameId, 'idle');
+    reminded++;
+  }
+  return reminded;
 }
 
 export interface ReviewedQuestion {

@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { GameDeps } from '../src/games';
+import { createFriendGame, joinFriendGame, type GameDeps } from '../src/games';
 import { adminQuestionStats, adminStatsOverview, loadQuestionStats, type StatsDeps } from '../src/stats';
-import { MIGRATIONS_DIR, T0, createTestEnv, makeAccount, makeUser, playFriendGame, seedQuestions, type TestEnv } from './helpers';
+import { CATEGORY_IDS, MIGRATIONS_DIR, T0, createTestEnv, makeAccount, makeUser, playFriendGame, playOut, seedQuestions, type TestEnv } from './helpers';
 
 const DAY = 86_400_000;
 
@@ -205,5 +205,39 @@ describe('Übersicht', () => {
       expect(c.chosen).toBe(picks.rows.filter((p) => p.chosen === c.id).length);
     }
     expect(o.categories.reduce((s, c) => s + c.chosen, 0)).toBe(6);
+  });
+
+  it('filtert nach der Sprache der Partie, nicht nach der Kategorie (die alle Sprachen teilen)', async () => {
+    const admin = await makeUser(db(), 'admin');
+    await seedQuestions(db(), 8, CATEGORY_IDS, 'en');
+    const [a, b, c, d] = await Promise.all([1, 2, 3, 4].map(() => makeAccount(db())));
+    const german = await playFriendGame(games, a!, b!, [true, true]);
+    const { inviteCode } = await createFriendGame(games, d!, 'en');
+    const { gameId: english } = await joinFriendGame(games, inviteCode, c!);
+    await playOut(games, english, [c!, d!], [false, false]);
+
+    for (const [language, gameId, players, correct] of [
+      ['de', german, [a, b], 1],
+      ['en', english, [c, d], 0],
+    ] as const) {
+      const o = await adminStatsOverview(stats, admin, { language });
+      expect(o.answers).toEqual([{ mode: 'friend', answers: 36, rate: correct, timeouts: 0 }]);
+      expect(o.topPlayers.map((p) => p.id).sort()).toEqual([...players].sort());
+      expect(o.categories).toHaveLength(CATEGORY_IDS.length);
+      expect(o.categories.reduce((s, x) => s + x.answers, 0)).toBe(36);
+
+      // Angeboten und gewählt zählen nur die Partien der Sprache.
+      const picks = await db().query<{ offered: string[]; chosen: string }>('SELECT offered, chosen FROM category_picks WHERE game_id = $1', [gameId]);
+      for (const x of o.categories) {
+        expect(x.offered).toBe(picks.rows.filter((p) => p.offered.includes(x.id)).length);
+        expect(x.chosen).toBe(picks.rows.filter((p) => p.chosen === x.id).length);
+      }
+    }
+
+    // Ohne Filter zählen beide Sprachen zusammen.
+    const all = await adminStatsOverview(stats, admin);
+    expect(all.categories.reduce((s, x) => s + x.answers, 0)).toBe(72);
+    expect(all.categories.reduce((s, x) => s + x.offered, 0)).toBe(36);
+    expect(all.categories.reduce((s, x) => s + x.chosen, 0)).toBe(12);
   });
 });

@@ -1,25 +1,77 @@
 <script lang="ts">
-  import { api } from '#lib/api.ts';
+  import { api, APP_MODE, DEFAULT_APP_SERVER, serverUrl, setServerUrl } from '#lib/api.ts';
+  import { notifications } from '#lib/notifications.svelte.ts';
   import { session } from '#lib/session.svelte.ts';
   import { t } from '#lib/i18n.svelte.ts';
+  import { getLive, setLive, type LiveState } from '#lib/native.ts';
   import Avatar from '#lib/Avatar.svelte';
 
   let open = $state(false);
   let editing = $state(false);
+  let editingServer = $state(false);
+  let serverInput = $state('');
   let nickname = $state('');
   let error = $state('');
   let busy = $state(false);
   let root: HTMLDivElement | undefined = $state();
+  /** Dauerhafte Verbindung der App ohne Google-Dienste; `null`, wo es sie nicht gibt. */
+  let live = $state<LiveState | null>(null);
+  let liveBusy = $state(false);
+  /** Bestätigungsdialog zum Einschalten der Sofort-Benachrichtigung. */
+  let confirmingLive = $state(false);
 
   function toggle() {
     open = !open;
+    if (open) {
+      void notifications.init(); // Erst hier: dann steht das Konto fest.
+      void getLive().then((state) => (live = state));
+    }
     editing = false;
+    editingServer = false;
     error = '';
   }
 
   function close() {
     open = false;
     editing = false;
+    editingServer = false;
+  }
+
+  function startEditServer() {
+    serverInput = serverUrl();
+    editingServer = true;
+    error = '';
+  }
+
+  /** Neuer Server: setServerUrl verwirft die Sitzung des alten, danach neu laden. */
+  function saveServer(e: SubmitEvent) {
+    e.preventDefault();
+    setServerUrl(serverInput);
+    location.reload();
+  }
+
+  /** Öffnet den Dialog als modales Fenster, sobald er im DOM steht. */
+  function modal(node: HTMLDialogElement) {
+    node.showModal();
+  }
+
+  /** Ausschalten geht direkt, Einschalten erst nach der Bestätigung im Dialog. */
+  function liveClicked() {
+    if (live?.enabled) void switchLive(false);
+    else confirmingLive = true;
+  }
+
+  async function switchLive(enabled: boolean) {
+    confirmingLive = false;
+    liveBusy = true;
+    error = '';
+    try {
+      live = await setLive(enabled);
+    } catch (err) {
+      error = err instanceof Error ? err.message : t('notify.liveFailed');
+    } finally {
+      liveBusy = false;
+    }
   }
 
   function startEdit() {
@@ -82,6 +134,15 @@
               <button type="button" class="secondary" onclick={() => (editing = false)}>{t('common.cancel')}</button>
             </div>
           </form>
+        {:else if editingServer}
+          <form class="edit" onsubmit={saveServer}>
+            <label for="menu-server">{t('home.serverAddress')}</label>
+            <input id="menu-server" bind:value={serverInput} placeholder={DEFAULT_APP_SERVER} inputmode="url" autocapitalize="none" autocomplete="off" />
+            <div class="row">
+              <button type="submit">{t('common.save')}</button>
+              <button type="button" class="secondary" onclick={() => (editingServer = false)}>{t('common.cancel')}</button>
+            </div>
+          </form>
         {:else}
           {#if session.can('review_submission')}
             <a role="menuitem" class="item" href="/review" onclick={close}>Review</a>
@@ -93,14 +154,42 @@
           <a role="menuitem" class="item" href="/stats" onclick={close}>{t('ps.title')}</a>
           <button role="menuitem" class="item" onclick={startEdit}>{t('menu.changeNickname')}</button>
           <a role="menuitem" class="item" href="/avatar" onclick={close}>{t('menu.changeAvatar')}</a>
+          {#if notifications.supported && notifications.permission !== 'denied'}
+            {#if notifications.enabled}
+              <button role="menuitem" class="item" disabled={notifications.busy} onclick={() => notifications.disable()}>{t('notify.disable')}</button>
+            {:else}
+              <button role="menuitem" class="item" disabled={notifications.busy} onclick={() => notifications.enable()}>{t('notify.enable')}</button>
+            {/if}
+          {/if}
+          {#if notifications.error}<p class="error note">{notifications.error}</p>{/if}
+          {#if live}
+            <button role="menuitem" class="item" disabled={liveBusy} onclick={liveClicked}>{live.enabled ? t('notify.liveOff') : t('notify.liveOn')}</button>
+            {#if error}<p class="error note">{error}</p>{/if}
+          {/if}
           {#if session.account.isGuest}
             <a role="menuitem" class="item" href="/login" onclick={close}>{t('menu.login')}</a>
           {:else}
             <span class="item muted email">{session.account.email}</span>
             <button role="menuitem" class="item" onclick={logout}>{t('menu.logout')}</button>
           {/if}
+          {#if APP_MODE}
+            <button role="menuitem" class="item" onclick={startEditServer}>{t('menu.changeServer')}</button>
+          {/if}
+          <hr />
+          <a role="menuitem" class="item danger" href="/delete-account" onclick={close}>{t('menu.deleteAccount')}</a>
         {/if}
       </div>
+    {/if}
+    {#if confirmingLive}
+      <dialog class="confirm" use:modal onclose={() => (confirmingLive = false)} aria-labelledby="live-title">
+        <h2 id="live-title">{t('notify.liveTitle')}</h2>
+        <p>{t('notify.liveHint')}</p>
+        <p class="muted">{t('notify.liveBattery')}</p>
+        <div class="row">
+          <button onclick={() => switchLive(true)}>{t('notify.liveConfirm')}</button>
+          <button class="secondary" onclick={() => (confirmingLive = false)}>{t('common.cancel')}</button>
+        </div>
+      </dialog>
     {/if}
   </div>
 {/if}
@@ -113,8 +202,15 @@
   .panel { position: absolute; right: 0; top: calc(100% + 0.35rem); z-index: 20; min-width: 14rem; display: grid; padding: 0.35rem; background: var(--card); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.12); }
   .item { display: block; text-align: left; background: transparent; color: var(--text); border: 0; border-radius: 8px; padding: 0.6rem 0.75rem; font-weight: 500; text-decoration: none; }
   button.item:hover, a.item:hover { background: var(--bg); }
+  .danger { color: var(--bad); }
   hr { border: 0; border-top: 1px solid var(--border); margin: 0.25rem 0.5rem; width: auto; }
+  .note { margin: 0; padding: 0 0.75rem 0.4rem; font-size: 0.85rem; }
   .email { font-size: 0.85rem; overflow: hidden; text-overflow: ellipsis; }
+  .confirm { max-width: min(22rem, calc(100vw - 2rem)); padding: 1rem; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.2); }
+  .confirm::backdrop { background: rgb(0 0 0 / 0.4); }
+  .confirm h2 { margin: 0 0 0.5rem; font-size: 1.1rem; }
+  .confirm p { margin: 0 0 0.75rem; }
+  .confirm .row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
   .edit { display: grid; gap: 0.5rem; padding: 0.5rem; }
   .edit .row { display: flex; gap: 0.5rem; }
   .edit button { padding: 0.5rem 0.75rem; }

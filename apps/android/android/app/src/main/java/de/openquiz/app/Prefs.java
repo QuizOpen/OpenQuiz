@@ -25,5 +25,11 @@ final class Prefs {
     }
 
     void setLastId(long id) { sp.edit().putLong("last_id", id).apply(); }
-    void clear() { sp.edit().clear().apply(); }
+
+    /** Der Spieler hat die dauerhafte Verbindung (Vordergrunddienst) eingeschaltet. Gehört zum Gerät, nicht zum Konto. */
+    boolean liveEnabled() { return sp.getBoolean("live", false); }
+    void setLive(boolean on) { sp.edit().putBoolean("live", on).apply(); }
+
+    /** Abmelden: Server, Sitzung und Zähler vergessen; die Geräteeinstellung `live` bleibt. */
+    void clear() { sp.edit().remove("server").remove("token").remove("last_id").apply(); }
 }

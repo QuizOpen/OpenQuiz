@@ -68,6 +68,25 @@ const MESSAGES: Partial<Record<Action, Message>> = {
   manage_users: 'Das dürfen nur Admins.',
 };
 
+/**
+ * `computeRole` als SQL-Ausdruck über die Spalten von `accounts`, damit sich vor `LIMIT` nach der Rolle filtern
+ * lässt. Ändern sich die Regeln dort, ändern sie sich hier mit (questions.test.ts vergleicht beide).
+ * `param` legt einen Wert als Platzhalter an.
+ */
+export function roleSql(thresholds: RoleThresholds, now: Date, param: (value: unknown) => string): string {
+  const { author, reviewer } = thresholds;
+  const oldEnough = new Date(now.getTime() - author.minAccountAgeDays * 86_400_000);
+  return `CASE
+    WHEN is_guest THEN 'player'
+    WHEN is_admin THEN 'admin'
+    WHEN games_played < ${param(author.minGames)} OR created_at > ${param(oldEnough)} THEN 'player'
+    WHEN accepted_contributions >= ${param(reviewer.minAcceptedContributions)}
+     AND COALESCE(accepted_contributions::float8 / NULLIF(accepted_contributions + rejected_contributions, 0), 0)
+         >= ${param(reviewer.minAcceptanceRate)}::float8 THEN 'reviewer'
+    ELSE 'author'
+  END`;
+}
+
 /** Prüft die Berechtigung und liefert die Rolle zurück. Die Meldung nennt die eingestellten Schwellen. */
 export async function requirePermission(deps: QuestionDeps, accountId: string, action: Action): Promise<Role> {
   const profile = await loadProfile(deps.db, accountId);

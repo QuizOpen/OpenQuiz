@@ -89,7 +89,8 @@ export interface StatsOverview {
   categories: {
     id: string;
     name: string;
-    language: string;
+    /** Immer leer, die Oberfläche nutzt es nicht. Bleibt für Apps bis 1.15, die `language.toUpperCase()` aufrufen. */
+    language: '';
     answers: number;
     rate: number | null;
     offered: number;

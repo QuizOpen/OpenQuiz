@@ -22,8 +22,8 @@ export async function insertAccountWithGeneratedNickname(
   for (let attempt = 0; attempt < 20; attempt++) {
     try {
       const { rows } = await db.query(
-        `INSERT INTO accounts (nickname, email, created_at, last_seen_at)
-         VALUES ($1, $2, $3, $3) RETURNING ${ACCOUNT_COLUMNS}`,
+        `INSERT INTO accounts (nickname, email, created_at, last_seen_at, last_active_at)
+         VALUES ($1, $2, $3, $3, $3) RETURNING ${ACCOUNT_COLUMNS}`,
         [generateGuestNickname(rng), email, now],
       );
       return mapAccount(rows[0]!);

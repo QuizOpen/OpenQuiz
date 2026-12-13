@@ -2,7 +2,8 @@
 import json, sys, re, os
 out, repo = sys.argv[1], sys.argv[2]
 norm = lambda s: re.sub(r'\s+', ' ', s).strip().lower()
-ORDER = ['extra', 'learnclash', 'wikidata', 'opentdb', 'quizfragen', 'opentriviaqa']  # Vorrang bei Dubletten
+ORDER = ['extra', 'learnclash', 'wikidata', 'opentdb', 'quizfragen', 'opentriviaqa',
+         'obmannskinder', 'quizzie', 'zepcon', 'sp4c38', 'gerritkainz']  # Vorrang bei Dubletten
 for lang in ('de', 'en'):
     base = [json.load(open(os.path.join(repo, f))) for f in os.listdir(repo) if f.startswith(lang + '-') and f.endswith('seed.json')]
     texts = {norm(q['text']) for b in base for q in b['questions']}

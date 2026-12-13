@@ -62,7 +62,7 @@
     <p class="muted">{t('join.notFoundText')}</p>
   {/if}
   {#if error && creator}<p class="error">{error}</p>{/if}
-  <a href="/">{t('common.home')}</a>
+  <a class="button secondary" href="/">{t('common.home')}</a>
 </div>
 
 <style>

@@ -6,6 +6,12 @@ Zwei Sprechblasen (Duell) mit Fragezeichen. Farben: Indigo `#4338ca`, Bernstein 
 - `logo.svg` – App-Icon mit abgerundetem Hintergrund (Kopien: `apps/web/static/icon.svg`, `apps/web/src/lib/assets/logo.svg`)
 - `maskable.svg` – vollflächig für maskierbare Icons und Android-Launcher
 - `foreground.svg` – Vordergrund für adaptive Android-Icons (Hintergrundfarbe in `ic_launcher_background.xml`)
-- `render-icons.mjs` – erzeugt alle PNGs (Aufruf siehe Dateikopf)
+- `render-icons.mjs` – erzeugt alle PNGs (Aufruf siehe Dateikopf), auch das Play-Symbol `fastlane/metadata/android/de-DE/images/icon.png`
+  (aus `logo.svg` ohne abgerundete Ecken: Play verlangt ein volles Quadrat und rundet selbst). Das Skript schreibt alle Icons neu und
+  verändert dabei oft unbeteiligte PNGs byteweise; committe nur, was du ändern wolltest
+- `feature-graphic.svg` – Funktionsgrafik für Google Play und F-Droid (1024×500); `render-feature-graphic.mjs` rendert sie nach
+  `fastlane/metadata/android/de-DE/images/featureGraphic.jpg` (JPEG ohne Alphakanal, wie Play es verlangt) und kopiert sie nach `apps/web/static/og-image.jpg` (Linkvorschau der Website). Aufruf mit
+  dem Playwright-Image: `docker run --rm -v "$PWD:/work" -w /work --user "$(id -u):$(id -g)" -e HOME=/tmp mcr.microsoft.com/playwright:v1.65.2-noble node branding/render-feature-graphic.mjs`
+  (Version des Images = Version des Pakets `playwright`)
 
 Lizenz: CC BY-SA 4.0.

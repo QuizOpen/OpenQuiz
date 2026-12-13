@@ -30,7 +30,8 @@ export interface RequestLoginInput {
 }
 
 /**
- * Schickt Magic Link und Code. Die Antwort verrät nicht, ob die Adresse schon ein Konto hat.
+ * Schickt Magic Link und Code. Die E-Mail geht im Hintergrund raus, die Funktion kehrt nach dem Speichern
+ * der Token zurück. Die Antwort verrät nicht, ob die Adresse schon ein Konto hat.
  * Nur der jeweils neueste Link bzw. Code bleibt gültig.
  */
 export async function requestLogin(deps: AuthDeps, input: RequestLoginInput): Promise<void> {
@@ -72,10 +73,15 @@ export async function requestLogin(deps: AuthDeps, input: RequestLoginInput): Pr
   });
 
   const link = `${config.baseUrl.replace(/\/$/, '')}/login/verify?token=${encodeURIComponent(linkToken)}`;
-  await mailer.send({
-    to: email,
-    ...buildLoginEmail({ link, code, ttlMinutes: config.loginTokenTtlMin, language: input.language }),
-  });
+  // Nicht abwarten: Ein langsamer Mailserver würde sonst die Eingabe des Codes um Sekunden verzögern.
+  // Fehler landen im Log, denn die Antwort verrät ohnehin nicht, ob die Adresse bekannt ist.
+  const report = deps.onMailError ?? ((err, to) => console.error(`Login-E-Mail an ${to} nicht gesendet:`, err));
+  void mailer
+    .send({
+      to: email,
+      ...buildLoginEmail({ link, code, ttlMinutes: config.loginTokenTtlMin, language: input.language }),
+    })
+    .catch((err) => report(err, email));
 }
 
 export interface LoginResult {

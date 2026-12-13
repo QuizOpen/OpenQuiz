@@ -1,5 +1,6 @@
 # Vorlage für den F-Droid-Metadateneintrag (eigenes Repository oder Merge Request an fdroiddata).
-# `commit` und die Versionen vor der Veröffentlichung anpassen.
+# `commit` und die Versionen vor der Veröffentlichung anpassen. Die Version steht nicht in einer Datei,
+# sondern kommt als APP_VERSION aus dem Git-Tag; versionCode = major * 10000 + minor * 100 + patch (docs/release.md).
 Categories:
   - Games
 License: AGPL-3.0-or-later
@@ -12,22 +13,23 @@ RepoType: git
 Repo: https://github.com/QuizOpen/OpenQuiz.git
 
 Builds:
-  - versionName: 0.1.0
-    versionCode: 1
-    commit: v0.1.0
+  - versionName: 1.1.0
+    versionCode: 10100
+    commit: v1.1.0
     subdir: apps/android/android/app
     sudo:
       - apt-get update
       - apt-get install -y nodejs npm
     init: cd ../../.. && npm ci
     prebuild:
+      - echo APP_VERSION=1.1.0 >> ../gradle.properties
       - cd ../../.. && npm run sync -w @openquiz/android
     gradle:
       - fdroid
     scanignore:
       - apps/android/android/app/src/play
 
-AutoUpdateMode: Version
+AutoUpdateMode: None
 UpdateCheckMode: Tags
-CurrentVersion: 0.1.0
-CurrentVersionCode: 1
+CurrentVersion: 1.1.0
+CurrentVersionCode: 10100

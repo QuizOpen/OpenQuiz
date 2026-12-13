@@ -10,6 +10,7 @@ export type AuthErrorCode =
   | 'invalid_token'
   | 'invalid_code'
   | 'expired'
+  | 'invalid_state'
   | 'unauthenticated';
 
 export class AuthError extends DomainError<AuthErrorCode> {

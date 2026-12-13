@@ -64,17 +64,54 @@ jobs:
           name: e2e-results
           path: e2e/results/
 
-  # Baut das Image. Nach einem Push auf main mit grünen Tests wird es zusätzlich in der GitHub
-  # Container Registry veröffentlicht (ghcr.io/<owner>/<repo>, Tags: latest und sha-<commit>).
+  # Setzt nach einem Push auf main mit grünen Tests den nächsten Versions-Tag (v1.2.3) samt GitHub-Release.
+  # Die Stufe folgt den Labels der Pull Requests seit dem letzten Tag (siehe docs/release.md). Ein Lauf nach
+  # dem anderen, damit zwei schnelle Merges nicht dieselbe Version bekommen.
+  release:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: release
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      pull-requests: read
+    outputs:
+      version: ${{ steps.next.outputs.version }}
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # alle Tags und Commits seit dem letzten Tag
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - id: next
+        run: echo "version=$(node scripts/version.ts next)" >> "$GITHUB_OUTPUT"
+      # Ein erneuter Lauf für denselben Commit findet Tag und Release schon vor und lässt sie in Ruhe.
+      - name: Tag und Release anlegen
+        env:
+          VERSION: ${{ steps.next.outputs.version }}
+        run: |
+          gh release view "v$VERSION" >/dev/null 2>&1 ||
+            gh release create "v$VERSION" --target "$GITHUB_SHA" --title "v$VERSION" --generate-notes
+
+  # Baut das Image. Nach einem Push auf main mit grünen Tests und gesetztem Tag wird es zusätzlich in der GitHub
+  # Container Registry veröffentlicht (ghcr.io/<owner>/<repo>, Tags: latest, die Version und sha-<commit>).
   # Auf dem Server holt `scripts/deploy.sh` es dann ab.
   docker:
-    needs: test
+    needs: [test, release]
+    # Auf Pull Requests entfällt `release`; dann wird das Image nur gebaut, nicht veröffentlicht.
+    if: ${{ !cancelled() && needs.test.result == 'success' && needs.release.result != 'failure' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: write
     env:
       PUBLISH: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+      VERSION: ${{ needs.release.outputs.version }}
     steps:
       - uses: actions/checkout@v7
       - uses: docker/setup-buildx-action@v4
@@ -90,13 +127,17 @@ jobs:
           images: ghcr.io/${{ github.repository }}
           tags: |
             type=raw,value=latest,enable={{is_default_branch}}
+            type=raw,value=${{ env.VERSION }},enable=${{ env.VERSION != '' }}
             type=sha,format=short
+          labels: |
+            org.opencontainers.image.version=${{ env.VERSION }}
       - uses: docker/build-push-action@v7
         with:
           context: .
           push: ${{ env.PUBLISH == 'true' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+          build-args: APP_VERSION=${{ env.VERSION }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 

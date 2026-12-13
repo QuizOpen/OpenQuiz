@@ -47,13 +47,15 @@
   const pollKey = () => (ui.detail ? `${ui.detail.status}:${ui.detail.lastActivityAt}` : '');
 
   /**
-   * Wartet man auf den Gegner oder eine Einladung, regelmäßig nachsehen: nur bei sichtbarem Tab
-   * (beim Zurückkommen lädt `onVisible` sofort) und mit wachsendem Abstand, solange sich nichts tut.
+   * Nur eine offene Einladung wird regelmäßig abgefragt, damit der Beitritt sofort erscheint: nur bei sichtbarem
+   * Tab (beim Zurückkommen lädt `onVisible` sofort) und mit wachsendem Abstand, solange sich nichts tut.
+   * Spielt der Gegner gerade, gibt es keine Live-Anzeige seiner Antworten: Es wird meist asynchron gespielt,
+   * den Zugwechsel melden Push und Startseite, und jede Abfrage kostet den Server Zeit (docs/performance.md).
    */
   function schedulePoll() {
     clearTimeout(pollTimer);
     pollTimer = setTimeout(async () => {
-      const waiting = detail && (detail.status === 'waiting' || (detail.status === 'active' && !myTurn));
+      const waiting = detail?.status === 'waiting';
       if (!waiting) unchangedPolls = 0;
       else if (document.visibilityState === 'visible') {
         const before = pollKey();
@@ -84,6 +86,16 @@
     if (!confirm(t('game.confirmForfeit'))) return;
     try {
       turnFlow.show(await api('POST', '/games/:id/forfeit', { params: { id } }));
+    } catch (e) {
+      fail(e);
+    }
+  }
+
+  /** Lehnt die Revanche ab; die Partie ist dann abgebrochen. */
+  async function declineRematch() {
+    if (!confirm(t('game.confirmDecline'))) return;
+    try {
+      turnFlow.show(await api('POST', '/games/:id/rematch/decline', { params: { id } }));
     } catch (e) {
       fail(e);
     }
@@ -224,9 +236,20 @@
     detail?.status === 'active' && !!view && view.rounds.every((r) => r.myAnswers.length === 0) && !question && !intro,
   );
 
+  /** Partie, deren Ergebnis schon als gesehen gemeldet ist. */
+  let seenId = '';
+
+  // Solange das niemand sieht (Tab im Hintergrund), gilt es nicht als gesehen; beim Zurückkommen lädt die Seite neu.
+  $effect(() => {
+    if (!result || question || document.visibilityState !== 'visible' || seenId === id) return;
+    seenId = id;
+    // Schlägt das fehl, bleibt die Partie auf der Startseite als neu stehen; der nächste Aufruf versucht es wieder.
+    void api('POST', '/games/:id/seen', { params: { id } }).catch(() => (seenId = ''));
+  });
+
   // Sieg: Konfetti, einmal je Partie und Gerät (auch wenn man das Ende erst später öffnet).
   $effect(() => {
-    if (result?.cls !== 'pill-ok' || question) return;
+    if (result?.cls !== 'pill-ok' || question || document.visibilityState !== 'visible') return;
     const key = `oq_confetti_${id}`;
     try {
       if (localStorage.getItem(key)) return;
@@ -254,7 +277,7 @@
 {/snippet}
 
 {#if !detail}
-  {#if error}<div class="card stack"><p class="error">{error}</p><a href="/">{t('common.home')}</a></div>{:else}<p class="muted">{t('common.loading')}</p>{/if}
+  {#if error}<div class="card stack"><p class="error">{error}</p><a class="button secondary" href="/">{t('common.home')}</a></div>{:else}<p class="muted">{t('common.loading')}</p>{/if}
 {:else if detail.status === 'waiting'}
   <div class="card stack">
     <h1>{t('game.shareInvite')}</h1>
@@ -262,8 +285,26 @@
     <InviteShare link={inviteLink} />
     <button class="danger" onclick={cancelInvite}>{t('game.withdrawInvite')}</button>
   </div>
+{:else if detail.status === 'cancelled'}
+  <div class="card stack">
+    <h1>{detail.lapsed ? t('game.lapsedTitle') : t('game.cancelledTitle')}</h1>
+    <div class="finale">
+      <div class="finalist"><Avatar id={me.id} avatar={me.avatar} size={64} /><span class="fname">{me.nickname}</span></div>
+      <div class="finalist"><Avatar id={opponent.id} avatar={opponent.avatar} size={64} /><span class="fname">{opponentName}</span></div>
+    </div>
+    <p class="muted">
+      {detail.lapsed ? t('game.lapsedText') : view?.mySlot === 1 ? t('game.cancelledByYou') : t('game.cancelledByOpponent', { name: opponentName })}
+    </p>
+    <a class="button" href="/">{t('common.home')}</a>
+  </div>
 {:else if view}
   <div class="stack">
+    {#if detail.canDeclineRematch}
+      <div class="card stack rematch-invite" role="status">
+        <p><strong>{t('game.rematchInvited', { name: opponentName })}</strong></p>
+        <button class="danger" onclick={declineRematch}>{t('game.rematchDecline')}</button>
+      </div>
+    {/if}
     {#if duelStart}
       <DuelStage me={{ ...me, score: view.scores[mySlot] }} opponent={{ ...opponent, score: view.scores[mySlot === 0 ? 1 : 0] }} mode={modeLabel} />
     {:else}
@@ -295,14 +336,19 @@
         <h2>{question.text}</h2>
         <div class="stack" aria-live="polite">
           {#each question.answers as text, i (i)}
+            {@const mine = !!feedback && feedback.choice === i}
+            {@const theirs = !!feedback?.opponent && feedback.opponent.choice === i}
             <button
               class="answer"
               class:ok={feedback && i === feedback.correctIndex}
               class:bad={feedback && i === feedback.choice && !feedback.correct}
+              class:crowded={mine && theirs}
               disabled={busy || !!feedback}
               onclick={() => turnFlow.answer(i)}
-              >{text}{#if feedback?.opponent && feedback.opponent.choice === i}<span class="pin"
-                  ><Avatar id={opponent.id} avatar={opponent.avatar} size={32} label={t('game.opponentChose', { name: opponentName })} /></span
+              >{text}{#if mine || theirs}<span class="pins"
+                  >{#if mine}<span class="pin"><Avatar id={me.id} avatar={me.avatar} size={32} label={t('game.youChose')} /></span>{/if}{#if theirs}<span class="pin theirs"
+                      ><Avatar id={opponent.id} avatar={opponent.avatar} size={32} label={t('game.opponentChose', { name: opponentName })} /></span
+                    >{/if}</span
                 >{/if}</button>
           {/each}
           {#if feedback}
@@ -320,8 +366,10 @@
         <div class="finale" class:draw={view.winner === 'draw'}>
           {#each [{ p: me, slot: mySlot }, { p: opponent, slot: mySlot === 0 ? 1 : 0 }] as side (side.slot)}
             <div class="finalist" class:winner={view.winner === side.slot} class:loser={view.winner !== 'draw' && view.winner !== side.slot}>
-              {#if view.winner === side.slot}<span class="trophy" aria-hidden="true">🏆</span>{/if}
-              <Avatar id={side.p.id} avatar={side.p.avatar} size={view.winner === side.slot ? 80 : 64} />
+              <div class="portrait">
+                <Avatar id={side.p.id} avatar={side.p.avatar} size={view.winner === side.slot ? 80 : 64} />
+                {#if view.winner === side.slot}<span class="trophy" aria-hidden="true">🏆</span>{/if}
+              </div>
               <span class="fname">{side.p.nickname}</span>
             </div>
           {/each}
@@ -353,16 +401,13 @@
         <div class="intro-name">{catName(intro)}</div>
       </div>
     {:else if myTurn && turn?.action === 'answer' && !ui.started}
+      {@const cid = view.rounds[turn.roundIndex]?.categoryId ?? null}
       <div class="card stack ready">
         <h2>{t('game.yourTurnAgain')}</h2>
-        <p class="muted">
-          {#if view.rounds[turn.roundIndex]?.myAnswers.length}
-            {t('game.continueRound', { n: (view.rounds[turn.roundIndex]?.myAnswers.length ?? 0) + 1 })}
-          {:else}
-            {t('game.opponentPlayed', { name: opponentName, n: turn.roundIndex + 1, category: catName(view.rounds[turn.roundIndex]?.categoryId ?? null) })}
-          {/if}
-          {t('game.timeInfo')}
-        </p>
+        <div class="ready-cat">
+          <CategoryIcon id={cid} size={96} />
+          <span class="ready-name">{catName(cid)}</span>
+        </div>
         <button onclick={turnFlow.start}>{t('game.startTurn')}</button>
       </div>
     {:else if myTurn}
@@ -451,15 +496,22 @@
   .big { font-size: 2rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
   .cat, .answer { text-align: left; }
   .cat { display: flex; align-items: center; gap: 0.75rem; }
+  .ready-cat { display: grid; justify-items: center; gap: 0.4rem; padding: 0.5rem 0; line-height: 0; }
+  .ready-name { font-size: 1.6rem; font-weight: 800; color: var(--primary); line-height: 1.2; text-align: center; }
   .scoreboard { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0.5rem; text-align: center; }
   .player { display: grid; justify-items: center; gap: 0.2rem; min-width: 0; }
   .pname { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .qcat { display: inline-flex; align-items: center; gap: 0.4rem; }
   .answer { position: relative; padding-right: 3.25rem; }
-  /* Gesperrt nur den Text dämpfen, damit der Avatar des Gegners kräftig bleibt. */
+  /* Haben beide dasselbe gewählt, stehen beide Avatare nebeneinander. */
+  .answer.crowded { padding-right: 6.25rem; }
+  /* Gesperrt nur den Text dämpfen, damit die Avatare kräftig bleiben. */
   .answer:disabled { opacity: 1; }
   .answer:disabled:not(.ok):not(.bad) { color: var(--muted); }
-  .pin { position: absolute; right: 0.5rem; top: 50%; line-height: 0; transform: translateY(-50%) scale(0); animation: pin-pop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) 0.35s forwards; }
+  .pins { position: absolute; right: 0.5rem; top: 50%; display: flex; gap: 0.25rem; line-height: 0; transform: translateY(-50%); }
+  /* Die eigene Wahl erscheint sofort, die des Gegners kurz danach. */
+  .pin { transform: scale(0); animation: pin-pop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) 0.1s forwards; }
+  .pin.theirs { animation-delay: 0.35s; }
   .ans li.theirs { position: relative; padding-right: 1.9rem; }
   .rpin { position: absolute; right: 0.2rem; top: 50%; transform: translateY(-50%); line-height: 0; }
   .waiting { display: flex; align-items: center; gap: 1.4rem; }
@@ -473,17 +525,19 @@
   @keyframes think { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-6deg); } 60% { transform: rotate(4deg); } }
   @keyframes dot { 0%, 60%, 100% { opacity: 0.25; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
   .finale { display: flex; justify-content: center; align-items: flex-end; gap: 2rem; padding-top: 0.75rem; }
-  .finalist { position: relative; display: grid; justify-items: center; gap: 0.25rem; min-width: 0; }
+  .finalist { display: grid; justify-items: center; gap: 0.25rem; min-width: 0; }
+  .portrait { position: relative; line-height: 0; }
   .fname { font-weight: 600; max-width: 8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .finalist.winner :global(.avatar) { box-shadow: 0 0 0 4px var(--accent); animation: cheer 1.2s cubic-bezier(0.3, 1.6, 0.5, 1) 0.2s 3 both; }
   .finalist.loser :global(.avatar) { filter: grayscale(0.6); opacity: 0.8; }
   .finale.draw .finalist :global(.avatar) { animation: cheer 1.4s ease-in-out 0.2s 2; }
-  .trophy { position: absolute; top: -1.1rem; right: -0.6rem; font-size: 1.6rem; animation: trophy-in 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) 0.4s both; }
+  /* Der Pokal steht vor dem Avatar: Der Avatar hat durch seine Animation einen eigenen Stapelkontext und würde ihn sonst überdecken. */
+  .trophy { position: absolute; z-index: 2; bottom: -0.35rem; right: -0.9rem; font-size: 2rem; line-height: 1; filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.35)); pointer-events: none; animation: trophy-in 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) 0.4s both; }
   @keyframes cheer { 0%, 100% { transform: none; } 40% { transform: translateY(-14px) rotate(-4deg); } 70% { transform: translateY(0) rotate(3deg); } }
   @keyframes trophy-in { from { opacity: 0; transform: scale(0.2) rotate(-30deg); } to { opacity: 1; transform: none; } }
   .opp-timeout { display: flex; align-items: center; gap: 0.4rem; margin: 0; }
   .pin-inline { line-height: 0; }
-  @keyframes pin-pop { to { transform: translateY(-50%) scale(1); } }
+  @keyframes pin-pop { to { transform: scale(1); } }
   .answer { background: var(--card); color: var(--text); border-color: var(--border); }
   .answer.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--text); }
   .answer.bad { background: var(--bad-bg); border-color: var(--bad); color: var(--text); }
@@ -530,7 +584,7 @@
   @keyframes intro-ring { 0% { opacity: 0.8; transform: scale(0.3); } 100% { opacity: 0; transform: scale(3.2); } }
   @media (prefers-reduced-motion: reduce) {
     .intro, .intro-ring, .intro-label, .intro-name, .intro-icon { animation: none; }
-    .pin { animation: none; transform: translateY(-50%); }
+    .pin { animation: none; transform: none; }
     .thinker :global(.avatar), .thought span, .finalist :global(.avatar), .trophy { animation: none !important; }
     .intro-ring { display: none; }
   }

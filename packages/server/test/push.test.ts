@@ -12,6 +12,7 @@ import {
   generateVapidKeys,
   isPrivateAddress,
   listNotifications,
+  waitForNotifications,
   listSubscriptions,
   parseServiceAccount,
   postSafe,
@@ -239,6 +240,34 @@ describe('Benachrichtigungsdienst', () => {
     return { a, b, sent, sender };
   }
 
+  it('nimmt die Erinnerung an Abwesende ins Postfach und nennt den Gegner', async () => {
+    const { a, b, sent, sender } = await setup();
+    const g: GameDeps = { db: env.deps.db, now: env.deps.now, rng: env.deps.rng };
+    const { inviteCode } = await createFriendGame(g, a);
+    const { gameId } = await joinFriendGame(g, inviteCode, b);
+    await addSubscription(env.deps.db, a, { channel: 'fcm', endpoint: 'tok' }, env.clock.now);
+    const notifier = createNotifier({ db: env.deps.db, now: env.deps.now, senders: { fcm: sender('fcm') } });
+
+    await notifier.notify({ accountId: a, gameId, kind: 'idle' });
+    await notifier.settled();
+    expect(sent[0]!.payload).toMatchObject({ title: 'Lange nicht gesehen', body: 'Du bist in deiner Partie gegen Bob am Zug.' });
+    expect((await listNotifications(env.deps.db, a, 0)).items).toEqual([expect.objectContaining({ kind: 'idle', gameId })]);
+  });
+
+  it('nennt in der letzten Warnung die verbleibende Zeit', async () => {
+    const { a, b, sent, sender } = await setup();
+    const g: GameDeps = { db: env.deps.db, now: env.deps.now, rng: env.deps.rng };
+    const { inviteCode } = await createFriendGame(g, a);
+    const { gameId } = await joinFriendGame(g, inviteCode, b);
+    await addSubscription(env.deps.db, a, { channel: 'fcm', endpoint: 'tok' }, env.clock.now);
+    const notifier = createNotifier({ db: env.deps.db, now: env.deps.now, senders: { fcm: sender('fcm') } });
+
+    await notifier.notify({ accountId: a, gameId, kind: 'last_call' });
+    await notifier.settled();
+    expect(sent[0]!.payload).toMatchObject({ title: 'Letzte Chance', body: 'Dir bleiben weniger als 4 Stunden für deinen Zug gegen Bob.' });
+    expect((await listNotifications(env.deps.db, a, 0)).items).toEqual([expect.objectContaining({ kind: 'last_call', gameId })]);
+  });
+
   it('legt zuerst ein Postfach-Eintrag an und stellt dann an alle Geräte zu', async () => {
     const { a, b, sent, sender } = await setup();
     const { gameId } = await (async () => {
@@ -287,6 +316,34 @@ describe('Benachrichtigungsdienst', () => {
     release();
     await notifier.settled();
     expect(delivered).toBe(true);
+  });
+
+  it('Long-Polling: wartet auf neue Einträge und kehrt dann sofort zurück', async () => {
+    const { a, b } = await setup();
+    const g: GameDeps = { db: env.deps.db, now: env.deps.now, rng: env.deps.rng };
+    const { inviteCode } = await createFriendGame(g, a);
+    const { gameId } = await joinFriendGame(g, inviteCode, b);
+    const notifier = createNotifier({ db: env.deps.db, now: env.deps.now, senders: {} });
+
+    const started = Date.now();
+    const waiting = waitForNotifications(env.deps.db, a, 0, { waitMs: 5000, pollMs: 20 });
+    await new Promise((r) => setTimeout(r, 60));
+    await notifier.notify({ accountId: a, gameId, kind: 'your_turn' });
+    const result = await waiting;
+    expect(result.items).toEqual([expect.objectContaining({ kind: 'your_turn', gameId })]);
+    expect(Date.now() - started).toBeLessThan(2000);
+  });
+
+  it('Long-Polling: liefert nach Ablauf der Wartezeit leer und bricht bei getrennter Verbindung ab', async () => {
+    const { a } = await setup();
+    expect(await waitForNotifications(env.deps.db, a, 0, { waitMs: 80, pollMs: 20 })).toEqual({ items: [], latestId: 0 });
+
+    const controller = new AbortController();
+    const started = Date.now();
+    const waiting = waitForNotifications(env.deps.db, a, 0, { waitMs: 5000, pollMs: 1000, signal: controller.signal });
+    setTimeout(() => controller.abort(), 30);
+    expect(await waiting).toEqual({ items: [], latestId: 0 });
+    expect(Date.now() - started).toBeLessThan(1000);
   });
 
   it('meldet Fehler vor dem Senden, statt sie zu verschlucken', async () => {
@@ -346,6 +403,17 @@ describe('Benachrichtigungsdienst', () => {
     expect(kinds).toEqual(['your_turn', 'game_finished']);
     expect(sent.map((s) => s.payload.kind)).toEqual(['your_turn', 'game_finished']);
     expect(sent[0]!.payload.body).toContain('Bob');
+    expect(sent[1]!.payload.body).toBe('Gewonnen oder verloren? Sieh dir das Ergebnis gegen Bob an.');
+  });
+
+  it('fragt beim frühen Verfall nicht nach Sieg oder Niederlage', async () => {
+    const { a, b, sent, sender } = await setup();
+    await addSubscription(env.deps.db, a, { channel: 'unifiedpush', endpoint: 'https://push.example/up/1' }, env.clock.now);
+    const notifier = createNotifier({ db: env.deps.db, senders: { unifiedpush: sender('up') } });
+    const { rows } = await env.deps.db.query("INSERT INTO games (mode, status, lapsed, player0_id, player1_id) VALUES ('friend','cancelled',true,$1,$2) RETURNING id", [a, b]);
+    await notifier.notify({ accountId: a, gameId: rows[0]!.id as string, kind: 'game_finished' });
+    await notifier.settled();
+    expect(sent[0]!.payload.body).toBe('Deine Partie gegen Bob ist verfallen.');
   });
 });
 

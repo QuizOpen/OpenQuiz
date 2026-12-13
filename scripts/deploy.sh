@@ -3,7 +3,7 @@
 # Datenbank sichern, Image holen, App neu starten (Migrationen laufen dabei automatisch), Gesundheit prüfen.
 #
 #   scripts/deploy.sh                 neueste Version (Tag aus OPENQUIZ_TAG in .env, sonst latest)
-#   scripts/deploy.sh sha-1a2b3c4     bestimmte Version, z. B. zum Zurückrollen
+#   scripts/deploy.sh 0.3.1           bestimmte Version (Release-Tag ohne v) oder sha-1a2b3c4, z. B. zum Zurückrollen
 #
 # Das Image kommt aus OPENQUIZ_IMAGE in .env (Standard: ghcr.io/quizopen/openquiz, siehe docs/deploy.md).
 set -eu
@@ -69,7 +69,9 @@ until docker compose exec -T app wget -qO- http://127.0.0.1:3000/api/health >/de
 done
 
 REV=$(docker inspect --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}' "$(docker compose ps -q app)" 2>/dev/null || true)
-echo "==> Fertig. Läuft jetzt: ${REV:-unbekannte Version}${PREVIOUS:+ (vorher: $PREVIOUS)}"
+VERSION=$(docker inspect --format '{{ index .Config.Labels "org.opencontainers.image.version" }}' "$(docker compose ps -q app)" 2>/dev/null || true)
+case "$VERSION" in ''|'<no value>') VERSION="" ;; esac
+echo "==> Fertig. Läuft jetzt: ${VERSION:+Version $VERSION, }${REV:-unbekannter Stand}${PREVIOUS:+ (vorher: $PREVIOUS)}"
 
 # Alte, nicht mehr verwendete Images aufräumen.
 docker image prune -f >/dev/null

@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { Hono } from 'hono';
 import { createApp } from '../src/app';
+import { certFingerprintsFromEnv } from '../src/app-links';
+import { operatorFromEnv } from '../src/operator';
 import { defaultAvatar, formatAvatar } from '@openquiz/core';
 import { createTestEnv, lastLogin, seedQuestions, type TestEnv } from '../../../packages/server/test/helpers';
 
@@ -77,6 +79,19 @@ describe('Grundlagen', () => {
       headers: { origin: 'https://evil.example', 'access-control-request-method': 'GET' },
     });
     expect(bad.headers.get('access-control-allow-origin')).toBeNull();
+  });
+
+  // Lücke: PUT fehlte in der Liste, die App (fremder Ursprung) konnte keine Frage bearbeiten.
+  it('erlaubt im Preflight jede Methode, die eine Route benutzt', async () => {
+    const res = await call('OPTIONS', '/api/admin/questions/00000000-0000-0000-0000-000000000000', {
+      headers: { origin: 'https://app.example', 'access-control-request-method': 'PUT' },
+    });
+    expect(res.headers.get('access-control-allow-origin')).toBe('https://app.example');
+    const allowed = res.headers.get('access-control-allow-methods')!.split(',');
+    expect(allowed).toContain('PUT');
+    // ALL sind die Middlewares.
+    const used = app.routes.map((r) => r.method).filter((m) => m !== 'ALL');
+    expect(allowed).toEqual(expect.arrayContaining([...new Set(used)]));
   });
 
   it('weist ungültige Eingaben mit 400 ab', async () => {
@@ -232,6 +247,17 @@ describe('Schutz vor CSRF', () => {
     expect((await call('GET', '/api/me', { token: guest.token, headers: { origin: 'https://evil.example' } })).status).toBe(200);
     expect((await call('PATCH', '/api/me', { token: guest.token, body: { nickname: 'OhneOrigin' } })).status).toBe(200);
   });
+
+  it('prüft den Ursprung auch bei PUT', async () => {
+    const admin = await userWithRole('admin');
+    const { rows } = await env.deps.db.query('SELECT id FROM questions LIMIT 1');
+    const path = `/api/admin/questions/${rows[0]!.id as string}`;
+    const edit = (origin: string) => call('PUT', path, { token: admin.token, headers: { origin }, body: newQuestion() });
+    const forged = await edit('https://evil.example');
+    expect(forged.status).toBe(403);
+    expect(forged.body.error.code).toBe('forbidden');
+    expect((await edit('https://app.example')).status).toBe(200);
+  });
 });
 
 describe('Sprache', () => {
@@ -326,11 +352,25 @@ describe('Freundespartie über die API', () => {
     const forfeit = await call('POST', `/api/games/${gameId}/forfeit`, { token: bob.token });
     expect(forfeit.body.status).toBe('forfeited');
 
+    // Alice hat nicht gezogen: Für sie ist das Ergebnis neu, bis sie es angesehen hat.
+    const newResult = async (token: string) => (await call('GET', '/api/games', { token })).body.games[0].newResult;
+    expect(await newResult(alice.token)).toBe(true);
+    expect((await call('POST', `/api/games/${gameId}/seen`, { token: (await newGuest()).token })).status).toBe(403);
+    expect((await call('POST', `/api/games/${gameId}/seen`, { token: alice.token })).status).toBe(200);
+    expect(await newResult(alice.token)).toBe(false);
+
     const rematch = await call('POST', `/api/games/${gameId}/rematch`, { token: bob.token });
     expect(rematch.status).toBe(201);
     expect(rematch.body.gameId).not.toBe(gameId);
     const next = await call('GET', `/api/games/${rematch.body.gameId}`, { token: alice.token });
-    expect(next.body).toMatchObject({ status: 'active', mode: 'friend', opponent: { nickname: 'Bob' } });
+    expect(next.body).toMatchObject({ status: 'active', mode: 'friend', opponent: { nickname: 'Bob' }, rematch: true, canDeclineRematch: true });
+
+    // Alice ist eingeladen und lehnt ab; Bob (der Einladende) kann das nicht.
+    expect((await call('POST', `/api/games/${rematch.body.gameId}/rematch/decline`, { token: bob.token })).status).toBe(403);
+    const declined = await call('POST', `/api/games/${rematch.body.gameId}/rematch/decline`, { token: alice.token });
+    expect(declined.status).toBe(200);
+    expect(declined.body.status).toBe('cancelled');
+    expect((await call('POST', `/api/games/${rematch.body.gameId}/rematch/decline`, { token: alice.token })).status).toBe(409);
   });
 
   it('speichert Gegner als Freunde und fordert sie direkt heraus', async () => {
@@ -540,6 +580,28 @@ describe('Rollen über die API', () => {
     expect((await call('GET', '/api/me', { token: reviewer.token })).body.role).toBe('admin');
   });
 
+  it('filtert Fragen und Konten und löscht Konten', async () => {
+    const admin = await userWithRole('admin');
+    const player = await userWithRole('player');
+    const as = { token: admin.token };
+
+    expect((await call('GET', '/api/admin/questions?language=en', as)).body.total).toBe(0);
+    expect((await call('GET', '/api/admin/questions?sort=plays_desc&limit=1', as)).body.questions[0].plays).toBe(0);
+    expect((await call('GET', '/api/admin/questions?sort=kaputt', as)).status).toBe(400);
+
+    const found = await call('GET', '/api/admin/accounts?status=registered&role=player&minGames=1&maxGames=5', as);
+    expect(found.body.accounts.map((a: { id: string }) => a.id)).toEqual([player.id]);
+    expect(found.body.total).toBe(1);
+    expect((await call('GET', '/api/admin/accounts?role=kaputt', as)).status).toBe(400);
+    expect((await call('GET', '/api/admin/accounts?minGames=-1', as)).status).toBe(400);
+
+    expect((await call('DELETE', `/api/admin/accounts/${admin.id}`, { token: player.token })).status).toBe(403);
+    expect((await call('DELETE', `/api/admin/accounts/${admin.id}`, as)).status).toBe(409);
+    expect((await call('DELETE', `/api/admin/accounts/${player.id}`, as)).status).toBe(200);
+    expect((await call('GET', '/api/me', { token: player.token })).status).toBe(401);
+    expect((await call('DELETE', `/api/admin/accounts/${player.id}`, as)).status).toBe(404);
+  });
+
   it('gibt die Frage-ID im Spiel heraus, damit Spieler sie melden können', async () => {
     const alice = await newGuest();
     const bob = await newGuest();
@@ -565,7 +627,7 @@ describe('Ranglisten und Fortschritt über die API', () => {
 
     const empty = await call('GET', '/api/leaderboards/weekly');
     expect(empty.status).toBe(200);
-    expect(empty.body).toMatchObject({ kind: 'weekly', entries: [], me: null, minGames: 10 });
+    expect(empty.body).toMatchObject({ kind: 'weekly', entries: [], me: null, minGames: 3 });
 
     const author = await userWithRole('author');
     await env.deps.db.query('UPDATE accounts SET accepted_contributions = 4 WHERE id = $1', [author.id]);
@@ -590,6 +652,66 @@ describe('Ranglisten und Fortschritt über die API', () => {
     expect(stats.status).toBe(200);
     expect(stats.body).toMatchObject({ played: 1, won: 1, lost: 0, drawn: 0, mostLostAgainst: [] });
     expect(stats.body.mostWonAgainst).toEqual([expect.objectContaining({ accountId: bob.id, nickname: 'Bob', won: 1 })]);
+  });
+});
+
+describe('Konto löschen', () => {
+  it('verlangt Anmeldung', async () => {
+    expect((await call('DELETE', '/api/me')).status).toBe(401);
+  });
+
+  it('löscht das Konto, beendet die Sitzung und räumt das Cookie ab', async () => {
+    const guest = await newGuest('Weg');
+    const cookie = guest.cookie!.split(';')[0]!;
+
+    const res = await call('DELETE', '/api/me', { cookie });
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ ok: true });
+    expect(res.headers.get('set-cookie')).toMatch(/oq_session=;/);
+
+    // Weder Token noch Cookie führen noch zu einem Konto; der Spitzname ist wieder frei.
+    expect((await call('GET', '/api/me', { token: guest.token })).status).toBe(401);
+    expect((await call('GET', '/api/me', { cookie })).status).toBe(401);
+    const next = await call('POST', '/api/guest');
+    expect((await call('PATCH', '/api/me', { token: next.body.sessionToken, body: { nickname: 'Weg' } })).status).toBe(200);
+  });
+
+  it('lehnt den Aufruf von einer fremden Seite ab', async () => {
+    const guest = await newGuest();
+    const res = await call('DELETE', '/api/me', { token: guest.token, headers: { origin: 'https://evil.example' } });
+    expect(res.status).toBe(403);
+    expect((await call('GET', '/api/me', { token: guest.token })).status).toBe(200);
+  });
+
+  it('verweigert dem letzten Admin das Löschen mit einer übersetzten Meldung', async () => {
+    const guest = await newGuest();
+    await env.deps.db.query("UPDATE accounts SET is_admin = true, email = 'admin@example.com' WHERE id = $1", [guest.id]);
+    const res = await call('DELETE', '/api/me', { token: guest.token, headers: { 'accept-language': 'en' } });
+    expect(res.status).toBe(409);
+    expect(res.body.error).toEqual({ code: 'invalid_state', message: expect.stringContaining('last admin') });
+  });
+});
+
+describe('Betreiberangaben', () => {
+  const operator = { name: 'Erika Muster', street: 'Hauptstr. 1', city: '12345 Musterstadt', country: '', email: 'quiz@example.org' };
+
+  it('liefert null, solange die Instanz keinen Betreiber hat', async () => {
+    expect((await call('GET', '/api/operator')).body).toEqual({ operator: null });
+  });
+
+  it('liefert die Angaben aus der Konfiguration, auch ohne Anmeldung', async () => {
+    const configured = createApp({ services: env.services, corsOrigins: [], trustProxy: false, cookieSecure: false, operator });
+    const res = await configured.request('/api/operator');
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ operator });
+  });
+
+  it('liest sie aus OPERATOR_* und verlangt Name, Straße, Ort und E-Mail', () => {
+    const vars = { OPERATOR_NAME: ' Erika Muster ', OPERATOR_STREET: 'Hauptstr. 1', OPERATOR_CITY: '12345 Musterstadt', OPERATOR_EMAIL: 'quiz@example.org' };
+    expect(operatorFromEnv(vars)).toEqual(operator);
+    expect(operatorFromEnv({ ...vars, OPERATOR_COUNTRY: 'Deutschland' })?.country).toBe('Deutschland');
+    for (const key of Object.keys(vars)) expect(operatorFromEnv({ ...vars, [key]: '  ' })).toBeNull();
+    expect(operatorFromEnv({})).toBeNull();
   });
 });
 
@@ -620,5 +742,56 @@ describe('Benachrichtigungen über die API', () => {
     const inbox = await call('GET', '/api/notifications?after=0', { token: a.token });
     expect(inbox.status).toBe(200);
     expect(inbox.body).toEqual({ items: [], latestId: 0 });
+  });
+
+  it('wertet den Postfach-Abruf nicht als Aktivität des Spielers', async () => {
+    const { token, id } = await newGuest();
+    const old = new Date('2000-01-01T00:00:00Z');
+    await env.deps.db.query('UPDATE accounts SET last_seen_at = $2, last_active_at = $2 WHERE id = $1', [id, old]);
+    const active = async () =>
+      (await env.deps.db.query<{ t: Date }>('SELECT last_active_at AS t FROM accounts WHERE id = $1', [id])).rows[0]!.t.getTime();
+
+    expect((await call('GET', '/api/notifications?after=0', { token })).status).toBe(200);
+    expect(await active()).toBe(old.getTime());
+
+    expect((await call('GET', '/api/games', { token })).status).toBe(200);
+    expect(await active()).toBeGreaterThan(old.getTime());
+  });
+
+  it('hält die Abfrage mit wait offen und begrenzt die Wartezeit', async () => {
+    const { token } = await newGuest();
+    const started = Date.now();
+    const res = await call('GET', '/api/notifications?after=0&wait=1', { token });
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ items: [], latestId: 0 });
+    expect(Date.now() - started).toBeGreaterThanOrEqual(900);
+  });
+});
+
+describe('Android App Links', () => {
+  const fingerprint = Array.from({ length: 32 }, (_, i) => i.toString(16).padStart(2, '0').toUpperCase()).join(':');
+
+  it('liefert ohne Fingerabdruck eine leere Liste statt der Webseite', async () => {
+    const res = await call('GET', '/.well-known/assetlinks.json');
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual([]);
+  });
+
+  it('gibt beide App-Varianten für die Fingerabdrücke des Betreibers frei', async () => {
+    const configured = createApp({ services: env.services, corsOrigins: [], trustProxy: false, cookieSecure: false, androidCertSha256: [fingerprint] });
+    const res = await configured.request('/.well-known/assetlinks.json');
+    expect(res.headers.get('content-type')).toContain('application/json');
+    const body = (await res.json()) as { target: { package_name: string } }[];
+    expect(body.map((e) => e.target.package_name)).toEqual(['de.openquiz.app', 'de.openquiz.app.play']);
+    expect(body[0]).toEqual({
+      relation: ['delegate_permission/common.handle_all_urls'],
+      target: { namespace: 'android_app', package_name: 'de.openquiz.app', sha256_cert_fingerprints: [fingerprint] },
+    });
+  });
+
+  it('liest ANDROID_CERT_SHA256 und lehnt Tippfehler beim Start ab', () => {
+    expect(certFingerprintsFromEnv({})).toEqual([]);
+    expect(certFingerprintsFromEnv({ ANDROID_CERT_SHA256: ` ${fingerprint.toLowerCase()} , ${fingerprint}` })).toEqual([fingerprint, fingerprint]);
+    expect(() => certFingerprintsFromEnv({ ANDROID_CERT_SHA256: 'AB:CD' })).toThrow('ANDROID_CERT_SHA256');
   });
 });

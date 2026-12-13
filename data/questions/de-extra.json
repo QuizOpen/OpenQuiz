@@ -25,52 +25,12 @@
   },
   {
    "category": "geografie",
-   "text": "Wie viele Nachbarstaaten hat Deutschland?",
-   "correct": "Neun",
-   "wrong": [
-    "Sieben",
-    "Acht",
-    "Zehn"
-   ]
-  },
-  {
-   "category": "geografie",
-   "text": "Welcher Fluss bildet einen großen Teil der Grenze zwischen Deutschland und Polen?",
-   "correct": "Oder",
-   "wrong": [
-    "Elbe",
-    "Weichsel",
-    "Memel"
-   ]
-  },
-  {
-   "category": "geografie",
-   "text": "Welche ist die größte Insel Deutschlands?",
-   "correct": "Rügen",
-   "wrong": [
-    "Usedom",
-    "Fehmarn",
-    "Sylt"
-   ]
-  },
-  {
-   "category": "geografie",
    "text": "In welchem Bundesland liegt die Insel Sylt?",
    "correct": "Schleswig-Holstein",
    "wrong": [
     "Niedersachsen",
     "Mecklenburg-Vorpommern",
     "Hamburg"
-   ]
-  },
-  {
-   "category": "geografie",
-   "text": "Welches Gebirge gilt üblicherweise als Grenze zwischen Europa und Asien?",
-   "correct": "Ural",
-   "wrong": [
-    "Kaukasus",
-    "Karpaten",
-    "Altai"
    ]
   },
   {
@@ -145,16 +105,6 @@
   },
   {
    "category": "geschichte",
-   "text": "Wer veröffentlichte 1517 die 95 Thesen gegen den Ablasshandel?",
-   "correct": "Martin Luther",
-   "wrong": [
-    "Johannes Calvin",
-    "Huldrych Zwingli",
-    "Philipp Melanchthon"
-   ]
-  },
-  {
-   "category": "geschichte",
    "text": "Welcher Friedensschluss beendete 1648 den Dreißigjährigen Krieg?",
    "correct": "Westfälischer Friede",
    "wrong": [
@@ -175,32 +125,12 @@
   },
   {
    "category": "geschichte",
-   "text": "Welcher germanische Anführer besiegte im Jahr 9 n. Chr. die Legionen des Varus?",
-   "correct": "Arminius",
-   "wrong": [
-    "Vercingetorix",
-    "Marbod",
-    "Alarich"
-   ]
-  },
-  {
-   "category": "geschichte",
    "text": "In welchem Jahr begann der Zweite Weltkrieg?",
    "correct": "1939",
    "wrong": [
     "1938",
     "1940",
     "1941"
-   ]
-  },
-  {
-   "category": "geschichte",
-   "text": "Wer war der erste Präsident der Vereinigten Staaten?",
-   "correct": "George Washington",
-   "wrong": [
-    "Thomas Jefferson",
-    "John Adams",
-    "Abraham Lincoln"
    ]
   },
   {
@@ -275,26 +205,6 @@
   },
   {
    "category": "wissenschaft",
-   "text": "Welcher Chemiker veröffentlichte 1869 ein Periodensystem der Elemente, das noch unbekannte Elemente vorhersagte?",
-   "correct": "Dmitri Mendelejew",
-   "wrong": [
-    "Marie Curie",
-    "Niels Bohr",
-    "Antoine Lavoisier"
-   ]
-  },
-  {
-   "category": "wissenschaft",
-   "text": "Welcher ist der größte Planet des Sonnensystems?",
-   "correct": "Jupiter",
-   "wrong": [
-    "Saturn",
-    "Neptun",
-    "Uranus"
-   ]
-  },
-  {
-   "category": "wissenschaft",
    "text": "Wer entdeckte 1928 das Penicillin?",
    "correct": "Alexander Fleming",
    "wrong": [
@@ -315,32 +225,12 @@
   },
   {
    "category": "wissenschaft",
-   "text": "Wie groß ist die Winkelsumme eines ebenen Dreiecks?",
-   "correct": "180 Grad",
-   "wrong": [
-    "90 Grad",
-    "270 Grad",
-    "360 Grad"
-   ]
-  },
-  {
-   "category": "wissenschaft",
    "text": "In welcher Einheit wird die elektrische Stromstärke gemessen?",
    "correct": "Ampere",
    "wrong": [
     "Ohm",
     "Watt",
     "Coulomb"
-   ]
-  },
-  {
-   "category": "wissenschaft",
-   "text": "Wie lange braucht das Sonnenlicht ungefähr bis zur Erde?",
-   "correct": "Etwa 8 Minuten",
-   "wrong": [
-    "Etwa 8 Sekunden",
-    "Etwa 1 Stunde",
-    "Etwa 1 Tag"
    ]
   },
   {
@@ -354,16 +244,6 @@
    ]
   },
   {
-   "category": "wissenschaft",
-   "text": "Wie lautet die Kreiszahl π, auf zwei Nachkommastellen gerundet?",
-   "correct": "3,14",
-   "wrong": [
-    "3,41",
-    "3,16",
-    "2,72"
-   ]
-  },
-  {
    "category": "natur",
    "text": "Wie viele Magenabschnitte hat eine Kuh?",
    "correct": "Vier",
@@ -371,16 +251,6 @@
     "Zwei",
     "Drei",
     "Sechs"
-   ]
-  },
-  {
-   "category": "natur",
-   "text": "Welcher Vogel legt die größten Eier?",
-   "correct": "Strauß",
-   "wrong": [
-    "Emu",
-    "Kasuar",
-    "Albatros"
    ]
   },
   {
@@ -401,16 +271,6 @@
     "Eukalyptus",
     "Gras",
     "Insekten"
-   ]
-  },
-  {
-   "category": "natur",
-   "text": "Welcher heimische Nadelbaum wirft im Herbst seine Nadeln ab?",
-   "correct": "Lärche",
-   "wrong": [
-    "Fichte",
-    "Tanne",
-    "Kiefer"
    ]
   },
   {
@@ -495,16 +355,6 @@
   },
   {
    "category": "sport",
-   "text": "Wie viele Grand-Slam-Titel im Einzel gewann Steffi Graf?",
-   "correct": "22",
-   "wrong": [
-    "18",
-    "20",
-    "24"
-   ]
-  },
-  {
-   "category": "sport",
    "text": "Wie lang ist ein Schwimmbecken bei olympischen Wettkämpfen?",
    "correct": "50 Meter",
    "wrong": [
@@ -521,16 +371,6 @@
     "Tennis",
     "Cricket",
     "Bowling"
-   ]
-  },
-  {
-   "category": "kunst",
-   "text": "Welcher deutsche Maler der Romantik schuf „Der Wanderer über dem Nebelmeer“?",
-   "correct": "Caspar David Friedrich",
-   "wrong": [
-    "Albrecht Dürer",
-    "Franz Marc",
-    "Max Liebermann"
    ]
   },
   {
@@ -665,16 +505,6 @@
   },
   {
    "category": "film",
-   "text": "Wie heißt die ARD-Krimireihe, die seit 1970 ausgestrahlt wird?",
-   "correct": "Tatort",
-   "wrong": [
-    "Polizeiruf 110",
-    "Derrick",
-    "Der Alte"
-   ]
-  },
-  {
-   "category": "film",
    "text": "Welcher deutsche Film gewann 2023 den Oscar als bester internationaler Film?",
    "correct": "Im Westen nichts Neues",
    "wrong": [
@@ -794,26 +624,6 @@
    ]
   },
   {
-   "category": "literatur",
-   "text": "Wer schrieb und zeichnete „Max und Moritz“?",
-   "correct": "Wilhelm Busch",
-   "wrong": [
-    "Heinrich Hoffmann",
-    "Erich Kästner",
-    "Heinrich Zille"
-   ]
-  },
-  {
-   "category": "literatur",
-   "text": "Welcher Dichter schrieb „Die Lore-Ley“ („Ich weiß nicht, was soll es bedeuten …“)?",
-   "correct": "Heinrich Heine",
-   "wrong": [
-    "Johann Wolfgang von Goethe",
-    "Joseph von Eichendorff",
-    "Friedrich Hölderlin"
-   ]
-  },
-  {
    "category": "essen",
    "text": "Welche Stadt ist besonders für ihre Lebkuchen bekannt?",
    "correct": "Nürnberg",
@@ -835,32 +645,12 @@
   },
   {
    "category": "essen",
-   "text": "Aus welchem Land stammt der Käse Gouda?",
-   "correct": "Niederlande",
-   "wrong": [
-    "Belgien",
-    "Schweiz",
-    "Frankreich"
-   ]
-  },
-  {
-   "category": "essen",
    "text": "Aus welchem Gemüse wird Sauerkraut hergestellt?",
    "correct": "Weißkohl",
    "wrong": [
     "Rotkohl",
     "Wirsing",
     "Spinat"
-   ]
-  },
-  {
-   "category": "essen",
-   "text": "Aus welchem Teil der Pflanze wird Zimt gewonnen?",
-   "correct": "Rinde",
-   "wrong": [
-    "Blüte",
-    "Wurzel",
-    "Samen"
    ]
   },
   {
@@ -925,16 +715,6 @@
   },
   {
    "category": "technik",
-   "text": "Wer meldete 1886 den ersten Motorwagen mit Verbrennungsmotor zum Patent an?",
-   "correct": "Carl Benz",
-   "wrong": [
-    "Gottlieb Daimler",
-    "Rudolf Diesel",
-    "Ferdinand Porsche"
-   ]
-  },
-  {
-   "category": "technik",
    "text": "Wofür steht die Abkürzung „HTTP“?",
    "correct": "Hypertext Transfer Protocol",
    "wrong": [
@@ -961,16 +741,6 @@
     "Spyware",
     "Adware",
     "Rootkit"
-   ]
-  },
-  {
-   "category": "technik",
-   "text": "Wer veröffentlichte 1991 die erste Version des Linux-Kernels?",
-   "correct": "Linus Torvalds",
-   "wrong": [
-    "Richard Stallman",
-    "Dennis Ritchie",
-    "Ken Thompson"
    ]
   },
   {
@@ -1051,16 +821,6 @@
     "Drei",
     "Sieben",
     "Zehn"
-   ]
-  },
-  {
-   "category": "politik",
-   "text": "Welcher Artikel des Grundgesetzes beginnt mit „Die Würde des Menschen ist unantastbar“?",
-   "correct": "Artikel 1",
-   "wrong": [
-    "Artikel 3",
-    "Artikel 5",
-    "Artikel 20"
    ]
   },
   {
@@ -1235,16 +995,6 @@
   },
   {
    "category": "sport",
-   "text": "In welcher Stadt fanden die Olympischen Sommerspiele 1992 statt?",
-   "correct": "Barcelona",
-   "wrong": [
-    "Montreal",
-    "Stockholm",
-    "London"
-   ]
-  },
-  {
-   "category": "sport",
    "text": "In welcher Stadt fanden die Olympischen Sommerspiele 1996 statt?",
    "correct": "Atlanta",
    "wrong": [
@@ -1311,26 +1061,6 @@
     "Innsbruck",
     "Cortina d'Ampezzo",
     "Sarajevo"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "In welcher Stadt fanden die Olympischen Winterspiele 1928 statt?",
-   "correct": "St. Moritz",
-   "wrong": [
-    "Peking",
-    "Nagano",
-    "Sotschi"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "In welcher Stadt fanden die Olympischen Winterspiele 1936 statt?",
-   "correct": "Garmisch-Partenkirchen",
-   "wrong": [
-    "Innsbruck",
-    "Calgary",
-    "St. Moritz"
    ]
   },
   {
@@ -1501,16 +1231,6 @@
     "Sotschi",
     "Chamonix",
     "Cortina d'Ampezzo"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Welche Nationalmannschaft gewann die Fußball-Weltmeisterschaft der Männer 1930?",
-   "correct": "Uruguay",
-   "wrong": [
-    "Argentinien",
-    "Italien",
-    "Niederlande"
    ]
   },
   {

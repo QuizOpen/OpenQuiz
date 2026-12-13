@@ -13,7 +13,7 @@ import {
   type GameDeps,
   type NotificationKind,
 } from '../src/games';
-import { createTestEnv, makeAccount, seedQuestions, shownIndex, type TestEnv } from './helpers';
+import { createTestEnv, makeAccount, playOut as playOutSteps, seedQuestions, shownIndex, type TestEnv } from './helpers';
 
 let env: TestEnv;
 let deps: GameDeps;
@@ -149,7 +149,7 @@ describe('Zufallsgegner', () => {
     await expect(findRandomOpponent(deps, guest)).rejects.toMatchObject({ code: 'limit_reached' });
   });
 
-  it('räumt die Schlange auf und lässt Spieler sie verlassen', async () => {
+  it('lässt Spieler die Schlange verlassen und sucht höchstens 24 Stunden', async () => {
     const a = await makeAccount(deps.db);
     const b = await makeAccount(deps.db);
     await findRandomOpponent(deps, a);
@@ -157,8 +157,26 @@ describe('Zufallsgegner', () => {
     expect(await pollMatch(deps, a)).toMatchObject({ waiting: false });
 
     await findRandomOpponent(deps, b);
-    env.clock.advance(11 * 60 * SECOND);
+    // Nach einer halben Stunde wird noch gesucht.
+    env.clock.advance(30 * 60 * SECOND);
+    expect(await purgeStaleQueue(deps)).toBe(0);
+    expect(await pollMatch(deps, b)).toMatchObject({ waiting: true });
+    env.clock.advance(24 * 3600 * SECOND);
     expect(await purgeStaleQueue(deps)).toBe(1);
+  });
+
+  it('merkt eine gefundene Partie zehn Minuten lang für den Wartenden', async () => {
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db);
+    await findRandomOpponent(deps, a);
+    env.clock.advance(3600 * SECOND);
+    await findRandomOpponent(deps, b);
+    // Gezählt wird ab der Paarung, nicht ab Suchbeginn.
+    env.clock.advance(9 * 60 * SECOND);
+    expect(await purgeStaleQueue(deps)).toBe(0);
+    env.clock.advance(2 * 60 * SECOND);
+    expect(await purgeStaleQueue(deps)).toBe(1);
+    expect(await pollMatch(deps, a)).toMatchObject({ matched: false, waiting: false });
   });
 });
 
@@ -191,12 +209,24 @@ describe('Elo nach Zufallspartien', () => {
   it('wertet auch eine verfallene Partie', async () => {
     const { a, b, gameId } = await matchedGame();
     const { processInactivity } = await import('../src/games');
+    // Runde 1 beide, Runde 2 beginnt b: Danach ist wieder a am Zug.
+    await playOutSteps(deps, gameId, [a, b], [true, true], 11);
     env.clock.advance(73 * 3_600_000);
     await processInactivity(deps);
     // a war am Zug und hat nicht gespielt: b gewinnt.
     expect(await elo(b)).toBe(1016);
     expect(await elo(a)).toBe(984);
     expect((await getGame(deps, gameId, b)).status).toBe('forfeited');
+  });
+
+  it('lässt Elo unberührt, wenn die Partie vor der ersten gemeinsamen Runde verfällt', async () => {
+    const { a, b, gameId } = await matchedGame();
+    const { processInactivity } = await import('../src/games');
+    env.clock.advance(73 * 3_600_000);
+    await processInactivity(deps);
+    expect(await elo(a)).toBe(1000);
+    expect(await elo(b)).toBe(1000);
+    expect(await getGame(deps, gameId, b)).toMatchObject({ status: 'cancelled', eloChange: null });
   });
 
   it('verändert Elo bei Freundespartien nicht', async () => {
