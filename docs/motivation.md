@@ -1,0 +1,82 @@
+# Konzept: Dranbleiben, ohne zu nerven
+
+Stand 13.12.2026. **Geplant, noch nicht umgesetzt.** Begriffe wie Serie, Schutztag, Flamme, Rahmen, Meisterschaft und Bilanz stehen im [Glossar](../GLOSSARY.md).
+
+## Leitplanken
+
+- Belohnt wird, was beim Spielen ohnehin entsteht; nichts fühlt sich nach Pflicht an.
+- Höchstens eine Motivations-Benachrichtigung pro Tag, abschaltbar.
+- Während eines Zugs wird nie etwas eingeblendet.
+- Für andere sichtbar ist höchstens ein automatisches Zeichen am Avatar (die Flamme).
+- Freischaltungen sind rein kosmetisch und betreffen nur neue Teile. Was heute frei wählbar ist, bleibt frei.
+
+## Serie
+
+**Zählweise.** Ein Tag zählt, sobald der Spieler eine Antwort antippt. Bisher zählt nur ein Tag, an dem eine Partie endet ([settlement.ts](../packages/core/src/settlement.ts)). Damit konnte man die Serie nicht gezielt halten, und ein Zug des Gegners verlängerte sie. Der Serien-Bonus an XP kommt künftig mit der ersten Antwort des Tages.
+
+**Schutztage.** Je 7 Serientage gibt es einen, höchstens 2 auf Vorrat. Er wird bei einem verpassten Tag automatisch eingelöst.
+
+**Flamme.** Vier Stufen ab 7, 30, 100 und 365 Tagen, sichtbar überall, wo der Avatar erscheint. Die längste Serie steht in der eigenen Statistik.
+
+**Warnung.** Um 19 Uhr (Zeitzone der Instanz), wenn alles zutrifft:
+
+- Serie von mindestens 3 Tagen,
+- heute noch keine Antwort,
+- der Spieler ist in mindestens einer Partie am Zug (die Benachrichtigung führt dorthin, in der Sprache dieser Partie),
+- heute ging noch keine Erinnerung an ihn (12 Stunden, 24 Stunden, letzte Chance).
+
+„Du bist dran“ und „Partie beendet“ sind Spielereignisse und zählen nicht gegen den Deckel.
+
+## Level
+
+**Medaille.** Bei jedem Levelaufstieg erscheint bildschirmfüllend eine Medaille mit dem Level, auf dem Ergebnis- oder Startbildschirm. Ein Tipp schließt sie. Bei mehreren Stufen auf einmal erscheint nur die höchste; bei „Bewegung reduzieren“ ohne Animation.
+
+**Freischaltungen.** Bei Level 3, 5, 8, 10, 15 und 20 je ein neues Teil: erst Zubehör (3, 5, 8), dann Rahmen (10, 15, 20). Zur Größenordnung: Level 3 kommt nach rund 10 Partien, Level 10 nach rund 200.
+
+## Kategorie-Meisterschaft
+
+Bronze, Silber und Gold bei 25, 100 und 300 richtigen Antworten je Kategorie. Sichtbar nur in der eigenen Statistik. Gezählt wird die Anzahl, nicht die Trefferquote, also geht nichts verloren. Antworten aus abgebrochenen Partien zählen wie bei der Trefferquote nicht.
+
+## Bilanz gegen Gegner
+
+„3 : 2 gegen Lena“ beim Ergebnis einer Partie und in der Freundesliste, als Anlass zur Revanche. Ohne Benachrichtigung. Die Daten gibt es schon ([player-stats.ts](../packages/server/src/progression/player-stats.ts)).
+
+## Gestaltung
+
+Aus den abgestimmten Mockups:
+
+- **Flamme** unten links am Avatar (unten rechts steht der Siegerpokal), Farben je Stufe Orange, Rot, Violett, Nachtblau. Große Avatare zeigen die Tageszahl dazu, kleine nur die Flamme.
+- **Zubehör:** Sonnenbrille (Level 3), Schal (5), Kopfhörer (8). **Rahmen:** Punkte (10), Lorbeer (15), Strahlen (20). Gesperrte Teile sind sichtbar, mit Schloss und Level.
+- Hat der Sieger einen Rahmen, ersetzt dieser im Ergebnis den gelben Siegerring.
+- **Startseite:** Serienkarte mit Wochenleiste (gespielt, per Schutztag überbrückt, heute noch offen) und Vorrat an Schutztagen; Levelkarte mit der nächsten Freischaltung.
+
+## Umstellung für bestehende Spieler
+
+Laufende Serien behalten ihren Stand. Freischaltungen, Meisterschaften und Bilanzen gelten sofort rückwirkend, ohne nachgeholte Medaillen.
+
+## Ergänzende Festlegungen
+
+Nicht einzeln abgefragt, vor der Umsetzung änderbar:
+
+- Die Serien-Warnung hat einen eigenen Schalter je Konto, standardmäßig an; ohne erlaubte Benachrichtigungen kommt nichts.
+- Ging die Warnung raus, entfällt an diesem Tag die Erinnerung „Lange nicht gesehen“. Die Erinnerungen vor dem Verfall (24 Stunden, letzte Chance) kommen immer.
+- Gewarnt wird auch, wenn ein Schutztag den Tag überbrücken würde; so bleibt er erhalten.
+- Vorrat an Schutztagen und Einlösung zeigt die Startseite, ohne Benachrichtigung.
+- Schutztage beginnen für alle bei 0, die längste Serie beim aktuellen Stand.
+- Jede Medaille erscheint einmal je Konto, nicht je Gerät.
+- Die Datenschutzerklärung nennt die Serie als für andere sichtbar.
+
+## Etappen
+
+1. Serie neu zählen, mit Schutztagen und XP-Bonus
+2. Flamme, längste Serie, Warnung mit Schalter
+3. Medaille und Freischaltungen
+4. Meisterschaft und Bilanz
+
+Jede Etappe ist für sich auslieferbar; Etappe 2 setzt Etappe 1 voraus.
+
+## Nicht enthalten
+
+- **Autoren-Wirkung** („deine Fragen wurden 500-mal beantwortet“): gestrichen.
+- **Wochenwertung unter Freunden** und **Abzeichen-Sammlung**: für später vorgemerkt.
+- **Tagesaufgaben**: bewusst nicht, sie fühlen sich nach Pflicht an.

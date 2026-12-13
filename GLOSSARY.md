@@ -71,8 +71,24 @@ Die Spielstärke eines **Spielers**, verändert nur durch **Zufallspartien**.
 _Avoid_: Rating, Punkte
 
 **Serie**:
-Die Zahl aufeinanderfolgender Tage, an denen ein **Spieler** mindestens eine **Partie** gespielt hat.
+Die Zahl der Tage in Folge, an denen ein **Spieler** selbst mindestens eine Antwort gewählt hat, ob richtig oder falsch; ein Zeitablauf zählt nicht, und ob dabei eine **Partie** endet, spielt keine Rolle. Ein Tag, den ein **Schutztag** überbrückt, unterbricht die Serie nicht und verlängert sie nicht.
 _Avoid_: Streak (im Text für Nutzer)
+
+**Schutztag**:
+Ein verdienter Vorrat, der einen verpassten Tag der **Serie** von selbst überbrückt.
+_Avoid_: Joker, Streak-Freeze, Schutzfrist (die gehört zu **Meldungen**)
+
+**Flamme**:
+Das Zeichen am Avatar für eine lange **Serie**; es erscheint von selbst, ist für andere sichtbar und verschwindet, wenn die Serie reißt.
+_Avoid_: Emblem, Abzeichen
+
+**Rahmen**:
+Ein Schmuck um den Avatar, den ein **Spieler** ab einem bestimmten Level selbst wählen kann.
+_Avoid_: Emblem, Rang
+
+**Meisterschaft**:
+Bronze, Silber oder Gold eines **Spielers** in einer **Kategorie**, nach der Zahl seiner richtigen Antworten dort; sie geht nie verloren.
+_Avoid_: Level, Rang
 
 ## Fragen pflegen
 
@@ -122,6 +138,10 @@ _Avoid_: Sperrfrist, Karenz
 Der Anteil richtiger an allen gegebenen Antworten, für eine **Fassung**, eine Frage, eine **Kategorie** oder einen **Spieler**; ein Zeitablauf zählt als falsche Antwort. Antworten in abgebrochenen **Partien** zählen für den **Spieler** nicht.
 Wie schwer eine Frage ist, zeigt allein ihre Trefferquote; eine angegebene Schwierigkeit gibt es nicht.
 _Avoid_: Erfolgsquote, Lösungsquote, Korrektquote, Schwierigkeitsgrad
+
+**Bilanz**:
+Siege, Niederlagen und Unentschieden eines **Spielers** gegen einen bestimmten Gegner über alle beendeten **Partien**.
+_Avoid_: Head-to-Head, Duellstatistik
 
 **Siegquote**:
 Der Anteil gewonnener an allen beendeten **Partien** eines **Spielers**; eine **Aufgabe** zählt als Niederlage dessen, der aufgegeben hat, ein Unentschieden weder als Sieg noch als Niederlage.
