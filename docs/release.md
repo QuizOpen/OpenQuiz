@@ -41,8 +41,10 @@ aller. Von Hand erzwingen: `BUMP=minor node scripts/version.ts next` zeigt, was 
 - **Android:** `versionName` ist die Version, `versionCode = major * 10000 + minor * 100 + patch` (1.5.0 → 10500),
   damit Updates immer höher zählen. `scripts/android-build.sh` übergibt `APP_VERSION` selbst; mit eigener Toolchain
   `APP_VERSION=$(node scripts/version.ts) ./gradlew …`. Minor und Patch dürfen nicht über 99 steigen, sonst bricht die Reihenfolge.
-- **F-Droid:** `fdroid/de.openquiz.app.yml` trägt die Version pro Build (`versionName`, `versionCode`, und `APP_VERSION` im
-  `prebuild`). Das ist pro Release von Hand nachzuziehen, weil die Version nicht in einer Datei im Repository steht.
+- **F-Droid:** `fdroid/de.openquiz.app.yml` ist die Vorlage mit Platzhaltern (`@VERSION@`, `@VERSION_CODE@`, `@COMMIT@`). Die
+  Stufe 4 von `scripts/store-setup.sh` setzt pro Release Version, `versionCode` und den vollen Commit-Hash ein (F-Droid verlangt
+  den Hash, keinen Tag). Das bleibt Handarbeit, weil die Version nicht in einer Datei im Repository steht. Die Fastlane-Texte und
+  der Changelog (`fastlane/metadata/android/<Sprache>/changelogs/<versionCode>.txt`) müssen im Release-Stand liegen, den F-Droid baut.
 
 ## Lokal
 

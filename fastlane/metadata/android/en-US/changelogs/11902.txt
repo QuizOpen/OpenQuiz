@@ -1,0 +1,1 @@
+First release on F-Droid: games against friends and random opponents, leaderboards, community question catalogue.

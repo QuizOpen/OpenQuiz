@@ -415,21 +415,32 @@ s_fdroid_fork() {
 s_fdroid_mr() {
   stage "F-Droid: Eintrag schreiben und Merge Request stellen"
   local yml="$FDROIDDATA_DIR/metadata/de.openquiz.app.yml"
-  say "Vorlage: fdroid/de.openquiz.app.yml, eingesetzt wird $LATEST_TAG (versionCode $VERSION_CODE)."
+  local commit_hash
+  commit_hash="$(git rev-parse "$LATEST_TAG^{commit}")"
+  say "Vorlage: fdroid/de.openquiz.app.yml, eingesetzt wird $LATEST_TAG (versionCode $VERSION_CODE, Commit $commit_hash)."
+  # F-Droid verlangt den vollen Hash im Feld commit, kein Tag. Die Fastlane-Dateien müssen in diesem Stand liegen.
+  local meta=fastlane/metadata/android
+  for f in "$meta/en-US/title.txt" "$meta/en-US/short_description.txt" "$meta/en-US/full_description.txt" "$meta/en-US/images/icon.png" "$meta/en-US/changelogs/$VERSION_CODE.txt"; do
+    [[ -f "$f" ]] || warn "Fehlt in diesem Stand (F-Droid liest es von hier): $f"
+  done
   git -C "$FDROIDDATA_DIR" checkout -q -B de.openquiz.app
-  sed -e "s/1\.1\.0/$VERSION/g" -e "s/10100/$VERSION_CODE/g" fdroid/de.openquiz.app.yml >"$yml"
-  grep -n -E 'versionName|versionCode|commit:|APP_VERSION|CurrentVersion' "$yml" | sed 's/^/    /'
+  # Die Kommentare der Vorlage (deutsch, für uns) kommen nicht in den Merge Request.
+  sed -e '/^#/d' -e "s/@VERSION_CODE@/$VERSION_CODE/g" -e "s/@VERSION@/$VERSION/g" -e "s/@COMMIT@/$commit_hash/g" fdroid/de.openquiz.app.yml >"$yml"
+  grep -n -E 'AuthorName|versionName|versionCode|commit:|APP_VERSION|CurrentVersion' "$yml" | sed 's/^/    /'
   printf '\n'
   warn "Rechne mit Rückfragen im Merge Request: Die Vorlage installiert Node per apt, die App braucht Node 24."
   note "Die F-Droid-Buildmaschine hat vermutlich ein älteres Node; die Reviewer sagen dir, wie sie es lösen wollen."
   git -C "$FDROIDDATA_DIR" add metadata/de.openquiz.app.yml
-  git -C "$FDROIDDATA_DIR" commit -q -m "New App: de.openquiz.app" || note "Nichts Neues zu committen."
+  git -C "$FDROIDDATA_DIR" commit -q -m "New app: OpenQuiz" || note "Nichts Neues zu committen."
   if confirm "Branch jetzt zu GitLab pushen?"; then
     git -C "$FDROIDDATA_DIR" push -u origin de.openquiz.app ||
       warn "Push fehlgeschlagen (Anmeldung bei GitLab per Token oder SSH?). Hole ihn nach: git -C $FDROIDDATA_DIR push -u origin de.openquiz.app"
   fi
   open_url "https://gitlab.com/$GITLAB_USER/fdroiddata/-/merge_requests/new?merge_request%5Bsource_branch%5D=de.openquiz.app"
-  step "Titel: New App: de.openquiz.app. Die Checkliste in der Beschreibung abhaken."
+  step "Titel: New app: OpenQuiz. Abstract schreiben (Funktionen, Screenshots, warum es die App gibt) und die Checkliste abhaken."
+  step "Ehrlich begründen, was die Checkliste nicht erfüllt: unter drei Monate öffentliche Entwicklung (Quality 6), keine reproduzierbaren"
+  step "  Builds (keine signierten Release-APKs), kein Auto-Update (die Version kommt aus dem Git-Tag, nicht aus einer Datei)."
+  step "Fork öffentlich, Branch nicht geschützt (GitLab: Einstellungen → Repository → Branch-Regeln)."
   step "Ziel-Branch: fdroid/fdroiddata master. Merge Request erstellen."
   step "Die Pipeline (Lint, Schema) muss grün werden; Reviewer melden sich dort. Das dauert Tage bis Wochen."
   note "Texte und Icon liest F-Droid aus fastlane/metadata im Repository, dafür ist nichts nötig."
