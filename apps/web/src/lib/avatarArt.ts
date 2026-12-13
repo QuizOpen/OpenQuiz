@@ -3,7 +3,7 @@
  * Eingaben kommen nur aus dem festen Katalog in `@openquiz/core` (`parseAvatar` lehnt alles andere ab),
  * deshalb darf das Ergebnis als Markup eingesetzt werden.
  */
-import type { AvatarAnimal, AvatarExtra, AvatarSpec } from '@openquiz/core';
+import type { AvatarAnimal, AvatarExtra, AvatarFrame, AvatarSpec } from '@openquiz/core';
 
 const D = '#2C2C2A';
 const OL = `stroke="${D}" stroke-width="2.5" stroke-linejoin="round"`;
@@ -58,6 +58,16 @@ export const EXTRA_NAMES: Record<AvatarExtra, { de: string; en: string }> = {
   partyhut: { de: 'Partyhut', en: 'Party hat' },
   krone: { de: 'Krone', en: 'Crown' },
   bluete: { de: 'Blüte', en: 'Flower' },
+  sonnenbrille: { de: 'Sonnenbrille', en: 'Sunglasses' },
+  schal: { de: 'Schal', en: 'Scarf' },
+  kopfhoerer: { de: 'Kopfhörer', en: 'Headphones' },
+};
+
+export const FRAME_NAMES: Record<AvatarFrame, { de: string; en: string }> = {
+  none: { de: 'Ohne', en: 'None' },
+  punkte: { de: 'Punkte', en: 'Dots' },
+  lorbeer: { de: 'Lorbeer', en: 'Laurel' },
+  strahlen: { de: 'Strahlen', en: 'Rays' },
 };
 
 /** Ein gezeichnetes Tier und wo Augen und Scheitel liegen (für Brille und Hüte). */
@@ -595,6 +605,26 @@ function extraSvg(extra: AvatarExtra, art: Art): string {
           .map(([x, yy, r]) => circle(x, yy, r, '#F4C0D1', `stroke="${D}" stroke-width="1.5"`))
           .join('') + circle(71, top + 5, 3, '#FAC775', `stroke="${D}" stroke-width="1.2"`)
       );
+    case 'sonnenbrille': {
+      const [l, r] = [50 - dx, 50 + dx];
+      const glass = (x: number) => `<path d="M${x} ${y - 5}h16l-2 9q-6 4 -12 0z" fill="${D}" stroke="${D}" stroke-width="2" stroke-linejoin="round"/>`;
+      return (
+        glass(l - 9) +
+        glass(r - 7) +
+        line(`M${l + 6} ${y - 3}q${dx - 6} -3 ${2 * dx - 12} 0`) +
+        line(`M${l - 5} ${y - 2}h4 M${r - 3} ${y - 2}h4`, WHITE, 1.8)
+      );
+    }
+    case 'schal':
+      return (
+        `<g fill="#0F766E" stroke="${D}" stroke-width="2" stroke-linejoin="round"><path d="M25 78q25 14 50 0l3 9q-28 16 -56 0z"/><path d="M60 89l12 -2l3 13h-12z"/></g>` +
+        line('M34 85l2 8 M46 88v9 M64 95h9', '#FDE68A', 2.5)
+      );
+    case 'kopfhoerer':
+      return (
+        line(`M20 ${y}C18 ${top - 14} 82 ${top - 14} 80 ${y}`, D, 5) +
+        [13, 75].map((x) => `<rect x="${x}" y="${y - 9}" width="12" height="21" rx="6" fill="#4338CA" stroke="${D}" stroke-width="2.5"/>`).join('')
+      );
   }
 }
 
@@ -603,6 +633,39 @@ export function avatarSvg(spec: AvatarSpec): string {
   const art = ANIMALS[spec.animal]();
   const bg = AVATAR_BACKGROUNDS[spec.color] ?? AVATAR_BACKGROUNDS[0];
   return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="${bg}"/>${art.svg}${extraSvg(spec.extra, art)}</svg>`;
+}
+
+/** Punkt auf einem Kreis um die Mitte des Rahmens. */
+function onFrame(deg: number, radius: number): [number, number] {
+  const a = (deg * Math.PI) / 180;
+  return [Math.round((70 + radius * Math.cos(a)) * 10) / 10, Math.round((70 + radius * Math.sin(a)) * 10) / 10];
+}
+
+/** Rahmen um den Avatar, im 140er Feld; der Avatar ist darin der Kreis mit Radius 50 in der Mitte. */
+export function frameSvg(frame: Exclude<AvatarFrame, 'none'>): string {
+  const rim = (r: number, color: string, width: number) => circle(70, 70, r, 'none', `stroke="${color}" stroke-width="${width}"`);
+  let body: string;
+  if (frame === 'punkte') {
+    const dots = Array.from({ length: 16 }, (_, i) => circle(...onFrame(i * 22.5, 63), 4.2, i % 2 ? '#FBBF24' : '#4338CA'));
+    body = rim(55, '#4338CA', 4) + dots.join('');
+  } else if (frame === 'lorbeer') {
+    const leaves = [100, 122, 144, 166, 188, 210, 232]
+      .flatMap((a) => [a, 180 - a])
+      .map((a) => {
+        const [x, y] = onFrame(a, 59);
+        const turn = a + (a > 90 && a < 270 ? 60 : 120);
+        return ellipse(x, y, 11, 5, '#15803D', `stroke="#052E16" stroke-width="1" transform="rotate(${turn} ${x} ${y})"`);
+      });
+    body = rim(53, '#15803D', 3) + leaves.join('') + circle(70, 130, 5, '#FBBF24', `stroke="${D}" stroke-width="1.5"`);
+  } else {
+    const rays = Array.from({ length: 18 }, (_, i) => {
+      const a = i * 20;
+      const points = [onFrame(a - 6, 53), onFrame(a, i % 2 ? 63 : 70), onFrame(a + 6, 53)].join(' ');
+      return poly(points, '#FBBF24', 'stroke="#92400E" stroke-width="1.2" stroke-linejoin="round"');
+    });
+    body = rays.join('') + rim(53, '#D97706', 5);
+  }
+  return `<svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
 }
 
 /** Platzhalter für einen fehlenden Gegner (Einladung offen, Konto gelöscht). */

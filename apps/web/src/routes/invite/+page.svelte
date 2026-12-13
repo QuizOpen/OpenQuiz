@@ -43,6 +43,12 @@
     }
   }
 
+  /** „Bilanz 4 : 3 · du führst“ */
+  function recordText({ nickname, record }: Friend) {
+    const lead = record.won > record.lost ? t('h2h.youLead') : record.won < record.lost ? t('h2h.theyLead', { name: nickname }) : t('h2h.even');
+    return `${t('h2h.short', { score: `${record.won}\u00a0:\u00a0${record.lost}` })} · ${lead}`;
+  }
+
   async function remove(friend: Friend) {
     if (!confirm(t('friends.confirmRemove', { name: friend.nickname }))) return;
     try {
@@ -61,7 +67,13 @@
       <ul class="friends">
         {#each friends as f (f.id)}
           <li class="row between">
-            <span class="row who"><Avatar id={f.id} avatar={f.avatar} size={40} /><strong class="name">{f.nickname}</strong></span>
+            <span class="row who">
+              <Avatar id={f.id} avatar={f.avatar} flame={f.flame} size={40} />
+              <span class="text">
+                <strong class="name">{f.nickname}</strong>
+                {#if f.record.won + f.record.drawn + f.record.lost}<span class="muted record">{recordText(f)}</span>{/if}
+              </span>
+            </span>
             <div class="row">
               <button class:secondary={!!f.gameId} disabled={busy !== null} onclick={() => play(f)}>
                 {f.gameId ? t('friends.toGame') : t('friends.play')}
@@ -94,7 +106,9 @@
   .friends { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
   .friends li { gap: 0.75rem; }
   .who { min-width: 0; gap: 0.6rem; }
+  .text { display: flex; flex-direction: column; min-width: 0; }
   .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .record { font-size: 0.8rem; }
   .icon { display: grid; place-items: center; padding: 0 0.7rem; align-self: stretch; }
   svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 </style>

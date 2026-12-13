@@ -66,9 +66,11 @@ wartet nicht, sondern macht mit der nächsten Partie weiter. Die Zeit läuft ers
 - Nach 24 Stunden ohne Zug gibt es eine Erinnerung und 4 Stunden vor Ablauf eine letzte; nach 72 Stunden gilt die
   Partie als aufgegeben. Haben bis
   dahin noch nicht beide die erste Runde gespielt, wird sie stattdessen abgebrochen: kein Sieger, keine Wertung,
-  keine XP. Bei Zufallspartien passiert das schon nach 24 Stunden.
+  keine XP für die Partie. Bei Zufallspartien passiert das schon nach 24 Stunden.
   Du kannst auch selbst aufgeben; das zählt immer als Niederlage.
 - Bist du seit 12 Stunden am Zug und warst in der Zeit nicht da, bekommst du einmal eine Benachrichtigung.
+- Droht eine Serie ab 3 Tagen zu reißen und bist du irgendwo am Zug, wirst du abends (ab 19 Uhr) einmal gewarnt,
+  außer du wurdest an dem Tag schon erinnert. Abschalten kannst du das im Benutzermenü.
 - Beendet dein Gegner die Partie, steht sie bei dir oben unter „Neue Ergebnisse“, ohne den Ausgang zu verraten, bis du
   ihn dir angesehen hast (längstens sieben Tage).
 - Gäste können 5 Partien gleichzeitig spielen, Spieler mit verknüpfter E-Mail-Adresse 30, Admins beliebig viele.
@@ -125,14 +127,20 @@ stärker als bei einem Sieg gegen einen schwächeren.
 ## Fortschritt, Ranglisten und Avatar
 
 - **XP und Level:** Jede Partie bringt Erfahrungspunkte, Siege mehr als Niederlagen. Wer an aufeinanderfolgenden Tagen
-  spielt, baut eine **Serie** auf und bekommt Bonus-XP. Auch angenommene Fragen und Korrekturen geben XP.
+  mindestens eine Frage beantwortet, baut eine **Serie** auf und bekommt Bonus-XP; je 7 Tage gibt es einen Schutztag
+  (höchstens 2), der einen verpassten Tag überbrückt. Auch angenommene Fragen und Korrekturen geben XP. Die
+  Startseite zeigt die laufende Woche, die Statistik die längste Serie; ab 7 Tagen sehen andere die Serie als Flamme
+  an deinem Avatar (neue Farbe bei 30, 100 und 365 Tagen). Jedes neue Level zeigt eine Medaille, und Level schalten
+  Teile für den Avatar frei: Zubehör bei 3, 5 und 8, Rahmen bei 10, 15 und 20.
 - **Ranglisten:** Die **Wochenrangliste** (XP, wird jeden Montag um 0 Uhr zurückgesetzt), die **Gesamtrangliste**
   nach Elo und die **Autoren-Rangliste** (angenommene Fragen). Du erscheinst nach 3 gespielten Partien. Mit „Nur
   gesicherte Konten“ blendest du Gäste aus.
 - **Statistik:** Auf der Startseite stehen Partien, Siegquote und Trefferquote, „Mehr Statistiken“ öffnet die Seite mit
   Siegen, Niederlagen und Unentschieden, deiner **Trefferquote gesamt** und allen Kategorien von gut nach schlecht (die
   besten und schwächsten drei farbig hervorgehoben), deiner am häufigsten und am seltensten gewählten Kategorie und den
-  Gegnern, gegen die du am häufigsten gewonnen oder verloren hast.
+  Gegnern, gegen die du am häufigsten gewonnen oder verloren hast. Je Kategorie gibt es außerdem eine
+  **Meisterschaft** (Bronze, Silber, Gold bei 25, 100 und 300 richtigen Antworten). Die Bilanz gegen einen Gegner
+  steht beim Ergebnis einer Partie und in der Freundesliste.
 - **Avatar:** Wähle aus über 30 gezeichneten Tieren, 10 Hintergrundfarben und etwas Zubehör wie Brille, Krone oder Partyhut – oder würfle.
 - **Spitzname:** Gäste bekommen einen zufälligen Namen, den du jederzeit im Benutzermenü änderst.
 
@@ -179,7 +187,9 @@ aus Beiträgen der Spieler, und sie wachsen weiter. Damit sie gut bleiben, kann 
 
 1. **Fragen melden.** Ist eine Frage falsch, veraltet, unklar oder anstößig, meldest du sie nach der Runde. Melden
    können Spieler, die die Frage in einer Partie gesehen haben; Meldungen registrierter Spieler zählen mehr als die von
-   Gästen. Genügend Meldungen **sperren** eine Frage, bis jemand sie geprüft hat.
+   Gästen. Genügend Meldungen **sperren** eine Frage, bis jemand sie geprüft hat. Damit niemand das Spiel lahmlegen
+   kann, sind höchstens 10 Meldungen pro Konto in 24 Stunden möglich, und die letzten spielbaren Fragen einer Kategorie
+   werden nicht automatisch gesperrt.
 2. **Fragen und Korrekturen einreichen.** Wer mindestens 15 Partien gespielt hat, ein gesichertes Konto besitzt und
    seit 7 Tagen dabei ist, wird **Autor** und darf neue Fragen vorschlagen oder bestehende korrigieren.
 3. **Prüfen und freigeben.** Autoren mit mindestens 20 angenommenen Beiträgen und einer Annahmequote von 80 % werden

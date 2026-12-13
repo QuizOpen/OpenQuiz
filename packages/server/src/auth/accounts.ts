@@ -1,4 +1,4 @@
-import { parseAvatar } from '@openquiz/core';
+import { parseAvatar, levelFromXp, requiredLevel } from '@openquiz/core';
 import type { Queryable } from '../db/types';
 import { ACCOUNT_COLUMNS, mapAccount, type Account } from './account-model';
 
@@ -74,10 +74,27 @@ export async function changeNickname(
  * `null` nimmt die Wahl zurück; dann zeigt das Konto wieder den aus der ID abgeleiteten Avatar.
  */
 export async function changeAvatar(db: Queryable, accountId: string, avatar: string | null): Promise<Account> {
-  if (avatar !== null && !parseAvatar(avatar)) throw new AuthError('invalid_avatar', 'Diesen Avatar gibt es nicht');
+  const spec = avatar === null ? null : parseAvatar(avatar);
+  if (avatar !== null && !spec) throw new AuthError('invalid_avatar', 'Diesen Avatar gibt es nicht');
+  if (spec && requiredLevel(spec) > 1) {
+    const { rows } = await db.query<{ xp: number }>('SELECT xp FROM accounts WHERE id = $1 AND deleted_at IS NULL', [accountId]);
+    const level = requiredLevel(spec);
+    if (rows[0] && levelFromXp(rows[0].xp) < level) throw new AuthError('avatar_locked', 'Dafür brauchst du Level {level}', { level });
+  }
   const { rows } = await db.query(
     `UPDATE accounts SET avatar = $2 WHERE id = $1 AND deleted_at IS NULL RETURNING ${ACCOUNT_COLUMNS}`,
     [accountId, avatar],
+  );
+  if (!rows[0]) throw new AuthError('unauthenticated', 'Konto nicht gefunden');
+  return mapAccount(rows[0]);
+}
+
+/** Vermerkt die gezeigte Medaille. Nie höher als das erreichte Level und nie wieder tiefer. */
+export async function markLevelSeen(db: Queryable, accountId: string, level: number): Promise<Account> {
+  const { rows } = await db.query(
+    `UPDATE accounts SET level_seen = GREATEST(level_seen, LEAST($2::int, floor(sqrt(GREATEST(xp, 0) / 50.0))::int + 1))
+      WHERE id = $1 AND deleted_at IS NULL RETURNING ${ACCOUNT_COLUMNS}`,
+    [accountId, level],
   );
   if (!rows[0]) throw new AuthError('unauthenticated', 'Konto nicht gefunden');
   return mapAccount(rows[0]);

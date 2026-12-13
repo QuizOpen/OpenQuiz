@@ -61,11 +61,6 @@ export function safeLookup(opts: SafeNetOptions = {}): typeof dnsLookup {
   }) as typeof dnsLookup;
 }
 
-/** HTTPS-Agent mit abgesicherter Namensauflösung, auch für Bibliotheken wie `web-push`. */
-export function safeAgent(opts: SafeNetOptions = {}): https.Agent {
-  return new https.Agent({ lookup: safeLookup(opts), keepAlive: false });
-}
-
 /** Hostname ohne die eckigen Klammern von IPv6-Adressen. */
 function bareHost(url: URL): string {
   return url.hostname.replace(/^\[|\]$/g, '');
@@ -89,11 +84,15 @@ export function validateEndpointUrl(raw: string, opts: SafeNetOptions = {}): URL
   return url;
 }
 
-/** POST an eine nutzerdefinierte Adresse, ohne Weiterleitungen und mit Zeitlimit. */
+/**
+ * POST an eine nutzerdefinierte Adresse, ohne Weiterleitungen. Nur der Status zählt: die Antwort wird nicht gelesen,
+ * und `timeoutMs` gilt für die ganze Anfrage. Ein fremder Server kann so weder Speicher füllen noch die
+ * Verbindung offen halten.
+ */
 export function postSafe(
   url: URL,
-  body: string,
-  headers: Record<string, string>,
+  body: string | Buffer,
+  headers: Record<string, string | number>,
   opts: SafeNetOptions & { timeoutMs?: number } = {},
 ): Promise<{ status: number }> {
   return new Promise((resolve, reject) => {
@@ -108,13 +107,16 @@ export function postSafe(
     const mod = url.protocol === 'https:' ? https : http;
     const req = mod.request(
       url,
-      { method: 'POST', headers: { 'content-length': Buffer.byteLength(body), ...headers }, lookup, timeout: opts.timeoutMs ?? 10_000 },
+      // `agent: false`: jede Anfrage baut ihre eigene Verbindung auf, damit `lookup` jedes Mal prüft.
+      { method: 'POST', headers: { 'content-length': Buffer.byteLength(body), ...headers }, lookup, agent: false },
       (res: http.IncomingMessage) => {
-        res.resume(); // Antwort wird nicht gebraucht
         resolve({ status: res.statusCode ?? 0 });
+        res.destroy();
       },
     );
-    req.on('timeout', () => req.destroy(new Error('Zeitüberschreitung')));
+    // Kein Leerlauf-Zeitlimit (`timeout`): das setzt jedes einzelne Byte zurück.
+    const deadline = setTimeout(() => req.destroy(new Error('Zeitüberschreitung')), opts.timeoutMs ?? 10_000);
+    req.on('close', () => clearTimeout(deadline));
     req.on('error', reject);
     req.end(body);
   });

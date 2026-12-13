@@ -25,6 +25,7 @@ const TEXTS: Record<NotificationKind, { title: Message; body: Message }> = {
   game_finished: { title: 'Partie beendet', body: 'Gewonnen oder verloren? Sieh dir das Ergebnis gegen {name} an.' },
   idle: { title: 'Lange nicht gesehen', body: 'Du bist in deiner Partie gegen {name} am Zug.' },
   last_call: { title: 'Letzte Chance', body: 'Dir bleiben weniger als {hours} Stunden für deinen Zug gegen {name}.' },
+  streak: { title: 'Deine Serie wartet', body: '{days} Tage in Folge. Du bist gegen {name} am Zug.' },
 };
 
 /** `game_finished` meldet auch den frühen Verfall: Dort gibt es keinen Ausgang, nach dem man fragen könnte. */
@@ -48,8 +49,9 @@ export function createNotifier(opts: NotifierOptions): BackgroundNotifier {
     if (subs.length === 0) return;
 
     // Konten haben keine Sprache; die Partie hat eine, und in ihr spielt der Empfänger gerade.
-    const game = await db.query<{ language: string; status: string; nickname: string | null }>(
-      `SELECT g.language, g.status, a.nickname FROM games g
+    const game = await db.query<{ language: string; status: string; nickname: string | null; days: number }>(
+      `SELECT g.language, g.status, a.nickname, me.streak_days AS days FROM games g
+         JOIN accounts me ON me.id = $2
          LEFT JOIN accounts a ON a.id = CASE WHEN g.player0_id = $2 THEN g.player1_id ELSE g.player0_id END
         WHERE g.id = $1`,
       [gameId, accountId],
@@ -63,7 +65,7 @@ export function createNotifier(opts: NotifierOptions): BackgroundNotifier {
       gameId,
       url: `/game/${gameId}`,
       title: renderMessage(title, language),
-      body: renderMessage(body, language, { name, hours: GAME_CONFIG.lastCallBeforeForfeitHours }),
+      body: renderMessage(body, language, { name, hours: GAME_CONFIG.lastCallBeforeForfeitHours, days: game.rows[0]?.days ?? 0 }),
     };
 
     await Promise.all(

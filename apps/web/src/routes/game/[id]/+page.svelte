@@ -1,4 +1,7 @@
 <script lang="ts">
+  import { flameDays } from '@openquiz/core';
+  import HeadToHead from '#lib/HeadToHead.svelte';
+  import LevelMedal from '#lib/LevelMedal.svelte';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { onMount, untrack } from 'svelte';
@@ -228,8 +231,8 @@
     return view.winner === mySlot ? { text: t('game.won'), cls: 'pill-ok' } : { text: t('game.lost'), cls: 'pill-bad' };
   });
   const opponentName = $derived(detail?.opponent?.nickname ?? (detail?.status === 'waiting' ? '…' : t('common.deletedPlayer')));
-  const me = $derived({ id: session.account?.id ?? null, avatar: session.account?.avatar ?? null, nickname: session.account?.nickname ?? t('game.you') });
-  const opponent = $derived({ id: detail?.opponent?.id ?? null, avatar: detail?.opponent?.avatar ?? null, nickname: opponentName });
+  const me = $derived({ id: session.account?.id ?? null, avatar: session.account?.avatar ?? null, flame: flameDays(session.account?.streakDays ?? 0), nickname: session.account?.nickname ?? t('game.you') });
+  const opponent = $derived({ id: detail?.opponent?.id ?? null, avatar: detail?.opponent?.avatar ?? null, flame: detail?.opponent?.flame ?? 0, nickname: opponentName });
   const modeLabel = $derived(detail?.mode === 'random' ? t('common.randomOpponent') : t('game.friendGame'));
   /** Zu Beginn (noch keine eigene Antwort) stehen sich die Avatare groß gegenüber, außerhalb einer laufenden Frage. */
   const duelStart = $derived(
@@ -245,6 +248,8 @@
     seenId = id;
     // Schlägt das fehl, bleibt die Partie auf der Startseite als neu stehen; der nächste Aufruf versucht es wieder.
     void api('POST', '/games/:id/seen', { params: { id } }).catch(() => (seenId = ''));
+    // Die Partie hat XP gebracht: neu laden, damit ein Levelaufstieg hier seine Medaille bekommt.
+    void session.refresh().catch(() => {});
   });
 
   // Sieg: Konfetti, einmal je Partie und Gerät (auch wenn man das Ende erst später öffnet).
@@ -289,8 +294,8 @@
   <div class="card stack">
     <h1>{detail.lapsed ? t('game.lapsedTitle') : t('game.cancelledTitle')}</h1>
     <div class="finale">
-      <div class="finalist"><Avatar id={me.id} avatar={me.avatar} size={64} /><span class="fname">{me.nickname}</span></div>
-      <div class="finalist"><Avatar id={opponent.id} avatar={opponent.avatar} size={64} /><span class="fname">{opponentName}</span></div>
+      <div class="finalist"><Avatar id={me.id} avatar={me.avatar} flame={me.flame} size={64} /><span class="fname">{me.nickname}</span></div>
+      <div class="finalist"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={64} /><span class="fname">{opponentName}</span></div>
     </div>
     <p class="muted">
       {detail.lapsed ? t('game.lapsedText') : view?.mySlot === 1 ? t('game.cancelledByYou') : t('game.cancelledByOpponent', { name: opponentName })}
@@ -311,13 +316,13 @@
     {:else}
       <div class="card scoreboard">
         <div class="player">
-          <Avatar id={me.id} avatar={me.avatar} size={48} />
+          <Avatar id={me.id} avatar={me.avatar} flame={me.flame} size={48} />
           <div class="muted pname">{me.nickname}</div>
           <div class="big">{view.scores[mySlot]}</div>
         </div>
         <div class="muted">{modeLabel}</div>
         <div class="player">
-          <Avatar id={opponent.id} avatar={opponent.avatar} size={48} />
+          <Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={48} />
           <div class="muted pname">{opponentName}</div>
           <div class="big">{view.scores[mySlot === 0 ? 1 : 0]}</div>
         </div>
@@ -347,8 +352,8 @@
               disabled={busy || !!feedback}
               onclick={() => turnFlow.answer(i)}
               >{text}{#if mine || theirs}<span class="pins"
-                  >{#if mine}<span class="pin"><Avatar id={me.id} avatar={me.avatar} size={32} label={t('game.youChose')} /></span>{/if}{#if theirs}<span class="pin theirs"
-                      ><Avatar id={opponent.id} avatar={opponent.avatar} size={32} label={t('game.opponentChose', { name: opponentName })} /></span
+                  >{#if mine}<span class="pin"><Avatar id={me.id} avatar={me.avatar} flame={me.flame} size={32} label={t('game.youChose')} /></span>{/if}{#if theirs}<span class="pin theirs"
+                      ><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={32} label={t('game.opponentChose', { name: opponentName })} /></span
                     >{/if}</span
                 >{/if}</button>
           {/each}
@@ -357,18 +362,19 @@
               {feedback.correct ? t('game.correct') : feedback.timedOut ? t('game.timeUp') : t('game.wrong')}
             </p>
             {#if feedback.opponent && feedback.opponent.choice === null}
-              <p class="muted opp-timeout"><span class="pin-inline"><Avatar id={opponent.id} avatar={opponent.avatar} size={24} /></span>{t('game.opponentTimedOut', { name: opponentName })}</p>
+              <p class="muted opp-timeout"><span class="pin-inline"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={24} /></span>{t('game.opponentTimedOut', { name: opponentName })}</p>
             {/if}
           {/if}
         </div>
       </div>
     {:else if result}
+      <LevelMedal delayMs={1500} />
       <div class="card stack">
         <div class="finale" class:draw={view.winner === 'draw'}>
           {#each [{ p: me, slot: mySlot }, { p: opponent, slot: mySlot === 0 ? 1 : 0 }] as side (side.slot)}
             <div class="finalist" class:winner={view.winner === side.slot} class:loser={view.winner !== 'draw' && view.winner !== side.slot}>
               <div class="portrait">
-                <Avatar id={side.p.id} avatar={side.p.avatar} size={view.winner === side.slot ? 80 : 64} />
+                <Avatar id={side.p.id} avatar={side.p.avatar} flame={side.p.flame} size={view.winner === side.slot ? 80 : 64} />
                 {#if view.winner === side.slot}<span class="trophy" aria-hidden="true">🏆</span>{/if}
               </div>
               <span class="fname">{side.p.nickname}</span>
@@ -380,6 +386,7 @@
         {#if detail.eloChange !== null}
           <p>Elo: <strong>{detail.eloChange >= 0 ? '+' : ''}{detail.eloChange}</strong></p>
         {/if}
+        {#if detail.record}<HeadToHead record={detail.record} name={opponentName} />{/if}
         <div class="row wrap">
           {#if detail.opponent}<button onclick={rematch}>{t('game.rematch')}</button>{/if}
           <NextGame currentId={id} newOpponent />
@@ -417,7 +424,7 @@
     {:else}
       <div class="card stack">
         <div class="waiting">
-          <span class="thinker"><Avatar id={opponent.id} avatar={opponent.avatar} size={56} /><span class="thought" aria-hidden="true"><span></span><span></span><span></span></span></span>
+          <span class="thinker"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={56} /><span class="thought" aria-hidden="true"><span></span><span></span><span></span></span></span>
           <h2>{t('game.opponentsTurn', { name: opponentName })}</h2>
         </div>
         {#if APP_MODE || (notifications.enabled && notifications.push)}
@@ -436,8 +443,8 @@
       <div class="rounds">
         <div class="round head">
           <h2>{t('game.rounds')}</h2>
-          <span class="who"><Avatar id={me.id} avatar={me.avatar} size={28} label={t('game.yourAnswers')} /></span>
-          <span class="who"><Avatar id={opponent.id} avatar={opponent.avatar} size={28} label={t('game.opponentAnswers')} /></span>
+          <span class="who"><Avatar id={me.id} avatar={me.avatar} flame={me.flame} size={28} label={t('game.yourAnswers')} /></span>
+          <span class="who"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={28} label={t('game.opponentAnswers')} /></span>
         </div>
         {#each view.rounds as r, i (i)}
           {@const current = turn?.roundIndex === i && detail.status === 'active'}
@@ -460,13 +467,13 @@
                       {#each q.answers as text, n (n)}
                         <li class:ok={n === q.correctIndex} class:bad={n === q.myChoice && !q.correct} class:theirs={q.opponentAnswer?.choice === n}>
                           {text}{#if n === q.correctIndex}&nbsp;✓{/if}{#if n === q.myChoice}&nbsp;<span class="muted">{t('game.yourChoice')}</span>{/if}
-                          {#if q.opponentAnswer?.choice === n}<span class="rpin"><Avatar id={opponent.id} avatar={opponent.avatar} size={22} label={t('game.opponentChose', { name: opponentName })} /></span>{/if}
+                          {#if q.opponentAnswer?.choice === n}<span class="rpin"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={22} label={t('game.opponentChose', { name: opponentName })} /></span>{/if}
                         </li>
                       {/each}
                     </ul>
                     {#if q.myChoice === null}<p class="muted small">{t('game.timeUp')}</p>{/if}
                     {#if q.opponentAnswer && q.opponentAnswer.choice === null}
-                      <p class="muted small opp-timeout"><span class="pin-inline"><Avatar id={opponent.id} avatar={opponent.avatar} size={20} /></span>{t('game.opponentTimedOut', { name: opponentName })}</p>
+                      <p class="muted small opp-timeout"><span class="pin-inline"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={20} /></span>{t('game.opponentTimedOut', { name: opponentName })}</p>
                     {/if}
                     {#if reportState[q.questionId]}
                       <p class="pill-ok small">{t('game.thanksReport')}{reportState[q.questionId] === 'locked' ? t('game.underReview') : ''}</p>
@@ -531,7 +538,9 @@
   .finalist { display: grid; justify-items: center; gap: 0.25rem; min-width: 0; }
   .portrait { position: relative; line-height: 0; }
   .fname { font-weight: 600; max-width: 8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .finalist.winner :global(.avatar) { box-shadow: 0 0 0 4px var(--accent); animation: cheer 1.2s cubic-bezier(0.3, 1.6, 0.5, 1) 0.2s 3 both; }
+  .finalist.winner :global(.avatar) { animation: cheer 1.2s cubic-bezier(0.3, 1.6, 0.5, 1) 0.2s 3 both; }
+  /* Ein selbst gewählter Rahmen ersetzt den Siegerring. */
+  .finalist.winner :global(.avatar:not(.framed)) { box-shadow: 0 0 0 4px var(--accent); }
   .finalist.loser :global(.avatar) { filter: grayscale(0.6); opacity: 0.8; }
   .finale.draw .finalist :global(.avatar) { animation: cheer 1.4s ease-in-out 0.2s 2; }
   /* Der Pokal steht vor dem Avatar: Der Avatar hat durch seine Animation einen eigenen Stapelkontext und würde ihn sonst überdecken. */

@@ -9,6 +9,7 @@
 
   let creator = $state<string | null>(null);
   let creatorAvatar = $state<string | null>(null);
+  let creatorFlame = $state(0);
   let expired = $state(false);
   let language = $state<string | null>(null);
   let error = $state('');
@@ -22,6 +23,7 @@
       const info = await api('GET', '/invites/:code', { params: { code } });
       creator = info.creator.nickname;
       creatorAvatar = info.creator.avatar;
+      creatorFlame = info.creator.flame;
       expired = info.expired;
       language = info.language ?? null;
     } catch (e) {
@@ -49,7 +51,7 @@
   {#if loading}
     <p class="muted">{t('join.loading')}</p>
   {:else if creator && !expired}
-    <div class="challenger"><Avatar avatar={creatorAvatar} size={104} /></div>
+    <div class="challenger"><Avatar avatar={creatorAvatar} flame={creatorFlame} size={104} /></div>
     <h1>{t('join.challenge', { name: creator })}</h1>
     <p class="muted">{t('join.rules')}</p>
     {#if language && language !== i18n.lang}<p class="badge">{t('join.otherLanguage', { language: languageName(language) })}</p>{/if}

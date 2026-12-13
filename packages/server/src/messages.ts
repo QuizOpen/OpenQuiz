@@ -27,6 +27,7 @@ const CATALOG = {
   'Der Spitzname braucht mindestens einen Buchstaben': 'The nickname needs at least one letter',
   'Der Spitzname muss 3 bis 24 Zeichen lang sein': 'The nickname must be 3 to 24 characters long',
   'Diesen Avatar gibt es nicht': 'This avatar does not exist',
+  'Dafür brauchst du Level {level}': 'You need level {level} for this',
   'Dieser Spitzname ist nicht erlaubt': 'This nickname is not allowed',
   'Dieser Spitzname ist reserviert': 'This nickname is reserved',
   'Dieser Spitzname ist schon vergeben': 'This nickname is already taken',
@@ -105,6 +106,8 @@ const CATALOG = {
   'Diese Frage kann nicht korrigiert werden': 'This question cannot be corrected',
   'Du hast für diese Frage schon eine Korrektur eingereicht': 'You have already submitted a correction for this question',
   'Die Korrektur ändert nichts': 'The correction does not change anything',
+  'Du kannst höchstens {limit} Fragen am Tag melden. Bitte versuch es später wieder.':
+    'You can report at most {limit} questions per day. Please try again later.',
   'Du hast schon {limit} Beiträge in Prüfung. Bitte warte, bis einige bearbeitet sind.':
     'You already have {limit} contributions in review. Please wait until some have been processed.',
   'Dieser Beitrag wurde schon entschieden': 'This contribution has already been decided',
@@ -144,6 +147,8 @@ const CATALOG = {
   'Dir bleiben weniger als {hours} Stunden für deinen Zug gegen {name}.':
     'You have less than {hours} hours left for your move against {name}.',
   'Lange nicht gesehen': 'Long time no see',
+  'Deine Serie wartet': 'Your streak is waiting',
+  '{days} Tage in Folge. Du bist gegen {name} am Zug.': '{days} days in a row. It is your turn against {name}.',
   'Du bist in deiner Partie gegen {name} am Zug.': 'It is your turn in your game against {name}.',
   'Gewonnen oder verloren? Sieh dir das Ergebnis gegen {name} an.': 'Won or lost? See your result against {name}.',
   'Deine Partie gegen {name} ist verfallen.': 'Your game against {name} has expired.',

@@ -313,7 +313,7 @@ describe('Freundespartie über die API', () => {
 
     // Einladungsvorschau braucht kein Konto und verrät keine IDs.
     const preview = await call('GET', `/api/invites/${inviteCode}`);
-    expect(preview.body).toEqual({ creator: { nickname: 'Alice', avatar: formatAvatar(defaultAvatar(alice.id)) }, expired: false, language: 'de' });
+    expect(preview.body).toEqual({ creator: { nickname: 'Alice', avatar: formatAvatar(defaultAvatar(alice.id)), flame: 0 }, expired: false, language: 'de' });
 
     expect((await call('POST', `/api/invites/${inviteCode}/join`)).status).toBe(401);
     expect((await call('POST', `/api/invites/${inviteCode}/join`, { token: alice.token })).body.error.code).toBe('self_join');
@@ -386,7 +386,7 @@ describe('Freundespartie über die API', () => {
     expect((await call('POST', `/api/friends/${bobId}`, { token: alice.token })).status).toBe(200);
     expect((await call('GET', `/api/games/${gameId}`, { token: alice.token })).body.opponentIsFriend).toBe(true);
     expect((await call('GET', '/api/friends', { token: alice.token })).body.friends).toEqual([
-      { id: bobId, nickname: 'Bob', avatar: null, isGuest: true, gameId: null },
+      { id: bobId, nickname: 'Bob', avatar: null, flame: 0, isGuest: true, gameId: null, record: { won: 1, lost: 0, drawn: 0 } },
     ]);
 
     const challenge = await call('POST', `/api/friends/${bobId}/game`, { token: alice.token });
@@ -408,7 +408,7 @@ describe('Freundespartie über die API', () => {
     expect((await call('POST', '/api/invite-link', { token: alice.token })).body.inviteCode).toBe(inviteCode);
 
     const preview = await call('GET', `/api/invites/${inviteCode}`);
-    expect(preview.body).toEqual({ creator: { nickname: 'Alice', avatar: formatAvatar(defaultAvatar(alice.id)) }, expired: false, language: 'de' });
+    expect(preview.body).toEqual({ creator: { nickname: 'Alice', avatar: formatAvatar(defaultAvatar(alice.id)), flame: 0 }, expired: false, language: 'de' });
 
     const joined = await call('POST', `/api/invites/${inviteCode}/join`, { token: bob.token });
     expect(joined.status).toBe(200);
@@ -619,11 +619,28 @@ describe('Rollen über die API', () => {
 });
 
 describe('Ranglisten und Fortschritt über die API', () => {
+  it('meldet einen Levelaufstieg, bis die Medaille gezeigt wurde', async () => {
+    const guest = await newGuest();
+    expect((await call('GET', '/api/me', { token: guest.token })).body.account.levelUp).toBeNull();
+    // 450 XP sind Level 4.
+    await env.deps.db.query('UPDATE accounts SET xp = 450 WHERE id = $1', [guest.id]);
+    expect((await call('GET', '/api/me', { token: guest.token })).body.account.levelUp).toEqual({ from: 1, to: 4 });
+    const seen = await call('POST', '/api/me/level-seen', { token: guest.token, body: { level: 4 } });
+    expect(seen.body.account.levelUp).toBeNull();
+
+    const locked = await call('PATCH', '/api/me', { token: guest.token, body: { avatar: 'kuh-1-0-1' } });
+    expect(locked.status).toBe(403);
+    expect(locked.body.error).toMatchObject({ code: 'avatar_locked' });
+  });
+
   it('liefert Level und Serie im Konto und die Ranglisten öffentlich', async () => {
     const guest = await newGuest();
     const me = await call('GET', '/api/me', { token: guest.token });
     expect(me.body.account.level).toMatchObject({ level: 1, xp: 0 });
-    expect(me.body.account).toMatchObject({ streakDays: 0, playedToday: false });
+    expect(me.body.account).toMatchObject({ streakDays: 0, longestStreak: 0, streakShields: 0, nextShieldIn: 7, streakWarning: true, playedToday: false });
+    expect(me.body.account.streakWeek).toHaveLength(7);
+    const off = await call('PATCH', '/api/me', { token: guest.token, body: { streakWarning: false } });
+    expect(off.body.account.streakWarning).toBe(false);
 
     const empty = await call('GET', '/api/leaderboards/weekly');
     expect(empty.status).toBe(200);

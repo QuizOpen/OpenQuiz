@@ -64,9 +64,11 @@ you do not wait, you carry on with your next game. The clock only starts when yo
   (see [the question catalogue](#the-question-catalogue-report-mistakes-contribute-questions)).
 - After 24 hours without a move there is a reminder and another one 4 hours before time runs out; after 72 hours the game
   counts as given up. If both players have not
-  yet played the first round by then, it is cancelled instead: no winner, no rating, no XP. In random games this already happens after 24 hours. You can also give up yourself;
+  yet played the first round by then, it is cancelled instead: no winner, no rating, no XP for the game. In random games this already happens after 24 hours. You can also give up yourself;
   that always counts as a loss.
 - If it has been your turn for 12 hours and you have not been around in that time, you get one notification.
+- If your streak of 3 days or more is about to break and it is your turn somewhere, you are warned once in the evening
+  (from 7 pm), unless you were already reminded that day. You can turn this off in the user menu.
 - If your opponent finishes the game, it appears at the top of your home page under “New results”, without giving away
   the outcome, until you have looked at it (seven days at most).
 - Guests can play 5 games at once, players with a linked email address 30, admins any number.
@@ -122,13 +124,18 @@ beating a weaker one.
 
 ## Progress, leaderboards and avatar
 
-- **XP and levels:** every game earns experience points, wins more than losses. Playing on consecutive days builds a
-  **streak** with bonus XP. Accepted questions and corrections earn XP too.
+- **XP and levels:** every game earns experience points, wins more than losses. Answering at least one question on
+  consecutive days builds a **streak** with bonus XP; every 7 days earn a protection day (at most 2) that covers a missed
+  day. Accepted questions and corrections earn XP too. The start page shows the current week, your statistics the longest
+  streak; from 7 days a flame on your avatar shows it to others (new colours at 30, 100 and 365 days). Every new level
+  brings a medal on screen, and levels unlock parts for your avatar: accessories at 3, 5 and 8, frames at 10, 15 and 20.
 - **Leaderboards:** the **weekly leaderboard** (XP, reset every Monday at midnight), the **overall leaderboard** by Elo and
   the **authors' leaderboard** (accepted questions). You appear after 3 games. “Secured accounts only” hides guests.
 - **Statistics:** the start page shows games, win rate and hit rate; “More statistics” opens a page with wins, losses and
   draws, your **overall hit rate** and all categories from best to worst (the best and weakest three highlighted), your
-  most and least chosen category, and the opponents you have beaten or lost to most often.
+  most and least chosen category, and the opponents you have beaten or lost to most often. Each category also earns a
+  **mastery** (bronze, silver, gold at 25, 100 and 300 correct answers). Your record against an opponent is shown with
+  the result of a game and in the friends list.
 - **Avatar:** choose from more than 30 drawn animals, 10 background colours and accessories such as glasses, a crown or a
   party hat – or roll the dice.
 - **Nickname:** guests get a random name, which you can change in the user menu at any time.
@@ -176,7 +183,9 @@ players' contributions, and they keep growing. Everyone can help to keep them go
 
 1. **Report questions.** If a question is wrong, outdated, unclear or offensive, report it after the round. Players who
    have seen the question in a game can report it; reports from registered players weigh more than those from guests.
-   Enough reports **lock** a question until someone has checked it.
+   Enough reports **lock** a question until someone has checked it. So that nobody can bring the game to a halt, each
+   account can report at most 10 questions in 24 hours, and the last playable questions of a category are never locked
+   automatically.
 2. **Submit questions and corrections.** With at least 15 games played, a secured account and 7 days of membership you
    become an **author** and may propose new questions or correct existing ones.
 3. **Review and approve.** Authors with at least 20 accepted contributions and an acceptance rate of 80 % become

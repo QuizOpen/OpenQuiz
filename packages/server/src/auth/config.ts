@@ -39,6 +39,8 @@ export interface AuthDeps {
   config: AuthConfig;
   /** Uhr; in Tests austauschbar. */
   now?: () => Date;
+  /** Zeitzone der Instanz; beim Zusammenführen zweier Konten entscheidet ihr Kalendertag, welche Serie noch lebt. */
+  timeZone?: string;
   /** Zufallsquelle für Spitznamen; in Tests austauschbar. */
   rng?: () => number;
   /** Meldet Fehler beim Senden der Login-E-Mail, die nach der Antwort passieren. Standard: `console.error`. */

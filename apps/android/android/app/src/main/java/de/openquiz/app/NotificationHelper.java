@@ -31,6 +31,7 @@ final class NotificationHelper {
             case "game_finished": return "Partie beendet";
             case "idle": return "Lange nicht gesehen";
             case "last_call": return "Letzte Chance";
+            case "streak": return "Deine Serie wartet";
             default: return "OpenQuiz";
         }
     }
@@ -43,6 +44,7 @@ final class NotificationHelper {
             case "game_finished": return "Wie ist deine Partie ausgegangen? Sieh nach.";
             case "idle": return "Du bist in einer Partie am Zug.";
             case "last_call": return "Eine Partie läuft in weniger als 4 Stunden ab.";
+            case "streak": return "Du bist am Zug. Beantworte heute eine Frage, um deine Serie zu halten.";
             default: return "";
         }
     }

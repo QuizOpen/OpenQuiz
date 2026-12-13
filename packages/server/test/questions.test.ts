@@ -282,6 +282,41 @@ describe('Meldungen und Sperre', () => {
     expect(await statusOf(qid)).toBe('locked');
   });
 
+  it('sperrt nicht, wenn die Kategorie dadurch aus dem Spiel fiele', async () => {
+    const rows = await deps.db.query<{ id: string }>("SELECT id FROM questions WHERE status = 'approved' AND category_id = 'sport' ORDER BY id");
+    const lockByTwo = async (qid: string) => {
+      const [a, b] = await reporters(2, 'registered', qid);
+      await reportQuestion(deps, a!, qid, 'wrong_answer');
+      return (await reportQuestion(deps, b!, qid, 'wrong_answer')).locked;
+    };
+
+    // 8 freigegebene Fragen: zwei dürfen weg, die sechs letzten bleiben spielbar.
+    expect(await lockByTwo(rows.rows[0]!.id)).toBe(true);
+    expect(await lockByTwo(rows.rows[1]!.id)).toBe(true);
+    expect(await lockByTwo(rows.rows[2]!.id)).toBe(false);
+    expect(await statusOf(rows.rows[2]!.id)).toBe('approved');
+
+    // Die Meldungen liegen trotzdem zur Prüfung vor.
+    const reviewer = await makeUser(deps.db, 'reviewer');
+    const { reportedQuestions } = await getReviewQueue(deps, reviewer);
+    expect(reportedQuestions.find((q) => q.questionId === rows.rows[2]!.id)).toMatchObject({ locked: false, weight: 4 });
+  });
+
+  it('begrenzt, wie viele Fragen ein Konto am Tag meldet', async () => {
+    const rows = await deps.db.query<{ id: string }>("SELECT id FROM questions WHERE status = 'approved' ORDER BY id LIMIT 11");
+    const ids = rows.rows.map((r) => r.id);
+    const p = await makeUser(deps.db, 'player');
+    for (const qid of ids) await markSeen(p, qid);
+
+    for (const qid of ids.slice(0, 10)) await reportQuestion(deps, p, qid, 'unclear');
+    await expectQErr(reportQuestion(deps, p, ids[10]!, 'unclear'), 'limit_reached');
+    // Dieselbe Frage noch einmal zählt nicht.
+    await expect(reportQuestion(deps, p, ids[0]!, 'unclear')).resolves.toEqual({ locked: false });
+
+    env.clock.advance(DAY + 1);
+    await expect(reportQuestion(deps, p, ids[10]!, 'unclear')).resolves.toEqual({ locked: false });
+  });
+
   it('gesperrte Fragen erscheinen im Review mit Meldegründen, nicht aber im Spiel', async () => {
     const qid = await oneApprovedQuestion();
     const [a, b] = await reporters(2, 'registered', qid);

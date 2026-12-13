@@ -1,6 +1,6 @@
-import { generateKeyPairSync } from 'node:crypto';
+import { createECDH, generateKeyPairSync, randomBytes } from 'node:crypto';
 import http from 'node:http';
-import type { AddressInfo } from 'node:net';
+import net, { type AddressInfo } from 'node:net';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
   PushError,
@@ -90,6 +90,58 @@ describe('Netzwerk-Schutz', () => {
       const res = await postSafe(url, '{"a":1}', { 'content-type': 'application/json' }, { allowPrivate: true });
       expect(res.status).toBe(200);
       expect(received[0]!.body).toBe('{"a":1}');
+    });
+
+    it('bricht eine endlose Antwort ab, sobald der Status da ist', async () => {
+      let closed!: () => void;
+      const connectionClosed = new Promise<void>((r) => (closed = r));
+      server.removeAllListeners('request');
+      server.on('request', (_req, res) => {
+        res.writeHead(200);
+        const timer = setInterval(() => res.write('x'.repeat(1024)), 5);
+        res.on('close', () => {
+          clearInterval(timer);
+          closed();
+        });
+      });
+      expect((await postSafe(url, '{}', {}, { allowPrivate: true })).status).toBe(200);
+      await connectionClosed;
+    });
+
+    it('hält eine Gesamtfrist ein, auch wenn die Antwort tröpfelt', async () => {
+      // Jedes Byte setzt das Leerlauf-Zeitlimit zurück, die Kopfzeilen werden so nie fertig.
+      const sockets = new Set<net.Socket>();
+      const slow = net.createServer((socket) => {
+        sockets.add(socket);
+        socket.on('error', () => {});
+        socket.write('HTTP/1.1 200 OK\r\nX-Slow: ');
+        const timer = setInterval(() => socket.write('a'), 20);
+        socket.on('close', () => clearInterval(timer));
+      });
+      await new Promise<void>((r) => slow.listen(0, '127.0.0.1', r));
+      const slowUrl = new URL(`http://127.0.0.1:${(slow.address() as AddressInfo).port}/`);
+      try {
+        await expect(postSafe(slowUrl, '{}', {}, { allowPrivate: true, timeoutMs: 200 })).rejects.toThrow('Zeitüberschreitung');
+      } finally {
+        for (const s of sockets) s.destroy();
+        await new Promise<void>((r) => slow.close(() => r()));
+      }
+    }, 2000);
+
+    it('Web-Push sendet verschlüsselt und wertet nur den Status aus', async () => {
+      const ecdh = createECDH('prime256v1');
+      const keys = { p256dh: ecdh.generateKeys().toString('base64url'), auth: randomBytes(16).toString('base64url') };
+      const send = createWebPushSender({ ...generateVapidKeys(), subject: 'mailto:test@example.org' }, { allowPrivate: true });
+      const target = sub({ channel: 'webpush', endpoint: url.href, keys });
+
+      expect(await send(target, payload)).toBe('ok');
+      expect(received[0]!.headers['content-encoding']).toBe('aes128gcm');
+      expect(received[0]!.headers.authorization).toMatch(/^vapid /);
+      expect(received[0]!.body).not.toContain('Alice');
+      status = 410;
+      expect(await send(target, payload)).toBe('gone');
+      status = 500;
+      expect(await send(target, payload)).toBe('error');
     });
 
     it('UnifiedPush-Sender schickt nur Art und Partie, keinen Namen', async () => {
@@ -266,6 +318,27 @@ describe('Benachrichtigungsdienst', () => {
     await notifier.settled();
     expect(sent[0]!.payload).toMatchObject({ title: 'Letzte Chance', body: 'Dir bleiben weniger als 4 Stunden für deinen Zug gegen Bob.' });
     expect((await listNotifications(env.deps.db, a, 0)).items).toEqual([expect.objectContaining({ kind: 'last_call', gameId })]);
+  });
+
+  it('nennt in der Serien-Warnung die Länge der Serie und den Gegner, in der Sprache der Partie', async () => {
+    const { a, b, sent, sender } = await setup();
+    await env.deps.db.query('UPDATE accounts SET streak_days = 16 WHERE id = $1', [a]);
+    const g: GameDeps = { db: env.deps.db, now: env.deps.now, rng: env.deps.rng };
+    const { inviteCode } = await createFriendGame(g, a);
+    const { gameId } = await joinFriendGame(g, inviteCode, b);
+    await addSubscription(env.deps.db, a, { channel: 'fcm', endpoint: 'tok' }, env.clock.now);
+    const notifier = createNotifier({ db: env.deps.db, now: env.deps.now, senders: { fcm: sender('fcm') } });
+
+    await notifier.notify({ accountId: a, gameId, kind: 'streak' });
+    // Zugestellt wird im Hintergrund; erst danach die Sprache wechseln.
+    await notifier.settled();
+    await env.deps.db.query("UPDATE games SET language = 'en'");
+    await notifier.notify({ accountId: a, gameId, kind: 'streak' });
+    await notifier.settled();
+    expect(sent.map((s) => [s.payload.title, s.payload.body])).toEqual([
+      ['Deine Serie wartet', '16 Tage in Folge. Du bist gegen Bob am Zug.'],
+      ['Your streak is waiting', '16 days in a row. It is your turn against Bob.'],
+    ]);
   });
 
   it('legt zuerst ein Postfach-Eintrag an und stellt dann an alle Geräte zu', async () => {

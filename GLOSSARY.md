@@ -49,7 +49,7 @@ Das vorzeitige Ende einer **Partie**, weil ein **Spieler** aufgibt oder zu lange
 _Avoid_: Forfeit
 
 **Abbruch**:
-Das Ende einer **Partie** ohne Ausgang: durch eine abgelehnte **Revanche** oder **Clubherausforderung** oder weil sie verfällt, bevor beide die erste **Runde** gespielt haben. Eine abgebrochene Partie zählt in keiner Statistik und nicht zum Partie-Limit, bringt weder **Elo** noch XP; gegebene Antworten bleiben nur in der Auswertung der Fragen.
+Das Ende einer **Partie** ohne Ausgang: durch eine abgelehnte **Revanche** oder **Clubherausforderung** oder weil sie verfällt, bevor beide die erste **Runde** gespielt haben. Eine abgebrochene Partie zählt in keiner Statistik und nicht zum Partie-Limit, bringt weder **Elo** noch XP. Gegebene Antworten bleiben in der Auswertung der Fragen und zählen für die **Serie**, deren Bonus zum Tag gehört und nicht zur Partie.
 _Avoid_: Annullierung, Stornierung
 
 ## Clubs
@@ -97,8 +97,31 @@ Die Spielstärke eines **Spielers**, verändert nur durch **Zufallspartien**.
 _Avoid_: Rating, Punkte
 
 **Serie**:
-Die Zahl aufeinanderfolgender Tage, an denen ein **Spieler** mindestens eine **Partie** gespielt hat.
+Die Zahl der Tage in Folge, an denen ein **Spieler** selbst mindestens eine Antwort gewählt hat, ob richtig oder falsch; ein Zeitablauf zählt nicht, und ob dabei eine **Partie** endet, spielt keine Rolle. Ein Tag, den ein **Schutztag** überbrückt, unterbricht die Serie nicht und verlängert sie nicht.
 _Avoid_: Streak (im Text für Nutzer)
+
+**Schutztag**:
+Ein verdienter Vorrat, der einen verpassten Tag der **Serie** von selbst überbrückt.
+_Avoid_: Joker, Streak-Freeze, Schutzfrist (die gehört zu **Meldungen**)
+
+**Flamme**:
+Das Zeichen am Avatar für eine lange **Serie**; es erscheint von selbst, ist für andere sichtbar und verschwindet, wenn die Serie reißt.
+_Avoid_: Emblem, Abzeichen
+
+**Rahmen**:
+Ein Schmuck um den Avatar, den ein **Spieler** ab einem bestimmten Level selbst wählen kann.
+_Avoid_: Emblem, Rang
+
+**Freischaltung**:
+Ein Teil des Avatars (Zubehör oder **Rahmen**), das erst ab einem bestimmten Level wählbar ist. Rein schmückend.
+_Avoid_: Belohnung, Abzeichen
+
+**Medaille**:
+Die bildschirmfüllende Anzeige eines neu erreichten Levels, je Level und Konto einmal. Die Stufen der **Meisterschaft** heißen nicht Medaillen.
+
+**Meisterschaft**:
+Bronze, Silber oder Gold eines **Spielers** in einer **Kategorie**, nach der Zahl seiner richtigen Antworten dort; falsche Antworten nehmen nichts davon weg.
+_Avoid_: Level, Rang
 
 ## Fragen pflegen
 
@@ -127,7 +150,7 @@ Niemand entscheidet als Reviewer über den eigenen **Beitrag**.
 _Avoid_: Selbstfreigabe (als erlaubter Fall)
 
 **Meldung**:
-Der Hinweis eines **Spielers**, dass eine Frage falsch, veraltet, unklar oder anstößig ist; pro **Spieler** und Frage zählt eine.
+Der Hinweis eines **Spielers**, dass eine Frage falsch, veraltet, unklar oder anstößig ist; pro **Spieler** und Frage zählt eine. Ein **Spieler** kann höchstens 10 Fragen in 24 Stunden melden.
 _Avoid_: Report, Beschwerde, Flag
 
 **Gewicht**:
@@ -135,7 +158,7 @@ Wie stark eine **Meldung** zählt: registrierte **Spieler** mehr als **Gäste**,
 _Avoid_: Punkte, Score
 
 **Gesperrt**:
-Der Zustand einer Frage, deren **Meldungen** zusammen die Sperrschwelle erreicht haben; sie kommt bis zur Prüfung nicht mehr in **Partien**.
+Der Zustand einer Frage, deren **Meldungen** zusammen die Sperrschwelle erreicht haben; sie kommt bis zur Prüfung nicht mehr in **Partien**. **Meldungen** sperren nie so viel, dass eine **Kategorie** aus dem Spiel fällt.
 _Avoid_: deaktiviert, blockiert
 
 **Schutzfrist**:
@@ -148,6 +171,10 @@ _Avoid_: Sperrfrist, Karenz
 Der Anteil richtiger an allen gegebenen Antworten, für eine **Fassung**, eine Frage, eine **Kategorie** oder einen **Spieler**; ein Zeitablauf zählt als falsche Antwort. Antworten in abgebrochenen **Partien** zählen für den **Spieler** nicht.
 Wie schwer eine Frage ist, zeigt allein ihre Trefferquote; eine angegebene Schwierigkeit gibt es nicht.
 _Avoid_: Erfolgsquote, Lösungsquote, Korrektquote, Schwierigkeitsgrad
+
+**Bilanz**:
+Siege, Niederlagen und Unentschieden eines **Spielers** gegen einen bestimmten Gegner über alle beendeten **Partien**.
+_Avoid_: Head-to-Head, Duellstatistik
 
 **Siegquote**:
 Der Anteil gewonnener an allen beendeten **Partien** eines **Spielers**; eine **Aufgabe** zählt als Niederlage dessen, der aufgegeben hat, ein Unentschieden weder als Sieg noch als Niederlage.

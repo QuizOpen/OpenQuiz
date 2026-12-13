@@ -4,7 +4,7 @@ import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { z, ZodError } from 'zod';
 import { assetLinks } from './app-links';
 import { pickLanguage } from './i18n';
-import { REPORT_REASONS, activeStreak, avatarOf, dayKey, formatAvatar, levelProgress, permissionsOf } from '@openquiz/core';
+import { REPORT_REASONS, STREAK, avatarOf, dayKey, formatAvatar, levelProgress, permissionsOf, streakStatus, streakWeek } from '@openquiz/core';
 import {
   AuthError,
   DomainError,
@@ -13,6 +13,7 @@ import {
   type Message,
   cancelWaitingGame,
   changeAvatar,
+  markLevelSeen,
   changeNickname,
   chooseCategory,
   createFriendGame,
@@ -52,6 +53,7 @@ import {
   listNotifications,
   waitForNotifications,
   getPlayerStats,
+  setStreakWarning,
   ADMIN_QUESTION_SORTS,
   adminDeleteAccount,
   adminEditQuestion,
@@ -96,6 +98,27 @@ const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 
 type Env = { Variables: { account: Account | null; token: string | null } };
 
+/** Serie, wie sie heute gilt, in den Feldern der Kontosicht. */
+function streak(a: Account, today: string) {
+  const state = { streakDays: a.streakDays, lastPlayedOn: a.lastPlayedOn, shields: a.streakShields, bridged: a.streakBridged };
+  const s = streakStatus(state, today);
+  return {
+    streakDays: s.streakDays,
+    streakShields: s.shields,
+    /** Serientage bis zum nächsten Schutztag; `null`, wenn der Vorrat voll ist. */
+    nextShieldIn: s.shields >= STREAK.maxShields ? null : STREAK.daysPerShield - (s.streakDays % STREAK.daysPerShield),
+    longestStreak: a.longestStreak,
+    streakWeek: streakWeek(state, today),
+    streakWarning: a.streakWarning,
+  };
+}
+
+/** Level und, falls seit der letzten Medaille eines dazukam, `levelUp` mit dem Stand davor. */
+function level(a: Account) {
+  const progress = levelProgress(a.xp);
+  return { level: progress, levelUp: progress.level > a.levelSeen ? { from: a.levelSeen, to: progress.level } : null };
+}
+
 /** Öffentliche Sicht auf das eigene Konto. „Heute“ ist der Kalendertag in der Zeitzone der Instanz. */
 export function publicAccount(a: Account, now: Date, timeZone: string) {
   const today = dayKey(now, timeZone);
@@ -109,9 +132,9 @@ export function publicAccount(a: Account, now: Date, timeZone: string) {
     elo: a.elo,
     xp: a.xp,
     gamesPlayed: a.gamesPlayed,
-    streakDays: activeStreak({ streakDays: a.streakDays, lastPlayedOn: a.lastPlayedOn }, today),
+    ...streak(a, today),
     playedToday: a.lastPlayedOn === today,
-    level: levelProgress(a.xp),
+    ...level(a),
   };
 }
 
@@ -310,15 +333,34 @@ export function createApp(ctx: ApiContext) {
       return c.json({ account: view(account), role, permissions: permissionsOf(role), progress });
     })
 
-    .get('/api/me/stats', async (c) => c.json(await getPlayerStats(services.db, requireAccount(c).id)))
+    .get('/api/me/stats', async (c) =>
+      c.json(await getPlayerStats(services.db, requireAccount(c).id, dayKey(now(), services.timeZone))),
+    )
 
     .patch('/api/me', async (c) => {
       const account = requireAccount(c);
-      const body = await json(c, z.object({ nickname: z.string().max(60).optional(), avatar: z.string().max(40).nullable().optional() }));
+      const body = await json(
+        c,
+        z.object({
+          nickname: z.string().max(60).optional(),
+          avatar: z.string().max(40).nullable().optional(),
+          streakWarning: z.boolean().optional(),
+        }),
+      );
       let updated = account;
       if (body.nickname !== undefined) updated = await changeNickname(services.db, account.id, body.nickname, { allowReserved: account.isAdmin });
       if (body.avatar !== undefined) updated = await changeAvatar(services.db, account.id, body.avatar);
+      if (body.streakWarning !== undefined) {
+        await setStreakWarning(services.db, account.id, body.streakWarning);
+        updated = { ...updated, streakWarning: body.streakWarning };
+      }
       return c.json({ account: view(updated) });
+    })
+
+    .post('/api/me/level-seen', async (c) => {
+      const account = requireAccount(c);
+      const body = await json(c, z.object({ level: z.number().int().min(1).max(10_000) }));
+      return c.json({ account: view(await markLevelSeen(services.db, account.id, body.level)) });
     })
 
     // Konto endgültig löschen (Gast oder registriert); die Sitzung endet damit ebenfalls.
@@ -401,7 +443,8 @@ export function createApp(ctx: ApiContext) {
       const info = await getInvite(services.games, c.req.param('code'));
       // Ohne Konto-ID: der Avatar kommt fertig aufgelöst, auch wenn der Einladende keinen gewählt hat.
       const avatar = formatAvatar(avatarOf(info.creator.id, info.creator.avatar));
-      return c.json({ creator: { nickname: info.creator.nickname, avatar }, expired: info.expired, language: info.language });
+      const flame = info.creator.flame;
+      return c.json({ creator: { nickname: info.creator.nickname, avatar, flame }, expired: info.expired, language: info.language });
     })
 
     .post('/api/invites/:code/join', async (c) => {

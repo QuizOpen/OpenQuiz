@@ -5,14 +5,17 @@
     AVATAR_ANIMALS,
     AVATAR_COLOR_COUNT,
     AVATAR_EXTRAS,
+    AVATAR_FRAMES,
     avatarOf,
     defaultAvatar,
+    flameDays,
     formatAvatar,
+    requiredLevel,
     type AvatarSpec,
   } from '@openquiz/core';
   import { api } from '#lib/api.ts';
   import Avatar from '#lib/Avatar.svelte';
-  import { ANIMAL_NAMES, AVATAR_BACKGROUNDS, EXTRA_NAMES } from '#lib/avatarArt.ts';
+  import { ANIMAL_NAMES, AVATAR_BACKGROUNDS, EXTRA_NAMES, FRAME_NAMES } from '#lib/avatarArt.ts';
   import { i18n, t } from '#lib/i18n.svelte.ts';
   import { session } from '#lib/session.svelte.ts';
 
@@ -30,10 +33,20 @@
   });
 
   const name = (n: { de: string; en: string }) => n[i18n.lang];
+  const level = $derived(session.account?.level.level ?? 1);
+  const flame = $derived(flameDays(session.account?.streakDays ?? 0));
+
+  /** Ab welchem Level ein Teil wählbar ist. */
+  const neededFor = (part: Partial<Pick<AvatarSpec, 'extra' | 'frame'>>) => requiredLevel({ ...spec!, extra: 'none', frame: 'none', ...part });
 
   function random() {
     const pick = <T,>(list: readonly T[]) => list[Math.floor(Math.random() * list.length)]!;
-    spec = { animal: pick(AVATAR_ANIMALS), color: Math.floor(Math.random() * AVATAR_COLOR_COUNT), extra: pick(AVATAR_EXTRAS) };
+    spec = {
+      animal: pick(AVATAR_ANIMALS),
+      color: Math.floor(Math.random() * AVATAR_COLOR_COUNT),
+      extra: pick(AVATAR_EXTRAS.filter((extra) => neededFor({ extra }) <= level)),
+      frame: pick(AVATAR_FRAMES.filter((frame) => neededFor({ frame }) <= level)),
+    };
   }
 
   /** Entspricht die Wahl dem abgeleiteten Avatar, wird nichts gespeichert (`null`), damit er der Standard bleibt. */
@@ -62,8 +75,9 @@
 {:else}
   <div class="card stack">
     <div class="head">
-      <Avatar spec={spec} size={112} label={name(ANIMAL_NAMES[spec.animal])} />
+      <Avatar spec={spec} {flame} size={112} label={name(ANIMAL_NAMES[spec.animal])} />
       <h1>{t('avatar.title')}</h1>
+      {#if flame}<p class="muted small">{t('avatar.flameHint')}</p>{/if}
     </div>
 
     <fieldset>
@@ -76,7 +90,7 @@
             aria-pressed={spec.animal === animal}
             title={name(ANIMAL_NAMES[animal])}
             onclick={() => (spec = { ...spec!, animal })}>
-            <Avatar spec={{ ...spec, animal }} size={52} label={name(ANIMAL_NAMES[animal])} />
+            <Avatar spec={{ ...spec, animal, frame: 'none' }} size={52} label={name(ANIMAL_NAMES[animal])} />
           </button>
         {/each}
       </div>
@@ -101,10 +115,16 @@
       <legend>{t('avatar.extra')}</legend>
       <div class="grid extras">
         {#each AVATAR_EXTRAS as extra (extra)}
-          <button class="tile" class:on={spec.extra === extra} aria-pressed={spec.extra === extra} onclick={() => (spec = { ...spec!, extra })}>
-            <Avatar spec={{ ...spec, extra }} size={52} />
-            <span class="small">{name(EXTRA_NAMES[extra])}</span>
-          </button>
+          {@render part({ ...spec, extra, frame: 'none' }, name(EXTRA_NAMES[extra]), neededFor({ extra }), spec.extra === extra, () => (spec = { ...spec!, extra }))}
+        {/each}
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>{t('avatar.frame')}</legend>
+      <div class="grid extras">
+        {#each AVATAR_FRAMES as frame (frame)}
+          {@render part({ ...spec, frame }, name(FRAME_NAMES[frame]), neededFor({ frame }), spec.frame === frame, () => (spec = { ...spec!, frame }))}
         {/each}
       </div>
     </fieldset>
@@ -120,7 +140,36 @@
   </div>
 {/if}
 
+<!-- Gesperrte Teile bleiben sichtbar, mit Schloss und dem nötigen Level. -->
+{#snippet part(preview: AvatarSpec, label: string, needed: number, on: boolean, choose: () => void)}
+  {@const locked = needed > level}
+  <button
+    class="tile"
+    class:on
+    aria-pressed={on}
+    disabled={locked}
+    aria-label={locked ? t('avatar.lockedFrom', { name: label, level: needed }) : label}
+    title={label}
+    onclick={choose}>
+    <span class="preview">
+      <Avatar spec={preview} size={52} />
+      {#if locked}
+        <span class="lock" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="2.4" stroke-linecap="round">
+            <rect x="5" y="11" width="14" height="10" rx="2" />
+            <path d="M8 11V7a4 4 0 0 1 8 0v4" fill="none" />
+          </svg>
+        </span>
+      {/if}
+    </span>
+    <span class="small">{locked ? t('avatar.level', { level: needed }) : label}</span>
+  </button>
+{/snippet}
+
 <style>
+  .preview { position: relative; line-height: 0; margin: 0.35rem 0; }
+  .lock { position: absolute; z-index: 2; inset: 0; display: grid; place-items: center; border-radius: 50%; background: rgb(31 32 55 / 0.55); }
+  .tile:disabled { opacity: 1; cursor: default; background: transparent; color: var(--muted); }
   .head { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
   fieldset { border: 0; margin: 0; padding: 0; }
   legend { font-weight: 600; margin-bottom: 0.5rem; padding: 0; }

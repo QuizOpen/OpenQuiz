@@ -23,6 +23,7 @@ import {
   purgeRateLimitEvents,
   purgeStaleQueue,
   remindIdlePlayers,
+  warnStreaks,
   smtpConfigFromEnv,
   type Mailer,
 } from '@openquiz/server';
@@ -120,6 +121,9 @@ async function main() {
     // Nach dem Verfall, damit niemand an eine gerade beendete Partie erinnert wird.
     const idle = await remindIdlePlayers(games);
     if (idle) console.log(`Abwesende Spieler erinnert: ${idle}`);
+    // Zuletzt: Wer heute schon eine Erinnerung bekam, wird nicht auch noch wegen der Serie gewarnt.
+    const warned = await warnStreaks(games);
+    if (warned) console.log(`Vor dem Ende der Serie gewarnt: ${warned}`);
   });
   every(60_000, 'Warteschlange', () => purgeStaleQueue(games));
   every(10_000, 'Gegnersuche', () => matchWaiting(games));

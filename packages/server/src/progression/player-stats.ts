@@ -1,4 +1,5 @@
-import type { Db } from '../db/types';
+import type { Db, Queryable } from '../db/types';
+import { flameColumns, flameOf } from './streak';
 
 /** Ausgang beendeter Partien aus Sicht eines Spielers. */
 export interface Tally {
@@ -8,11 +9,16 @@ export interface Tally {
   drawn: number;
 }
 
+/** Siege, Niederlagen und Unentschieden gegen einen Gegner. */
+export type HeadToHead = Pick<Tally, 'won' | 'lost' | 'drawn'>;
+
 /** Die Bilanz gegen einen Gegner. */
 export interface OpponentTally extends Tally {
   accountId: string;
   nickname: string;
   avatar: string | null;
+  /** Serientage, wenn eine Flamme am Avatar brennt, sonst 0. */
+  flame: number;
   isGuest: boolean;
 }
 
@@ -52,6 +58,16 @@ export interface PlayerStats extends Tally {
   mostLostAgainst: OpponentTally[];
 }
 
+/** CTE `mine`: die beendeten Partien des Kontos `$1` mit Gegner und Ausgang aus seiner Sicht. */
+const finishedGames = `mine AS (
+  SELECT CASE WHEN player0_id = $1 THEN player1_id ELSE player0_id END AS opponent_id,
+         CASE WHEN winner = 'draw' THEN 'drawn'
+              WHEN winner = CASE WHEN player0_id = $1 THEN '0' ELSE '1' END THEN 'won'
+              ELSE 'lost' END AS result
+    FROM games
+   WHERE (player0_id = $1 OR player1_id = $1)
+     AND status IN ('finished', 'forfeited') AND winner IS NOT NULL)`;
+
 /** Wie viele Gegner jede der beiden Listen höchstens nennt. */
 export const OPPONENT_LIST_LIMIT = 5;
 
@@ -59,7 +75,7 @@ export const OPPONENT_LIST_LIMIT = 5;
  * Bilanz eines Spielers über alle beendeten Partien, auch aufgegebene und verfallene.
  * Partien gegen gelöschte Gegner zählen in der Summe, erscheinen aber in keiner Gegnerliste.
  */
-export async function getPlayerStats(db: Db, accountId: string): Promise<PlayerStats> {
+export async function getPlayerStats(db: Db, accountId: string, today: string): Promise<PlayerStats> {
   const { rows } = await db.query<{
     opponent_id: string | null;
     nickname: string | null;
@@ -69,20 +85,13 @@ export async function getPlayerStats(db: Db, accountId: string): Promise<PlayerS
     lost: number;
     drawn: number;
   }>(
-    `WITH mine AS (
-       SELECT CASE WHEN player0_id = $1 THEN player1_id ELSE player0_id END AS opponent_id,
-              CASE WHEN winner = 'draw' THEN 'drawn'
-                   WHEN winner = CASE WHEN player0_id = $1 THEN '0' ELSE '1' END THEN 'won'
-                   ELSE 'lost' END AS result
-         FROM games
-        WHERE (player0_id = $1 OR player1_id = $1)
-          AND status IN ('finished', 'forfeited') AND winner IS NOT NULL)
-     SELECT a.id AS opponent_id, a.nickname, a.avatar, a.is_guest,
+    `WITH ${finishedGames}
+     SELECT a.id AS opponent_id, a.nickname, a.avatar, a.is_guest, ${flameColumns('a')},
             count(*) FILTER (WHERE m.result = 'won')::int AS won,
             count(*) FILTER (WHERE m.result = 'lost')::int AS lost,
             count(*) FILTER (WHERE m.result = 'drawn')::int AS drawn
        FROM mine m LEFT JOIN accounts a ON a.id = m.opponent_id AND a.deleted_at IS NULL
-      GROUP BY a.id, a.nickname, a.avatar, a.is_guest`,
+      GROUP BY a.id, a.nickname, a.avatar, a.is_guest, a.streak_days, a.last_played_on, a.streak_shields`,
     [accountId],
   );
 
@@ -99,6 +108,7 @@ export async function getPlayerStats(db: Db, accountId: string): Promise<PlayerS
         accountId: r.opponent_id,
         nickname: r.nickname,
         avatar: r.avatar ?? null,
+        flame: flameOf(r, today),
         isGuest: r.is_guest ?? false,
         played,
         won: r.won,
@@ -108,6 +118,26 @@ export async function getPlayerStats(db: Db, accountId: string): Promise<PlayerS
     }
   }
   return { ...total, ...(await getCategoryStats(db, accountId)), ...rankOpponents(opponents) };
+}
+
+/**
+ * Die Bilanz gegen jeden der genannten Gegner aus allen beendeten Partien, gleich in welchem Modus.
+ * Gegner ohne eine solche Partie stehen mit lauter Nullen darin.
+ */
+export async function getHeadToHeads(db: Queryable, accountId: string, opponentIds: string[]): Promise<Map<string, HeadToHead>> {
+  const records = new Map<string, HeadToHead>(opponentIds.map((id) => [id, { won: 0, lost: 0, drawn: 0 }]));
+  if (!opponentIds.length) return records;
+  const { rows } = await db.query<{ opponent_id: string; won: number; lost: number; drawn: number }>(
+    `WITH ${finishedGames}
+     SELECT opponent_id, count(*) FILTER (WHERE result = 'won')::int AS won,
+            count(*) FILTER (WHERE result = 'lost')::int AS lost,
+            count(*) FILTER (WHERE result = 'drawn')::int AS drawn
+       FROM mine WHERE opponent_id = ANY($2::uuid[])
+      GROUP BY opponent_id`,
+    [accountId, opponentIds],
+  );
+  for (const r of rows) records.set(r.opponent_id, { won: r.won, lost: r.lost, drawn: r.drawn });
+  return records;
 }
 
 /**

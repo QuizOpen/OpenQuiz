@@ -370,11 +370,14 @@ describe('Gast sichern', () => {
     // Bestehendes Konto
     await requestLogin(env.deps, { email: 'alt@example.com', ip: '6.0.0.1' });
     const existing = (await redeemLink(env.deps, { token: lastLogin(env.mailer).token })).account;
-    await db.query('UPDATE accounts SET xp = 100, games_played = 10, streak_days = 2 WHERE id = $1', [existing.id]);
+    await db.query('UPDATE accounts SET xp = 100, games_played = 10 WHERE id = $1', [existing.id]);
+    // Eine lange, aber längst gerissene Serie darf nicht wieder aufleben.
+    await db.query("UPDATE accounts SET streak_days = 30, last_played_on = '2025-09-01', streak_shields = 2 WHERE id = $1", [existing.id]);
 
     // Gast mit Spielen, gesehenen Fragen und Meldungen
     const { account: guest } = await createGuest(env.deps, { ip: '6.0.0.2' });
-    await db.query('UPDATE accounts SET xp = 40, games_played = 3, streak_days = 5 WHERE id = $1', [guest.id]);
+    await db.query('UPDATE accounts SET xp = 40, games_played = 3 WHERE id = $1', [guest.id]);
+    await db.query("UPDATE accounts SET streak_days = 5, last_played_on = '2026-01-01', streak_shields = 0 WHERE id = $1", [guest.id]);
     const { account: opponent } = await createGuest(env.deps, { ip: '6.0.0.3' });
 
     await db.query("INSERT INTO categories (id, name) VALUES ('geo', 'Geografie')");
@@ -405,7 +408,7 @@ describe('Gast sichern', () => {
     expect(result.mergedGuest).toBe(true);
     expect(result.created).toBe(false);
     expect(result.account.id).toBe(existing.id);
-    expect(result.account).toMatchObject({ xp: 140, gamesPlayed: 13, streakDays: 5 });
+    expect(result.account).toMatchObject({ xp: 140, gamesPlayed: 13, streakDays: 5, streakShields: 0, lastPlayedOn: '2026-01-01' });
     expect(await getAccount(db, guest.id)).toBeNull();
 
     const moved = await db.query('SELECT player0_id, state FROM games WHERE id = $1', [game.rows[0]!.id]);

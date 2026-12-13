@@ -66,7 +66,7 @@
     <ol class="list">
       {#each board.entries as e (e.accountId)}
         <li class="card row between" class:me={e.isMe}>
-          <span class="row who"><span class="rank">{e.rank}</span><Avatar id={e.accountId} avatar={e.avatar} size={36} /><strong class="nick">{e.nickname}</strong>{#if e.isGuest}<span class="badge">{t('common.guest')}</span>{/if}</span>
+          <span class="row who"><span class="rank">{e.rank}</span><Avatar id={e.accountId} avatar={e.avatar} flame={e.flame} size={36} /><strong class="nick">{e.nickname}</strong>{#if e.isGuest}<span class="badge">{t('common.guest')}</span>{/if}</span>
           <span class="val">{e.value} {unit}</span>
         </li>
       {:else}
@@ -75,7 +75,7 @@
     </ol>
     {#if board.me && !board.entries.some((e) => e.isMe)}
       <div class="card row between me">
-        <span class="row who"><span class="rank">{board.me.rank}</span><Avatar id={board.me.accountId} avatar={board.me.avatar} size={36} /><strong class="nick">{board.me.nickname}</strong> <span class="muted">({t('common.you')})</span></span>
+        <span class="row who"><span class="rank">{board.me.rank}</span><Avatar id={board.me.accountId} avatar={board.me.avatar} flame={board.me.flame} size={36} /><strong class="nick">{board.me.nickname}</strong> <span class="muted">({t('common.you')})</span></span>
         <span class="val">{board.me.value} {unit}</span>
       </div>
     {/if}
