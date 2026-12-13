@@ -146,6 +146,8 @@ const CATALOG = {
   'Dir bleiben weniger als {hours} Stunden für deinen Zug gegen {name}.':
     'You have less than {hours} hours left for your move against {name}.',
   'Lange nicht gesehen': 'Long time no see',
+  'Deine Serie wartet': 'Your streak is waiting',
+  '{days} Tage in Folge. Du bist gegen {name} am Zug.': '{days} days in a row. It is your turn against {name}.',
   'Du bist in deiner Partie gegen {name} am Zug.': 'It is your turn in your game against {name}.',
   'Gewonnen oder verloren? Sieh dir das Ergebnis gegen {name} an.': 'Won or lost? See your result against {name}.',
   'Deine Partie gegen {name} ist verfallen.': 'Your game against {name} has expired.',

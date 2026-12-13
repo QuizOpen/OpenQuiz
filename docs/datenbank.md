@@ -53,6 +53,11 @@ erDiagram
         integer streak_days
         integer streak_shields "Schutztage, 0 bis 2"
         date last_played_on "optional"
+        integer longest_streak "längste Serie"
+        date_array streak_bridged "per Schutztag überbrückte Tage"
+        boolean streak_warning "Serien-Warnung am Abend"
+        date streak_warned_on "optional, letzte Warnung"
+        date reminded_on "optional, Tag der letzten Erinnerung"
         timestamptz created_at
         timestamptz last_seen_at "auch Hintergrund-Abruf"
         timestamptz last_active_at "letzte eigene Anfrage"

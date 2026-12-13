@@ -61,7 +61,7 @@
       <ul class="friends">
         {#each friends as f (f.id)}
           <li class="row between">
-            <span class="row who"><Avatar id={f.id} avatar={f.avatar} size={40} /><strong class="name">{f.nickname}</strong></span>
+            <span class="row who"><Avatar id={f.id} avatar={f.avatar} flame={f.flame} size={40} /><strong class="name">{f.nickname}</strong></span>
             <div class="row">
               <button class:secondary={!!f.gameId} disabled={busy !== null} onclick={() => play(f)}>
                 {f.gameId ? t('friends.toGame') : t('friends.play')}

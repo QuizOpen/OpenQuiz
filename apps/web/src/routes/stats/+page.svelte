@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { flameDays } from '@openquiz/core';
   import { onMount } from 'svelte';
   import { api, type PlayerStats } from '#lib/api.ts';
   import Avatar from '#lib/Avatar.svelte';
@@ -16,6 +17,8 @@
 
   onMount(async () => {
     try {
+      // Serie und längste Serie ändern sich beim Spielen; ein schon geladenes Konto wäre veraltet.
+      if (session.account) void session.refresh().catch(() => {});
       await session.ensure();
       stats = await api('GET', '/me/stats');
     } catch (e) {
@@ -41,10 +44,16 @@
 
 <div class="stack">
   <div class="head">
-    {#if session.account}<Avatar id={session.account.id} avatar={session.account.avatar} size={56} />{/if}
+    {#if session.account}<Avatar id={session.account.id} avatar={session.account.avatar} flame={flameDays(session.account.streakDays)} size={56} />{/if}
     <h1>{t('ps.title')}</h1>
   </div>
   {#if error}<p class="error">{error}</p>{/if}
+  {#if session.account && session.account.longestStreak > 0}
+    <section class="card streaks">
+      <div><span class="muted small">{t('streak.current')}</span><strong>{t('streak.days', { n: session.account.streakDays })}</strong></div>
+      <div><span class="muted small">{t('streak.longest')}</span><strong>{t('streak.days', { n: session.account.longestStreak })}</strong></div>
+    </section>
+  {/if}
   {#if loading}
     <p class="muted">{t('common.loading')}</p>
   {:else if stats}
@@ -148,7 +157,7 @@
     <ol class="list">
       {#each list as o (o.accountId)}
         <li class="entry">
-          <span class="face"><Avatar id={o.accountId} avatar={o.avatar} size={40} /></span>
+          <span class="face"><Avatar id={o.accountId} avatar={o.avatar} flame={o.flame} size={40} /></span>
           <span class="name">{o.nickname}{#if o.isGuest}<span class="badge">{t('common.guest')}</span>{/if}</span>
           <span class="count {key}">{o[key]}×</span>
           <span class="muted small record" title={t('ps.recordLabel', { won: o.won, lost: o.lost, drawn: o.drawn })}>
@@ -163,6 +172,9 @@
 {/snippet}
 
 <style>
+  .streaks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  .streaks div { display: grid; }
+  .streaks strong { font-size: 1.3rem; font-variant-numeric: tabular-nums; }
   .head { display: flex; align-items: center; gap: 0.75rem; }
   .head h1 { margin: 0; }
   .played { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; }

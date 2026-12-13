@@ -1,6 +1,6 @@
 # Konzept: Dranbleiben, ohne zu nerven
 
-Stand 13.12.2026. **Etappe 1 ist umgesetzt, der Rest geplant.** Begriffe wie Serie, Schutztag, Flamme, Rahmen, Meisterschaft und Bilanz stehen im [Glossar](../GLOSSARY.md).
+Stand 13.12.2026. **Etappe 1 und 2 sind umgesetzt, der Rest geplant.** Begriffe wie Serie, Schutztag, Flamme, Rahmen, Meisterschaft und Bilanz stehen im [Glossar](../GLOSSARY.md).
 
 ## Leitplanken
 
@@ -63,10 +63,12 @@ Nicht einzeln abgefragt, vor der Umsetzung änderbar:
 - Die Serien-Warnung hat einen eigenen Schalter je Konto, standardmäßig an; ohne erlaubte Benachrichtigungen kommt nichts.
 - Ging die Warnung raus, entfällt an diesem Tag die Erinnerung „Lange nicht gesehen“. Die Erinnerungen vor dem Verfall (24 Stunden, letzte Chance) kommen immer.
 - Gewarnt wird auch, wenn ein Schutztag den Tag überbrücken würde; so bleibt er erhalten.
+- Gewarnt wird nur zwischen 19 und 22 Uhr, damit ein später Serverstart niemanden nachts weckt. Eine Erinnerung vom selben Tag ersetzt die Warnung.
 - Vorrat an Schutztagen und Einlösung zeigt die Startseite, ohne Benachrichtigung.
 - Schutztage beginnen für alle bei 0, die längste Serie beim aktuellen Stand.
 - Jede Medaille erscheint einmal je Konto, nicht je Gerät.
 - Die Datenschutzerklärung nennt die Serie als für andere sichtbar.
+- Die Wochenleiste zeigt die laufende Woche von Montag bis Sonntag und darin nur die laufende Serie.
 
 ## Etappen
 

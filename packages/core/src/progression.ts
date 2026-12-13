@@ -60,6 +60,11 @@ export function levelProgress(xp: number): LevelProgress {
 
 // --- Tage und Serien -----------------------------------------------------------
 
+/** Stunde (0 bis 23) eines Zeitpunkts in der angegebenen Zeitzone. */
+export function localHour(date: Date | number, timeZone: string = DEFAULT_TIME_ZONE): number {
+  return Number(new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', hourCycle: 'h23' }).format(date));
+}
+
 /** Kalendertag (YYYY-MM-DD) eines Zeitpunkts in der angegebenen Zeitzone. */
 export function dayKey(date: Date | number, timeZone: string = DEFAULT_TIME_ZONE): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(date);
@@ -76,13 +81,34 @@ export interface StreakState {
   lastPlayedOn: string | null;
   /** Schutztage auf Vorrat. */
   shields: number;
+  /** Jüngere Tage der laufenden Serie, die ein Schutztag überbrückt hat (für die Wochenleiste). */
+  bridged: string[];
 }
 
 export const STREAK = {
   /** Je so viele Serientage gibt es einen Schutztag. */
   daysPerShield: 7,
   maxShields: 2,
+  /** Ab so vielen Tagen lohnt die Warnung, die Serie könne reißen. */
+  warnFromDays: 3,
+  /** Stunden (Zeitzone der Instanz), in denen gewarnt wird: ab der ersten, vor der zweiten. */
+  warnFromHour: 19,
+  warnUntilHour: 22,
 } as const;
+
+/** Die Flamme am Avatar: Stufe n gilt ab so vielen Serientagen. */
+export const FLAME_STAGES = [7, 30, 100, 365] as const;
+
+/** 0 ohne Flamme, sonst 1 bis 4. */
+export const flameStage = (days: number): number => FLAME_STAGES.filter((from) => days >= from).length;
+
+/** Die Länge, die andere sehen: nur so lange eine Flamme brennt. */
+export const flameDays = (days: number): number => (flameStage(days) > 0 ? days : 0);
+
+/** So weit zurück bleiben überbrückte Tage gespeichert; die Wochenleiste braucht höchstens eine Woche. */
+const BRIDGED_KEPT_DAYS = 14;
+
+const keyOfDay = (day: number): string => new Date(day * 86_400_000).toISOString().slice(0, 10);
 
 /** Tage seit dem letzten Serientag, an denen nichts gewählt wurde; heute zählt nicht mit. */
 const missedDays = (lastPlayedOn: string, today: string): number => Math.max(dayNumber(today) - dayNumber(lastPlayedOn) - 1, 0);
@@ -98,10 +124,18 @@ export function updateStreak(state: StreakState, today: string): StreakState & {
   // Auch eine zurückgestellte Uhr oder Zeitzone ändert nichts.
   if (lastPlayedOn !== null && dayNumber(today) <= dayNumber(lastPlayedOn)) return { ...state, firstOfDay: false };
   const missed = lastPlayedOn === null ? 0 : missedDays(lastPlayedOn, today);
-  if (lastPlayedOn === null || missed > shields) return { streakDays: 1, lastPlayedOn: today, shields: 0, firstOfDay: true };
+  if (lastPlayedOn === null || missed > shields) return { streakDays: 1, lastPlayedOn: today, shields: 0, bridged: [], firstOfDay: true };
   const days = streakDays + 1;
   const earned = days % STREAK.daysPerShield === 0 ? 1 : 0;
-  return { streakDays: days, lastPlayedOn: today, shields: Math.min(shields - missed + earned, STREAK.maxShields), firstOfDay: true };
+  const oldest = dayNumber(today) - BRIDGED_KEPT_DAYS;
+  const covered = Array.from({ length: missed }, (_, i) => keyOfDay(dayNumber(lastPlayedOn) + 1 + i));
+  return {
+    streakDays: days,
+    lastPlayedOn: today,
+    shields: Math.min(shields - missed + earned, STREAK.maxShields),
+    bridged: [...state.bridged, ...covered].filter((key) => dayNumber(key) > oldest),
+    firstOfDay: true,
+  };
 }
 
 export interface StreakStatus {
@@ -114,10 +148,49 @@ export interface StreakStatus {
 }
 
 /** Die Serie zum Anzeigen: Sie lebt, solange die Schutztage die verpassten Tage decken. */
-export function streakStatus(state: StreakState, today: string): StreakStatus {
+export function streakStatus(state: Pick<StreakState, 'streakDays' | 'lastPlayedOn' | 'shields'>, today: string): StreakStatus {
   const missed = state.lastPlayedOn === null ? 0 : missedDays(state.lastPlayedOn, today);
   if (state.lastPlayedOn === null || missed > state.shields) return { streakDays: 0, shields: 0, bridgedDays: 0 };
   return { streakDays: state.streakDays, shields: state.shields - missed, bridgedDays: missed };
+}
+
+/** `played`: selbst geantwortet, `bridged`: per Schutztag, `open`: heute noch nichts, `none`: keine Serie. */
+export type StreakDayKind = 'played' | 'bridged' | 'open' | 'none' | 'future';
+
+export interface StreakDay {
+  date: string;
+  kind: StreakDayKind;
+}
+
+/**
+ * Die laufende Woche (Montag bis Sonntag) aus Sicht der Serie. Gespeichert sind nur Länge, letzter Tag und
+ * überbrückte Tage: Gespielt sind rückwärts ab dem letzten Tag so viele nicht überbrückte Tage, wie die Serie lang ist.
+ */
+export function streakWeek(state: StreakState, today: string): StreakDay[] {
+  const now = dayNumber(today);
+  // Tag 0 (1970-01-01) war ein Donnerstag.
+  const monday = now - ((now + 3) % 7);
+  const bridged = new Set(state.bridged);
+  const played = new Set<string>();
+  const last = state.lastPlayedOn === null ? null : dayNumber(state.lastPlayedOn);
+  for (let day = last ?? 0, left = last === null ? 0 : state.streakDays; left > 0 && day >= monday; day--) {
+    if (bridged.has(keyOfDay(day))) continue;
+    played.add(keyOfDay(day));
+    left--;
+  }
+  const alive = streakStatus(state, today).streakDays > 0;
+
+  return Array.from({ length: 7 }, (_, i) => {
+    const day = monday + i;
+    const date = keyOfDay(day);
+    const kind: StreakDayKind =
+      day > now ? 'future'
+      : played.has(date) ? 'played'
+      : day === now ? 'open'
+      : bridged.has(date) || (alive && last !== null && day > last) ? 'bridged'
+      : 'none';
+    return { date, kind };
+  });
 }
 
 /**

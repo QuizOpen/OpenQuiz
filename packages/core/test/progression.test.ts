@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
   XP,
+  FLAME_STAGES,
   STREAK,
+  flameDays,
+  flameStage,
+  localHour,
+  streakWeek,
   dayKey,
   levelFromXp,
   levelProgress,
@@ -64,7 +69,7 @@ describe('Level', () => {
 });
 
 describe('Serien', () => {
-  const state = (streakDays: number, lastPlayedOn: string | null, shields = 0) => ({ streakDays, lastPlayedOn, shields });
+  const state = (streakDays: number, lastPlayedOn: string | null, shields = 0, bridged: string[] = []) => ({ streakDays, lastPlayedOn, shields, bridged });
 
   it('beginnt mit 1', () => {
     expect(updateStreak(state(0, null), '2026-03-10')).toEqual({ ...state(1, '2026-03-10'), firstOfDay: true });
@@ -122,8 +127,47 @@ describe('Serien', () => {
   });
 });
 
+describe('Wochenleiste, längste Serie und Flamme', () => {
+  const state = (streakDays: number, lastPlayedOn: string | null, shields = 0, bridged: string[] = []) => ({ streakDays, lastPlayedOn, shields, bridged });
+  /** 2026-03-15 ist ein Sonntag, die Woche beginnt am 9. */
+  const kinds = (s: ReturnType<typeof state>, today = '2026-03-15') => streakWeek(s, today).map((d) => d.kind);
+
+  it('merkt sich die überbrückten Tage und vergisst sie mit der Serie', () => {
+    expect(updateStreak(state(8, '2026-03-07', 2), '2026-03-10').bridged).toEqual(['2026-03-08', '2026-03-09']);
+    expect(updateStreak(state(9, '2026-03-10', 1, ['2026-02-01', '2026-03-09']), '2026-03-11').bridged).toEqual(['2026-03-09']);
+    expect(updateStreak(state(9, '2026-03-01', 0, ['2026-02-28']), '2026-03-10').bridged).toEqual([]);
+  });
+
+  it('zeigt die Woche ab Montag: gespielt, überbrückt, heute offen', () => {
+    const s = state(12, '2026-03-14', 0, ['2026-03-13']);
+    expect(streakWeek(s, '2026-03-15').map((d) => d.date)[0]).toBe('2026-03-09');
+    expect(kinds(s)).toEqual(['played', 'played', 'played', 'played', 'bridged', 'played', 'open']);
+    expect(kinds(state(13, '2026-03-15', 0, ['2026-03-13']))[6]).toBe('played');
+  });
+
+  it('zeigt verpasste, noch nicht eingelöste Tage als überbrückt und Kommendes als offen', () => {
+    expect(kinds(state(3, '2026-03-09', 1), '2026-03-11')).toEqual(['played', 'bridged', 'open', 'future', 'future', 'future', 'future']);
+  });
+
+  it('zählt nur so viele Tage als gespielt, wie die Serie lang ist', () => {
+    expect(kinds(state(2, '2026-03-14'))).toEqual(['none', 'none', 'none', 'none', 'played', 'played', 'open']);
+  });
+
+  it('zeigt die Flamme ab 7 Tagen in vier Stufen', () => {
+    expect([...FLAME_STAGES]).toEqual([7, 30, 100, 365]);
+    expect([0, 6, 7, 29, 30, 100, 364, 365, 900].map(flameStage)).toEqual([0, 0, 1, 1, 2, 3, 3, 4, 4]);
+    expect([6, 7].map(flameDays)).toEqual([0, 7]);
+  });
+
+  it('kennt die Stunde in der Zeitzone, auch im Sommer', () => {
+    expect(localHour(new Date('2026-01-10T18:00:00Z'), 'Europe/Berlin')).toBe(19);
+    expect(localHour(new Date('2026-07-10T17:00:00Z'), 'Europe/Berlin')).toBe(19);
+    expect(localHour(new Date('2026-01-10T23:00:00Z'), 'Europe/Berlin')).toBe(0);
+  });
+});
+
 describe('Serien zweier Konten zusammenführen', () => {
-  const state = (streakDays: number, lastPlayedOn: string | null, shields = 0) => ({ streakDays, lastPlayedOn, shields });
+  const state = (streakDays: number, lastPlayedOn: string | null, shields = 0, bridged: string[] = []) => ({ streakDays, lastPlayedOn, shields, bridged });
   const TODAY = '2026-03-10';
   /** Das Ergebnis hängt nicht davon ab, welches Konto zuerst genannt wird. */
   const merged = (a: ReturnType<typeof state>, b: ReturnType<typeof state>) => {
@@ -144,7 +188,7 @@ describe('Serien zweier Konten zusammenführen', () => {
     expect(merged(state(30, '2026-03-09'), state(1, TODAY))).toEqual(state(31, TODAY));
     // Dabei gelten die Regeln der Serie: verdienter und eingelöster Schutztag.
     expect(merged(state(13, '2026-03-09'), state(1, TODAY))).toEqual(state(14, TODAY, 1));
-    expect(merged(state(30, '2026-03-08', 1), state(1, TODAY))).toEqual(state(31, TODAY, 0));
+    expect(merged(state(30, '2026-03-08', 1), state(1, TODAY))).toEqual(state(31, TODAY, 0, ['2026-03-09']));
   });
 
   it('behält von zwei gerissenen die jüngere', () => {

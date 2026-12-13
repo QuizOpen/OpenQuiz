@@ -11,7 +11,9 @@ import {
   chooseCategory as coreChooseCategory,
   createGame,
   currentActor,
+  dayKey,
   forfeit as coreForfeit,
+  localHour,
   markLastCallSent,
   markReminderSent,
   openQuestion,
@@ -20,6 +22,8 @@ import {
   pickQuestions,
   questionTimeLeft,
   settleGame,
+  STREAK,
+  streakStatus,
   startQuestion as coreStartQuestion,
   toPlayerView,
   type GameState,
@@ -30,7 +34,7 @@ import {
 } from '@openquiz/core';
 import { LAST_SEEN_RESOLUTION_MS } from '../auth/sessions';
 import type { Queryable } from '../db/types';
-import { recordStreakDay } from '../progression/streak';
+import { flameColumns, flameOf, recordStreakDay, streakOf, type StreakRow } from '../progression/streak';
 import { awardXp } from '../progression/xp';
 import { recordProgress } from '../stats/record';
 import { loadBalancing } from '../stats/service';
@@ -56,6 +60,8 @@ export const gameLanguage = (deps: GameDeps, requested?: string | null): string 
   requested && (GAME_LANGUAGES as readonly string[]).includes(requested) ? requested : cfg(deps).language;
 export const nowOf = (deps: GameDeps): Date => (deps.now ?? (() => new Date()))();
 const rngOf = (deps: GameDeps) => deps.rng ?? Math.random;
+/** Kalendertag der Instanz, für Serie und Flamme. */
+export const todayOf = (deps: GameDeps): string => dayKey(nowOf(deps), cfg(deps).timeZone);
 
 export interface GameRow {
   id: string;
@@ -241,15 +247,15 @@ interface PersonalInvite {
   language: string;
 }
 
-async function findPersonalInvite(tx: Queryable, code: string): Promise<PersonalInvite | null> {
+async function findPersonalInvite(tx: Queryable, code: string, today: string): Promise<PersonalInvite | null> {
   const { rows } = await tx.query<{ language: string; id: string; nickname: string; avatar: string | null; is_guest: boolean }>(
-    `SELECT l.language, a.id, a.nickname, a.avatar, a.is_guest
+    `SELECT l.language, a.id, a.nickname, a.avatar, a.is_guest, ${flameColumns('a')}
        FROM invite_links l JOIN accounts a ON a.id = l.account_id
       WHERE l.code = $1 AND a.deleted_at IS NULL`,
     [code],
   );
   const r = rows[0];
-  return r ? { language: r.language, owner: { id: r.id, nickname: r.nickname, avatar: r.avatar, isGuest: r.is_guest } } : null;
+  return r ? { language: r.language, owner: { id: r.id, nickname: r.nickname, avatar: r.avatar, flame: flameOf(r, today), isGuest: r.is_guest } } : null;
 }
 
 export interface Player {
@@ -312,8 +318,8 @@ export async function startRematch(deps: GameDeps, gameId: string, accountId: st
   const slot = slotFor(game, accountId);
   if (game.status === 'waiting') throw new GameError('invalid_state', 'Die Partie hat noch nicht begonnen');
   if (game.status === 'active') throw new GameError('invalid_state', 'Die Partie läuft bereits');
-  const me = await loadOpponent(deps.db, accountId);
-  const opponent = await loadOpponent(deps.db, slot === 0 ? game.player1_id : game.player0_id);
+  const me = await loadOpponent(deps.db, accountId, todayOf(deps));
+  const opponent = await loadOpponent(deps.db, slot === 0 ? game.player1_id : game.player0_id, todayOf(deps));
   if (!me || !opponent) throw new GameError('not_found', 'Dein Gegner hat kein Konto mehr');
   const { gameId: next } = await startFriendGameNow(deps, me, opponent, accountId, game.language, game.id);
   return { gameId: next };
@@ -368,7 +374,7 @@ export interface InviteInfo {
 
 /** Vorschau für den Einladungslink; verlangt kein Konto. */
 export async function getInvite(deps: GameDeps, inviteCode: string): Promise<InviteInfo> {
-  const personal = await findPersonalInvite(deps.db, inviteCode);
+  const personal = await findPersonalInvite(deps.db, inviteCode, todayOf(deps));
   if (personal) return { gameId: null, creator: personal.owner, expired: false, language: personal.language };
   const { rows } = await deps.db.query<{
     id: string;
@@ -379,7 +385,7 @@ export async function getInvite(deps: GameDeps, inviteCode: string): Promise<Inv
     is_guest: boolean;
     language: string;
   }>(
-    `SELECT g.id, g.created_at, g.language, a.id AS id2, a.nickname, a.avatar, a.is_guest
+    `SELECT g.id, g.created_at, g.language, a.id AS id2, a.nickname, a.avatar, a.is_guest, ${flameColumns('a')}
        FROM games g JOIN accounts a ON a.id = g.player0_id
       WHERE g.invite_code = $1 AND g.status = 'waiting'`,
     [inviteCode],
@@ -391,7 +397,7 @@ export async function getInvite(deps: GameDeps, inviteCode: string): Promise<Inv
     gameId: row.id,
     expired,
     language: row.language,
-    creator: { id: row.id2, nickname: row.nickname, avatar: row.avatar, isGuest: row.is_guest },
+    creator: { id: row.id2, nickname: row.nickname, avatar: row.avatar, flame: flameOf(row, todayOf(deps)), isGuest: row.is_guest },
   };
 }
 
@@ -441,9 +447,9 @@ export async function startGame(
  * beginnt sofort; der Einladende erfährt es mit „Du bist dran“, sobald er spielen kann.
  */
 export async function joinFriendGame(deps: GameDeps, inviteCode: string, accountId: string): Promise<{ gameId: string }> {
-  const personal = await findPersonalInvite(deps.db, inviteCode);
+  const personal = await findPersonalInvite(deps.db, inviteCode, todayOf(deps));
   if (personal) {
-    const joiner = await loadOpponent(deps.db, accountId);
+    const joiner = await loadOpponent(deps.db, accountId, todayOf(deps));
     if (!joiner) throw new GameError('forbidden', 'Konto nicht gefunden');
     const joined = await startFriendGameNow(deps, joiner, personal.owner, accountId, personal.language);
     return { gameId: joined.gameId };
@@ -483,14 +489,14 @@ export async function cancelWaitingGame(deps: GameDeps, gameId: string, accountI
 // Ansichten
 // ---------------------------------------------------------------------------
 
-export async function loadOpponent(tx: Queryable, id: string | null): Promise<OpponentInfo | null> {
+export async function loadOpponent(tx: Queryable, id: string | null, today: string): Promise<OpponentInfo | null> {
   if (!id) return null;
   const { rows } = await tx.query<{ id: string; nickname: string; avatar: string | null; is_guest: boolean }>(
-    'SELECT id, nickname, avatar, is_guest FROM accounts WHERE id = $1 AND deleted_at IS NULL',
+    `SELECT a.id, a.nickname, a.avatar, a.is_guest, ${flameColumns('a')} FROM accounts a WHERE a.id = $1 AND a.deleted_at IS NULL`,
     [id],
   );
   const r = rows[0];
-  return r ? { id: r.id, nickname: r.nickname, avatar: r.avatar, isGuest: r.is_guest } : null;
+  return r ? { id: r.id, nickname: r.nickname, avatar: r.avatar, flame: flameOf(r, today), isGuest: r.is_guest } : null;
 }
 
 export async function getGame(deps: GameDeps, gameId: string, accountId: string): Promise<GameDetail> {
@@ -509,7 +515,7 @@ export async function getGame(deps: GameDeps, gameId: string, accountId: string)
     rematch: game.rematch,
     lapsed: game.lapsed,
     canDeclineRematch: canDecline(game, slot),
-    opponent: await loadOpponent(deps.db, opponentId),
+    opponent: await loadOpponent(deps.db, opponentId, todayOf(deps)),
     opponentIsFriend: await isFriend(deps.db, accountId, opponentId),
     view: state ? toPlayerView(state, slot) : null,
     categories: Object.fromEntries(cats.rows.map((c) => [c.id, c.name])),
@@ -544,6 +550,7 @@ export async function listGames(deps: GameDeps, accountId: string): Promise<Game
     `SELECT * FROM (
        SELECT ${GAME_COLUMN_NAMES.map((c) => `g.${c}`).join(', ')},
               o.id AS opp_id, o.nickname AS opp_nickname, o.avatar AS opp_avatar, o.is_guest AS opp_is_guest,
+              ${flameColumns('o', 'opp_')},
               g.status IN ('waiting','active') AS open,
               g.status IN ('finished','forfeited') AND coalesce(g.finished_at > $2, false)
                 AND NOT CASE WHEN g.player0_id = $1 THEN g.result_seen0 ELSE g.result_seen1 END AS new_result,
@@ -557,6 +564,7 @@ export async function listGames(deps: GameDeps, accountId: string): Promise<Game
       ORDER BY open DESC, last_activity_at DESC, id`,
     [accountId, newSince],
   );
+  const today = todayOf(deps);
   return rows.map((game) => {
     const slot = slotFor(game, accountId);
     const state = game.state;
@@ -569,7 +577,7 @@ export async function listGames(deps: GameDeps, accountId: string): Promise<Game
       rematched: game.rematched,
       inviteCode: game.status === 'waiting' ? game.invite_code : null,
       opponent: game.opp_id
-        ? { id: game.opp_id, nickname: game.opp_nickname, avatar: game.opp_avatar, isGuest: game.opp_is_guest }
+        ? { id: game.opp_id, nickname: game.opp_nickname, avatar: game.opp_avatar, flame: flameOf(game, today, 'opp_'), isGuest: game.opp_is_guest }
         : null,
       myTurn: game.status === 'active' && actor?.slot === slot,
       // Eine abgebrochene Partie hat weder Stand noch Sieger.
@@ -904,11 +912,13 @@ export async function processInactivity(
       const status = checkInactivity(game.state, now.getTime());
       if (status.kind === 'reminder') {
         await saveState(tx, game.id, markReminderSent(game.state));
+        await markReminded(tx, playerId(game, status.slot), todayOf(deps));
         reminded++;
         return [{ accountId: playerId(game, status.slot), kind: 'reminder' }];
       }
       if (status.kind === 'last_call') {
         await saveState(tx, game.id, markLastCallSent(game.state));
+        await markReminded(tx, playerId(game, status.slot), todayOf(deps));
         reminded++;
         return [{ accountId: playerId(game, status.slot), kind: 'last_call' }];
       }
@@ -947,8 +957,9 @@ export async function remindIdlePlayers(deps: GameDeps): Promise<number> {
       WHERE g.status = 'active' AND g.last_activity_at <= $1
         AND a.deleted_at IS NULL AND a.last_active_at <= $2
         AND (a.idle_notified_at IS NULL OR a.idle_notified_at < a.last_active_at)
+        AND a.streak_warned_on IS DISTINCT FROM $3::date
       ORDER BY g.last_activity_at, g.id`,
-    [waitingSince, idleSince],
+    [waitingSince, idleSince, todayOf(deps)],
   );
   // Wer am Zug ist, steht nur in core. Je Spieler zählt die erste (am längsten wartende) Partie.
   const due = new Map<string, string>();
@@ -960,15 +971,62 @@ export async function remindIdlePlayers(deps: GameDeps): Promise<number> {
   for (const [accountId, gameId] of due) {
     // Erst vermerken, dann senden, damit zwei API-Prozesse niemanden doppelt erinnern.
     const claimed = await deps.db.query(
-      `UPDATE accounts SET idle_notified_at = $2
+      `UPDATE accounts SET idle_notified_at = $2, reminded_on = $3
         WHERE id = $1 AND (idle_notified_at IS NULL OR idle_notified_at < last_active_at)`,
-      [accountId, now],
+      [accountId, now, todayOf(deps)],
     );
     if (!claimed.rowCount) continue;
     await notify(deps, accountId, gameId, 'idle');
     reminded++;
   }
   return reminded;
+}
+
+/** Merkt den Tag einer Erinnerung: An ihm gibt es keine Serien-Warnung mehr. */
+async function markReminded(tx: Queryable, accountId: string | null, today: string): Promise<void> {
+  if (accountId) await tx.query('UPDATE accounts SET reminded_on = $2 WHERE id = $1', [accountId, today]);
+}
+
+/**
+ * Warnt am Abend, wessen Serie zu reißen droht und wer etwas dagegen tun kann: in einer Partie am Zug.
+ * Höchstens einmal am Tag und nicht, wenn an dem Tag schon eine Erinnerung kam. Die Nachricht führt zu der
+ * Partie, die am längsten auf den Spieler wartet.
+ */
+export async function warnStreaks(deps: GameDeps): Promise<number> {
+  const now = nowOf(deps);
+  const hour = localHour(now, cfg(deps).timeZone);
+  if (hour < STREAK.warnFromHour || hour >= STREAK.warnUntilHour) return 0;
+  const today = todayOf(deps);
+  const { rows } = await deps.db.query<StreakRow & { account_id: string; game_id: string; player0_id: string | null; state: GameState }>(
+    `SELECT a.id AS account_id, g.id AS game_id, g.player0_id, g.state,
+            a.streak_days, a.last_played_on::text AS last_played_on, a.streak_shields, a.streak_bridged::text[] AS streak_bridged
+       FROM games g JOIN accounts a ON a.id = g.player0_id OR a.id = g.player1_id
+      WHERE g.status = 'active' AND a.deleted_at IS NULL AND a.streak_warning AND a.streak_days >= $1
+        AND a.last_played_on < $2::date AND a.last_played_on >= $2::date - $3::int
+        AND a.streak_warned_on IS DISTINCT FROM $2::date AND a.reminded_on IS DISTINCT FROM $2::date
+      ORDER BY g.last_activity_at, g.id`,
+    // Weiter zurück als alle Schutztage reichen lebt keine Serie mehr.
+    [STREAK.warnFromDays, today, STREAK.maxShields + 1],
+  );
+  const due = new Map<string, string>();
+  for (const r of rows) {
+    const myTurn = currentActor(r.state)?.slot === (r.player0_id === r.account_id ? 0 : 1);
+    const alive = streakStatus(streakOf(r), today).streakDays >= STREAK.warnFromDays;
+    if (myTurn && alive && !due.has(r.account_id)) due.set(r.account_id, r.game_id);
+  }
+  let warned = 0;
+  for (const [accountId, gameId] of due) {
+    // Erst vermerken, dann senden, damit zwei API-Prozesse niemanden doppelt warnen.
+    const claimed = await deps.db.query(
+      `UPDATE accounts SET streak_warned_on = $2
+        WHERE id = $1 AND streak_warned_on IS DISTINCT FROM $2::date AND reminded_on IS DISTINCT FROM $2::date`,
+      [accountId, today],
+    );
+    if (!claimed.rowCount) continue;
+    await notify(deps, accountId, gameId, 'streak');
+    warned++;
+  }
+  return warned;
 }
 
 export interface ReviewedQuestion {

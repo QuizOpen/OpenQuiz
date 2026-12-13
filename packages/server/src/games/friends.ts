@@ -1,4 +1,5 @@
-import { gameLanguage, isBlocked, isFriend, loadOpponent, nowOf, startFriendGameNow } from './service';
+import { flameColumns, flameOf } from '../progression/streak';
+import { gameLanguage, isBlocked, isFriend, loadOpponent, nowOf, startFriendGameNow, todayOf } from './service';
 import { GameError, type GameDeps, type OpponentInfo } from './types';
 
 // Freunde: gespeicherte Gegner, die ein Spieler direkt herausfordern kann, ohne einen Link zu schicken.
@@ -12,7 +13,7 @@ export interface Friend extends OpponentInfo {
 /** Freunde des Spielers nach Spitzname, mit der laufenden Freundespartie gegen jeden. Gelöschte Konten fehlen. */
 export async function listFriends(deps: GameDeps, accountId: string): Promise<Friend[]> {
   const { rows } = await deps.db.query<{ id: string; nickname: string; avatar: string | null; is_guest: boolean; game_id: string | null }>(
-    `SELECT a.id, a.nickname, a.avatar, a.is_guest,
+    `SELECT a.id, a.nickname, a.avatar, a.is_guest, ${flameColumns('a')},
             (SELECT g.id FROM games g
               WHERE g.mode = 'friend' AND g.status = 'active'
                 AND ((g.player0_id = $1 AND g.player1_id = a.id) OR (g.player0_id = a.id AND g.player1_id = $1))
@@ -22,14 +23,15 @@ export async function listFriends(deps: GameDeps, accountId: string): Promise<Fr
       ORDER BY lower(a.nickname), a.id`,
     [accountId],
   );
-  return rows.map((r) => ({ id: r.id, nickname: r.nickname, avatar: r.avatar, isGuest: r.is_guest, gameId: r.game_id }));
+  const today = todayOf(deps);
+  return rows.map((r) => ({ id: r.id, nickname: r.nickname, avatar: r.avatar, flame: flameOf(r, today), isGuest: r.is_guest, gameId: r.game_id }));
 }
 
 /** Nimmt einen Gegner in die Freundesliste auf. Nur nach einer gemeinsamen Partie; doppelt ist kein Fehler. */
 export async function addFriend(deps: GameDeps, accountId: string, friendId: string): Promise<void> {
   if (accountId === friendId) throw new GameError('rule_violation', 'Du kannst dich nicht selbst als Freund hinzufügen');
   await deps.db.transaction(async (tx) => {
-    if (!(await loadOpponent(tx, friendId))) throw new GameError('not_found', 'Konto nicht gefunden');
+    if (!(await loadOpponent(tx, friendId, todayOf(deps)))) throw new GameError('not_found', 'Konto nicht gefunden');
     const played = await tx.query(
       `SELECT 1 FROM games
         WHERE status IN ('active', 'finished', 'forfeited')
@@ -66,8 +68,8 @@ export async function challengeFriend(
   if (!(await isFriend(deps.db, accountId, friendId))) {
     throw new GameError('not_found', 'Dieser Spieler ist nicht in deiner Freundesliste');
   }
-  const me = await loadOpponent(deps.db, accountId);
-  const friend = await loadOpponent(deps.db, friendId);
+  const me = await loadOpponent(deps.db, accountId, todayOf(deps));
+  const friend = await loadOpponent(deps.db, friendId, todayOf(deps));
   if (!me) throw new GameError('forbidden', 'Konto nicht gefunden');
   if (!friend) throw new GameError('not_found', 'Dieser Spieler ist nicht in deiner Freundesliste');
   const { gameId } = await startFriendGameNow(deps, me, friend, accountId, gameLanguage(deps, language));

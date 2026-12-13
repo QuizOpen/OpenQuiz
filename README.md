@@ -67,6 +67,8 @@ you do not wait, you carry on with your next game. The clock only starts when yo
   yet played the first round by then, it is cancelled instead: no winner, no rating, no XP for the game. In random games this already happens after 24 hours. You can also give up yourself;
   that always counts as a loss.
 - If it has been your turn for 12 hours and you have not been around in that time, you get one notification.
+- If your streak of 3 days or more is about to break and it is your turn somewhere, you are warned once in the evening
+  (from 7 pm), unless you were already reminded that day. You can turn this off in the user menu.
 - If your opponent finishes the game, it appears at the top of your home page under “New results”, without giving away
   the outcome, until you have looked at it (seven days at most).
 - Guests can play 5 games at once, players with a linked email address 30, admins any number.
@@ -124,7 +126,8 @@ beating a weaker one.
 
 - **XP and levels:** every game earns experience points, wins more than losses. Answering at least one question on
   consecutive days builds a **streak** with bonus XP; every 7 days earn a protection day (at most 2) that covers a missed
-  day. Accepted questions and corrections earn XP too.
+  day. Accepted questions and corrections earn XP too. The start page shows the current week, your statistics the longest
+  streak; from 7 days a flame on your avatar shows it to others (new colours at 30, 100 and 365 days).
 - **Leaderboards:** the **weekly leaderboard** (XP, reset every Monday at midnight), the **overall leaderboard** by Elo and
   the **authors' leaderboard** (accepted questions). You appear after 3 games. “Secured accounts only” hides guests.
 - **Statistics:** the start page shows games, win rate and hit rate; “More statistics” opens a page with wins, losses and

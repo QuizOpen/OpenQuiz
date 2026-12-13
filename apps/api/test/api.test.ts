@@ -313,7 +313,7 @@ describe('Freundespartie über die API', () => {
 
     // Einladungsvorschau braucht kein Konto und verrät keine IDs.
     const preview = await call('GET', `/api/invites/${inviteCode}`);
-    expect(preview.body).toEqual({ creator: { nickname: 'Alice', avatar: formatAvatar(defaultAvatar(alice.id)) }, expired: false, language: 'de' });
+    expect(preview.body).toEqual({ creator: { nickname: 'Alice', avatar: formatAvatar(defaultAvatar(alice.id)), flame: 0 }, expired: false, language: 'de' });
 
     expect((await call('POST', `/api/invites/${inviteCode}/join`)).status).toBe(401);
     expect((await call('POST', `/api/invites/${inviteCode}/join`, { token: alice.token })).body.error.code).toBe('self_join');
@@ -386,7 +386,7 @@ describe('Freundespartie über die API', () => {
     expect((await call('POST', `/api/friends/${bobId}`, { token: alice.token })).status).toBe(200);
     expect((await call('GET', `/api/games/${gameId}`, { token: alice.token })).body.opponentIsFriend).toBe(true);
     expect((await call('GET', '/api/friends', { token: alice.token })).body.friends).toEqual([
-      { id: bobId, nickname: 'Bob', avatar: null, isGuest: true, gameId: null },
+      { id: bobId, nickname: 'Bob', avatar: null, flame: 0, isGuest: true, gameId: null },
     ]);
 
     const challenge = await call('POST', `/api/friends/${bobId}/game`, { token: alice.token });
@@ -408,7 +408,7 @@ describe('Freundespartie über die API', () => {
     expect((await call('POST', '/api/invite-link', { token: alice.token })).body.inviteCode).toBe(inviteCode);
 
     const preview = await call('GET', `/api/invites/${inviteCode}`);
-    expect(preview.body).toEqual({ creator: { nickname: 'Alice', avatar: formatAvatar(defaultAvatar(alice.id)) }, expired: false, language: 'de' });
+    expect(preview.body).toEqual({ creator: { nickname: 'Alice', avatar: formatAvatar(defaultAvatar(alice.id)), flame: 0 }, expired: false, language: 'de' });
 
     const joined = await call('POST', `/api/invites/${inviteCode}/join`, { token: bob.token });
     expect(joined.status).toBe(200);
@@ -623,7 +623,10 @@ describe('Ranglisten und Fortschritt über die API', () => {
     const guest = await newGuest();
     const me = await call('GET', '/api/me', { token: guest.token });
     expect(me.body.account.level).toMatchObject({ level: 1, xp: 0 });
-    expect(me.body.account).toMatchObject({ streakDays: 0, streakShields: 0, streakBridgedDays: 0, playedToday: false });
+    expect(me.body.account).toMatchObject({ streakDays: 0, longestStreak: 0, streakShields: 0, nextShieldIn: 7, streakWarning: true, playedToday: false });
+    expect(me.body.account.streakWeek).toHaveLength(7);
+    const off = await call('PATCH', '/api/me', { token: guest.token, body: { streakWarning: false } });
+    expect(off.body.account.streakWarning).toBe(false);
 
     const empty = await call('GET', '/api/leaderboards/weekly');
     expect(empty.status).toBe(200);

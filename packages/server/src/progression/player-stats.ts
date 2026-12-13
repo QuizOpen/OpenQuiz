@@ -1,4 +1,5 @@
 import type { Db } from '../db/types';
+import { flameColumns, flameOf } from './streak';
 
 /** Ausgang beendeter Partien aus Sicht eines Spielers. */
 export interface Tally {
@@ -13,6 +14,8 @@ export interface OpponentTally extends Tally {
   accountId: string;
   nickname: string;
   avatar: string | null;
+  /** Serientage, wenn eine Flamme am Avatar brennt, sonst 0. */
+  flame: number;
   isGuest: boolean;
 }
 
@@ -59,7 +62,7 @@ export const OPPONENT_LIST_LIMIT = 5;
  * Bilanz eines Spielers über alle beendeten Partien, auch aufgegebene und verfallene.
  * Partien gegen gelöschte Gegner zählen in der Summe, erscheinen aber in keiner Gegnerliste.
  */
-export async function getPlayerStats(db: Db, accountId: string): Promise<PlayerStats> {
+export async function getPlayerStats(db: Db, accountId: string, today: string): Promise<PlayerStats> {
   const { rows } = await db.query<{
     opponent_id: string | null;
     nickname: string | null;
@@ -77,12 +80,12 @@ export async function getPlayerStats(db: Db, accountId: string): Promise<PlayerS
          FROM games
         WHERE (player0_id = $1 OR player1_id = $1)
           AND status IN ('finished', 'forfeited') AND winner IS NOT NULL)
-     SELECT a.id AS opponent_id, a.nickname, a.avatar, a.is_guest,
+     SELECT a.id AS opponent_id, a.nickname, a.avatar, a.is_guest, ${flameColumns('a')},
             count(*) FILTER (WHERE m.result = 'won')::int AS won,
             count(*) FILTER (WHERE m.result = 'lost')::int AS lost,
             count(*) FILTER (WHERE m.result = 'drawn')::int AS drawn
        FROM mine m LEFT JOIN accounts a ON a.id = m.opponent_id AND a.deleted_at IS NULL
-      GROUP BY a.id, a.nickname, a.avatar, a.is_guest`,
+      GROUP BY a.id, a.nickname, a.avatar, a.is_guest, a.streak_days, a.last_played_on, a.streak_shields`,
     [accountId],
   );
 
@@ -99,6 +102,7 @@ export async function getPlayerStats(db: Db, accountId: string): Promise<PlayerS
         accountId: r.opponent_id,
         nickname: r.nickname,
         avatar: r.avatar ?? null,
+        flame: flameOf(r, today),
         isGuest: r.is_guest ?? false,
         played,
         won: r.won,

@@ -59,7 +59,7 @@
       {#each rows as e (e.accountId)}
         <div class="entry" class:me={e.isMe}>
           <span class="pos">{e.rank}.</span>
-          <span class="name"><Avatar id={e.accountId} avatar={e.avatar} size={26} />{e.nickname}{#if e.isGuest}<span class="badge">{t('common.guest')}</span>{/if}</span>
+          <span class="name"><Avatar id={e.accountId} avatar={e.avatar} flame={e.flame} size={26} />{e.nickname}{#if e.isGuest}<span class="badge">{t('common.guest')}</span>{/if}</span>
           <span class="val">{e.value} {UNIT[kind]}</span>
         </div>
       {:else}

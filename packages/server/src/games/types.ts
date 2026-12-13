@@ -21,7 +21,7 @@ export class GameError extends DomainError<GameErrorCode> {
   }
 }
 
-export type NotificationKind = 'game_started' | 'your_turn' | 'reminder' | 'game_finished' | 'idle' | 'last_call';
+export type NotificationKind = 'game_started' | 'your_turn' | 'reminder' | 'game_finished' | 'idle' | 'last_call' | 'streak';
 
 /** Wird vom Benachrichtigungsdienst (Web-Push, UnifiedPush, FCM) implementiert. */
 export interface Notifier {
@@ -68,6 +68,8 @@ export interface OpponentInfo {
   id: string;
   nickname: string;
   avatar: string | null;
+  /** Serientage, wenn eine Flamme am Avatar brennt, sonst 0. */
+  flame: number;
   isGuest: boolean;
 }
 

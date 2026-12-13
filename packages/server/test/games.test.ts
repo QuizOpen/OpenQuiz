@@ -368,7 +368,7 @@ describe('Freunde', () => {
     expect((await getGame(deps, gameId, a)).opponentIsFriend).toBe(true);
     // Die Liste gehört dem, der sie anlegt.
     expect((await getGame(deps, gameId, b)).opponentIsFriend).toBe(false);
-    expect(await listFriends(deps, a)).toEqual([{ id: b, nickname: 'Bob', avatar: null, isGuest: false, gameId: null }]);
+    expect(await listFriends(deps, a)).toEqual([{ id: b, nickname: 'Bob', avatar: null, flame: 0, isGuest: false, gameId: null }]);
     expect(await listFriends(deps, b)).toEqual([]);
   });
 
@@ -929,7 +929,7 @@ describe('Inaktivität', () => {
       const { rows } = await deps.db.query<{ games_played: number; xp: number }>('SELECT games_played, xp FROM accounts WHERE id = $1', [id]);
       // Die Partie bringt nichts; der Serien-Bonus der eigenen Antworten gehört zum Tag und bleibt.
       expect(rows[0]).toEqual({ games_played: 0, xp: 2 });
-      expect(await getPlayerStats(deps.db, id)).toMatchObject({ played: 0, answers: 0 });
+      expect(await getPlayerStats(deps.db, id, '2026-01-01')).toMatchObject({ played: 0, answers: 0 });
     }
     expect(events).toEqual([{ accountId: a, gameId, kind: 'game_finished' }]);
     // Ein zweiter Lauf fasst die Partie nicht mehr an.
@@ -940,7 +940,7 @@ describe('Inaktivität', () => {
     const { gameId, a, b } = await startedGame();
     await forfeitGame(deps, gameId, a);
     expect(await getGame(deps, gameId, b)).toMatchObject({ status: 'forfeited', lapsed: false });
-    expect(await getPlayerStats(deps.db, a)).toMatchObject({ played: 1, lost: 1 });
+    expect(await getPlayerStats(deps.db, a, '2026-01-01')).toMatchObject({ played: 1, lost: 1 });
   });
 
   it('nimmt sich nur Partien vor, bei denen etwas fällig ist', async () => {

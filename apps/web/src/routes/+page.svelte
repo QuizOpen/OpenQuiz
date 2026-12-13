@@ -1,6 +1,6 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
-  import { GAME_CONFIG } from '@openquiz/core';
+  import { flameDays, GAME_CONFIG } from '@openquiz/core';
   import { onMount } from 'svelte';
   import { ApiError, api, APP_MODE, DEFAULT_APP_SERVER, serverUrl, setServerUrl, type GameSummary, type PlayerStats } from '#lib/api.ts';
   import { session } from '#lib/session.svelte.ts';
@@ -9,6 +9,7 @@
   import { watchTurns } from '#lib/notifications.svelte.ts';
   import RankCard from '#lib/RankCard.svelte';
   import Avatar from '#lib/Avatar.svelte';
+  import StreakCard from '#lib/StreakCard.svelte';
   import { i18n, languageName, rulesPath, t } from '#lib/i18n.svelte.ts';
   import { pct } from '#lib/stats.ts';
   import { isBot } from '#lib/bot.ts';
@@ -207,7 +208,7 @@
       </div>
       {#if searching}
         <div class="search" aria-hidden="true">
-          <span class="me"><Avatar id={session.account.id} avatar={session.account.avatar} size={56} /></span>
+          <span class="me"><Avatar id={session.account.id} avatar={session.account.avatar} flame={flameDays(session.account.streakDays)} size={56} /></span>
           <span class="vs">VS</span>
           <span class="unknown">?</span>
         </div>
@@ -243,6 +244,7 @@
         {/each}
       </section>
     {/if}
+    {#if session.account.streakDays > 0}<StreakCard account={session.account} />{/if}
     {#if waitingForOpponent.length}
       <section class="stack">
         <h2>{t('home.waitingForOpponent')}</h2>
@@ -284,7 +286,7 @@
     <div class="card stack">
       <div class="row profile-head">
         <a class="avatar-link" href="/avatar" aria-label={t('menu.changeAvatar')} title={t('menu.changeAvatar')}>
-          <Avatar id={session.account.id} avatar={session.account.avatar} size={56} />
+          <Avatar id={session.account.id} avatar={session.account.avatar} flame={flameDays(session.account.streakDays)} size={56} />
         </a>
         <div>
           <h2>{t('home.profile')}</h2>
@@ -300,9 +302,6 @@
       </div>
       <p class="muted">
         {t(`role.${session.role}` as const)} · Elo {session.account.elo} · {t('common.games', { n: session.account.gamesPlayed })}
-        {#if session.account.streakDays > 0}· {t('home.streak', { n: session.account.streakDays })}{session.account.playedToday ? '' : t('home.streakKeep')}{/if}
-        {#if session.account.streakShields > 0}· {t('home.streakShields', { n: session.account.streakShields })}{/if}
-        {#if session.account.streakBridgedDays > 0}· {t('home.streakBridged', { n: session.account.streakBridgedDays })}{/if}
       </p>
       {#if session.account.isGuest}
         <a class="button" href="/login">{t('menu.login')}</a>
@@ -328,7 +327,7 @@
 {#snippet gameCard(g: GameSummary)}
   <a class="card row between game" href={`/game/${g.id}`}>
     <div class="row who">
-      <Avatar id={g.opponent?.id ?? null} avatar={g.opponent?.avatar ?? null} size={44} />
+      <Avatar id={g.opponent?.id ?? null} avatar={g.opponent?.avatar ?? null} flame={g.opponent?.flame ?? 0} size={44} />
       <div class="who-text">
       <strong>{g.opponent?.nickname ?? (g.status === 'waiting' ? t('home.waitingForPlayer') : t('common.deletedPlayer'))}</strong>
       <div class="muted">

@@ -69,6 +69,8 @@ wartet nicht, sondern macht mit der nächsten Partie weiter. Die Zeit läuft ers
   keine XP für die Partie. Bei Zufallspartien passiert das schon nach 24 Stunden.
   Du kannst auch selbst aufgeben; das zählt immer als Niederlage.
 - Bist du seit 12 Stunden am Zug und warst in der Zeit nicht da, bekommst du einmal eine Benachrichtigung.
+- Droht eine Serie ab 3 Tagen zu reißen und bist du irgendwo am Zug, wirst du abends (ab 19 Uhr) einmal gewarnt,
+  außer du wurdest an dem Tag schon erinnert. Abschalten kannst du das im Benutzermenü.
 - Beendet dein Gegner die Partie, steht sie bei dir oben unter „Neue Ergebnisse“, ohne den Ausgang zu verraten, bis du
   ihn dir angesehen hast (längstens sieben Tage).
 - Gäste können 5 Partien gleichzeitig spielen, Spieler mit verknüpfter E-Mail-Adresse 30, Admins beliebig viele.
@@ -126,7 +128,9 @@ stärker als bei einem Sieg gegen einen schwächeren.
 
 - **XP und Level:** Jede Partie bringt Erfahrungspunkte, Siege mehr als Niederlagen. Wer an aufeinanderfolgenden Tagen
   mindestens eine Frage beantwortet, baut eine **Serie** auf und bekommt Bonus-XP; je 7 Tage gibt es einen Schutztag
-  (höchstens 2), der einen verpassten Tag überbrückt. Auch angenommene Fragen und Korrekturen geben XP.
+  (höchstens 2), der einen verpassten Tag überbrückt. Auch angenommene Fragen und Korrekturen geben XP. Die
+  Startseite zeigt die laufende Woche, die Statistik die längste Serie; ab 7 Tagen sehen andere die Serie als Flamme
+  an deinem Avatar (neue Farbe bei 30, 100 und 365 Tagen).
 - **Ranglisten:** Die **Wochenrangliste** (XP, wird jeden Montag um 0 Uhr zurückgesetzt), die **Gesamtrangliste**
   nach Elo und die **Autoren-Rangliste** (angenommene Fragen). Du erscheinst nach 3 gespielten Partien. Mit „Nur
   gesicherte Konten“ blendest du Gäste aus.
