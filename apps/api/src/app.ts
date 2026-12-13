@@ -13,6 +13,7 @@ import {
   type Message,
   cancelWaitingGame,
   changeAvatar,
+  markLevelSeen,
   changeNickname,
   chooseCategory,
   createFriendGame,
@@ -112,6 +113,12 @@ function streak(a: Account, today: string) {
   };
 }
 
+/** Level und, falls seit der letzten Medaille eines dazukam, `levelUp` mit dem Stand davor. */
+function level(a: Account) {
+  const progress = levelProgress(a.xp);
+  return { level: progress, levelUp: progress.level > a.levelSeen ? { from: a.levelSeen, to: progress.level } : null };
+}
+
 /** Öffentliche Sicht auf das eigene Konto. „Heute“ ist der Kalendertag in der Zeitzone der Instanz. */
 export function publicAccount(a: Account, now: Date, timeZone: string) {
   const today = dayKey(now, timeZone);
@@ -127,7 +134,7 @@ export function publicAccount(a: Account, now: Date, timeZone: string) {
     gamesPlayed: a.gamesPlayed,
     ...streak(a, today),
     playedToday: a.lastPlayedOn === today,
-    level: levelProgress(a.xp),
+    ...level(a),
   };
 }
 
@@ -348,6 +355,12 @@ export function createApp(ctx: ApiContext) {
         updated = { ...updated, streakWarning: body.streakWarning };
       }
       return c.json({ account: view(updated) });
+    })
+
+    .post('/api/me/level-seen', async (c) => {
+      const account = requireAccount(c);
+      const body = await json(c, z.object({ level: z.number().int().min(1).max(10_000) }));
+      return c.json({ account: view(await markLevelSeen(services.db, account.id, body.level)) });
     })
 
     // Konto endgültig löschen (Gast oder registriert); die Sitzung endet damit ebenfalls.

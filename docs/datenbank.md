@@ -58,6 +58,7 @@ erDiagram
         boolean streak_warning "Serien-Warnung am Abend"
         date streak_warned_on "optional, letzte Warnung"
         date reminded_on "optional, Tag der letzten Erinnerung"
+        integer level_seen "Level der zuletzt gezeigten Medaille"
         timestamptz created_at
         timestamptz last_seen_at "auch Hintergrund-Abruf"
         timestamptz last_active_at "letzte eigene Anfrage"

@@ -27,6 +27,7 @@ const CATALOG = {
   'Der Spitzname braucht mindestens einen Buchstaben': 'The nickname needs at least one letter',
   'Der Spitzname muss 3 bis 24 Zeichen lang sein': 'The nickname must be 3 to 24 characters long',
   'Diesen Avatar gibt es nicht': 'This avatar does not exist',
+  'Dafür brauchst du Level {level}': 'You need level {level} for this',
   'Dieser Spitzname ist nicht erlaubt': 'This nickname is not allowed',
   'Dieser Spitzname ist reserviert': 'This nickname is reserved',
   'Dieser Spitzname ist schon vergeben': 'This nickname is already taken',

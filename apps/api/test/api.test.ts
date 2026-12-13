@@ -619,6 +619,20 @@ describe('Rollen über die API', () => {
 });
 
 describe('Ranglisten und Fortschritt über die API', () => {
+  it('meldet einen Levelaufstieg, bis die Medaille gezeigt wurde', async () => {
+    const guest = await newGuest();
+    expect((await call('GET', '/api/me', { token: guest.token })).body.account.levelUp).toBeNull();
+    // 450 XP sind Level 4.
+    await env.deps.db.query('UPDATE accounts SET xp = 450 WHERE id = $1', [guest.id]);
+    expect((await call('GET', '/api/me', { token: guest.token })).body.account.levelUp).toEqual({ from: 1, to: 4 });
+    const seen = await call('POST', '/api/me/level-seen', { token: guest.token, body: { level: 4 } });
+    expect(seen.body.account.levelUp).toBeNull();
+
+    const locked = await call('PATCH', '/api/me', { token: guest.token, body: { avatar: 'kuh-1-0-1' } });
+    expect(locked.status).toBe(403);
+    expect(locked.body.error).toMatchObject({ code: 'avatar_locked' });
+  });
+
   it('liefert Level und Serie im Konto und die Ranglisten öffentlich', async () => {
     const guest = await newGuest();
     const me = await call('GET', '/api/me', { token: guest.token });

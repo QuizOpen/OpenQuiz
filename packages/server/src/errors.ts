@@ -9,6 +9,7 @@ export const ERROR_STATUS = {
   invalid_nickname: 400,
   nickname_taken: 409,
   invalid_avatar: 400,
+  avatar_locked: 403,
   rate_limited: 429,
   invalid_token: 400,
   invalid_code: 400,

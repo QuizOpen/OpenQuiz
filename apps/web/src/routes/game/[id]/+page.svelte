@@ -1,5 +1,6 @@
 <script lang="ts">
   import { flameDays } from '@openquiz/core';
+  import LevelMedal from '#lib/LevelMedal.svelte';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { onMount, untrack } from 'svelte';
@@ -246,6 +247,8 @@
     seenId = id;
     // Schlägt das fehl, bleibt die Partie auf der Startseite als neu stehen; der nächste Aufruf versucht es wieder.
     void api('POST', '/games/:id/seen', { params: { id } }).catch(() => (seenId = ''));
+    // Die Partie hat XP gebracht: neu laden, damit ein Levelaufstieg hier seine Medaille bekommt.
+    void session.refresh().catch(() => {});
   });
 
   // Sieg: Konfetti, einmal je Partie und Gerät (auch wenn man das Ende erst später öffnet).
@@ -364,6 +367,7 @@
         </div>
       </div>
     {:else if result}
+      <LevelMedal delayMs={1500} />
       <div class="card stack">
         <div class="finale" class:draw={view.winner === 'draw'}>
           {#each [{ p: me, slot: mySlot }, { p: opponent, slot: mySlot === 0 ? 1 : 0 }] as side (side.slot)}
@@ -532,7 +536,9 @@
   .finalist { display: grid; justify-items: center; gap: 0.25rem; min-width: 0; }
   .portrait { position: relative; line-height: 0; }
   .fname { font-weight: 600; max-width: 8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .finalist.winner :global(.avatar) { box-shadow: 0 0 0 4px var(--accent); animation: cheer 1.2s cubic-bezier(0.3, 1.6, 0.5, 1) 0.2s 3 both; }
+  .finalist.winner :global(.avatar) { animation: cheer 1.2s cubic-bezier(0.3, 1.6, 0.5, 1) 0.2s 3 both; }
+  /* Ein selbst gewählter Rahmen ersetzt den Siegerring. */
+  .finalist.winner :global(.avatar:not(.framed)) { box-shadow: 0 0 0 4px var(--accent); }
   .finalist.loser :global(.avatar) { filter: grayscale(0.6); opacity: 0.8; }
   .finale.draw .finalist :global(.avatar) { animation: cheer 1.4s ease-in-out 0.2s 2; }
   /* Der Pokal steht vor dem Avatar: Der Avatar hat durch seine Animation einen eigenen Stapelkontext und würde ihn sonst überdecken. */

@@ -214,6 +214,8 @@
   .menu { position: relative; }
   .who { display: flex; gap: 0.4rem; align-items: center; background: transparent; color: var(--text); border: 1px solid transparent; padding: 0.4rem 0.6rem; border-radius: 10px; font-weight: 600; }
   .who:hover, .who[aria-expanded='true'] { border-color: var(--border); background: var(--card); }
+  /* In der Kopfzeile ist kein Platz für den Abstand um den Rahmen; er ragt in die Lücke zum Namen. */
+  .who :global(.avatar.framed) { margin: 0; }
   .caret { font-size: 0.75rem; color: var(--muted); }
   .panel { position: absolute; right: 0; top: calc(100% + 0.35rem); z-index: 20; min-width: 14rem; display: grid; padding: 0.35rem; background: var(--card); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.12); }
   .item { display: block; text-align: left; background: transparent; color: var(--text); border: 0; border-radius: 8px; padding: 0.6rem 0.75rem; font-weight: 500; text-decoration: none; }

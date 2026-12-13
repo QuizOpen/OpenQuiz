@@ -15,7 +15,8 @@ export const progressAccountTransfer: AccountTransfer = {
       `UPDATE accounts t
           SET xp = t.xp + f.xp,
               games_played = t.games_played + f.games_played,
-              longest_streak = GREATEST(t.longest_streak, f.longest_streak)
+              longest_streak = GREATEST(t.longest_streak, f.longest_streak),
+              level_seen = GREATEST(t.level_seen, f.level_seen)
          FROM accounts f
         WHERE t.id = $2 AND f.id = $1`,
       [fromId, toId],

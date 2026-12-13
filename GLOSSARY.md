@@ -86,6 +86,13 @@ _Avoid_: Emblem, Abzeichen
 Ein Schmuck um den Avatar, den ein **Spieler** ab einem bestimmten Level selbst wählen kann.
 _Avoid_: Emblem, Rang
 
+**Freischaltung**:
+Ein Teil des Avatars (Zubehör oder **Rahmen**), das erst ab einem bestimmten Level wählbar ist. Rein schmückend.
+_Avoid_: Belohnung, Abzeichen
+
+**Medaille**:
+Die bildschirmfüllende Anzeige eines neu erreichten Levels, je Level und Konto einmal. Die Stufen der **Meisterschaft** heißen nicht Medaillen.
+
 **Meisterschaft**:
 Bronze, Silber oder Gold eines **Spielers** in einer **Kategorie**, nach der Zahl seiner richtigen Antworten dort; sie geht nie verloren.
 _Avoid_: Level, Rang

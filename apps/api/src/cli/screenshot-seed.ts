@@ -186,6 +186,8 @@ try {
   await play(waiting, ['lena', 'felix'], { lena: strong }, (_d, who, moves) => moves >= 4 && who === 'felix');
   await call(tokens.lena, 'POST', '/api/games');
   const rightAnswer = await nextRightText(turn, 'lena');
+  // Die Medaille vom Levelaufstieg soll nicht über den Bildern liegen.
+  await call(tokens.lena, 'POST', '/api/me/level-seen', { level: 1000 });
 
   console.log(JSON.stringify({ tokens, games: { win, turn, choose, waiting }, rightAnswer }));
 } finally {

@@ -1,6 +1,6 @@
 # Konzept: Dranbleiben, ohne zu nerven
 
-Stand 13.12.2026. **Etappe 1 und 2 sind umgesetzt, der Rest geplant.** Begriffe wie Serie, Schutztag, Flamme, Rahmen, Meisterschaft und Bilanz stehen im [Glossar](../GLOSSARY.md).
+Stand 13.12.2026. **Etappe 1 bis 3 sind umgesetzt, Etappe 4 ist geplant.** Begriffe wie Serie, Schutztag, Flamme, Rahmen, Meisterschaft und Bilanz stehen im [Glossar](../GLOSSARY.md).
 
 ## Leitplanken
 
@@ -69,6 +69,8 @@ Nicht einzeln abgefragt, vor der Umsetzung änderbar:
 - Jede Medaille erscheint einmal je Konto, nicht je Gerät.
 - Die Datenschutzerklärung nennt die Serie als für andere sichtbar.
 - Die Wochenleiste zeigt die laufende Woche von Montag bis Sonntag und darin nur die laufende Serie.
+- Auf dem Ergebnisbildschirm erscheint die Medaille kurz nach dem Ergebnis, damit man Sieg oder Niederlage zuerst sieht.
+- Bei mehreren Stufen auf einmal nennt die Medaille alle dabei freigeschalteten Teile.
 
 ## Etappen
 

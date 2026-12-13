@@ -9,6 +9,8 @@ export interface Account {
   isAdmin: boolean;
   elo: number;
   xp: number;
+  /** Bis zu diesem Level wurde die Medaille schon gezeigt. */
+  levelSeen: number;
   gamesPlayed: number;
   acceptedContributions: number;
   rejectedContributions: number;
@@ -24,7 +26,7 @@ export interface Account {
   lastSeenAt: Date;
 }
 
-export const ACCOUNT_COLUMNS = `id, nickname, avatar, email::text AS email, is_guest, is_admin, elo, xp,
+export const ACCOUNT_COLUMNS = `id, nickname, avatar, email::text AS email, is_guest, is_admin, elo, xp, level_seen,
   games_played, accepted_contributions, rejected_contributions, streak_days, last_played_on::text AS last_played_on, streak_shields, longest_streak, streak_bridged::text[] AS streak_bridged, streak_warning,
   created_at, last_seen_at`;
 
@@ -38,6 +40,7 @@ export function mapAccount(row: Record<string, any>): Account {
     isAdmin: row.is_admin,
     elo: row.elo,
     xp: row.xp,
+    levelSeen: row.level_seen,
     gamesPlayed: row.games_played,
     acceptedContributions: row.accepted_contributions,
     rejectedContributions: row.rejected_contributions,

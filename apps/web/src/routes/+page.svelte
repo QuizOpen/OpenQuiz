@@ -1,6 +1,6 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
-  import { flameDays, GAME_CONFIG } from '@openquiz/core';
+  import { avatarOf, flameDays, GAME_CONFIG, nextUnlock } from '@openquiz/core';
   import { onMount } from 'svelte';
   import { ApiError, api, APP_MODE, DEFAULT_APP_SERVER, serverUrl, setServerUrl, type GameSummary, type PlayerStats } from '#lib/api.ts';
   import { session } from '#lib/session.svelte.ts';
@@ -10,6 +10,8 @@
   import RankCard from '#lib/RankCard.svelte';
   import Avatar from '#lib/Avatar.svelte';
   import StreakCard from '#lib/StreakCard.svelte';
+  import LevelMedal from '#lib/LevelMedal.svelte';
+  import { unlockName, withUnlock } from '#lib/unlocks.ts';
   import { i18n, languageName, rulesPath, t } from '#lib/i18n.svelte.ts';
   import { pct } from '#lib/stats.ts';
   import { isBot } from '#lib/bot.ts';
@@ -157,6 +159,7 @@
     location.reload();
   }
 
+  const unlock = $derived(session.account ? nextUnlock(session.account.level.level) : null);
   const myTurn = $derived(games.filter((g) => g.status === 'active' && g.myTurn));
   const waitingForOpponent = $derived(games.filter((g) => g.status === 'active' && !g.myTurn));
   const invites = $derived(games.filter((g) => g.status === 'waiting'));
@@ -300,6 +303,12 @@
       <div class="bar" role="progressbar" aria-label={t('home.levelProgress')} aria-valuemin="0" aria-valuemax="100" aria-valuenow={Math.round(session.account.level.fraction * 100)}>
         <div class="fill" style="width: {session.account.level.fraction * 100}%"></div>
       </div>
+      {#if unlock}
+        <div class="row between">
+          <span class="muted small">{t('unlock.next', { level: unlock.level, name: unlockName(unlock) })}</span>
+          <span class="next"><Avatar spec={withUnlock(avatarOf(session.account.id, session.account.avatar), unlock)} size={30} /></span>
+        </div>
+      {/if}
       <p class="muted">
         {t(`role.${session.role}` as const)} · Elo {session.account.elo} · {t('common.games', { n: session.account.gamesPlayed })}
       </p>
@@ -311,6 +320,7 @@
 
     <a class="button secondary" href="/contribute">{t('home.contribute')}</a>
   </div>
+  <LevelMedal />
 {/if}
 
 {#snippet shortList(list: GameSummary[], max: number, expanded: boolean, toggle: () => void)}
@@ -357,6 +367,7 @@
   .profile-head h2 { margin: 0; }
   .avatar-link { line-height: 0; border-radius: 50%; }
   .small { font-size: 0.85rem; }
+  .next { padding: 0.25rem 0.4rem; line-height: 0; }
   .search { display: flex; align-items: center; justify-content: center; gap: 1.25rem; padding: 0.5rem 0; }
   .search .me { line-height: 0; animation: search-bob 2.4s ease-in-out infinite; }
   .search .vs { font-weight: 900; color: var(--primary); }

@@ -127,7 +127,8 @@ beating a weaker one.
 - **XP and levels:** every game earns experience points, wins more than losses. Answering at least one question on
   consecutive days builds a **streak** with bonus XP; every 7 days earn a protection day (at most 2) that covers a missed
   day. Accepted questions and corrections earn XP too. The start page shows the current week, your statistics the longest
-  streak; from 7 days a flame on your avatar shows it to others (new colours at 30, 100 and 365 days).
+  streak; from 7 days a flame on your avatar shows it to others (new colours at 30, 100 and 365 days). Every new level
+  brings a medal on screen, and levels unlock parts for your avatar: accessories at 3, 5 and 8, frames at 10, 15 and 20.
 - **Leaderboards:** the **weekly leaderboard** (XP, reset every Monday at midnight), the **overall leaderboard** by Elo and
   the **authors' leaderboard** (accepted questions). You appear after 3 games. “Secured accounts only” hides guests.
 - **Statistics:** the start page shows games, win rate and hit rate; “More statistics” opens a page with wins, losses and
