@@ -16,6 +16,8 @@ Stand 13.12.2026. **Etappe 1 ist umgesetzt, der Rest geplant.** Begriffe wie Ser
 
 **Schutztage.** Je 7 Serientage gibt es einen, höchstens 2 auf Vorrat. Er wird bei einem verpassten Tag automatisch eingelöst.
 
+**Gast an Konto anmelden.** Länge und Schutztage stammen aus der Serie, die heute noch lebt, bei zweien aus der längeren. Hat der Spieler danach noch mit dem anderen Konto geantwortet, zählt dieser Tag dazu.
+
 **Flamme.** Vier Stufen ab 7, 30, 100 und 365 Tagen, sichtbar überall, wo der Avatar erscheint. Die längste Serie steht in der eigenen Statistik.
 
 **Warnung.** Um 19 Uhr (Zeitzone der Instanz), wenn alles zutrifft:

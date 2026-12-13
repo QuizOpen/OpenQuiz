@@ -120,6 +120,22 @@ export function streakStatus(state: StreakState, today: string): StreakStatus {
   return { streakDays: state.streakDays, shields: state.shields - missed, bridgedDays: missed };
 }
 
+/**
+ * Die Serie nach dem Zusammenführen zweier Konten desselben Spielers. Länge und Vorrat stammen aus einer der beiden,
+ * nie gemischt: aus der, die heute noch lebt, bei zweien aus der längeren; sind beide gerissen, aus der jüngeren.
+ * Hat der Spieler danach noch mit dem anderen Konto geantwortet, zählt dieser Tag dazu.
+ */
+export function mergeStreaks(a: StreakState, b: StreakState, today: string): StreakState {
+  const length = (s: StreakState) => streakStatus(s, today).streakDays;
+  const day = (s: StreakState) => (s.lastPlayedOn === null ? -Infinity : dayNumber(s.lastPlayedOn));
+  // Bei Gleichstand entscheiden letzter Tag und Vorrat, damit die Reihenfolge der Konten keine Rolle spielt.
+  const order = length(a) - length(b) || day(a) - day(b) || a.shields - b.shields;
+  const [kept, other] = order >= 0 ? [a, b] : [b, a];
+  if (length(kept) === 0 || other.lastPlayedOn === null) return kept;
+  const { firstOfDay, ...merged } = updateStreak(kept, other.lastPlayedOn);
+  return merged;
+}
+
 // --- Wochen ----------------------------------------------------------------------
 
 function offsetMinutes(at: number, timeZone: string): number {

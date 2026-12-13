@@ -5,6 +5,7 @@ import {
   dayKey,
   levelFromXp,
   levelProgress,
+  mergeStreaks,
   startOfDay,
   streakBonus,
   streakStatus,
@@ -118,6 +119,41 @@ describe('Serien', () => {
     expect(streakStatus(s, '2026-03-10')).toEqual({ streakDays: 9, shields: 1, bridgedDays: 1 });
     expect(streakStatus(s, '2026-03-11')).toEqual({ streakDays: 9, shields: 0, bridgedDays: 2 });
     expect(streakStatus(s, '2026-03-12')).toEqual({ streakDays: 0, shields: 0, bridgedDays: 0 });
+  });
+});
+
+describe('Serien zweier Konten zusammenführen', () => {
+  const state = (streakDays: number, lastPlayedOn: string | null, shields = 0) => ({ streakDays, lastPlayedOn, shields });
+  const TODAY = '2026-03-10';
+  /** Das Ergebnis hängt nicht davon ab, welches Konto zuerst genannt wird. */
+  const merged = (a: ReturnType<typeof state>, b: ReturnType<typeof state>) => {
+    expect(mergeStreaks(b, a, TODAY)).toEqual(mergeStreaks(a, b, TODAY));
+    return mergeStreaks(a, b, TODAY);
+  };
+
+  it('lässt eine gerissene Serie nicht wieder aufleben', () => {
+    expect(merged(state(30, '2025-09-01', 2), state(1, TODAY))).toEqual(state(1, TODAY));
+  });
+
+  it('nimmt von zwei lebenden Serien die längere samt ihrem Vorrat', () => {
+    expect(merged(state(30, TODAY, 1), state(4, TODAY, 2))).toEqual(state(30, TODAY, 1));
+    expect(merged(state(30, '2026-03-09', 0), state(4, '2026-03-09', 2))).toEqual(state(30, '2026-03-09', 0));
+  });
+
+  it('zählt einen Tag mit, an dem nur mit dem anderen Konto geantwortet wurde', () => {
+    expect(merged(state(30, '2026-03-09'), state(1, TODAY))).toEqual(state(31, TODAY));
+    // Dabei gelten die Regeln der Serie: verdienter und eingelöster Schutztag.
+    expect(merged(state(13, '2026-03-09'), state(1, TODAY))).toEqual(state(14, TODAY, 1));
+    expect(merged(state(30, '2026-03-08', 1), state(1, TODAY))).toEqual(state(31, TODAY, 0));
+  });
+
+  it('behält von zwei gerissenen die jüngere', () => {
+    expect(merged(state(30, '2025-09-01'), state(3, '2026-02-01'))).toEqual(state(3, '2026-02-01'));
+    expect(merged(state(0, null), state(3, '2026-02-01'))).toEqual(state(3, '2026-02-01'));
+  });
+
+  it('übernimmt die einzige Serie', () => {
+    expect(merged(state(0, null), state(5, '2026-03-09', 1))).toEqual(state(5, '2026-03-09', 1));
   });
 });
 

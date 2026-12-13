@@ -46,7 +46,7 @@ export function createServices(input: ServicesInput): Services {
     db,
     now,
     timeZone,
-    auth: { db, mailer: input.mailer, config: input.auth, now, rng },
+    auth: { db, mailer: input.mailer, config: input.auth, now, rng, timeZone },
     games: { db, now, rng, notifier: input.notifier, config: { ...input.games, timeZone } },
     questions: {
       db,
