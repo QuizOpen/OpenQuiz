@@ -64,12 +64,12 @@ you do not wait, you carry on with your next game. The clock only starts when yo
   (see [the question catalogue](#the-question-catalogue-report-mistakes-contribute-questions)).
 - After 24 hours without a move there is a reminder and another one 4 hours before time runs out; after 72 hours the game
   counts as given up. If both players have not
-  yet played the first round by then, it is cancelled instead: no winner, no rating, no XP. You can also give up yourself;
+  yet played the first round by then, it is cancelled instead: no winner, no rating, no XP. In random games this already happens after 24 hours. You can also give up yourself;
   that always counts as a loss.
 - If it has been your turn for 12 hours and you have not been around in that time, you get one notification.
 - If your opponent finishes the game, it appears at the top of your home page under “New results”, without giving away
   the outcome, until you have looked at it (seven days at most).
-- Guests can play 3 games at once, players with a secured account 30, admins any number.
+- Guests can play 5 games at once, players with a linked email address 30, admins any number.
 - You can play in **English or German**; switch the language with the flag at the top. Questions only appear in games of
   the same language.
 
@@ -108,7 +108,7 @@ just for fun.
 
 No friend at hand? OpenQuiz finds you an opponent with the **same language and a similar strength**. You do not have to
 wait: leave the page open or come back later, the game starts as soon as someone is found. The search runs for up to
-24 hours.
+24 hours. Whoever is searching at that moment picks the first category.
 
 Only random games change your **Elo rating**, your playing strength. Beating a stronger opponent raises it more than
 beating a weaker one.

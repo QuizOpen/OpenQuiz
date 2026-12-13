@@ -54,8 +54,8 @@ const CATALOG = {
   'Diesen Spieler kannst du nicht als Freund hinzufügen': 'You cannot add this player as a friend',
   'Dieser Spieler ist nicht in deiner Freundesliste': 'This player is not on your friends list',
   'Dein Gegner hat kein Konto mehr': 'Your opponent no longer has an account',
-  'Als Gast kannst du höchstens {limit} Partien gleichzeitig spielen. Sichere dein Konto per E-Mail für mehr.':
-    'As a guest you can play at most {limit} games at once. Secure your account by email for more.',
+  'Als Gast kannst du höchstens {limit} Partien gleichzeitig spielen. Verknüpfe dein Konto mit deiner E-Mail-Adresse, dann sind es {more}.':
+    'As a guest you can play at most {limit} games at once. Link your account to your email address to get {more}.',
   'Du kannst höchstens {limit} Partien gleichzeitig spielen.': 'You can play at most {limit} games at once.',
   '{name} spielt gerade zu viele Partien gleichzeitig. Versuche es später noch einmal.':
     '{name} is playing too many games at once right now. Please try again later.',
@@ -134,8 +134,7 @@ const CATALOG = {
   'Diese Adresse ist für Benachrichtigungen nicht erlaubt': 'This address is not allowed for notifications',
   'Schlüssel für Web-Push fehlen': 'Web push keys are missing',
   'Es geht los!': "Let's go!",
-  '{name} hat deine Herausforderung angenommen. Wähle die erste Kategorie.':
-    '{name} accepted your challenge. Choose the first category.',
+  'Du spielst gegen {name}. Wähle die erste Kategorie.': 'You are playing {name}. Choose the first category.',
   'Du bist dran': 'Your turn',
   '{name} hat gespielt.': '{name} has played.',
   'Erinnerung': 'Reminder',

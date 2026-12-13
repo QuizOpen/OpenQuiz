@@ -19,7 +19,7 @@ export interface BackgroundNotifier extends Notifier {
 }
 
 const TEXTS: Record<NotificationKind, { title: Message; body: Message }> = {
-  game_started: { title: 'Es geht los!', body: '{name} hat deine Herausforderung angenommen. Wähle die erste Kategorie.' },
+  game_started: { title: 'Es geht los!', body: 'Du spielst gegen {name}. Wähle die erste Kategorie.' },
   your_turn: { title: 'Du bist dran', body: '{name} hat gespielt.' },
   reminder: { title: 'Erinnerung', body: '{name} wartet auf deinen Zug.' },
   game_finished: { title: 'Partie beendet', body: 'Gewonnen oder verloren? Sieh dir das Ergebnis gegen {name} an.' },

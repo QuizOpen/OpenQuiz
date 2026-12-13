@@ -1,4 +1,4 @@
-import type { PlayerView } from '@openquiz/core';
+import { GAME_CONFIG, type PlayerView } from '@openquiz/core';
 import type { Db } from '../db/types';
 import { DomainError } from '../errors';
 import type { Message, MessageParams } from '../messages';
@@ -50,8 +50,8 @@ export const DEFAULT_GAMES_CONFIG: GamesConfig = {
   language: 'de',
   timeZone: 'Europe/Berlin',
   minQuestionsPerCategory: 6,
-  maxActiveGamesGuest: 3,
-  maxActiveGamesRegistered: 30,
+  maxActiveGamesGuest: GAME_CONFIG.maxActiveGamesGuest,
+  maxActiveGamesRegistered: GAME_CONFIG.maxActiveGamesRegistered,
   inviteTtlDays: 7,
   newResultDays: 7,
 };

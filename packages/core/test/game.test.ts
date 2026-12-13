@@ -312,6 +312,21 @@ describe('Inaktivität', () => {
     expect(applyExpiry(g, 10 * HOUR + 72 * HOUR)).toBe(g);
   });
 
+  it('lässt Zufallspartien vor der ersten gemeinsamen Runde schon nach 24 Stunden ohne Wertung verfallen', () => {
+    const g = newGame({ mode: 'random' });
+    expect(checkInactivity(g, 19 * HOUR)).toEqual({ kind: 'ok' });
+    expect(checkInactivity(g, 20 * HOUR)).toEqual({ kind: 'last_call', slot: 0 });
+    expect(checkInactivity(markLastCallSent(g), 23 * HOUR)).toEqual({ kind: 'ok' });
+    expect(checkInactivity(g, 24 * HOUR)).toEqual({ kind: 'lapsed', slot: 0 });
+  });
+
+  it('gibt Zufallspartien nach der ersten gemeinsamen Runde wieder 72 Stunden', () => {
+    const g = playRound(newGame({ mode: 'random' }), [true, true]);
+    expect(checkInactivity(g, 1 + 24 * HOUR).kind).toBe('reminder');
+    expect(checkInactivity(markReminderSent(g), 1 + 67 * HOUR)).toEqual({ kind: 'ok' });
+    expect(checkInactivity(g, 1 + 72 * HOUR).kind).toBe('expired');
+  });
+
   it('setzt Uhr und Erinnerungsmarke bei jeder Aktion zurück', () => {
     let g = newGame();
     g = markLastCallSent(g);

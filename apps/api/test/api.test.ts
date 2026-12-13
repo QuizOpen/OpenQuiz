@@ -3,7 +3,7 @@ import type { Hono } from 'hono';
 import { createApp } from '../src/app';
 import { certFingerprintsFromEnv } from '../src/app-links';
 import { operatorFromEnv } from '../src/operator';
-import { defaultAvatar, formatAvatar } from '@openquiz/core';
+import { defaultAvatar, formatAvatar, GAME_CONFIG } from '@openquiz/core';
 import { createTestEnv, lastLogin, seedQuestions, type TestEnv } from '../../../packages/server/test/helpers';
 
 let env: TestEnv;
@@ -288,7 +288,7 @@ describe('Sprache', () => {
 
   it('übersetzt Meldungen mit eingesetzten Werten', async () => {
     const guest = await newGuest();
-    for (let i = 0; i < 3; i++) await call('POST', '/api/games', { token: guest.token });
+    for (let i = 0; i < GAME_CONFIG.maxActiveGamesGuest; i++) await call('POST', '/api/games', { token: guest.token });
     const res = await call('POST', '/api/games', { token: guest.token, headers: { 'accept-language': 'en' } });
     expect(res.body.error.message).toMatch(/^As a guest you can play at most \d+ games at once\./);
   });
@@ -426,9 +426,9 @@ describe('Freundespartie über die API', () => {
     expect((await call('GET', `/api/games/${gameId}`, { token: alice.token })).status).toBe(404);
   });
 
-  it('begrenzt Gäste auf drei gleichzeitige Partien', async () => {
+  it('begrenzt Gäste auf fünf gleichzeitige Partien', async () => {
     const guest = await newGuest();
-    for (let i = 0; i < 3; i++) expect((await call('POST', '/api/games', { token: guest.token })).status).toBe(201);
+    for (let i = 0; i < GAME_CONFIG.maxActiveGamesGuest; i++) expect((await call('POST', '/api/games', { token: guest.token })).status).toBe(201);
     const res = await call('POST', '/api/games', { token: guest.token });
     expect(res.status).toBe(429);
     expect(res.body.error.code).toBe('limit_reached');

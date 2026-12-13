@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { currentActor, type GameState } from '@openquiz/core';
+import { currentActor, GAME_CONFIG, type GameState } from '@openquiz/core';
 import {
   GameError,
   addFriend,
@@ -141,12 +141,12 @@ describe('Persönlicher Einladungslink', () => {
   it('achtet auf das Partie-Limit des Beitretenden und des Besitzers', async () => {
     const host = await makeAccount(deps.db, { guest: true, nickname: 'Hosty' });
     const { inviteCode } = await getInviteLink(deps, host);
-    for (let i = 0; i < 3; i++) await createFriendGame(deps, host);
+    for (let i = 0; i < GAME_CONFIG.maxActiveGamesGuest; i++) await createFriendGame(deps, host);
     const b = await makeAccount(deps.db);
     await expect(joinFriendGame(deps, inviteCode, b)).rejects.toMatchObject({ code: 'limit_reached', params: { name: 'Hosty' } });
 
     const guest = await makeAccount(deps.db, { guest: true });
-    for (let i = 0; i < 3; i++) await createFriendGame(deps, guest);
+    for (let i = 0; i < GAME_CONFIG.maxActiveGamesGuest; i++) await createFriendGame(deps, guest);
     const other = await makeAccount(deps.db);
     const link = await getInviteLink(deps, other);
     await expectGameError(joinFriendGame(deps, link.inviteCode, guest), 'limit_reached');
@@ -251,7 +251,7 @@ describe('Revanche', () => {
     const a = await makeAccount(deps.db);
     const guest = await makeAccount(deps.db, { guest: true, nickname: 'Gasti' });
     const old = await playFriendGame(deps, a, guest, [true, false]);
-    for (let i = 0; i < 3; i++) await createFriendGame(deps, guest);
+    for (let i = 0; i < GAME_CONFIG.maxActiveGamesGuest; i++) await createFriendGame(deps, guest);
     await expect(startRematch(deps, old, a)).rejects.toMatchObject({ code: 'limit_reached', params: { name: 'Gasti' } });
   });
 
@@ -408,7 +408,7 @@ describe('Freunde', () => {
     await expectGameError(challengeFriend(deps, a, b), 'not_found');
     await playFriendGame(deps, a, b, [true, false]);
     await addFriend(deps, a, b);
-    for (let i = 0; i < 3; i++) await createFriendGame(deps, b);
+    for (let i = 0; i < GAME_CONFIG.maxActiveGamesGuest; i++) await createFriendGame(deps, b);
     await expect(challengeFriend(deps, a, b)).rejects.toMatchObject({ code: 'limit_reached', params: { name: 'Gasti' } });
     await deps.db.query('INSERT INTO blocks (blocker_id, blocked_id) VALUES ($1, $2)', [b, a]);
     await expectGameError(challengeFriend(deps, a, b), 'blocked');
@@ -502,18 +502,18 @@ describe('Einladung und Beitritt', () => {
     await expectGameError(getInvite(deps, inviteCode), 'not_found');
   });
 
-  it('begrenzt Gäste auf drei gleichzeitige Partien, registrierte Konten auf mehr', async () => {
+  it('begrenzt Gäste auf fünf gleichzeitige Partien, registrierte Konten auf mehr', async () => {
     const guest = await makeAccount(deps.db, { guest: true });
-    for (let i = 0; i < 3; i++) await createFriendGame(deps, guest);
+    for (let i = 0; i < GAME_CONFIG.maxActiveGamesGuest; i++) await createFriendGame(deps, guest);
     await expectGameError(createFriendGame(deps, guest), 'limit_reached');
 
     const registered = await makeAccount(deps.db);
-    for (let i = 0; i < 4; i++) await createFriendGame(deps, registered);
+    for (let i = 0; i <= GAME_CONFIG.maxActiveGamesGuest; i++) await createFriendGame(deps, registered);
   });
 
   it('zählt beim Beitritt ebenfalls das Limit des Beitretenden', async () => {
     const guest = await makeAccount(deps.db, { guest: true });
-    for (let i = 0; i < 3; i++) await createFriendGame(deps, guest);
+    for (let i = 0; i < GAME_CONFIG.maxActiveGamesGuest; i++) await createFriendGame(deps, guest);
     const host = await makeAccount(deps.db);
     const { inviteCode } = await createFriendGame(deps, host);
     await expectGameError(joinFriendGame(deps, inviteCode, guest), 'limit_reached');
@@ -874,6 +874,23 @@ describe('Inaktivität', () => {
     expect(detail.status).toBe('forfeited');
     expect(detail.view?.winner).toBe(1); // Bob gewinnt, Alice war am Zug und hat nicht gespielt
     expect(events.at(-1)).toEqual({ accountId: b, gameId, kind: 'game_finished' });
+  });
+
+  it('warnt bei Zufallspartien nach 20 Stunden und bricht sie nach 24 ab, solange die erste Runde fehlt', async () => {
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db);
+    await findRandomOpponent(deps, b);
+    const { gameId } = (await findRandomOpponent(deps, a)) as { gameId: string };
+    events.length = 0;
+    env.clock.advance(19 * HOUR);
+    expect(await processInactivity(deps)).toMatchObject({ reminded: 0, expired: 0 });
+    env.clock.advance(HOUR);
+    expect(await processInactivity(deps)).toMatchObject({ reminded: 1, expired: 0 });
+    expect(events).toEqual([{ accountId: a, gameId, kind: 'last_call' }]);
+    expect(await processInactivity(deps)).toMatchObject({ reminded: 0, expired: 0 });
+    env.clock.advance(4 * HOUR);
+    expect(await processInactivity(deps)).toMatchObject({ reminded: 0, expired: 1 });
+    expect(await getGame(deps, gameId, b)).toMatchObject({ status: 'cancelled', lapsed: true });
   });
 
   it('warnt 4 Stunden vor dem Verfall noch einmal, auch bei jedem neuen Zug wieder', async () => {

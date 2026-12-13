@@ -18,6 +18,7 @@ import {
   vapidFromEnv,
   importInitialQuestions,
   migrate,
+  matchWaiting,
   processInactivity,
   purgeRateLimitEvents,
   purgeStaleQueue,
@@ -121,6 +122,7 @@ async function main() {
     if (idle) console.log(`Abwesende Spieler erinnert: ${idle}`);
   });
   every(60_000, 'Warteschlange', () => purgeStaleQueue(games));
+  every(10_000, 'Gegnersuche', () => matchWaiting(games));
   every(60 * 60_000, 'Rate-Limits', () => purgeRateLimitEvents(db, new Date(Date.now() - 2 * 86_400_000)));
   every(6 * 60 * 60_000, 'Postfach', () => purgeNotifications(db, new Date(Date.now() - 14 * 86_400_000)));
   every(24 * 60 * 60_000, 'Gäste', () => cleanupInactiveGuests(auth));

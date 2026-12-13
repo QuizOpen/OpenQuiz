@@ -14,8 +14,14 @@ export const GAME_CONFIG = {
   /** So lange war ein Spieler nicht da und sein Zug offen, bevor er daran erinnert wird. */
   idleReminderAfterHours: 12,
   forfeitAfterHours: 72,
+  /** Kürzere Frist für Zufallspartien, solange nicht beide die erste Runde gespielt haben (ADR 0003). */
+  randomStartLapseHours: 24,
   /** So lange vor dem Verfall wird der Spieler am Zug ein letztes Mal gewarnt. */
   lastCallBeforeForfeitHours: 4,
+  /** So viele Partien darf ein Gast gleichzeitig haben (laufend oder wartend). */
+  maxActiveGamesGuest: 5,
+  /** Dasselbe mit per E-Mail verknüpftem Konto; Admins haben kein Limit. */
+  maxActiveGamesRegistered: 30,
 } as const;
 
 export const ELO_CONFIG = {
