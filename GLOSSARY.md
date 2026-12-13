@@ -21,7 +21,7 @@ Ein Themengebiet, aus dem der wählende **Spieler** einer **Runde** eine von dre
 _Avoid_: Thema, Rubrik
 
 **Freundespartie**:
-Eine **Partie** über einen Einladungslink; sie verändert kein **Elo**.
+Eine **Partie** gegen einen selbst gewählten Gegner (**Einladungslink**, Herausforderung eines **Freundes**, **Clubherausforderung** oder **Revanche**); sie verändert kein **Elo**.
 _Avoid_: Privatspiel
 
 **Einladungslink**:
@@ -49,8 +49,34 @@ Das vorzeitige Ende einer **Partie**, weil ein **Spieler** aufgibt oder zu lange
 _Avoid_: Forfeit
 
 **Abbruch**:
-Das Ende einer **Partie** ohne Ausgang: durch eine abgelehnte **Revanche** oder weil sie verfällt, bevor beide die erste **Runde** gespielt haben. Eine abgebrochene Partie zählt in keiner Statistik und nicht zum Partie-Limit, bringt weder **Elo** noch XP; gegebene Antworten bleiben nur in der Auswertung der Fragen.
+Das Ende einer **Partie** ohne Ausgang: durch eine abgelehnte **Revanche** oder **Clubherausforderung** oder weil sie verfällt, bevor beide die erste **Runde** gespielt haben. Eine abgebrochene Partie zählt in keiner Statistik und nicht zum Partie-Limit, bringt weder **Elo** noch XP; gegebene Antworten bleiben nur in der Auswertung der Fragen.
 _Avoid_: Annullierung, Stornierung
+
+## Clubs
+
+**Club**:
+Ein Kreis von **Spielern**, die untereinander um **Ligapunkte** spielen; ein **Spieler** kann in mehreren sein. Gründen kann ihn nur ein registrierter **Spieler**, beitreten auch ein **Gast**. Er hat eine Fragensprache für die aus ihm gestarteten **Partien**. Clubs treten nicht gegeneinander an.
+_Avoid_: Team, Arena, Gruppe, Liga
+
+**Mitglied**:
+Ein **Spieler**, der zu einem **Club** gehört.
+_Avoid_: Teilnehmer
+
+**Gründer**:
+Das **Mitglied**, das den **Club** verwaltet: Es kann **Mitglieder** entfernen, den **Clublink** erneuern und den Club auflösen. Geht es, folgt das dienstälteste **Mitglied**, bevorzugt ein registriertes.
+_Avoid_: Admin (das ist eine **Rolle**), Owner, Kapitän
+
+**Clublink**:
+Der Link eines **Clubs**, den jedes **Mitglied** weitergeben darf; wer ihn öffnet, kann dem Club ohne Freigabe beitreten.
+_Avoid_: Einladungslink (das ist der persönliche Link eines Spielers), Clubcode
+
+**Clubherausforderung**:
+Eine **Freundespartie**, die ein **Mitglied** von der Seite eines **Clubs** gegen ein anderes startet; wer herausfordert, ist zuerst am **Zug**. Der Herausgeforderte kann sie ablehnen wie eine **Revanche**.
+_Avoid_: Clubpartie (für die Wertung zählt jede **Partie** zwischen **Mitgliedern**)
+
+**Ligapunkte**:
+Die Wertung in einem **Club**: Sieg 3, Unentschieden 1, Niederlage 0. Es zählt jede **Partie** zwischen zwei **Mitgliedern**, egal wie sie gestartet wurde, in jedem Club, den beide beim Ende der Partie teilen; ein **Abbruch** zählt nicht. Zwischen zwei Mitgliedern zählen je Woche nur die ersten drei beendeten Partien. Verliert ein Club ein Mitglied, behalten die anderen ihre Punkte.
+_Avoid_: Punkte (allein), Score, XP, Elo
 
 ## Konten und Fortschritt
 
