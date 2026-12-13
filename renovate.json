@@ -21,6 +21,14 @@
       "groupName": "Node.js"
     },
     {
+      "description": "JDK im Android-Build-Image und in der CI zusammen heben.",
+      "matchDepNames": [
+        "java-jdk",
+        "eclipse-temurin"
+      ],
+      "groupName": "Java"
+    },
+    {
       "description": "Ein Postgres-Major braucht Dump und Restore der Daten, das geht nicht per PR.",
       "matchDatasources": [
         "docker"
