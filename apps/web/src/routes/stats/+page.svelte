@@ -4,6 +4,7 @@
   import { api, type PlayerStats } from '#lib/api.ts';
   import Avatar from '#lib/Avatar.svelte';
   import CategoryIcon from '#lib/CategoryIcon.svelte';
+  import MasteryList from '#lib/MasteryList.svelte';
   import { session } from '#lib/session.svelte.ts';
   import { categoryName, t } from '#lib/i18n.svelte.ts';
   import { highlights, pct } from '#lib/stats.ts';
@@ -115,6 +116,8 @@
           <p class="muted small">{t('ps.categoriesHint')} {t('ps.accuracyHint')}</p>
         {/if}
       </section>
+
+      {#if stats.categories.length}<MasteryList categories={stats.categories} />{/if}
 
       <section class="card stack">
         <h2>{t('ps.choices')}</h2>

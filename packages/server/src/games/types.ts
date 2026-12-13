@@ -2,6 +2,7 @@ import { GAME_CONFIG, type PlayerView } from '@openquiz/core';
 import type { Db } from '../db/types';
 import { DomainError } from '../errors';
 import type { Message, MessageParams } from '../messages';
+import type { HeadToHead } from '../progression/player-stats';
 
 export type GameErrorCode =
   | 'not_found'
@@ -88,6 +89,8 @@ export interface GameDetail {
   opponent: OpponentInfo | null;
   /** Der Gegner steht in der Freundesliste des Spielers. */
   opponentIsFriend: boolean;
+  /** Bilanz gegen den Gegner, diese Partie eingerechnet; erst beim Ergebnis, sonst `null`. */
+  record: HeadToHead | null;
   view: PlayerView | null;
   categories: Record<string, string>;
   /** Elo-Änderung des Spielers nach einer beendeten Zufallspartie. */

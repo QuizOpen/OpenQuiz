@@ -1,5 +1,6 @@
 <script lang="ts">
   import { flameDays } from '@openquiz/core';
+  import HeadToHead from '#lib/HeadToHead.svelte';
   import LevelMedal from '#lib/LevelMedal.svelte';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
@@ -385,6 +386,7 @@
         {#if detail.eloChange !== null}
           <p>Elo: <strong>{detail.eloChange >= 0 ? '+' : ''}{detail.eloChange}</strong></p>
         {/if}
+        {#if detail.record}<HeadToHead record={detail.record} name={opponentName} />{/if}
         <div class="row wrap">
           {#if detail.opponent}<button onclick={rematch}>{t('game.rematch')}</button>{/if}
           <NextGame currentId={id} newOpponent />

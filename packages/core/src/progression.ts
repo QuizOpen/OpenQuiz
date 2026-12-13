@@ -58,6 +58,17 @@ export function levelProgress(xp: number): LevelProgress {
   return { level, xp: Math.max(xp, 0), into, span, fraction: into / span };
 }
 
+// --- Kategorie-Meisterschaft ---------------------------------------------------
+
+/** Kategorie-Meisterschaft: Stufe n (Bronze, Silber, Gold) gilt ab so vielen richtigen Antworten in der Kategorie. */
+export const MASTERY_TIERS = [25, 100, 300] as const;
+
+/** 0 ohne Meisterschaft, sonst 1 (Bronze) bis 3 (Gold). */
+export const masteryTier = (correct: number): number => MASTERY_TIERS.filter((from) => correct >= from).length;
+
+/** So viele richtige Antworten braucht die nächste Stufe; `null` mit Gold. */
+export const nextMasteryAt = (correct: number): number | null => MASTERY_TIERS.find((from) => correct < from) ?? null;
+
 // --- Tage und Serien -----------------------------------------------------------
 
 /** Stunde (0 bis 23) eines Zeitpunkts in der angegebenen Zeitzone. */

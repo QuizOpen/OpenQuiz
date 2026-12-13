@@ -34,6 +34,7 @@ import {
 } from '@openquiz/core';
 import { LAST_SEEN_RESOLUTION_MS } from '../auth/sessions';
 import type { Queryable } from '../db/types';
+import { getHeadToHeads } from '../progression/player-stats';
 import { flameColumns, flameOf, recordStreakDay, streakOf, type StreakRow } from '../progression/streak';
 import { awardXp } from '../progression/xp';
 import { recordProgress } from '../stats/record';
@@ -505,6 +506,9 @@ export async function getGame(deps: GameDeps, gameId: string, accountId: string)
   const opponentId = slot === 0 ? game.player1_id : game.player0_id;
   const cats = await deps.db.query<{ id: string; name: string }>('SELECT id, name FROM categories');
   const state = game.state;
+  const opponent = await loadOpponent(deps.db, opponentId, todayOf(deps));
+  const over = game.status === 'finished' || game.status === 'forfeited';
+  const record = over && opponent ? (await getHeadToHeads(deps.db, accountId, [opponent.id])).get(opponent.id)! : null;
   let eloChange: number | null = null;
   if (game.elo_before && game.elo_after) eloChange = game.elo_after[slot]! - game.elo_before[slot]!;
   return {
@@ -515,8 +519,9 @@ export async function getGame(deps: GameDeps, gameId: string, accountId: string)
     rematch: game.rematch,
     lapsed: game.lapsed,
     canDeclineRematch: canDecline(game, slot),
-    opponent: await loadOpponent(deps.db, opponentId, todayOf(deps)),
+    opponent,
     opponentIsFriend: await isFriend(deps.db, accountId, opponentId),
+    record,
     view: state ? toPlayerView(state, slot) : null,
     categories: Object.fromEntries(cats.rows.map((c) => [c.id, c.name])),
     eloChange,

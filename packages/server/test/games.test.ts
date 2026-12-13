@@ -368,7 +368,7 @@ describe('Freunde', () => {
     expect((await getGame(deps, gameId, a)).opponentIsFriend).toBe(true);
     // Die Liste gehört dem, der sie anlegt.
     expect((await getGame(deps, gameId, b)).opponentIsFriend).toBe(false);
-    expect(await listFriends(deps, a)).toEqual([{ id: b, nickname: 'Bob', avatar: null, flame: 0, isGuest: false, gameId: null }]);
+    expect(await listFriends(deps, a)).toEqual([{ id: b, nickname: 'Bob', avatar: null, flame: 0, isGuest: false, gameId: null, record: { won: 1, lost: 0, drawn: 0 } }]);
     expect(await listFriends(deps, b)).toEqual([]);
   });
 

@@ -1,3 +1,4 @@
+import { getHeadToHeads, type HeadToHead } from '../progression/player-stats';
 import { flameColumns, flameOf } from '../progression/streak';
 import { gameLanguage, isBlocked, isFriend, loadOpponent, nowOf, startFriendGameNow, todayOf } from './service';
 import { GameError, type GameDeps, type OpponentInfo } from './types';
@@ -8,6 +9,7 @@ import { GameError, type GameDeps, type OpponentInfo } from './types';
 export interface Friend extends OpponentInfo {
   /** Laufende Freundespartie gegen diesen Freund; `null`, wenn keine läuft. */
   gameId: string | null;
+  record: HeadToHead;
 }
 
 /** Freunde des Spielers nach Spitzname, mit der laufenden Freundespartie gegen jeden. Gelöschte Konten fehlen. */
@@ -24,7 +26,16 @@ export async function listFriends(deps: GameDeps, accountId: string): Promise<Fr
     [accountId],
   );
   const today = todayOf(deps);
-  return rows.map((r) => ({ id: r.id, nickname: r.nickname, avatar: r.avatar, flame: flameOf(r, today), isGuest: r.is_guest, gameId: r.game_id }));
+  const records = await getHeadToHeads(deps.db, accountId, rows.map((r) => r.id));
+  return rows.map((r) => ({
+    id: r.id,
+    nickname: r.nickname,
+    avatar: r.avatar,
+    flame: flameOf(r, today),
+    isGuest: r.is_guest,
+    gameId: r.game_id,
+    record: records.get(r.id)!,
+  }));
 }
 
 /** Nimmt einen Gegner in die Freundesliste auf. Nur nach einer gemeinsamen Partie; doppelt ist kein Fehler. */

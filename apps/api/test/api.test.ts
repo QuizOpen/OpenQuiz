@@ -386,7 +386,7 @@ describe('Freundespartie über die API', () => {
     expect((await call('POST', `/api/friends/${bobId}`, { token: alice.token })).status).toBe(200);
     expect((await call('GET', `/api/games/${gameId}`, { token: alice.token })).body.opponentIsFriend).toBe(true);
     expect((await call('GET', '/api/friends', { token: alice.token })).body.friends).toEqual([
-      { id: bobId, nickname: 'Bob', avatar: null, flame: 0, isGuest: true, gameId: null },
+      { id: bobId, nickname: 'Bob', avatar: null, flame: 0, isGuest: true, gameId: null, record: { won: 1, lost: 0, drawn: 0 } },
     ]);
 
     const challenge = await call('POST', `/api/friends/${bobId}/game`, { token: alice.token });

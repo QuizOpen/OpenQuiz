@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest';
 import {
   XP,
   FLAME_STAGES,
+  MASTERY_TIERS,
+  masteryTier,
+  nextMasteryAt,
   STREAK,
   flameDays,
   flameStage,
@@ -227,5 +230,16 @@ describe('Zeitzonen und Wochen', () => {
   it('rechnet auch über die Sommerzeitumstellung korrekt', () => {
     // Mittwoch, 1. April 2026 (Sommerzeit) → Montag, 30. März 2026 0 Uhr = 29.3. 22:00 UTC
     expect(weekStart(new Date('2026-04-01T10:00:00Z'), 'Europe/Berlin').toISOString()).toBe('2026-03-29T22:00:00.000Z');
+  });
+});
+
+describe('Kategorie-Meisterschaft', () => {
+  it('kennt Bronze, Silber und Gold bei 25, 100 und 300 richtigen Antworten', () => {
+    expect([...MASTERY_TIERS]).toEqual([25, 100, 300]);
+    expect([0, 24, 25, 99, 100, 299, 300, 900].map(masteryTier)).toEqual([0, 0, 1, 1, 2, 2, 3, 3]);
+  });
+
+  it('nennt die nächste Schwelle, nach Gold keine mehr', () => {
+    expect([0, 25, 100, 299, 300].map(nextMasteryAt)).toEqual([25, 100, 300, 300, null]);
   });
 });

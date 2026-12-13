@@ -138,7 +138,9 @@ stärker als bei einem Sieg gegen einen schwächeren.
 - **Statistik:** Auf der Startseite stehen Partien, Siegquote und Trefferquote, „Mehr Statistiken“ öffnet die Seite mit
   Siegen, Niederlagen und Unentschieden, deiner **Trefferquote gesamt** und allen Kategorien von gut nach schlecht (die
   besten und schwächsten drei farbig hervorgehoben), deiner am häufigsten und am seltensten gewählten Kategorie und den
-  Gegnern, gegen die du am häufigsten gewonnen oder verloren hast.
+  Gegnern, gegen die du am häufigsten gewonnen oder verloren hast. Je Kategorie gibt es außerdem eine
+  **Meisterschaft** (Bronze, Silber, Gold bei 25, 100 und 300 richtigen Antworten). Die Bilanz gegen einen Gegner
+  steht beim Ergebnis einer Partie und in der Freundesliste.
 - **Avatar:** Wähle aus über 30 gezeichneten Tieren, 10 Hintergrundfarben und etwas Zubehör wie Brille, Krone oder Partyhut – oder würfle.
 - **Spitzname:** Gäste bekommen einen zufälligen Namen, den du jederzeit im Benutzermenü änderst.
 

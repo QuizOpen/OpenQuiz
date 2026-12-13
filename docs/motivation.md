@@ -1,6 +1,6 @@
 # Konzept: Dranbleiben, ohne zu nerven
 
-Stand 13.12.2026. **Etappe 1 bis 3 sind umgesetzt, Etappe 4 ist geplant.** Begriffe wie Serie, Schutztag, Flamme, Rahmen, Meisterschaft und Bilanz stehen im [Glossar](../GLOSSARY.md).
+Stand 13.12.2026. **Alle vier Etappen sind umgesetzt.** Begriffe wie Serie, Schutztag, Flamme, Rahmen, Meisterschaft und Bilanz stehen im [Glossar](../GLOSSARY.md).
 
 ## Leitplanken
 
@@ -41,7 +41,7 @@ Bronze, Silber und Gold bei 25, 100 und 300 richtigen Antworten je Kategorie. Si
 
 ## Bilanz gegen Gegner
 
-„3 : 2 gegen Lena“ beim Ergebnis einer Partie und in der Freundesliste, als Anlass zur Revanche. Ohne Benachrichtigung. Die Daten gibt es schon ([player-stats.ts](../packages/server/src/progression/player-stats.ts)).
+„3 : 2 gegen Lena“ beim Ergebnis einer Partie und in der Freundesliste, als Anlass zur Revanche. Ohne Benachrichtigung. Gezählt wird wie in der Statistik ([player-stats.ts](../packages/server/src/progression/player-stats.ts)).
 
 ## Gestaltung
 
@@ -71,6 +71,9 @@ Nicht einzeln abgefragt, vor der Umsetzung änderbar:
 - Die Wochenleiste zeigt die laufende Woche von Montag bis Sonntag und darin nur die laufende Serie.
 - Auf dem Ergebnisbildschirm erscheint die Medaille kurz nach dem Ergebnis, damit man Sieg oder Niederlage zuerst sieht.
 - Bei mehreren Stufen auf einmal nennt die Medaille alle dabei freigeschalteten Teile.
+- Wird eine laufende Partie abgebrochen, fallen ihre Antworten auch aus der Meisterschaft wieder heraus.
+- Die Meisterschaft listet nur Kategorien, in denen der Spieler schon geantwortet hat.
+- Die Bilanz beim Ergebnis zählt die beendete Partie schon mit, über Freundes- und Zufallspartien zusammen.
 
 ## Etappen
 
