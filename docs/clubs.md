@@ -144,6 +144,19 @@ Ablehnen läuft über die bestehende Route der Revanche (`/api/games/:id/rematch
 
 Die Wertung gehört in Stufe 1, weil nichts rückwirkend zählt.
 
+## Zusammenspiel mit dem Dranbleiben-Konzept
+
+Das Konzept „Dranbleiben, ohne zu nerven“ (`docs/motivation.md`, am 13.12.2026 noch auf dem Branch `claude/player-engagement-concept-0ac682`, Etappe 1 dort umgesetzt) berührt dieselben Bildschirme. Wer als Zweites in `main` landet, stimmt das ab:
+
+| Stelle | Überschneidung | Zu tun |
+| --- | --- | --- |
+| Startseite | Dort kommen Serienkarte und Levelkarte dazu, hier „Deine Clubs“. | Reihenfolge gemeinsam festlegen, damit die Seite nicht überladen wird. **Offen.** |
+| Ergebnis einer Partie | Dort Bilanz gegen den Gegner und Level-Medaille, hier je Club eine Ligapunkte-Zeile. Ein gewählter Avatar-Rahmen ersetzt den gelben Siegerring. | Anordnung gemeinsam festlegen. **Offen.** |
+| Avatare | Flamme und Rahmen erscheinen überall, wo ein Avatar steht. | Clubseite und Vorwochensieger müssen Serie und Rahmen der Mitglieder mitliefern. |
+| „Nicht enthalten“ dort | Die für später vorgemerkte Wochenwertung unter Freunden sind die Clubs. | Dort auf dieses Dokument verweisen. |
+| Glossar, **Abbruch** | Beide erweitern denselben Satz, Git meldet einen Konflikt. | Beide Ergänzungen behalten: die **Clubherausforderung** und die **Serie**. |
+| Migrationen | Dort ist `0027` belegt. | Die Club-Tabellen bekommen eine spätere Nummer. |
+
 ## Nicht in diesem Konzept
 
 Club gegen Club, Chat, Clubbilder, neue Benachrichtigungen, Beitrittsanfragen, Direkteinladungen aus der Freundesliste, Moderationsansicht für Clubnamen.
