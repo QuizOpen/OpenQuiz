@@ -31,9 +31,24 @@ export const AVATAR_ANIMALS = [
   'faultier',
   'drache',
   'schaf',
+  'alpaka',
+  'axolotl',
+  'capybara',
+  'rotpanda',
+  'otter',
+  'robbe',
+  'reh',
+  'hamster',
+  'elefant',
 ] as const;
 
 export type AvatarAnimal = (typeof AVATAR_ANIMALS)[number];
+
+/**
+ * So viele Tiere vom Anfang der Liste kommen als abgeleiteter Avatar vor. Die Zahl bleibt fest: Sonst bekäme mit jedem
+ * neuen Tier fast jeder ohne eigene Wahl einen anderen Avatar. Neue Tiere kommen ans Ende der Liste und sind nur wählbar.
+ */
+export const DEFAULT_ANIMAL_COUNT = 24;
 
 /** Anzahl der Hintergrundfarben; die Farbwerte selbst legt die Oberfläche fest. */
 export const AVATAR_COLOR_COUNT = 10;
@@ -75,9 +90,9 @@ function hash(text: string): number {
 /** Fester Avatar aus einer Konto-ID. Etwa die Hälfte bekommt kein Zubehör, damit es nicht überladen wirkt. */
 export function defaultAvatar(seed: string): AvatarSpec {
   const h = hash(seed);
-  const animal = AVATAR_ANIMALS[h % AVATAR_ANIMALS.length]!;
-  const color = Math.floor(h / AVATAR_ANIMALS.length) % AVATAR_COLOR_COUNT;
-  const roll = Math.floor(h / (AVATAR_ANIMALS.length * AVATAR_COLOR_COUNT)) % 10;
+  const animal = AVATAR_ANIMALS[h % DEFAULT_ANIMAL_COUNT]!;
+  const color = Math.floor(h / DEFAULT_ANIMAL_COUNT) % AVATAR_COLOR_COUNT;
+  const roll = Math.floor(h / (DEFAULT_ANIMAL_COUNT * AVATAR_COLOR_COUNT)) % 10;
   const extra = roll < 5 ? 'none' : AVATAR_EXTRAS[roll - 4]!;
   return { animal, color, extra };
 }

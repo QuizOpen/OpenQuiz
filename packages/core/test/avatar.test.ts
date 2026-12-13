@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { AVATAR_ANIMALS, AVATAR_COLOR_COUNT, AVATAR_EXTRAS, avatarOf, defaultAvatar, formatAvatar, parseAvatar } from '../src';
+import { AVATAR_ANIMALS, AVATAR_COLOR_COUNT, AVATAR_EXTRAS, DEFAULT_ANIMAL_COUNT, avatarOf, defaultAvatar, formatAvatar, parseAvatar } from '../src';
 
 describe('Avatar', () => {
   it('liest, was formatAvatar schreibt', () => {
@@ -22,9 +22,14 @@ describe('Avatar', () => {
     expect(defaultAvatar('a1b2')).toEqual(defaultAvatar('a1b2'));
   });
 
-  it('verteilt IDs über alle Tiere und Farben', () => {
+  it('behält die abgeleiteten Avatare, auch wenn Tiere dazukommen', () => {
+    expect(formatAvatar(defaultAvatar('a1b2'))).toBe('affe-1-0');
+    expect(formatAvatar(defaultAvatar('00000000-0000-4000-8000-000000000001'))).toBe('baer-0-4');
+  });
+
+  it('verteilt IDs über alle Ausgangstiere und Farben', () => {
     const specs = Array.from({ length: 2000 }, (_, i) => defaultAvatar(`00000000-0000-4000-8000-${String(i).padStart(12, '0')}`));
-    expect(new Set(specs.map((s) => s.animal)).size).toBe(AVATAR_ANIMALS.length);
+    expect(new Set(specs.map((s) => s.animal))).toEqual(new Set(AVATAR_ANIMALS.slice(0, DEFAULT_ANIMAL_COUNT)));
     expect(new Set(specs.map((s) => s.color)).size).toBe(AVATAR_COLOR_COUNT);
     expect(new Set(specs.map((s) => s.extra)).size).toBe(AVATAR_EXTRAS.length);
   });
