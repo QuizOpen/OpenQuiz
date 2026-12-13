@@ -20,3 +20,6 @@ build-app/
 # Playwright
 e2e/results/
 e2e/report/
+
+# Worktrees paralleler Sessions (scripts/feature.sh, Claude Code)
+.claude/worktrees/

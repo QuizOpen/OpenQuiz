@@ -23,6 +23,33 @@ Logs und Prozess-IDs liegen in `.logs/` (`api.log`, `web.log`). Die API liest di
 
 Neue Spalten oder Antwortfelder kommen erst an, wenn die API neu gestartet hat. Läuft sie nicht über `scripts/dev.sh` oder `npm run dev:api`, liefert sie den alten Stand, und die Oberfläche bricht an fehlenden Feldern ab.
 
+## Parallel arbeiten
+
+Jede Aufgabe mit Änderungen bekommt einen eigenen Branch in einem eigenen Worktree unter `.claude/worktrees/`. So arbeiten mehrere Claude-Sessions (oder du und eine Session) gleichzeitig, ohne sich Dateien, Branch, Index, Ports oder Datenbank wegzunehmen. Der Hauptordner bleibt für alle Sessions unverändert.
+
+```bash
+scripts/feature.sh feature/fragetyp-schaetzen   # Branch von origin/main, Worktree, .env, npm ci
+```
+
+Präfixe: `feature/`, `fix/`, `refactor/`, `docs/`, `chore/`. In Claude Code wechselt die Session danach mit EnterWorktree (Pfad aus der Ausgabe) in den Worktree. Startest du eine Session in der App direkt mit Worktree, legt Claude Code ihn selbst an (Branch `claude/…`) und kopiert die Dateien aus `.worktreeinclude`; `npm ci` läuft dann noch nicht.
+
+Hooks in `.claude/settings.json` (`.claude/hooks/parallel-sessions.mjs`) halten das durch:
+
+- Beim Start erfährt jede Session, ob sie im Hauptordner oder in einem Worktree steht und welche anderen Worktrees es gibt.
+- Im Hauptordner blockt der Hook Änderungen an versionierten Dateien und Git-Befehle, die Branch, Index, Stash oder Arbeitsdateien ändern (`checkout`, `switch`, `commit`, `add`, `stash`, `reset` …). Lesen, `git fetch` und `git worktree` gehen.
+- In keinem Checkout wird auf `main` committet oder nach `main` gepusht; Änderungen kommen per Pull Request.
+
+Die Hooks gelten nur für Claude. Im Terminal arbeitest du im Hauptordner wie gewohnt.
+
+`scripts/dev.sh start` richtet einen Worktree beim ersten Start ein: freie Ports ab 3001 (API) und 5174 (Web) und eine eigene Datenbank `openquiz_<ordner>` im gemeinsamen Postgres, eingetragen in die `.env` des Worktrees. Postgres und Mailpit laufen für alle Checkouts nur einmal. Die eigenen Adressen zeigt `scripts/dev.sh status`; `npm run e2e` und `dev-session` nehmen sie aus der `.env`.
+
+Fertig (Branch gemergt):
+
+```bash
+git worktree remove .claude/worktrees/<name>
+docker exec openquiz-postgres-1 dropdb -U openquiz openquiz_<name>
+```
+
 ## Datenbank
 
 `psql` gibt es nur im Container:
