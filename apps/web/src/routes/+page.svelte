@@ -82,6 +82,8 @@
   onMount(() => {
     (async () => {
       try {
+        // XP und Serie ändern sich beim Spielen; ein schon geladenes Konto wäre sonst veraltet.
+        if (session.account) void session.refresh().catch(() => {});
         await session.ensure();
         await load();
         void api('GET', '/me/stats').then((s) => (stats = s), () => {});
@@ -299,6 +301,8 @@
       <p class="muted">
         {t(`role.${session.role}` as const)} · Elo {session.account.elo} · {t('common.games', { n: session.account.gamesPlayed })}
         {#if session.account.streakDays > 0}· {t('home.streak', { n: session.account.streakDays })}{session.account.playedToday ? '' : t('home.streakKeep')}{/if}
+        {#if session.account.streakShields > 0}· {t('home.streakShields', { n: session.account.streakShields })}{/if}
+        {#if session.account.streakBridgedDays > 0}· {t('home.streakBridged', { n: session.account.streakBridgedDays })}{/if}
       </p>
       {#if session.account.isGuest}
         <a class="button" href="/login">{t('menu.login')}</a>

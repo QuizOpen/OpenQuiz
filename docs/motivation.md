@@ -1,6 +1,6 @@
 # Konzept: Dranbleiben, ohne zu nerven
 
-Stand 13.12.2026. **Geplant, noch nicht umgesetzt.** Begriffe wie Serie, Schutztag, Flamme, Rahmen, Meisterschaft und Bilanz stehen im [Glossar](../GLOSSARY.md).
+Stand 13.12.2026. **Etappe 1 ist umgesetzt, der Rest geplant.** Begriffe wie Serie, Schutztag, Flamme, Rahmen, Meisterschaft und Bilanz stehen im [Glossar](../GLOSSARY.md).
 
 ## Leitplanken
 
@@ -12,7 +12,7 @@ Stand 13.12.2026. **Geplant, noch nicht umgesetzt.** Begriffe wie Serie, Schutzt
 
 ## Serie
 
-**Zählweise.** Ein Tag zählt, sobald der Spieler eine Antwort antippt. Bisher zählt nur ein Tag, an dem eine Partie endet ([settlement.ts](../packages/core/src/settlement.ts)). Damit konnte man die Serie nicht gezielt halten, und ein Zug des Gegners verlängerte sie. Der Serien-Bonus an XP kommt künftig mit der ersten Antwort des Tages.
+**Zählweise.** Ein Tag zählt, sobald der Spieler eine Antwort antippt ([progression.ts](../packages/core/src/progression.ts)). Vorher zählte nur ein Tag, an dem eine Partie endete: Damit konnte man die Serie nicht gezielt halten, und ein Zug des Gegners verlängerte sie. Der Serien-Bonus an XP kommt mit der ersten Antwort des Tages und bleibt auch, wenn die Partie später abgebrochen wird.
 
 **Schutztage.** Je 7 Serientage gibt es einen, höchstens 2 auf Vorrat. Er wird bei einem verpassten Tag automatisch eingelöst.
 
@@ -69,7 +69,7 @@ Nicht einzeln abgefragt, vor der Umsetzung änderbar:
 ## Etappen
 
 1. Serie neu zählen, mit Schutztagen und XP-Bonus
-2. Flamme, längste Serie, Warnung mit Schalter
+2. Serienkarte mit Wochenleiste, Flamme, längste Serie, Warnung mit Schalter
 3. Medaille und Freischaltungen
 4. Meisterschaft und Bilanz
 

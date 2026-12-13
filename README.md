@@ -64,7 +64,7 @@ you do not wait, you carry on with your next game. The clock only starts when yo
   (see [the question catalogue](#the-question-catalogue-report-mistakes-contribute-questions)).
 - After 24 hours without a move there is a reminder and another one 4 hours before time runs out; after 72 hours the game
   counts as given up. If both players have not
-  yet played the first round by then, it is cancelled instead: no winner, no rating, no XP. In random games this already happens after 24 hours. You can also give up yourself;
+  yet played the first round by then, it is cancelled instead: no winner, no rating, no XP for the game. In random games this already happens after 24 hours. You can also give up yourself;
   that always counts as a loss.
 - If it has been your turn for 12 hours and you have not been around in that time, you get one notification.
 - If your opponent finishes the game, it appears at the top of your home page under “New results”, without giving away
@@ -122,8 +122,9 @@ beating a weaker one.
 
 ## Progress, leaderboards and avatar
 
-- **XP and levels:** every game earns experience points, wins more than losses. Playing on consecutive days builds a
-  **streak** with bonus XP. Accepted questions and corrections earn XP too.
+- **XP and levels:** every game earns experience points, wins more than losses. Answering at least one question on
+  consecutive days builds a **streak** with bonus XP; every 7 days earn a protection day (at most 2) that covers a missed
+  day. Accepted questions and corrections earn XP too.
 - **Leaderboards:** the **weekly leaderboard** (XP, reset every Monday at midnight), the **overall leaderboard** by Elo and
   the **authors' leaderboard** (accepted questions). You appear after 3 games. “Secured accounts only” hides guests.
 - **Statistics:** the start page shows games, win rate and hit rate; “More statistics” opens a page with wins, losses and

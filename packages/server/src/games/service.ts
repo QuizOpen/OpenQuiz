@@ -11,7 +11,6 @@ import {
   chooseCategory as coreChooseCategory,
   createGame,
   currentActor,
-  dayKey,
   forfeit as coreForfeit,
   markLastCallSent,
   markReminderSent,
@@ -31,6 +30,7 @@ import {
 } from '@openquiz/core';
 import { LAST_SEEN_RESOLUTION_MS } from '../auth/sessions';
 import type { Queryable } from '../db/types';
+import { recordStreakDay } from '../progression/streak';
 import { awardXp } from '../progression/xp';
 import { recordProgress } from '../stats/record';
 import { loadBalancing } from '../stats/service';
@@ -636,20 +636,23 @@ async function move<T>(
   deps: GameDeps,
   gameId: string,
   accountId: string,
-  play: (ctx: MoveContext) => Promise<{ state: GameState; value: T }>,
+  play: (ctx: MoveContext) => Promise<{ state: GameState; value: T; after?: () => Promise<void> }>,
 ): Promise<T> {
   const now = nowOf(deps);
   const { value, notifications } = await deps.db.transaction(async (tx) => {
     const game = await loadGame(tx, gameId, true);
     const slot = slotFor(game, accountId);
     const state = requireState(game);
-    let played: { state: GameState; value: T };
+    let played: Awaited<ReturnType<typeof play>>;
     try {
       played = await play({ tx, game, slot, state, now });
     } catch (err) {
       throw err instanceof GameRuleError ? new GameError(err.kind, err.rule) : err;
     }
-    return { value: played.value, notifications: await commit(deps, tx, game, slot, state, played.state, now) };
+    const notifications = await commit(deps, tx, game, slot, state, played.state, now);
+    // Nach der Abrechnung, damit ein Partie-Ende zuerst beide Konten in fester Reihenfolge sperrt.
+    await played.after?.();
+    return { value: played.value, notifications };
   });
   await sendAll(deps, gameId, notifications);
   return value;
@@ -789,7 +792,7 @@ export async function submitAnswer(
   accountId: string,
   choice: number | null,
 ): Promise<AnswerOutcome> {
-  const result = await move(deps, gameId, accountId, async ({ game, slot, state, now }) => {
+  const result = await move(deps, gameId, accountId, async ({ tx, game, slot, state, now }) => {
     const { roundIndex, questionIndex } = openQuestion(state, slot);
     const order = answerDisplayOrder(game.id, slot, roundIndex, questionIndex);
     // Gewertet wird der gespeicherte Index; eine unbekannte Position lehnt core als ungültig ab.
@@ -797,7 +800,12 @@ export async function submitAnswer(
     const res = coreAnswerQuestion(state, slot, stored, now.getTime());
     const theirs = res.state.rounds[roundIndex]!.answers[other(slot)][questionIndex];
     const opponentAnswer = theirs ? { choice: theirs.choice === null ? null : order.indexOf(theirs.choice) } : null;
-    return { state: res.state, value: { ...res.result, correctIndex: order.indexOf(res.result.correctIndex), opponentAnswer } };
+    return {
+      state: res.state,
+      value: { ...res.result, correctIndex: order.indexOf(res.result.correctIndex), opponentAnswer },
+      // Nur eine selbst gewählte Antwort zählt für die Serie, ein Zeitablauf nicht.
+      after: res.result.timedOut ? undefined : () => recordStreakDay(tx, accountId, now, cfg(deps).timeZone),
+    };
   });
   return { ...result, game: await getGame(deps, gameId, accountId) };
 }
@@ -815,15 +823,15 @@ export async function forfeitGame(deps: GameDeps, gameId: string, accountId: str
 // ---------------------------------------------------------------------------
 
 async function loadStandings(tx: Queryable, ids: [string | null, string | null]): Promise<[PlayerStanding | null, PlayerStanding | null]> {
-  const { rows } = await tx.query<{ id: string; elo: number; streak_days: number; last_played_on: string | null; deleted: boolean }>(
-    `SELECT id, elo, streak_days, last_played_on::text AS last_played_on, deleted_at IS NOT NULL AS deleted
+  const { rows } = await tx.query<{ id: string; elo: number; deleted: boolean }>(
+    `SELECT id, elo, deleted_at IS NOT NULL AS deleted
        FROM accounts WHERE id IN ($1, $2) FOR UPDATE`,
     ids,
   );
   const byId = new Map(rows.map((r) => [r.id, r]));
   const standing = (id: string | null): PlayerStanding | null => {
     const r = id ? byId.get(id) : undefined;
-    return r ? { elo: r.elo, streakDays: r.streak_days, lastPlayedOn: r.last_played_on, deleted: r.deleted } : null;
+    return r ? { elo: r.elo, deleted: r.deleted } : null;
   };
   return [standing(ids[0]), standing(ids[1])];
 }
@@ -833,19 +841,12 @@ async function finishGame(deps: GameDeps, tx: Queryable, game: GameRow, state: G
   await tx.query(`UPDATE games SET winner = $2, finished_at = $3 WHERE id = $1`, [game.id, winner, now]);
 
   const ids: [string | null, string | null] = [game.player0_id, game.player1_id];
-  const settlement = settleGame(state, await loadStandings(tx, ids), dayKey(now, cfg(deps).timeZone));
+  const settlement = settleGame(state, await loadStandings(tx, ids));
   for (const slot of [0, 1] as const) {
     const id = ids[slot];
     const player = settlement.players[slot];
     if (!id || !player) continue;
     await tx.query('UPDATE accounts SET games_played = games_played + $2 WHERE id = $1', [id, player.gamesPlayed]);
-    if (player.streak) {
-      await tx.query('UPDATE accounts SET streak_days = $2, last_played_on = $3 WHERE id = $1', [
-        id,
-        player.streak.streakDays,
-        player.streak.lastPlayedOn,
-      ]);
-    }
     for (const award of player.xp) await awardXp(tx, id, award.amount, award.reason, now, game.id);
   }
   if (settlement.elo) {

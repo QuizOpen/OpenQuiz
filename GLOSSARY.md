@@ -49,7 +49,7 @@ Das vorzeitige Ende einer **Partie**, weil ein **Spieler** aufgibt oder zu lange
 _Avoid_: Forfeit
 
 **Abbruch**:
-Das Ende einer **Partie** ohne Ausgang: durch eine abgelehnte **Revanche** oder weil sie verfällt, bevor beide die erste **Runde** gespielt haben. Eine abgebrochene Partie zählt in keiner Statistik und nicht zum Partie-Limit, bringt weder **Elo** noch XP; gegebene Antworten bleiben nur in der Auswertung der Fragen.
+Das Ende einer **Partie** ohne Ausgang: durch eine abgelehnte **Revanche** oder weil sie verfällt, bevor beide die erste **Runde** gespielt haben. Eine abgebrochene Partie zählt in keiner Statistik und nicht zum Partie-Limit, bringt weder **Elo** noch XP. Gegebene Antworten bleiben in der Auswertung der Fragen und zählen für die **Serie**, deren Bonus zum Tag gehört und nicht zur Partie.
 _Avoid_: Annullierung, Stornierung
 
 ## Konten und Fortschritt

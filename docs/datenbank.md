@@ -51,6 +51,7 @@ erDiagram
         integer accepted_contributions
         integer rejected_contributions
         integer streak_days
+        integer streak_shields "Schutztage, 0 bis 2"
         date last_played_on "optional"
         timestamptz created_at
         timestamptz last_seen_at "auch Hintergrund-Abruf"

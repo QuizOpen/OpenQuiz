@@ -66,7 +66,7 @@ wartet nicht, sondern macht mit der nächsten Partie weiter. Die Zeit läuft ers
 - Nach 24 Stunden ohne Zug gibt es eine Erinnerung und 4 Stunden vor Ablauf eine letzte; nach 72 Stunden gilt die
   Partie als aufgegeben. Haben bis
   dahin noch nicht beide die erste Runde gespielt, wird sie stattdessen abgebrochen: kein Sieger, keine Wertung,
-  keine XP. Bei Zufallspartien passiert das schon nach 24 Stunden.
+  keine XP für die Partie. Bei Zufallspartien passiert das schon nach 24 Stunden.
   Du kannst auch selbst aufgeben; das zählt immer als Niederlage.
 - Bist du seit 12 Stunden am Zug und warst in der Zeit nicht da, bekommst du einmal eine Benachrichtigung.
 - Beendet dein Gegner die Partie, steht sie bei dir oben unter „Neue Ergebnisse“, ohne den Ausgang zu verraten, bis du
@@ -125,7 +125,8 @@ stärker als bei einem Sieg gegen einen schwächeren.
 ## Fortschritt, Ranglisten und Avatar
 
 - **XP und Level:** Jede Partie bringt Erfahrungspunkte, Siege mehr als Niederlagen. Wer an aufeinanderfolgenden Tagen
-  spielt, baut eine **Serie** auf und bekommt Bonus-XP. Auch angenommene Fragen und Korrekturen geben XP.
+  mindestens eine Frage beantwortet, baut eine **Serie** auf und bekommt Bonus-XP; je 7 Tage gibt es einen Schutztag
+  (höchstens 2), der einen verpassten Tag überbrückt. Auch angenommene Fragen und Korrekturen geben XP.
 - **Ranglisten:** Die **Wochenrangliste** (XP, wird jeden Montag um 0 Uhr zurückgesetzt), die **Gesamtrangliste**
   nach Elo und die **Autoren-Rangliste** (angenommene Fragen). Du erscheinst nach 3 gespielten Partien. Mit „Nur
   gesicherte Konten“ blendest du Gäste aus.

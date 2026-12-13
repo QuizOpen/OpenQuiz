@@ -927,7 +927,8 @@ describe('Inaktivität', () => {
     for (const id of [a, b]) {
       expect((await listGames(deps, id))[0]).toMatchObject({ status: 'cancelled', lapsed: true, myTurn: false, scores: null, winner: null });
       const { rows } = await deps.db.query<{ games_played: number; xp: number }>('SELECT games_played, xp FROM accounts WHERE id = $1', [id]);
-      expect(rows[0]).toEqual({ games_played: 0, xp: 0 });
+      // Die Partie bringt nichts; der Serien-Bonus der eigenen Antworten gehört zum Tag und bleibt.
+      expect(rows[0]).toEqual({ games_played: 0, xp: 2 });
       expect(await getPlayerStats(deps.db, id)).toMatchObject({ played: 0, answers: 0 });
     }
     expect(events).toEqual([{ accountId: a, gameId, kind: 'game_finished' }]);

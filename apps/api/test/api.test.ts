@@ -623,7 +623,7 @@ describe('Ranglisten und Fortschritt über die API', () => {
     const guest = await newGuest();
     const me = await call('GET', '/api/me', { token: guest.token });
     expect(me.body.account.level).toMatchObject({ level: 1, xp: 0 });
-    expect(me.body.account).toMatchObject({ streakDays: 0, playedToday: false });
+    expect(me.body.account).toMatchObject({ streakDays: 0, streakShields: 0, streakBridgedDays: 0, playedToday: false });
 
     const empty = await call('GET', '/api/leaderboards/weekly');
     expect(empty.status).toBe(200);

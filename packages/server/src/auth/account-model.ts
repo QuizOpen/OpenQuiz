@@ -14,12 +14,13 @@ export interface Account {
   rejectedContributions: number;
   streakDays: number;
   lastPlayedOn: string | null;
+  streakShields: number;
   createdAt: Date;
   lastSeenAt: Date;
 }
 
 export const ACCOUNT_COLUMNS = `id, nickname, avatar, email::text AS email, is_guest, is_admin, elo, xp,
-  games_played, accepted_contributions, rejected_contributions, streak_days, last_played_on::text AS last_played_on, created_at, last_seen_at`;
+  games_played, accepted_contributions, rejected_contributions, streak_days, last_played_on::text AS last_played_on, streak_shields, created_at, last_seen_at`;
 
 export function mapAccount(row: Record<string, any>): Account {
   return {
@@ -36,6 +37,7 @@ export function mapAccount(row: Record<string, any>): Account {
     rejectedContributions: row.rejected_contributions,
     streakDays: row.streak_days,
     lastPlayedOn: row.last_played_on ?? null,
+    streakShields: row.streak_shields,
     createdAt: new Date(row.created_at),
     lastSeenAt: new Date(row.last_seen_at),
   };

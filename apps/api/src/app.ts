@@ -4,7 +4,7 @@ import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { z, ZodError } from 'zod';
 import { assetLinks } from './app-links';
 import { pickLanguage } from './i18n';
-import { REPORT_REASONS, activeStreak, avatarOf, dayKey, formatAvatar, levelProgress, permissionsOf } from '@openquiz/core';
+import { REPORT_REASONS, avatarOf, dayKey, formatAvatar, levelProgress, permissionsOf, streakStatus } from '@openquiz/core';
 import {
   AuthError,
   DomainError,
@@ -96,6 +96,12 @@ const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 
 type Env = { Variables: { account: Account | null; token: string | null } };
 
+/** Serie, wie sie heute gilt, in den Feldern der Kontosicht. */
+function streak(a: Account, today: string) {
+  const s = streakStatus({ streakDays: a.streakDays, lastPlayedOn: a.lastPlayedOn, shields: a.streakShields }, today);
+  return { streakDays: s.streakDays, streakShields: s.shields, streakBridgedDays: s.bridgedDays };
+}
+
 /** Öffentliche Sicht auf das eigene Konto. „Heute“ ist der Kalendertag in der Zeitzone der Instanz. */
 export function publicAccount(a: Account, now: Date, timeZone: string) {
   const today = dayKey(now, timeZone);
@@ -109,7 +115,7 @@ export function publicAccount(a: Account, now: Date, timeZone: string) {
     elo: a.elo,
     xp: a.xp,
     gamesPlayed: a.gamesPlayed,
-    streakDays: activeStreak({ streakDays: a.streakDays, lastPlayedOn: a.lastPlayedOn }, today),
+    ...streak(a, today),
     playedToday: a.lastPlayedOn === today,
     level: levelProgress(a.xp),
   };
