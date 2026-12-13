@@ -236,6 +236,36 @@ ask_fp() {
   done
 }
 
+# Alle SHA-256-Fingerabdrücke in einem Text, in Großbuchstaben, je Zeile einer (SHA-1 ist kürzer und fällt heraus).
+fps_in() { grep -oE '([0-9A-F]{2}:){31}[0-9A-F]{2}' <<<"${1^^}" || true; }
+
+# Mehrere Fingerabdrücke erfragen, je Zeile einen oder mehrere, bis zu einer leeren Zeile. Ergebnis durch Komma
+# getrennt in $1. Ohne neue Eingabe bleibt der gespeicherte Wert.
+ask_fps() {
+  local var="$1" prompt="$2" saved line found list=""
+  saved=$(ENV_FILE="$SIGN_ENV" _existing "$var" || true)
+  say "$prompt"
+  note "Nacheinander einfügen, jeweils mit Enter. Eine leere Zeile beendet die Eingabe."
+  if [[ -n "$saved" ]]; then note "Gespeichert ist: $saved (sofort Enter behält das)."; fi
+  while read -e -r -p "  > " line; do
+    if [[ -z "$line" ]]; then
+      [[ -n "$list$saved" ]] && break
+      warn "Noch kein Fingerabdruck."
+      continue
+    fi
+    found=$(fps_in "$line")
+    if [[ -z "$found" ]]; then
+      warn "Darin ist kein SHA-256-Fingerabdruck (32 Byte in Hex, durch Doppelpunkte getrennt: AB:CD:…)."
+      continue
+    fi
+    list+="${list:+,}${found//$'\n'/,}"
+  done
+  list="${list:-$saved}"
+  [[ -n "$list" ]] || return 1
+  list=$(tr ',' '\n' <<<"$list" | awk '!seen[$0]++' | paste -sd, -)
+  printf -v "$var" '%s' "$list"
+}
+
 # In die Zwischenablage kopieren (WSL, Wayland, X11, macOS); sonst false.
 copy_clip() {
   if   command -v clip.exe >/dev/null 2>&1; then printf '%s' "$1" | clip.exe
@@ -539,13 +569,33 @@ s_play_listing() {
   offer_text "Ausführliche Beschreibung" "$desc"
   pause "Eingefügt? Enter für die Grafiken."
   printf '\n'
-  step "App-Symbol (512×512): $meta/images/icon.png"
-  step "Screenshots (mindestens 2, Hochformat): docs/screenshots/, z. B. 01-start, 05-frage, 07-sieg, 14-rangliste-woche"
+  step "App-Symbol (512×512, volles Quadrat ohne Rundung): $meta/images/icon.png"
+  step "Telefon-Screenshots (1080×1920, 9:16; Play will mindestens vier): $meta/images/phoneScreenshots/1.png bis 6.png"
+  step "Tablets (optional, 9:16): $meta/images/sevenInchScreenshots und tenInchScreenshots"
+  note "Neu aufnehmen: scripts/play-screenshots.sh (Umgebung mit scripts/dev.sh start)."
   note "Lehnt Play die PNGs ab, hilft: convert datei.png -type TrueColor neu.png"
   step "Grafik für Funktionen (1024×500): $meta/images/featureGraphic.jpg (Quelle: branding/feature-graphic.svg)"
   step "Kategorie: Spiele → Trivia. Kontakt-E-Mail und Website ($BASE_URL) eintragen."
-  open_url "$(pwd)/docs/screenshots"
+  open_url "$(pwd)/$meta/images/phoneScreenshots"
   pause "Eintrag gespeichert? Weiter mit Enter."
+  if confirm "Englische Übersetzung (Englisch (USA)) anlegen? Optional."; then
+    local en=docs/store/play-en-US
+    say "Unter „Übersetzungen verwalten“ Englisch (USA) hinzufügen, ohne automatische Übersetzung. Texte aus $en:"
+    printf '\n'
+    step "App-Name"
+    offer_text "Title" "$(<"$en/title.txt")"
+    pause "Eingefügt? Enter für die nächste Angabe."
+    step "Kurzbeschreibung (max. 80 Zeichen)"
+    offer_text "Short description" "$(<"$en/short_description.txt")"
+    pause "Eingefügt? Enter für die nächste Angabe."
+    step "Ausführliche Beschreibung"
+    offer_text "Full description" "$(<"$en/full_description.txt")"
+    pause "Eingefügt? Enter für die Grafiken."
+    step "Screenshots (Telefon, 7-Zoll, 10-Zoll): fastlane/metadata/android/en-US/images/{phone,sevenInch,tenInch}Screenshots"
+    note "Symbol und Funktionsgrafik (deutscher Text) lassen sich von der Standardsprache übernehmen."
+    open_url "$(pwd)/fastlane/metadata/android/en-US/images/phoneScreenshots"
+    pause "Übersetzung gespeichert? Weiter mit Enter."
+  fi
 }
 
 s_build_aab() {
@@ -604,10 +654,15 @@ s_fingerprints() {
   say "Android öffnet den Anmeldelink nur in der App, wenn der Server den Fingerabdruck des Signaturzertifikats kennt."
   say "Aus Play installierte Apps signiert Google mit eigenem Schlüssel, nicht mit deinem Upload-Schlüssel."
   open_url "https://play.google.com/console/"
-  step "App → Testen und veröffentlichen → Einrichtung → App-Integrität → Play App Signing (Reiter „Einstellungen“)."
-  step "Beim „Zertifikat des App-Signaturschlüssels“ den SHA-256-Fingerabdruck kopieren."
+  say "Google kann mehrere App-Signaturschlüssel führen (klassisch, Post-Quanten, bisherige). Trage alle ein:"
+  say "Fehlt einer, öffnet sich auf manchen Geräten weiter der Browser."
+  step "App wählen → „Protected with Play“ (Mit Play geschützt) → Play Store-Schutz → Play App-Signatur verwalten."
+  note "Ältere Console: Testen und veröffentlichen → App-Integrität. Die Menüs wandern, notfalls nach „App-Signatur“ suchen."
+  step "Unter „App-Signaturschlüssel“ jeden „Fingerabdruck des SHA-256-Zertifikats“ kopieren (klassisch und Post-Quanten)."
+  step "Dazu die unter „Bisherige App-Signaturschlüssel“, etwa über „Alle Zertifikat-Fingerabdrücke kopieren“."
+  note "Den unter „Schlüssel hochladen“ brauchst du nicht zu kopieren, den kennt das Skript schon."
   printf '\n'
-  ask_fp PLAY_CERT_SHA256 "SHA-256 des App-Signaturschlüssels:"
+  ask_fps PLAY_CERT_SHA256 "SHA-256 aller App-Signaturschlüssel:"
   save PLAY_CERT_SHA256 "$PLAY_CERT_SHA256"
   printf '\n'
   say "F-Droid signiert mit eigenem Schlüssel, den es erst nach der ersten Veröffentlichung gibt (Seite f-droid.org/packages/de.openquiz.app,"

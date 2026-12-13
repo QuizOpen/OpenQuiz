@@ -47,13 +47,13 @@ scripts/android-build.sh                         # Debug-APKs beider Varianten
 scripts/android-build.sh assembleFdroidRelease   # beliebige Gradle-Tasks, OQ_KEYSTORE* werden durchgereicht
 ```
 
-Das Skript baut das Image `oq-androidbox:<hash>` aus `apps/android/build.Dockerfile` (JDK 21, SDK 37), aber nur,
+Das Skript baut das Image `oq-androidbox:<hash>` aus `apps/android/build.Dockerfile` (JDK 25, SDK 37), aber nur,
 wenn es zu diesem Dockerfile noch keins gibt (der Tag ist der Hash der Datei). Den Gradle-Cache hält es in
 `~/.cache/openquiz-gradle`. Der erste Lauf lädt SDK und Gradle (über 1 GB), danach dauert ein Build unter einer Minute. Der Container nutzt das Host-Netz, weil Downloads aus dem
 Docker-Standardnetz unter WSL hängen bleiben können. Die APKs liegen danach unter
 `apps/android/android/app/build/outputs/apk/<variante>/<typ>/`.
 
-Mit eigener Toolchain: JDK 21, Android SDK (API 37), Node 24.
+Mit eigener Toolchain: JDK 25 (21 geht auch), Android SDK (API 37), Node 24.
 
 Die App läuft ab Android 8.0 (`minSdkVersion` 26, Vorgabe von Capacitor 9). Die Gradle-Dateien unter
 `apps/android/android/` hebt Renovate nicht; sie folgen den Migrationsanleitungen von Capacitor
@@ -76,19 +76,29 @@ Play-Variante mit FCM: `google-services.json` (Paketname `de.openquiz.app.play`)
 
 Auf dem Server dazu `FCM_SERVICE_ACCOUNT` setzen (siehe `.env.example`).
 
-## App Links (Anmeldelink aus der E-Mail)
+## App Links (Anmelde- und Einladungslink)
 
-Der Link `https://<Domain>/login/verify?token=…` öffnet die App statt des Browsers. Dafür gehören drei Dinge zusammen:
+Die Links `https://<Domain>/login/verify?token=…` (Anmeldung per E-Mail) und `https://<Domain>/join/<Code>` (Herausforderung)
+öffnen die App statt des Browsers. Dafür gehören drei Dinge zusammen:
 
-- Das Manifest hat einen Filter mit `autoVerify` für genau diesen Pfad. Die Domain ist der Platzhalter `appLinkHost`
+- Das Manifest hat einen Filter mit `autoVerify` für genau diese Pfade. Die Domain ist der Platzhalter `appLinkHost`
   (Standard `www.openquiz.de`; andere Instanz: `-PAPP_LINK_HOST=<Domain>`, z. B. `scripts/android-build.sh assembleFdroidDebug -PAPP_LINK_HOST=…`).
 - Der Server liefert `/.well-known/assetlinks.json` für `de.openquiz.app` und `de.openquiz.app.play` aus. Die Fingerabdrücke
   der Signaturzertifikate stehen in `ANDROID_CERT_SHA256` in der `.env` (durch Komma getrennt, siehe `.env.example`).
-- `NotifyPlugin` meldet der Oberfläche den Link (`linkOpened`), `+layout.svelte` springt zur Seite `/login/verify`, wo
-  „Bestätigen“ den Link einlöst, wie im Browser.
+- `NotifyPlugin` meldet der Oberfläche den Link (`linkOpened`), `+layout.svelte` springt zur passenden Seite. Eingelöst
+  wird dort erst nach einem Tipp („Bestätigen“ bzw. „Annehmen“), wie im Browser.
 
 Android prüft die Datei bei der Installation. Der Fingerabdruck muss also zu dem Schlüssel passen, mit dem die APK signiert
-ist. Die Release-Schlüssel zeigt `keytool -list -v -keystore openquiz-release.jks`. `scripts/android-build.sh` signiert
+ist.
+
+Aus Play installierte Apps signiert Google selbst (Play App Signing), nicht mit dem Upload-Schlüssel. Google kann mehrere
+App-Signaturschlüssel führen (klassisch, Post-Quanten, bisherige). In `ANDROID_CERT_SHA256` gehören die SHA-256-Fingerabdrücke
+**aller** dieser Schlüssel; fehlt einer, öffnet sich auf manchen Geräten weiter der Browser. Die Play Console zeigt sie bei der
+App unter „Protected with Play“ → Play Store-Schutz → Play App-Signatur verwalten (ältere Console: Testen und veröffentlichen
+→ App-Integrität). Nach einer Änderung am Server die App neu installieren. Ob der Link verifiziert ist, steht auf dem Gerät
+unter Einstellungen → Apps → OpenQuiz → „Standardmäßig öffnen“.
+
+Die Release-Schlüssel zeigt `keytool -list -v -keystore openquiz-release.jks`. `scripts/android-build.sh` signiert
 Debug-Builds mit einem Schlüssel, der unter `~/.cache/openquiz-gradle/android/debug.keystore` bleibt:
 
 ```bash
@@ -96,7 +106,7 @@ keytool -list -v -keystore ~/.cache/openquiz-gradle/android/debug.keystore -stor
 ```
 
 Wer nur testen will, trägt den Debug-Fingerabdruck zusätzlich in `ANDROID_CERT_SHA256` ein. Ob Android den Link verifiziert hat,
-zeigt auf dem Gerät `adb shell pm get-app-links de.openquiz.app` (`verified` bei `www.openquiz.de`). Schlägt das fehl, lässt sich der Link
+zeigt auf dem Gerät `adb shell pm get-app-links de.openquiz.app` (Play-Variante: `de.openquiz.app.play`; `verified` bei `www.openquiz.de`). Schlägt das fehl, lässt sich der Link
 unter Einstellungen → Apps → OpenQuiz → „Standardmäßig öffnen“ → Links hinzufügen von Hand freigeben. Ohne die App öffnet der
 Link wie bisher die Web-Oberfläche. Der Code aus der E-Mail funktioniert weiterhin.
 
@@ -130,7 +140,12 @@ Store-Eintrag, App Bundle, Test, `ANDROID_CERT_SHA256`). Es muss auf einem Check
 `~/.openquiz-signing/` ab, Zeilen für die `.env` des Servers in `server.env` daneben. Ab einer bestimmten Stufe weitermachen:
 `START_AT=13 scripts/store-setup.sh`. Der F-Droid-Fingerabdruck (Stufe 13) steht erst nach der ersten Veröffentlichung fest.
 
+Die Screenshots für Play entstehen mit `scripts/play-screenshots.sh` (alle 9:16): Telefon `phoneScreenshots/` (1080×1920), 7-Zoll-Tablet
+`sevenInchScreenshots/` (1080×1920) und 10-Zoll-Tablet `tenInchScreenshots/` (1440×2560) unter `fastlane/metadata/android/de-DE/images/`. Das Skript (`SHOT_LANG=en` für Englisch nach `en-US/images/`) legt über `apps/api/src/cli/screenshot-seed.ts` erfundene Spieler und Partien in der lokalen Datenbank an
+(Konten `screenshots-*@openquiz.test`, frühere Läufe räumt es ab) und fotografiert sie mit Playwright. Die englischen Store-Texte für Play stehen in `docs/store/play-en-US/`. Voraussetzung ist die laufende Umgebung
+(`scripts/dev.sh start`) mit Fragen. Play verlangt 9:16 (oder 16:9), mindestens 1080 Pixel und vier Bilder; die Bilder in `docs/screenshots/` erfüllen das nicht.
+
 ## Stand
 
-Beide Varianten (`assembleFdroidDebug`, `assemblePlayDebug`) bauen mit JDK 21 und Android SDK 35 erfolgreich.
+Beide Varianten (`assembleFdroidDebug`, `assemblePlayDebug`) bauen mit JDK 25 und Android SDK 37 erfolgreich.
 Die F-Droid-APK enthält keine Firebase-Klassen, die Play-APK schon. Auf einem Gerät oder Emulator wurde die App noch nicht ausprobiert.

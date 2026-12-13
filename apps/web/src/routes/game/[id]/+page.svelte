@@ -380,7 +380,7 @@
           <p>Elo: <strong>{detail.eloChange >= 0 ? '+' : ''}{detail.eloChange}</strong></p>
         {/if}
         <div class="row wrap">
-          {#if detail.mode === 'friend' && detail.opponent}<button onclick={rematch}>{t('game.rematch')}</button>{/if}
+          {#if detail.opponent}<button onclick={rematch}>{t('game.rematch')}</button>{/if}
           {#if detail.opponent && !detail.opponentIsFriend}<button class="secondary" onclick={addFriend}>{t('friends.add')}</button>{/if}
           <a class="button secondary" href="/">{t('common.home')}</a>
         </div>

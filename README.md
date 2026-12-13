@@ -89,7 +89,8 @@ share menu directly): anyone who opens it can accept the challenge right away â€
 expires and can be used any number of times; every new visitor starts a new game against you.
 
 After a game together you can **save your opponent as a friend**. Your friends list shows running games and lets you
-challenge again with one tap; after a friend game you can also start a **rematch** directly. Whoever is invited to a
+challenge again with one tap; after any game you can also start a **rematch** directly,
+even against a random opponent. A rematch is always an unrated friend game. Whoever is invited to a
 rematch can **decline** it as long as they have not answered a question yet: the game is then cancelled and does not count
 in any statistics. The inviting player may already play in the meantime. Friend games do not change any rating, they are
 just for fun.
