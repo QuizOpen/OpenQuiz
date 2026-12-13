@@ -100,7 +100,7 @@ Im Browser (oder in Playwright) ist dasselbe Token das Cookie `oq_session` für 
 
 Renovate (GitHub-App, Konfiguration in [`renovate.json`](../renovate.json)) öffnet PRs für npm-Pakete, GitHub Actions, Docker-Images und Node.js. Eine neue Version muss mindestens 48 Stunden veröffentlicht sein, bevor ein PR kommt; Sicherheitsupdates kommen sofort. Die Übersicht steht im Issue „Dependency Dashboard“.
 
-- Gruppiert: Capacitor-Pakete; Node.js in `.nvmrc`, `Dockerfile`, CI und `@types/node`.
+- Gruppiert: Capacitor-Pakete; Node.js in `.nvmrc`, `Dockerfile`, CI und `@types/node`; das JDK in `apps/android/build.Dockerfile` und CI.
 - Kein PR für einen Postgres-Major: der braucht Dump und Restore, das geht nur von Hand.
 - `apps/android/android/` ist ausgenommen, die Gradle-Dateien folgen der Capacitor-Version.
 - Nichts wird automatisch gemergt.
