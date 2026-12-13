@@ -129,7 +129,7 @@ beating a weaker one.
 - **Statistics:** the start page shows games, win rate and hit rate; “More statistics” opens a page with wins, losses and
   draws, your **overall hit rate** and all categories from best to worst (the best and weakest three highlighted), your
   most and least chosen category, and the opponents you have beaten or lost to most often.
-- **Avatar:** choose from more than 20 drawn animals, 10 background colours and accessories such as glasses, a crown or a
+- **Avatar:** choose from more than 30 drawn animals, 10 background colours and accessories such as glasses, a crown or a
   party hat – or roll the dice.
 - **Nickname:** guests get a random name, which you can change in the user menu at any time.
 

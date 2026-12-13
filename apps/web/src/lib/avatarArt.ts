@@ -40,6 +40,15 @@ export const ANIMAL_NAMES: Record<AvatarAnimal, { de: string; en: string }> = {
   faultier: { de: 'Faultier', en: 'Sloth' },
   drache: { de: 'Drache', en: 'Dragon' },
   schaf: { de: 'Schaf', en: 'Sheep' },
+  alpaka: { de: 'Alpaka', en: 'Alpaca' },
+  axolotl: { de: 'Axolotl', en: 'Axolotl' },
+  capybara: { de: 'Capybara', en: 'Capybara' },
+  rotpanda: { de: 'Roter Panda', en: 'Red panda' },
+  otter: { de: 'Otter', en: 'Otter' },
+  robbe: { de: 'Robbe', en: 'Seal' },
+  reh: { de: 'Reh', en: 'Deer' },
+  hamster: { de: 'Hamster', en: 'Hamster' },
+  elefant: { de: 'Elefant', en: 'Elephant' },
 };
 
 export const EXTRA_NAMES: Record<AvatarExtra, { de: string; en: string }> = {
@@ -410,6 +419,140 @@ const ANIMALS: Record<AvatarAnimal, () => Art> = {
     eyeY: 60,
     eyeDx: 7,
     top: 24,
+  }),
+  alpaka: () => ({
+    svg:
+      pair((x, s) => ellipse(x(33), 25, 6, 17, '#E0A96D', `${OL} transform="rotate(${-16 * s} ${x(33)} 25)"`) + ellipse(x(33), 25, 2.5, 11, PINK, `transform="rotate(${-16 * s} ${x(33)} 25)"`)) +
+      blob([[50, 93, 19], [39, 82, 10], [61, 82, 10], [50, 76, 15]], '#E0A96D') +
+      ellipse(50, 56, 23, 24, '#E0A96D', OL) +
+      blob([[39, 37, 8], [46, 32, 9], [55, 32, 9], [62, 37, 8], [50, 39, 9]], CREAM) +
+      eyes(53, 11) +
+      ellipse(50, 69, 13, 11, CREAM, `stroke="${D}" stroke-width="1.5"`) +
+      ellipse(50, 64, 4.5, 3, D) +
+      mouthT(67) +
+      cheeks(65, 18),
+    eyeY: 53,
+    eyeDx: 11,
+    top: 27,
+  }),
+  axolotl: () => ({
+    svg:
+      pair((x) =>
+        [`M${x(27)} 46 Q${x(16)} 38 ${x(14)} 27`, `M${x(24)} 56 Q${x(14)} 53 ${x(7)} 50`, `M${x(25)} 66 Q${x(15)} 68 ${x(10)} 74`]
+          .map((d) => line(d, D, 10) + line(d, ROSE, 5.5))
+          .join(''),
+      ) +
+      head('#F7B6CF', 58, 31, 25) +
+      eyes(55, 15) +
+      line('M39 65 Q50 77 61 65', D, 2.5) +
+      cheeks(65, 21),
+    eyeY: 55,
+    eyeDx: 15,
+    top: 33,
+  }),
+  capybara: () => ({
+    svg:
+      pair((x) => ellipse(x(29), 32, 7, 9, '#8C5A2B', OL) + ellipse(x(29), 33, 3, 5, '#5C3A1C')) +
+      `<rect x="23" y="30" width="54" height="56" rx="23" fill="#B07B46" ${OL}/>` +
+      eyes(54, 11, 3.8) +
+      `<rect x="33" y="62" width="34" height="21" rx="10" fill="#8C5A2B" stroke="${D}" stroke-width="2"/>` +
+      pair((x) => ellipse(x(43), 68, 2, 2.8, D)) +
+      line('M50 70 V74 M44 76 Q47 78 50 74 Q53 78 56 76') +
+      cheeks(64, 21),
+    eyeY: 54,
+    eyeDx: 11,
+    top: 31,
+  }),
+  rotpanda: () => ({
+    svg:
+      pair((x) => poly(`${x(19)},48 ${x(18)},17 ${x(43)},32`, '#C4501F') + poly(`${x(23)},40 ${x(22)},24 ${x(36)},32`, WHITE, '')) +
+      head('#C4501F', 58, 32, 26) +
+      pair((x, s) => ellipse(x(29), 66, 9, 7, WHITE, `transform="rotate(${25 * s} ${x(29)} 66)"`)) +
+      pair((x, s) => ellipse(x(39), 45, 5, 3.2, WHITE, `transform="rotate(${-20 * s} ${x(39)} 45)"`)) +
+      pair((x) => line(`M${x(37)} 58 Q${x(34)} 66 ${x(37)} 73`, '#712B13', 4)) +
+      ellipse(50, 69, 12, 9, WHITE) +
+      eyes(55, 11) +
+      ellipse(50, 65, 4.5, 3, D) +
+      mouthT(67),
+    eyeY: 55,
+    eyeDx: 11,
+    top: 32,
+  }),
+  otter: () => ({
+    svg:
+      pair((x) => circle(x(23), 41, 8, '#7A5136', OL) + circle(x(23), 41, 3.5, '#D9B48F')) +
+      head('#7A5136', 58, 30, 27) +
+      `<path d="M23 66 Q28 52 40 60 Q50 54 60 60 Q72 52 77 66 Q70 84 50 84 Q30 84 23 66Z" fill="#EBD3B5"/>` +
+      eyes(52, 12) +
+      ellipse(50, 63, 7, 4.5, D) +
+      mouthT(67) +
+      whiskers(70) +
+      cheeks(65, 20),
+    eyeY: 52,
+    eyeDx: 12,
+    top: 32,
+  }),
+  robbe: () => ({
+    svg:
+      ellipse(50, 92, 34, 20, '#DCE3EA', OL) +
+      head('#DCE3EA', 58, 29, 28) +
+      circle(45, 37, 2.6, '#A9B6C4') +
+      circle(53, 35, 1.8, '#A9B6C4') +
+      circle(56, 41, 2.2, '#A9B6C4') +
+      eyes(55, 13, 6) +
+      pair((x) => ellipse(x(44), 70, 8, 6.5, WHITE, `stroke="${D}" stroke-width="1.5"`)) +
+      ellipse(50, 65, 4.5, 3, D) +
+      pair((x) => circle(x(41), 70, 0.9, D) + circle(x(45), 72, 0.9, D)) +
+      whiskers(69) +
+      cheeks(66, 23),
+    eyeY: 55,
+    eyeDx: 13,
+    top: 31,
+  }),
+  reh: () => ({
+    svg:
+      pair((x) => line(`M${x(40)} 34 L${x(37)} 16 M${x(38)} 24 L${x(31)} 19`, '#8C5A2B', 4.5)) +
+      pair((x, s) => ellipse(x(22), 42, 15, 8, '#C98A4B', `${OL} transform="rotate(${28 * s} ${x(22)} 42)"`) + ellipse(x(22), 42, 9, 4, PINK, `transform="rotate(${28 * s} ${x(22)} 42)"`)) +
+      head('#C98A4B', 58, 26, 28) +
+      circle(50, 36, 2.6, CREAM) +
+      circle(43, 40, 2, CREAM) +
+      circle(57, 40, 2, CREAM) +
+      ellipse(50, 72, 14, 11, CREAM) +
+      eyes(55, 11, 5.5) +
+      pair((x) => line(`M${x(34)} 51 L${x(30)} 48`, D, 1.8)) +
+      ellipse(50, 68, 5.5, 4, D) +
+      smile(76, 4) +
+      cheeks(66, 19),
+    eyeY: 55,
+    eyeDx: 11,
+    top: 31,
+  }),
+  hamster: () => ({
+    svg:
+      pair((x) => circle(x(29), 33, 9, '#E8A04C', OL) + circle(x(29), 33, 5, PINK)) +
+      blob([[50, 54, 25], [35, 68, 17], [65, 68, 17], [50, 68, 18]], '#E8A04C') +
+      `<path d="M50 33 Q44 46 45 58 Q22 58 22 70 Q28 84 50 82 Q72 84 78 70 Q78 58 55 58 Q56 46 50 33Z" fill="${WHITE}"/>` +
+      eyes(53, 12) +
+      ellipse(50, 63, 3.5, 2.5, ROSE) +
+      line('M50 65 V68 M45 68 Q47.5 71 50 68 Q52.5 71 55 68') +
+      `<rect x="46.5" y="70" width="7" height="6" rx="1.2" fill="${WHITE}" stroke="${D}" stroke-width="1.2"/>` +
+      line('M50 70 V76', D, 1) +
+      cheeks(68, 22),
+    eyeY: 53,
+    eyeDx: 12,
+    top: 31,
+  }),
+  elefant: () => ({
+    svg:
+      pair((x) => ellipse(x(21), 53, 18, 22, '#9DB4CC', OL) + ellipse(x(21), 53, 11, 15, PINK)) +
+      head('#9DB4CC', 55, 24, 25) +
+      `<path d="M42 62 Q43 75 45 81 Q48 90 57 88 Q63 86 62 80 Q57 83 55 79 Q56 71 58 62Z" fill="#9DB4CC" ${OL}/>` +
+      line('M45.5 71 Q50 73 54.5 71 M46.5 77 Q50 79 53.5 77', D, 1.3) +
+      eyes(53, 11) +
+      cheeks(64, 17),
+    eyeY: 53,
+    eyeDx: 11,
+    top: 31,
   }),
 };
 
