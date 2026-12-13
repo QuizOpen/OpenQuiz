@@ -24,6 +24,8 @@ export interface QuestionDeps {
   now?: () => Date;
   /** Max. gleichzeitig offene Beiträge pro Autor. */
   maxPendingPerAuthor?: number;
+  /** Wie in der Spiel-Konfiguration: Meldungen sperren eine Kategorie nie darunter. */
+  minQuestionsPerCategory?: number;
 }
 
 export interface QuestionContent {

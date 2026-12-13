@@ -179,7 +179,9 @@ aus Beiträgen der Spieler, und sie wachsen weiter. Damit sie gut bleiben, kann 
 
 1. **Fragen melden.** Ist eine Frage falsch, veraltet, unklar oder anstößig, meldest du sie nach der Runde. Melden
    können Spieler, die die Frage in einer Partie gesehen haben; Meldungen registrierter Spieler zählen mehr als die von
-   Gästen. Genügend Meldungen **sperren** eine Frage, bis jemand sie geprüft hat.
+   Gästen. Genügend Meldungen **sperren** eine Frage, bis jemand sie geprüft hat. Damit niemand das Spiel lahmlegen
+   kann, sind höchstens 10 Meldungen pro Konto in 24 Stunden möglich, und die letzten spielbaren Fragen einer Kategorie
+   werden nicht automatisch gesperrt.
 2. **Fragen und Korrekturen einreichen.** Wer mindestens 15 Partien gespielt hat, ein gesichertes Konto besitzt und
    seit 7 Tagen dabei ist, wird **Autor** und darf neue Fragen vorschlagen oder bestehende korrigieren.
 3. **Prüfen und freigeben.** Autoren mit mindestens 20 angenommenen Beiträgen und einer Annahmequote von 80 % werden

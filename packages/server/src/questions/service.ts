@@ -1,4 +1,5 @@
 import {
+  DEFAULT_REPORT_CONFIG,
   REPORT_REASONS,
   adminStatusChange,
   canReviewSubmission,
@@ -12,6 +13,7 @@ import {
   type Role,
 } from '@openquiz/core';
 import type { Queryable } from '../db/types';
+import { DEFAULT_GAMES_CONFIG } from '../games/types';
 import { categoryExists, insertVersion, loadVersion, mapContent, sameContent, validateContent } from './content';
 import { awardXp } from '../progression/xp';
 import { loadQuestionStats } from '../stats/service';
@@ -42,7 +44,8 @@ export async function listCategories(deps: Pick<QuestionDeps, 'db'>): Promise<{ 
 
 /**
  * Meldet eine Frage. Nur Fragen, die der Spieler im Spiel gesehen hat, können gemeldet werden.
- * Ab Gewicht 4 (siehe `DEFAULT_REPORT_CONFIG`) wird die Frage vorläufig gesperrt.
+ * Ab Gewicht 4 (siehe `DEFAULT_REPORT_CONFIG`) wird die Frage vorläufig gesperrt, außer ihre Kategorie
+ * fiele damit aus dem Spiel. Pro Konto sind nur `maxReportsPerDay` Meldungen in 24 Stunden möglich.
  */
 export async function reportQuestion(
   deps: QuestionDeps,
@@ -53,8 +56,16 @@ export async function reportQuestion(
   if (!(REPORT_REASONS as readonly string[]).includes(reason)) throw new QuestionError('invalid_input', 'Ungültiger Meldegrund');
   const now = nowOf(deps);
   return deps.db.transaction(async (tx) => {
-    const q = await tx.query<{ status: QuestionStatus; protected_until: Date | null; reports_reset_at: Date | null }>(
-      'SELECT status, protected_until, reports_reset_at FROM questions WHERE id = $1 FOR UPDATE',
+    // Meldungen eines Kontos nacheinander, sonst kämen parallele Anfragen alle unter der Tagesgrenze durch.
+    await tx.query('SELECT pg_advisory_xact_lock(hashtext($1))', [`report:${accountId}`]);
+    const q = await tx.query<{
+      status: QuestionStatus;
+      category_id: string;
+      language: string;
+      protected_until: Date | null;
+      reports_reset_at: Date | null;
+    }>(
+      'SELECT status, category_id, language, protected_until, reports_reset_at FROM questions WHERE id = $1 FOR UPDATE',
       [questionId],
     );
     const question = q.rows[0];
@@ -64,6 +75,7 @@ export async function reportQuestion(
     const seen = await tx.query('SELECT 1 FROM seen_questions WHERE account_id = $1 AND question_id = $2', [accountId, questionId]);
     if (!seen.rowCount) throw new QuestionError('not_seen', 'Du kannst nur Fragen melden, die du im Spiel gesehen hast');
 
+    await assertReportLimit(tx, accountId, questionId, now);
     await tx.query(
       `INSERT INTO question_reports (question_id, reporter_id, reason, created_at)
        VALUES ($1, $2, $3, $4) ON CONFLICT (question_id, reporter_id) DO NOTHING`,
@@ -73,11 +85,46 @@ export async function reportQuestion(
     const reports = await loadReports(tx, questionId, question.reports_reset_at);
     const protectedUntil = question.protected_until ? new Date(question.protected_until).getTime() : null;
     const lock = shouldLockQuestion(reports, protectedUntil, now.getTime());
-    if (lock && question.status === 'approved') {
-      await tx.query("UPDATE questions SET status = 'locked' WHERE id = $1", [questionId]);
-    }
-    return { locked: lock || question.status === 'locked' };
+    if (question.status === 'locked') return { locked: true };
+    if (!lock) return { locked: false };
+    const min = deps.minQuestionsPerCategory ?? DEFAULT_GAMES_CONFIG.minQuestionsPerCategory;
+    return { locked: await lockIfCategoryStaysPlayable(tx, questionId, question.category_id, question.language, min) };
   });
+}
+
+/** Wirft, wenn das Konto sein Tageskontingent an Meldungen verbraucht hat. Eine schon gemeldete Frage zählt nicht neu. */
+async function assertReportLimit(tx: Queryable, accountId: string, questionId: string, now: Date): Promise<void> {
+  const limit = DEFAULT_REPORT_CONFIG.maxReportsPerDay;
+  const { rows } = await tx.query<{ n: number; repeated: boolean }>(
+    `SELECT count(*) FILTER (WHERE created_at > $3)::int AS n, coalesce(bool_or(question_id = $2), false) AS repeated
+       FROM question_reports WHERE reporter_id = $1`,
+    [accountId, questionId, new Date(now.getTime() - 86_400_000)],
+  );
+  if (!rows[0]!.repeated && rows[0]!.n >= limit) {
+    throw new QuestionError('limit_reached', 'Du kannst höchstens {limit} Fragen am Tag melden. Bitte versuch es später wieder.', { limit });
+  }
+}
+
+/**
+ * Sperrt die Frage, außer in ihrer Kategorie und Sprache blieben dann weniger als `min` freigegebene Fragen:
+ * sonst könnten Meldungen dafür sorgen, dass keine Partie mehr startet. Die Meldungen bleiben zur Prüfung liegen.
+ */
+async function lockIfCategoryStaysPlayable(
+  tx: Queryable,
+  questionId: string,
+  categoryId: string,
+  language: string,
+  min: number,
+): Promise<boolean> {
+  // Gleichzeitige Sperren in derselben Kategorie zählen nacheinander.
+  await tx.query('SELECT pg_advisory_xact_lock(hashtext($1))', [`lock:${categoryId}:${language}`]);
+  const { rows } = await tx.query<{ n: number }>(
+    "SELECT count(*)::int AS n FROM questions WHERE status = 'approved' AND category_id = $1 AND language = $2",
+    [categoryId, language],
+  );
+  if (rows[0]!.n === min) return false;
+  await tx.query("UPDATE questions SET status = 'locked' WHERE id = $1", [questionId]);
+  return true;
 }
 
 async function loadReports(tx: Queryable, questionId: string, since: Date | null): Promise<Report[]> {
