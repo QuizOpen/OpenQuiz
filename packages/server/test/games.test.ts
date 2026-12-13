@@ -11,6 +11,7 @@ import {
   chooseCategory,
   createFriendGame,
   declineRematch,
+  findRandomOpponent,
   forfeitGame,
   startQuestion,
   getGame,
@@ -213,6 +214,19 @@ describe('Revanche', () => {
     expect((await getGame(deps, gameId, a)).opponent?.nickname).toBe('Bob');
     // Der Gegner hört davon erst, wenn er dran ist.
     expect(events).toEqual([]);
+  });
+
+  it('nach einer Zufallspartie ist sie eine Freundespartie, die der Eingeladene ablehnen kann', async () => {
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db);
+    await findRandomOpponent(deps, a);
+    const match = await findRandomOpponent(deps, b);
+    const old = (match as { gameId: string }).gameId;
+    await forfeitGame(deps, old, b);
+    expect(await getGame(deps, old, a)).toMatchObject({ mode: 'random', status: 'forfeited' });
+
+    const { gameId } = await startRematch(deps, old, a);
+    expect(await getGame(deps, gameId, b)).toMatchObject({ mode: 'friend', status: 'active', rematch: true, canDeclineRematch: true });
   });
 
   it('führt in die laufende Partie, wenn beide gleichzeitig Revanche fordern', async () => {

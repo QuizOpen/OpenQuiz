@@ -90,7 +90,8 @@ weiter (auf dem Handy öffnet „Teilen“ direkt das Teilen-Menü): Wer ihn öf
 ab und lässt sich beliebig oft benutzen, jeder neue Besucher startet eine neue Partie gegen dich.
 
 Nach einer gemeinsamen Partie kannst du den Gegner als **Freund speichern**. Deine Freundesliste zeigt laufende
-Partien und lässt dich mit einem Tipp neu herausfordern; nach einer Freundespartie geht auch eine **Revanche** direkt.
+Partien und lässt dich mit einem Tipp neu herausfordern; nach jeder Partie geht auch eine **Revanche** direkt,
+auch gegen einen Zufallsgegner. Die Revanche ist immer eine Freundespartie ohne Wertung.
 Wer zur Revanche eingeladen wird, kann sie **ablehnen**, solange er selbst noch keine Frage beantwortet hat: Die Partie ist
 dann abgebrochen und geht in keine Statistik ein. Der Einladende darf trotzdem schon spielen.
 Freundespartien verändern keine Wertung, sie sind reiner Spaß.
