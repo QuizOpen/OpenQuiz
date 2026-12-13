@@ -145,15 +145,15 @@ async function gameLoad(deps: GameDeps, tx: Queryable, accountId: string): Promi
 
 export async function assertBelowGameLimit(deps: GameDeps, tx: Queryable, accountId: string): Promise<void> {
   const { isGuest, count, limit } = await gameLoad(deps, tx, accountId);
-  if (count >= limit) {
+  if (count < limit) return;
+  if (isGuest) {
     throw new GameError(
       'limit_reached',
-      isGuest
-        ? 'Als Gast kannst du höchstens {limit} Partien gleichzeitig spielen. Sichere dein Konto per E-Mail für mehr.'
-        : 'Du kannst höchstens {limit} Partien gleichzeitig spielen.',
-      { limit },
+      'Als Gast kannst du höchstens {limit} Partien gleichzeitig spielen. Verknüpfe dein Konto mit deiner E-Mail-Adresse, dann sind es {more}.',
+      { limit, more: cfg(deps).maxActiveGamesRegistered },
     );
   }
+  throw new GameError('limit_reached', 'Du kannst höchstens {limit} Partien gleichzeitig spielen.', { limit });
 }
 
 export async function isBlocked(tx: Queryable, a: string, b: string): Promise<boolean> {
@@ -870,19 +870,30 @@ export async function processInactivity(
   let reminded = 0;
   let expired = 0;
 
-  // Nur Partien, bei denen `checkInactivity` etwas tun kann: lange genug ohne Zug und noch nicht erinnert,
-  // kurz vor dem Verfall und noch nicht gewarnt, oder schon verfallen. `last_activity_at` folgt dem Zustand (`saveState`), der Index deckt die Bedingung.
+  // Nur Partien, bei denen `checkInactivity` etwas tun kann: fällig zur Erinnerung und noch nicht erinnert,
+  // kurz vor dem Verfall und noch nicht gewarnt, oder schon verfallen. Zufallspartien ohne gemeinsame erste Runde haben
+  // die kürzere Frist. `last_activity_at` folgt dem Zustand (`saveState`), der Index deckt die Bedingung.
   // Alle aktiven Partien einzeln zu sperren und zu laden, kostete mit vielen Spielern jeden Lauf viel Zeit.
+  const idleSince = (hours: number) => new Date(now.getTime() - hours * HOUR);
+  const { forfeitAfterHours, randomStartLapseHours, reminderAfterHours, lastCallBeforeForfeitHours, questionsPerRound } = GAME_CONFIG;
   const { rows } = await deps.db.query<{ id: string }>(
     `SELECT id FROM games
       WHERE status = 'active' AND last_activity_at <= $1
-        AND (last_activity_at <= $2 OR NOT coalesce((state->>'reminderSent')::boolean, false)
-             OR (last_activity_at <= $3 AND NOT coalesce((state->>'lastCallSent')::boolean, false)))
+        AND (last_activity_at <= $2
+             OR (last_activity_at <= $3 AND NOT coalesce((state->>'lastCallSent')::boolean, false))
+             OR (last_activity_at <= $4 AND NOT coalesce((state->>'reminderSent')::boolean, false))
+             OR (mode = 'random'
+                 AND (jsonb_array_length(state#>'{rounds,0,answers,0}') < $6
+                      OR jsonb_array_length(state#>'{rounds,0,answers,1}') < $6)
+                 AND (last_activity_at <= $5 OR NOT coalesce((state->>'lastCallSent')::boolean, false))))
       ORDER BY last_activity_at, id`,
     [
-      new Date(now.getTime() - Math.min(GAME_CONFIG.reminderAfterHours, GAME_CONFIG.forfeitAfterHours) * HOUR),
-      new Date(now.getTime() - GAME_CONFIG.forfeitAfterHours * HOUR),
-      new Date(now.getTime() - (GAME_CONFIG.forfeitAfterHours - GAME_CONFIG.lastCallBeforeForfeitHours) * HOUR),
+      idleSince(Math.min(reminderAfterHours, randomStartLapseHours - lastCallBeforeForfeitHours)),
+      idleSince(forfeitAfterHours),
+      idleSince(forfeitAfterHours - lastCallBeforeForfeitHours),
+      idleSince(reminderAfterHours),
+      idleSince(randomStartLapseHours),
+      questionsPerRound,
     ],
   );
   for (const { id } of rows) {

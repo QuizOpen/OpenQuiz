@@ -66,11 +66,12 @@ wartet nicht, sondern macht mit der nächsten Partie weiter. Die Zeit läuft ers
 - Nach 24 Stunden ohne Zug gibt es eine Erinnerung und 4 Stunden vor Ablauf eine letzte; nach 72 Stunden gilt die
   Partie als aufgegeben. Haben bis
   dahin noch nicht beide die erste Runde gespielt, wird sie stattdessen abgebrochen: kein Sieger, keine Wertung,
-  keine XP. Du kannst auch selbst aufgeben; das zählt immer als Niederlage.
+  keine XP. Bei Zufallspartien passiert das schon nach 24 Stunden.
+  Du kannst auch selbst aufgeben; das zählt immer als Niederlage.
 - Bist du seit 12 Stunden am Zug und warst in der Zeit nicht da, bekommst du einmal eine Benachrichtigung.
 - Beendet dein Gegner die Partie, steht sie bei dir oben unter „Neue Ergebnisse“, ohne den Ausgang zu verraten, bis du
   ihn dir angesehen hast (längstens sieben Tage).
-- Gäste können 3 Partien gleichzeitig spielen, Spieler mit gesichertem Konto 30, Admins beliebig viele.
+- Gäste können 5 Partien gleichzeitig spielen, Spieler mit verknüpfter E-Mail-Adresse 30, Admins beliebig viele.
 - Gespielt wird auf **Deutsch oder Englisch**; die Sprache stellst du oben über die Flagge um. Fragen kommen nur
   in Partien derselben Sprache vor.
 
@@ -109,7 +110,7 @@ Freundespartien verändern keine Wertung, sie sind reiner Spaß.
 
 Hast du gerade keinen Freund zur Hand, sucht OpenQuiz dir einen Gegner **gleicher Sprache und ähnlicher
 Spielstärke**. Du musst nicht warten: Lass die Seite einfach offen oder komm später zurück, die Partie beginnt, sobald
-jemand gefunden ist. Gesucht wird bis zu 24 Stunden.
+jemand gefunden ist. Gesucht wird bis zu 24 Stunden. Wer gerade sucht, wählt die erste Kategorie.
 
 Nur Zufallspartien verändern deine **Elo-Zahl**, die Spielstärke. Gewinnst du gegen einen stärkeren Gegner, steigt sie
 stärker als bei einem Sieg gegen einen schwächeren.

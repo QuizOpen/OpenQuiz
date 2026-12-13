@@ -1,5 +1,6 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
+  import { GAME_CONFIG } from '@openquiz/core';
   import { onMount } from 'svelte';
   import { ApiError, api, APP_MODE, DEFAULT_APP_SERVER, serverUrl, setServerUrl, type GameSummary, type PlayerStats } from '#lib/api.ts';
   import { session } from '#lib/session.svelte.ts';
@@ -156,6 +157,9 @@
   const myTurn = $derived(games.filter((g) => g.status === 'active' && g.myTurn));
   const waitingForOpponent = $derived(games.filter((g) => g.status === 'active' && !g.myTurn));
   const invites = $derived(games.filter((g) => g.status === 'waiting'));
+  const atGuestLimit = $derived(
+    games.filter((g) => g.status === 'active' || g.status === 'waiting').length >= GAME_CONFIG.maxActiveGamesGuest,
+  );
   /** Zu Ende, aber noch nicht angesehen: stehen oben, ohne Stand und Ausgang zu verraten. */
   const newResults = $derived(games.filter((g) => g.newResult));
   const finished = $derived(games.filter((g) => !g.newResult && (g.status === 'finished' || g.status === 'forfeited' || g.status === 'cancelled')));
@@ -210,10 +214,11 @@
       {#if error || loadError}<p class="error">{error || loadError}</p>{/if}
     </div>
 
-    {#if session.account.isGuest && session.account.gamesPlayed >= 1}
+    {#if session.account.isGuest && (session.account.gamesPlayed >= 1 || atGuestLimit)}
       <div class="card stack">
         <h2>{t('home.secureTitle')}</h2>
         <p class="muted">{t('home.secureText')}</p>
+        <p class="muted">{t('home.guestLimit', { guest: GAME_CONFIG.maxActiveGamesGuest, registered: GAME_CONFIG.maxActiveGamesRegistered })}</p>
         <a class="button secondary" href="/login">{t('home.secureButton')}</a>
       </div>
     {/if}

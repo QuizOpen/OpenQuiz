@@ -13,7 +13,8 @@
   import { session } from '#lib/session.svelte.ts';
   import { REPORT_REASON_KEYS, categoryName, reportReason as reasonLabel, t } from '#lib/i18n.svelte.ts';
   import { browserClock, createTurn, emptyTurnView } from '#lib/turn.ts';
-  import { waitPollDelay } from '#lib/poll.ts';
+  import NextGame from '#lib/NextGame.svelte';
+  import { awaitsOthers, waitPollDelay } from '#lib/poll.ts';
 
   const id = $derived(page.params.id ?? '');
 
@@ -47,15 +48,14 @@
   const pollKey = () => (ui.detail ? `${ui.detail.status}:${ui.detail.lastActivityAt}` : '');
 
   /**
-   * Nur eine offene Einladung wird regelmäßig abgefragt, damit der Beitritt sofort erscheint: nur bei sichtbarem
-   * Tab (beim Zurückkommen lädt `onVisible` sofort) und mit wachsendem Abstand, solange sich nichts tut.
-   * Spielt der Gegner gerade, gibt es keine Live-Anzeige seiner Antworten: Es wird meist asynchron gespielt,
-   * den Zugwechsel melden Push und Startseite, und jede Abfrage kostet den Server Zeit (docs/performance.md).
+   * Solange man auf jemand anderen wartet (Beitritt oder Zug des Gegners), wird nachgefragt, damit es von selbst
+   * weitergeht: nur bei sichtbarem Tab (beim Zurückkommen lädt `onVisible` sofort) und mit wachsendem Abstand,
+   * solange sich nichts tut (docs/performance.md).
    */
   function schedulePoll() {
     clearTimeout(pollTimer);
     pollTimer = setTimeout(async () => {
-      const waiting = detail?.status === 'waiting';
+      const waiting = awaitsOthers(detail);
       if (!waiting) unchangedPolls = 0;
       else if (document.visibilityState === 'visible') {
         const before = pollKey();
@@ -295,7 +295,8 @@
     <p class="muted">
       {detail.lapsed ? t('game.lapsedText') : view?.mySlot === 1 ? t('game.cancelledByYou') : t('game.cancelledByOpponent', { name: opponentName })}
     </p>
-    <a class="button" href="/">{t('common.home')}</a>
+    <NextGame currentId={id} newOpponent />
+    <a class="button secondary" href="/">{t('common.home')}</a>
   </div>
 {:else if view}
   <div class="stack">
@@ -381,6 +382,7 @@
         {/if}
         <div class="row wrap">
           {#if detail.opponent}<button onclick={rematch}>{t('game.rematch')}</button>{/if}
+          <NextGame currentId={id} newOpponent />
           {#if detail.opponent && !detail.opponentIsFriend}<button class="secondary" onclick={addFriend}>{t('friends.add')}</button>{/if}
           <a class="button secondary" href="/">{t('common.home')}</a>
         </div>
@@ -425,6 +427,7 @@
         {:else}
           <NotifyPrompt />
         {/if}
+        <NextGame currentId={id} />
         <a class="button secondary" href="/">{t('common.home')}</a>
       </div>
     {/if}

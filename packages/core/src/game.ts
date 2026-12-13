@@ -361,10 +361,13 @@ export function checkInactivity(state: GameState, now: number): InactivityStatus
   const actor = currentActor(state);
   if (!actor) return { kind: 'ok' };
   const idleMs = now - state.lastActivityAt;
-  if (idleMs >= GAME_CONFIG.forfeitAfterHours * HOUR_MS) {
-    return { kind: roundComplete(state.rounds[0]!) ? 'expired' : 'lapsed', slot: actor.slot };
+  const started = roundComplete(state.rounds[0]!);
+  // Auf Fremde, die nie anfangen, wartet man nicht so lange.
+  const limitHours = !started && state.mode === 'random' ? GAME_CONFIG.randomStartLapseHours : GAME_CONFIG.forfeitAfterHours;
+  if (idleMs >= limitHours * HOUR_MS) {
+    return { kind: started ? 'expired' : 'lapsed', slot: actor.slot };
   }
-  if (!state.lastCallSent && idleMs >= (GAME_CONFIG.forfeitAfterHours - GAME_CONFIG.lastCallBeforeForfeitHours) * HOUR_MS) {
+  if (!state.lastCallSent && idleMs >= (limitHours - GAME_CONFIG.lastCallBeforeForfeitHours) * HOUR_MS) {
     return { kind: 'last_call', slot: actor.slot };
   }
   if (!state.reminderSent && idleMs >= GAME_CONFIG.reminderAfterHours * HOUR_MS) {

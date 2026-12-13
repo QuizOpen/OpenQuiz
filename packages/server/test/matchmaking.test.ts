@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { currentActor, type GameState } from '@openquiz/core';
+import { currentActor, GAME_CONFIG, type GameState } from '@openquiz/core';
 import {
   chooseCategory,
   eloWindow,
@@ -7,6 +7,7 @@ import {
   startQuestion,
   getGame,
   leaveQueue,
+  matchWaiting,
   pollMatch,
   purgeStaleQueue,
   submitAnswer,
@@ -72,15 +73,47 @@ describe('Zufallsgegner', () => {
     expect(second.matched).toBe(true);
     const gameId = (second as { gameId: string }).gameId;
 
-    // Der Wartende beginnt, bekommt die Partie beim Abfragen und wird benachrichtigt.
-    const detail = await getGame(deps, gameId, a);
+    // Wer gerade sucht, ist da und beginnt. Der Wartende bekommt die Partie beim Abfragen und erfährt
+    // mit „Du bist dran“ davon, sobald er spielen kann.
+    const detail = await getGame(deps, gameId, b);
     expect(detail).toMatchObject({ status: 'active', mode: 'random' });
-    expect(detail.view?.turn).toMatchObject({ slot: 0, action: 'choose_category' });
-    expect(events).toEqual([{ accountId: a, gameId, kind: 'game_started' }]);
+    expect(detail.view?.turn).toMatchObject({ slot: detail.view?.mySlot, action: 'choose_category' });
+    expect(events).toEqual([]);
 
     expect(await pollMatch(deps, a)).toEqual({ matched: true, gameId, waiting: false });
     // Danach ist die Schlange leer.
     expect(await pollMatch(deps, a)).toMatchObject({ matched: false, waiting: false });
+  });
+
+  it('paart zwei Wartende nachträglich, sobald das Fenster reicht; der später Gekommene beginnt', async () => {
+    const strong = await makeAccount(deps.db, { elo: 1150 });
+    const weak = await makeAccount(deps.db, { elo: 1000 });
+    await findRandomOpponent(deps, strong);
+    env.clock.advance(1 * SECOND);
+    expect((await findRandomOpponent(deps, weak)).matched).toBe(false);
+    expect(await matchWaiting(deps)).toBe(0); // Fenster 100 < 150
+
+    env.clock.advance(29 * SECOND); // der länger Wartende ist bei 200
+    expect(await matchWaiting(deps)).toBe(1);
+
+    const match = await pollMatch(deps, weak);
+    expect(match).toMatchObject({ matched: true });
+    const gameId = (match as { gameId: string }).gameId;
+    expect(await pollMatch(deps, strong)).toMatchObject({ matched: true, gameId });
+    const detail = await getGame(deps, gameId, weak);
+    expect(detail.view?.turn).toMatchObject({ slot: detail.view?.mySlot, action: 'choose_category' });
+    expect(events).toEqual([{ accountId: weak, gameId, kind: 'game_started' }]);
+    expect(await matchWaiting(deps)).toBe(0);
+  });
+
+  it('paart auch nachträglich keine blockierten Spieler', async () => {
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db);
+    await deps.db.query('INSERT INTO blocks (blocker_id, blocked_id) VALUES ($1, $2)', [a, b]);
+    await findRandomOpponent(deps, a);
+    await findRandomOpponent(deps, b);
+    env.clock.advance(120 * SECOND);
+    expect(await matchWaiting(deps)).toBe(0);
   });
 
   it('reiht nicht doppelt ein', async () => {
@@ -141,7 +174,7 @@ describe('Zufallsgegner', () => {
 
   it('beachtet das Partien-Limit für Gäste', async () => {
     const guest = await makeAccount(deps.db, { guest: true });
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < GAME_CONFIG.maxActiveGamesGuest; i++) {
       const other = await makeAccount(deps.db);
       await findRandomOpponent(deps, other);
       expect((await findRandomOpponent(deps, guest)).matched).toBe(true);
@@ -184,8 +217,9 @@ describe('Elo nach Zufallspartien', () => {
   async function matchedGame(eloA = 1000, eloB = 1000) {
     const a = await makeAccount(deps.db, { elo: eloA });
     const b = await makeAccount(deps.db, { elo: eloB });
-    await findRandomOpponent(deps, a);
-    const res = (await findRandomOpponent(deps, b)) as { gameId: string };
+    // b wartet, a sucht und beginnt damit (Spieler 0).
+    await findRandomOpponent(deps, b);
+    const res = (await findRandomOpponent(deps, a)) as { gameId: string };
     return { a, b, gameId: res.gameId };
   }
 
@@ -257,6 +291,6 @@ describe('Gegnersuche nach Sprache', () => {
     expect(await pollMatch(deps, de)).toEqual({ matched: false, waiting: true });
 
     const { rows } = await deps.db.query('SELECT language, player0_id, player1_id FROM games WHERE id = $1', [gameId]);
-    expect(rows[0]).toMatchObject({ language: 'en', player0_id: en1, player1_id: en2 });
+    expect(rows[0]).toMatchObject({ language: 'en', player0_id: en2, player1_id: en1 });
   });
 });

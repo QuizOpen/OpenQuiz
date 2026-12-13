@@ -8,7 +8,7 @@ Games are asynchronous: everybody plays when they have time. Once you have playe
 WHO YOU PLAY AGAINST
 • Friends, via an invite link
 • Random opponents of the same language and a similar skill level
-• Up to three games at once as a guest, up to 30 with a secured account
+• Up to five games at once as a guest, up to 30 with a linked email address
 
 CATEGORIES
 Geography, history, science, nature & animals, sports, art & culture, music, film & TV, literature, food & drink, technology & computers, and politics & society. Every round mixes easy, medium and hard questions. How hard a question is follows from how often all players get it right.
