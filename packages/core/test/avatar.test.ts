@@ -40,7 +40,7 @@ describe('Avatar', () => {
 
   it('behält die abgeleiteten Avatare, auch wenn Tiere dazukommen', () => {
     expect(formatAvatar(defaultAvatar('a1b2'))).toBe('affe-1-0');
-    expect(formatAvatar(defaultAvatar('00000000-0000-4000-8000-000000000001'))).toBe('baer-0-4');
+    expect(formatAvatar(defaultAvatar('00000000-0000-4000-8000-000000000001'))).toBe('baer-0-0');
   });
 
   it('verteilt IDs über alle Ausgangstiere und Farben', () => {
@@ -48,7 +48,7 @@ describe('Avatar', () => {
     expect(new Set(specs.map((s) => s.animal))).toEqual(new Set(AVATAR_ANIMALS.slice(0, DEFAULT_ANIMAL_COUNT)));
     expect(new Set(specs.map((s) => s.color)).size).toBe(AVATAR_COLOR_COUNT);
     // Abgeleitet wird nur freies Zubehör, sonst trüge jemand etwas, das er nicht wählen kann.
-    expect(new Set(specs.map((s) => s.extra)).size).toBe(6);
+    expect(new Set(specs.map((s) => s.extra))).toEqual(new Set(['none', 'brille', 'fliege', 'bluete']));
     expect(new Set(specs.map(requiredLevel))).toEqual(new Set([1]));
   });
 
@@ -59,12 +59,14 @@ describe('Avatar', () => {
 });
 
 describe('Freischaltungen', () => {
-  it('gibt bei Level 3, 5 und 8 Zubehör, bei 10, 15 und 20 einen Rahmen', () => {
+  it('gibt bei Level 2, 3, 5, 8 und 12 Zubehör, bei 10, 15 und 20 einen Rahmen', () => {
     expect(UNLOCKS.map((u) => [u.level, 'extra' in u ? u.extra : u.frame])).toEqual([
+      [2, 'partyhut'],
       [3, 'sonnenbrille'],
       [5, 'schal'],
       [8, 'kopfhoerer'],
       [10, 'punkte'],
+      [12, 'krone'],
       [15, 'lorbeer'],
       [20, 'strahlen'],
     ]);
@@ -73,7 +75,9 @@ describe('Freischaltungen', () => {
   it('kennt das Level, das eine Wahl braucht: das höchste ihrer Teile', () => {
     const spec = { animal: 'kuh', color: 2, extra: 'none', frame: 'none' } as const;
     expect(requiredLevel(spec)).toBe(1);
-    expect(requiredLevel({ ...spec, extra: 'krone' })).toBe(1);
+    expect(requiredLevel({ ...spec, extra: 'brille' })).toBe(1);
+    expect(requiredLevel({ ...spec, extra: 'partyhut' })).toBe(2);
+    expect(requiredLevel({ ...spec, extra: 'krone' })).toBe(12);
     expect(requiredLevel({ ...spec, extra: 'schal' })).toBe(5);
     expect(requiredLevel({ ...spec, extra: 'schal', frame: 'punkte' })).toBe(10);
   });
@@ -81,9 +85,9 @@ describe('Freischaltungen', () => {
   it('nennt, was zwischen zwei Leveln dazukommt, und das nächste Teil', () => {
     expect(unlocksBetween(2, 3).map((u) => u.level)).toEqual([3]);
     expect(unlocksBetween(3, 4)).toEqual([]);
-    expect(unlocksBetween(1, 10).map((u) => u.level)).toEqual([3, 5, 8, 10]);
-    expect(nextUnlock(1)?.level).toBe(3);
-    expect(nextUnlock(10)?.level).toBe(15);
+    expect(unlocksBetween(1, 12).map((u) => u.level)).toEqual([2, 3, 5, 8, 10, 12]);
+    expect(nextUnlock(1)?.level).toBe(2);
+    expect(nextUnlock(10)?.level).toBe(12);
     expect(nextUnlock(20)).toBeNull();
   });
 });

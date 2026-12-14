@@ -19,6 +19,9 @@
   import { i18n, t } from '#lib/i18n.svelte.ts';
   import { session } from '#lib/session.svelte.ts';
 
+  /** Tier und Farbe ändern nichts daran, ab welchem Level ein Teil wählbar ist. */
+  const ANY: AvatarSpec = { animal: AVATAR_ANIMALS[0], color: 0, extra: 'none', frame: 'none' };
+
   let spec = $state<AvatarSpec | null>(null);
   let busy = $state(false);
   let error = $state('');
@@ -38,6 +41,9 @@
 
   /** Ab welchem Level ein Teil wählbar ist. */
   const neededFor = (part: Partial<Pick<AvatarSpec, 'extra' | 'frame'>>) => requiredLevel({ ...spec!, extra: 'none', frame: 'none', ...part });
+
+  /** Freie Teile zuerst, die gesperrten nach Level. Gespeichert bleibt die Position in `AVATAR_EXTRAS`. */
+  const extras = [...AVATAR_EXTRAS].sort((a, b) => requiredLevel({ ...ANY, extra: a }) - requiredLevel({ ...ANY, extra: b }));
 
   function random() {
     const pick = <T,>(list: readonly T[]) => list[Math.floor(Math.random() * list.length)]!;
@@ -77,7 +83,6 @@
     <div class="head">
       <Avatar spec={spec} {flame} size={112} label={name(ANIMAL_NAMES[spec.animal])} />
       <h1>{t('avatar.title')}</h1>
-      {#if flame}<p class="muted small">{t('avatar.flameHint')}</p>{/if}
     </div>
 
     <fieldset>
@@ -114,7 +119,7 @@
     <fieldset>
       <legend>{t('avatar.extra')}</legend>
       <div class="grid extras">
-        {#each AVATAR_EXTRAS as extra (extra)}
+        {#each extras as extra (extra)}
           {@render part({ ...spec, extra, frame: 'none' }, name(EXTRA_NAMES[extra]), neededFor({ extra }), spec.extra === extra, () => (spec = { ...spec!, extra }))}
         {/each}
       </div>
@@ -133,10 +138,8 @@
     <div class="row wrap">
       <button disabled={busy || unchanged} onclick={save}>{t('common.save')}</button>
       <button class="secondary" onclick={random}>{t('avatar.random')}</button>
-      {#if session.account}<button class="secondary" onclick={() => (spec = defaultAvatar(session.account!.id))}>{t('avatar.reset')}</button>{/if}
       <a class="button secondary" href="/">{t('common.cancel')}</a>
     </div>
-    <p class="muted small">{t('avatar.resetHint')}</p>
   </div>
 {/if}
 

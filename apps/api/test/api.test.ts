@@ -812,3 +812,40 @@ describe('Android App Links', () => {
     expect(() => certFingerprintsFromEnv({ ANDROID_CERT_SHA256: 'AB:CD' })).toThrow('ANDROID_CERT_SHA256');
   });
 });
+
+describe('Clubs', () => {
+  it('gründen, über den Link beitreten, herausfordern und ablehnen', async () => {
+    const lena = await newGuest('Lena');
+    const ben = await newGuest('Ben');
+    await env.deps.db.query('UPDATE accounts SET email = $2 WHERE id = $1', [lena.id, 'lena@example.com']);
+
+    const created = await call('POST', '/api/clubs', { token: lena.token, body: { name: 'Familie', language: 'de' } });
+    expect(created.status).toBe(201);
+    const clubId = created.body.clubId as string;
+    const club = await call('GET', `/api/clubs/${clubId}`, { token: lena.token });
+    const code = club.body.inviteCode as string;
+
+    // Die Vorschau geht ohne Konto und verrät weder Mitglieder noch die Club-ID.
+    expect((await call('GET', `/api/club-invites/${code}`)).body).toEqual({
+      name: 'Familie', language: 'de', memberCount: 1, full: false, clubId: null,
+    });
+    expect((await call('POST', `/api/club-invites/${code}/join`, { token: ben.token })).body).toEqual({ clubId });
+    expect((await call('GET', '/api/clubs', { token: ben.token })).body.clubs).toEqual([
+      { id: clubId, name: 'Familie', language: 'de', memberCount: 2, weekRank: null, weekPoints: 0 },
+    ]);
+
+    const challenge = await call('POST', `/api/clubs/${clubId}/members/${ben.id}/game`, { token: lena.token });
+    expect(challenge.status).toBe(201);
+    const declined = await call('POST', `/api/games/${challenge.body.gameId}/rematch/decline`, { token: ben.token });
+    expect(declined.body.status).toBe('cancelled');
+
+    expect((await call('PATCH', `/api/clubs/${clubId}`, { token: ben.token, body: { name: 'Meins' } })).status).toBe(403);
+    expect((await call('PATCH', `/api/clubs/${clubId}`, { token: lena.token, body: { name: 'x' } })).status).toBe(400);
+    expect((await call('POST', `/api/clubs/${clubId}/link`, { token: lena.token })).status).toBe(200);
+    expect((await call('GET', `/api/club-invites/${code}`)).status).toBe(404);
+    expect((await call('DELETE', `/api/clubs/${clubId}/members/${ben.id}`, { token: ben.token })).status).toBe(200);
+    expect((await call('GET', `/api/clubs/${clubId}`, { token: ben.token })).status).toBe(404);
+    expect((await call('DELETE', `/api/clubs/${clubId}`, { token: lena.token })).status).toBe(200);
+    expect((await call('GET', '/api/clubs', { token: lena.token })).body.clubs).toEqual([]);
+  });
+});

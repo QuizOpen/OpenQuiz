@@ -1,3 +1,4 @@
+import { leaveAllClubs } from '../clubs/membership';
 import { parseAvatar, levelFromXp, requiredLevel } from '@openquiz/core';
 import type { Queryable } from '../db/types';
 import { ACCOUNT_COLUMNS, mapAccount, type Account } from './account-model';
@@ -107,9 +108,15 @@ export async function markLevelSeen(db: Queryable, accountId: string, level: num
  */
 export async function cleanupInactiveGuests(deps: AuthDeps): Promise<number> {
   const cutoff = new Date(nowOf(deps).getTime() - deps.config.guestInactiveDays * DAY);
-  const res = await deps.db.query(
-    'DELETE FROM accounts WHERE email IS NULL AND last_seen_at < $1',
-    [cutoff],
-  );
-  return res.rowCount;
+  return deps.db.transaction(async (tx) => {
+    // Erst aus den Clubs: Ein Gast kann durch Nachfolge einen verwalten, und ein leerer Club soll verschwinden.
+    const members = await tx.query<{ id: string }>(
+      `SELECT DISTINCT a.id FROM accounts a JOIN club_members m ON m.account_id = a.id
+        WHERE a.email IS NULL AND a.last_seen_at < $1 ORDER BY a.id`,
+      [cutoff],
+    );
+    for (const { id } of members.rows) await leaveAllClubs(tx, id);
+    const res = await tx.query('DELETE FROM accounts WHERE email IS NULL AND last_seen_at < $1', [cutoff]);
+    return res.rowCount;
+  });
 }

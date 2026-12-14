@@ -14,7 +14,7 @@
 
 <div class="record">
   <div class="row between">
-    <strong>{t('h2h.title', { name })}</strong>
+    <span>{t('h2h.title', { name })}</span>
     <strong class="score">{record.won} : {record.lost}</strong>
   </div>
   <div class="split" aria-hidden="true">
@@ -22,16 +22,18 @@
       {#if part.n}<span class={part.kind} style:flex-grow={part.n}></span>{/if}
     {/each}
   </div>
-  <span class="muted small">{t('h2h.detail', { won: record.won, drawn: record.drawn, lost: record.lost })}</span>
+  <!-- Sichtbar nur mit Unentschieden: Ohne sie sagt „3 : 2“ schon alles. -->
+  <span class={record.drawn ? 'muted small' : 'hidden'}>{t('h2h.detail', { won: record.won, drawn: record.drawn, lost: record.lost })}</span>
 </div>
 
 <style>
-  .record { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 0.75rem; padding: 0.65rem 0.75rem; border: 1px solid var(--border); border-radius: 12px; }
-  .score { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
-  .split { display: flex; gap: 3px; height: 10px; }
+  .record { display: flex; flex-direction: column; gap: 0.35rem; }
+  .score { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+  .split { display: flex; gap: 3px; height: 6px; }
   .split span { flex-basis: 0; border-radius: 99px; }
   .won { background: var(--primary); }
   .drawn { background: var(--muted); opacity: 0.5; }
   .lost { background: #f59e0b; }
-  .small { font-size: 0.85rem; }
+  /* Die Aufschlüsselung mit den Unentschieden liest nur die Sprachausgabe vor; sichtbar ist der Balken. */
+  .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 </style>

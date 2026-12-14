@@ -120,7 +120,7 @@ _Avoid_: Belohnung, Abzeichen
 Die bildschirmfüllende Anzeige eines neu erreichten Levels, je Level und Konto einmal. Die Stufen der **Meisterschaft** heißen nicht Medaillen.
 
 **Meisterschaft**:
-Bronze, Silber oder Gold eines **Spielers** in einer **Kategorie**, nach der Zahl seiner richtigen Antworten dort; falsche Antworten nehmen nichts davon weg.
+Bronze, Silber oder Gold eines **Spielers** in einer **Kategorie**, nach der Zahl seiner richtigen Antworten dort; falsche Antworten nehmen nichts davon weg. Jede Stufe bringt einmal XP.
 _Avoid_: Level, Rang
 
 ## Fragen pflegen

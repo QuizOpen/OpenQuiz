@@ -33,9 +33,11 @@ import {
   type Tally,
 } from '@openquiz/core';
 import { LAST_SEEN_RESOLUTION_MS } from '../auth/sessions';
+import { getClubResults, recordClubResults } from '../clubs/results';
 import type { Queryable } from '../db/types';
 import { getHeadToHeads } from '../progression/player-stats';
 import { flameColumns, flameOf, recordStreakDay, streakOf, type StreakRow } from '../progression/streak';
+import { awardMastery, getMasteryAwards } from '../progression/mastery';
 import { awardXp } from '../progression/xp';
 import { recordProgress } from '../stats/record';
 import { loadBalancing } from '../stats/service';
@@ -75,6 +77,9 @@ export interface GameRow {
   language: string;
   /** Als Revanche angelegt: Spieler 0 hat sie gefordert, Spieler 1 kann sie ablehnen. */
   rematch: boolean;
+  /** Aus einem Club gestartet: Spieler 1 kann ablehnen. `club_id` ist `null`, wenn der Club aufgelöst wurde. */
+  club_challenge: boolean;
+  club_id: string | null;
   /** Abgebrochen durch Verfall vor der ersten gemeinsamen Runde. */
   lapsed: boolean;
   elo_before: number[] | null;
@@ -85,7 +90,7 @@ export interface GameRow {
 
 const GAME_COLUMN_NAMES = [
   'id', 'mode', 'status', 'player0_id', 'player1_id', 'invite_code', 'state',
-  'language', 'rematch', 'lapsed', 'elo_before', 'elo_after', 'last_activity_at', 'created_at',
+  'language', 'rematch', 'club_challenge', 'club_id', 'lapsed', 'elo_before', 'elo_after', 'last_activity_at', 'created_at',
 ] as const;
 const GAME_COLUMNS = GAME_COLUMN_NAMES.join(', ');
 
@@ -274,8 +279,8 @@ export async function startFriendGameNow(
   second: Player,
   actor: string,
   language: string,
-  /** Ausgangspartie, wenn die neue eine Revanche ist. */
-  rematchOf: string | null = null,
+  /** `rematchOf`: Ausgangspartie einer Revanche; `clubId`: aus diesem Club gestartet. */
+  origin: { rematchOf?: string; clubId?: string } = {},
 ): Promise<{ gameId: string; started: boolean }> {
   const now = nowOf(deps);
   if (starter.id === second.id) throw new GameError('self_join', 'Du kannst nicht gegen dich selbst spielen');
@@ -300,9 +305,9 @@ export async function startFriendGameNow(
       });
     }
     const { rows } = await tx.query<{ id: string }>(
-      `INSERT INTO games (mode, status, player0_id, language, rematch, rematch_of, last_activity_at, created_at)
-       VALUES ('friend', 'waiting', $1, $2, $4, $5, $3, $3) RETURNING id`,
-      [starter.id, language, now, rematchOf !== null, rematchOf],
+      `INSERT INTO games (mode, status, player0_id, language, rematch, rematch_of, club_challenge, club_id, last_activity_at, created_at)
+       VALUES ('friend', 'waiting', $1, $2, $4, $5, $6, $7, $3, $3) RETURNING id`,
+      [starter.id, language, now, !!origin.rematchOf, origin.rematchOf ?? null, !!origin.clubId, origin.clubId ?? null],
     );
     const game = await loadGame(tx, rows[0]!.id, true);
     await startGame(deps, tx, game, starter.id, second.id, now);
@@ -322,16 +327,19 @@ export async function startRematch(deps: GameDeps, gameId: string, accountId: st
   const me = await loadOpponent(deps.db, accountId, todayOf(deps));
   const opponent = await loadOpponent(deps.db, slot === 0 ? game.player1_id : game.player0_id, todayOf(deps));
   if (!me || !opponent) throw new GameError('not_found', 'Dein Gegner hat kein Konto mehr');
-  const { gameId: next } = await startFriendGameNow(deps, me, opponent, accountId, game.language, game.id);
+  const { gameId: next } = await startFriendGameNow(deps, me, opponent, accountId, game.language, { rematchOf: game.id });
   return { gameId: next };
 }
 
 /** Wie viele Fragen der Spieler in der Partie schon beantwortet hat. */
 const answeredBy = (state: GameState, slot: Slot): number => state.rounds.reduce((n, r) => n + r.answers[slot].length, 0);
 
-/** Ob der Spieler diese Revanche noch ablehnen darf: eingeladen, Partie läuft, selbst noch keine Frage beantwortet. */
+/** Revanche oder Herausforderung aus einem Club: die Partien, die der Eingeladene ablehnen kann. */
+const declinable = (game: GameRow): boolean => game.rematch || game.club_challenge;
+
+/** Ob der Spieler noch ablehnen darf: eingeladen, Partie läuft, selbst noch keine Frage beantwortet. */
 function canDecline(game: GameRow, slot: Slot): boolean {
-  return game.rematch && game.status === 'active' && slot === 1 && !!game.state && answeredBy(game.state, slot) === 0;
+  return declinable(game) && game.status === 'active' && slot === 1 && !!game.state && answeredBy(game.state, slot) === 0;
 }
 
 /**
@@ -356,9 +364,12 @@ export async function declineRematch(deps: GameDeps, gameId: string, accountId: 
   await deps.db.transaction(async (tx) => {
     const game = await loadGame(tx, gameId, true);
     const slot = slotFor(game, accountId);
-    if (!game.rematch || game.status !== 'active') throw new GameError('invalid_state', 'Das ist keine offene Revanche');
+    if (!declinable(game) || game.status !== 'active') throw new GameError('invalid_state', 'Das ist keine offene Revanche');
     if (slot !== 1) throw new GameError('forbidden', 'Nur der Eingeladene kann die Revanche ablehnen');
-    if (!canDecline(game, slot)) throw new GameError('invalid_state', 'Du hast die Revanche schon angenommen');
+    if (!canDecline(game, slot)) {
+      const message = game.rematch ? 'Du hast die Revanche schon angenommen' : 'Du hast die Herausforderung schon angenommen';
+      throw new GameError('invalid_state', message);
+    }
     await cancelGame(tx, gameId, now, false);
   });
   return getGame(deps, gameId, accountId);
@@ -517,6 +528,11 @@ export async function getGame(deps: GameDeps, gameId: string, accountId: string)
     mode: game.mode,
     inviteCode: game.status === 'waiting' ? game.invite_code : null,
     rematch: game.rematch,
+    challenge: game.club_challenge
+      ? { clubName: (await deps.db.query<{ name: string }>('SELECT name FROM clubs WHERE id = $1', [game.club_id])).rows[0]?.name ?? null }
+      : null,
+    clubResults: over ? await getClubResults(deps.db, game.id, accountId) : [],
+    mastery: over ? await getMasteryAwards(deps.db, game.id, accountId) : [],
     lapsed: game.lapsed,
     canDeclineRematch: canDecline(game, slot),
     opponent,
@@ -579,6 +595,7 @@ export async function listGames(deps: GameDeps, accountId: string): Promise<Game
       status: game.status,
       mode: game.mode,
       lapsed: game.lapsed,
+      clubChallenge: game.club_challenge,
       rematched: game.rematched,
       inviteCode: game.status === 'waiting' ? game.invite_code : null,
       opponent: game.opp_id
@@ -854,13 +871,18 @@ async function finishGame(deps: GameDeps, tx: Queryable, game: GameRow, state: G
   await tx.query(`UPDATE games SET winner = $2, finished_at = $3 WHERE id = $1`, [game.id, winner, now]);
 
   const ids: [string | null, string | null] = [game.player0_id, game.player1_id];
-  const settlement = settleGame(state, await loadStandings(tx, ids));
+  const standings = await loadStandings(tx, ids);
+  const settlement = settleGame(state, standings);
   for (const slot of [0, 1] as const) {
     const id = ids[slot];
     const player = settlement.players[slot];
     if (!id || !player) continue;
     await tx.query('UPDATE accounts SET games_played = games_played + $2 WHERE id = $1', [id, player.gamesPlayed]);
     for (const award of player.xp) await awardXp(tx, id, award.amount, award.reason, now, game.id);
+    if (!standings[slot]!.deleted) await awardMastery(tx, id, game.id, now);
+  }
+  if (ids[0] && ids[1] && state.winner !== null) {
+    await recordClubResults(tx, game.id, [ids[0], ids[1]], state.winner, now, cfg(deps).timeZone);
   }
   if (settlement.elo) {
     const { before, after } = settlement.elo;

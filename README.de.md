@@ -71,7 +71,7 @@ wartet nicht, sondern macht mit der nächsten Partie weiter. Die Zeit läuft ers
 - Bist du seit 12 Stunden am Zug und warst in der Zeit nicht da, bekommst du einmal eine Benachrichtigung.
 - Droht eine Serie ab 3 Tagen zu reißen und bist du irgendwo am Zug, wirst du abends (ab 19 Uhr) einmal gewarnt,
   außer du wurdest an dem Tag schon erinnert. Abschalten kannst du das im Benutzermenü.
-- Beendet dein Gegner die Partie, steht sie bei dir oben unter „Neue Ergebnisse“, ohne den Ausgang zu verraten, bis du
+- Beendet dein Gegner die Partie, steht sie bei dir oben unter „Du bist dran“, ohne den Ausgang zu verraten, bis du
   ihn dir angesehen hast (längstens sieben Tage).
 - Gäste können 5 Partien gleichzeitig spielen, Spieler mit verknüpfter E-Mail-Adresse 30, Admins beliebig viele.
 - Gespielt wird auf **Deutsch oder Englisch**; die Sprache stellst du oben über die Flagge um. Fragen kommen nur
@@ -108,6 +108,23 @@ Freundespartien verändern keine Wertung, sie sind reiner Spaß.
   </tr>
 </table>
 
+### Clubs: gegen deine Leute antreten
+
+Ein **Club** ist ein Kreis mit eigener Rangliste – Familie, Büro, Kneipenrunde. Gründen kannst du ihn mit gesichertem
+Konto; wer den **Clublink** öffnet, ist sofort dabei, auch als Gast. **Jede Partie zwischen zwei Mitgliedern** bringt
+Ligapunkte (3 für den Sieg, 1 für das Unentschieden), egal wie sie gestartet wurde; je Gegner zählen nur 3 Partien pro
+Woche. Es gibt eine Rangliste für **diese Woche** und eine **gesamte**, und auf der Clubseite forderst du jedes Mitglied
+mit einem Tipp heraus – ablehnen geht wie bei der Revanche. Du kannst in bis zu 10 Clubs mit je höchstens 30 Mitgliedern
+sein. Wer in keinem Club ist, sieht davon nur einen Knopf unter „Gegen Freund spielen“. Elo, XP und Serie ändern Clubs
+nicht.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/32-club.png" width="190" alt="Clubseite mit Wochenrangliste und Knöpfen zum Spielen"><br><sub>Die Rangliste des Clubs</sub></td>
+    <td align="center"><img src="docs/screenshots/33-clubbeitritt.png" width="190" alt="Beitritt zu einem Club über seinen Link"><br><sub>Beitreten mit einem Tipp</sub></td>
+  </tr>
+</table>
+
 ### Zufallsgegner
 
 Hast du gerade keinen Freund zur Hand, sucht OpenQuiz dir einen Gegner **gleicher Sprache und ähnlicher
@@ -120,7 +137,7 @@ stärker als bei einem Sieg gegen einen schwächeren.
 <table>
   <tr>
     <td align="center"><img src="docs/screenshots/13-suche.png" width="210" alt="Suche nach einem Zufallsgegner"><br><sub>Gegnersuche</sub></td>
-    <td align="center"><img src="docs/screenshots/01-start.png" width="210" alt="Startseite: Du bist dran, Warten auf Gegner, Offene Einladungen, Beendet"><br><sub>Alle Partien auf einen Blick</sub></td>
+    <td align="center"><img src="docs/screenshots/01-start.png" width="210" alt="Startseite: Du bist dran, Dein Stand, Deine Clubs, Läuft, Beendet"><br><sub>Alle Partien auf einen Blick</sub></td>
   </tr>
 </table>
 
@@ -131,15 +148,15 @@ stärker als bei einem Sieg gegen einen schwächeren.
   (höchstens 2), der einen verpassten Tag überbrückt. Auch angenommene Fragen und Korrekturen geben XP. Die
   Startseite zeigt die laufende Woche, die Statistik die längste Serie; ab 7 Tagen sehen andere die Serie als Flamme
   an deinem Avatar (neue Farbe bei 30, 100 und 365 Tagen). Jedes neue Level zeigt eine Medaille, und Level schalten
-  Teile für den Avatar frei: Zubehör bei 3, 5 und 8, Rahmen bei 10, 15 und 20.
+  Teile für den Avatar frei: Zubehör bei 2, 3, 5, 8 und 12, Rahmen bei 10, 15 und 20.
 - **Ranglisten:** Die **Wochenrangliste** (XP, wird jeden Montag um 0 Uhr zurückgesetzt), die **Gesamtrangliste**
   nach Elo und die **Autoren-Rangliste** (angenommene Fragen). Du erscheinst nach 3 gespielten Partien. Mit „Nur
   gesicherte Konten“ blendest du Gäste aus.
-- **Statistik:** Auf der Startseite stehen Partien, Siegquote und Trefferquote, „Mehr Statistiken“ öffnet die Seite mit
+- **Statistik:** „Statistik“ auf der Startseite öffnet die Seite mit deinen Partien,
   Siegen, Niederlagen und Unentschieden, deiner **Trefferquote gesamt** und allen Kategorien von gut nach schlecht (die
   besten und schwächsten drei farbig hervorgehoben), deiner am häufigsten und am seltensten gewählten Kategorie und den
   Gegnern, gegen die du am häufigsten gewonnen oder verloren hast. Je Kategorie gibt es außerdem eine
-  **Meisterschaft** (Bronze, Silber, Gold bei 25, 100 und 300 richtigen Antworten). Die Bilanz gegen einen Gegner
+  **Meisterschaft** (Bronze, Silber, Gold bei 25, 100 und 300 richtigen Antworten, jeweils mit XP-Bonus). Die Bilanz gegen einen Gegner
   steht beim Ergebnis einer Partie und in der Freundesliste.
 - **Avatar:** Wähle aus über 30 gezeichneten Tieren, 10 Hintergrundfarben und etwas Zubehör wie Brille, Krone oder Partyhut – oder würfle.
 - **Spitzname:** Gäste bekommen einen zufälligen Namen, den du jederzeit im Benutzermenü änderst.
@@ -154,7 +171,7 @@ stärker als bei einem Sieg gegen einen schwächeren.
   <tr>
     <td align="center"><img src="docs/screenshots/31-statistik-flop.png" width="190" alt="Kategorien mit den schwächsten drei in Rot"><br><sub>Stärken und Schwächen</sub></td>
     <td align="center"><img src="docs/screenshots/26-statistik-wahl.png" width="190" alt="Am häufigsten und am seltensten gewählte Kategorie"><br><sub>Kategoriewahl</sub></td>
-    <td align="center"><img src="docs/screenshots/27-start-statistik.png" width="190" alt="Kompaktstatistik auf der Startseite"><br><sub>Startseite</sub></td>
+    <td align="center"><img src="docs/screenshots/27-start-statistik.png" width="190" alt="Serie, Level, Ränge und Clubs auf der Startseite"><br><sub>Startseite</sub></td>
     <td align="center"><img src="docs/screenshots/30-sieg-pokal.png" width="190" alt="Sieg mit Pokal vor dem Avatar"><br><sub>Sieg mit Pokal</sub></td>
   </tr>
   <tr>

@@ -7,9 +7,10 @@
 
   /**
    * Knöpfe, mit denen es ohne Umweg über die Startseite weitergeht: zur nächsten Partie, in der man dran ist,
-   * und (mit `newOpponent`) zu einem neuen Zufallsgegner.
+   * und (mit `newOpponent`) zu einem neuen Zufallsgegner. `compact` ist die Fassung unter einem Ergebnis: Dort ist
+   * „Revanche“ der Hauptknopf, neuer Gegner und Startseite sind nur Textlinks.
    */
-  let { currentId, newOpponent = false }: { currentId: string; newOpponent?: boolean } = $props();
+  let { currentId, newOpponent = false, compact = false }: { currentId: string; newOpponent?: boolean; compact?: boolean } = $props();
 
   let next = $state<string | null>(null);
   let busy = $state(false);
@@ -46,6 +47,18 @@
   });
 </script>
 
-{#if next}<a class="button" href={`/game/${next}`}>{t('game.next')}</a>{/if}
-{#if newOpponent}<button class="secondary" disabled={busy} onclick={search}>{t('game.newOpponent')}</button>{/if}
+{#if next}<a class="button" class:secondary={compact} href={`/game/${next}`}>{t('game.next')}</a>{/if}
+{#if compact}
+  <div class="links">
+    {#if newOpponent}<button class="textlink" disabled={busy} onclick={search}>{t('game.newOpponent')}</button>{/if}
+    <a class="textlink" href="/">{t('common.home')}</a>
+  </div>
+{:else if newOpponent}
+  <button class="secondary" disabled={busy} onclick={search}>{t('game.newOpponent')}</button>
+{/if}
 {#if error}<p class="error">{error}</p>{/if}
+
+<style>
+  .links { display: flex; justify-content: center; gap: 1.5rem; }
+  .textlink { display: flex; align-items: center; min-height: 40px; background: transparent; color: var(--primary); border: 0; padding: 0; font-size: 0.875rem; font-weight: 600; text-decoration: none; }
+</style>

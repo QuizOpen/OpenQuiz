@@ -163,6 +163,7 @@
           {/if}
           {#if session.can('review_submission')}<hr />{/if}
           <a role="menuitem" class="item" href="/stats" onclick={close}>{t('ps.title')}</a>
+          <a role="menuitem" class="item" href="/invite#clubs" onclick={close}>{t('club.yours')}</a>
           <button role="menuitem" class="item" onclick={startEdit}>{t('menu.changeNickname')}</button>
           <a role="menuitem" class="item" href="/avatar" onclick={close}>{t('menu.changeAvatar')}</a>
           {#if notifications.supported && notifications.permission !== 'denied'}
@@ -174,7 +175,7 @@
           {/if}
           {#if notifications.error}<p class="error note">{notifications.error}</p>{/if}
           <button role="menuitemcheckbox" aria-checked={session.account.streakWarning} class="item switch" onclick={toggleStreakWarning}>
-            <span>{t('menu.streakWarning')}<span class="muted hint">{t('menu.streakWarningHint')}</span></span>
+            <span>{t('menu.streakWarning')}</span>
             <span class="state">{session.account.streakWarning ? t('menu.on') : t('menu.off')}</span>
           </button>
           {#if error && !live}<p class="error note">{error}</p>{/if}
@@ -221,7 +222,6 @@
   .item { display: block; text-align: left; background: transparent; color: var(--text); border: 0; border-radius: 8px; padding: 0.6rem 0.75rem; font-weight: 500; text-decoration: none; }
   button.item:hover, a.item:hover { background: var(--bg); }
   .switch { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; max-width: 18rem; }
-  .hint { display: block; font-size: 0.8rem; font-weight: 400; }
   .state { font-size: 0.85rem; font-weight: 700; color: var(--primary); }
   .danger { color: var(--bad); }
   hr { border: 0; border-top: 1px solid var(--border); margin: 0.25rem 0.5rem; width: auto; }

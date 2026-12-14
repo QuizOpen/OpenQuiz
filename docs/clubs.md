@@ -1,6 +1,6 @@
 # Clubs: gegen Freunde antreten
 
-Status: **Konzept, noch nicht umgesetzt.** Anlass ist Spieler-Feedback nach einem Modus, um gegen Freunde anzutreten. Begriffe: [Glossar](../GLOSSARY.md#clubs). Zur Zählregel: [ADR 0004](adr/0004-clubwertung-zaehlt-jede-partie.md).
+Status: **umgesetzt.** Wo die [Oberfläche](oberflaeche.md) etwas anders festlegt als die Skizzen unten, gilt sie. Anlass ist Spieler-Feedback nach einem Modus, um gegen Freunde anzutreten. Begriffe: [Glossar](../GLOSSARY.md#clubs). Zur Zählregel: [ADR 0004](adr/0004-clubwertung-zaehlt-jede-partie.md).
 
 ## Leitgedanke
 
@@ -56,7 +56,7 @@ Die Skizzen zeigen Inhalt und Anordnung, nicht die Gestaltung.
 ┌ Diese Woche ┐ ┌ Gesamt ──┐   Ranglisten-Karte wie heute
 ```
 
-- Eigene Karte direkt über der Ranglisten-Karte, **immer aufgeklappt**, sobald man in mindestens einem Club ist. Alle Clubs stehen da, höchstens zehn.
+- Eigene Karte unter „Dein Stand“ ([oberflaeche.md](oberflaeche.md)), **immer aufgeklappt**, sobald man in mindestens einem Club ist: höchstens drei Zeilen, dann „Alle Clubs ›“.
 - Je Club eine Zeile mit Stand **dieser Woche**; die Zeile führt zur Clubseite. Ohne Punkte in dieser Woche steht „– · 0 Punkte“.
 - **Ohne Club** gibt es weder die Karte noch ein „0 Clubs“: Die Startseite sieht aus wie heute.
 - Die Ranglisten-Karte bleibt unverändert. Eine dritte Kachel „Club“ war vorgesehen und ist verworfen: Die Liste wäre nur nach einem Tipp sichtbar gewesen, und drei Kacheln passen auf schmale Handys nicht.
@@ -64,8 +64,8 @@ Die Skizzen zeigen Inhalt und Anordnung, nicht die Gestaltung.
 
 ### Seite „Gegen Freund spielen“
 
-- Mit Clubs: oben eine Liste der eigenen Clubs, darunter wie heute Freunde und persönlicher Link.
-- Ohne Club: unter dem persönlichen Link eine kleine Karte „Club gründen“ mit einem Satz Erklärung, damit das Teilen des Links nicht nach unten rutscht. Gäste bekommen dort den Hinweis, zuerst ihr Konto zu sichern.
+- Mit Clubs: oben eine Liste der eigenen Clubs mit Rang und Punkten dieser Woche wie auf der Startseite, darunter wie heute Freunde und persönlicher Link.
+- Ohne Club: unter dem persönlichen Link eine kleine Karte „Club gründen“ mit einem Satz Erklärung, damit das Teilen des Links nicht nach unten rutscht. Kommt man über „Deine Clubs“ im Benutzermenü, steht sie ganz oben. Gäste bekommen dort den Hinweis, zuerst ihr Konto zu sichern.
 
 ### Clubseite
 
@@ -146,16 +146,9 @@ Die Wertung gehört in Stufe 1, weil nichts rückwirkend zählt.
 
 ## Zusammenspiel mit dem Dranbleiben-Konzept
 
-Das Konzept „Dranbleiben, ohne zu nerven“ (`docs/motivation.md`, am 13.12.2026 noch auf dem Branch `claude/player-engagement-concept-0ac682`, Etappe 1 dort umgesetzt) berührt dieselben Bildschirme. Wer als Zweites in `main` landet, stimmt das ab:
+Das Konzept „Dranbleiben, ohne zu nerven“ ([motivation.md](motivation.md)) berührt dieselben Bildschirme. Wie Startseite und Partie-Ergebnis beides aufnehmen, ohne voll zu werden, steht in [oberflaeche.md](oberflaeche.md).
 
-| Stelle | Überschneidung | Zu tun |
-| --- | --- | --- |
-| Startseite | Dort kommen Serienkarte und Levelkarte dazu, hier „Deine Clubs“. | Reihenfolge gemeinsam festlegen, damit die Seite nicht überladen wird. **Offen.** |
-| Ergebnis einer Partie | Dort Bilanz gegen den Gegner und Level-Medaille, hier je Club eine Ligapunkte-Zeile. Ein gewählter Avatar-Rahmen ersetzt den gelben Siegerring. | Anordnung gemeinsam festlegen. **Offen.** |
-| Avatare | Flamme und Rahmen erscheinen überall, wo ein Avatar steht. | Clubseite und Vorwochensieger müssen Serie und Rahmen der Mitglieder mitliefern. |
-| „Nicht enthalten“ dort | Die für später vorgemerkte Wochenwertung unter Freunden sind die Clubs. | Dort auf dieses Dokument verweisen. |
-| Glossar, **Abbruch** | Beide erweitern denselben Satz, Git meldet einen Konflikt. | Beide Ergänzungen behalten: die **Clubherausforderung** und die **Serie**. |
-| Migrationen | Dort ist `0027` belegt. | Die Club-Tabellen bekommen eine spätere Nummer. |
+Flamme und Rahmen erscheinen überall, wo ein Avatar steht: Clubseite und Vorwochensieger liefern Serie und Avatar der Mitglieder mit.
 
 ## Nicht in diesem Konzept
 

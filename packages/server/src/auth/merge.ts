@@ -1,4 +1,5 @@
 import type { AccountTransfer, Queryable } from '../db/types';
+import { clubAccountTransfer } from '../clubs/accounts';
 import { gameAccountTransfer } from '../games/accounts';
 import { progressAccountTransfer } from '../progression/accounts';
 import { pushAccountTransfer } from '../push/accounts';
@@ -18,6 +19,7 @@ const authAccountTransfer: AccountTransfer = {
 export const ACCOUNT_TRANSFERS: readonly AccountTransfer[] = [
   authAccountTransfer,
   gameAccountTransfer,
+  clubAccountTransfer,
   questionAccountTransfer,
   progressAccountTransfer,
   pushAccountTransfer,

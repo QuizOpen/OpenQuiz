@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { flameDays } from '@openquiz/core';
+  import { CLUB, flameDays } from '@openquiz/core';
   import HeadToHead from '#lib/HeadToHead.svelte';
+  import Coin from '#lib/Coin.svelte';
   import LevelMedal from '#lib/LevelMedal.svelte';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
@@ -96,7 +97,7 @@
 
   /** Lehnt die Revanche ab; die Partie ist dann abgebrochen. */
   async function declineRematch() {
-    if (!confirm(t('game.confirmDecline'))) return;
+    if (!confirm(t(detail?.challenge ? 'game.confirmDeclineChallenge' : 'game.confirmDecline'))) return;
     try {
       turnFlow.show(await api('POST', '/games/:id/rematch/decline', { params: { id } }));
     } catch (e) {
@@ -158,11 +159,26 @@
     if (!opponent) return;
     try {
       await api('POST', '/friends/:accountId', { params: { accountId: opponent.id } });
+      savedFriend = true;
       if (ui.detail) ui.detail = { ...ui.detail, opponentIsFriend: true };
     } catch (e) {
       fail(e);
     }
   }
+
+  /** Eben als Freund gespeichert: kurze Bestätigung an der Stelle des Knopfs. */
+  let savedFriend = $state(false);
+
+  /** Was die Partie in den gemeinsamen Clubs gebracht hat, je Art in einer Zeile. Nach einer Niederlage steht nichts da. */
+  const clubLines = $derived.by(() => {
+    const results = detail?.clubResults ?? [];
+    const lost = !!view && view.winner !== 'draw' && view.winner !== mySlot;
+    return {
+      scored: results.filter((r) => (r.points ?? 0) > 0),
+      overLimit: lost ? [] : results.filter((r) => r.points === null),
+    };
+  });
+  const signed = (n: number) => (n < 0 ? `−${-n}` : `+${n}`);
 
   /** Startet sofort eine neue Partie gegen denselben Gegner. */
   async function rematch() {
@@ -210,6 +226,7 @@
     openRound = null;
     reportReason = {};
     reportState = {};
+    savedFriend = false;
     unchangedPolls = 0;
     void load();
   });
@@ -292,13 +309,17 @@
   </div>
 {:else if detail.status === 'cancelled'}
   <div class="card stack">
-    <h1>{detail.lapsed ? t('game.lapsedTitle') : t('game.cancelledTitle')}</h1>
+    <h1>{detail.lapsed ? t('game.lapsedTitle') : t(detail.challenge ? 'home.challengeDeclined' : 'game.cancelledTitle')}</h1>
     <div class="finale">
       <div class="finalist"><Avatar id={me.id} avatar={me.avatar} flame={me.flame} size={64} /><span class="fname">{me.nickname}</span></div>
       <div class="finalist"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={64} /><span class="fname">{opponentName}</span></div>
     </div>
     <p class="muted">
-      {detail.lapsed ? t('game.lapsedText') : view?.mySlot === 1 ? t('game.cancelledByYou') : t('game.cancelledByOpponent', { name: opponentName })}
+      {detail.lapsed
+        ? t('game.lapsedText')
+        : view?.mySlot === 1
+          ? t(detail.challenge ? 'game.challengeDeclinedByYou' : 'game.cancelledByYou')
+          : t(detail.challenge ? 'game.challengeDeclinedByOpponent' : 'game.cancelledByOpponent', { name: opponentName })}
     </p>
     <NextGame currentId={id} newOpponent />
     <a class="button secondary" href="/">{t('common.home')}</a>
@@ -307,13 +328,19 @@
   <div class="stack">
     {#if detail.canDeclineRematch}
       <div class="card stack rematch-invite" role="status">
-        <p><strong>{t('game.rematchInvited', { name: opponentName })}</strong></p>
-        <button class="danger" onclick={declineRematch}>{t('game.rematchDecline')}</button>
+        {#if detail.challenge}
+          <p><strong>{detail.challenge.clubName
+                ? t('game.challengedInClub', { name: opponentName, club: detail.challenge.clubName })
+                : t('game.challenged', { name: opponentName })}</strong></p>
+        {:else}
+          <p><strong>{t('game.rematchInvited', { name: opponentName })}</strong></p>
+        {/if}
+        <button class="danger" onclick={declineRematch}>{detail.challenge ? t('game.challengeDecline') : t('game.rematchDecline')}</button>
       </div>
     {/if}
     {#if duelStart}
       <DuelStage me={{ ...me, score: view.scores[mySlot] }} opponent={{ ...opponent, score: view.scores[mySlot === 0 ? 1 : 0] }} mode={modeLabel} />
-    {:else}
+    {:else if !result || question}
       <div class="card scoreboard">
         <div class="player">
           <Avatar id={me.id} avatar={me.avatar} flame={me.flame} size={48} />
@@ -369,31 +396,58 @@
       </div>
     {:else if result}
       <LevelMedal delayMs={1500} />
-      <div class="card stack">
+      <div class="card result">
+        <h1 class={result.cls}>{result.text}</h1>
+        <p class="muted mode">{modeLabel}{#if detail.eloChange !== null}&nbsp;· Elo {signed(detail.eloChange)}{/if}</p>
+        {#if detail.status === 'forfeited'}<p class="muted mode">{t('game.forfeited')}</p>{/if}
         <div class="finale" class:draw={view.winner === 'draw'}>
           {#each [{ p: me, slot: mySlot }, { p: opponent, slot: mySlot === 0 ? 1 : 0 }] as side (side.slot)}
             <div class="finalist" class:winner={view.winner === side.slot} class:loser={view.winner !== 'draw' && view.winner !== side.slot}>
               <div class="portrait">
                 <Avatar id={side.p.id} avatar={side.p.avatar} flame={side.p.flame} size={view.winner === side.slot ? 80 : 64} />
-                {#if view.winner === side.slot}<span class="trophy" aria-hidden="true">🏆</span>{/if}
               </div>
-              <span class="fname">{side.p.nickname}</span>
+              <span class="fname">
+                {#if view.winner === side.slot}<span class="trophy" aria-hidden="true">🏆</span>{/if}
+                {side.p.nickname}
+              </span>
+              <strong class="big">{view.scores[side.slot]}</strong>
             </div>
           {/each}
         </div>
-        <h1 class={result.cls}>{result.text}</h1>
-        {#if detail.status === 'forfeited'}<p class="muted">{t('game.forfeited')}</p>{/if}
-        {#if detail.eloChange !== null}
-          <p>Elo: <strong>{detail.eloChange >= 0 ? '+' : ''}{detail.eloChange}</strong></p>
+
+        {#if detail.record}<div class="fact"><HeadToHead record={detail.record} name={opponentName} /></div>{/if}
+        {#each detail.mastery as m (`${m.categoryId}-${m.tier}`)}
+          <p class="fact mastery">
+            <Coin tier={m.tier} />
+            <a href="/stats">{t('mastery.reached', { tier: t(`mastery.tier${m.tier as 1 | 2 | 3}`), category: catName(m.categoryId) })}</a>
+            <strong class="pill-ok">+{m.xp} XP</strong>
+          </p>
+        {/each}
+        {#if clubLines.scored.length}
+          <p class="fact row between">
+            <strong class="pill-ok">{t('club.earned', { n: clubLines.scored[0]!.points ?? 0 })}</strong>
+            <span class="clubs">
+              {#each clubLines.scored as c (c.clubId)}<a href={`/club/${c.clubId}`}>{c.name}</a>{/each}
+            </span>
+          </p>
         {/if}
-        {#if detail.record}<HeadToHead record={detail.record} name={opponentName} />{/if}
-        <div class="row wrap">
+        {#if clubLines.overLimit.length}
+          <p class="fact muted small">
+            <span class="clubs">{#each clubLines.overLimit as c (c.clubId)}<a href={`/club/${c.clubId}`}>{c.name}</a>{/each}</span>:
+            {t('club.weekLimit', { n: CLUB.countedPerPairPerWeek })}
+          </p>
+        {/if}
+        {#if detail.opponent && (!detail.opponentIsFriend || savedFriend)}
+          <p class="fact" aria-live="polite">
+            {#if detail.opponentIsFriend}<span class="muted small">{t('friends.added')}</span>
+            {:else}<button class="textlink" onclick={addFriend}>{t('friends.add')}</button>{/if}
+          </p>
+        {/if}
+
+        <div class="actions-end">
           {#if detail.opponent}<button onclick={rematch}>{t('game.rematch')}</button>{/if}
-          <NextGame currentId={id} newOpponent />
-          {#if detail.opponent && !detail.opponentIsFriend}<button class="secondary" onclick={addFriend}>{t('friends.add')}</button>{/if}
-          <a class="button secondary" href="/">{t('common.home')}</a>
+          <NextGame currentId={id} newOpponent compact />
         </div>
-        {#if detail.opponent && detail.opponentIsFriend}<p class="muted small">{t('friends.added')}</p>{/if}
       </div>
     {:else if myTurn && turn?.action === 'choose_category'}
       <div class="card stack">
@@ -539,12 +593,21 @@
   .portrait { position: relative; line-height: 0; }
   .fname { font-weight: 600; max-width: 8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .finalist.winner :global(.avatar) { animation: cheer 1.2s cubic-bezier(0.3, 1.6, 0.5, 1) 0.2s 3 both; }
-  /* Ein selbst gewählter Rahmen ersetzt den Siegerring. */
-  .finalist.winner :global(.avatar:not(.framed)) { box-shadow: 0 0 0 4px var(--accent); }
   .finalist.loser :global(.avatar) { filter: grayscale(0.6); opacity: 0.8; }
   .finale.draw .finalist :global(.avatar) { animation: cheer 1.4s ease-in-out 0.2s 2; }
-  /* Der Pokal steht vor dem Avatar: Der Avatar hat durch seine Animation einen eigenen Stapelkontext und würde ihn sonst überdecken. */
-  .trophy { position: absolute; z-index: 2; bottom: -0.35rem; right: -0.9rem; font-size: 2rem; line-height: 1; filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.35)); pointer-events: none; animation: trophy-in 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) 0.4s both; }
+  /* Der Pokal steht neben dem Namen: Am Avatar hängt nur, was dem Spieler gehört (Rahmen, Flamme). */
+  .trophy { display: inline-block; animation: trophy-in 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) 0.4s both; }
+  .result { display: flex; flex-direction: column; gap: 0.6rem; }
+  .result h1 { margin: 0; text-align: center; font-size: 1.75rem; }
+  .mode { margin: -0.4rem 0 0; text-align: center; font-size: 0.85rem; }
+  .result .big { font-size: 2.25rem; }
+  .result .loser .fname, .result .loser .big { opacity: 0.55; }
+  .fact { margin: 0; border-top: 1px solid var(--border); padding-top: 0.6rem; }
+  .clubs a:not(:last-child)::after { content: ', '; }
+  .mastery { display: flex; align-items: center; gap: 0.6rem; }
+  .mastery a { flex: 1; font-weight: 600; }
+  .textlink { background: transparent; color: var(--primary); border: 0; padding: 0.35rem 0; font-size: 0.875rem; }
+  .actions-end { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.25rem; }
   @keyframes cheer { 0%, 100% { transform: none; } 40% { transform: translateY(-14px) rotate(-4deg); } 70% { transform: translateY(0) rotate(3deg); } }
   @keyframes trophy-in { from { opacity: 0; transform: scale(0.2) rotate(-30deg); } to { opacity: 1; transform: none; } }
   .opp-timeout { display: flex; align-items: center; gap: 0.4rem; margin: 0; }

@@ -1,5 +1,5 @@
 /**
- * Nur für die lokale Entwicklung: legt erfundene Spieler und Partien an, aus denen
+ * Nur für die lokale Entwicklung: legt erfundene Spieler, Clubs und Partien an, aus denen
  * `scripts/play-screenshots.sh` die Store-Screenshots aufnimmt.
  *   npm run screenshot-seed -w @openquiz/api -- <API-Adresse> [de|en]
  * Gibt JSON mit Sitzungs-Token, Partie-IDs und der richtigen Antwort der offenen Frage aus.
@@ -24,12 +24,12 @@ if (process.env.NODE_ENV === 'production' || !['localhost', '127.0.0.1', '::1', 
 const db = createPgDb(url);
 
 const PLAYERS = {
-  lena: { nickname: 'Lena', avatar: 'fuchs-3-4' },
-  jonas: { nickname: 'Jonas', avatar: 'baer-6-1' },
-  mia: { nickname: 'Mia', avatar: 'katze-1-5' },
-  tom: { nickname: 'Tom', avatar: 'frosch-4-0' },
-  clara: { nickname: 'Clara', avatar: 'eule-7-3' },
-  felix: { nickname: 'Felix', avatar: 'panda-2-2' },
+  lena: { nickname: 'Lena', avatar: 'fuchs-3-4', xp: 9000 },
+  jonas: { nickname: 'Jonas', avatar: 'baer-6-1', xp: 0 },
+  mia: { nickname: 'Mia', avatar: 'katze-1-5', xp: 0 },
+  tom: { nickname: 'Tom', avatar: 'frosch-4-0', xp: 0 },
+  clara: { nickname: 'Clara', avatar: 'eule-7-3', xp: 100 },
+  felix: { nickname: 'Felix', avatar: 'panda-2-2', xp: 0 },
 } as const;
 type Name = keyof typeof PLAYERS;
 
@@ -147,19 +147,42 @@ async function finished(a: Name, b: Name, skillA: Skill, skillB: Skill): Promise
 
 try {
   const old = `(SELECT id FROM accounts WHERE email LIKE 'screenshots-%@openquiz.test')`;
+  // Die Clubs zuerst: Mit dem Konto verschwindet nur die Mitgliedschaft, der Gründer blockiert sonst das Löschen.
+  await db.query(`DELETE FROM clubs WHERE founder_id IN ${old}`);
   await db.query(`DELETE FROM games WHERE player0_id IN ${old} OR player1_id IN ${old}`);
   await db.query(`DELETE FROM accounts WHERE id IN ${old}`);
 
   for (const [name, p] of Object.entries(PLAYERS) as [Name, (typeof PLAYERS)[Name]][]) {
     const { rows } = await db.query<{ id: string }>(
-      `INSERT INTO accounts (nickname, email) VALUES ($1, $2)
-       ON CONFLICT (email) DO UPDATE SET nickname = EXCLUDED.nickname RETURNING id`,
-      [p.nickname, `screenshots-${name}@openquiz.test`],
+      `INSERT INTO accounts (nickname, email, xp) VALUES ($1, $2, $3)
+       ON CONFLICT (email) DO UPDATE SET nickname = EXCLUDED.nickname, xp = EXCLUDED.xp RETURNING id`,
+      // Die Erfahrung vor dem Avatar: Partyhut und Krone gibt es erst ab einem Level.
+      [p.nickname, `screenshots-${name}@openquiz.test`, p.xp],
     );
     accountIds[name] = rows[0]!.id;
     tokens[name] = await createSession(db, rows[0]!.id, new Date(), 1, 'screenshot-seed');
     await call(tokens[name], 'PATCH', '/api/me', { avatar: p.avatar });
   }
+
+  // Serie für die Startseite; die Partien unten zählen noch zur Erfahrung dazu.
+  await db.query(
+    `UPDATE accounts SET streak_days = 11, longest_streak = 23, streak_shields = 1,
+            last_played_on = current_date - 1
+      WHERE id = $1`,
+    [accountIds.lena],
+  );
+
+  // Clubs vor den Partien, damit diese schon Ligapunkte bringen.
+  const club = async (name: string, members: Name[]) => {
+    const { clubId } = await call<{ clubId: string }>(tokens.lena, 'POST', '/api/clubs', { name, language });
+    const { inviteCode } = await call<{ inviteCode: string }>(tokens.lena, 'GET', `/api/clubs/${clubId}`);
+    for (const m of members) await call(tokens[m], 'POST', `/api/club-invites/${inviteCode}/join`);
+    return { clubId, inviteCode };
+  };
+  const clubs = {
+    family: await club(language === 'de' ? 'Familie' : 'Family', ['jonas', 'mia', 'tom', 'clara']),
+    work: await club(language === 'de' ? 'Büro' : 'Office', ['jonas', 'felix']),
+  };
 
   const strong: Skill = { hit: 5, of: 6 };
   const good: Skill = { hit: 4, of: 6 };
@@ -189,7 +212,7 @@ try {
   // Die Medaille vom Levelaufstieg soll nicht über den Bildern liegen.
   await call(tokens.lena, 'POST', '/api/me/level-seen', { level: 1000 });
 
-  console.log(JSON.stringify({ tokens, games: { win, turn, choose, waiting }, rightAnswer }));
+  console.log(JSON.stringify({ tokens, accountIds, clubs, games: { win, turn, choose, waiting }, rightAnswer }));
 } finally {
   await db.close();
 }

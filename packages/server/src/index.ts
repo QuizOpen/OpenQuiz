@@ -1,5 +1,6 @@
 export * from './account-deletion';
 export * from './auth';
+export * from './clubs';
 export * from './db/migrate';
 export * from './db/pg';
 export * from './db/types';

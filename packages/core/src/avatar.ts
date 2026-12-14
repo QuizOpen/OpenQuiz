@@ -57,7 +57,7 @@ export const AVATAR_COLOR_COUNT = 10;
 /** Zubehör, `none` zuerst. Gespeichert wird die Position, neue Teile kommen ans Ende. */
 export const AVATAR_EXTRAS = ['none', 'brille', 'fliege', 'partyhut', 'krone', 'bluete', 'sonnenbrille', 'schal', 'kopfhoerer'] as const;
 
-/** So viele Teile vom Anfang der Liste kommen als abgeleiteter Avatar vor; die freigeschalteten dahinter nie. */
+/** So viele Teile vom Anfang der Liste lost der abgeleitete Avatar aus; freigeschaltete Teile darunter trägt er nicht. */
 const DEFAULT_EXTRA_COUNT = 6;
 
 export type AvatarExtra = (typeof AVATAR_EXTRAS)[number];
@@ -78,12 +78,14 @@ export interface AvatarSpec {
 /** Ein Teil, das erst ab einem Level wählbar ist. */
 export type Unlock = { level: number } & ({ extra: AvatarExtra } | { frame: AvatarFrame });
 
-/** Erst Zubehör, dann Rahmen; nach Level aufsteigend. Alles andere ist von Anfang an frei. */
+/** Nach Level aufsteigend. Alles andere ist von Anfang an frei. */
 export const UNLOCKS: readonly Unlock[] = [
+  { level: 2, extra: 'partyhut' },
   { level: 3, extra: 'sonnenbrille' },
   { level: 5, extra: 'schal' },
   { level: 8, extra: 'kopfhoerer' },
   { level: 10, frame: 'punkte' },
+  { level: 12, extra: 'krone' },
   { level: 15, frame: 'lorbeer' },
   { level: 20, frame: 'strahlen' },
 ];
@@ -129,8 +131,10 @@ export function defaultAvatar(seed: string): AvatarSpec {
   const animal = AVATAR_ANIMALS[h % DEFAULT_ANIMAL_COUNT]!;
   const color = Math.floor(h / DEFAULT_ANIMAL_COUNT) % AVATAR_COLOR_COUNT;
   const roll = Math.floor(h / (DEFAULT_ANIMAL_COUNT * AVATAR_COLOR_COUNT)) % 10;
-  const extra = roll < 5 ? 'none' : AVATAR_EXTRAS.slice(0, DEFAULT_EXTRA_COUNT)[roll - 4]!;
-  return { animal, color, extra, frame: 'none' };
+  const rolled = roll < 5 ? 'none' : AVATAR_EXTRAS.slice(0, DEFAULT_EXTRA_COUNT)[roll - 4]!;
+  // Die Lose bleiben, wie sie sind, damit sich kein anderer abgeleiteter Avatar ändert.
+  const plain: AvatarSpec = { animal, color, extra: rolled, frame: 'none' };
+  return requiredLevel(plain) > 1 ? { ...plain, extra: 'none' } : plain;
 }
 
 /** Der Avatar, den ein Spieler zeigt: eigene Wahl, sonst aus der ID abgeleitet. */

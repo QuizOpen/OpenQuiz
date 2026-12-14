@@ -47,6 +47,16 @@ import {
   challengeFriend,
   listFriends,
   removeFriend,
+  challengeClubMember,
+  createClub,
+  dissolveClub,
+  getClub,
+  getClubInvite,
+  joinClub,
+  listClubs,
+  removeClubMember,
+  renameClub,
+  renewClubLink,
   listCategories,
   addSubscription,
   removeSubscription,
@@ -450,6 +460,57 @@ export function createApp(ctx: ApiContext) {
     .post('/api/invites/:code/join', async (c) => {
       const account = requireAccount(c);
       return c.json(await joinFriendGame(services.games, c.req.param('code'), account.id));
+    })
+
+    // --- Clubs (docs/clubs.md) -----------------------------------------------
+
+    .get('/api/clubs', async (c) => c.json({ clubs: await listClubs(services.games, requireAccount(c).id) }))
+
+    .post('/api/clubs', async (c) => {
+      const account = requireAccount(c);
+      const input = await json(c, z.object({ name: z.string().max(100), language: z.string().max(10) }));
+      return c.json(await createClub(services.games, account.id, input), 201);
+    })
+
+    .get('/api/clubs/:id', async (c) => c.json(await getClub(services.games, uuid(c, 'id'), requireAccount(c).id)))
+
+    .patch('/api/clubs/:id', async (c) => {
+      const account = requireAccount(c);
+      const { name } = await json(c, z.object({ name: z.string().max(100) }));
+      await renameClub(services.games, uuid(c, 'id'), account.id, name);
+      return c.json({ ok: true });
+    })
+
+    .delete('/api/clubs/:id', async (c) => {
+      await dissolveClub(services.games, uuid(c, 'id'), requireAccount(c).id);
+      return c.json({ ok: true });
+    })
+
+    // Neuer Clublink; der alte führt nicht mehr hinein.
+    .post('/api/clubs/:id/link', async (c) => {
+      await renewClubLink(services.games, uuid(c, 'id'), requireAccount(c).id);
+      return c.json({ ok: true });
+    })
+
+    // Austreten (eigene ID) oder, als Gründer, jemanden entfernen.
+    .delete('/api/clubs/:id/members/:accountId', async (c) => {
+      await removeClubMember(services.games, uuid(c, 'id'), requireAccount(c).id, uuid(c, 'accountId'));
+      return c.json({ ok: true });
+    })
+
+    // Fordert das Mitglied heraus (oder führt in die laufende Freundespartie).
+    .post('/api/clubs/:id/members/:accountId/game', async (c) =>
+      c.json(await challengeClubMember(services.games, uuid(c, 'id'), requireAccount(c).id, uuid(c, 'accountId')), 201),
+    )
+
+    // Vorschau des Clublinks, auch ohne Konto; `clubId` steht nur für Mitglieder da.
+    .get('/api/club-invites/:code', async (c) =>
+      c.json(await getClubInvite(services.games, c.req.param('code'), c.get('account')?.id ?? null)),
+    )
+
+    .post('/api/club-invites/:code/join', async (c) => {
+      const account = requireAccount(c);
+      return c.json(await joinClub(services.games, c.req.param('code'), account.id));
     })
 
     // --- Partien -------------------------------------------------------------

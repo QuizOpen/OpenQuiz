@@ -1,13 +1,15 @@
 <script lang="ts">
-  import { flameDays } from '@openquiz/core';
+  import { avatarOf, flameDays, nextUnlock, STREAK } from '@openquiz/core';
   import { onMount } from 'svelte';
   import { api, type PlayerStats } from '#lib/api.ts';
   import Avatar from '#lib/Avatar.svelte';
   import CategoryIcon from '#lib/CategoryIcon.svelte';
   import MasteryList from '#lib/MasteryList.svelte';
+  import Shield from '#lib/Shield.svelte';
   import { session } from '#lib/session.svelte.ts';
-  import { categoryName, t } from '#lib/i18n.svelte.ts';
+  import { categoryName, i18n, t } from '#lib/i18n.svelte.ts';
   import { highlights, pct } from '#lib/stats.ts';
+  import { unlockName, withUnlock } from '#lib/unlocks.ts';
 
   type Opponent = PlayerStats['mostWonAgainst'][number];
   type Choice = NonNullable<PlayerStats['mostChosen']>;
@@ -27,6 +29,18 @@
     } finally {
       loading = false;
     }
+  });
+
+  const unlock = $derived(session.account ? nextUnlock(session.account.level.level) : null);
+  /** Was die Schutztage zuletzt getan haben und wann der nächste kommt. */
+  const shieldText = $derived.by(() => {
+    const account = session.account;
+    if (!account) return '';
+    const weekday = new Intl.DateTimeFormat(i18n.lang, { weekday: 'long', timeZone: 'UTC' });
+    const bridged = account.streakWeek.filter((d) => d.kind === 'bridged').map((d) => weekday.format(new Date(`${d.date}T00:00:00Z`)));
+    const used = bridged.length ? t('streak.bridged', { n: bridged.length, days: new Intl.ListFormat(i18n.lang).format(bridged) }) : '';
+    const next = account.nextShieldIn === null ? t('streak.shieldsFull') : t('streak.nextShield', { n: account.nextShieldIn });
+    return `${used} ${next}`.trim();
   });
 
   const share = (n: number) => (stats && stats.played ? pct(n / stats.played) : pct(null));
@@ -49,10 +63,37 @@
     <h1>{t('ps.title')}</h1>
   </div>
   {#if error}<p class="error">{error}</p>{/if}
+  {#if session.account}
+    <section class="card stack">
+      <div class="row between">
+        <h2>{t('home.level', { n: session.account.level.level })} · {t(`role.${session.role}` as const)}</h2>
+        <span class="muted small">{session.account.level.into}/{session.account.level.span} XP</span>
+      </div>
+      <div class="meter" role="progressbar" aria-label={t('home.levelProgress')} aria-valuemin="0" aria-valuemax="100" aria-valuenow={Math.round(session.account.level.fraction * 100)}>
+        <span style:width="{session.account.level.fraction * 100}%"></span>
+      </div>
+      {#if unlock}
+        <div class="row between">
+          <span class="muted small">{t('unlock.next', { level: unlock.level, name: unlockName(unlock) })}</span>
+          <span class="next"><Avatar spec={withUnlock(avatarOf(session.account.id, session.account.avatar), unlock)} size={40} /></span>
+        </div>
+      {/if}
+    </section>
+  {/if}
   {#if session.account && session.account.longestStreak > 0}
-    <section class="card streaks">
-      <div><span class="muted small">{t('streak.current')}</span><strong>{t('streak.days', { n: session.account.streakDays })}</strong></div>
-      <div><span class="muted small">{t('streak.longest')}</span><strong>{t('streak.days', { n: session.account.longestStreak })}</strong></div>
+    <section class="card stack">
+      <div class="streaks">
+        <div><span class="muted small">{t('streak.current')}</span><strong>{t('streak.days', { n: session.account.streakDays })}</strong></div>
+        <div><span class="muted small">{t('streak.longest')}</span><strong>{t('streak.days', { n: session.account.longestStreak })}</strong></div>
+      </div>
+      <div class="row">
+        <span class="shields" role="img" aria-label={t('streak.shields', { n: session.account.streakShields, max: STREAK.maxShields })}>
+          {#each { length: STREAK.maxShields }, i}
+            <Shield full={i < session.account.streakShields} />
+          {/each}
+        </span>
+        <span class="muted small">{shieldText}</span>
+      </div>
     </section>
   {/if}
   {#if loading}
@@ -178,6 +219,9 @@
   .streaks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
   .streaks div { display: grid; }
   .streaks strong { font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+  .shields { display: flex; flex: none; gap: 2px; line-height: 0; }
+  .next { padding: 0.25rem 0.4rem; line-height: 0; }
+  h2 { margin: 0; }
   .head { display: flex; align-items: center; gap: 0.75rem; }
   .head h1 { margin: 0; }
   .played { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; }

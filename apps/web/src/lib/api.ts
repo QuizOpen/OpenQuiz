@@ -26,6 +26,11 @@ export function inviteUrl(code: string): string {
   return `${serverUrl() || location.origin}/join/${code}`;
 }
 
+/** Clublink. Liegt nicht unter `/join/`: Ältere Fassungen der App fangen den Pfad ab und könnten ihn nicht öffnen. */
+export function clubInviteUrl(code: string): string {
+  return `${serverUrl() || location.origin}/club/join/${code}`;
+}
+
 export function setServerUrl(url: string): void {
   storage()?.setItem(SERVER_KEY, url.trim().replace(/\/$/, ''));
   storage()?.removeItem(TOKEN_KEY);

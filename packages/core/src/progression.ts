@@ -66,6 +66,12 @@ export const MASTERY_TIERS = [25, 100, 300] as const;
 /** 0 ohne Meisterschaft, sonst 1 (Bronze) bis 3 (Gold). */
 export const masteryTier = (correct: number): number => MASTERY_TIERS.filter((from) => correct >= from).length;
 
+/** So viel XP bringt das Erreichen von Bronze, Silber und Gold, je Kategorie einmal. */
+export const MASTERY_XP = [50, 100, 200] as const;
+
+/** XP für das Erreichen der Stufe `tier` (1 bis 3). */
+export const masteryXp = (tier: number): number => MASTERY_XP[tier - 1] ?? 0;
+
 /** So viele richtige Antworten braucht die nächste Stufe; `null` mit Gold. */
 export const nextMasteryAt = (correct: number): number | null => MASTERY_TIERS.find((from) => correct < from) ?? null;
 

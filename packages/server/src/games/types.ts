@@ -1,4 +1,6 @@
 import { GAME_CONFIG, type PlayerView } from '@openquiz/core';
+import type { ClubResult } from '../clubs/types';
+import type { MasteryAward } from '../progression/mastery';
 import type { Db } from '../db/types';
 import { DomainError } from '../errors';
 import type { Message, MessageParams } from '../messages';
@@ -81,9 +83,15 @@ export interface GameDetail {
   inviteCode: string | null;
   /** Die Partie ist eine Revanche. */
   rematch: boolean;
-  /** Abgebrochen durch Verfall vor der ersten gemeinsamen Runde (sonst bei `cancelled`: Revanche abgelehnt). */
+  /** Herausforderung aus einem Club; `clubName` ist `null`, wenn der Club aufgelöst wurde. */
+  challenge: { clubName: string | null } | null;
+  /** Was die beendete Partie in den Clubs des Spielers gebracht hat; sonst leer. */
+  clubResults: ClubResult[];
+  /** Meisterschafts-Stufen, die der Spieler mit dieser Partie erreicht hat; sonst leer. */
+  mastery: MasteryAward[];
+  /** Abgebrochen durch Verfall vor der ersten gemeinsamen Runde (sonst bei `cancelled`: abgelehnt). */
   lapsed: boolean;
-  /** Der Spieler ist zur Revanche eingeladen, hat noch nicht gespielt und kann sie ablehnen. */
+  /** Der Spieler ist zur Revanche oder aus einem Club herausgefordert, hat noch nicht gespielt und kann ablehnen. */
   canDeclineRematch: boolean;
   /** `null`, wenn der Gegner (noch) fehlt oder sein Konto gelöscht wurde. */
   opponent: OpponentInfo | null;
@@ -103,6 +111,8 @@ export interface GameSummary {
   status: GameDetail['status'];
   mode: GameDetail['mode'];
   lapsed: GameDetail['lapsed'];
+  /** Aus einem Club gestartet. */
+  clubChallenge: boolean;
   /** Aus dieser Partie ist eine Revanche entstanden, die läuft oder zu Ende gespielt wurde (nicht abgebrochen). */
   rematched: boolean;
   inviteCode: string | null;

@@ -8,7 +8,7 @@ Stand 13.12.2026. **Alle vier Etappen sind umgesetzt.** Begriffe wie Serie, Schu
 - Höchstens eine Motivations-Benachrichtigung pro Tag, abschaltbar.
 - Während eines Zugs wird nie etwas eingeblendet.
 - Für andere sichtbar ist höchstens ein automatisches Zeichen am Avatar (die Flamme).
-- Freischaltungen sind rein kosmetisch und betreffen nur neue Teile. Was heute frei wählbar ist, bleibt frei.
+- Freischaltungen sind rein kosmetisch. Gesperrt sind die neu gezeichneten Teile sowie Partyhut und Krone, die vorher frei waren (entschieden vor der Veröffentlichung, als es nur Testkonten gab; Migration 0031 hat sie dort abgelegt).
 
 ## Serie
 
@@ -33,11 +33,11 @@ Stand 13.12.2026. **Alle vier Etappen sind umgesetzt.** Begriffe wie Serie, Schu
 
 **Medaille.** Bei jedem Levelaufstieg erscheint bildschirmfüllend eine Medaille mit dem Level, auf dem Ergebnis- oder Startbildschirm. Ein Tipp schließt sie. Bei mehreren Stufen auf einmal erscheint nur die höchste; bei „Bewegung reduzieren“ ohne Animation.
 
-**Freischaltungen.** Bei Level 3, 5, 8, 10, 15 und 20 je ein neues Teil: erst Zubehör (3, 5, 8), dann Rahmen (10, 15, 20). Zur Größenordnung: Level 3 kommt nach rund 10 Partien, Level 10 nach rund 200.
+**Freischaltungen.** Bei Level 2, 3, 5, 8, 10, 12, 15 und 20 je ein Teil: Zubehör (2, 3, 5, 8, 12) und Rahmen (10, 15, 20). Zur Größenordnung: Level 2 kommt nach rund 3 Partien, Level 3 nach rund 10, Level 10 nach rund 200.
 
 ## Kategorie-Meisterschaft
 
-Bronze, Silber und Gold bei 25, 100 und 300 richtigen Antworten je Kategorie. Sichtbar nur in der eigenen Statistik. Gezählt wird die Anzahl, nicht die Trefferquote, also geht nichts verloren. Antworten aus abgebrochenen Partien zählen wie bei der Trefferquote nicht.
+Bronze, Silber und Gold bei 25, 100 und 300 richtigen Antworten je Kategorie. Jede Stufe bringt einmal XP (50, 100, 200) und steht im Ergebnis der Partie, die sie erreicht hat; die XP zählen wie alle anderen für Level und Wochenrangliste. Sichtbar nur in der eigenen Statistik und im eigenen Ergebnis. Gezählt wird die Anzahl, nicht die Trefferquote, also geht nichts verloren. Antworten aus abgebrochenen Partien zählen wie bei der Trefferquote nicht.
 
 ## Bilanz gegen Gegner
 
@@ -48,13 +48,13 @@ Bronze, Silber und Gold bei 25, 100 und 300 richtigen Antworten je Kategorie. Si
 Aus den abgestimmten Mockups:
 
 - **Flamme** unten links am Avatar (unten rechts steht der Siegerpokal), Farben je Stufe Orange, Rot, Violett, Nachtblau. Große Avatare zeigen die Tageszahl dazu, kleine nur die Flamme.
-- **Zubehör:** Sonnenbrille (Level 3), Schal (5), Kopfhörer (8). **Rahmen:** Punkte (10), Lorbeer (15), Strahlen (20). Gesperrte Teile sind sichtbar, mit Schloss und Level.
+- **Zubehör:** Partyhut (Level 2), Sonnenbrille (3), Schal (5), Kopfhörer (8), Krone (12). **Rahmen:** Punkte (10), Lorbeer (15), Strahlen (20). Gesperrte Teile sind sichtbar, mit Schloss und Level.
 - Hat der Sieger einen Rahmen, ersetzt dieser im Ergebnis den gelben Siegerring.
 - **Startseite:** Serienkarte mit Wochenleiste (gespielt, per Schutztag überbrückt, heute noch offen) und Vorrat an Schutztagen; Levelkarte mit der nächsten Freischaltung.
 
 ## Umstellung für bestehende Spieler
 
-Laufende Serien behalten ihren Stand. Freischaltungen, Meisterschaften und Bilanzen gelten sofort rückwirkend, ohne nachgeholte Medaillen.
+Laufende Serien behalten ihren Stand. Freischaltungen, Meisterschaften und Bilanzen gelten sofort rückwirkend, ohne nachgeholte Medaillen und ohne nachträgliche XP für schon erreichte Stufen.
 
 ## Ergänzende Festlegungen
 
@@ -71,7 +71,7 @@ Nicht einzeln abgefragt, vor der Umsetzung änderbar:
 - Die Wochenleiste zeigt die laufende Woche von Montag bis Sonntag und darin nur die laufende Serie.
 - Auf dem Ergebnisbildschirm erscheint die Medaille kurz nach dem Ergebnis, damit man Sieg oder Niederlage zuerst sieht.
 - Bei mehreren Stufen auf einmal nennt die Medaille alle dabei freigeschalteten Teile.
-- Wird eine laufende Partie abgebrochen, fallen ihre Antworten auch aus der Meisterschaft wieder heraus.
+- Wird eine laufende Partie abgebrochen, fallen ihre Antworten auch aus der Meisterschaft wieder heraus. Schon vergebene XP bleiben, und dieselbe Stufe bringt sie kein zweites Mal (`mastery_awards`).
 - Die Meisterschaft listet nur Kategorien, in denen der Spieler schon geantwortet hat.
 - Die Bilanz beim Ergebnis zählt die beendete Partie schon mit, über Freundes- und Zufallspartien zusammen.
 
