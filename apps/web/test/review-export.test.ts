@@ -1,0 +1,45 @@
+import { describe, expect, it } from 'vitest';
+import { claudePrompt } from '../src/lib/review-export';
+
+type Question = Parameters<typeof claudePrompt>[1][number];
+
+const question: Question = {
+  questionId: 'q1',
+  categoryId: 'musik',
+  language: 'de',
+  content: { text: 'Wer sang „Purple Rain“?', answers: ['Kravitz', 'Bowie', 'Michael', 'Prince'], correctIndex: 3, source: 'Eigene' },
+  locked: false,
+  reports: [{ reason: 'outdated', count: 1 }],
+  reportCount: 1,
+  reporters: [{ nickname: 'Anna', isGuest: true, gamesPlayed: 1, reason: 'outdated', weight: 0, reportedAt: '2026-12-13T10:00:00Z' }],
+  weight: 0,
+  pendingCorrections: 0,
+  ownCorrectionPending: false,
+  stats: null,
+};
+
+const data = (text: string) => JSON.parse(text.split('```json\n')[1]!.split('\n```')[0]!);
+
+describe('claudePrompt', () => {
+  it('setzt den Auftrag vor die Fragen mit markierter Antwort und Meldegründen', () => {
+    const text = claudePrompt('Prüfe das.', [question]);
+    expect(text.startsWith('Prüfe das.\n\n```json\n')).toBe(true);
+    expect(data(text)).toEqual([
+      {
+        questionId: 'q1',
+        category: 'musik',
+        language: 'de',
+        question: 'Wer sang „Purple Rain“?',
+        answers: { A: 'Kravitz', B: 'Bowie', C: 'Michael', D: 'Prince' },
+        markedCorrect: 'D',
+        source: 'Eigene',
+        locked: false,
+        reports: { outdated: 1 },
+      },
+    ]);
+  });
+
+  it('gibt nichts über die Melder weiter', () => {
+    expect(claudePrompt('x', [question])).not.toContain('Anna');
+  });
+});
