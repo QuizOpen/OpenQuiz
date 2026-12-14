@@ -213,7 +213,7 @@ players' contributions, and they keep growing. Everyone can help to keep them go
    so that questions that are too easy or too hard stand out.
 
 A correction does not change a running game at once: a **round in progress stays as it is**; the new version applies to
-rounds whose category is chosen afterwards.
+rounds whose category is chosen afterwards. Approving it also resolves the open reports on the question.
 
 <table>
   <tr>
