@@ -347,6 +347,29 @@ describe('Meldungen und Sperre', () => {
     expect(await statusOf(qid)).toBe('approved');
   });
 
+  it('nennt nur Admins, wer gemeldet hat', async () => {
+    const qid = await oneApprovedQuestion();
+    const [a] = await reporters(1, 'registered', qid);
+    const [guest] = await reporters(1, 'guest', qid);
+    await deps.db.query("UPDATE accounts SET nickname = 'Anna' WHERE id = $1", [a]);
+    await deps.db.query("UPDATE accounts SET nickname = 'Gast7', games_played = 1 WHERE id = $1", [guest]);
+    await reportQuestion(deps, a!, qid, 'outdated');
+    env.clock.advance(1000);
+    await reportQuestion(deps, guest!, qid, 'wrong_answer');
+
+    const admin = await makeUser(deps.db, 'admin');
+    const [forAdmin] = (await getReviewQueue(deps, admin)).reportedQuestions;
+    expect(forAdmin!.reporters).toEqual([
+      expect.objectContaining({ nickname: 'Anna', isGuest: false, reason: 'outdated', weight: 2 }),
+      expect.objectContaining({ nickname: 'Gast7', isGuest: true, gamesPlayed: 1, reason: 'wrong_answer', weight: 0 }),
+    ]);
+
+    const reviewer = await makeUser(deps.db, 'reviewer');
+    const [forReviewer] = (await getReviewQueue(deps, reviewer)).reportedQuestions;
+    expect(forReviewer!.reporters).toBeNull();
+    expect(JSON.stringify(forReviewer)).not.toContain('Anna');
+  });
+
   it('zeigt bei gemeldeten Fragen offene Korrekturen: andere zur Freigabe, eigene als Hinweis', async () => {
     const qid = await oneApprovedQuestion();
     const [a, b] = await reporters(2, 'registered', qid);

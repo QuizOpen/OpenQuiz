@@ -59,6 +59,16 @@ export interface ContributionItem {
   stats: QuestionStats | null;
 }
 
+export interface QuestionReporter {
+  nickname: string;
+  isGuest: boolean;
+  gamesPlayed: number;
+  reason: ReportReason;
+  /** Gewicht dieser Meldung, siehe `reportWeight` in core. */
+  weight: number;
+  reportedAt: Date;
+}
+
 /** Frage mit offenen Meldungen (seit der letzten Prüfung), gesperrt oder noch im Spiel. */
 export interface ReportedQuestionItem {
   questionId: string;
@@ -69,6 +79,8 @@ export interface ReportedQuestionItem {
   locked: boolean;
   reports: { reason: ReportReason; count: number }[];
   reportCount: number;
+  /** Wer gemeldet hat, älteste Meldung zuerst; nur für Admins, sonst `null`. */
+  reporters: QuestionReporter[] | null;
   /** Summe der Meldegewichte; Gäste mit wenigen Partien zählen 0. */
   weight: number;
   /** Offene Korrekturen anderer Autoren; sie stehen oben bei den Beiträgen zur Freigabe. */

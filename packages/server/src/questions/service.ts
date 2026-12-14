@@ -5,6 +5,7 @@ import {
   canReviewSubmission,
   decideContribution as decisionEffects,
   releaseLock,
+  reportWeight,
   shouldLockQuestion,
   totalReportWeight,
   type ContributionKind,
@@ -127,11 +128,17 @@ async function lockIfCategoryStaysPlayable(
   return true;
 }
 
-async function loadReports(tx: Queryable, questionId: string, since: Date | null): Promise<Report[]> {
+/** Offene Meldungen einer Frage, älteste zuerst, mit dem, was Admins über den Melder sehen. */
+async function loadReports(
+  tx: Queryable,
+  questionId: string,
+  since: Date | null,
+): Promise<(Report & { nickname: string; createdAt: Date })[]> {
   const { rows } = await tx.query<Record<string, any>>(
-    `SELECT r.reporter_id, r.reason, a.is_guest, a.games_played
+    `SELECT r.reporter_id, r.reason, r.created_at, a.nickname, a.is_guest, a.games_played
        FROM question_reports r JOIN accounts a ON a.id = r.reporter_id
-      WHERE r.question_id = $1 AND ($2::timestamptz IS NULL OR r.created_at > $2)`,
+      WHERE r.question_id = $1 AND ($2::timestamptz IS NULL OR r.created_at > $2)
+      ORDER BY r.created_at, r.reporter_id`,
     [questionId, since],
   );
   return rows.map((r) => ({
@@ -139,6 +146,8 @@ async function loadReports(tx: Queryable, questionId: string, since: Date | null
     reporterIsGuest: r.is_guest,
     reporterGamesPlayed: r.games_played,
     reason: r.reason,
+    nickname: r.nickname,
+    createdAt: new Date(r.created_at),
   }));
 }
 
@@ -257,7 +266,7 @@ export async function listMyContributions(deps: QuestionDeps, accountId: string)
 // ---------------------------------------------------------------------------
 
 export async function getReviewQueue(deps: QuestionDeps, reviewerId: string): Promise<ReviewQueue> {
-  await requirePermission(deps, reviewerId, 'review_submission');
+  const role = await requirePermission(deps, reviewerId, 'review_submission');
   const { rows } = await deps.db.query<Record<string, any>>(
     `SELECT c.id, c.kind, c.question_id, c.version, c.created_at, q.category_id, q.language, q.current_version,
             a.id AS author_id, a.nickname
@@ -315,6 +324,18 @@ export async function getReviewQueue(deps: QuestionDeps, reviewerId: string): Pr
       locked: q.status === 'locked',
       reports: [...counts.entries()].map(([reason, count]) => ({ reason, count })),
       reportCount: reports.length,
+      // Nur Admins: Die Rolle Reviewer vergibt sich von selbst, wer gemeldet hat, geht sie nichts an.
+      reporters:
+        role === 'admin'
+          ? reports.map((r) => ({
+              nickname: r.nickname,
+              isGuest: r.reporterIsGuest,
+              gamesPlayed: r.reporterGamesPlayed,
+              reason: r.reason,
+              weight: reportWeight(r),
+              reportedAt: r.createdAt,
+            }))
+          : null,
       weight: totalReportWeight(reports),
       pendingCorrections: pendingByQuestion.get(q.id)?.others ?? 0,
       ownCorrectionPending: pendingByQuestion.get(q.id)?.mine ?? false,
