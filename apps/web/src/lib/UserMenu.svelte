@@ -6,6 +6,8 @@
   import { getLive, setLive, type LiveState } from '#lib/native.ts';
   import Avatar from '#lib/Avatar.svelte';
   import { flameDays } from '@openquiz/core';
+  import { afterNavigate } from '$app/navigation';
+  import { reviewTasks } from '#lib/review-tasks.svelte.ts';
 
   let open = $state(false);
   let editing = $state(false);
@@ -21,9 +23,16 @@
   /** Bestätigungsdialog zum Einschalten der Sofort-Benachrichtigung. */
   let confirmingLive = $state(false);
 
+  // Beim Laden des Kontos, nach jedem Seitenwechsel und beim Öffnen des Menüs nachsehen.
+  $effect(() => {
+    void reviewTasks.refresh();
+  });
+  afterNavigate(() => void reviewTasks.refresh());
+
   function toggle() {
     open = !open;
     if (open) {
+      void reviewTasks.refresh();
       void notifications.init(); // Erst hier: dann steht das Konto fest.
       void getLive().then((state) => (live = state));
     }
@@ -131,6 +140,7 @@
       <Avatar id={session.account.id} avatar={session.account.avatar} flame={flameDays(session.account.streakDays)} size={28} />
       {session.account.nickname}
       {#if session.account.isGuest}<span class="badge">{t('common.guest')}</span>{/if}
+      {#if reviewTasks.count && session.can('review_submission')}<span class="dot" title={t('menu.reviewTasks', { n: reviewTasks.count })}></span>{/if}
       <span class="caret" aria-hidden="true">▾</span>
     </button>
     {#if open}
@@ -156,7 +166,9 @@
           </form>
         {:else}
           {#if session.can('review_submission')}
-            <a role="menuitem" class="item" href="/review" onclick={close}>Review</a>
+            <a role="menuitem" class="item" href="/review" onclick={close}>
+              Review{#if reviewTasks.count}<span class="count" aria-label={t('menu.reviewTasks', { n: reviewTasks.count })}>{reviewTasks.count}</span>{/if}
+            </a>
           {/if}
           {#if session.can('manage_questions')}
             <a role="menuitem" class="item" href="/admin" onclick={close}>{t('menu.admin')}</a>
@@ -218,6 +230,8 @@
   /* In der Kopfzeile ist kein Platz für den Abstand um den Rahmen; er ragt in die Lücke zum Namen. */
   .who :global(.avatar.framed) { margin: 0; }
   .caret { font-size: 0.75rem; color: var(--muted); }
+  .dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--accent); }
+  .count { display: inline-block; margin-left: 0.4rem; min-width: 1.4em; padding: 0 0.4rem; border-radius: 999px; background: var(--accent); color: #3b2a00; font-size: 0.8rem; font-weight: 700; text-align: center; }
   .panel { position: absolute; right: 0; top: calc(100% + 0.35rem); z-index: 20; min-width: 14rem; display: grid; padding: 0.35rem; background: var(--card); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.12); }
   .item { display: block; text-align: left; background: transparent; color: var(--text); border: 0; border-radius: 8px; padding: 0.6rem 0.75rem; font-weight: 500; text-decoration: none; }
   button.item:hover, a.item:hover { background: var(--bg); }

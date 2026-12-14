@@ -57,6 +57,7 @@ describe('Statistik eines Spielers', () => {
     expect(await getPlayerStats(deps.db, b, '2026-01-01')).toMatchObject({ played: 1, won: 0, lost: 1, mostWonAgainst: [] });
   });
 
+  // Sieben ganze Partien: gegen echtes PostgreSQL dauert das um die 6 s.
   it('ordnet die Gegner nach Siegen bzw. Niederlagen', async () => {
     const me = await makeAccount(deps.db);
     const often = await makeAccount(deps.db);
@@ -74,7 +75,7 @@ describe('Statistik eines Spielers', () => {
     expect(s).toMatchObject({ played: 7, won: 3, lost: 4, drawn: 0 });
     expect(s.mostWonAgainst.map((o) => [o.accountId, o.won])).toEqual([[often, 2], [once, 1]]);
     expect(s.mostLostAgainst.map((o) => [o.accountId, o.lost])).toEqual([[strong, 3], [once, 1]]);
-  });
+  }, 20_000);
 
   it('zählt Partien gegen gelöschte Gegner mit, nennt diese aber nicht', async () => {
     const a = await makeAccount(deps.db);

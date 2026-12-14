@@ -386,7 +386,7 @@ describe('Gast sichern', () => {
     );
     const qid = q.rows[0]!.id;
     await db.query('INSERT INTO seen_questions (account_id, question_id) VALUES ($1, $2)', [guest.id, qid]);
-    await db.query("INSERT INTO question_reports (question_id, reporter_id, reason) VALUES ($1, $2, 'unclear')", [qid, guest.id]);
+    await db.query("INSERT INTO question_reports (question_id, reporter_id, reason, comment) VALUES ($1, $2, 'unclear', 'Was ist gemeint?')", [qid, guest.id]);
     await db.query('INSERT INTO blocks (blocker_id, blocked_id) VALUES ($1, $2)', [guest.id, opponent.id]);
     const { account: buddy } = await createGuest(env.deps, { ip: '6.0.0.4' });
     await db.query('INSERT INTO friends (account_id, friend_id, created_at) VALUES ($1, $2, $3), ($2, $1, $3), ($1, $4, $3)', [
@@ -418,8 +418,8 @@ describe('Gast sichern', () => {
 
     const seen = await db.query('SELECT 1 FROM seen_questions WHERE account_id = $1', [existing.id]);
     expect(seen.rowCount).toBe(1);
-    const reports = await db.query('SELECT 1 FROM question_reports WHERE reporter_id = $1', [existing.id]);
-    expect(reports.rowCount).toBe(1);
+    const reports = await db.query('SELECT comment FROM question_reports WHERE reporter_id = $1', [existing.id]);
+    expect(reports.rows).toEqual([{ comment: 'Was ist gemeint?' }]);
     const blocks = await db.query('SELECT 1 FROM blocks WHERE blocker_id = $1 AND blocked_id = $2', [existing.id, opponent.id]);
     expect(blocks.rowCount).toBe(1);
     // Freunde in beide Richtungen; das Konto wird nicht sein eigener Freund.

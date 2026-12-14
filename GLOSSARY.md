@@ -150,7 +150,7 @@ Niemand entscheidet als Reviewer über den eigenen **Beitrag**.
 _Avoid_: Selbstfreigabe (als erlaubter Fall)
 
 **Meldung**:
-Der Hinweis eines **Spielers**, dass eine Frage falsch, veraltet, unklar oder anstößig ist; pro **Spieler** und Frage zählt eine. Ein **Spieler** kann höchstens 10 Fragen in 24 Stunden melden.
+Der Hinweis eines **Spielers**, dass eine Frage falsch, veraltet, unklar oder anstößig ist, auf Wunsch mit einem Kommentar; pro **Spieler** und Frage zählt eine. Ein **Spieler** kann höchstens 10 Fragen in 24 Stunden melden.
 _Avoid_: Report, Beschwerde, Flag
 
 **Gewicht**:

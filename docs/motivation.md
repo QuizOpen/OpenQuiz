@@ -8,7 +8,7 @@ Stand 13.12.2026. **Alle vier Etappen sind umgesetzt.** Begriffe wie Serie, Schu
 - Höchstens eine Motivations-Benachrichtigung pro Tag, abschaltbar.
 - Während eines Zugs wird nie etwas eingeblendet.
 - Für andere sichtbar ist höchstens ein automatisches Zeichen am Avatar (die Flamme).
-- Freischaltungen sind rein kosmetisch. Gesperrt sind die neu gezeichneten Teile sowie Partyhut und Krone, die vorher frei waren (entschieden vor der Veröffentlichung, als es nur Testkonten gab; Migration 0031 hat sie dort abgelegt).
+- Freischaltungen sind rein kosmetisch. Gesperrt sind die neu gezeichneten Teile sowie Partyhut und Krone, die vorher frei waren (entschieden vor der Veröffentlichung, als es nur Testkonten gab; Migration 0032 hat sie dort abgelegt).
 
 ## Serie
 

@@ -88,7 +88,7 @@ Im Browser (oder in Playwright) ist dasselbe Token das Cookie `oq_session` für 
 
 | Befehl | Was | Wann |
 | --- | --- | --- |
-| `npm run check` | Typprüfung, `svelte-check`, Tests (PGlite) | Pre-Commit-Hook und CI |
+| `npm run check` | Typprüfung, `svelte-check`, Tests (PGlite, höchstens 8 Testprozesse mit je rund 1 GB; anders über `VITEST_MAX_WORKERS`) | Pre-Commit-Hook und CI |
 | `npm run test:pg` | Server-Tests gegen echtes Postgres in einer Wegwerf-Datenbank | CI, bei SQL-Änderungen |
 | `npm run lint:sh` | Shellcheck über alle Shell-Scripte, feste Version per Docker | CI; nach Änderungen an Scripten |
 | `npm run e2e` | Jede Seite als Gast und Admin im Browser, ohne JS-Fehler und 5xx | CI (Job `e2e`, startet die Umgebung mit `scripts/dev.sh`); lokal nach Änderungen an der Oberfläche, braucht die laufende Umgebung und Docker |

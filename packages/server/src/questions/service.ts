@@ -1,10 +1,12 @@
 import {
   DEFAULT_REPORT_CONFIG,
+  MAX_REPORT_COMMENT,
   REPORT_REASONS,
   adminStatusChange,
   canReviewSubmission,
   decideContribution as decisionEffects,
   releaseLock,
+  reportWeight,
   shouldLockQuestion,
   totalReportWeight,
   type ContributionKind,
@@ -21,8 +23,10 @@ import { getRoleInfo, loadThresholds, nowOf, requirePermission, roleSql } from '
 import {
   QuestionError,
   type AdminQuestion,
+  type AdminQuestionOnly,
   type AdminQuestionSort,
   type ContributionItem,
+  type OwnContributionItem,
   type ReportedQuestionItem,
   type MyContribution,
   type QuestionDeps,
@@ -52,6 +56,7 @@ export async function reportQuestion(
   accountId: string,
   questionId: string,
   reason: ReportReason,
+  comment?: string,
 ): Promise<{ locked: boolean }> {
   if (!(REPORT_REASONS as readonly string[]).includes(reason)) throw new QuestionError('invalid_input', 'Ungültiger Meldegrund');
   const now = nowOf(deps);
@@ -76,10 +81,12 @@ export async function reportQuestion(
     if (!seen.rowCount) throw new QuestionError('not_seen', 'Du kannst nur Fragen melden, die du im Spiel gesehen hast');
 
     await assertReportLimit(tx, accountId, questionId, now);
+    // Wer dieselbe Frage nochmal meldet, zählt nicht neu; ein neuer Kommentar ersetzt aber den alten.
     await tx.query(
-      `INSERT INTO question_reports (question_id, reporter_id, reason, created_at)
-       VALUES ($1, $2, $3, $4) ON CONFLICT (question_id, reporter_id) DO NOTHING`,
-      [questionId, accountId, reason, now],
+      `INSERT INTO question_reports (question_id, reporter_id, reason, created_at, comment)
+       VALUES ($1, $2, $3, $4, $5)
+       ON CONFLICT (question_id, reporter_id) DO UPDATE SET comment = coalesce(EXCLUDED.comment, question_reports.comment)`,
+      [questionId, accountId, reason, now, comment?.trim().slice(0, MAX_REPORT_COMMENT) || null],
     );
 
     const reports = await loadReports(tx, questionId, question.reports_reset_at);
@@ -127,11 +134,17 @@ async function lockIfCategoryStaysPlayable(
   return true;
 }
 
-async function loadReports(tx: Queryable, questionId: string, since: Date | null): Promise<Report[]> {
+/** Offene Meldungen einer Frage, älteste zuerst, mit dem, was Admins über den Melder sehen. */
+async function loadReports(
+  tx: Queryable,
+  questionId: string,
+  since: Date | null,
+): Promise<(Report & { nickname: string; createdAt: Date; comment: string | null })[]> {
   const { rows } = await tx.query<Record<string, any>>(
-    `SELECT r.reporter_id, r.reason, a.is_guest, a.games_played
+    `SELECT r.reporter_id, r.reason, r.created_at, r.comment, a.nickname, a.is_guest, a.games_played
        FROM question_reports r JOIN accounts a ON a.id = r.reporter_id
-      WHERE r.question_id = $1 AND ($2::timestamptz IS NULL OR r.created_at > $2)`,
+      WHERE r.question_id = $1 AND ($2::timestamptz IS NULL OR r.created_at > $2)
+      ORDER BY r.created_at, r.reporter_id`,
     [questionId, since],
   );
   return rows.map((r) => ({
@@ -139,6 +152,9 @@ async function loadReports(tx: Queryable, questionId: string, since: Date | null
     reporterIsGuest: r.is_guest,
     reporterGamesPlayed: r.games_played,
     reason: r.reason,
+    nickname: r.nickname,
+    createdAt: new Date(r.created_at),
+    comment: r.comment,
   }));
 }
 
@@ -256,8 +272,25 @@ export async function listMyContributions(deps: QuestionDeps, accountId: string)
 // Review (Reviewer und Admins)
 // ---------------------------------------------------------------------------
 
-export async function getReviewQueue(deps: QuestionDeps, reviewerId: string): Promise<ReviewQueue> {
+/** Gemeldet (Tabelle `q`): gesperrt, oder im Spiel mit Meldungen seit der letzten Prüfung. */
+const REPORTED_QUESTION = `(q.status = 'locked'
+  OR (q.status = 'approved' AND EXISTS (
+       SELECT 1 FROM question_reports r
+        WHERE r.question_id = q.id AND (q.reports_reset_at IS NULL OR r.created_at > q.reports_reset_at))))`;
+
+/** Wie viele Einträge die Review-Seite für diesen Prüfer hat: fremde Beiträge und gemeldete Fragen. */
+export async function countReviewTasks(deps: QuestionDeps, reviewerId: string): Promise<{ count: number }> {
   await requirePermission(deps, reviewerId, 'review_submission');
+  const { rows } = await deps.db.query<{ n: number }>(
+    `SELECT ((SELECT count(*) FROM contributions WHERE status = 'pending' AND author_id <> $1)
+           + (SELECT count(*) FROM questions q WHERE ${REPORTED_QUESTION}))::int AS n`,
+    [reviewerId],
+  );
+  return { count: rows[0]!.n };
+}
+
+export async function getReviewQueue(deps: QuestionDeps, reviewerId: string): Promise<ReviewQueue> {
+  const role = await requirePermission(deps, reviewerId, 'review_submission');
   const { rows } = await deps.db.query<Record<string, any>>(
     `SELECT c.id, c.kind, c.question_id, c.version, c.created_at, q.category_id, q.language, q.current_version,
             a.id AS author_id, a.nickname
@@ -288,10 +321,7 @@ export async function getReviewQueue(deps: QuestionDeps, reviewerId: string): Pr
   const reported = await deps.db.query<Record<string, any>>(
     `SELECT q.id, q.category_id, q.language, q.current_version, q.reports_reset_at, q.status
        FROM questions q
-      WHERE q.status = 'locked'
-         OR (q.status = 'approved' AND EXISTS (
-              SELECT 1 FROM question_reports r
-               WHERE r.question_id = q.id AND (q.reports_reset_at IS NULL OR r.created_at > q.reports_reset_at)))
+      WHERE ${REPORTED_QUESTION}
       LIMIT 200`,
   );
   const corrections = await deps.db.query<{ question_id: string; others: number; mine: boolean }>(
@@ -315,6 +345,20 @@ export async function getReviewQueue(deps: QuestionDeps, reviewerId: string): Pr
       locked: q.status === 'locked',
       reports: [...counts.entries()].map(([reason, count]) => ({ reason, count })),
       reportCount: reports.length,
+      comments: reports.flatMap((r) => (r.comment ? [{ reason: r.reason, text: r.comment }] : [])),
+      // Nur Admins: Die Rolle Reviewer vergibt sich von selbst, wer gemeldet hat, geht sie nichts an.
+      reporters:
+        role === 'admin'
+          ? reports.map((r) => ({
+              nickname: r.nickname,
+              isGuest: r.reporterIsGuest,
+              gamesPlayed: r.reporterGamesPlayed,
+              reason: r.reason,
+              weight: reportWeight(r),
+              reportedAt: r.createdAt,
+              comment: r.comment,
+            }))
+          : null,
       weight: totalReportWeight(reports),
       pendingCorrections: pendingByQuestion.get(q.id)?.others ?? 0,
       ownCorrectionPending: pendingByQuestion.get(q.id)?.mine ?? false,
@@ -333,7 +377,26 @@ export async function getReviewQueue(deps: QuestionDeps, reviewerId: string): Pr
   ]);
   for (const c of contributions) if (c.kind === 'correction') c.stats = stats.get(c.questionId) ?? null;
   for (const q of shown) q.stats = stats.get(q.questionId) ?? null;
-  return { contributions, reportedQuestions: shown };
+  const mine = await deps.db.query<Record<string, any>>(
+    `SELECT c.id, c.kind, c.question_id, c.version, c.created_at, q.category_id, q.language, q.current_version
+       FROM contributions c JOIN questions q ON q.id = c.question_id
+      WHERE c.status = 'pending' AND c.author_id = $1
+      ORDER BY c.created_at, c.id LIMIT 100`,
+    [reviewerId],
+  );
+  const own: OwnContributionItem[] = [];
+  for (const r of mine.rows) {
+    own.push({
+      id: r.id,
+      kind: r.kind,
+      categoryId: r.category_id,
+      language: r.language,
+      createdAt: new Date(r.created_at),
+      proposed: await loadVersion(deps.db, r.question_id, r.version),
+      current: r.kind === 'correction' ? await loadVersion(deps.db, r.question_id, r.current_version) : null,
+    });
+  }
+  return { contributions, own, reportedQuestions: shown };
 }
 
 /** Gibt einen Beitrag frei oder lehnt ihn ab. */
@@ -358,6 +421,32 @@ export async function decideContribution(
       throw new QuestionError('forbidden', 'Eigene Beiträge darfst du nicht selbst freigeben');
     }
     await applyDecision(tx, c, reviewerId, decision === 'accept', note, now);
+  });
+}
+
+/**
+ * Ein Admin übernimmt seine eigene Korrektur oder zieht sie zurück. Das ist eine Handlung des Autors,
+ * keine Prüfung: kein Prüfer, kein XP, keine Zählung (ADR 0001). Über fremde Beiträge entscheidet das Review.
+ */
+export async function adminResolveOwnCorrection(
+  deps: QuestionDeps,
+  adminId: string,
+  contributionId: string,
+  decision: 'apply' | 'withdraw',
+): Promise<void> {
+  await requirePermission(deps, adminId, 'manage_questions');
+  const now = nowOf(deps);
+  await deps.db.transaction(async (tx) => {
+    const res = await tx.query<ContributionRow>(
+      'SELECT id, kind, question_id, version, author_id, status FROM contributions WHERE id = $1 FOR UPDATE',
+      [contributionId],
+    );
+    const c = res.rows[0];
+    if (!c || c.kind !== 'correction') throw new QuestionError('not_found', 'Beitrag nicht gefunden');
+    if (c.status !== 'pending') throw new QuestionError('invalid_state', 'Dieser Beitrag wurde schon entschieden');
+    if (c.author_id !== adminId) throw new QuestionError('forbidden', 'Fremde Korrekturen entscheidest du im Review');
+    const apply = decision === 'apply';
+    await applyDecision(tx, c, adminId, apply, apply ? 'Vom Autor (Admin) direkt übernommen' : 'Vom Autor (Admin) zurückgezogen', now);
   });
 }
 
@@ -461,6 +550,7 @@ export interface AdminQuestionFilter {
   search?: string;
   language?: string;
   sort?: AdminQuestionSort;
+  only?: AdminQuestionOnly;
   limit?: number;
   offset?: number;
 }
@@ -489,6 +579,10 @@ export async function adminListQuestions(
   if (filter.categoryId) add('q.category_id = ?', filter.categoryId);
   if (filter.language) add('q.language = ?', filter.language);
   if (filter.search) add("v.text ILIKE ? ESCAPE '\\'", `%${filter.search.replace(/[\\%_]/g, (m) => `\\${m}`)}%`);
+  if (filter.only === 'reported') where.push(REPORTED_QUESTION);
+  if (filter.only === 'correction') {
+    where.push("EXISTS (SELECT 1 FROM contributions c WHERE c.question_id = q.id AND c.status = 'pending' AND c.kind = 'correction')");
+  }
   const clause = where.length ? `WHERE ${where.join(' AND ')}` : '';
   const from = `FROM questions q JOIN question_versions v ON v.question_id = q.id AND v.version = q.current_version ${clause}`;
 
@@ -508,6 +602,15 @@ export async function adminListQuestions(
     params,
   );
   const stats = await loadQuestionStats(deps.db, rows.map((r) => r.id));
+  const pending = await deps.db.query<Record<string, any>>(
+    `SELECT c.id, c.question_id, c.author_id, a.nickname, v.text, v.answers, v.correct_index, v.source
+       FROM contributions c
+       JOIN accounts a ON a.id = c.author_id
+       JOIN question_versions v ON v.question_id = c.question_id AND v.version = c.version
+      WHERE c.status = 'pending' AND c.kind = 'correction' AND c.question_id = ANY($1::uuid[])
+      ORDER BY c.created_at, c.id`,
+    [rows.map((r) => r.id)],
+  );
   return {
     total: total.rows[0]!.n,
     questions: rows.map((r) => ({
@@ -518,6 +621,9 @@ export async function adminListQuestions(
       origin: r.origin,
       content: mapContent(r),
       reportCount: r.report_count,
+      corrections: pending.rows
+        .filter((c) => c.question_id === r.id)
+        .map((c) => ({ id: c.id, own: c.author_id === adminId, author: c.nickname, proposed: mapContent(c) })),
       plays: r.plays,
       stats: stats.get(r.id) ?? null,
       createdAt: new Date(r.created_at),

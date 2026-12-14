@@ -197,7 +197,7 @@ progress disappear immediately. Finished games stay visible to your opponents, s
 The more than **18,000 questions** in English and German come from public collections (Open Trivia DB among others) and from
 players' contributions, and they keep growing. Everyone can help to keep them good:
 
-1. **Report questions.** If a question is wrong, outdated, unclear or offensive, report it after the round. Players who
+1. **Report questions.** If a question is wrong, outdated, unclear or offensive, report it after the round, with a comment if you like. Players who
    have seen the question in a game can report it; reports from registered players weigh more than those from guests.
    Enough reports **lock** a question until someone has checked it. So that nobody can bring the game to a halt, each
    account can report at most 10 questions in 24 hours, and the last playable questions of a category are never locked
@@ -205,7 +205,9 @@ players' contributions, and they keep growing. Everyone can help to keep them go
 2. **Submit questions and corrections.** With at least 15 games played, a secured account and 7 days of membership you
    become an **author** and may propose new questions or correct existing ones.
 3. **Review and approve.** Authors with at least 20 accepted contributions and an acceptance rate of 80 % become
-   **reviewers**. They approve contributions or reject them with a note, and decide on locked questions. Nobody reviews
+   **reviewers**. They approve contributions or reject them with a note, and decide on locked questions. Reported
+   questions can be copied together with a review request; only admins see who
+   reported them. Nobody reviews
    their own contribution (four-eyes principle).
 4. **Administration.** Admins manage questions, accounts and roles and see analytics: hit rate per question and category,
    so that questions that are too easy or too hard stand out.

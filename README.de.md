@@ -202,7 +202,7 @@ dein Fortschritt verschwinden sofort. Beendete Partien bleiben für deine Gegner
 Die über **18.000 Fragen** auf Deutsch und Englisch stammen aus öffentlichen Sammlungen (unter anderem Open Trivia DB) und
 aus Beiträgen der Spieler, und sie wachsen weiter. Damit sie gut bleiben, kann jeder mithelfen:
 
-1. **Fragen melden.** Ist eine Frage falsch, veraltet, unklar oder anstößig, meldest du sie nach der Runde. Melden
+1. **Fragen melden.** Ist eine Frage falsch, veraltet, unklar oder anstößig, meldest du sie nach der Runde, auf Wunsch mit einem Kommentar. Melden
    können Spieler, die die Frage in einer Partie gesehen haben; Meldungen registrierter Spieler zählen mehr als die von
    Gästen. Genügend Meldungen **sperren** eine Frage, bis jemand sie geprüft hat. Damit niemand das Spiel lahmlegen
    kann, sind höchstens 10 Meldungen pro Konto in 24 Stunden möglich, und die letzten spielbaren Fragen einer Kategorie
@@ -211,7 +211,8 @@ aus Beiträgen der Spieler, und sie wachsen weiter. Damit sie gut bleiben, kann 
    seit 7 Tagen dabei ist, wird **Autor** und darf neue Fragen vorschlagen oder bestehende korrigieren.
 3. **Prüfen und freigeben.** Autoren mit mindestens 20 angenommenen Beiträgen und einer Annahmequote von 80 % werden
    **Reviewer**. Sie geben Beiträge frei oder lehnen sie mit einer Notiz ab und entscheiden über gesperrte Fragen.
-   Niemand prüft den eigenen Beitrag (Vier-Augen-Prinzip).
+   Gemeldete Fragen lassen sich samt Prüfauftrag kopieren; wer gemeldet hat, sehen
+   nur Admins. Niemand prüft den eigenen Beitrag (Vier-Augen-Prinzip).
 4. **Administration.** Admins verwalten Fragen, Konten und Rollen und sehen Auswertungen: Trefferquote pro Frage und
    Kategorie, damit zu leichte oder zu schwere Fragen auffallen.
 
