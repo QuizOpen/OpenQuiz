@@ -21,6 +21,7 @@ export function claudePrompt(instruction: string, questions: readonly Reported[]
       source: q.content.source,
       locked: q.locked,
       reports: Object.fromEntries(q.reports.map((r) => [r.reason, r.count])),
+      ...(q.comments.length ? { comments: q.comments.map((c) => ({ reason: c.reason, text: c.text })) } : {}),
       // Ohne Antworten sagt die Statistik nichts.
       ...(stats?.answers
         ? {

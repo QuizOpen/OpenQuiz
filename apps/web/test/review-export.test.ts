@@ -11,7 +11,8 @@ const question: Question = {
   locked: false,
   reports: [{ reason: 'outdated', count: 1 }],
   reportCount: 1,
-  reporters: [{ nickname: 'Anna', isGuest: true, gamesPlayed: 1, reason: 'outdated', weight: 0, reportedAt: '2026-12-13T10:00:00Z' }],
+  comments: [],
+  reporters: [{ nickname: 'Anna', isGuest: true, gamesPlayed: 1, reason: 'outdated', weight: 0, reportedAt: '2026-12-13T10:00:00Z', comment: null }],
   weight: 0,
   pendingCorrections: 0,
   ownCorrectionPending: false,
@@ -37,6 +38,11 @@ describe('claudePrompt', () => {
         reports: { outdated: 1 },
       },
     ]);
+  });
+
+  it('nimmt die Kommentare der Meldungen mit', () => {
+    const commented = { ...question, comments: [{ reason: 'outdated' as const, text: 'Richtig ist B.' }] };
+    expect(data(claudePrompt('x', [commented]))[0].comments).toEqual([{ reason: 'outdated', text: 'Richtig ist B.' }]);
   });
 
   it('gibt nichts über die Melder weiter', () => {

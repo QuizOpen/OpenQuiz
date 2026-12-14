@@ -3,6 +3,9 @@ import { DEFAULT_REPORT_CONFIG, type ReportConfig } from './config';
 export const REPORT_REASONS = ['wrong_answer', 'outdated', 'unclear', 'offensive'] as const;
 export type ReportReason = (typeof REPORT_REASONS)[number];
 
+/** Längster Kommentar zu einer Meldung; die Datenbank prüft dieselbe Grenze. */
+export const MAX_REPORT_COMMENT = 500;
+
 export interface Report {
   reporterId: string;
   reporterIsGuest: boolean;

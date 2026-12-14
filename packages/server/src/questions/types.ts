@@ -67,6 +67,7 @@ export interface QuestionReporter {
   /** Gewicht dieser Meldung, siehe `reportWeight` in core. */
   weight: number;
   reportedAt: Date;
+  comment: string | null;
 }
 
 /** Frage mit offenen Meldungen (seit der letzten Prüfung), gesperrt oder noch im Spiel. */
@@ -79,6 +80,8 @@ export interface ReportedQuestionItem {
   locked: boolean;
   reports: { reason: ReportReason; count: number }[];
   reportCount: number;
+  /** Kommentare der Meldungen ohne Namen, älteste zuerst; für alle, die prüfen. */
+  comments: { reason: ReportReason; text: string }[];
   /** Wer gemeldet hat, älteste Meldung zuerst; nur für Admins, sonst `null`. */
   reporters: QuestionReporter[] | null;
   /** Summe der Meldegewichte; Gäste mit wenigen Partien zählen 0. */
@@ -90,8 +93,12 @@ export interface ReportedQuestionItem {
   stats: QuestionStats | null;
 }
 
+/** Eigener Beitrag, der auf Prüfung wartet; nur zum Ansehen. */
+export type OwnContributionItem = Pick<ContributionItem, 'id' | 'kind' | 'categoryId' | 'language' | 'createdAt' | 'proposed' | 'current'>;
+
 export interface ReviewQueue {
   contributions: ContributionItem[];
+  own: OwnContributionItem[];
   reportedQuestions: ReportedQuestionItem[];
 }
 
@@ -109,6 +116,10 @@ export interface MyContribution {
 export const ADMIN_QUESTION_SORTS = ['newest', 'oldest', 'plays_desc', 'plays_asc', 'reports'] as const;
 export type AdminQuestionSort = (typeof ADMIN_QUESTION_SORTS)[number];
 
+/** Nur gemeldete Fragen oder nur solche mit offener Korrektur. */
+export const ADMIN_QUESTION_ONLY = ['reported', 'correction'] as const;
+export type AdminQuestionOnly = (typeof ADMIN_QUESTION_ONLY)[number];
+
 export interface AdminQuestion {
   id: string;
   categoryId: string;
@@ -117,6 +128,8 @@ export interface AdminQuestion {
   origin: string;
   content: QuestionContent;
   reportCount: number;
+  /** Offene Korrekturen, älteste zuerst; `own`: vom Betrachter selbst. */
+  corrections: { id: string; own: boolean; author: string; proposed: QuestionContent }[];
   /** In wie vielen Runden die Frage (in irgendeiner Fassung) beantwortet wurde. */
   plays: number;
   stats: QuestionStats | null;

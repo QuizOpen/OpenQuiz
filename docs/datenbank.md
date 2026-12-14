@@ -166,6 +166,7 @@ erDiagram
         uuid question_id FK "UK zusammen mit reporter_id"
         uuid reporter_id FK
         report_reason reason
+        text comment "optional"
         timestamptz created_at
     }
     seen_questions {

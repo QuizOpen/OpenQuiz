@@ -111,6 +111,7 @@ const CATALOG = {
     'You already have {limit} contributions in review. Please wait until some have been processed.',
   'Dieser Beitrag wurde schon entschieden': 'This contribution has already been decided',
   'Eigene Beiträge darfst du nicht selbst freigeben': 'You cannot approve your own contributions',
+  'Fremde Korrekturen entscheidest du im Review': 'You decide other people’s corrections in the review',
   'Die Frage hat keine offenen Meldungen': 'The question has no open reports',
   '„In Prüfung“ ist nur für eingereichte Fragen mit offenem Beitrag möglich':
     '“In review” is only possible for submitted questions with an open contribution',
