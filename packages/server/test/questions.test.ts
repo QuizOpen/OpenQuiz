@@ -429,7 +429,8 @@ describe('Meldungen und Sperre', () => {
     expect(await listed()).toEqual([]);
     const row = await deps.db.query('SELECT status, reviewer_id FROM contributions WHERE id = $1', [contributionId]);
     expect(row.rows[0]).toEqual({ status: 'accepted', reviewer_id: null });
-    const [q] = (await adminListQuestions(deps, admin, { only: 'reported' })).questions;
+    expect((await adminListQuestions(deps, admin, { only: 'reported' })).total).toBe(0);
+    const q = (await adminListQuestions(deps, admin, { limit: 200 })).questions.find((x) => x.id === qid);
     expect(q!.content.correctIndex).toBe(1);
     await expectQErr(adminResolveOwnCorrection(deps, admin, contributionId, 'withdraw'), 'invalid_state');
   });
@@ -559,6 +560,31 @@ describe('Meldungen und Sperre', () => {
     expect(await statusOf(qid)).toBe('approved');
     const q = await deps.db.query('SELECT protected_until FROM questions WHERE id = $1', [qid]);
     expect(q.rows[0]!.protected_until).not.toBeNull();
+  });
+
+  it.each([
+    ['eine angenommene Korrektur', async (qid: string) => {
+      const author = await makeUser(deps.db, 'author');
+      const reviewer = await makeUser(deps.db, 'reviewer');
+      const { contributionId } = await proposeCorrection(deps, author, qid, good());
+      await decideContribution(deps, reviewer, contributionId, 'accept');
+    }],
+    ['eine direkte Bearbeitung durch den Admin', async (qid: string) => {
+      await adminEditQuestion(deps, await makeUser(deps.db, 'admin'), qid, good());
+    }],
+  ])('erledigt die Meldungen einer noch spielbaren Frage durch %s', async (_name, correct) => {
+    const qid = await oneApprovedQuestion();
+    const [a] = await reporters(1, 'registered', qid);
+    await reportQuestion(deps, a!, qid, 'wrong_answer');
+    env.clock.advance(1000);
+    await correct(qid);
+
+    const reviewer = await makeUser(deps.db, 'reviewer');
+    expect((await getReviewQueue(deps, reviewer)).reportedQuestions).toEqual([]);
+    expect(await statusOf(qid)).toBe('approved');
+    // Nur eine aufgehobene Sperre bringt eine Schutzfrist.
+    const q = await deps.db.query('SELECT protected_until FROM questions WHERE id = $1', [qid]);
+    expect(q.rows[0]!.protected_until).toBeNull();
   });
 
   it('meldet nur freigegebene Fragen', async () => {

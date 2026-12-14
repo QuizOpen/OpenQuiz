@@ -506,13 +506,17 @@ async function liftLock(tx: Queryable, questionId: string, now: Date): Promise<v
   ]);
 }
 
-/** Setzt eine Version als aktuelle Fassung; eine gesperrte Frage wird dadurch wieder freigegeben. */
+/**
+ * Setzt eine Version als aktuelle Fassung. Die offenen Meldungen galten der alten und sind damit erledigt;
+ * eine gesperrte Frage wird dadurch wieder freigegeben.
+ */
 async function applyVersion(tx: Queryable, questionId: string, version: number, now: Date): Promise<void> {
   const { rows } = await tx.query<{ status: QuestionStatus }>(
     'UPDATE questions SET current_version = $2 WHERE id = $1 RETURNING status',
     [questionId, version],
   );
   if (rows[0]?.status === 'locked') await liftLock(tx, questionId, now);
+  else await tx.query('UPDATE questions SET reports_reset_at = $2 WHERE id = $1', [questionId, now]);
 }
 
 /**

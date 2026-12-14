@@ -217,7 +217,8 @@ aus Beiträgen der Spieler, und sie wachsen weiter. Damit sie gut bleiben, kann 
    Kategorie, damit zu leichte oder zu schwere Fragen auffallen.
 
 Wer eine Korrektur einreicht, bekommt sie nicht sofort ins Spiel: Eine **laufende Runde bleibt unverändert**; die neue
-Fassung gilt erst in Partien, deren Kategorie danach gewählt wird.
+Fassung gilt erst in Partien, deren Kategorie danach gewählt wird. Mit der Freigabe sind auch die offenen Meldungen
+zur Frage erledigt.
 
 <table>
   <tr>
