@@ -56,10 +56,11 @@
     <ul>
       <li>ein zufällig vergebener Spitzname (du kannst ihn ändern) und dein Avatar,</li>
       <li>
-        dein Spielstand: Partien, deine Antworten samt Antwortzeit, Elo-Zahl, Erfahrungspunkte (XP), Level und Tagesserie, Freunde und
-        blockierte Spieler, Einladungslinks, gemeldete und gesehene Fragen,
+        dein Spielstand: Partien, deine Antworten samt Antwortzeit, Elo-Zahl, Erfahrungspunkte (XP), Level, Tagesserie (mit längster Serie und
+        Schutztagen), Freunde und blockierte Spieler, Einladungslinks, Clubmitgliedschaften mit Beitrittszeit und die Ligapunkte, die deine
+        Partien dort gebracht haben, gemeldete und gesehene Fragen,
       </li>
-      <li>der Zeitpunkt deiner letzten Aktivität,</li>
+      <li>der Zeitpunkt deiner letzten Aktivität und die Tage, an denen du zuletzt erinnert wurdest,</li>
       <li>
         eine Sitzungskennung (als Hash) mit der Browser-Kennung (User-Agent) des Geräts, damit dich der Server bei den nächsten Aufrufen
         wiedererkennt.
@@ -67,8 +68,9 @@
     </ul>
     <p>
       <strong>Sichtbarkeit:</strong> Spitzname, Avatar und Spielstatistik (zum Beispiel Level, Elo, Siege) sind für Mitspieler und in den
-      Ranglisten sichtbar. Wähle deshalb keinen Spitznamen, der dich erkennbar macht, wenn du das nicht willst. Deine E-Mail-Adresse
-      sehen andere Spieler nie.
+      Ranglisten sichtbar. Ab sieben Tagen in Folge zeigt eine Flamme an deinem Avatar ihnen auch die Länge deiner Serie. Wähle deshalb keinen Spitznamen, der dich erkennbar macht, wenn du das nicht willst. Deine E-Mail-Adresse
+      sehen andere Spieler nie. In einem Club sehen die Mitglieder außerdem, dass du dazugehörst, und deine Ligapunkte dort. Wer den
+      Clublink hat, sieht vor dem Beitritt nur Clubname, Fragensprache und Zahl der Mitglieder.
     </p>
     <p>
       <strong>Cookie und lokaler Speicher:</strong> Im Browser setzt OpenQuiz ein einziges Cookie, <code>oq_session</code> (Sitzung,
@@ -120,6 +122,10 @@
         Minuten) bei unserem Server nach. Dritte sind nicht beteiligt.
       </li>
     </ul>
+    <p>
+      Droht deine Serie zu reißen und bist du in einer Partie am Zug, erinnern wir dich am Abend höchstens einmal am Tag. Diese
+      Serien-Warnung kannst du im Benutzermenü abschalten.
+    </p>
     <p>
       Anstehende Benachrichtigungen liegen höchstens 14 Tage in einem Postfach auf unserem Server. Wenn du Benachrichtigungen ausschaltest,
       löschen wir die gespeicherte Adresse bzw. das Token.
@@ -177,7 +183,7 @@
     </ul>
     <p>
       <strong>Dein Konto löschst du selbst in der App:</strong> Benutzermenü → „Konto löschen“. Dabei werden dein Konto mit Spitzname,
-      Avatar, Fortschritt, E-Mail-Adresse, Sitzungen und Benachrichtigungs-Geräten, deine Freunde und Blockierungen sowie offene
+      Avatar, Fortschritt, E-Mail-Adresse, Sitzungen und Benachrichtigungs-Geräten, deine Freunde und Blockierungen, deine Clubmitgliedschaften und Ligapunkte sowie offene
       Login-Links sofort gelöscht. Laufende Partien gibst du damit auf. Beendete Partien bleiben für deine Gegner sichtbar („Gelöschter
       Spieler“), angenommene Fragen bleiben ohne Bezug zu dir im Katalog, noch offene Beiträge werden zurückgezogen. Für alle anderen Rechte
       schreibe einfach an <a href="mailto:{op.email}">{op.email}</a>, am besten von der Adresse, mit der du dich anmeldest; so können wir
@@ -247,15 +253,17 @@
     <ul>
       <li>a randomly assigned nickname (you can change it) and your avatar,</li>
       <li>
-        your progress: games, your answers with response times, Elo rating, experience points (XP), level and daily streak, friends and blocked
-        players, invite links, reported and seen questions,
+        your progress: games, your answers with response times, Elo rating, experience points (XP), level, daily streak (with longest streak and protection days),
+        friends and blocked players, invite links, club memberships with the time you joined and the league points your games earned there,
+        reported and seen questions,
       </li>
-      <li>the time of your last activity,</li>
+      <li>the time of your last activity and the days you were last reminded,</li>
       <li>a session identifier (as a hash) with the browser identifier (user agent) of the device, so the server recognises you on your next visit.</li>
     </ul>
     <p>
       <strong>Visibility:</strong> Nickname, avatar and game statistics (such as level, Elo, wins) are visible to other players and in the
-      leaderboards. Do not pick a nickname that identifies you if you do not want that. Other players never see your email address.
+      leaderboards. From seven days in a row, a flame on your avatar also shows them how long your streak is. Do not pick a nickname that identifies you if you do not want that. Other players never see your email address. In a club, the members also see that you belong to it and your league points there. Whoever
+      has the club link sees only the club name, question language and number of members before joining.
     </p>
     <p>
       <strong>Cookie and local storage:</strong> In the browser OpenQuiz sets a single cookie, <code>oq_session</code> (session, HttpOnly,
@@ -303,6 +311,10 @@
         minutes). No third parties are involved.
       </li>
     </ul>
+    <p>
+      If your streak is about to break and it is your turn in a game, we remind you in the evening, at most once a day. You can turn this
+      streak warning off in the user menu.
+    </p>
     <p>
       Pending notifications stay in a mailbox on our server for at most 14 days. If you turn notifications off, we delete the stored address or token.
     </p>
@@ -353,7 +365,7 @@
     </ul>
     <p>
       <strong>You delete your account yourself in the app:</strong> user menu → “Delete account”. This immediately deletes your account with
-      nickname, avatar, progress, email address, sessions and notification devices, your friends and blocks, and open sign-in links. You forfeit
+      nickname, avatar, progress, email address, sessions and notification devices, your friends and blocks, your club memberships and league points, and open sign-in links. You forfeit
       running games. Finished games stay visible to your opponents (“Deleted player”), accepted questions stay in the catalogue with no link
       to you, and contributions still in review are withdrawn. For all other rights simply write to
       <a href="mailto:{op.email}">{op.email}</a>, ideally from the address you sign in with, so we can be sure the account is yours.

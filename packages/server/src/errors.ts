@@ -7,8 +7,10 @@ import { renderMessage, type Language, type Message, type MessageParams } from '
 export const ERROR_STATUS = {
   invalid_email: 400,
   invalid_nickname: 400,
+  invalid_club_name: 400,
   nickname_taken: 409,
   invalid_avatar: 400,
+  avatar_locked: 403,
   rate_limited: 429,
   invalid_token: 400,
   invalid_code: 400,

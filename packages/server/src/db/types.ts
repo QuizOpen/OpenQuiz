@@ -22,5 +22,6 @@ export interface Db extends Queryable {
  */
 export interface AccountTransfer {
   columns: readonly string[];
-  transfer(tx: Queryable, fromId: string, toId: string): Promise<void>;
+  /** `today` ist der Kalendertag in der Zeitzone der Instanz. */
+  transfer(tx: Queryable, fromId: string, toId: string, today: string): Promise<void>;
 }

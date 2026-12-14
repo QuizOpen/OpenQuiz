@@ -1,12 +1,22 @@
 import { describe, expect, it } from 'vitest';
 import {
   XP,
-  activeStreak,
+  FLAME_STAGES,
+  MASTERY_TIERS,
+  masteryTier,
+  nextMasteryAt,
+  STREAK,
+  flameDays,
+  flameStage,
+  localHour,
+  streakWeek,
   dayKey,
   levelFromXp,
   levelProgress,
+  mergeStreaks,
   startOfDay,
   streakBonus,
+  streakStatus,
   updateStreak,
   weekStart,
   xpForGame,
@@ -62,35 +72,135 @@ describe('Level', () => {
 });
 
 describe('Serien', () => {
+  const state = (streakDays: number, lastPlayedOn: string | null, shields = 0, bridged: string[] = []) => ({ streakDays, lastPlayedOn, shields, bridged });
+
   it('beginnt mit 1', () => {
-    expect(updateStreak({ streakDays: 0, lastPlayedOn: null }, '2026-03-10')).toEqual({
-      streakDays: 1,
-      lastPlayedOn: '2026-03-10',
-      firstOfDay: true,
-    });
+    expect(updateStreak(state(0, null), '2026-03-10')).toEqual({ ...state(1, '2026-03-10'), firstOfDay: true });
   });
 
   it('zählt am Folgetag hoch, auch über Monats- und Jahresgrenzen', () => {
-    expect(updateStreak({ streakDays: 4, lastPlayedOn: '2026-03-09' }, '2026-03-10').streakDays).toBe(5);
-    expect(updateStreak({ streakDays: 2, lastPlayedOn: '2026-02-28' }, '2026-03-01').streakDays).toBe(3);
-    expect(updateStreak({ streakDays: 9, lastPlayedOn: '2025-12-31' }, '2026-01-01').streakDays).toBe(10);
+    expect(updateStreak(state(4, '2026-03-09'), '2026-03-10').streakDays).toBe(5);
+    expect(updateStreak(state(2, '2026-02-28'), '2026-03-01').streakDays).toBe(3);
+    expect(updateStreak(state(9, '2025-12-31'), '2026-01-01').streakDays).toBe(10);
   });
 
   it('bleibt am selben Tag gleich und gibt keinen zweiten Bonus', () => {
-    const s = updateStreak({ streakDays: 3, lastPlayedOn: '2026-03-10' }, '2026-03-10');
-    expect(s).toEqual({ streakDays: 3, lastPlayedOn: '2026-03-10', firstOfDay: false });
+    expect(updateStreak(state(3, '2026-03-10', 1), '2026-03-10')).toEqual({ ...state(3, '2026-03-10', 1), firstOfDay: false });
   });
 
-  it('beginnt nach einer Lücke von 2+ Tagen neu', () => {
-    expect(updateStreak({ streakDays: 8, lastPlayedOn: '2026-03-08' }, '2026-03-10').streakDays).toBe(1);
+  it('beginnt nach einer Lücke ohne Schutztage neu', () => {
+    expect(updateStreak(state(8, '2026-03-08'), '2026-03-10').streakDays).toBe(1);
+  });
+
+  it('gibt je 7 Serientage einen Schutztag, höchstens 2', () => {
+    expect([STREAK.daysPerShield, STREAK.maxShields]).toEqual([7, 2]);
+    expect(updateStreak(state(5, '2026-03-09'), '2026-03-10').shields).toBe(0);
+    expect(updateStreak(state(6, '2026-03-09'), '2026-03-10').shields).toBe(1);
+    expect(updateStreak(state(13, '2026-03-09', 1), '2026-03-10').shields).toBe(2);
+    expect(updateStreak(state(20, '2026-03-09', 2), '2026-03-10').shields).toBe(2);
+  });
+
+  it('überbrückt verpasste Tage mit Schutztagen, ohne sie mitzuzählen', () => {
+    expect(updateStreak(state(8, '2026-03-08', 2), '2026-03-10')).toMatchObject({ streakDays: 9, shields: 1 });
+    expect(updateStreak(state(8, '2026-03-07', 2), '2026-03-10')).toMatchObject({ streakDays: 9, shields: 0 });
+  });
+
+  it('beginnt neu und ohne Vorrat, wenn die Schutztage nicht reichen', () => {
+    expect(updateStreak(state(20, '2026-03-06', 2), '2026-03-10')).toMatchObject({ streakDays: 1, shields: 0 });
+  });
+
+  it('lässt die Serie unverändert, wenn die Uhr zurückgeht', () => {
+    expect(updateStreak(state(5, '2026-03-11', 1), '2026-03-10')).toEqual({ ...state(5, '2026-03-11', 1), firstOfDay: false });
   });
 
   it('zeigt eine gerissene Serie als 0', () => {
-    const s = { streakDays: 6, lastPlayedOn: '2026-03-08' };
-    expect(activeStreak(s, '2026-03-08')).toBe(6);
-    expect(activeStreak(s, '2026-03-09')).toBe(6); // heute noch nicht gespielt, Serie lebt noch
-    expect(activeStreak(s, '2026-03-10')).toBe(0);
-    expect(activeStreak({ streakDays: 0, lastPlayedOn: null }, '2026-03-10')).toBe(0);
+    const s = state(6, '2026-03-08');
+    expect(streakStatus(s, '2026-03-08').streakDays).toBe(6);
+    expect(streakStatus(s, '2026-03-09').streakDays).toBe(6); // heute noch nicht gespielt, Serie lebt noch
+    expect(streakStatus(s, '2026-03-10')).toEqual({ streakDays: 0, shields: 0, bridgedDays: 0 });
+    expect(streakStatus(state(0, null), '2026-03-10').streakDays).toBe(0);
+  });
+
+  it('zeigt, was nach den verpassten Tagen noch an Schutztagen bleibt', () => {
+    const s = state(9, '2026-03-08', 2);
+    expect(streakStatus(s, '2026-03-09')).toEqual({ streakDays: 9, shields: 2, bridgedDays: 0 });
+    expect(streakStatus(s, '2026-03-10')).toEqual({ streakDays: 9, shields: 1, bridgedDays: 1 });
+    expect(streakStatus(s, '2026-03-11')).toEqual({ streakDays: 9, shields: 0, bridgedDays: 2 });
+    expect(streakStatus(s, '2026-03-12')).toEqual({ streakDays: 0, shields: 0, bridgedDays: 0 });
+  });
+});
+
+describe('Wochenleiste, längste Serie und Flamme', () => {
+  const state = (streakDays: number, lastPlayedOn: string | null, shields = 0, bridged: string[] = []) => ({ streakDays, lastPlayedOn, shields, bridged });
+  /** 2026-03-15 ist ein Sonntag, die Woche beginnt am 9. */
+  const kinds = (s: ReturnType<typeof state>, today = '2026-03-15') => streakWeek(s, today).map((d) => d.kind);
+
+  it('merkt sich die überbrückten Tage und vergisst sie mit der Serie', () => {
+    expect(updateStreak(state(8, '2026-03-07', 2), '2026-03-10').bridged).toEqual(['2026-03-08', '2026-03-09']);
+    expect(updateStreak(state(9, '2026-03-10', 1, ['2026-02-01', '2026-03-09']), '2026-03-11').bridged).toEqual(['2026-03-09']);
+    expect(updateStreak(state(9, '2026-03-01', 0, ['2026-02-28']), '2026-03-10').bridged).toEqual([]);
+  });
+
+  it('zeigt die Woche ab Montag: gespielt, überbrückt, heute offen', () => {
+    const s = state(12, '2026-03-14', 0, ['2026-03-13']);
+    expect(streakWeek(s, '2026-03-15').map((d) => d.date)[0]).toBe('2026-03-09');
+    expect(kinds(s)).toEqual(['played', 'played', 'played', 'played', 'bridged', 'played', 'open']);
+    expect(kinds(state(13, '2026-03-15', 0, ['2026-03-13']))[6]).toBe('played');
+  });
+
+  it('zeigt verpasste, noch nicht eingelöste Tage als überbrückt und Kommendes als offen', () => {
+    expect(kinds(state(3, '2026-03-09', 1), '2026-03-11')).toEqual(['played', 'bridged', 'open', 'future', 'future', 'future', 'future']);
+  });
+
+  it('zählt nur so viele Tage als gespielt, wie die Serie lang ist', () => {
+    expect(kinds(state(2, '2026-03-14'))).toEqual(['none', 'none', 'none', 'none', 'played', 'played', 'open']);
+  });
+
+  it('zeigt die Flamme ab 7 Tagen in vier Stufen', () => {
+    expect([...FLAME_STAGES]).toEqual([7, 30, 100, 365]);
+    expect([0, 6, 7, 29, 30, 100, 364, 365, 900].map(flameStage)).toEqual([0, 0, 1, 1, 2, 3, 3, 4, 4]);
+    expect([6, 7].map(flameDays)).toEqual([0, 7]);
+  });
+
+  it('kennt die Stunde in der Zeitzone, auch im Sommer', () => {
+    expect(localHour(new Date('2026-01-10T18:00:00Z'), 'Europe/Berlin')).toBe(19);
+    expect(localHour(new Date('2026-07-10T17:00:00Z'), 'Europe/Berlin')).toBe(19);
+    expect(localHour(new Date('2026-01-10T23:00:00Z'), 'Europe/Berlin')).toBe(0);
+  });
+});
+
+describe('Serien zweier Konten zusammenführen', () => {
+  const state = (streakDays: number, lastPlayedOn: string | null, shields = 0, bridged: string[] = []) => ({ streakDays, lastPlayedOn, shields, bridged });
+  const TODAY = '2026-03-10';
+  /** Das Ergebnis hängt nicht davon ab, welches Konto zuerst genannt wird. */
+  const merged = (a: ReturnType<typeof state>, b: ReturnType<typeof state>) => {
+    expect(mergeStreaks(b, a, TODAY)).toEqual(mergeStreaks(a, b, TODAY));
+    return mergeStreaks(a, b, TODAY);
+  };
+
+  it('lässt eine gerissene Serie nicht wieder aufleben', () => {
+    expect(merged(state(30, '2025-09-01', 2), state(1, TODAY))).toEqual(state(1, TODAY));
+  });
+
+  it('nimmt von zwei lebenden Serien die längere samt ihrem Vorrat', () => {
+    expect(merged(state(30, TODAY, 1), state(4, TODAY, 2))).toEqual(state(30, TODAY, 1));
+    expect(merged(state(30, '2026-03-09', 0), state(4, '2026-03-09', 2))).toEqual(state(30, '2026-03-09', 0));
+  });
+
+  it('zählt einen Tag mit, an dem nur mit dem anderen Konto geantwortet wurde', () => {
+    expect(merged(state(30, '2026-03-09'), state(1, TODAY))).toEqual(state(31, TODAY));
+    // Dabei gelten die Regeln der Serie: verdienter und eingelöster Schutztag.
+    expect(merged(state(13, '2026-03-09'), state(1, TODAY))).toEqual(state(14, TODAY, 1));
+    expect(merged(state(30, '2026-03-08', 1), state(1, TODAY))).toEqual(state(31, TODAY, 0, ['2026-03-09']));
+  });
+
+  it('behält von zwei gerissenen die jüngere', () => {
+    expect(merged(state(30, '2025-09-01'), state(3, '2026-02-01'))).toEqual(state(3, '2026-02-01'));
+    expect(merged(state(0, null), state(3, '2026-02-01'))).toEqual(state(3, '2026-02-01'));
+  });
+
+  it('übernimmt die einzige Serie', () => {
+    expect(merged(state(0, null), state(5, '2026-03-09', 1))).toEqual(state(5, '2026-03-09', 1));
   });
 });
 
@@ -120,5 +230,16 @@ describe('Zeitzonen und Wochen', () => {
   it('rechnet auch über die Sommerzeitumstellung korrekt', () => {
     // Mittwoch, 1. April 2026 (Sommerzeit) → Montag, 30. März 2026 0 Uhr = 29.3. 22:00 UTC
     expect(weekStart(new Date('2026-04-01T10:00:00Z'), 'Europe/Berlin').toISOString()).toBe('2026-03-29T22:00:00.000Z');
+  });
+});
+
+describe('Kategorie-Meisterschaft', () => {
+  it('kennt Bronze, Silber und Gold bei 25, 100 und 300 richtigen Antworten', () => {
+    expect([...MASTERY_TIERS]).toEqual([25, 100, 300]);
+    expect([0, 24, 25, 99, 100, 299, 300, 900].map(masteryTier)).toEqual([0, 0, 1, 1, 2, 2, 3, 3]);
+  });
+
+  it('nennt die nächste Schwelle, nach Gold keine mehr', () => {
+    expect([0, 25, 100, 299, 300].map(nextMasteryAt)).toEqual([25, 100, 300, 300, null]);
   });
 });

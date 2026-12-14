@@ -21,7 +21,7 @@ Ein Themengebiet, aus dem der wählende **Spieler** einer **Runde** eine von dre
 _Avoid_: Thema, Rubrik
 
 **Freundespartie**:
-Eine **Partie** über einen Einladungslink; sie verändert kein **Elo**.
+Eine **Partie** gegen einen selbst gewählten Gegner (**Einladungslink**, Herausforderung eines **Freundes**, **Clubherausforderung** oder **Revanche**); sie verändert kein **Elo**.
 _Avoid_: Privatspiel
 
 **Einladungslink**:
@@ -49,8 +49,34 @@ Das vorzeitige Ende einer **Partie**, weil ein **Spieler** aufgibt oder zu lange
 _Avoid_: Forfeit
 
 **Abbruch**:
-Das Ende einer **Partie** ohne Ausgang: durch eine abgelehnte **Revanche** oder weil sie verfällt, bevor beide die erste **Runde** gespielt haben. Eine abgebrochene Partie zählt in keiner Statistik und nicht zum Partie-Limit, bringt weder **Elo** noch XP; gegebene Antworten bleiben nur in der Auswertung der Fragen.
+Das Ende einer **Partie** ohne Ausgang: durch eine abgelehnte **Revanche** oder **Clubherausforderung** oder weil sie verfällt, bevor beide die erste **Runde** gespielt haben. Eine abgebrochene Partie zählt in keiner Statistik und nicht zum Partie-Limit, bringt weder **Elo** noch XP. Gegebene Antworten bleiben in der Auswertung der Fragen und zählen für die **Serie**, deren Bonus zum Tag gehört und nicht zur Partie.
 _Avoid_: Annullierung, Stornierung
+
+## Clubs
+
+**Club**:
+Ein Kreis von **Spielern**, die untereinander um **Ligapunkte** spielen; ein **Spieler** kann in mehreren sein. Gründen kann ihn nur ein registrierter **Spieler**, beitreten auch ein **Gast**. Er hat eine Fragensprache für die aus ihm gestarteten **Partien**. Clubs treten nicht gegeneinander an.
+_Avoid_: Team, Arena, Gruppe, Liga
+
+**Mitglied**:
+Ein **Spieler**, der zu einem **Club** gehört.
+_Avoid_: Teilnehmer
+
+**Gründer**:
+Das **Mitglied**, das den **Club** verwaltet: Es kann **Mitglieder** entfernen, den **Clublink** erneuern und den Club auflösen. Geht es, folgt das dienstälteste **Mitglied**, bevorzugt ein registriertes.
+_Avoid_: Admin (das ist eine **Rolle**), Owner, Kapitän
+
+**Clublink**:
+Der Link eines **Clubs**, den jedes **Mitglied** weitergeben darf; wer ihn öffnet, kann dem Club ohne Freigabe beitreten.
+_Avoid_: Einladungslink (das ist der persönliche Link eines Spielers), Clubcode
+
+**Clubherausforderung**:
+Eine **Freundespartie**, die ein **Mitglied** von der Seite eines **Clubs** gegen ein anderes startet; wer herausfordert, ist zuerst am **Zug**. Der Herausgeforderte kann sie ablehnen wie eine **Revanche**.
+_Avoid_: Clubpartie (für die Wertung zählt jede **Partie** zwischen **Mitgliedern**)
+
+**Ligapunkte**:
+Die Wertung in einem **Club**: Sieg 3, Unentschieden 1, Niederlage 0. Es zählt jede **Partie** zwischen zwei **Mitgliedern**, egal wie sie gestartet wurde, in jedem Club, den beide beim Ende der Partie teilen; ein **Abbruch** zählt nicht. Zwischen zwei Mitgliedern zählen je Woche nur die ersten drei beendeten Partien. Verliert ein Club ein Mitglied, behalten die anderen ihre Punkte.
+_Avoid_: Punkte (allein), Score, XP, Elo
 
 ## Konten und Fortschritt
 
@@ -71,8 +97,31 @@ Die Spielstärke eines **Spielers**, verändert nur durch **Zufallspartien**.
 _Avoid_: Rating, Punkte
 
 **Serie**:
-Die Zahl aufeinanderfolgender Tage, an denen ein **Spieler** mindestens eine **Partie** gespielt hat.
+Die Zahl der Tage in Folge, an denen ein **Spieler** selbst mindestens eine Antwort gewählt hat, ob richtig oder falsch; ein Zeitablauf zählt nicht, und ob dabei eine **Partie** endet, spielt keine Rolle. Ein Tag, den ein **Schutztag** überbrückt, unterbricht die Serie nicht und verlängert sie nicht.
 _Avoid_: Streak (im Text für Nutzer)
+
+**Schutztag**:
+Ein verdienter Vorrat, der einen verpassten Tag der **Serie** von selbst überbrückt.
+_Avoid_: Joker, Streak-Freeze, Schutzfrist (die gehört zu **Meldungen**)
+
+**Flamme**:
+Das Zeichen am Avatar für eine lange **Serie**; es erscheint von selbst, ist für andere sichtbar und verschwindet, wenn die Serie reißt.
+_Avoid_: Emblem, Abzeichen
+
+**Rahmen**:
+Ein Schmuck um den Avatar, den ein **Spieler** ab einem bestimmten Level selbst wählen kann.
+_Avoid_: Emblem, Rang
+
+**Freischaltung**:
+Ein Teil des Avatars (Zubehör oder **Rahmen**), das erst ab einem bestimmten Level wählbar ist. Rein schmückend.
+_Avoid_: Belohnung, Abzeichen
+
+**Medaille**:
+Die bildschirmfüllende Anzeige eines neu erreichten Levels, je Level und Konto einmal. Die Stufen der **Meisterschaft** heißen nicht Medaillen.
+
+**Meisterschaft**:
+Bronze, Silber oder Gold eines **Spielers** in einer **Kategorie**, nach der Zahl seiner richtigen Antworten dort; falsche Antworten nehmen nichts davon weg. Jede Stufe bringt einmal XP.
+_Avoid_: Level, Rang
 
 ## Fragen pflegen
 
@@ -122,6 +171,10 @@ _Avoid_: Sperrfrist, Karenz
 Der Anteil richtiger an allen gegebenen Antworten, für eine **Fassung**, eine Frage, eine **Kategorie** oder einen **Spieler**; ein Zeitablauf zählt als falsche Antwort. Antworten in abgebrochenen **Partien** zählen für den **Spieler** nicht.
 Wie schwer eine Frage ist, zeigt allein ihre Trefferquote; eine angegebene Schwierigkeit gibt es nicht.
 _Avoid_: Erfolgsquote, Lösungsquote, Korrektquote, Schwierigkeitsgrad
+
+**Bilanz**:
+Siege, Niederlagen und Unentschieden eines **Spielers** gegen einen bestimmten Gegner über alle beendeten **Partien**.
+_Avoid_: Head-to-Head, Duellstatistik
 
 **Siegquote**:
 Der Anteil gewonnener an allen beendeten **Partien** eines **Spielers**; eine **Aufgabe** zählt als Niederlage dessen, der aufgegeben hat, ein Unentschieden weder als Sieg noch als Niederlage.

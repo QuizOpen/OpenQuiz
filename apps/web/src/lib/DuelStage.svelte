@@ -5,6 +5,7 @@
   interface Player {
     id: string | null;
     avatar: string | null;
+    flame: number;
     nickname: string;
     score: number;
   }
@@ -15,7 +16,7 @@
 
 <div class="card duel" role="group" aria-label={t('game.duel', { me: me.nickname, opponent: opponent.nickname })}>
   <div class="side left">
-    <div class="hop"><Avatar id={me.id} avatar={me.avatar} size={88} /></div>
+    <div class="hop"><Avatar id={me.id} avatar={me.avatar} flame={me.flame} size={88} /></div>
     <div class="name">{me.nickname}</div>
     <div class="big">{me.score}</div>
   </div>
@@ -24,7 +25,7 @@
     <div class="muted mode">{mode}</div>
   </div>
   <div class="side right">
-    <div class="hop"><Avatar id={opponent.id} avatar={opponent.avatar} size={88} /></div>
+    <div class="hop"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={88} /></div>
     <div class="name">{opponent.nickname}</div>
     <div class="big">{opponent.score}</div>
   </div>

@@ -20,6 +20,8 @@ const context = await browser.newContext({
   locale: process.env.LOCALE ?? 'de-DE',
   colorScheme: 'light',
 });
+// Ohne die Erlaubnis läge die Benachrichtigungs-Erinnerung auf der Startseite.
+await context.grantPermissions(['notifications'], { origin: web });
 await context.addCookies([{ name: 'oq_session', value: seed.tokens.lena, url: web }]);
 const page = await context.newPage();
 // Die Fußzeile mit Entwicklungsversion (…dirty) gehört nicht in den Store.

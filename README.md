@@ -64,10 +64,12 @@ you do not wait, you carry on with your next game. The clock only starts when yo
   (see [the question catalogue](#the-question-catalogue-report-mistakes-contribute-questions)).
 - After 24 hours without a move there is a reminder and another one 4 hours before time runs out; after 72 hours the game
   counts as given up. If both players have not
-  yet played the first round by then, it is cancelled instead: no winner, no rating, no XP. In random games this already happens after 24 hours. You can also give up yourself;
+  yet played the first round by then, it is cancelled instead: no winner, no rating, no XP for the game. In random games this already happens after 24 hours. You can also give up yourself;
   that always counts as a loss.
 - If it has been your turn for 12 hours and you have not been around in that time, you get one notification.
-- If your opponent finishes the game, it appears at the top of your home page under “New results”, without giving away
+- If your streak of 3 days or more is about to break and it is your turn somewhere, you are warned once in the evening
+  (from 7 pm), unless you were already reminded that day. You can turn this off in the user menu.
+- If your opponent finishes the game, it appears at the top of your home page under “Your turn”, without giving away
   the outcome, until you have looked at it (seven days at most).
 - Guests can play 5 games at once, players with a linked email address 30, admins any number.
 - You can play in **English or German**; switch the language with the flag at the top. Questions only appear in games of
@@ -104,6 +106,22 @@ just for fun.
   </tr>
 </table>
 
+### Clubs: compete with your people
+
+A **club** is a circle with its own leaderboard – family, office, pub team. Starting one takes a secured account; whoever
+opens the **club link** is in right away, guests included. **Every game between two members** earns league points (3 for a
+win, 1 for a draw), however it was started; only 3 games per opponent count each week. There is a ranking for **this week**
+and one for **all time**, and from the club page you challenge any member with one tap – the challenge can be declined like
+a rematch. You can be in up to 10 clubs with up to 30 members each. Whoever is in no club sees nothing of it but one
+button under “Play a friend”. Clubs do not change Elo, XP or streaks.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/en/32-club.png" width="190" alt="Club page with the weekly ranking and Play buttons"><br><sub>The club’s ranking</sub></td>
+    <td align="center"><img src="docs/screenshots/en/33-clubbeitritt.png" width="190" alt="Joining a club from its link"><br><sub>Join with one tap</sub></td>
+  </tr>
+</table>
+
 ### Random opponents
 
 No friend at hand? OpenQuiz finds you an opponent with the **same language and a similar strength**. You do not have to
@@ -122,13 +140,18 @@ beating a weaker one.
 
 ## Progress, leaderboards and avatar
 
-- **XP and levels:** every game earns experience points, wins more than losses. Playing on consecutive days builds a
-  **streak** with bonus XP. Accepted questions and corrections earn XP too.
+- **XP and levels:** every game earns experience points, wins more than losses. Answering at least one question on
+  consecutive days builds a **streak** with bonus XP; every 7 days earn a protection day (at most 2) that covers a missed
+  day. Accepted questions and corrections earn XP too. The start page shows the current week, your statistics the longest
+  streak; from 7 days a flame on your avatar shows it to others (new colours at 30, 100 and 365 days). Every new level
+  brings a medal on screen, and levels unlock parts for your avatar: accessories at 2, 3, 5, 8 and 12, frames at 10, 15 and 20.
 - **Leaderboards:** the **weekly leaderboard** (XP, reset every Monday at midnight), the **overall leaderboard** by Elo and
   the **authors' leaderboard** (accepted questions). You appear after 3 games. “Secured accounts only” hides guests.
-- **Statistics:** the start page shows games, win rate and hit rate; “More statistics” opens a page with wins, losses and
+- **Statistics:** “Statistics” on the start page opens a page with your games, wins, losses and
   draws, your **overall hit rate** and all categories from best to worst (the best and weakest three highlighted), your
-  most and least chosen category, and the opponents you have beaten or lost to most often.
+  most and least chosen category, and the opponents you have beaten or lost to most often. Each category also earns a
+  **mastery** (bronze, silver, gold at 25, 100 and 300 correct answers, each worth bonus XP). Your record against an opponent is shown with
+  the result of a game and in the friends list.
 - **Avatar:** choose from more than 30 drawn animals, 10 background colours and accessories such as glasses, a crown or a
   party hat – or roll the dice.
 - **Nickname:** guests get a random name, which you can change in the user menu at any time.
@@ -143,7 +166,7 @@ beating a weaker one.
   <tr>
     <td align="center"><img src="docs/screenshots/en/31-statistik-flop.png" width="190" alt="Categories with the weakest three in red"><br><sub>Strengths and weaknesses</sub></td>
     <td align="center"><img src="docs/screenshots/en/26-statistik-wahl.png" width="190" alt="Most and least chosen category"><br><sub>Category choice</sub></td>
-    <td align="center"><img src="docs/screenshots/en/27-start-statistik.png" width="190" alt="Compact statistics on the start page"><br><sub>Start page</sub></td>
+    <td align="center"><img src="docs/screenshots/en/27-start-statistik.png" width="190" alt="Streak, level, ranks and clubs on the start page"><br><sub>Start page</sub></td>
     <td align="center"><img src="docs/screenshots/en/30-sieg-pokal.png" width="190" alt="Victory with a trophy in front of the avatar"><br><sub>Victory with trophy</sub></td>
   </tr>
   <tr>

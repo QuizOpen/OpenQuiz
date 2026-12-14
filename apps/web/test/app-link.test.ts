@@ -32,6 +32,18 @@ describe('Einladungslink in der App', () => {
   });
 });
 
+describe('Clublink in der App', () => {
+  it('führt zum Beitritt', () => {
+    expect(appPathForLink('https://www.openquiz.de/club/join/Qm4t9ZpA_b-1')).toBe('/club/join/Qm4t9ZpA_b-1');
+  });
+
+  it('ignoriert andere Club-Adressen', () => {
+    expect(appPathForLink('https://www.openquiz.de/club/join/')).toBeNull();
+    expect(appPathForLink('https://www.openquiz.de/club/1b4e28ba/manage')).toBeNull();
+    expect(appPathForLink('https://www.openquiz.de/club/join/abc/def')).toBeNull();
+  });
+});
+
 describe('Benachrichtigung in der App', () => {
   const id = '1b4e28ba-2fa1-11d2-883f-0016d3cca427';
 

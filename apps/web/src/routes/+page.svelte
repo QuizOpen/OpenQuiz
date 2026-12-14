@@ -1,16 +1,17 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
-  import { GAME_CONFIG } from '@openquiz/core';
+  import { flameDays, GAME_CONFIG } from '@openquiz/core';
   import { onMount } from 'svelte';
-  import { ApiError, api, APP_MODE, DEFAULT_APP_SERVER, serverUrl, setServerUrl, type GameSummary, type PlayerStats } from '#lib/api.ts';
+  import { ApiError, api, APP_MODE, DEFAULT_APP_SERVER, serverUrl, setServerUrl, type GameSummary } from '#lib/api.ts';
   import { session } from '#lib/session.svelte.ts';
   import NotifyButton from '#lib/NotifyButton.svelte';
   import NotifyPrompt from '#lib/NotifyPrompt.svelte';
-  import { watchTurns } from '#lib/notifications.svelte.ts';
-  import RankCard from '#lib/RankCard.svelte';
+  import { notifications, watchTurns } from '#lib/notifications.svelte.ts';
+  import ClubsCard from '#lib/ClubsCard.svelte';
   import Avatar from '#lib/Avatar.svelte';
+  import StandCard from '#lib/StandCard.svelte';
+  import LevelMedal from '#lib/LevelMedal.svelte';
   import { i18n, languageName, rulesPath, t } from '#lib/i18n.svelte.ts';
-  import { pct } from '#lib/stats.ts';
   import { isBot } from '#lib/bot.ts';
 
   /** So viele Partien zeigen die gekürzten Listen zugeklappt. */
@@ -21,8 +22,6 @@
   let games = $state<GameSummary[]>([]);
   let allWaiting = $state(false);
   let allFinished = $state(false);
-  /** Kurzstatistik für die Startseite; fehlt sie (Netz, Fehler), erscheint die Karte einfach nicht. */
-  let stats = $state<PlayerStats | null>(null);
   let loading = $state(true);
   let error = $state('');
   /** Fehler beim Nachladen der Liste; verschwindet mit dem nächsten erfolgreichen Abruf. */
@@ -82,9 +81,10 @@
   onMount(() => {
     (async () => {
       try {
+        // XP und Serie ändern sich beim Spielen; ein schon geladenes Konto wäre sonst veraltet.
+        if (session.account) void session.refresh().catch(() => {});
         await session.ensure();
         await load();
-        void api('GET', '/me/stats').then((s) => (stats = s), () => {});
         // War eine Suche offen (z. B. Seite neu geladen)?
         const m = await api('GET', '/matchmaking');
         if (m.matched) await goto(`/game/${m.gameId}`);
@@ -165,7 +165,7 @@
   const finished = $derived(games.filter((g) => !g.newResult && (g.status === 'finished' || g.status === 'forfeited' || g.status === 'cancelled')));
 
   function resultLabel(g: GameSummary) {
-    if (g.status === 'cancelled') return g.lapsed ? t('home.lapsed') : t('home.cancelled');
+    if (g.status === 'cancelled') return g.lapsed ? t('home.lapsed') : g.clubChallenge ? t('home.challengeDeclined') : t('home.cancelled');
     if (g.winner === 'draw') return t('home.draw');
     return g.winner === g.mySlot ? t('home.won') : t('home.lost');
   }
@@ -194,25 +194,25 @@
   </div>
 {:else}
   <div class="stack">
-    <div class="card stack">
-      <div class="row wrap">
-        <a class="button" href="/invite">{t('home.playFriend')}</a>
-        {#if searching}
-          <button class="secondary" onclick={cancelSearch}>{t('home.cancelSearch')}</button>
-        {:else}
-          <button class="secondary" onclick={findRandom}>{t('common.randomOpponent')}</button>
-        {/if}
-      </div>
+    <div class="play">
+      <a class="button" href="/invite">{t('home.playFriend')}</a>
       {#if searching}
+        <button class="secondary" onclick={cancelSearch}>{t('home.cancelSearch')}</button>
+      {:else}
+        <button class="secondary" onclick={findRandom}>{t('common.randomOpponent')}</button>
+      {/if}
+    </div>
+    {#if searching}
+      <div class="card stack">
         <div class="search" aria-hidden="true">
-          <span class="me"><Avatar id={session.account.id} avatar={session.account.avatar} size={56} /></span>
+          <span class="me"><Avatar id={session.account.id} avatar={session.account.avatar} flame={flameDays(session.account.streakDays)} size={56} /></span>
           <span class="vs">VS</span>
           <span class="unknown">?</span>
         </div>
-        <p class="muted">{t('home.searching', { language: languageName(i18n.lang) })}</p>
-      {/if}
-      {#if error || loadError}<p class="error">{error || loadError}</p>{/if}
-    </div>
+        <p class="muted last">{t('home.searching', { language: languageName(i18n.lang) })}</p>
+      </div>
+    {/if}
+    {#if error || loadError}<p class="error last">{error || loadError}</p>{/if}
 
     {#if session.account.isGuest && (session.account.gamesPlayed >= 1 || atGuestLimit)}
       <div class="card stack">
@@ -223,40 +223,35 @@
       </div>
     {/if}
 
-    {#if waitingForOpponent.length || invites.length}<NotifyPrompt />{/if}
+    <!-- Erinnerung an Benachrichtigungen, solange sie aus sind: beim Warten auf den Gegner ausführlich, sonst als Knopf. -->
+    {#if (waitingForOpponent.length || invites.length) && notifications.askable}
+      <NotifyPrompt />
+    {:else}
+      <NotifyButton />
+    {/if}
 
-    {#if newResults.length}
-      <section class="stack">
-        <h2>{t('home.newResults')}</h2>
-        {#each newResults as g (g.id)}
-          {@render gameCard(g)}
-        {/each}
-      </section>
-    {/if}
-    {#if myTurn.length}
-      <section class="stack">
+    {#if newResults.length || myTurn.length}
+      <section class="card games">
         <h2>{t('home.yourTurn')}</h2>
-        {#each myTurn as g (g.id)}
-          {@render gameCard(g)}
-        {/each}
+        <ul>
+          {#each [...newResults, ...myTurn] as g (g.id)}
+            <li>{@render gameRow(g)}</li>
+          {/each}
+        </ul>
       </section>
     {/if}
-    {#if waitingForOpponent.length}
-      <section class="stack">
-        <h2>{t('home.waitingForOpponent')}</h2>
-        {@render shortList(waitingForOpponent, waitingForOpponent.length, allWaiting, () => (allWaiting = !allWaiting))}
-      </section>
-    {/if}
-    {#if invites.length}
-      <section class="stack">
-        <h2>{t('home.openInvites')}</h2>
-        {#each invites as g (g.id)}
-          {@render gameCard(g)}
-        {/each}
+
+    <StandCard account={session.account} />
+    <ClubsCard />
+
+    {#if waitingForOpponent.length || invites.length}
+      <section class="card games">
+        <h2>{t('home.running')}</h2>
+        {@render shortList(waitingForOpponent, waitingForOpponent.length, allWaiting, () => (allWaiting = !allWaiting), invites)}
       </section>
     {/if}
     {#if finished.length}
-      <section class="stack">
+      <section class="card games">
         <h2>{t('home.finished')}</h2>
         {@render shortList(finished, FINISHED_EXPANDED, allFinished, () => (allFinished = !allFinished))}
       </section>
@@ -265,79 +260,45 @@
       <p class="muted">{t('home.noGames')}</p>
     {/if}
 
-    <RankCard />
-
-    {#if stats}
-      <section class="card stack" aria-label={t('ps.compact')}>
-        <h2>{t('ps.compact')}</h2>
-        <div class="kpis">
-          <div class="kpi"><span class="kvalue">{stats.played}</span><span class="klabel">{t('ps.played')}</span></div>
-          <div class="kpi"><span class="kvalue">{pct(stats.played ? stats.won / stats.played : null)}</span><span class="klabel">{t('ps.winRate')}</span></div>
-          <div class="kpi"><span class="kvalue">{pct(stats.accuracy)}</span><span class="klabel">{t('ps.accuracyShort')}</span></div>
-        </div>
-        <a class="button secondary" href="/stats">{t('ps.more')}</a>
-      </section>
-    {/if}
-
-    <div class="card stack">
-      <div class="row profile-head">
-        <a class="avatar-link" href="/avatar" aria-label={t('menu.changeAvatar')} title={t('menu.changeAvatar')}>
-          <Avatar id={session.account.id} avatar={session.account.avatar} size={56} />
-        </a>
-        <div>
-          <h2>{t('home.profile')}</h2>
-          <a class="small" href="/avatar">{t('menu.changeAvatar')}</a>
-        </div>
-      </div>
-      <div class="row between">
-        <strong>{t('home.level', { n: session.account.level.level })}</strong>
-        <span class="muted">{session.account.level.into}/{session.account.level.span} XP</span>
-      </div>
-      <div class="bar" role="progressbar" aria-label={t('home.levelProgress')} aria-valuemin="0" aria-valuemax="100" aria-valuenow={Math.round(session.account.level.fraction * 100)}>
-        <div class="fill" style="width: {session.account.level.fraction * 100}%"></div>
-      </div>
-      <p class="muted">
-        {t(`role.${session.role}` as const)} · Elo {session.account.elo} · {t('common.games', { n: session.account.gamesPlayed })}
-        {#if session.account.streakDays > 0}· {t('home.streak', { n: session.account.streakDays })}{session.account.playedToday ? '' : t('home.streakKeep')}{/if}
-      </p>
-      {#if session.account.isGuest}
-        <a class="button" href="/login">{t('menu.login')}</a>
-      {/if}
-      {#if !APP_MODE}<div class="row wrap"><NotifyButton /></div>{/if}
+    <div class="links">
+      <a class="contribute" href="/contribute">{t('home.contribute')}</a>
+      <!-- Auch ohne eine Partie: Wer schon ein Konto hat (neues Gerät), meldet sich hier an. -->
+      {#if session.account.isGuest}<a class="contribute" href="/login">{t('menu.login')}</a>{/if}
     </div>
-
-    <a class="button secondary" href="/contribute">{t('home.contribute')}</a>
   </div>
+  <LevelMedal />
 {/if}
 
-{#snippet shortList(list: GameSummary[], max: number, expanded: boolean, toggle: () => void)}
-  {#each list.slice(0, expanded ? max : COLLAPSED) as g (g.id)}
-    {@render gameCard(g)}
-  {/each}
+{#snippet shortList(list: GameSummary[], max: number, expanded: boolean, toggle: () => void, always: GameSummary[] = [])}
+  <ul>
+    {#each [...list.slice(0, expanded ? max : COLLAPSED), ...always] as g (g.id)}
+      <li>{@render gameRow(g)}</li>
+    {/each}
+  </ul>
   {#if list.length > COLLAPSED}
-    <button class="secondary" aria-expanded={expanded} onclick={toggle}>
+    <button class="secondary more" aria-expanded={expanded} onclick={toggle}>
       {expanded ? t('home.showLess') : t('home.showMore', { n: Math.min(list.length, max) - COLLAPSED })}
     </button>
   {/if}
 {/snippet}
 
-{#snippet gameCard(g: GameSummary)}
-  <a class="card row between game" href={`/game/${g.id}`}>
-    <div class="row who">
-      <Avatar id={g.opponent?.id ?? null} avatar={g.opponent?.avatar ?? null} size={44} />
-      <div class="who-text">
-      <strong>{g.opponent?.nickname ?? (g.status === 'waiting' ? t('home.waitingForPlayer') : t('common.deletedPlayer'))}</strong>
-      <div class="muted">
-        {#if g.newResult}{t('home.gameOver')}{:else if g.status === 'finished' || g.status === 'forfeited' || g.status === 'cancelled'}{resultLabel(g)}{:else if g.status === 'waiting'}{t('home.inviteOpen')}{:else}{g.mode === 'random' ? t('common.randomOpponent') : t('home.friend')}{/if}
+{#snippet gameRow(g: GameSummary)}
+  {@const over = g.status === 'finished' || g.status === 'forfeited' || g.status === 'cancelled'}
+  <a class="game" href={`/game/${g.id}`}>
+    <Avatar id={g.opponent?.id ?? null} avatar={g.opponent?.avatar ?? null} flame={g.opponent?.flame ?? 0} size={36} />
+    <span class="who">
+      <strong>{g.opponent?.nickname ?? (g.status === 'waiting' ? t('home.openInvite') : t('common.deletedPlayer'))}</strong>
+      <span class="muted sub">
+        {#if g.newResult}{t('home.gameOver')}
+        {:else if over}{resultLabel(g)}
+        {:else if g.status === 'waiting'}{t('home.notAccepted')}
+        {:else}{g.mode === 'random' ? t('common.randomOpponent') : t('home.friend')}{#if !g.myTurn && g.opponent}&nbsp;· {t('home.waitingFor', { name: g.opponent.nickname })}{/if}{/if}
         {#if g.rematched && !g.newResult}<span class="badge">{t('home.rematched')}</span>{/if}
-      </div>
-      </div>
-    </div>
-    <div class="row">
-      {#if g.newResult}<span class="badge turn">{t('home.seeResult')}</span>
-      {:else if g.scores}<span class="score">{g.scores[g.mySlot]} : {g.scores[g.mySlot === 0 ? 1 : 0]}</span>{/if}
-      {#if g.myTurn && g.status === 'active'}<span class="badge turn">{t('home.turnBadge')}</span>{/if}
-    </div>
+      </span>
+    </span>
+    {#if g.newResult}<span class="badge turn">{t('home.seeResult')}</span>
+    {:else if g.scores}<span class="score">{g.scores[g.mySlot]} : {g.scores[g.mySlot === 0 ? 1 : 0]}</span>{/if}
+    {#if g.myTurn && g.status === 'active'}<span class="badge turn">{t('home.turnBadge')}</span>{/if}
   </a>
 {/snippet}
 
@@ -345,15 +306,21 @@
   .intro { margin-bottom: 1rem; text-align: center; }
   .intro h1 { font-size: 1.4rem; margin: 0 0 0.25rem; }
   .intro p { margin: 0; }
-  .bar { height: 8px; border-radius: 99px; background: var(--border); overflow: hidden; }
-  .fill { height: 100%; background: var(--primary); }
-  .game { text-decoration: none; color: var(--text); }
-  .who { gap: 0.75rem; min-width: 0; }
-  .who-text { min-width: 0; }
-  .profile-head { gap: 0.75rem; }
-  .profile-head h2 { margin: 0; }
-  .avatar-link { line-height: 0; border-radius: 50%; }
-  .small { font-size: 0.85rem; }
+  .play { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  .play > * { display: flex; align-items: center; justify-content: center; }
+  .last { margin: 0; }
+  .games { padding: 0.75rem; }
+  .games h2 { margin: 0 0 0.25rem; }
+  .games ul { list-style: none; margin: 0; padding: 0; }
+  .games li + li { border-top: 1px solid var(--border); }
+  .game { display: flex; align-items: center; gap: 0.6rem; min-height: 52px; padding: 0.25rem 0; text-decoration: none; color: var(--text); }
+  .game :global(.avatar) { flex: none; }
+  .who { flex: 1; display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+  .who strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sub { font-size: 0.8rem; }
+  .more { width: 100%; margin-top: 0.5rem; padding: 0.5rem; }
+  .links { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 1.5rem; }
+  .contribute { display: flex; align-items: center; min-height: 44px; font-size: 0.875rem; font-weight: 600; text-decoration: none; }
   .search { display: flex; align-items: center; justify-content: center; gap: 1.25rem; padding: 0.5rem 0; }
   .search .me { line-height: 0; animation: search-bob 2.4s ease-in-out infinite; }
   .search .vs { font-weight: 900; color: var(--primary); }
@@ -363,9 +330,5 @@
   @media (prefers-reduced-motion: reduce) {
     .search .me, .unknown { animation: none; }
   }
-  .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
-  .kpi { display: grid; gap: 0.1rem; background: var(--bg); border-radius: 10px; padding: 0.6rem 0.75rem; }
-  .kvalue { font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-  .klabel { font-size: 0.8rem; color: var(--muted); }
   .score { font-weight: 800; font-variant-numeric: tabular-nums; }
 </style>

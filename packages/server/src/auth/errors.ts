@@ -6,6 +6,7 @@ export type AuthErrorCode =
   | 'invalid_nickname'
   | 'nickname_taken'
   | 'invalid_avatar'
+  | 'avatar_locked'
   | 'rate_limited'
   | 'invalid_token'
   | 'invalid_code'

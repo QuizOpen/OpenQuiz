@@ -1,5 +1,6 @@
-import { DEFAULT_TIME_ZONE, LEADERBOARD_MIN_GAMES, weekStart } from '@openquiz/core';
+import { DEFAULT_TIME_ZONE, LEADERBOARD_MIN_GAMES, dayKey, weekStart } from '@openquiz/core';
 import type { Db } from '../db/types';
+import { flameColumns, flameOf } from './streak';
 
 export type LeaderboardKind = 'weekly' | 'elo' | 'authors';
 
@@ -8,6 +9,8 @@ export interface LeaderboardEntry {
   accountId: string;
   nickname: string;
   avatar: string | null;
+  /** Serientage, wenn eine Flamme am Avatar brennt, sonst 0. */
+  flame: number;
   isGuest: boolean;
   value: number;
   isMe: boolean;
@@ -47,7 +50,7 @@ export async function getLeaderboard(
   opts: LeaderboardOptions = {},
 ): Promise<Leaderboard> {
   const since = sinceFor(kind, opts);
-  return assemble(kind, since, await loadRanking(db, kind, since, opts.securedOnly ?? false), opts);
+  return assemble(kind, since, await loadRanking(db, kind, since, opts.securedOnly ?? false, todayOf(opts)), opts);
 }
 
 /**
@@ -71,7 +74,7 @@ export function createLeaderboards(opts: { db: Db; now?: () => Date; ttlMs?: num
       if (!hit || at.getTime() - hit.loadedAt >= ttlMs) {
         // Alte Wochen fallen weg; gleichzeitige Anfragen teilen sich eine Abfrage.
         for (const [k, v] of cache) if (at.getTime() - v.loadedAt >= ttlMs) cache.delete(k);
-        const ranking = loadRanking(opts.db, kind, since, securedOnly);
+        const ranking = loadRanking(opts.db, kind, since, securedOnly, todayOf(full));
         hit = { loadedAt: at.getTime(), ranking };
         cache.set(key, hit);
         ranking.catch(() => cache.get(key) === hit && cache.delete(key));
@@ -86,39 +89,43 @@ export type Leaderboards = ReturnType<typeof createLeaderboards>;
 const sinceFor = (kind: LeaderboardKind, opts: LeaderboardOptions): Date | null =>
   kind === 'weekly' ? weekStart(opts.now ?? new Date(), opts.timeZone ?? DEFAULT_TIME_ZONE) : null;
 
+const todayOf = (opts: LeaderboardOptions): string => dayKey(opts.now ?? new Date(), opts.timeZone ?? DEFAULT_TIME_ZONE);
+
 interface RankedRow {
   id: string;
   nickname: string;
   avatar: string | null;
+  flame: number;
   isGuest: boolean;
   value: number;
   rank: number;
 }
 
 /** Die ganze Liste in Platzierungsreihenfolge (bei Gleichstand: wer zuerst da war, dann `id`). */
-async function loadRanking(db: Db, kind: LeaderboardKind, since: Date | null, securedOnly: boolean): Promise<RankedRow[]> {
+async function loadRanking(db: Db, kind: LeaderboardKind, since: Date | null, securedOnly: boolean, today: string): Promise<RankedRow[]> {
   const base: Record<LeaderboardKind, string> = {
-    weekly: `SELECT a.id, a.nickname, a.avatar, a.is_guest, a.created_at, SUM(e.amount)::int AS value
+    weekly: `SELECT a.id, a.nickname, a.avatar, a.is_guest, a.created_at, ${flameColumns('a')}, SUM(e.amount)::int AS value
                FROM accounts a JOIN xp_events e ON e.account_id = a.id AND e.created_at >= $1
               WHERE a.deleted_at IS NULL AND a.games_played >= $2 AND ($3::boolean = false OR a.is_guest = false)
               GROUP BY a.id HAVING SUM(e.amount) > 0`,
-    elo: `SELECT a.id, a.nickname, a.avatar, a.is_guest, a.created_at, a.elo AS value
+    elo: `SELECT a.id, a.nickname, a.avatar, a.is_guest, a.created_at, ${flameColumns('a')}, a.elo AS value
             FROM accounts a
            WHERE a.deleted_at IS NULL AND a.games_played >= $2 AND ($3::boolean = false OR a.is_guest = false)
              AND $1::timestamptz IS NULL`,
-    authors: `SELECT a.id, a.nickname, a.avatar, a.is_guest, a.created_at, a.accepted_contributions AS value
+    authors: `SELECT a.id, a.nickname, a.avatar, a.is_guest, a.created_at, ${flameColumns('a')}, a.accepted_contributions AS value
                 FROM accounts a
                WHERE a.deleted_at IS NULL AND a.accepted_contributions >= 1 AND a.is_guest = false
                  AND $2::int IS NOT NULL AND $3::boolean IS NOT NULL AND $1::timestamptz IS NULL`,
   };
 
   const { rows } = await db.query<Record<string, any>>(
-    `SELECT id, nickname, avatar, is_guest, value, rank() OVER (ORDER BY value DESC)::int AS rank
+    `SELECT id, nickname, avatar, is_guest, streak_days, last_played_on, streak_shields, value,
+            rank() OVER (ORDER BY value DESC)::int AS rank
        FROM (${base[kind]}) scores
       ORDER BY value DESC, created_at, id`,
     [since, LEADERBOARD_MIN_GAMES, securedOnly],
   );
-  return rows.map((r) => ({ id: r.id, nickname: r.nickname, avatar: r.avatar ?? null, isGuest: r.is_guest, value: r.value, rank: r.rank }));
+  return rows.map((r) => ({ id: r.id, nickname: r.nickname, avatar: r.avatar ?? null, flame: flameOf(r, today), isGuest: r.is_guest, value: r.value, rank: r.rank }));
 }
 
 /** Sicht eines Betrachters auf eine Liste: Top-Plätze, sein Platz und bis zu zwei Plätze darüber und darunter. */
@@ -129,6 +136,7 @@ function assemble(kind: LeaderboardKind, since: Date | null, ranking: RankedRow[
     accountId: r.id,
     nickname: r.nickname,
     avatar: r.avatar,
+    flame: r.flame,
     isGuest: r.isGuest,
     value: r.value,
     isMe: r.id === opts.viewerId,

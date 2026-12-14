@@ -35,23 +35,31 @@ function normalizeForFilter(name: string): string {
     .replace(/[^a-z]/g, '');
 }
 
+export type NameProblem = 'length' | 'characters' | 'letter' | 'blocked' | 'reserved';
+
+/** Regeln für frei gewählte, für andere sichtbare Namen (Spitznamen und Clubnamen). */
+export function checkName(raw: string, opts: { allowReserved?: boolean } = {}): { name: string; problem: NameProblem | null } {
+  const name = raw.normalize('NFC').trim().replace(/\s+/g, ' ');
+  const result = (problem: NameProblem | null) => ({ name, problem });
+  if (name.length < 3 || name.length > 24) return result('length');
+  if (!/^[\p{L}\p{N}_ .-]+$/u.test(name)) return result('characters');
+  if (!/[\p{L}]/u.test(name)) return result('letter');
+  const folded = normalizeForFilter(name);
+  if (BLOCKED.some((word) => folded.includes(word))) return result('blocked');
+  if (!opts.allowReserved && RESERVED.some((word) => folded === word || folded.startsWith(word))) return result('reserved');
+  return result(null);
+}
+
+const NICKNAME_MESSAGES = {
+  length: 'Der Spitzname muss 3 bis 24 Zeichen lang sein',
+  characters: 'Erlaubt sind Buchstaben, Ziffern, Leerzeichen, Punkt, Bindestrich und Unterstrich',
+  letter: 'Der Spitzname braucht mindestens einen Buchstaben',
+  blocked: 'Dieser Spitzname ist nicht erlaubt',
+  reserved: 'Dieser Spitzname ist reserviert',
+} as const satisfies Record<NameProblem, string>;
+
 export function validateNickname(raw: string, opts: { allowReserved?: boolean } = {}): string {
-  const nickname = raw.normalize('NFC').trim().replace(/\s+/g, ' ');
-  if (nickname.length < 3 || nickname.length > 24) {
-    throw new AuthError('invalid_nickname', 'Der Spitzname muss 3 bis 24 Zeichen lang sein');
-  }
-  if (!/^[\p{L}\p{N}_ .-]+$/u.test(nickname)) {
-    throw new AuthError('invalid_nickname', 'Erlaubt sind Buchstaben, Ziffern, Leerzeichen, Punkt, Bindestrich und Unterstrich');
-  }
-  if (!/[\p{L}]/u.test(nickname)) {
-    throw new AuthError('invalid_nickname', 'Der Spitzname braucht mindestens einen Buchstaben');
-  }
-  const folded = normalizeForFilter(nickname);
-  if (BLOCKED.some((word) => folded.includes(word))) {
-    throw new AuthError('invalid_nickname', 'Dieser Spitzname ist nicht erlaubt');
-  }
-  if (!opts.allowReserved && RESERVED.some((word) => folded === word || folded.startsWith(word))) {
-    throw new AuthError('invalid_nickname', 'Dieser Spitzname ist reserviert');
-  }
-  return nickname;
+  const { name, problem } = checkName(raw, opts);
+  if (problem) throw new AuthError('invalid_nickname', NICKNAME_MESSAGES[problem]);
+  return name;
 }

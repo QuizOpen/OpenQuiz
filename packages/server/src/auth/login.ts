@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { dayKey } from '@openquiz/core';
 import type { Queryable } from '../db/types';
 import { mergeGuestInto } from './merge';
 import { ACCOUNT_COLUMNS, mapAccount, type Account } from './account-model';
@@ -197,7 +198,7 @@ async function complete(
   if (existingRes.rows[0]) {
     account = mapAccount(existingRes.rows[0]);
     if (guestRes.rows[0]) {
-      await mergeGuestInto(tx, guestRes.rows[0].id, account.id);
+      await mergeGuestInto(tx, guestRes.rows[0].id, account.id, dayKey(now, deps.timeZone));
       mergedGuest = true;
       // Nach dem Zusammenführen den neuen Stand (XP, Partien, Serie) laden.
       const refreshed = await tx.query(`SELECT ${ACCOUNT_COLUMNS} FROM accounts WHERE id = $1`, [account.id]);

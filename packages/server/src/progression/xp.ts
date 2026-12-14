@@ -1,6 +1,6 @@
 import type { Queryable } from '../db/types';
 
-export type XpReason = 'game' | 'streak' | 'contribution' | 'correction';
+export type XpReason = 'game' | 'streak' | 'contribution' | 'correction' | 'mastery';
 
 /** Vergibt XP und hält das Ereignis fest. */
 export async function awardXp(

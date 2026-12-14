@@ -1,4 +1,5 @@
 import { AuthError, normalizeEmail } from './auth';
+import { leaveAllClubs } from './clubs/membership';
 import { GameError, forfeitGame } from './games';
 import { QuestionError, requirePermission } from './questions';
 import type { Services } from './services';
@@ -27,7 +28,7 @@ export async function adminDeleteAccount(
  * Gäste und registrierte Konten gehen denselben Weg.
  *
  * Verschwindet: das Konto mit Spitzname, Avatar, E-Mail-Adresse, Fortschritt, Sitzungen und Geräten für
- * Benachrichtigungen, Freunden, Blockierungen, Einladungslinks, Meldungen und gesehenen Fragen; dazu offene
+ * Benachrichtigungen, Freunden, Blockierungen, Einladungslinks, Clubmitgliedschaften, Meldungen und gesehenen Fragen; dazu offene
  * Login-Links und die Zähler gegen Missbrauch zur E-Mail-Adresse. Das erledigen die Fremdschlüssel von `accounts`
  * (`ON DELETE CASCADE` oder `SET NULL`); neue Tabellen mit Verweis auf ein Konto erzwingt der Test in auth.test.ts.
  *
@@ -91,6 +92,7 @@ export async function deleteAccount(services: Pick<Services, 'db' | 'games'>, ac
       await tx.query('DELETE FROM login_tokens WHERE email = $1', [email]);
       await tx.query('DELETE FROM rate_limit_events WHERE key = $1', [`login:email:${normalizeEmail(email)}`]);
     }
+    await leaveAllClubs(tx, accountId);
     await tx.query('DELETE FROM accounts WHERE id = $1', [accountId]);
   });
 }

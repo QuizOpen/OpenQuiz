@@ -1,8 +1,8 @@
 <script lang="ts">
   import { t } from '#lib/i18n.svelte.ts';
 
-  /** Vollständiger Einladungslink. */
-  let { link }: { link: string } = $props();
+  /** Vollständiger Einladungslink; `text` steht beim Teilen davor (ohne Angabe: Einladung zur Partie). */
+  let { link, text }: { link: string; text?: string } = $props();
 
   let input = $state<HTMLInputElement>();
   let copied = $state(false);
@@ -24,7 +24,7 @@
   async function share() {
     if (navigator.share) {
       try {
-        await navigator.share({ title: 'OpenQuiz', text: t('game.shareText'), url: link });
+        await navigator.share({ title: 'OpenQuiz', text: text ?? t('game.shareText'), url: link });
         return;
       } catch {
         /* abgebrochen: Link wird kopiert */

@@ -320,6 +320,27 @@ describe('Benachrichtigungsdienst', () => {
     expect((await listNotifications(env.deps.db, a, 0)).items).toEqual([expect.objectContaining({ kind: 'last_call', gameId })]);
   });
 
+  it('nennt in der Serien-Warnung die Länge der Serie und den Gegner, in der Sprache der Partie', async () => {
+    const { a, b, sent, sender } = await setup();
+    await env.deps.db.query('UPDATE accounts SET streak_days = 16 WHERE id = $1', [a]);
+    const g: GameDeps = { db: env.deps.db, now: env.deps.now, rng: env.deps.rng };
+    const { inviteCode } = await createFriendGame(g, a);
+    const { gameId } = await joinFriendGame(g, inviteCode, b);
+    await addSubscription(env.deps.db, a, { channel: 'fcm', endpoint: 'tok' }, env.clock.now);
+    const notifier = createNotifier({ db: env.deps.db, now: env.deps.now, senders: { fcm: sender('fcm') } });
+
+    await notifier.notify({ accountId: a, gameId, kind: 'streak' });
+    // Zugestellt wird im Hintergrund; erst danach die Sprache wechseln.
+    await notifier.settled();
+    await env.deps.db.query("UPDATE games SET language = 'en'");
+    await notifier.notify({ accountId: a, gameId, kind: 'streak' });
+    await notifier.settled();
+    expect(sent.map((s) => [s.payload.title, s.payload.body])).toEqual([
+      ['Deine Serie wartet', '16 Tage in Folge. Du bist gegen Bob am Zug.'],
+      ['Your streak is waiting', '16 days in a row. It is your turn against Bob.'],
+    ]);
+  });
+
   it('legt zuerst ein Postfach-Eintrag an und stellt dann an alle Geräte zu', async () => {
     const { a, b, sent, sender } = await setup();
     const { gameId } = await (async () => {

@@ -27,12 +27,27 @@ const CATALOG = {
   'Der Spitzname braucht mindestens einen Buchstaben': 'The nickname needs at least one letter',
   'Der Spitzname muss 3 bis 24 Zeichen lang sein': 'The nickname must be 3 to 24 characters long',
   'Diesen Avatar gibt es nicht': 'This avatar does not exist',
+  'Dafür brauchst du Level {level}': 'You need level {level} for this',
   'Dieser Spitzname ist nicht erlaubt': 'This nickname is not allowed',
   'Dieser Spitzname ist reserviert': 'This nickname is reserved',
   'Dieser Spitzname ist schon vergeben': 'This nickname is already taken',
   'Erlaubt sind Buchstaben, Ziffern, Leerzeichen, Punkt, Bindestrich und Unterstrich':
     'Allowed are letters, digits, spaces, period, hyphen and underscore',
   'Konto nicht gefunden': 'Account not found',
+
+  // --- Clubs --------------------------------------------------------------------
+  'Club nicht gefunden': 'Club not found',
+  'Das darf nur, wer den Club verwaltet': 'Only the club manager can do this',
+  'Dieser Spieler ist nicht in diesem Club': 'This player is not in this club',
+  'Dieser Clublink gilt nicht mehr': 'This club link is no longer valid',
+  'Dieser Club ist voll.': 'This club is full.',
+  'Du kannst in höchstens {limit} Clubs sein.': 'You can be in at most {limit} clubs.',
+  'Zum Gründen eines Clubs brauchst du ein gesichertes Konto': 'You need a secured account to found a club',
+  'Diese Sprache gibt es nicht': 'This language does not exist',
+  'Der Clubname muss 3 bis 24 Zeichen lang sein': 'The club name must be 3 to 24 characters long',
+  'Der Clubname braucht mindestens einen Buchstaben': 'The club name needs at least one letter',
+  'Dieser Clubname ist nicht erlaubt': 'This club name is not allowed',
+  'Dieser Clubname ist reserviert': 'This club name is reserved',
 
   // --- Partien ------------------------------------------------------------------
   'Partie nicht gefunden': 'Game not found',
@@ -44,6 +59,7 @@ const CATALOG = {
   'Das ist keine offene Revanche': 'This is not an open rematch',
   'Nur der Eingeladene kann die Revanche ablehnen': 'Only the invited player can decline the rematch',
   'Du hast die Revanche schon angenommen': 'You have already accepted the rematch',
+  'Du hast die Herausforderung schon angenommen': 'You have already accepted the challenge',
   'Diese Einladung gibt es nicht mehr': 'This invitation no longer exists',
   'Diese Einladung ist abgelaufen': 'This invitation has expired',
   'Nur der Einladende kann die Einladung zurückziehen': 'Only the inviting player can withdraw the invitation',
@@ -147,6 +163,8 @@ const CATALOG = {
   'Dir bleiben weniger als {hours} Stunden für deinen Zug gegen {name}.':
     'You have less than {hours} hours left for your move against {name}.',
   'Lange nicht gesehen': 'Long time no see',
+  'Deine Serie wartet': 'Your streak is waiting',
+  '{days} Tage in Folge. Du bist gegen {name} am Zug.': '{days} days in a row. It is your turn against {name}.',
   'Du bist in deiner Partie gegen {name} am Zug.': 'It is your turn in your game against {name}.',
   'Gewonnen oder verloren? Sieh dir das Ergebnis gegen {name} an.': 'Won or lost? See your result against {name}.',
   'Deine Partie gegen {name} ist verfallen.': 'Your game against {name} has expired.',

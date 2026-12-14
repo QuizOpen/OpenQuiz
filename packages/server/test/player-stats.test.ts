@@ -25,7 +25,7 @@ describe('Statistik eines Spielers', () => {
     await createFriendGame(deps, a); // offene Einladung zählt nicht
     const { inviteCode } = await createFriendGame(deps, a);
     await joinFriendGame(deps, inviteCode, b); // laufende Partie zählt nicht
-    expect(await getPlayerStats(deps.db, a)).toEqual({
+    expect(await getPlayerStats(deps.db, a, '2026-01-01')).toEqual({
       played: 0, won: 0, lost: 0, drawn: 0, answers: 0, correct: 0, accuracy: null, categories: [],
       mostChosen: null, leastChosen: null, mostWonAgainst: [], mostLostAgainst: [],
     });
@@ -39,12 +39,12 @@ describe('Statistik eines Spielers', () => {
     await playFriendGame(deps, b, a, [false, true]); // a gewinnt als Platz 1
     await playFriendGame(deps, a, b, [true, true]); // Unentschieden
 
-    const s = await getPlayerStats(deps.db, a);
+    const s = await getPlayerStats(deps.db, a, '2026-01-01');
     expect(s).toMatchObject({ played: 4, won: 2, lost: 1, drawn: 1 });
     const vsB = { accountId: b, nickname: await nickname(b), played: 4, won: 2, lost: 1, drawn: 1 };
     expect(s.mostWonAgainst).toEqual([expect.objectContaining(vsB)]);
     expect(s.mostLostAgainst).toEqual([expect.objectContaining(vsB)]);
-    expect(await getPlayerStats(deps.db, b)).toMatchObject({ played: 4, won: 1, lost: 2, drawn: 1 });
+    expect(await getPlayerStats(deps.db, b, '2026-01-01')).toMatchObject({ played: 4, won: 1, lost: 2, drawn: 1 });
   });
 
   it('wertet eine Aufgabe als Niederlage des Aufgebenden', async () => {
@@ -53,10 +53,11 @@ describe('Statistik eines Spielers', () => {
     const { inviteCode } = await createFriendGame(deps, a);
     const { gameId } = await joinFriendGame(deps, inviteCode, b);
     await forfeitGame(deps, gameId, b);
-    expect(await getPlayerStats(deps.db, a)).toMatchObject({ played: 1, won: 1, lost: 0 });
-    expect(await getPlayerStats(deps.db, b)).toMatchObject({ played: 1, won: 0, lost: 1, mostWonAgainst: [] });
+    expect(await getPlayerStats(deps.db, a, '2026-01-01')).toMatchObject({ played: 1, won: 1, lost: 0 });
+    expect(await getPlayerStats(deps.db, b, '2026-01-01')).toMatchObject({ played: 1, won: 0, lost: 1, mostWonAgainst: [] });
   });
 
+  // Sieben ganze Partien: gegen echtes PostgreSQL dauert das um die 6 s.
   it('ordnet die Gegner nach Siegen bzw. Niederlagen', async () => {
     const me = await makeAccount(deps.db);
     const often = await makeAccount(deps.db);
@@ -70,11 +71,11 @@ describe('Statistik eines Spielers', () => {
     await playFriendGame(deps, me, strong, [false, true]);
     await playFriendGame(deps, me, once, [false, true]);
 
-    const s = await getPlayerStats(deps.db, me);
+    const s = await getPlayerStats(deps.db, me, '2026-01-01');
     expect(s).toMatchObject({ played: 7, won: 3, lost: 4, drawn: 0 });
     expect(s.mostWonAgainst.map((o) => [o.accountId, o.won])).toEqual([[often, 2], [once, 1]]);
     expect(s.mostLostAgainst.map((o) => [o.accountId, o.lost])).toEqual([[strong, 3], [once, 1]]);
-  });
+  }, 20_000);
 
   it('zählt Partien gegen gelöschte Gegner mit, nennt diese aber nicht', async () => {
     const a = await makeAccount(deps.db);
@@ -86,7 +87,7 @@ describe('Statistik eines Spielers', () => {
     await playFriendGame(deps, a, c, [false, true]);
     await deps.db.query('DELETE FROM accounts WHERE id = $1', [c]); // Spalte in games wird NULL
 
-    const s = await getPlayerStats(deps.db, a);
+    const s = await getPlayerStats(deps.db, a, '2026-01-01');
     expect(s).toMatchObject({ played: 3, won: 2, lost: 1, mostWonAgainst: [], mostLostAgainst: [] });
   });
 });
@@ -98,10 +99,10 @@ describe('Trefferquote und Kategorien', () => {
     const a = await makeAccount(deps.db);
     const b = await makeAccount(deps.db);
     await playFriendGame(deps, a, b, [true, false]);
-    const sa = await getPlayerStats(deps.db, a);
+    const sa = await getPlayerStats(deps.db, a, '2026-01-01');
     expect(sa).toMatchObject({ answers: perPlayer, correct: perPlayer, accuracy: 1 });
     expect(sa.categories.reduce((n, c) => n + c.answers, 0)).toBe(perPlayer);
-    const sb = await getPlayerStats(deps.db, b);
+    const sb = await getPlayerStats(deps.db, b, '2026-01-01');
     expect(sb).toMatchObject({ answers: perPlayer, correct: 0, accuracy: 0 });
     expect(sb.categories.every((c) => c.rate === 0 && c.name.length > 0)).toBe(true);
   });
@@ -110,7 +111,7 @@ describe('Trefferquote und Kategorien', () => {
     const a = await makeAccount(deps.db);
     const b = await makeAccount(deps.db);
     await playFriendGame(deps, a, b, [true, false]); // a wählt die Runden 0, 2, …, b die Runden 1, 3, …
-    const sa = await getPlayerStats(deps.db, a);
+    const sa = await getPlayerStats(deps.db, a, '2026-01-01');
     expect(sa.mostChosen).toMatchObject({ picks: expect.any(Number), offered: expect.any(Number) });
     expect(sa.mostChosen!.picks).toBeGreaterThanOrEqual(1);
     expect(sa.mostChosen!.picks).toBeLessThanOrEqual(Math.ceil(GAME_CONFIG.rounds / 2));
@@ -120,14 +121,14 @@ describe('Trefferquote und Kategorien', () => {
     const a = await makeAccount(deps.db);
     const b = await makeAccount(deps.db);
     const old = await playFriendGame(deps, a, b, [true, false]);
-    const before = await getPlayerStats(deps.db, a);
+    const before = await getPlayerStats(deps.db, a, '2026-01-01');
     const { gameId } = await startRematch(deps, old, a);
     await playOut(deps, gameId, [a, b], [true, true], 4); // a wählt und beantwortet seine Fragen
-    const during = await getPlayerStats(deps.db, a);
+    const during = await getPlayerStats(deps.db, a, '2026-01-01');
     expect(during.answers).toBeGreaterThan(before.answers); // läuft noch: Antworten zählen
     await declineRematch(deps, gameId, b);
-    expect(await getPlayerStats(deps.db, a)).toEqual(before);
-    expect(await getPlayerStats(deps.db, b)).toMatchObject({ played: 1, answers: perPlayer, correct: 0 });
+    expect(await getPlayerStats(deps.db, a, '2026-01-01')).toEqual(before);
+    expect(await getPlayerStats(deps.db, b, '2026-01-01')).toMatchObject({ played: 1, answers: perPlayer, correct: 0 });
   });
 });
 
@@ -169,7 +170,7 @@ describe('Häufigste und seltenste Kategorie', () => {
 
 describe('Reihenfolge der Gegnerlisten', () => {
   const opp = (accountId: string, won: number, lost: number, drawn = 0): OpponentTally => ({
-    accountId, nickname: accountId, avatar: null, isGuest: false, played: won + lost + drawn, won, lost, drawn,
+    accountId, nickname: accountId, avatar: null, flame: 0, isGuest: false, played: won + lost + drawn, won, lost, drawn,
   });
 
   it('nimmt bei gleich vielen Siegen erst die deutlichere Bilanz, dann mehr Partien, dann die Konto-ID', () => {

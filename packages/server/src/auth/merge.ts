@@ -1,4 +1,5 @@
 import type { AccountTransfer, Queryable } from '../db/types';
+import { clubAccountTransfer } from '../clubs/accounts';
 import { gameAccountTransfer } from '../games/accounts';
 import { progressAccountTransfer } from '../progression/accounts';
 import { pushAccountTransfer } from '../push/accounts';
@@ -18,6 +19,7 @@ const authAccountTransfer: AccountTransfer = {
 export const ACCOUNT_TRANSFERS: readonly AccountTransfer[] = [
   authAccountTransfer,
   gameAccountTransfer,
+  clubAccountTransfer,
   questionAccountTransfer,
   progressAccountTransfer,
   pushAccountTransfer,
@@ -25,7 +27,7 @@ export const ACCOUNT_TRANSFERS: readonly AccountTransfer[] = [
 ];
 
 /** Übernimmt alles eines Gastes in ein bestehendes Konto und löscht den Gast. */
-export async function mergeGuestInto(tx: Queryable, guestId: string, targetId: string): Promise<void> {
-  for (const module of ACCOUNT_TRANSFERS) await module.transfer(tx, guestId, targetId);
+export async function mergeGuestInto(tx: Queryable, guestId: string, targetId: string, today: string): Promise<void> {
+  for (const module of ACCOUNT_TRANSFERS) await module.transfer(tx, guestId, targetId, today);
   await tx.query('DELETE FROM accounts WHERE id = $1', [guestId]);
 }

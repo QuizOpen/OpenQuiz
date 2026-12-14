@@ -1,4 +1,8 @@
 <script lang="ts">
+  import { CLUB, flameDays } from '@openquiz/core';
+  import HeadToHead from '#lib/HeadToHead.svelte';
+  import Coin from '#lib/Coin.svelte';
+  import LevelMedal from '#lib/LevelMedal.svelte';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { onMount, untrack } from 'svelte';
@@ -97,7 +101,7 @@
 
   /** Lehnt die Revanche ab; die Partie ist dann abgebrochen. */
   async function declineRematch() {
-    if (!confirm(t('game.confirmDecline'))) return;
+    if (!confirm(t(detail?.challenge ? 'game.confirmDeclineChallenge' : 'game.confirmDecline'))) return;
     try {
       turnFlow.show(await api('POST', '/games/:id/rematch/decline', { params: { id } }));
     } catch (e) {
@@ -162,11 +166,26 @@
     if (!opponent) return;
     try {
       await api('POST', '/friends/:accountId', { params: { accountId: opponent.id } });
+      savedFriend = true;
       if (ui.detail) ui.detail = { ...ui.detail, opponentIsFriend: true };
     } catch (e) {
       fail(e);
     }
   }
+
+  /** Eben als Freund gespeichert: kurze Bestätigung an der Stelle des Knopfs. */
+  let savedFriend = $state(false);
+
+  /** Was die Partie in den gemeinsamen Clubs gebracht hat, je Art in einer Zeile. Nach einer Niederlage steht nichts da. */
+  const clubLines = $derived.by(() => {
+    const results = detail?.clubResults ?? [];
+    const lost = !!view && view.winner !== 'draw' && view.winner !== mySlot;
+    return {
+      scored: results.filter((r) => (r.points ?? 0) > 0),
+      overLimit: lost ? [] : results.filter((r) => r.points === null),
+    };
+  });
+  const signed = (n: number) => (n < 0 ? `−${-n}` : `+${n}`);
 
   /** Startet sofort eine neue Partie gegen denselben Gegner. */
   async function rematch() {
@@ -216,6 +235,7 @@
     reportComment = {};
     reporting = null;
     reportState = {};
+    savedFriend = false;
     unchangedPolls = 0;
     void load();
   });
@@ -237,8 +257,8 @@
     return view.winner === mySlot ? { text: t('game.won'), cls: 'pill-ok' } : { text: t('game.lost'), cls: 'pill-bad' };
   });
   const opponentName = $derived(detail?.opponent?.nickname ?? (detail?.status === 'waiting' ? '…' : t('common.deletedPlayer')));
-  const me = $derived({ id: session.account?.id ?? null, avatar: session.account?.avatar ?? null, nickname: session.account?.nickname ?? t('game.you') });
-  const opponent = $derived({ id: detail?.opponent?.id ?? null, avatar: detail?.opponent?.avatar ?? null, nickname: opponentName });
+  const me = $derived({ id: session.account?.id ?? null, avatar: session.account?.avatar ?? null, flame: flameDays(session.account?.streakDays ?? 0), nickname: session.account?.nickname ?? t('game.you') });
+  const opponent = $derived({ id: detail?.opponent?.id ?? null, avatar: detail?.opponent?.avatar ?? null, flame: detail?.opponent?.flame ?? 0, nickname: opponentName });
   const modeLabel = $derived(detail?.mode === 'random' ? t('common.randomOpponent') : t('game.friendGame'));
   /** Zu Beginn (noch keine eigene Antwort) stehen sich die Avatare groß gegenüber, außerhalb einer laufenden Frage. */
   const duelStart = $derived(
@@ -254,6 +274,8 @@
     seenId = id;
     // Schlägt das fehl, bleibt die Partie auf der Startseite als neu stehen; der nächste Aufruf versucht es wieder.
     void api('POST', '/games/:id/seen', { params: { id } }).catch(() => (seenId = ''));
+    // Die Partie hat XP gebracht: neu laden, damit ein Levelaufstieg hier seine Medaille bekommt.
+    void session.refresh().catch(() => {});
   });
 
   // Sieg: Konfetti, einmal je Partie und Gerät (auch wenn man das Ende erst später öffnet).
@@ -296,13 +318,17 @@
   </div>
 {:else if detail.status === 'cancelled'}
   <div class="card stack">
-    <h1>{detail.lapsed ? t('game.lapsedTitle') : t('game.cancelledTitle')}</h1>
+    <h1>{detail.lapsed ? t('game.lapsedTitle') : t(detail.challenge ? 'home.challengeDeclined' : 'game.cancelledTitle')}</h1>
     <div class="finale">
-      <div class="finalist"><Avatar id={me.id} avatar={me.avatar} size={64} /><span class="fname">{me.nickname}</span></div>
-      <div class="finalist"><Avatar id={opponent.id} avatar={opponent.avatar} size={64} /><span class="fname">{opponentName}</span></div>
+      <div class="finalist"><Avatar id={me.id} avatar={me.avatar} flame={me.flame} size={64} /><span class="fname">{me.nickname}</span></div>
+      <div class="finalist"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={64} /><span class="fname">{opponentName}</span></div>
     </div>
     <p class="muted">
-      {detail.lapsed ? t('game.lapsedText') : view?.mySlot === 1 ? t('game.cancelledByYou') : t('game.cancelledByOpponent', { name: opponentName })}
+      {detail.lapsed
+        ? t('game.lapsedText')
+        : view?.mySlot === 1
+          ? t(detail.challenge ? 'game.challengeDeclinedByYou' : 'game.cancelledByYou')
+          : t(detail.challenge ? 'game.challengeDeclinedByOpponent' : 'game.cancelledByOpponent', { name: opponentName })}
     </p>
     <NextGame currentId={id} newOpponent />
     <a class="button secondary" href="/">{t('common.home')}</a>
@@ -311,22 +337,28 @@
   <div class="stack">
     {#if detail.canDeclineRematch}
       <div class="card stack rematch-invite" role="status">
-        <p><strong>{t('game.rematchInvited', { name: opponentName })}</strong></p>
-        <button class="danger" onclick={declineRematch}>{t('game.rematchDecline')}</button>
+        {#if detail.challenge}
+          <p><strong>{detail.challenge.clubName
+                ? t('game.challengedInClub', { name: opponentName, club: detail.challenge.clubName })
+                : t('game.challenged', { name: opponentName })}</strong></p>
+        {:else}
+          <p><strong>{t('game.rematchInvited', { name: opponentName })}</strong></p>
+        {/if}
+        <button class="danger" onclick={declineRematch}>{detail.challenge ? t('game.challengeDecline') : t('game.rematchDecline')}</button>
       </div>
     {/if}
     {#if duelStart}
       <DuelStage me={{ ...me, score: view.scores[mySlot] }} opponent={{ ...opponent, score: view.scores[mySlot === 0 ? 1 : 0] }} mode={modeLabel} />
-    {:else}
+    {:else if !result || question}
       <div class="card scoreboard">
         <div class="player">
-          <Avatar id={me.id} avatar={me.avatar} size={48} />
+          <Avatar id={me.id} avatar={me.avatar} flame={me.flame} size={48} />
           <div class="muted pname">{me.nickname}</div>
           <div class="big">{view.scores[mySlot]}</div>
         </div>
         <div class="muted">{modeLabel}</div>
         <div class="player">
-          <Avatar id={opponent.id} avatar={opponent.avatar} size={48} />
+          <Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={48} />
           <div class="muted pname">{opponentName}</div>
           <div class="big">{view.scores[mySlot === 0 ? 1 : 0]}</div>
         </div>
@@ -356,8 +388,8 @@
               disabled={busy || !!feedback}
               onclick={() => turnFlow.answer(i)}
               >{text}{#if mine || theirs}<span class="pins"
-                  >{#if mine}<span class="pin"><Avatar id={me.id} avatar={me.avatar} size={32} label={t('game.youChose')} /></span>{/if}{#if theirs}<span class="pin theirs"
-                      ><Avatar id={opponent.id} avatar={opponent.avatar} size={32} label={t('game.opponentChose', { name: opponentName })} /></span
+                  >{#if mine}<span class="pin"><Avatar id={me.id} avatar={me.avatar} flame={me.flame} size={32} label={t('game.youChose')} /></span>{/if}{#if theirs}<span class="pin theirs"
+                      ><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={32} label={t('game.opponentChose', { name: opponentName })} /></span
                     >{/if}</span
                 >{/if}</button>
           {/each}
@@ -366,36 +398,65 @@
               {feedback.correct ? t('game.correct') : feedback.timedOut ? t('game.timeUp') : t('game.wrong')}
             </p>
             {#if feedback.opponent && feedback.opponent.choice === null}
-              <p class="muted opp-timeout"><span class="pin-inline"><Avatar id={opponent.id} avatar={opponent.avatar} size={24} /></span>{t('game.opponentTimedOut', { name: opponentName })}</p>
+              <p class="muted opp-timeout"><span class="pin-inline"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={24} /></span>{t('game.opponentTimedOut', { name: opponentName })}</p>
             {/if}
           {/if}
         </div>
       </div>
     {:else if result}
-      <div class="card stack">
+      <LevelMedal delayMs={1500} />
+      <div class="card result">
+        <h1 class={result.cls}>{result.text}</h1>
+        <p class="muted mode">{modeLabel}{#if detail.eloChange !== null}&nbsp;· Elo {signed(detail.eloChange)}{/if}</p>
+        {#if detail.status === 'forfeited'}<p class="muted mode">{t('game.forfeited')}</p>{/if}
         <div class="finale" class:draw={view.winner === 'draw'}>
           {#each [{ p: me, slot: mySlot }, { p: opponent, slot: mySlot === 0 ? 1 : 0 }] as side (side.slot)}
             <div class="finalist" class:winner={view.winner === side.slot} class:loser={view.winner !== 'draw' && view.winner !== side.slot}>
               <div class="portrait">
-                <Avatar id={side.p.id} avatar={side.p.avatar} size={view.winner === side.slot ? 80 : 64} />
-                {#if view.winner === side.slot}<span class="trophy" aria-hidden="true">🏆</span>{/if}
+                <Avatar id={side.p.id} avatar={side.p.avatar} flame={side.p.flame} size={view.winner === side.slot ? 80 : 64} />
               </div>
-              <span class="fname">{side.p.nickname}</span>
+              <span class="fname">
+                {#if view.winner === side.slot}<span class="trophy" aria-hidden="true">🏆</span>{/if}
+                {side.p.nickname}
+              </span>
+              <strong class="big">{view.scores[side.slot]}</strong>
             </div>
           {/each}
         </div>
-        <h1 class={result.cls}>{result.text}</h1>
-        {#if detail.status === 'forfeited'}<p class="muted">{t('game.forfeited')}</p>{/if}
-        {#if detail.eloChange !== null}
-          <p>Elo: <strong>{detail.eloChange >= 0 ? '+' : ''}{detail.eloChange}</strong></p>
+
+        {#if detail.record}<div class="fact"><HeadToHead record={detail.record} name={opponentName} /></div>{/if}
+        {#each detail.mastery as m (`${m.categoryId}-${m.tier}`)}
+          <p class="fact mastery">
+            <Coin tier={m.tier} />
+            <a href="/stats">{t('mastery.reached', { tier: t(`mastery.tier${m.tier as 1 | 2 | 3}`), category: catName(m.categoryId) })}</a>
+            <strong class="pill-ok">+{m.xp} XP</strong>
+          </p>
+        {/each}
+        {#if clubLines.scored.length}
+          <p class="fact row between">
+            <strong class="pill-ok">{t('club.earned', { n: clubLines.scored[0]!.points ?? 0 })}</strong>
+            <span class="clubs">
+              {#each clubLines.scored as c (c.clubId)}<a href={`/club/${c.clubId}`}>{c.name}</a>{/each}
+            </span>
+          </p>
         {/if}
-        <div class="row wrap">
+        {#if clubLines.overLimit.length}
+          <p class="fact muted small">
+            <span class="clubs">{#each clubLines.overLimit as c (c.clubId)}<a href={`/club/${c.clubId}`}>{c.name}</a>{/each}</span>:
+            {t('club.weekLimit', { n: CLUB.countedPerPairPerWeek })}
+          </p>
+        {/if}
+        {#if detail.opponent && (!detail.opponentIsFriend || savedFriend)}
+          <p class="fact" aria-live="polite">
+            {#if detail.opponentIsFriend}<span class="muted small">{t('friends.added')}</span>
+            {:else}<button class="textlink" onclick={addFriend}>{t('friends.add')}</button>{/if}
+          </p>
+        {/if}
+
+        <div class="actions-end">
           {#if detail.opponent}<button onclick={rematch}>{t('game.rematch')}</button>{/if}
-          <NextGame currentId={id} newOpponent />
-          {#if detail.opponent && !detail.opponentIsFriend}<button class="secondary" onclick={addFriend}>{t('friends.add')}</button>{/if}
-          <a class="button secondary" href="/">{t('common.home')}</a>
+          <NextGame currentId={id} newOpponent compact />
         </div>
-        {#if detail.opponent && detail.opponentIsFriend}<p class="muted small">{t('friends.added')}</p>{/if}
       </div>
     {:else if myTurn && turn?.action === 'choose_category'}
       <div class="card stack">
@@ -426,7 +487,7 @@
     {:else}
       <div class="card stack">
         <div class="waiting">
-          <span class="thinker"><Avatar id={opponent.id} avatar={opponent.avatar} size={56} /><span class="thought" aria-hidden="true"><span></span><span></span><span></span></span></span>
+          <span class="thinker"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={56} /><span class="thought" aria-hidden="true"><span></span><span></span><span></span></span></span>
           <h2>{t('game.opponentsTurn', { name: opponentName })}</h2>
         </div>
         {#if APP_MODE || (notifications.enabled && notifications.push)}
@@ -445,8 +506,8 @@
       <div class="rounds">
         <div class="round head">
           <h2>{t('game.rounds')}</h2>
-          <span class="who"><Avatar id={me.id} avatar={me.avatar} size={28} label={t('game.yourAnswers')} /></span>
-          <span class="who"><Avatar id={opponent.id} avatar={opponent.avatar} size={28} label={t('game.opponentAnswers')} /></span>
+          <span class="who"><Avatar id={me.id} avatar={me.avatar} flame={me.flame} size={28} label={t('game.yourAnswers')} /></span>
+          <span class="who"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={28} label={t('game.opponentAnswers')} /></span>
         </div>
         {#each view.rounds as r, i (i)}
           {@const current = turn?.roundIndex === i && detail.status === 'active'}
@@ -469,13 +530,13 @@
                       {#each q.answers as text, n (n)}
                         <li class:ok={n === q.correctIndex} class:bad={n === q.myChoice && !q.correct} class:theirs={q.opponentAnswer?.choice === n}>
                           {text}{#if n === q.correctIndex}&nbsp;✓{/if}{#if n === q.myChoice}&nbsp;<span class="muted">{t('game.yourChoice')}</span>{/if}
-                          {#if q.opponentAnswer?.choice === n}<span class="rpin"><Avatar id={opponent.id} avatar={opponent.avatar} size={22} label={t('game.opponentChose', { name: opponentName })} /></span>{/if}
+                          {#if q.opponentAnswer?.choice === n}<span class="rpin"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={22} label={t('game.opponentChose', { name: opponentName })} /></span>{/if}
                         </li>
                       {/each}
                     </ul>
                     {#if q.myChoice === null}<p class="muted small">{t('game.timeUp')}</p>{/if}
                     {#if q.opponentAnswer && q.opponentAnswer.choice === null}
-                      <p class="muted small opp-timeout"><span class="pin-inline"><Avatar id={opponent.id} avatar={opponent.avatar} size={20} /></span>{t('game.opponentTimedOut', { name: opponentName })}</p>
+                      <p class="muted small opp-timeout"><span class="pin-inline"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={20} /></span>{t('game.opponentTimedOut', { name: opponentName })}</p>
                     {/if}
                     {#if reportState[q.questionId]}
                       <p class="pill-ok small">{t('game.thanksReport')}{reportState[q.questionId] === 'locked' ? t('game.underReview') : ''}</p>
@@ -548,11 +609,22 @@
   .finalist { display: grid; justify-items: center; gap: 0.25rem; min-width: 0; }
   .portrait { position: relative; line-height: 0; }
   .fname { font-weight: 600; max-width: 8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .finalist.winner :global(.avatar) { box-shadow: 0 0 0 4px var(--accent); animation: cheer 1.2s cubic-bezier(0.3, 1.6, 0.5, 1) 0.2s 3 both; }
+  .finalist.winner :global(.avatar) { animation: cheer 1.2s cubic-bezier(0.3, 1.6, 0.5, 1) 0.2s 3 both; }
   .finalist.loser :global(.avatar) { filter: grayscale(0.6); opacity: 0.8; }
   .finale.draw .finalist :global(.avatar) { animation: cheer 1.4s ease-in-out 0.2s 2; }
-  /* Der Pokal steht vor dem Avatar: Der Avatar hat durch seine Animation einen eigenen Stapelkontext und würde ihn sonst überdecken. */
-  .trophy { position: absolute; z-index: 2; bottom: -0.35rem; right: -0.9rem; font-size: 2rem; line-height: 1; filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.35)); pointer-events: none; animation: trophy-in 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) 0.4s both; }
+  /* Der Pokal steht neben dem Namen: Am Avatar hängt nur, was dem Spieler gehört (Rahmen, Flamme). */
+  .trophy { display: inline-block; animation: trophy-in 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) 0.4s both; }
+  .result { display: flex; flex-direction: column; gap: 0.6rem; }
+  .result h1 { margin: 0; text-align: center; font-size: 1.75rem; }
+  .mode { margin: -0.4rem 0 0; text-align: center; font-size: 0.85rem; }
+  .result .big { font-size: 2.25rem; }
+  .result .loser .fname, .result .loser .big { opacity: 0.55; }
+  .fact { margin: 0; border-top: 1px solid var(--border); padding-top: 0.6rem; }
+  .clubs a:not(:last-child)::after { content: ', '; }
+  .mastery { display: flex; align-items: center; gap: 0.6rem; }
+  .mastery a { flex: 1; font-weight: 600; }
+  .textlink { background: transparent; color: var(--primary); border: 0; padding: 0.35rem 0; font-size: 0.875rem; }
+  .actions-end { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.25rem; }
   @keyframes cheer { 0%, 100% { transform: none; } 40% { transform: translateY(-14px) rotate(-4deg); } 70% { transform: translateY(0) rotate(3deg); } }
   @keyframes trophy-in { from { opacity: 0; transform: scale(0.2) rotate(-30deg); } to { opacity: 1; transform: none; } }
   .opp-timeout { display: flex; align-items: center; gap: 0.4rem; margin: 0; }

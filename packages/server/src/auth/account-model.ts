@@ -9,17 +9,26 @@ export interface Account {
   isAdmin: boolean;
   elo: number;
   xp: number;
+  /** Bis zu diesem Level wurde die Medaille schon gezeigt. */
+  levelSeen: number;
   gamesPlayed: number;
   acceptedContributions: number;
   rejectedContributions: number;
   streakDays: number;
   lastPlayedOn: string | null;
+  streakShields: number;
+  longestStreak: number;
+  /** Jüngere Tage, die ein Schutztag überbrückt hat. */
+  streakBridged: string[];
+  /** Am Abend warnen, wenn die Serie zu reißen droht. */
+  streakWarning: boolean;
   createdAt: Date;
   lastSeenAt: Date;
 }
 
-export const ACCOUNT_COLUMNS = `id, nickname, avatar, email::text AS email, is_guest, is_admin, elo, xp,
-  games_played, accepted_contributions, rejected_contributions, streak_days, last_played_on::text AS last_played_on, created_at, last_seen_at`;
+export const ACCOUNT_COLUMNS = `id, nickname, avatar, email::text AS email, is_guest, is_admin, elo, xp, level_seen,
+  games_played, accepted_contributions, rejected_contributions, streak_days, last_played_on::text AS last_played_on, streak_shields, longest_streak, streak_bridged::text[] AS streak_bridged, streak_warning,
+  created_at, last_seen_at`;
 
 export function mapAccount(row: Record<string, any>): Account {
   return {
@@ -31,11 +40,16 @@ export function mapAccount(row: Record<string, any>): Account {
     isAdmin: row.is_admin,
     elo: row.elo,
     xp: row.xp,
+    levelSeen: row.level_seen,
     gamesPlayed: row.games_played,
     acceptedContributions: row.accepted_contributions,
     rejectedContributions: row.rejected_contributions,
     streakDays: row.streak_days,
     lastPlayedOn: row.last_played_on ?? null,
+    streakShields: row.streak_shields,
+    longestStreak: row.longest_streak,
+    streakBridged: row.streak_bridged,
+    streakWarning: row.streak_warning,
     createdAt: new Date(row.created_at),
     lastSeenAt: new Date(row.last_seen_at),
   };

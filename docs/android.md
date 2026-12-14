@@ -76,10 +76,10 @@ Play-Variante mit FCM: `google-services.json` (Paketname `de.openquiz.app.play`)
 
 Auf dem Server dazu `FCM_SERVICE_ACCOUNT` setzen (siehe `.env.example`).
 
-## App Links (Anmelde- und Einladungslink)
+## App Links (Anmelde-, Einladungs- und Clublink)
 
-Die Links `https://<Domain>/login/verify?token=…` (Anmeldung per E-Mail) und `https://<Domain>/join/<Code>` (Herausforderung)
-öffnen die App statt des Browsers. Dafür gehören drei Dinge zusammen:
+Die Links `https://<Domain>/login/verify?token=…` (Anmeldung per E-Mail), `https://<Domain>/join/<Code>` (Herausforderung)
+und `https://<Domain>/club/join/<Code>` (Clubbeitritt) öffnen die App statt des Browsers. Dafür gehören drei Dinge zusammen:
 
 - Das Manifest hat einen Filter mit `autoVerify` für genau diese Pfade. Die Domain ist der Platzhalter `appLinkHost`
   (Standard `www.openquiz.de`; andere Instanz: `-PAPP_LINK_HOST=<Domain>`, z. B. `scripts/android-build.sh assembleFdroidDebug -PAPP_LINK_HOST=…`).

@@ -1,4 +1,5 @@
-import { parseAvatar } from '@openquiz/core';
+import { leaveAllClubs } from '../clubs/membership';
+import { parseAvatar, levelFromXp, requiredLevel } from '@openquiz/core';
 import type { Queryable } from '../db/types';
 import { ACCOUNT_COLUMNS, mapAccount, type Account } from './account-model';
 
@@ -74,10 +75,27 @@ export async function changeNickname(
  * `null` nimmt die Wahl zurück; dann zeigt das Konto wieder den aus der ID abgeleiteten Avatar.
  */
 export async function changeAvatar(db: Queryable, accountId: string, avatar: string | null): Promise<Account> {
-  if (avatar !== null && !parseAvatar(avatar)) throw new AuthError('invalid_avatar', 'Diesen Avatar gibt es nicht');
+  const spec = avatar === null ? null : parseAvatar(avatar);
+  if (avatar !== null && !spec) throw new AuthError('invalid_avatar', 'Diesen Avatar gibt es nicht');
+  if (spec && requiredLevel(spec) > 1) {
+    const { rows } = await db.query<{ xp: number }>('SELECT xp FROM accounts WHERE id = $1 AND deleted_at IS NULL', [accountId]);
+    const level = requiredLevel(spec);
+    if (rows[0] && levelFromXp(rows[0].xp) < level) throw new AuthError('avatar_locked', 'Dafür brauchst du Level {level}', { level });
+  }
   const { rows } = await db.query(
     `UPDATE accounts SET avatar = $2 WHERE id = $1 AND deleted_at IS NULL RETURNING ${ACCOUNT_COLUMNS}`,
     [accountId, avatar],
+  );
+  if (!rows[0]) throw new AuthError('unauthenticated', 'Konto nicht gefunden');
+  return mapAccount(rows[0]);
+}
+
+/** Vermerkt die gezeigte Medaille. Nie höher als das erreichte Level und nie wieder tiefer. */
+export async function markLevelSeen(db: Queryable, accountId: string, level: number): Promise<Account> {
+  const { rows } = await db.query(
+    `UPDATE accounts SET level_seen = GREATEST(level_seen, LEAST($2::int, floor(sqrt(GREATEST(xp, 0) / 50.0))::int + 1))
+      WHERE id = $1 AND deleted_at IS NULL RETURNING ${ACCOUNT_COLUMNS}`,
+    [accountId, level],
   );
   if (!rows[0]) throw new AuthError('unauthenticated', 'Konto nicht gefunden');
   return mapAccount(rows[0]);
@@ -90,9 +108,15 @@ export async function changeAvatar(db: Queryable, accountId: string, avatar: str
  */
 export async function cleanupInactiveGuests(deps: AuthDeps): Promise<number> {
   const cutoff = new Date(nowOf(deps).getTime() - deps.config.guestInactiveDays * DAY);
-  const res = await deps.db.query(
-    'DELETE FROM accounts WHERE email IS NULL AND last_seen_at < $1',
-    [cutoff],
-  );
-  return res.rowCount;
+  return deps.db.transaction(async (tx) => {
+    // Erst aus den Clubs: Ein Gast kann durch Nachfolge einen verwalten, und ein leerer Club soll verschwinden.
+    const members = await tx.query<{ id: string }>(
+      `SELECT DISTINCT a.id FROM accounts a JOIN club_members m ON m.account_id = a.id
+        WHERE a.email IS NULL AND a.last_seen_at < $1 ORDER BY a.id`,
+      [cutoff],
+    );
+    for (const { id } of members.rows) await leaveAllClubs(tx, id);
+    const res = await tx.query('DELETE FROM accounts WHERE email IS NULL AND last_seen_at < $1', [cutoff]);
+    return res.rowCount;
+  });
 }

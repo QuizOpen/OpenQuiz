@@ -313,7 +313,7 @@ describe('Freundespartie über die API', () => {
 
     // Einladungsvorschau braucht kein Konto und verrät keine IDs.
     const preview = await call('GET', `/api/invites/${inviteCode}`);
-    expect(preview.body).toEqual({ creator: { nickname: 'Alice', avatar: formatAvatar(defaultAvatar(alice.id)) }, expired: false, language: 'de' });
+    expect(preview.body).toEqual({ creator: { nickname: 'Alice', avatar: formatAvatar(defaultAvatar(alice.id)), flame: 0 }, expired: false, language: 'de' });
 
     expect((await call('POST', `/api/invites/${inviteCode}/join`)).status).toBe(401);
     expect((await call('POST', `/api/invites/${inviteCode}/join`, { token: alice.token })).body.error.code).toBe('self_join');
@@ -386,7 +386,7 @@ describe('Freundespartie über die API', () => {
     expect((await call('POST', `/api/friends/${bobId}`, { token: alice.token })).status).toBe(200);
     expect((await call('GET', `/api/games/${gameId}`, { token: alice.token })).body.opponentIsFriend).toBe(true);
     expect((await call('GET', '/api/friends', { token: alice.token })).body.friends).toEqual([
-      { id: bobId, nickname: 'Bob', avatar: null, isGuest: true, gameId: null },
+      { id: bobId, nickname: 'Bob', avatar: null, flame: 0, isGuest: true, gameId: null, record: { won: 1, lost: 0, drawn: 0 } },
     ]);
 
     const challenge = await call('POST', `/api/friends/${bobId}/game`, { token: alice.token });
@@ -408,7 +408,7 @@ describe('Freundespartie über die API', () => {
     expect((await call('POST', '/api/invite-link', { token: alice.token })).body.inviteCode).toBe(inviteCode);
 
     const preview = await call('GET', `/api/invites/${inviteCode}`);
-    expect(preview.body).toEqual({ creator: { nickname: 'Alice', avatar: formatAvatar(defaultAvatar(alice.id)) }, expired: false, language: 'de' });
+    expect(preview.body).toEqual({ creator: { nickname: 'Alice', avatar: formatAvatar(defaultAvatar(alice.id)), flame: 0 }, expired: false, language: 'de' });
 
     const joined = await call('POST', `/api/invites/${inviteCode}/join`, { token: bob.token });
     expect(joined.status).toBe(200);
@@ -621,11 +621,28 @@ describe('Rollen über die API', () => {
 });
 
 describe('Ranglisten und Fortschritt über die API', () => {
+  it('meldet einen Levelaufstieg, bis die Medaille gezeigt wurde', async () => {
+    const guest = await newGuest();
+    expect((await call('GET', '/api/me', { token: guest.token })).body.account.levelUp).toBeNull();
+    // 450 XP sind Level 4.
+    await env.deps.db.query('UPDATE accounts SET xp = 450 WHERE id = $1', [guest.id]);
+    expect((await call('GET', '/api/me', { token: guest.token })).body.account.levelUp).toEqual({ from: 1, to: 4 });
+    const seen = await call('POST', '/api/me/level-seen', { token: guest.token, body: { level: 4 } });
+    expect(seen.body.account.levelUp).toBeNull();
+
+    const locked = await call('PATCH', '/api/me', { token: guest.token, body: { avatar: 'kuh-1-0-1' } });
+    expect(locked.status).toBe(403);
+    expect(locked.body.error).toMatchObject({ code: 'avatar_locked' });
+  });
+
   it('liefert Level und Serie im Konto und die Ranglisten öffentlich', async () => {
     const guest = await newGuest();
     const me = await call('GET', '/api/me', { token: guest.token });
     expect(me.body.account.level).toMatchObject({ level: 1, xp: 0 });
-    expect(me.body.account).toMatchObject({ streakDays: 0, playedToday: false });
+    expect(me.body.account).toMatchObject({ streakDays: 0, longestStreak: 0, streakShields: 0, nextShieldIn: 7, streakWarning: true, playedToday: false });
+    expect(me.body.account.streakWeek).toHaveLength(7);
+    const off = await call('PATCH', '/api/me', { token: guest.token, body: { streakWarning: false } });
+    expect(off.body.account.streakWarning).toBe(false);
 
     const empty = await call('GET', '/api/leaderboards/weekly');
     expect(empty.status).toBe(200);
@@ -795,5 +812,42 @@ describe('Android App Links', () => {
     expect(certFingerprintsFromEnv({})).toEqual([]);
     expect(certFingerprintsFromEnv({ ANDROID_CERT_SHA256: ` ${fingerprint.toLowerCase()} , ${fingerprint}` })).toEqual([fingerprint, fingerprint]);
     expect(() => certFingerprintsFromEnv({ ANDROID_CERT_SHA256: 'AB:CD' })).toThrow('ANDROID_CERT_SHA256');
+  });
+});
+
+describe('Clubs', () => {
+  it('gründen, über den Link beitreten, herausfordern und ablehnen', async () => {
+    const lena = await newGuest('Lena');
+    const ben = await newGuest('Ben');
+    await env.deps.db.query('UPDATE accounts SET email = $2 WHERE id = $1', [lena.id, 'lena@example.com']);
+
+    const created = await call('POST', '/api/clubs', { token: lena.token, body: { name: 'Familie', language: 'de' } });
+    expect(created.status).toBe(201);
+    const clubId = created.body.clubId as string;
+    const club = await call('GET', `/api/clubs/${clubId}`, { token: lena.token });
+    const code = club.body.inviteCode as string;
+
+    // Die Vorschau geht ohne Konto und verrät weder Mitglieder noch die Club-ID.
+    expect((await call('GET', `/api/club-invites/${code}`)).body).toEqual({
+      name: 'Familie', language: 'de', memberCount: 1, full: false, clubId: null,
+    });
+    expect((await call('POST', `/api/club-invites/${code}/join`, { token: ben.token })).body).toEqual({ clubId });
+    expect((await call('GET', '/api/clubs', { token: ben.token })).body.clubs).toEqual([
+      { id: clubId, name: 'Familie', language: 'de', memberCount: 2, weekRank: null, weekPoints: 0 },
+    ]);
+
+    const challenge = await call('POST', `/api/clubs/${clubId}/members/${ben.id}/game`, { token: lena.token });
+    expect(challenge.status).toBe(201);
+    const declined = await call('POST', `/api/games/${challenge.body.gameId}/rematch/decline`, { token: ben.token });
+    expect(declined.body.status).toBe('cancelled');
+
+    expect((await call('PATCH', `/api/clubs/${clubId}`, { token: ben.token, body: { name: 'Meins' } })).status).toBe(403);
+    expect((await call('PATCH', `/api/clubs/${clubId}`, { token: lena.token, body: { name: 'x' } })).status).toBe(400);
+    expect((await call('POST', `/api/clubs/${clubId}/link`, { token: lena.token })).status).toBe(200);
+    expect((await call('GET', `/api/club-invites/${code}`)).status).toBe(404);
+    expect((await call('DELETE', `/api/clubs/${clubId}/members/${ben.id}`, { token: ben.token })).status).toBe(200);
+    expect((await call('GET', `/api/clubs/${clubId}`, { token: ben.token })).status).toBe(404);
+    expect((await call('DELETE', `/api/clubs/${clubId}`, { token: lena.token })).status).toBe(200);
+    expect((await call('GET', '/api/clubs', { token: lena.token })).body.clubs).toEqual([]);
   });
 });

@@ -1,9 +1,11 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
+  import { page } from '$app/state';
   import { onMount } from 'svelte';
   import { api, inviteUrl, type ApiOutput } from '#lib/api.ts';
   import { session } from '#lib/session.svelte.ts';
   import Avatar from '#lib/Avatar.svelte';
+  import ClubRows from '#lib/ClubRows.svelte';
   import InviteShare from '#lib/InviteShare.svelte';
   import { t } from '#lib/i18n.svelte.ts';
 
@@ -11,7 +13,11 @@
 
   let link = $state('');
   let friends = $state<Friend[] | null>(null);
+  /** `null`, solange nicht geladen: Dann erscheint weder die Liste noch „Club gründen“. */
+  let clubs = $state<ApiOutput<'GET', '/clubs'>['clubs'] | null>(null);
   let busy = $state<string | null>(null);
+  /** Aus dem Menü („Deine Clubs“): Dann steht auch „Club gründen“ ohne Club ganz oben. */
+  const forClubs = $derived(page.url.hash === '#clubs');
   let error = $state('');
 
   const fail = (e: unknown) => (error = e instanceof Error ? e.message : t('common.error'));
@@ -20,6 +26,7 @@
     try {
       await session.ensure();
       // Legt den persönlichen Link beim ersten Mal an; die Sprache der Fragen folgt der eigenen.
+      void api('GET', '/clubs').then((res) => (clubs = res.clubs), () => {});
       const [invite, list] = await Promise.all([api('POST', '/invite-link'), api('GET', '/friends')]);
       link = inviteUrl(invite.inviteCode);
       friends = list.friends;
@@ -43,6 +50,12 @@
     }
   }
 
+  /** „Bilanz 4 : 3 · du führst“ */
+  function recordText({ nickname, record }: Friend) {
+    const lead = record.won > record.lost ? t('h2h.youLead') : record.won < record.lost ? t('h2h.theyLead', { name: nickname }) : t('h2h.even');
+    return `${t('h2h.short', { score: `${record.won}\u00a0:\u00a0${record.lost}` })} · ${lead}`;
+  }
+
   async function remove(friend: Friend) {
     if (!confirm(t('friends.confirmRemove', { name: friend.nickname }))) return;
     try {
@@ -55,13 +68,32 @@
 </script>
 
 <div class="stack">
+  {#if clubs?.length}
+    <div class="card stack">
+      <div class="row between">
+        <h1>{t('club.yours')}</h1>
+        <span class="muted record">{t('club.thisWeekShort')}</span>
+      </div>
+      <ClubRows {clubs} language />
+      <a class="button secondary" href="/club/new">{t('club.create')}</a>
+    </div>
+  {/if}
+
+  {#if forClubs}{@render found()}{/if}
+
   {#if friends?.length}
     <div class="card stack">
       <h1>{t('friends.title')}</h1>
       <ul class="friends">
         {#each friends as f (f.id)}
           <li class="row between">
-            <span class="row who"><Avatar id={f.id} avatar={f.avatar} size={40} /><strong class="name">{f.nickname}</strong></span>
+            <span class="row who">
+              <Avatar id={f.id} avatar={f.avatar} flame={f.flame} size={40} />
+              <span class="text">
+                <strong class="name">{f.nickname}</strong>
+                {#if f.record.won + f.record.drawn + f.record.lost}<span class="muted record">{recordText(f)}</span>{/if}
+              </span>
+            </span>
             <div class="row">
               <button class:secondary={!!f.gameId} disabled={busy !== null} onclick={() => play(f)}>
                 {f.gameId ? t('friends.toGame') : t('friends.play')}
@@ -86,15 +118,31 @@
     {/if}
     {#if friends && !friends.length}<p class="muted">{t('friends.empty')}</p>{/if}
     {#if error}<p class="error">{error}</p>{/if}
-    <a class="button secondary" href="/">{t('common.home')}</a>
   </div>
+
+  <!-- Ohne Club unter dem persönlichen Link, damit das Teilen nicht nach unten rutscht. -->
+  {#if !forClubs}{@render found()}{/if}
+  <a class="button secondary" href="/">{t('common.home')}</a>
 </div>
 
+{#snippet found()}
+  {#if clubs && !clubs.length}
+    <div class="card stack">
+      <h2>{t('club.create')}</h2>
+      <p class="muted">{t('club.pitch')}</p>
+      <a class="button secondary" href="/club/new">{t('club.create')}</a>
+    </div>
+  {/if}
+{/snippet}
+
 <style>
+  h2 { margin: 0; }
   .friends { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
   .friends li { gap: 0.75rem; }
   .who { min-width: 0; gap: 0.6rem; }
+  .text { display: flex; flex-direction: column; min-width: 0; }
   .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .record { font-size: 0.8rem; }
   .icon { display: grid; place-items: center; padding: 0 0.7rem; align-self: stretch; }
   svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 </style>

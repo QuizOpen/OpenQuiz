@@ -1,5 +1,15 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { createFriendGame, forfeitGame, joinFriendGame, processInactivity, type GameDeps } from '../src/games';
+import {
+  chooseCategory,
+  createFriendGame,
+  forfeitGame,
+  getGame,
+  joinFriendGame,
+  processInactivity,
+  startQuestion,
+  submitAnswer,
+  type GameDeps,
+} from '../src/games';
 import { decideContribution, proposeCorrection, submitQuestion, type QuestionDeps } from '../src/questions';
 import { createLeaderboards, getLeaderboard } from '../src/progression';
 import { getAccount } from '../src/auth';
@@ -71,10 +81,11 @@ describe('XP und Serie nach Partien', () => {
     const { inviteCode } = await createFriendGame(deps, a);
     const { gameId } = await joinFriendGame(deps, inviteCode, b);
     await forfeitGame(deps, gameId, b);
-    expect(await xp(a)).toBe(20 + 2);
+    expect(await xp(a)).toBe(20);
     expect(await xp(b)).toBe(0);
+    // Keiner hat eine Antwort gewählt: Eine Partie zu beenden, zählt nicht für die Serie.
+    expect((await streak(a)).streakDays).toBe(0);
     expect((await streak(b)).streakDays).toBe(0);
-    expect((await streak(a)).streakDays).toBe(1);
   });
 
   it('behandelt Verfall wie Aufgabe', async () => {
@@ -87,8 +98,8 @@ describe('XP und Serie nach Partien', () => {
     await playOut(deps, gameId, [a, b], [true, true], 11);
     env.clock.advance(73 * HOUR);
     await processInactivity(deps);
-    // a war am Zug und ist verfallen: b gewinnt.
-    expect(await xp(a)).toBe(0);
+    // a war am Zug und ist verfallen: b gewinnt. a behält nur den Serien-Bonus der eigenen Antworten.
+    expect(await xp(a)).toBe(2);
     expect(await xp(b)).toBe(22);
   });
 
@@ -97,7 +108,59 @@ describe('XP und Serie nach Partien', () => {
     const b = await makeAccount(deps.db);
     await playFriendGame(deps, a, b, [true, false]);
     const { rows } = await deps.db.query('SELECT reason, amount FROM xp_events WHERE account_id = $1 ORDER BY id', [a]);
-    expect(rows).toEqual([{ reason: 'game', amount: 30 }, { reason: 'streak', amount: 2 }]);
+    expect(rows).toEqual([{ reason: 'streak', amount: 2 }, { reason: 'game', amount: 30 }]);
+  });
+});
+
+describe('Serie zählt ab der ersten selbst gewählten Antwort', () => {
+  /** Öffnet eine Partie, in der `a` eine Kategorie gewählt hat und die erste Frage offen ist. */
+  async function openQuestionFor(a: string, b: string): Promise<string> {
+    const { inviteCode } = await createFriendGame(deps, b);
+    const { gameId } = await joinFriendGame(deps, inviteCode, a);
+    const game = await getGame(deps, gameId, a);
+    await chooseCategory(deps, gameId, a, game.view!.rounds[0]!.categoryChoices[0]!);
+    await startQuestion(deps, gameId, a);
+    return gameId;
+  }
+
+  it('zählt den Tag und gibt den Bonus, bevor die Partie endet', async () => {
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db);
+    const gameId = await openQuestionFor(a, b);
+    await submitAnswer(deps, gameId, a, 0);
+    expect(await streak(a)).toMatchObject({ streakDays: 1, lastPlayedOn: '2026-01-01', streakShields: 0 });
+    expect(await xp(a)).toBe(2);
+    expect((await streak(b)).streakDays).toBe(0);
+
+    await startQuestion(deps, gameId, a);
+    await submitAnswer(deps, gameId, a, 1);
+    expect(await xp(a)).toBe(2);
+  });
+
+  it('zählt weder eine ausgelassene noch eine zu späte Antwort', async () => {
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db);
+    const gameId = await openQuestionFor(a, b);
+    await submitAnswer(deps, gameId, a, null);
+    await startQuestion(deps, gameId, a);
+    env.clock.advance(60_000);
+    await submitAnswer(deps, gameId, a, 0);
+    expect((await streak(a)).streakDays).toBe(0);
+    expect(await xp(a)).toBe(0);
+  });
+
+  it('verdient einen Schutztag und löst ihn für einen verpassten Tag ein', async () => {
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db);
+    await deps.db.query("UPDATE accounts SET streak_days = 6, last_played_on = '2025-12-31' WHERE id = $1", [a]);
+    const gameId = await openQuestionFor(a, b);
+    await submitAnswer(deps, gameId, a, 0);
+    expect(await streak(a)).toMatchObject({ streakDays: 7, streakShields: 1 });
+
+    env.clock.advance(2 * DAY);
+    await startQuestion(deps, gameId, a);
+    await submitAnswer(deps, gameId, a, 0);
+    expect(await streak(a)).toMatchObject({ streakDays: 8, streakShields: 0, lastPlayedOn: '2026-01-03' });
   });
 });
 

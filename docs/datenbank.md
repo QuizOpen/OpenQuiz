@@ -21,6 +21,10 @@ erDiagram
     games      ||--o{ answer_log        : "protokolliert"
     games      ||--o{ category_picks    : "protokolliert"
     question_versions ||--o{ answer_log : "beantwortet als"
+    clubs      ||--o{ club_members      : "hat"
+    accounts   ||--o{ club_members      : "ist in"
+    clubs      ||--o{ club_results      : "wertet"
+    games      ||--o{ club_results      : "bringt"
 ```
 
 Lesart der Linienenden: `||` genau eins, `|o` null oder eins, `o{` beliebig viele. `PK` Primärschlüssel, `FK` Fremdschlüssel, `UK` eindeutig. Spalten mit dem Vermerk „optional“ dürfen `NULL` sein.
@@ -51,7 +55,14 @@ erDiagram
         integer accepted_contributions
         integer rejected_contributions
         integer streak_days
+        integer streak_shields "Schutztage, 0 bis 2"
         date last_played_on "optional"
+        integer longest_streak "längste Serie"
+        date_array streak_bridged "per Schutztag überbrückte Tage"
+        boolean streak_warning "Serien-Warnung am Abend"
+        date streak_warned_on "optional, letzte Warnung"
+        date reminded_on "optional, Tag der letzten Erinnerung"
+        integer level_seen "Level der zuletzt gezeigten Medaille"
         timestamptz created_at
         timestamptz last_seen_at "auch Hintergrund-Abruf"
         timestamptz last_active_at "letzte eigene Anfrage"
@@ -192,6 +203,8 @@ erDiagram
     question_versions ||--o| answer_tallies    : "Zählerstand"
     accounts          ||--o{ xp_events         : "erhält"
     games             |o--o{ xp_events         : "bringt"
+    accounts          ||--o{ mastery_awards    : "erreicht"
+    games             |o--o{ mastery_awards    : "bringt"
     accounts          ||--o{ notifications     : "empfängt"
     games             |o--o{ notifications     : "betrifft"
 
@@ -209,6 +222,8 @@ erDiagram
         integer[] elo_after "optional"
         boolean rematch
         uuid rematch_of FK "optional"
+        boolean club_challenge "aus einem Club gestartet, ablehnbar"
+        uuid club_id FK "optional, NULL nach Auflösen des Clubs"
         boolean lapsed "vor der ersten Runde verfallen"
         boolean result_seen0
         boolean result_seen1
@@ -257,9 +272,16 @@ erDiagram
         bigint id PK
         uuid account_id FK
         integer amount
-        text reason "game, streak, contribution, correction"
+        text reason "game, streak, contribution, correction, mastery"
         uuid game_id FK "optional"
         timestamptz created_at
+    }
+    mastery_awards {
+        uuid account_id PK, FK
+        text category_id PK
+        smallint tier PK "1 Bronze, 2 Silber, 3 Gold"
+        uuid game_id FK "optional"
+        timestamptz awarded_at
     }
     notifications {
         bigint id PK
@@ -271,6 +293,44 @@ erDiagram
 ```
 
 `question_versions` ist unter [Fragen und Pflege](#fragen-und-pflege) beschrieben, `accounts` unter [Konten und Anmeldung](#konten-und-anmeldung).
+
+## Clubs
+
+```mermaid
+erDiagram
+    accounts ||--o{ clubs        : "verwaltet"
+    clubs    ||--o{ club_members : "hat"
+    accounts ||--o{ club_members : "ist in"
+    clubs    ||--o{ club_results : "wertet"
+    games    ||--o{ club_results : "bringt"
+    accounts ||--o{ club_results : "punktet"
+    accounts |o--o{ club_results : "Gegner"
+    clubs    |o--o{ games        : "gestartet aus"
+
+    clubs {
+        uuid id PK
+        text name "darf mehrfach vorkommen"
+        text language "Fragensprache der Clubpartien"
+        text invite_code UK "Code des Clublinks"
+        uuid founder_id FK
+        timestamptz created_at
+    }
+    club_members {
+        uuid club_id PK, FK
+        uuid account_id PK, FK
+        timestamptz joined_at
+    }
+    club_results {
+        uuid club_id PK, FK
+        uuid game_id PK, FK
+        uuid account_id PK, FK
+        uuid opponent_id FK "optional, NULL nach Löschung"
+        smallint points "optional, NULL = über der Wochengrenze"
+        timestamptz finished_at
+    }
+```
+
+Geschrieben wird `club_results` beim Ende der Partie, je gemeinsamem Club eine Zeile je Spieler ([Konzept](clubs.md), [ADR 0004](adr/0004-clubwertung-zaehlt-jede-partie.md)). Die Ranglisten sind Summen darüber.
 
 ## Betrieb
 
