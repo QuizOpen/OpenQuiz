@@ -4,7 +4,7 @@ import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { z, ZodError } from 'zod';
 import { assetLinks } from './app-links';
 import { pickLanguage } from './i18n';
-import { REPORT_REASONS, activeStreak, avatarOf, dayKey, formatAvatar, levelProgress, permissionsOf } from '@openquiz/core';
+import { MAX_REPORT_COMMENT, REPORT_REASONS, activeStreak, avatarOf, dayKey, formatAvatar, levelProgress, permissionsOf } from '@openquiz/core';
 import {
   AuthError,
   DomainError,
@@ -52,11 +52,14 @@ import {
   listNotifications,
   waitForNotifications,
   getPlayerStats,
+  ADMIN_QUESTION_ONLY,
   ADMIN_QUESTION_SORTS,
   adminDeleteAccount,
   adminEditQuestion,
   adminListAccounts,
   adminListQuestions,
+  adminResolveOwnCorrection,
+  countReviewTasks,
   adminQuestionStats,
   adminStatsOverview,
   adminSetQuestionStatus,
@@ -485,8 +488,8 @@ export function createApp(ctx: ApiContext) {
 
 
     .post('/api/questions/:id/report', async (c) => {
-      const { reason } = await json(c, z.object({ reason: reasons }));
-      return c.json(await reportQuestion(services.questions, requireAccount(c).id, uuid(c, 'id'), reason));
+      const { reason, comment } = await json(c, z.object({ reason: reasons, comment: z.string().max(MAX_REPORT_COMMENT).optional() }));
+      return c.json(await reportQuestion(services.questions, requireAccount(c).id, uuid(c, 'id'), reason, comment));
     })
 
     .get('/api/contributions', async (c) =>
@@ -505,6 +508,8 @@ export function createApp(ctx: ApiContext) {
     })
 
     // --- Review ---------------------------------------------------------------------
+
+    .get('/api/review/count', async (c) => c.json(await countReviewTasks(services.questions, requireAccount(c).id)))
 
     .get('/api/review/queue', async (c) => c.json(await getReviewQueue(services.questions, requireAccount(c).id)))
 
@@ -525,10 +530,12 @@ export function createApp(ctx: ApiContext) {
       const q = c.req.query();
       const status = q.status ? z.enum(QUESTION_STATUSES).parse(q.status) : undefined;
       const sort = q.sort ? z.enum(ADMIN_QUESTION_SORTS).parse(q.sort) : undefined;
+      const only = q.only ? z.enum(ADMIN_QUESTION_ONLY).parse(q.only) : undefined;
       return c.json(
         await adminListQuestions(services.questions, requireAccount(c).id, {
           status,
           sort,
+          only,
           language: q.language || undefined,
           categoryId: q.categoryId || undefined,
           search: q.search || undefined,
@@ -547,6 +554,12 @@ export function createApp(ctx: ApiContext) {
     .post('/api/admin/questions/:id/status', async (c) => {
       const { status } = await json(c, z.object({ status: z.enum(QUESTION_STATUSES) }));
       await adminSetQuestionStatus(services.questions, requireAccount(c).id, uuid(c, 'id'), status);
+      return c.json({ ok: true });
+    })
+
+    .post('/api/admin/contributions/:id', async (c) => {
+      const { decision } = await json(c, z.object({ decision: z.enum(['apply', 'withdraw']) }));
+      await adminResolveOwnCorrection(services.questions, requireAccount(c).id, uuid(c, 'id'), decision);
       return c.json({ ok: true });
     })
 

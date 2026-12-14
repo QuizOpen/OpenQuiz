@@ -4,6 +4,8 @@ import {
   adminEditQuestion,
   adminListAccounts,
   adminListQuestions,
+  adminResolveOwnCorrection,
+  countReviewTasks,
   adminSetQuestionStatus,
   decideContribution,
   getReviewQueue,
@@ -368,6 +370,94 @@ describe('Meldungen und Sperre', () => {
     const [forReviewer] = (await getReviewQueue(deps, reviewer)).reportedQuestions;
     expect(forReviewer!.reporters).toBeNull();
     expect(JSON.stringify(forReviewer)).not.toContain('Anna');
+  });
+
+  it('zeigt Kommentare allen Prüfern, ohne Namen', async () => {
+    const qid = await oneApprovedQuestion();
+    const [a, b, c] = await reporters(3, 'guest', qid);
+    await reportQuestion(deps, a!, qid, 'wrong_answer', '  Richtig ist B.  ');
+    env.clock.advance(1000);
+    await reportQuestion(deps, b!, qid, 'outdated', '   ');
+    env.clock.advance(1000);
+    await reportQuestion(deps, c!, qid, 'unclear', 'x'.repeat(600));
+
+    const reviewer = await makeUser(deps.db, 'reviewer');
+    const comments = async () => (await getReviewQueue(deps, reviewer)).reportedQuestions[0]!.comments;
+    expect(await comments()).toEqual([
+      { reason: 'wrong_answer', text: 'Richtig ist B.' },
+      { reason: 'unclear', text: 'x'.repeat(500) },
+    ]);
+
+    // Nochmal melden zählt nicht neu: ohne Kommentar bleibt der alte, ein neuer ersetzt ihn.
+    await reportQuestion(deps, a!, qid, 'outdated');
+    expect((await comments())[0]).toEqual({ reason: 'wrong_answer', text: 'Richtig ist B.' });
+    await reportQuestion(deps, a!, qid, 'outdated', 'Richtig ist C.');
+    expect((await comments())[0]).toEqual({ reason: 'wrong_answer', text: 'Richtig ist C.' });
+    expect((await getReviewQueue(deps, reviewer)).reportedQuestions[0]!.reportCount).toBe(3);
+
+    const admin = await makeUser(deps.db, 'admin');
+    const [forAdmin] = (await getReviewQueue(deps, admin)).reportedQuestions;
+    expect(forAdmin!.reporters!.map((r) => r.comment)).toEqual(['Richtig ist C.', null, 'x'.repeat(500)]);
+  });
+
+  it('zeigt die eigene Korrektur im Review und in der Administration; der Admin übernimmt sie ohne XP', async () => {
+    const qid = await oneApprovedQuestion();
+    const [a] = await reporters(1, 'registered', qid);
+    await reportQuestion(deps, a!, qid, 'wrong_answer');
+    const admin = await makeUser(deps.db, 'admin');
+    const reviewer = await makeUser(deps.db, 'reviewer');
+    const { contributionId } = await proposeCorrection(deps, admin, qid, { ...good(), correctIndex: 1 });
+
+    // Der Autor sieht sie nur bei seinen Beiträgen, andere bekommen sie zur Freigabe.
+    const forAdmin = await getReviewQueue(deps, admin);
+    expect(forAdmin.contributions).toEqual([]);
+    expect(forAdmin.own).toEqual([expect.objectContaining({ id: contributionId, kind: 'correction' })]);
+    expect((await getReviewQueue(deps, reviewer)).own).toEqual([]);
+    expect(await countReviewTasks(deps, admin)).toEqual({ count: 1 });
+    expect(await countReviewTasks(deps, reviewer)).toEqual({ count: 2 });
+
+    const listed = async () => (await adminListQuestions(deps, admin, { only: 'correction' })).questions;
+    expect(await listed()).toEqual([
+      expect.objectContaining({ id: qid, status: 'approved', corrections: [expect.objectContaining({ id: contributionId, own: true })] }),
+    ]);
+
+    await expectQErr(adminResolveOwnCorrection(deps, reviewer, contributionId, 'apply'), 'forbidden');
+    const xp = async () => (await deps.db.query<{ xp: number }>('SELECT xp FROM accounts WHERE id = $1', [admin])).rows[0]!.xp;
+    const before = await xp();
+    await adminResolveOwnCorrection(deps, admin, contributionId, 'apply');
+    expect(await xp()).toBe(before);
+    expect(await listed()).toEqual([]);
+    const row = await deps.db.query('SELECT status, reviewer_id FROM contributions WHERE id = $1', [contributionId]);
+    expect(row.rows[0]).toEqual({ status: 'accepted', reviewer_id: null });
+    const [q] = (await adminListQuestions(deps, admin, { only: 'reported' })).questions;
+    expect(q!.content.correctIndex).toBe(1);
+    await expectQErr(adminResolveOwnCorrection(deps, admin, contributionId, 'withdraw'), 'invalid_state');
+  });
+
+  it('lässt einen Admin die eigene Korrektur zurückziehen, aber keine fremde entscheiden', async () => {
+    const qid = await oneApprovedQuestion();
+    const admin = await makeUser(deps.db, 'admin');
+    const reviewer = await makeUser(deps.db, 'reviewer');
+    const foreign = await proposeCorrection(deps, reviewer, qid, { ...good(), correctIndex: 1 });
+    await expectQErr(adminResolveOwnCorrection(deps, admin, foreign.contributionId, 'apply'), 'forbidden');
+    const mine = await proposeCorrection(deps, admin, qid, { ...good(), correctIndex: 2 });
+    await adminResolveOwnCorrection(deps, admin, mine.contributionId, 'withdraw');
+    const row = await deps.db.query('SELECT status FROM contributions WHERE id = $1', [mine.contributionId]);
+    expect(row.rows[0]).toEqual({ status: 'withdrawn' });
+  });
+
+  it('filtert gemeldete Fragen und lässt verworfene Meldungen weg', async () => {
+    const qid = await oneApprovedQuestion();
+    const [a] = await reporters(1, 'registered', qid);
+    const admin = await makeUser(deps.db, 'admin');
+    const reported = () => adminListQuestions(deps, admin, { only: 'reported' });
+    expect((await reported()).total).toBe(0);
+    await reportQuestion(deps, a!, qid, 'unclear');
+    expect((await reported()).questions.map((q) => q.id)).toEqual([qid]);
+    env.clock.advance(1000);
+    await releaseLockedQuestion(deps, admin, qid);
+    expect((await reported()).total).toBe(0);
+    expect(await countReviewTasks(deps, admin)).toEqual({ count: 0 });
   });
 
   it('zeigt bei gemeldeten Fragen offene Korrekturen: andere zur Freigabe, eigene als Hinweis', async () => {

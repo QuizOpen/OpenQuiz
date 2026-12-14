@@ -11,6 +11,7 @@
   import NotifyPrompt from '#lib/NotifyPrompt.svelte';
   import { notifications, watchTurns } from '#lib/notifications.svelte.ts';
   import { session } from '#lib/session.svelte.ts';
+  import { MAX_REPORT_COMMENT } from '@openquiz/core';
   import { REPORT_REASON_KEYS, categoryName, reportReason as reasonLabel, t } from '#lib/i18n.svelte.ts';
   import { browserClock, createTurn, emptyTurnView } from '#lib/turn.ts';
   import NextGame from '#lib/NextGame.svelte';
@@ -73,6 +74,9 @@
   let reviewedWith: Record<number, number> = {};
   let openRound = $state<number | null>(null);
   let reportReason = $state<Record<string, string>>({});
+  let reportComment = $state<Record<string, string>>({});
+  /** Frage, deren Meldeformular offen ist. */
+  let reporting = $state<string | null>(null);
   let reportState = $state<Record<string, 'sent' | 'locked'>>({});
 
   const view = $derived(detail?.view ?? null);
@@ -130,7 +134,10 @@
 
   async function report(q: ReviewQ) {
     try {
-      const res = await api('POST', '/questions/:id/report', { params: { id: q.questionId }, body: { reason: reportReason[q.questionId] ?? 'wrong_answer' } });
+      const res = await api('POST', '/questions/:id/report', {
+        params: { id: q.questionId },
+        body: { reason: reportReason[q.questionId] ?? 'wrong_answer', comment: reportComment[q.questionId]?.trim() || undefined },
+      });
       reportState = { ...reportState, [q.questionId]: res.locked ? 'locked' : 'sent' };
     } catch (e) {
       fail(e);
@@ -206,6 +213,8 @@
     reviewedWith = {};
     openRound = null;
     reportReason = {};
+    reportComment = {};
+    reporting = null;
     reportState = {};
     unchangedPolls = 0;
     void load();
@@ -470,12 +479,20 @@
                     {/if}
                     {#if reportState[q.questionId]}
                       <p class="pill-ok small">{t('game.thanksReport')}{reportState[q.questionId] === 'locked' ? t('game.underReview') : ''}</p>
-                    {:else}
-                      <div class="actions">
+                    {:else if reporting === q.questionId}
+                      <form class="report" onsubmit={(e) => { e.preventDefault(); void report(q); }}>
                         <select bind:value={reportReason[q.questionId]} aria-label={t('game.reportReason')}>
                           {#each REPORT_REASON_KEYS as k (k)}<option value={k} selected={k === 'wrong_answer'}>{reasonLabel(k)}</option>{/each}
                         </select>
-                        <button class="mini" onclick={() => report(q)}>{t('game.report')}</button>
+                        <textarea bind:value={reportComment[q.questionId]} maxlength={MAX_REPORT_COMMENT} rows="3" placeholder={t('game.reportComment')} aria-label={t('game.reportComment')}></textarea>
+                        <div class="actions">
+                          <button class="mini" type="submit">{t('game.reportSend')}</button>
+                          <button class="mini" type="button" onclick={() => (reporting = null)}>{t('common.cancel')}</button>
+                        </div>
+                      </form>
+                    {:else}
+                      <div class="actions">
+                        <button class="mini" onclick={() => (reporting = q.questionId)}>{t('game.report')}</button>
                         {#if session.can('propose_correction')}<button class="mini" onclick={() => suggestCorrection(q)}>{t('game.correct.suggest')}</button>{/if}
                       </div>
                     {/if}
@@ -572,7 +589,9 @@
   .ans li.ok { background: var(--ok-bg); border-color: var(--ok); }
   .ans li.bad { background: var(--bad-bg); border-color: var(--bad); }
   .actions { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
-  .actions select { flex: 1 1 9rem; padding: 0.35rem 0.5rem; border-radius: 8px; font-size: 0.85rem; }
+  .report { display: grid; gap: 0.4rem; }
+  .report select, .report textarea { padding: 0.35rem 0.5rem; border-radius: 8px; font-size: 0.85rem; }
+  .report textarea { font-family: inherit; border: 1px solid var(--border); background: var(--bg); color: var(--text); resize: vertical; }
   button.mini { background: transparent; color: var(--primary); border: 1px solid var(--border); border-radius: 8px; padding: 0.35rem 0.7rem; font-size: 0.85rem; }
 
   /* Ankündigung der Kategorie vor der ersten Frage einer Runde */

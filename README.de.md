@@ -177,7 +177,7 @@ dein Fortschritt verschwinden sofort. Beendete Partien bleiben für deine Gegner
 Die über **18.000 Fragen** auf Deutsch und Englisch stammen aus öffentlichen Sammlungen (unter anderem Open Trivia DB) und
 aus Beiträgen der Spieler, und sie wachsen weiter. Damit sie gut bleiben, kann jeder mithelfen:
 
-1. **Fragen melden.** Ist eine Frage falsch, veraltet, unklar oder anstößig, meldest du sie nach der Runde. Melden
+1. **Fragen melden.** Ist eine Frage falsch, veraltet, unklar oder anstößig, meldest du sie nach der Runde, auf Wunsch mit einem Kommentar. Melden
    können Spieler, die die Frage in einer Partie gesehen haben; Meldungen registrierter Spieler zählen mehr als die von
    Gästen. Genügend Meldungen **sperren** eine Frage, bis jemand sie geprüft hat. Damit niemand das Spiel lahmlegen
    kann, sind höchstens 10 Meldungen pro Konto in 24 Stunden möglich, und die letzten spielbaren Fragen einer Kategorie

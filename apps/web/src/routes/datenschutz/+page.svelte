@@ -128,7 +128,8 @@
     <h2>7. Fragen melden und einreichen</h2>
     <p>
       Wenn du Fragen meldest, einreichst oder korrigierst, speichern wir den Inhalt und die Verbindung zu deinem Konto. Wer eine Frage
-      gemeldet hat (Spitzname, Grund, Zeitpunkt), sehen nur die Betreiber des Spiels in der Prüfansicht. Autoren erscheinen
+      gemeldet hat (Spitzname, Grund, Zeitpunkt), sehen nur die Betreiber des Spiels in der Prüfansicht. Einen freiwilligen Kommentar zur Meldung lesen
+      alle, die die Frage prüfen, ohne deinen Namen; schreibe deshalb nichts Persönliches hinein. Autoren erscheinen
       mit ihrem Spitznamen in der Autoren-Rangliste. Eingereichte Fragen werden Teil des gemeinsamen Fragenkatalogs, der unter CC BY-SA 4.0
       steht; sie bleiben deshalb bestehen, wenn dein Konto gelöscht wird, aber ohne Bezug zu dir. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b
       DSGVO.
@@ -309,7 +310,8 @@
     <h2>7. Reporting and submitting questions</h2>
     <p>
       If you report, submit or correct questions, we store the content and its link to your account. Only the operators of the game can
-      see who reported a question (nickname, reason, time), in the review view. Authors appear with their nickname in the
+      see who reported a question (nickname, reason, time), in the review view. An optional comment on the report is read by everyone
+      who reviews the question, without your name, so do not put anything personal in it. Authors appear with their nickname in the
       authors leaderboard. Submitted questions become part of the shared question catalogue, which is licensed under CC BY-SA 4.0; they therefore
       remain if your account is deleted, but without any link to you. Legal basis: Art. 6(1)(b) GDPR.
     </p>

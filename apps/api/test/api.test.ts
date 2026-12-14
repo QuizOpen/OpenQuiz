@@ -546,11 +546,13 @@ describe('Rollen über die API', () => {
     for (const u of [a, b]) await env.deps.db.query('INSERT INTO seen_questions (account_id, question_id) VALUES ($1, $2)', [u.id, qid]);
     expect((await call('POST', `/api/questions/${qid}/report`, { token: a.token, body: { reason: 'unclear' } })).body).toEqual({ locked: false });
     expect((await call('POST', `/api/questions/${qid}/report`, { token: b.token, body: { reason: 'nonsense' } })).status).toBe(400);
-    expect((await call('POST', `/api/questions/${qid}/report`, { token: b.token, body: { reason: 'wrong_answer' } })).body).toEqual({ locked: true });
+    expect((await call('POST', `/api/questions/${qid}/report`, { token: b.token, body: { reason: 'wrong_answer', comment: 'x'.repeat(501) } })).status).toBe(400);
+    expect((await call('POST', `/api/questions/${qid}/report`, { token: b.token, body: { reason: 'wrong_answer', comment: 'Richtig ist B.' } })).body).toEqual({ locked: true });
 
     const reviewer = await userWithRole('reviewer');
     const queue = await call('GET', '/api/review/queue', { token: reviewer.token });
     expect(queue.body.reportedQuestions).toHaveLength(1);
+    expect(queue.body.reportedQuestions[0].comments).toEqual([{ reason: 'wrong_answer', text: 'Richtig ist B.' }]);
     expect((await call('POST', `/api/review/questions/${qid}/release`, { token: reviewer.token })).status).toBe(200);
   });
 

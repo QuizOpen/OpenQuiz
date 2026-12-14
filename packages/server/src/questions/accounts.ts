@@ -19,8 +19,8 @@ export const questionAccountTransfer: AccountTransfer = {
     );
     // Pro Spieler und Frage zählt eine Meldung; hat das Ziel schon gemeldet, bleibt seine.
     await tx.query(
-      `INSERT INTO question_reports (question_id, reporter_id, reason, created_at)
-       SELECT question_id, $2, reason, created_at FROM question_reports WHERE reporter_id = $1
+      `INSERT INTO question_reports (question_id, reporter_id, reason, created_at, comment)
+       SELECT question_id, $2, reason, created_at, comment FROM question_reports WHERE reporter_id = $1
        ON CONFLICT DO NOTHING`,
       [fromId, toId],
     );

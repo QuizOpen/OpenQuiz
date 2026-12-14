@@ -4,6 +4,8 @@
   import QuestionForm from '#lib/QuestionForm.svelte';
   import StatsLine from '#lib/StatsLine.svelte';
   import StatsPanel from '#lib/StatsPanel.svelte';
+  import QuestionView from '#lib/QuestionView.svelte';
+  import { reviewTasks } from '#lib/review-tasks.svelte.ts';
   import { session } from '#lib/session.svelte.ts';
   import { categoryName, languageName, LANGS, t } from '#lib/i18n.svelte.ts';
 
@@ -16,6 +18,7 @@
   let total = $state(0);
   let accounts = $state<AA[]>([]);
   let status = $state('');
+  let only = $state('');
   let categoryId = $state('');
   let search = $state('');
   let language = $state('');
@@ -42,7 +45,7 @@
     try {
       // Leere Werte lässt `api` weg.
       const r = await api('GET', '/admin/questions', {
-        query: { limit: LIMIT, offset, sort, status, categoryId, language, search },
+        query: { limit: LIMIT, offset, sort, only, status, categoryId, language, search },
       });
       questions = r.questions;
       total = r.total;
@@ -96,6 +99,8 @@
 
   onMount(async () => {
     await session.ensure().catch(() => {});
+    // Die Review-Seite verlinkt direkt auf die offenen Korrekturen.
+    only = new URLSearchParams(location.search).get('only') ?? '';
     categories = (await api('GET', '/categories').catch(() => ({ categories: [] }))).categories;
     await loadQuestions();
   });
@@ -114,6 +119,16 @@
     try {
       await api('POST', '/admin/questions/:id/status', { params: { id }, body: { status: next } });
       await loadQuestions();
+    } catch (e) {
+      error = e instanceof Error ? e.message : t('common.error');
+    }
+  }
+
+  async function resolveCorrection(id: string, decision: 'apply' | 'withdraw') {
+    try {
+      await api('POST', '/admin/contributions/:id', { params: { id }, body: { decision } });
+      await loadQuestions();
+      void reviewTasks.refresh();
     } catch (e) {
       error = e instanceof Error ? e.message : t('common.error');
     }
@@ -150,6 +165,11 @@
 
   {#if tab === 'questions'}
     <form class="card stack" onsubmit={filter}>
+      <select bind:value={only} onchange={filter} aria-label={t('admin.only')}>
+        <option value="">{t('admin.only.all')}</option>
+        <option value="reported">{t('admin.only.reported')}</option>
+        <option value="correction">{t('admin.only.correction')}</option>
+      </select>
       <div class="row wrap">
         <select bind:value={status} onchange={filter} aria-label={t('admin.status')}>
           <option value="">{t('admin.allStatus')}</option>
@@ -185,6 +205,20 @@
           <strong>{q.content.text}</strong>
           <div class="muted">{q.content.answers.map((a, i) => (i === q.content.correctIndex ? `✓ ${a}` : a)).join(' · ')}</div>
           <StatsLine stats={q.stats} />
+          {#each q.corrections as c (c.id)}
+            <div class="correction stack">
+              <strong>{c.own ? t('admin.ownCorrection') : t('admin.correctionBy', { name: c.author })}</strong>
+              <QuestionView content={c.proposed} other={q.content} />
+              {#if c.own}
+                <div class="row wrap">
+                  <button onclick={() => resolveCorrection(c.id, 'apply')}>{t('admin.applyCorrection')}</button>
+                  <button class="secondary" onclick={() => resolveCorrection(c.id, 'withdraw')}>{t('admin.withdrawCorrection')}</button>
+                </div>
+              {:else}
+                <a href="/review">{t('admin.decideInReview')}</a>
+              {/if}
+            </div>
+          {/each}
           <div class="row wrap">
             <button class="secondary" onclick={() => (editing = q.id)}>{t('admin.edit')}</button>
             <label class="status">
@@ -249,6 +283,7 @@
 
 <style>
   select { font: inherit; padding: 0.7rem; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); flex: 1; min-width: 0; }
+  .correction { border-left: 3px solid var(--accent); padding-left: 0.75rem; }
   .status { display: flex; align-items: center; gap: 0.5rem; margin: 0; font-weight: 400; flex: 1; }
   .status select { padding: 0.5rem; }
 </style>
