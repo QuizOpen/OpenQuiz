@@ -527,6 +527,15 @@ describe('Einladung und Beitritt', () => {
     await expectGameError(joinFriendGame(deps, inviteCode, b), 'not_enough_questions');
   });
 
+  it('zählt die spielbaren Kategorien höchstens einmal je Minute', async () => {
+    await startedGame();
+    await deps.db.query("UPDATE questions SET status = 'removed'");
+    env.clock.advance(MINUTE - 1);
+    await startedGame(); // noch die gemerkte Liste
+    env.clock.advance(1);
+    await expectGameError(startedGame(), 'not_enough_questions');
+  });
+
   it('bietet nur Kategorien mit genug Fragen an', async () => {
     // Alle außer drei Kategorien haben nur noch 5 freigegebene Fragen, das Minimum ist 6.
     await deps.db.query(

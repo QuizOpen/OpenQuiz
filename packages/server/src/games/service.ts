@@ -413,15 +413,34 @@ export async function getInvite(deps: GameDeps, inviteCode: string): Promise<Inv
   };
 }
 
-/** Kategorien, aus denen genug freigegebene Fragen vorhanden sind. */
+/** So lange gilt die gemerkte Liste spielbarer Kategorien. */
+export const CATEGORY_CACHE_MS = 60_000;
+/** Je Serverinstanz und Sprache (samt Mindestmenge) die zuletzt gezählten spielbaren Kategorien. */
+const categoryCache = new WeakMap<GameDeps, Map<string, { at: number; ids: string[] }>>();
+
+/**
+ * Kategorien, aus denen genug freigegebene Fragen vorhanden sind. Jeder Partiestart braucht sie, und das
+ * Zählen geht über alle Fragen der Sprache, deshalb gilt das Ergebnis `CATEGORY_CACHE_MS` lang: Eine neu
+ * freigegebene oder gesperrte Frage wirkt sich erst danach auf die Auswahl aus. Reicht es noch für keine
+ * Partie (neue Datenbank während der Erstbefüllung), wird nichts gemerkt.
+ */
 async function playableCategories(deps: GameDeps, tx: Queryable, language: string): Promise<string[]> {
+  const min = cfg(deps).minQuestionsPerCategory;
+  const key = `${language}|${min}`;
+  const at = nowOf(deps).getTime();
+  let cache = categoryCache.get(deps);
+  if (!cache) categoryCache.set(deps, (cache = new Map()));
+  const hit = cache.get(key);
+  if (hit && at >= hit.at && at - hit.at < CATEGORY_CACHE_MS) return hit.ids;
   const { rows } = await tx.query<{ category_id: string }>(
     `SELECT category_id FROM questions
       WHERE status = 'approved' AND language = $1
       GROUP BY category_id HAVING count(*) >= $2 ORDER BY category_id`,
-    [language, cfg(deps).minQuestionsPerCategory],
+    [language, min],
   );
-  return rows.map((r) => r.category_id);
+  const ids = rows.map((r) => r.category_id);
+  if (ids.length >= GAME_CONFIG.categoryChoices) cache.set(key, { at, ids });
+  return ids;
 }
 
 /** Startet die Partie, sobald beide Spieler feststehen; `player0` wählt die erste Kategorie. Die Zeile muss gesperrt sein. */
