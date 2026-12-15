@@ -1045,66 +1045,6 @@
   },
   {
    "category": "sport",
-   "text": "Which city hosted the 1900 Summer Olympics?",
-   "correct": "Paris",
-   "wrong": [
-    "Rio de Janeiro",
-    "Stockholm",
-    "Tokyo"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Which city hosted the 1908 Summer Olympics?",
-   "correct": "London",
-   "wrong": [
-    "Amsterdam",
-    "Paris",
-    "Seoul"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Which city hosted the 1912 Summer Olympics?",
-   "correct": "Stockholm",
-   "wrong": [
-    "Melbourne",
-    "Montreal",
-    "Helsinki"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Which city hosted the 1920 Summer Olympics?",
-   "correct": "Antwerp",
-   "wrong": [
-    "Beijing",
-    "London",
-    "Los Angeles"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Which city hosted the 1928 Summer Olympics?",
-   "correct": "Amsterdam",
-   "wrong": [
-    "Helsinki",
-    "Berlin",
-    "Paris"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Which city hosted the 1932 Summer Olympics?",
-   "correct": "Los Angeles",
-   "wrong": [
-    "Paris",
-    "Berlin",
-    "Tokyo"
-   ]
-  },
-  {
-   "category": "sport",
    "text": "Which city hosted the 1936 Summer Olympics?",
    "correct": "Berlin",
    "wrong": [
@@ -1115,72 +1055,12 @@
   },
   {
    "category": "sport",
-   "text": "Which city hosted the 1952 Summer Olympics?",
-   "correct": "Helsinki",
-   "wrong": [
-    "Sydney",
-    "Athens",
-    "Paris"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Which city hosted the 1956 Summer Olympics?",
-   "correct": "Melbourne",
-   "wrong": [
-    "Paris",
-    "Sydney",
-    "Athens"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Which city hosted the 1960 Summer Olympics?",
-   "correct": "Rome",
-   "wrong": [
-    "Berlin",
-    "London",
-    "Paris"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Which city hosted the 1964 Summer Olympics?",
-   "correct": "Tokyo",
-   "wrong": [
-    "Helsinki",
-    "London",
-    "Moscow"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Which city hosted the 1968 Summer Olympics?",
-   "correct": "Mexico City",
-   "wrong": [
-    "Melbourne",
-    "London",
-    "Berlin"
-   ]
-  },
-  {
-   "category": "sport",
    "text": "Which city hosted the 1972 Summer Olympics?",
    "correct": "Munich",
    "wrong": [
     "Melbourne",
     "Mexico City",
     "Atlanta"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Which city hosted the 1976 Summer Olympics?",
-   "correct": "Montreal",
-   "wrong": [
-    "Seoul",
-    "Moscow",
-    "Los Angeles"
    ]
   },
   {
@@ -1271,86 +1151,6 @@
     "Seoul",
     "Amsterdam",
     "Rio de Janeiro"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Which city hosted the 1924 Winter Olympics?",
-   "correct": "Chamonix",
-   "wrong": [
-    "Innsbruck",
-    "Cortina d'Ampezzo",
-    "Sarajevo"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Which city hosted the 1928 Winter Olympics?",
-   "correct": "St. Moritz",
-   "wrong": [
-    "Beijing",
-    "Nagano",
-    "Sochi"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Which city hosted the 1936 Winter Olympics?",
-   "correct": "Garmisch-Partenkirchen",
-   "wrong": [
-    "Innsbruck",
-    "Calgary",
-    "St. Moritz"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Which city hosted the 1952 Winter Olympics?",
-   "correct": "Oslo",
-   "wrong": [
-    "Innsbruck",
-    "Cortina d'Ampezzo",
-    "Garmisch-Partenkirchen"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Which city hosted the 1956 Winter Olympics?",
-   "correct": "Cortina d'Ampezzo",
-   "wrong": [
-    "Grenoble",
-    "Albertville",
-    "Sapporo"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Which city hosted the 1964 Winter Olympics?",
-   "correct": "Innsbruck",
-   "wrong": [
-    "Calgary",
-    "Salt Lake City",
-    "Sarajevo"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Which city hosted the 1968 Winter Olympics?",
-   "correct": "Grenoble",
-   "wrong": [
-    "Garmisch-Partenkirchen",
-    "Nagano",
-    "Calgary"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Which city hosted the 1972 Winter Olympics?",
-   "correct": "Sapporo",
-   "wrong": [
-    "Lake Placid",
-    "Calgary",
-    "Sochi"
    ]
   },
   {
@@ -1475,66 +1275,6 @@
   },
   {
    "category": "sport",
-   "text": "Which national team won the 1930 FIFA World Cup?",
-   "correct": "Uruguay",
-   "wrong": [
-    "Argentina",
-    "Italy",
-    "Netherlands"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Which national team won the 1934 FIFA World Cup?",
-   "correct": "Italy",
-   "wrong": [
-    "Argentina",
-    "Netherlands",
-    "England"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Which national team won the 1938 FIFA World Cup?",
-   "correct": "Italy",
-   "wrong": [
-    "Spain",
-    "Brazil",
-    "Argentina"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Which country hosted the 1938 FIFA World Cup?",
-   "correct": "France",
-   "wrong": [
-    "Switzerland",
-    "United States",
-    "Spain"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Which national team won the 1950 FIFA World Cup?",
-   "correct": "Uruguay",
-   "wrong": [
-    "Argentina",
-    "Italy",
-    "France"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Which country hosted the 1950 FIFA World Cup?",
-   "correct": "Brazil",
-   "wrong": [
-    "Spain",
-    "United States",
-    "England"
-   ]
-  },
-  {
-   "category": "sport",
    "text": "Which national team won the 1954 FIFA World Cup?",
    "correct": "West Germany",
    "wrong": [
@@ -1555,46 +1295,6 @@
   },
   {
    "category": "sport",
-   "text": "Which national team won the 1958 FIFA World Cup?",
-   "correct": "Brazil",
-   "wrong": [
-    "Argentina",
-    "Italy",
-    "Netherlands"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Which country hosted the 1958 FIFA World Cup?",
-   "correct": "Sweden",
-   "wrong": [
-    "Spain",
-    "Uruguay",
-    "Russia"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Which national team won the 1962 FIFA World Cup?",
-   "correct": "Brazil",
-   "wrong": [
-    "Croatia",
-    "Argentina",
-    "Uruguay"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Which country hosted the 1962 FIFA World Cup?",
-   "correct": "Chile",
-   "wrong": [
-    "Spain",
-    "Brazil",
-    "England"
-   ]
-  },
-  {
-   "category": "sport",
    "text": "Which national team won the 1966 FIFA World Cup?",
    "correct": "England",
    "wrong": [
@@ -1605,42 +1305,12 @@
   },
   {
    "category": "sport",
-   "text": "Which national team won the 1970 FIFA World Cup?",
-   "correct": "Brazil",
-   "wrong": [
-    "France",
-    "Netherlands",
-    "Uruguay"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Which country hosted the 1970 FIFA World Cup?",
-   "correct": "Mexico",
-   "wrong": [
-    "Qatar",
-    "South Africa",
-    "France"
-   ]
-  },
-  {
-   "category": "sport",
    "text": "Which national team won the 1974 FIFA World Cup?",
    "correct": "West Germany",
    "wrong": [
     "France",
     "Croatia",
     "Uruguay"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Which national team won the 1978 FIFA World Cup?",
-   "correct": "Argentina",
-   "wrong": [
-    "England",
-    "Germany",
-    "Croatia"
    ]
   },
   {

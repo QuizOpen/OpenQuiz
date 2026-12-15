@@ -14239,17 +14239,6 @@
   },
   {
    "category": "sport",
-   "text": "When was the first official international game played?",
-   "correct": "1872",
-   "wrong": [
-    "1880",
-    "1863",
-    "1865"
-   ],
-   "source": "Open Trivia DB (opentdb.com), Kategorie Sports"
-  },
-  {
-   "category": "sport",
    "text": "Which basketball team has attended the most NBA grand finals?",
    "correct": "Los Angeles Lakers",
    "wrong": [
@@ -14558,17 +14547,6 @@
   },
   {
    "category": "sport",
-   "text": "Which year was the third Super Bowl held?",
-   "correct": "1969",
-   "wrong": [
-    "1968",
-    "1971",
-    "1970"
-   ],
-   "source": "Open Trivia DB (opentdb.com), Kategorie Sports"
-  },
-  {
-   "category": "sport",
    "text": "Where was the Games of the XXII Olympiad held?",
    "correct": "Moscow",
    "wrong": [
@@ -14833,17 +14811,6 @@
   },
   {
    "category": "sport",
-   "text": "When was the FC Schalke 04 founded?",
-   "correct": "1904",
-   "wrong": [
-    "1909",
-    "2008",
-    "1999"
-   ],
-   "source": "Open Trivia DB (opentdb.com), Kategorie Sports"
-  },
-  {
-   "category": "sport",
    "text": "Which soccer team won the Copa América Centenario 2016?",
    "correct": "Chile",
    "wrong": [
@@ -15026,17 +14993,6 @@
     "West Germany",
     "Soviet Union",
     "Brazil"
-   ],
-   "source": "Open Trivia DB (opentdb.com), Kategorie Sports"
-  },
-  {
-   "category": "sport",
-   "text": "What was the year of estabilishment of the Bari Italian Football Club?",
-   "correct": "1908",
-   "wrong": [
-    "1945",
-    "2014",
-    "1895"
    ],
    "source": "Open Trivia DB (opentdb.com), Kategorie Sports"
   },

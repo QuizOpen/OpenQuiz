@@ -5218,17 +5218,6 @@
    "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
   },
   {
-   "category": "sport",
-   "text": "Wer gewann 1950 die erste Formel-1-Weltmeisterschaft?",
-   "correct": "Nino Farina",
-   "wrong": [
-    "Juan Manuel Fangio",
-    "Alberto Ascari",
-    "Jack Brabham"
-   ],
-   "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
-  },
-  {
    "category": "literatur",
    "text": "Aus welchem Goethe-Drama stammt die Redewendung „Himmelhoch jauchzend, zum Tode betrübt“?",
    "correct": "Egmont",

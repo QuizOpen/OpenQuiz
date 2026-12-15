@@ -41673,28 +41673,6 @@
   },
   {
    "category": "sport",
-   "text": "This team won its first division title in the 1969-70 season, when Spencer Heywood signed with the club.",
-   "correct": "Denver Nuggets",
-   "wrong": [
-    "Philadelphia 76ers",
-    "Detroit Pistons",
-    "Chicago Bulls"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "This team moved to Detroit in 1957. It was founded by Fred Zollner in 1940.",
-   "correct": "Pistons",
-   "wrong": [
-    "Knicks",
-    "Warriors",
-    "Lakers"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Which of these people founded the World Wrestling Entertainment, Inc?",
    "correct": "Vincent McMahon",
    "wrong": [
@@ -41745,39 +41723,6 @@
     "Houston Oilers",
     "Minnesota Vikings",
     "Pittsburgh Steelers"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "In what year did Roger Staubach win the Heisman Trophy?",
-   "correct": "1963",
-   "wrong": [
-    "1962",
-    "1965",
-    "1964"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "The Cowboys had the first selection in the 1974 draft. Who did they take?",
-   "correct": "Ed Too Tall  Jones",
-   "wrong": [
-    "Tony Dorsett",
-    "Thomas Henderson",
-    "Randy White"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "This player was drafted in 1962 by the Celtics. He is also known as Hondo.",
-   "correct": "Jonh Havlicek",
-   "wrong": [
-    "Maurice Cheeks",
-    "Peja Sojakovich",
-    "Sam Jones"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -41860,17 +41805,6 @@
   },
   {
    "category": "sport",
-   "text": "According to Dickinson poll, in 1928 this football team, coached by Howard Jones, won its first national title.",
-   "correct": "USC",
-   "wrong": [
-    "LSU",
-    "BYU",
-    "Yale"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Which is the nickname of North Carolina and of the University of North Carolina at Chapel Hill?",
    "correct": "Tar Heels",
    "wrong": [
@@ -41888,39 +41822,6 @@
     "Hokies",
     "Terrapins",
     "Crimsom Tide"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Which team won the 1940 National Football League Championship Game with 73-0?",
-   "correct": "Chicago Bears",
-   "wrong": [
-    "New York Giants",
-    "Oakland Raiders",
-    "Washington Redskins"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Which championship game was called The Greatest Game Ever Played and was the first championship game to go into overtime?",
-   "correct": "The 1958 Championship Game",
-   "wrong": [
-    "The 1983 Championship Game",
-    "The 1974 Championship Game",
-    "The 1990 Championship Game"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "This player from Alabama University was the Championship MVP in 1968.",
-   "correct": "Bart Starr",
-   "wrong": [
-    "Paul Horning",
-    "Darryl LaMonica",
-    "Max McGee"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -42047,17 +41948,6 @@
   },
   {
    "category": "sport",
-   "text": "Which versatile athlete, inducted into the Pro Football Hall of Fame in 1963, won Olympic gold medals in the pentathlon and decathlon?",
-   "correct": "Jim Thorpe",
-   "wrong": [
-    "Kirk Gibson",
-    "Bo Jackson",
-    "Jim Brown"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Henry Aaron hit home run number 715 off of which Dodger pitcher?",
    "correct": "Al Downing",
    "wrong": [
@@ -42069,34 +41959,12 @@
   },
   {
    "category": "sport",
-   "text": "What year did the Braves move to Atlanta?",
-   "correct": "1966",
-   "wrong": [
-    "1967",
-    "1965",
-    "1968"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "What is Chipper Jones actual first name?",
    "correct": "Larry",
    "wrong": [
     "Peter",
     "Paul",
     "George"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "This pitcher ended Pete Roses 44 game hit streak in 1978 with a strikeout.",
-   "correct": "Gene Garber",
-   "wrong": [
-    "John Smoltz",
-    "Bruce Sutter",
-    "Pat Jarvis"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -42190,17 +42058,6 @@
   },
   {
    "category": "sport",
-   "text": "Which boxers shared the boxing heavyweight crown in 1978 ?",
-   "correct": "Ali, Norton, Spinks, Holmes and Ali",
-   "wrong": [
-    "Ali, Spinks and Holmes",
-    "Norton, Spinks, Holmes and  Dokes",
-    "Ali and Norton"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "How did boxer James J. Braddock get most of his money?",
    "correct": "From Joe Louis",
    "wrong": [
@@ -42229,39 +42086,6 @@
     "Duke University",
     "Arizona State University",
     "Florida State University"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "What former catcher managed the New York Mets in 1973?",
-   "correct": "Yogi Berra",
-   "wrong": [
-    "Gil Hodges",
-    "Joe Frazier",
-    "Wes Westrum"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Joining the team in 1962, this former infielder, manager and coach was the first 3rd baseman to play for the New York Mets.",
-   "correct": "Don Zimmer",
-   "wrong": [
-    "Wayne Garrett",
-    "Ed Charles",
-    "Elliot Maddox"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "This great pitcher of the New York Mets won the Rookie of the Year award in 1972 by going 15-10 with a 2.32 ERA.",
-   "correct": "Jon Matlack",
-   "wrong": [
-    "Jerry Koosman",
-    "Tom Seaver",
-    "Nino Espinosa"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -42322,17 +42146,6 @@
   },
   {
    "category": "sport",
-   "text": "The parade of the nations is part of the opening ceremony of the Olympic Games. Since the1928 Summer Olympics, which nation traditionally leads the parade?",
-   "correct": "Greece",
-   "wrong": [
-    "The first country in alphabetical order",
-    "The country with the most medals from the last Olympics",
-    "The host country"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "During these Summer Olympics, 11 members of the Israeli team were taken hostage and later killed by Palestinian terrorists.",
    "correct": "Munich 1972",
    "wrong": [
@@ -42361,17 +42174,6 @@
     "‘Exceed. Why compromise?’.",
     "‘Nobody is perfect. My name is nobody’.",
     "‘Common sense. Uncommon results’"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "The first official Winter Olympic games, initially called ‘The International Winter Sports Week, were held in 1924 in this Alpine town.",
-   "correct": "Chamonix",
-   "wrong": [
-    "Bormio",
-    "Davos",
-    "Kitzbuhel"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -42498,17 +42300,6 @@
   },
   {
    "category": "sport",
-   "text": "Frank Robinson had a long and successful playing career. Which team did Frank debut with on April 17, 1956?",
-   "correct": "Reds",
-   "wrong": [
-    "Cardinals",
-    "Orioles",
-    "Cubs"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Who of the following never played quarterback for Alabama Crimson Tide?",
    "correct": "Archie Manning",
    "wrong": [
@@ -42520,45 +42311,12 @@
   },
   {
    "category": "sport",
-   "text": "This quarterback won the 1966 Heisman Trophy.",
-   "correct": "Steve Spurrier",
-   "wrong": [
-    "Archie Manning",
-    "Joe Namath",
-    "Bert Jones"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Former Minnesota Viking and New York Giant quarterback Fran Tarkenton played for what SEC team?",
    "correct": "Georgia Bulldogs",
    "wrong": [
     "Florida Gators",
     "LSU Tigers",
     "Tennessee Vols"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "In 1969 this quarterback passed for three touchdowns and 436 yards against Alabama, but the Tide won 33-32, who is he?",
-   "correct": "Archie Manning",
-   "wrong": [
-    "Steve Spurrier",
-    "Bert Jones",
-    "Pat Sullivan"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "What year did Auburns Pat Sullivan win the Heisman Trophy?",
-   "correct": "1971",
-   "wrong": [
-    "1972",
-    "1970",
-    "1973"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -42674,34 +42432,12 @@
   },
   {
    "category": "sport",
-   "text": "In 1960, the New York Yankees set a record for having three catchers each of whom hit at least twenty home runs. Who were they?",
-   "correct": "Yogi Berra, Elston Howard, Johnny Blanchard",
-   "wrong": [
-    "Yogi Berra, Elston Howard, Thurmon Munson",
-    "Yogi Berra, Sammy White, Elston Howard",
-    "Yogi Berra, Elston Howard, Hank  Bauer"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Which company was the first to start producing catchers mitts?",
    "correct": "Draper and Maynard",
    "wrong": [
     "Bresnahan",
     "Wilson",
     "Rawlings"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "In 1914, this catcher broke the record for throwing out base runners in an inning.",
-   "correct": "Les Nunamaker",
-   "wrong": [
-    "Steve ONeil",
-    "Muddy  Reul",
-    "Bill Dickey"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -42938,17 +42674,6 @@
   },
   {
    "category": "sport",
-   "text": "Walter Payton played for this team from 1975 - 1987.",
-   "correct": "Bears",
-   "wrong": [
-    "Browns",
-    "Seahawks",
-    "Bengals"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "In his rookie season Dan Marino was the starting quarterback for which team?",
    "correct": "Dolphins",
    "wrong": [
@@ -42960,34 +42685,12 @@
   },
   {
    "category": "sport",
-   "text": "Jim Brown was a fullback from 1957 - 1965 and was elected to the Hall Of Fame in 1971. Which team did he play for?",
-   "correct": "Browns",
-   "wrong": [
-    "Jets",
-    "Packers",
-    "Steelers"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "What is the nickname of the University of Pennsylvania?",
    "correct": "Quakers",
    "wrong": [
     "Owls",
     "Lions",
     "Wildcats"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "What did the football teams of Syracuse, Alabama, and Penn State have in common in 1965?",
-   "correct": "All three had the players number on their helmets",
-   "wrong": [
-    "They were the only unbeaten teams in Div I football",
-    "All three averaged more than 500 yds offense per game",
-    "All three had assistant coaches elevated to head coaches before midseason"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -43136,17 +42839,6 @@
   },
   {
    "category": "sport",
-   "text": "Guess the nickname of Ty Cobb, who Won the Triple Crown in 1909.",
-   "correct": "The Georgia Peach",
-   "wrong": [
-    "Georgia On My Mind",
-    "Kernal Cobb",
-    "Corn on the Cobb"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "His name is Lawrence Peter Berra but most people know him by this nickname.",
    "correct": "Yogi",
    "wrong": [
@@ -43208,83 +42900,6 @@
     "1972",
     "1971",
     "1983"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "When did the Pittsburgh Pirates win the World Series?",
-   "correct": "1960",
-   "wrong": [
-    "1963",
-    "1961",
-    "1962"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "When did the Oakland Athletics win their first of three consecutive World Series?",
-   "correct": "1972",
-   "wrong": [
-    "1971",
-    "1969",
-    "1970"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "The Pittsburgh Pirates, nicknamed The Bucs, won which World Series in the 1970s?",
-   "correct": "1979",
-   "wrong": [
-    "1978",
-    "1977",
-    "1976"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "In which World Series did the New York Yankees become world champions led by Mantle and Berra?",
-   "correct": "1958",
-   "wrong": [
-    "1957",
-    "1960",
-    "1959"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "The Milwaukee Braves won the World Series in what year?",
-   "correct": "1957",
-   "wrong": [
-    "1954",
-    "1956",
-    "1955"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "When did the New York Giants win the World Series over the Cleveland Indians?",
-   "correct": "1954",
-   "wrong": [
-    "1959",
-    "1951",
-    "1956"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "When did The New York Mets win their first World Series?",
-   "correct": "1969",
-   "wrong": [
-    "1968",
-    "1970",
-    "1973"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -43444,17 +43059,6 @@
   },
   {
    "category": "sport",
-   "text": "Roy Campanella starred for the Brooklyn Dodgers during the 1950s at which position?",
-   "correct": "Catcher",
-   "wrong": [
-    "Second Base",
-    "First Base",
-    "Designated Hitter"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "This player was the Hall of Fame first baseman for the Minnesota Twins.",
    "correct": "Harmon Killebrew",
    "wrong": [
@@ -43510,17 +43114,6 @@
   },
   {
    "category": "sport",
-   "text": "This Hall of Famer played for The Philadelphia Athletics from 1925 to 1935.",
-   "correct": "Jimmie Foxx",
-   "wrong": [
-    "Connie Mack",
-    "Roger Breece",
-    "Clay Jointer"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Which Hall of Fame first baseman played for the Chicago Cubs?",
    "correct": "Frank Chance",
    "wrong": [
@@ -43538,17 +43131,6 @@
     "Alan Trammel",
     "Denny McLain",
     "Al Kaline"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "This Hall of Fame first baseman played with the New York Giants from 1923 to 1936 and was their manager in the period 1932-1941.",
-   "correct": "Bill Terry",
-   "wrong": [
-    "Jimmy Flowers",
-    "Bob Schultes",
-    "Rocky Nelson"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -43609,28 +43191,6 @@
   },
   {
    "category": "sport",
-   "text": "It is widely known that the New York Mets traded Tom Seaver on June 15, 1977. Who else did the Mets trade that same day?",
-   "correct": "Dave Kingman",
-   "wrong": [
-    "Joe Torre",
-    "Bobby Valentine",
-    "Doug Flynn"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "In June 1964 the St. Louis Cardinals traded Bobby Shantz, Ernie Broglio and Doug Clemens to the Chicago Cubs for which future Hall of Famer?",
-   "correct": "Lou Brock",
-   "wrong": [
-    "Bob Gibson",
-    "Ernie Banks",
-    "Ryne Sandberg"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "After the 1981 season, the St. Louis Cardinals and the San Diego Padres swapped which shortstops?",
    "correct": "Ozzie Smith and Garry Templeton",
    "wrong": [
@@ -43681,17 +43241,6 @@
     "Bob Boone",
     "Tim Flannery",
     "Tim Foli"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "After the 1974 season, the Milwaukee Brewers traded Dave May and Roger Alexander for this slugger.",
-   "correct": "Henry Aaron",
-   "wrong": [
-    "Robin Yount",
-    "Gorman Thomas",
-    "Willie Mays"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -43906,45 +43455,12 @@
   },
   {
    "category": "sport",
-   "text": "Where were the winter Olympics held in 1960, the first time the host country won the gold medal in ice hockey?",
-   "correct": "Squaw Valley",
-   "wrong": [
-    "Oslo",
-    "Calgary",
-    "Lake Placid"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "In what year did Berlin host the Olympics, allowing Germany to use the event as a Nazi propaganda tool?",
-   "correct": "1936",
-   "wrong": [
-    "1944",
-    "1932",
-    "1940"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Of the following countries, which one did NOT host both the winter and summer Olympics in the same year?",
    "correct": "Japan",
    "wrong": [
     "France",
     "Germany",
     "United States"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "When were the Olympics held south of the equator?",
-   "correct": "1956 and 2000",
-   "wrong": [
-    "Never",
-    "1996 and 2000",
-    "1952 and 2004"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -43978,50 +43494,6 @@
     "Lillehammer",
     "Calgary",
     "Innsbruck"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Which citys retractable dome stadium wasnt completed in time for the 1976 Olympics due to a construction strike?",
-   "correct": "Montreal",
-   "wrong": [
-    "Munich",
-    "Seoul",
-    "Moscow"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "What 1968 Olympic citys altitude was responsible for many track and field records being broken because of the rarefied air?",
-   "correct": "Mexico City",
-   "wrong": [
-    "Helsinki",
-    "Rome",
-    "Denver"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "In what city did the same skier win all three Olympic alpine events for the first time in history, in 1956?",
-   "correct": "Cortina DAmpezzo",
-   "wrong": [
-    "Torino",
-    "Oslo",
-    "Grenoble"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Which previous Olympic city hosted the equestrian events of 1956, five months before the rest of the games took place in Melbourne?",
-   "correct": "Stockholm",
-   "wrong": [
-    "St. Louis",
-    "Amsterdam",
-    "Helsinki"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -44093,17 +43565,6 @@
   },
   {
    "category": "sport",
-   "text": "Professional wrestler Ric Flair, better known by the ring name The Nature Boy was involved in what kind of accident in 1975?",
-   "correct": "plane accident",
-   "wrong": [
-    "car accident",
-    "jet-ski accident",
-    "motorcycle accident"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Professional wrestler Cheif Jay Strongbow had a partner whose neck was broken by Ken Patera. What was his name?",
    "correct": "Billy White Wolf",
    "wrong": [
@@ -44159,56 +43620,12 @@
   },
   {
    "category": "sport",
-   "text": "When was the first Pro Bowl game held?",
-   "correct": "1939",
-   "wrong": [
-    "1955",
-    "1935",
-    "1970"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "The Detroit Red Wings won their first Stanley Cup, after defeating the Toronto Maple Leafs in what year?",
-   "correct": "1936",
-   "wrong": [
-    "1934",
-    "1959",
-    "1925"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Who scored the game winning goal for the Detroit Red Wings in the 1950 Stanley Cup finals?",
-   "correct": "Pete Babando",
-   "wrong": [
-    "Tommy Ivan",
-    "Jimmy Skinner",
-    "Metro Prystai"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "How many Detroit Red Wings players won gold medals in mens hockey in the 2006 Winter Olympics?",
    "correct": "5",
    "wrong": [
     "3",
     "4",
     "2"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "In what year did the Chicago Cubs win their first World Series?",
-   "correct": "1907",
-   "wrong": [
-    "1908",
-    "1945",
-    "1932"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -44385,17 +43802,6 @@
     "Wallace Wade",
     "Gene Stallings",
     "Frank Thomas"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "This former linebacker for the Dallas Cowboys played for the University of Alabama from 1960-1962.",
-   "correct": "Lee Roy Jordan",
-   "wrong": [
-    "Terry Beasley",
-    "Herschel Walker",
-    "Pat Sullivan"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -44698,17 +44104,6 @@
   },
   {
    "category": "sport",
-   "text": "When was the last time teams played to a tie in a Series game?",
-   "correct": "1912",
-   "wrong": [
-    "Never",
-    "1908",
-    "1994"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "The Cardinals beat the Mets to gain entry into the 2006 World Series. What made Mookie Wilson, a former Mets star, so happy?",
    "correct": "Preston Wilson, his nephew and stepson, plays for the Cardinals.",
    "wrong": [
@@ -44737,17 +44132,6 @@
     "Reggie Jackson",
     "No one",
     "Hank Aaron"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "What was impressive about Reggie Jacksons homers in Game 6 of the 1977 Series?",
-   "correct": "He hit each of his homers on the first pitch.",
-   "wrong": [
-    "He ignored all the bunt signs.",
-    "He hit 2 of them as a switch-hitting right-hander.",
-    "He hit them all against pitchers who were former teammates"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -44918,17 +44302,6 @@
   },
   {
    "category": "sport",
-   "text": "Pete Rose got his debut on April 8th of what year?",
-   "correct": "1963",
-   "wrong": [
-    "1966",
-    "1965",
-    "1964"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "What is the score 0-0 called in tennis?",
    "correct": "Love all",
    "wrong": [
@@ -44968,17 +44341,6 @@
     "John Stockton",
     "Frank McGuire",
     "DicK McGuire"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "What year did Thurman Munson win the Rookie of the Year Award?",
-   "correct": "1970",
-   "wrong": [
-    "1972",
-    "1965",
-    "1968"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -45034,17 +44396,6 @@
     "Handsome Dan",
     "Smokey",
     "Sue E Pig"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Which Dodger pitcher was named the 1963 World Series most valuable player?",
-   "correct": "Sandy Koufax",
-   "wrong": [
-    "Jerry Reuss",
-    "Don Drysdale",
-    "Johnny Podres"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -45204,39 +44555,6 @@
   },
   {
    "category": "sport",
-   "text": "What year was the St. Louis Cardinals team established?",
-   "correct": "1882",
-   "wrong": [
-    "1890",
-    "1900",
-    "1910"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "What was Bob Gibsons earned run average in 1968?",
-   "correct": "1.12",
-   "wrong": [
-    "1.58",
-    "1.00",
-    "1.39"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "What nickname was applied to the St. Louis Cardinals team of the 1934?",
-   "correct": "Gashouse Gang",
-   "wrong": [
-    "Flyin Birds",
-    "Whiz Kids",
-    "Cardiac Kids"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Which player of the the St. Louis Cardinals set a major league record by hitting two grand slams in a single inning against the Los Angeles Dodgers?",
    "correct": "Fernando Tatis",
    "wrong": [
@@ -45259,17 +44577,6 @@
   },
   {
    "category": "sport",
-   "text": "When was the first Busch Stadium built?",
-   "correct": "1966",
-   "wrong": [
-    "1956",
-    "1960",
-    "1970"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "What team did Ozzie Smith play for before joining the St. Louis Cardinals in 1982?",
    "correct": "San Diego Padres",
    "wrong": [
@@ -45287,17 +44594,6 @@
     "Keith Hernandez",
     "Ken Oberkfell",
     "Terry Pendleton"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Who started at third base for the New York Mets on Opening Day in 1962?",
-   "correct": "Don Zimmer",
-   "wrong": [
-    "Ed Charles",
-    "Rod Kanehl",
-    "Elio Chacon"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -45457,17 +44753,6 @@
   },
   {
    "category": "sport",
-   "text": "When was Dale Earnhardt Jr. born?",
-   "correct": "October 10, 1974",
-   "wrong": [
-    "August 1, 1973",
-    "March 28, 1980",
-    "May 29, 1970"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "What is Dale Earnhardt Juniors favourite football team?",
    "correct": "Washington Redskins",
    "wrong": [
@@ -45611,17 +44896,6 @@
   },
   {
    "category": "sport",
-   "text": "When was Brett Favre born?",
-   "correct": "October 10, 1969",
-   "wrong": [
-    "September 12, 1970",
-    "December 11, 1970",
-    "November 11, 1969"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Where was Brett Favre raised?",
    "correct": "Kiln, Mississippi",
    "wrong": [
@@ -45721,17 +44995,6 @@
   },
   {
    "category": "sport",
-   "text": "During which season did Manchester United first become English Champions?",
-   "correct": "1907-08",
-   "wrong": [
-    "1910-11",
-    "1958-59",
-    "1956-57"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Who was manager for Birmingham City during the 2004-2005 season?",
    "correct": "Steve Bruce",
    "wrong": [
@@ -45798,17 +45061,6 @@
   },
   {
    "category": "sport",
-   "text": "When were the first formal rules of basketball devised?",
-   "correct": "1892",
-   "wrong": [
-    "1940",
-    "1903",
-    "1935"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "What former Houston Astros player was nicknamed The Toy Cannon?",
    "correct": "Jimmy Wynn",
    "wrong": [
@@ -45842,17 +45094,6 @@
   },
   {
    "category": "sport",
-   "text": "In his career, Nolan Ryan had 5,714 strikeouts. How many of them came while he played with the Houston Astros?",
-   "correct": "1866",
-   "wrong": [
-    "2000",
-    "2745",
-    "1296"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Who was the first Houston Astros Manager?",
    "correct": "Harry Craft",
    "wrong": [
@@ -45875,45 +45116,12 @@
   },
   {
    "category": "sport",
-   "text": "What was the Detroit Red Wings nickname from 1926 to 1930?",
-   "correct": "Cougars",
-   "wrong": [
-    "Cardinals",
-    "Falcons",
-    "Shamrocks"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "In what year was the longest overtime game in the Stanley Cup playoffs played, prior to the 2006/2007 seasons playoffs.",
-   "correct": "1936",
-   "wrong": [
-    "1967",
-    "1973",
-    "2006"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Who is the Conn Smythe Trophy awarded to every year?",
    "correct": "The MVP in the Stanley Cup Playoffs",
    "wrong": [
     "The MVP for the regular season.",
     "The top goalie",
     "The top rookie"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "When was the International Olympic Committee founded?",
-   "correct": "1894",
-   "wrong": [
-    "1896",
-    "1898",
-    "1900"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -46139,17 +45347,6 @@
   },
   {
    "category": "sport",
-   "text": "During the 1963-64 season, he set the United record for most goals in one season -- 46.",
-   "correct": "Denis Law",
-   "wrong": [
-    "Ruud Van Nistelrooy",
-    "Bobi Charlton",
-    "Erik Cantona"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Who scored a hat-trick when United trashed Southampton 6-1 i the 2001 premiership?",
    "correct": "Ruud Van Nistelrooy",
    "wrong": [
@@ -46211,28 +45408,6 @@
     "Bill Hayes",
     "Jim  Thorpe",
     "Marcel Coe"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "When was the first intercollegiate basketball game played?",
-   "correct": "January 18, 1896",
-   "wrong": [
-    "January 18, 1907",
-    "January 18, 1904",
-    "January 18, 1885"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "When was the first intercollegiate womens basketball game played?",
-   "correct": "April 4, 1896",
-   "wrong": [
-    "April 4, 1906",
-    "April 4, 1916",
-    "April 4, 1926"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -46403,17 +45578,6 @@
   },
   {
    "category": "sport",
-   "text": "The Philadelphia 76ers are a basketball team. What does 76 represent?",
-   "correct": "1776, the year the Declaration of Independence was signed",
-   "wrong": [
-    "The age of Danny Biasone when he founded the team",
-    "1976, the year in which the club was established",
-    "The amount of money (in thousands) the teams founders had"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Many Spanish sport clubs are named Real. What does it mean in Spanish?",
    "correct": "Royal",
    "wrong": [
@@ -46524,17 +45688,6 @@
   },
   {
    "category": "sport",
-   "text": "Which 20-year-old first baseman made his debut for the New York Mets during the 1974 season?",
-   "correct": "Brock Pemberton",
-   "wrong": [
-    "Rudy Pemberton",
-    "Lou Brock",
-    "Greg Brock"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Originally drafted by the Detroit Tigers, this baseman joined the New York Mets in 1997 just for one game.",
    "correct": "Kevin Morgan",
    "wrong": [
@@ -46557,45 +45710,12 @@
   },
   {
    "category": "sport",
-   "text": "This spare outfielder came to the Mets on June 15, 1977 as part of the infamous Tom Seaver trade with the Reds. He hit only .230 in four seasons at Shea.",
-   "correct": "Dan Norman",
-   "wrong": [
-    "Steve Henderson",
-    "Ellis Valentine",
-    "Joel Youngblood"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Which of these players was a pinch running specialist for the 1992 New York Mets?",
    "correct": "Rodney McCray",
    "wrong": [
     "Len Dykstra",
     "Joe Orsulak",
     "Richie Ashburn"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Although the New York Mets drafted this right hander in 1978, he was 29 years old by the time he made his major league debut in 1986.",
-   "correct": "Rick Anderson",
-   "wrong": [
-    "Roger Craig",
-    "Bruce Berenyi",
-    "Calvin Schiraldi"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Which player, born in Venezuela, played for the New York Mets in 1962?",
-   "correct": "Elio Chacon",
-   "wrong": [
-    "Luis Aparicio",
-    "Rafael Santana",
-    "Kevin Elster"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -46640,17 +45760,6 @@
     "Navy",
     "Army",
     "Air Force"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "In what year did Ted Williams debut with the Boston Red Sox?",
-   "correct": "1939",
-   "wrong": [
-    "1937",
-    "1940",
-    "1941"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -46909,17 +46018,6 @@
   },
   {
    "category": "sport",
-   "text": "The javelin discipline has been part of the Summer Olympics since what year?",
-   "correct": "1908",
-   "wrong": [
-    "1896",
-    "1961",
-    "1940"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Bocce, a sport that developed into its present form in Italy, is classified as what type of sports activity?",
    "correct": "Target sport",
    "wrong": [
@@ -46964,17 +46062,6 @@
   },
   {
    "category": "sport",
-   "text": "Who managed the Reds to the World Series victory in 1975?",
-   "correct": "Sparky Anderson",
-   "wrong": [
-    "Danny Murtaugh",
-    "Jack McKeon",
-    "Bill Plummer"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "What year was Tom Seaver elected to the Reds Hall of Fame?",
    "correct": "2006",
    "wrong": [
@@ -46992,17 +46079,6 @@
     "88",
     "110",
     "97"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "What year was Ewell Blackwell elected to the Reds Hall of Fame?",
-   "correct": "1960",
-   "wrong": [
-    "1961",
-    "1963",
-    "1962"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -47338,17 +46414,6 @@
   },
   {
    "category": "sport",
-   "text": "The Dodger starting infield for the 1965 season set this record.",
-   "correct": "It was the first time a complete infield was composed of switch hitters.",
-   "wrong": [
-    "It was the first time all four infielders stole at least 20 bases each.",
-    "It was the first time an infield was made up of four players none of whom were born in the USA.",
-    "It was the first infield composed of players all of whom became Hall of Famers."
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Who was the first player to steal a base in a World Series game?",
    "correct": "Honus Wagner",
    "wrong": [
@@ -47393,17 +46458,6 @@
   },
   {
    "category": "sport",
-   "text": "In what year did Babe Ruth hit 60 home runs?",
-   "correct": "1927",
-   "wrong": [
-    "1919",
-    "1921",
-    "1923"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Three Alou brothers played for the Giants. What were their first names?",
    "correct": "Felipe, Matty, Jesus",
    "wrong": [
@@ -47421,28 +46475,6 @@
     "His trainer, Angelo Dundee",
     "His step mother",
     "His father"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "In a 1942 fight, Tommy Cross entered the ring and then had to suddenly leave. Why?",
-   "correct": "He was not wearing his trunks.",
-   "wrong": [
-    "He came out for the wrong fight.",
-    "The ring was out in the open and it began to rain terribly.",
-    "He was in the wrong boxing ring."
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Which boxer became the youngest world champion in 1976?",
-   "correct": "Wilfredo Benitez",
-   "wrong": [
-    "Sugar Ray Leonard",
-    "Roberto Duran",
-    "Carlos Palomino"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -47564,17 +46596,6 @@
     "A Wilkinson Sword",
     "The Claret Jug",
     "A Green Jacket"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "This golf course, the venue for the 2007 PGA Championship, was established in 1936.",
-   "correct": "Southern Hills, Tulsa Oklahoma",
-   "wrong": [
-    "Sahalee, Redmond Washington",
-    "Inverness, Toledo Ohio",
-    "Crooked Stick, Carmel Indiana"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -47778,17 +46799,6 @@
   },
   {
    "category": "sport",
-   "text": "In 1945 catcher Harry ONeill was killed on Iwo Jima. In 1979 catcher Thurmond Munson died in a plane crash. How did catcher Bo Diaz die in 1990?",
-   "correct": "Crushed by a cable TV dish",
-   "wrong": [
-    "Fishing boat accident",
-    "Drowned in his bath tub",
-    "Hunting accident"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "How many parts are in a basketball game during the Olympic tournament?",
    "correct": "4",
    "wrong": [
@@ -47954,17 +46964,6 @@
   },
   {
    "category": "sport",
-   "text": "Paul Hines was the first Triple Crown winner in the Majors. When did he win the award?",
-   "correct": "1878",
-   "wrong": [
-    "1887",
-    "1922",
-    "1894"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Who was the last triple crown winner of the 20th century?",
    "correct": "Carl Yastremski",
    "wrong": [
@@ -48097,34 +47096,12 @@
   },
   {
    "category": "sport",
-   "text": "In 1962, this former Philadelphia 76er set the record for most points scored in a game.",
-   "correct": "Wilt Chamberlain",
-   "wrong": [
-    "Bill Russel",
-    "Michael Jordon",
-    "Hakeem Olajuwon"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "This former LA Laker retired in 1989 as the record holder for most points scored in a career.",
    "correct": "Kareem Abdul-Jabbar",
    "wrong": [
     "Magic Johnson",
     "Bill Russel",
     "Moses Malone"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "On what date did the Toronto Blue Jays play their first regular season game?",
-   "correct": "April 7, 1977",
-   "wrong": [
-    "May 7, 1976",
-    "April 7, 1978",
-    "May 7, 1977"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -48174,17 +47151,6 @@
   },
   {
    "category": "sport",
-   "text": "Which player hit 336 homers in 1423 games while playing for the Toronto Blue Jays?",
-   "correct": "Carlos Delgado",
-   "wrong": [
-    "Dave Winfield",
-    "Joe Carter",
-    "George Bell"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Which one of these has not been a Blue Jay player?",
    "correct": "Mitch Williams",
    "wrong": [
@@ -48213,17 +47179,6 @@
     "Jimme Key",
     "Duane Ward",
     "Dave Stieb"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "What team did the Toronto Blue Jays beat on May 9, 1990, for their 1000th regular season win?",
-   "correct": "The White Sox",
-   "wrong": [
-    "The Red Sox",
-    "The Yankees",
-    "The Devil Rays"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -48268,17 +47223,6 @@
     "University of Idaho",
     "New Mexico State University",
     "Utah State University"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Which of the following schools was not a charter member of the Sun Belt Conference when the conference was formed in 1976?",
-   "correct": "University of Alabama at Birmingham",
-   "wrong": [
-    "University of South Alabama",
-    "University of South Florida",
-    "Jacksonville University"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -48367,17 +47311,6 @@
     "Otis Armstrong",
     "Pop Warner",
     "Willie Stargel"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "This person, who coached at Michigan State from 1954-1972, said Football is not a contact sport - it is a collision sport. Dancing is a contact sport.",
-   "correct": "Duffy Daugherty",
-   "wrong": [
-    "Bo Shembechler",
-    "Jerry Doak Walker",
-    "Wayne Hardin"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -48482,17 +47415,6 @@
   },
   {
    "category": "sport",
-   "text": "This country scored one of soccer World Cups biggest upsets when it defeated Brazil at the 1950 World Cup in Brazil?",
-   "correct": "Uruguay",
-   "wrong": [
-    "West Germany",
-    "Chile",
-    "Argentina"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "This nation played a style of soccer termed total football and reached consecutive world cups in the 1970s.",
    "correct": "Holland",
    "wrong": [
@@ -48510,39 +47432,6 @@
     "Marco Materazzi",
     "Paolo Rossi",
     "Micelle Platini"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "This famous football nation won its first World Cup in 1978.",
-   "correct": "Argentina",
-   "wrong": [
-    "the Soviet Union",
-    "France",
-    "Holland"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "In 1954, this nation, widely believed to be the greatest team of all time, were stunned by West Germany in the final.",
-   "correct": "Hungary",
-   "wrong": [
-    "Brazil",
-    "Sweden",
-    "Italy"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "North Carolina State won the 1974 National Collegiate Athletic Association basketball championship, defeating which team?",
-   "correct": "Marquette",
-   "wrong": [
-    "UCLA",
-    "Maryland",
-    "Georgia"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -48581,17 +47470,6 @@
   },
   {
    "category": "sport",
-   "text": "From 1880 to 1903 only two perfect games were thrown. Who were the two winning pitchers?",
-   "correct": "John Lee Richmond and John Montgomery Ward",
-   "wrong": [
-    "Walter Johnson and Harry Suitcase Simpson",
-    "Ike Delock and Ed Runge",
-    "Ed Cicotte  and Augie Donatelli"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "This great pitcher threw the first perfect game of the 20th century.",
    "correct": "Cy Young",
    "wrong": [
@@ -48620,17 +47498,6 @@
     "It was played in the American League Championship  series.",
     "Larson hit two homers to win the game for the Yankees.",
     "It lasted over three hours."
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "A perfect game was pitched for the Philadelphia Phillies on June 21, 1964. What was extra special about this game?",
-   "correct": "The wining pitcher later became a member of the US House of Representatives.",
-   "wrong": [
-    "It was the first time a lefty pitched a perfect game.",
-    "The losing team won the World Series that year.",
-    "Because of rain the game lasted over four  hours."
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -48966,28 +47833,6 @@
   },
   {
    "category": "sport",
-   "text": "Which statement about Philip Rizzutos birth is true?",
-   "correct": "He was born Fiero Francis Rizzuto on 25 September, 1917 in Brooklyn, N.Y.",
-   "wrong": [
-    "He  was born Philip Francis Rizzuto on 25 September, 1916 in Hillside, New Jersey.",
-    "He was born Carlo Philip Rizzuto on 25  September, 1915 in The Bronx, N.Y.",
-    "He was  born Francisco Philip Rizzuto on 25 September, 1920 in Newark, New Jersey."
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "When did Phil Rizzuto play for the Yankees?",
-   "correct": "1941-1953",
-   "wrong": [
-    "1929-1945",
-    "1947-1962",
-    "1937-1950"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "When Phil Rizzuto got death threats from a Boston Red Sox fan, what did manager Casey Stengel do?",
    "correct": "He had him change uniform numbers with another player.",
    "wrong": [
@@ -49071,17 +47916,6 @@
     "He officially owns Team Final Boss, a professional Halo 2 gaming team.",
     "He has mentored a D.C. boy who lost his family in a fire at age 10.",
     "He has a large tent in his house converted to a low oxygen level similar to that of Colorado."
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Who was the Boston Bruins head coach during their 1971-1972 Stanley Cup winning season?",
-   "correct": "Tom Johnson",
-   "wrong": [
-    "Harry Sinden",
-    "Bep Guidolin",
-    "Don Cherry"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -49274,17 +48108,6 @@
   },
   {
    "category": "sport",
-   "text": "Mike Marshall and John Slatberger invented this sport in 1972.",
-   "correct": "Footbag",
-   "wrong": [
-    "Orienteering",
-    "Seven-man baseball",
-    "Frisbee"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "This game is played on an icy, low friction surface. It is sort of a combination of bowling, shuffle board, and house sweeping.",
    "correct": "Curling",
    "wrong": [
@@ -49302,17 +48125,6 @@
     "They are forms of gymnastics native to Thailand.",
     "They are forms of mixed martial arts taught in Thailand and derived from Chinese style  kung fu.",
     "They are forms of kick boxing developed in Thailand (Siam)."
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "In 1961Ludwig von Bersuda was looking for a game that would also be a good conditioning sport. What sport did he invent?",
-   "correct": "Underwater rugby",
-   "wrong": [
-    "Bo-stethnics",
-    "Underwater (American rules) football",
-    "Underwater soccer"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -49390,61 +48202,6 @@
     "18",
     "0",
     "5"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "The Monaco Grand Prix is the crown jewel of Formula One. In what year was the inaugural race run?",
-   "correct": "1929",
-   "wrong": [
-    "1919",
-    "1922",
-    "1939"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "The 24 Hours of Le Mans has been held almost every year since 1923. The race was cancelled from 1940 to 1948 due to WWII and in what other year?",
-   "correct": "1936",
-   "wrong": [
-    "1926",
-    "1973",
-    "1948"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Arguably the second most important sports car race held in the world is the 24 hours of Daytona. In what year was the inaugural 24 hours of Daytona held?",
-   "correct": "1966",
-   "wrong": [
-    "1962",
-    "1969",
-    "1973"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "What year was the first F1 US Grand Prix held?",
-   "correct": "1959",
-   "wrong": [
-    "1969",
-    "1949",
-    "1979"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "The inaugural Indianapolis 500 held in 1911 was won by Ray Harroun driving a Marmon “Wasp”. What was his average winning speed?",
-   "correct": "74.602 mph",
-   "wrong": [
-    "47.602 mph",
-    "174.602 mph",
-    "7.602mph"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -49604,17 +48361,6 @@
   },
   {
    "category": "sport",
-   "text": "On April 18, 1923 Babe Ruth hit the first home run in Yankee Stadium against this team.",
-   "correct": "Boston Red Sox",
-   "wrong": [
-    "Oakland Athletics",
-    "Canton Bulldogs",
-    "Chicago White Sox"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "What was the maximum capacity of Yankee Stadium when it was first built?",
    "correct": "71,900",
    "wrong": [
@@ -49681,78 +48427,12 @@
   },
   {
    "category": "sport",
-   "text": "In 1957, a large crowd came to hear this man speak at Yankee Stadium.",
-   "correct": "Billy Graham",
-   "wrong": [
-    "L.Ron Hubbard",
-    "Pope John Paul II",
-    "Pope John XXIII"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "In the 1970s this professional soccer team played their home games at Yankee Stadium.",
    "correct": "The Cosmos",
    "wrong": [
     "The Nets",
     "Milan A.C.",
     "The Kicks"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "The second perfect game in the 20th century took place on October 2, 1908 and was pitched by Addie Joss for what team?",
-   "correct": "Cleveland Naps",
-   "wrong": [
-    "Cleveland Braves",
-    "Cleveland Browns",
-    "Cleveland Lakers"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "On April 30, 1922, Charlie Robertson pitched a perfect game for the Chicago White Sox. What team lost that day?",
-   "correct": "Detroit Tigers",
-   "wrong": [
-    "Boston Red Sox",
-    "Cleveland Indians",
-    "New York Yankees"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "On June 21, 1964, the Philadelphia Phillies beat the New York Mets 6 to 0 behind a perfect game pitched by this player.",
-   "correct": "Jim Bunning",
-   "wrong": [
-    "Kirk Gibson",
-    "Dick Allen",
-    "Dennis Bennett"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "On September 9, 1965, this Hall of Fame Pitcher threw a perfect game against the Chicago Cubs. Who was he and what team did he pitch for?",
-   "correct": "Sandy Koufax, L.A. Dodgers",
-   "wrong": [
-    "Don Drysdale, L.A. Dodgers",
-    "Sandy Koufax, Brooklyn Dodgers",
-    "Don Drysdale, Brooklyn Dodgers"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "In 1968, Catfish Hunter pitched a perfect game for the Oakland Athletics, beating the Minnesota Twins 4 to 0. What is Catfishs real name?",
-   "correct": "James Augustus Hunter",
-   "wrong": [
-    "Julian Catfish Hunter",
-    "Catfish Hunter is his real name",
-    "John Henry Hunter"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -49890,17 +48570,6 @@
   },
   {
    "category": "sport",
-   "text": "What was the name of the Pittsburgh Steelers when the team was founded in 1933?",
-   "correct": "Pirates",
-   "wrong": [
-    "Gridirons",
-    "Steelers",
-    "Millers"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "What are the two main colors on the Steelers uniforms?",
    "correct": "black and gold",
    "wrong": [
@@ -49951,17 +48620,6 @@
     "11",
     "14",
     "10"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Where did professional boxing start in 1891?",
-   "correct": "England",
-   "wrong": [
-    "Germany",
-    "Russia",
-    "USA"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -50044,17 +48702,6 @@
   },
   {
    "category": "sport",
-   "text": "Which Argentinean top goal scorer played most of his career for the famous 1950s Real Madrid team as they dominated the European Club Cup?",
-   "correct": "Alfredo Di Stefano",
-   "wrong": [
-    "Zinedine Zidane",
-    "George Best",
-    "Diego Maradona"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Which Bulgarian soccer star played for FC Barcelona in the years when they were famous as “Dream Team”?",
    "correct": "Hristo Stoichkov",
    "wrong": [
@@ -50094,17 +48741,6 @@
     "Maradona",
     "Zinedine Zidane",
     "Michael Balack"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Which big legend of Manchester United survived an airplane crash in 1958?",
-   "correct": "Sir Bobby Charlton",
-   "wrong": [
-    "Sir Stanley Matthews",
-    "David Seaman",
-    "George Best"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -50264,39 +48900,6 @@
   },
   {
    "category": "sport",
-   "text": "How many members of the 1972 Miami Dolphins made it to the Pro Bowl that year?",
-   "correct": "9",
-   "wrong": [
-    "7",
-    "13",
-    "6"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "In 1972 RB Larry Csonka rushed 213 times for how many yards?",
-   "correct": "1,117",
-   "wrong": [
-    "1,178",
-    "2,143",
-    "1,098"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Which member of the 1972 Miami Dolphins once said, Perfection ends a lot of arguments.?",
-   "correct": "RB Larry Csonka",
-   "wrong": [
-    "WR Paul Warfield",
-    "TE Jim Mandich",
-    "QB Bob Griese"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "What statement is true about Kathryn Johnston?",
    "correct": "She was the first girl to play in the Little League.",
    "wrong": [
@@ -50314,17 +48917,6 @@
     "Jim Kaat",
     "Bob Gibson",
     "Bobby Shantz"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "When was the first Little League World Series played?",
-   "correct": "1947",
-   "wrong": [
-    "1971",
-    "1952",
-    "1939"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -50374,39 +48966,6 @@
   },
   {
    "category": "sport",
-   "text": "Which team won the second Little League World Series in 1948?",
-   "correct": "Lockhaven, Pa.",
-   "wrong": [
-    "Tampa, Fl.",
-    "Bowling Green, Ky.",
-    "Roswell, N.M."
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Who won the 1962 Little League World Series?",
-   "correct": "San Jose, Ca.",
-   "wrong": [
-    "Osaka, Japan",
-    "Austin, Tx.",
-    "Lakewood, N.J."
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Which team was the winner of the 1951 Little League World Series?",
-   "correct": "Stamford, Ct.",
-   "wrong": [
-    "Houston, TX.",
-    "Austin, TX.",
-    "Louisville, Ky."
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Which of these Georgia teams was the 1983 Little League World Series?",
    "correct": "Marietta, Ga.",
    "wrong": [
@@ -50446,39 +49005,6 @@
     "Norwalk, CT.",
     "Houston, TX.",
     "Birmingham, AL."
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Which US team won the Little League World Series championship game in 1970?",
-   "correct": "Wayne, N. J.",
-   "wrong": [
-    "Gary, IN.",
-    "Campbell, CA.",
-    "St. Petersburg, FL."
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Tampa, FL. lost the 1975 Little League World Series to which team?",
-   "correct": "Lakewood, N. J.",
-   "wrong": [
-    "Morristown, TN.",
-    "Seoul, South Korea",
-    "Osaka, Japan"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "What was the nickname of the Minnesota Vikings defensive line in the late 1960s?",
-   "correct": "the Purple People Eaters",
-   "wrong": [
-    "They didnt have a nickname.",
-    "the Berserks",
-    "the Purple Swarm"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -50770,17 +49296,6 @@
   },
   {
    "category": "sport",
-   "text": "In its very first year, 1877, Wimbledon began with 22 contestants, competing for this title.",
-   "correct": "Mens singles title",
-   "wrong": [
-    "Ladies singles title",
-    "Mens doubles title",
-    "Ladies doubles title"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "The winner of the Ladies singles title at Wimbledon is awarded a silver plate with beautiful motifs. What is its nickname?",
    "correct": "Rosewater Dish",
    "wrong": [
@@ -50798,39 +49313,6 @@
     "Cardinals and Giants",
     "Browns and Cardinals",
     "Giants and Eagles"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "The Steelers lost their first playoff game against this team in 1947.",
-   "correct": "Philadelphia Eagles",
-   "wrong": [
-    "St. Louis Cardinals",
-    "Cleveland Browns.",
-    "New York Giants"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "This man was the head coach of the Pittsburgh Steelers from 1969 through 1991.",
-   "correct": "Chuck Noll",
-   "wrong": [
-    "Chuck Nocks",
-    "Chuck Knoll",
-    "Chuck Knoks"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "This player, drafted by The Steelers in 1969, is widely known for being mean and a for Coke commercial with a little kid.",
-   "correct": "Joe Green",
-   "wrong": [
-    "Cy Young",
-    "Dick Night Train Lane",
-    "Lynn Swan"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -50864,17 +49346,6 @@
     "Wins or saves, ERA, strikeouts",
     "Wins, ERA, Saves",
     "Win-loss percentage, saves, strikeouts"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "This left-handed pitcher, who was also a basketball player, won the National League Triple Crown for the Dodgers in 1963, 1965, and 1966.",
-   "correct": "Sandy Koufax",
-   "wrong": [
-    "Don Drysdale",
-    "Lou Alcindor",
-    "Juan Marichal"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -50935,34 +49406,12 @@
   },
   {
    "category": "sport",
-   "text": "In what year did the first televised basketball game air?",
-   "correct": "1940",
-   "wrong": [
-    "1944",
-    "1956",
-    "1948"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Find the true statement about Lisa Leslie.",
    "correct": "She was the first woman to dunk a basketball in the WNBA.",
    "wrong": [
     "She was the first leading scorer in the WNBA.",
     "She was the first woman to play in the NBA.",
     "She was the first woman to score 60 points in a WNBA game."
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Which of the following players has won a Heisman Trophy in 1973 while in the Pennsylvania State University?",
-   "correct": "John Cappelletti",
-   "wrong": [
-    "Michael Robinson",
-    "Ki-Jana Carter",
-    "Tony Hunt"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -51397,28 +49846,6 @@
   },
   {
    "category": "sport",
-   "text": "The first number retired by the Montreal Canadiens on November 2, 1932 belonged to Howie Morenz. What number did he wear?",
-   "correct": "7",
-   "wrong": [
-    "9",
-    "4",
-    "10"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Who had the longest hitting streak until 1941?",
-   "correct": "Willie Keeler",
-   "wrong": [
-    "George Sisler",
-    "Ty Cobb",
-    "Pete Rose"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Which of the following is a line in Lou Gehrigs famous farewell speach?",
    "correct": "But today I consider myself the luckiest man on the face of the Earth.",
    "wrong": [
@@ -51441,28 +49868,6 @@
   },
   {
    "category": "sport",
-   "text": "What was the home run record until 1879?",
-   "correct": "5",
-   "wrong": [
-    "2",
-    "10",
-    "4"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "How old was Jack Quinn when he hit a home run on June 27, 1932?",
-   "correct": "49 years 357 days",
-   "wrong": [
-    "47 years 322 days",
-    "42 years 12 days",
-    "48 years 214 days"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Derek Jeter was selected by the Yankees 6th overall in the 1992 draft. The first pick went to the Houston Astros, but they drafted this player instead.",
    "correct": "Phil Nevin",
    "wrong": [
@@ -51474,45 +49879,12 @@
   },
   {
    "category": "sport",
-   "text": "John Patrick McEnroe was born on February the 16th 1959 in which European country ?",
-   "correct": "West Germany",
-   "wrong": [
-    "France",
-    "East Germany",
-    "Italy"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "In what year did a young John McEnroe first qualify and amazingly reach the semi finals at Wimbledon ?",
-   "correct": "1977",
-   "wrong": [
-    "1975",
-    "1976",
-    "1978"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "During his first participation in Wimbledon, McEnroe was defeated in the semi finals by this player.",
    "correct": "Jimmy Connors",
    "wrong": [
     "Bjorn Borg",
     "Arthur Ashe",
     "Vitas Gerulatis"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Which year and what grand slam did John McEnroe first claim ?",
-   "correct": "1979, US Open",
-   "wrong": [
-    "1980, Wimbledon",
-    "1979, Australian Open",
-    "1978, US Open"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -51694,39 +50066,6 @@
   },
   {
    "category": "sport",
-   "text": "When did Mean Joe Greenes Coke commercial first air on TV?",
-   "correct": "October 1979",
-   "wrong": [
-    "September 1979",
-    "October 1980",
-    "September 1980"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "What was the date for the first induction class into the Pro Football Hall of Fame?",
-   "correct": "September 7, 1963",
-   "wrong": [
-    "October 9, 1961",
-    "July 15, 1962",
-    "August 30, 1964"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Who was the Greenbay Packers first round draft pick in 1961?",
-   "correct": "Herb Adderly",
-   "wrong": [
-    "Paul Dudley",
-    "Phil Nugent",
-    "Ron Kostelnik"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Where was Yogi Berra born?",
    "correct": "St. Louis, Missouri",
    "wrong": [
@@ -51749,34 +50088,12 @@
   },
   {
    "category": "sport",
-   "text": "In 1942 Yogi Berra was not signed by the team he wanted to play for. Which team was his first choice?",
-   "correct": "The St. Louis Cardinals",
-   "wrong": [
-    "The New York Yankees",
-    "The New York Mets",
-    "The Brooklyn Dodgers"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "When Yogi Berra first joined the Yankees, they already had a great catcher. Who was he?",
    "correct": "Bill Dickey",
    "wrong": [
     "Gus Triandos",
     "Sherm Lollar",
     "Roy Campanella"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "In 1972 the Yankees retired Yogi Berras uniform number. What was the number?",
-   "correct": "8",
-   "wrong": [
-    "12",
-    "32",
-    "7"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -51815,34 +50132,12 @@
   },
   {
    "category": "sport",
-   "text": "In the 1956 World Series against the Brooklyn Dodgers, Yogi Berra caught a very special game. What is untrue about the game?",
-   "correct": "Yogi hit a grand slam in the second  inning.",
-   "wrong": [
-    "Sal Maglie pitched for the Dodgers.",
-    "Don Larson pitched for the Yankees.",
-    "There is a famous photo of Yogi jumping into the arms of the Yankee pitcher."
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "When Yogi Berra was the Yankee manager, there was a famous incident on a bus that made headlines. What was involved?",
    "correct": "a harmonica",
    "wrong": [
     "a Playboy Magazine",
     "a pea shooter",
     "a straw hat"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "In 1972 Yogi Berra became manager of this team.",
-   "correct": "The New York Mets",
-   "wrong": [
-    "The Washington Senators",
-    "The Los Angeles Dodgers",
-    "The Pittsburgh Pirates"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -51931,28 +50226,6 @@
     "The first President of the International Olympic Committee",
     "Eddie The Eagle was a British skier who won a silver medal at the 1984 Olympic Games.",
     "The first American to win an Olympic medal"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "What was the first year Olympians marched into the stadium behind their countrys flag?",
-   "correct": "1908-London",
-   "wrong": [
-    "1900-Paris",
-    "1944-Chicago",
-    "1936-Berlin"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Complete, live color TV broadcasts of the Olympics were featured first in this Olympic year.",
-   "correct": "1960",
-   "wrong": [
-    "1956",
-    "1936",
-    "1968"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -52112,34 +50385,12 @@
   },
   {
    "category": "sport",
-   "text": "Which team had Manuel Francisco dos Santos, the legendary Garrincha, playing for them for 45 minutes in a game against the Fluminense/RJ in the 1960s.",
-   "correct": "Fortaleza/CE",
-   "wrong": [
-    "Mirassol/SP",
-    "Princesa Solimoes/AM",
-    "Botafogo/RJ"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Which team of Brazil won the first Club World Championship organized by FIFA?",
    "correct": "Corinthians/SP",
    "wrong": [
     "Sao Paulo/SP",
     "Santos/SP",
     "Flamengo/RJ"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Which team won the Brazilian Championship in 1978, beating Sao Paulo?",
-   "correct": "Guarani/SP",
-   "wrong": [
-    "Atletico/PR",
-    "Coritiba/PR",
-    "Bahia/BA"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -52211,17 +50462,6 @@
   },
   {
    "category": "sport",
-   "text": "In 1979, she became the first person to swim from the Bahamas to Florida.",
-   "correct": "Diane Nyad",
-   "wrong": [
-    "Michelle Yu",
-    "Tracy Caulkins",
-    "Gertrude Ederle"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Miklos Szabados, Cai Zhenhua, and Michael Maze are prominent players in this sport.",
    "correct": "Table tennis",
    "wrong": [
@@ -52266,67 +50506,12 @@
   },
   {
    "category": "sport",
-   "text": "When was the Federation Internationale de Football Association formed?",
-   "correct": "1904",
-   "wrong": [
-    "1934",
-    "1914",
-    "1924"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "In the 1960s the Brunswick Sporting Goods Company made a Snurfer, water ski with a rope in the front. This toy led to the development of which of the following?",
-   "correct": "Snowboarding",
-   "wrong": [
-    "Halfpipe skiing",
-    "Skateboarding",
-    "Inline Skating"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "In 1963 a sports contest was held in Hermosa, California. Why was it significant?",
-   "correct": "It was the first skateboarding championship.",
-   "wrong": [
-    "It was the first baseball game between the Peoples Republic of China and the USA.",
-    "It was the last time Miami of Ohio played Miami of Florida on TV.",
-    "It was the first time the NFL played the AFL on television."
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "In 1874 Major Clopton Wingfield revolutionized this sport.",
-   "correct": "Tennis",
-   "wrong": [
-    "Rugby",
-    "Cricket",
-    "Soccer"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "This sport, which evolved from the medieval sports of caid and cnapean, is played with either 13 or 15 players. (There are two modern variants.)?",
    "correct": "Rugby",
    "wrong": [
     "Soccer",
     "Croquet",
     "Curling"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Patty Berg was quite a fine golfer. She won the first US Womans Open in 1946. What significant accomplishment did she make in 1959?",
-   "correct": "She scored a hole-in-one.",
-   "wrong": [
-    "She wore a very revealing outfit.",
-    "She won the event and the tennis Grand Slam.",
-    "She won the event left-handed."
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -52349,39 +50534,6 @@
     "Jack Nickolas",
     "Sam Snead",
     "Tiger Woods"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "In 1963 the National Football League suspended these two players for gambling.",
-   "correct": "Paul Hornung and Alex Karras",
-   "wrong": [
-    "Paul Hornung and Pete Rose",
-    "Art Schlichter and Mike Lucci",
-    "Paul Hornung and Mike Lucci"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "In 1886, Ab Smith added this term to sports vocabulary.",
-   "correct": "birdie",
-   "wrong": [
-    "hole-in-one",
-    "grand slam",
-    "ace"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Fred Gehrke was a running back for the then Los Angeles Rams. Which of the following did he do in 1948?",
-   "correct": "Painted horns on his helmet",
-   "wrong": [
-    "Scored a touchdown running, receiving and throwing.",
-    "Ran 100 yards the wrong way",
-    "Played all eleven positions in one game"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -52695,56 +50847,12 @@
   },
   {
    "category": "sport",
-   "text": "What country hosted the 1948 Summer Olympics, officially known as the Games of the XIV Olympiad?",
-   "correct": "United Kingdom",
-   "wrong": [
-    "Brazil",
-    "China",
-    "United States"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "The 1988 Summer Olympics, officially called Games of the XXIV Olympiad, were hosted by this Asian country.",
    "correct": "South Korea",
    "wrong": [
     "Japan",
     "India",
     "China"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "What country was the host of the 1968 Summer Olympics, or Games of the XIX Olympiad?",
-   "correct": "Mexico",
-   "wrong": [
-    "Brazil",
-    "Norway",
-    "France"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "This country hosted the 1924 Summer Olympics, officially known as the Games of the VIII Olympiad.",
-   "correct": "France",
-   "wrong": [
-    "Canada",
-    "Greece",
-    "Japan"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Where did the 1928 Summer Olympics, or the Games of the IX Olympiad, take place?",
-   "correct": "The Netherlands",
-   "wrong": [
-    "Argentina",
-    "South Korea",
-    "Spain"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -52811,105 +50919,6 @@
     "Jimmy Johnson",
     "Larry Coker",
     "Howard Schellenberger"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Who won the MVP of the 1969 World Series?",
-   "correct": "Don Clendenon",
-   "wrong": [
-    "Jerry Koosman",
-    "Cleon Jones",
-    "Al Weis"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "How many wins did Tom Seaver accumulate in 1969?",
-   "correct": "25",
-   "wrong": [
-    "27",
-    "19",
-    "22"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Which pitcher was not on the Mets staff in 1969?",
-   "correct": "Jon Matlack",
-   "wrong": [
-    "Gery Gentry",
-    "Jerry Koosman",
-    "Nolan Ryan"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Who was the Mets starting third baseman in 1969?",
-   "correct": "Ed Charles",
-   "wrong": [
-    "Al Weis",
-    "Bud Harrelson",
-    "Wayne Garrett"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Who was the winning pitcher in game five of the 1969 World Series, clinching the Series for the Mets?",
-   "correct": "Jerry Koosman",
-   "wrong": [
-    "Tug McGraw",
-    "Gary Gentry",
-    "Tom Seaver"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Who was the Mets manager in 1969?",
-   "correct": "Gil Hodges",
-   "wrong": [
-    "George Steinbrenner",
-    "Yogi Berra",
-    "Casey Stengel"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Who was not one of the starting outfielders for the Mets in the 1969 World Series?",
-   "correct": "Don Hahn",
-   "wrong": [
-    "Ron Swaboda",
-    "Cleon Jones",
-    "Tommy Agee"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "The year 1969 was a championship season for all of these New York teams, except this one.",
-   "correct": "Rangers",
-   "wrong": [
-    "Knicks",
-    "Jets",
-    "Mets"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "What Oriole made the final out of the 1969 World Series?",
-   "correct": "Davey Johnson",
-   "wrong": [
-    "Brooks Robinson",
-    "Frank Robinson",
-    "Boog Powell"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -53036,17 +51045,6 @@
   },
   {
    "category": "sport",
-   "text": "Which country won the inaugural ICC World Cup of 1975 (aka Prudential Cup 1975)?",
-   "correct": "West Indies",
-   "wrong": [
-    "Australia",
-    "England",
-    "India"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Where was the inaugural ICC World Cup final played?",
    "correct": "Lords, London",
    "wrong": [
@@ -53075,17 +51073,6 @@
     "AIvin Kallicharran",
     "Garry Gilmour",
     "Vivian Richards"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Who was the Man of the Series in the inaugural ICC World Cup of 1975?",
-   "correct": "none",
-   "wrong": [
-    "Ian Chappell",
-    "Vivian Richards",
-    "Clive Lloyd"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -53245,28 +51232,6 @@
   },
   {
    "category": "sport",
-   "text": "What Russian-French grandmaster was world chess champion from 1927-1935, and then promptly lost the title to Max Euwe?",
-   "correct": "Alexander Alekhine",
-   "wrong": [
-    "Salo Flohr",
-    "Jose Raul Capablanca",
-    "Aron Nimzovitch"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "In what year did the Pittsburgh Penguins win their first Playoff Series?",
-   "correct": "1970",
-   "wrong": [
-    "1968",
-    "1967",
-    "1972"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "What were the original team colors of the Pittsburgh Penguins?",
    "correct": "blue and white",
    "wrong": [
@@ -53306,17 +51271,6 @@
     "Junction, TX",
     "Louisville, Ky",
     "Chicago, IL"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "In what year did Paul Bryant become head coach for the University of Alabama?",
-   "correct": "1958",
-   "wrong": [
-    "1973",
-    "1966",
-    "1956"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -53377,17 +51331,6 @@
   },
   {
    "category": "sport",
-   "text": "The true origin of racquetball is questionable, but which decade did the shortened racquet appear?",
-   "correct": "1930s",
-   "wrong": [
-    "1900s",
-    "1970s",
-    "1950s"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "In racquetball a player must win by at least how many points?",
    "correct": "2",
    "wrong": [
@@ -53416,61 +51359,6 @@
     "Illegal placement of a foot before or during the serve",
     "Serve that hits the ceiling",
     "Intimidating the opponent by playing too close"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "This Philadelphia-born athlete was in five Pro Bowls, and in the 1960s All-Decade Team. In 1980, he was inducted into the Pro Football Hall of Fame.",
-   "correct": "Herb Adderley",
-   "wrong": [
-    "Johnny Sample",
-    "Dennis Smith",
-    "Lem Barney"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "This great player was in seven Pro Bowls, and was a seven time All-League Cornerback. He played from 1967-1977 for the Detroit Lions.",
-   "correct": "Lem Barney",
-   "wrong": [
-    "Dennis Smith",
-    "Ken Riley",
-    "J.C.Caroline"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "This great defensive back played from 1964-1977 for the Dallas Cowboys after a great career at Oregon. He was selected to the Pro Bowl 10 times.",
-   "correct": "Mel Renfro",
-   "wrong": [
-    "Chuck Healey",
-    "Deion Sanders",
-    "Herb Adderley"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "This defensive back played for Detroit from 1952-1953 and 1956-1964. Not only was he a starting defensive back but he was also the teams punter.",
-   "correct": "Yale Larry",
-   "wrong": [
-    "Dick Lane",
-    "Dick Lebeau",
-    "Ray Guy"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "When was the first US auto race held?",
-   "correct": "1895",
-   "wrong": [
-    "1925",
-    "1905",
-    "1910"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -53575,28 +51463,6 @@
   },
   {
    "category": "sport",
-   "text": "When was the first Virginia 500 held?",
-   "correct": "1949.",
-   "wrong": [
-    "1938",
-    "1950",
-    "1946"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "When was the first Daytona 500 held?",
-   "correct": "1959",
-   "wrong": [
-    "1949",
-    "1946",
-    "1955"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Where was the first Brickyard 400 held?",
    "correct": "Indianapolis, Indiana",
    "wrong": [
@@ -53614,17 +51480,6 @@
     "Paul Newman",
     "Paul Simon",
     "Richard Petty, Sr."
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "In what year did Ray Harroun win the first Indianapolis 500?",
-   "correct": "1911",
-   "wrong": [
-    "1931",
-    "1941",
-    "1925"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -53702,17 +51557,6 @@
     "Russia",
     "the Netherlands",
     "the USA"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "When did the tragic fire that killed Kane and the Undertakers parents occur according to a WrestleMania storyline?",
-   "correct": "November 7 1977",
-   "wrong": [
-    "November 8 1977",
-    "November 6 1977",
-    "November 9 1977"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -53856,17 +51700,6 @@
     "Kitty  Peter Caruthers",
     "Babilonia  Gardner",
     "Gordeeva  Grinkov"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "When was the first ice dance competition held at the World Championships?",
-   "correct": "1952",
-   "wrong": [
-    "1975",
-    "1896",
-    "1901"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -54114,17 +51947,6 @@
   },
   {
    "category": "sport",
-   "text": "What year did the New England Patriots become a franchise?",
-   "correct": "1960",
-   "wrong": [
-    "1959",
-    "1981",
-    "1989"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "What was the first logo of the New England Patriots?",
    "correct": "a hat",
    "wrong": [
@@ -54219,17 +52041,6 @@
     "Shallow Grave",
     "28 Days Later",
     "Trainspotting"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "On July 27 2012, Queen Elizabeth II opened the Olympic Games for the second time in her reign. When was the first time she opened the Olympic Games?",
-   "correct": "Montreal, Canada 1976",
-   "wrong": [
-    "Munich, West Germany 1972",
-    "Sidney, Australia 2000",
-    "Rome, Italy 1960"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -54829,34 +52640,12 @@
   },
   {
    "category": "sport",
-   "text": "When was the Missouri Tigers first conference championship?",
-   "correct": "1917-18",
-   "wrong": [
-    "1920-21",
-    "1929-30",
-    "1975-76"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Who is known as the father Missouri Tiger Basketball?",
    "correct": "Norm Stewart",
    "wrong": [
     "Mike Anderson",
     "Don Faurot",
     "Warren Hearnes"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "When did Norm Stewart win his first Conference Championship?",
-   "correct": "1976",
-   "wrong": [
-    "1987",
-    "1981",
-    "1994"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -55038,56 +52827,12 @@
   },
   {
    "category": "sport",
-   "text": "In 1890 MIZZOU played its first football game against whom?",
-   "correct": "Washington University",
-   "wrong": [
-    "Nebraska",
-    "Illinois",
-    "Kansas"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Who is Mizzous arch rival in all sports?",
    "correct": "Kansas Jayhawks",
    "wrong": [
     "Illinois",
     "Nebraska",
     "Oklahoma"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Who replaced coach Don Faurot when he retired in 1956?",
-   "correct": "Frank Broyles",
-   "wrong": [
-    "Al Onofrio",
-    "Dan Devine",
-    "Chauncey Simpson"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "In 1978 the Missouri Tigers travelled to Nebraska and won 35-31. What year was the next Tiger victory over Nebraska ?",
-   "correct": "2003",
-   "wrong": [
-    "1992",
-    "1983",
-    "1988"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "What Hall of Fame coach was with the Tigers from 1958-1970?",
-   "correct": "Dan Devine",
-   "wrong": [
-    "Don Faurot",
-    "Andy Reid",
-    "Don Shula"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -55121,17 +52866,6 @@
     "Your opponent wins the point because you used unnecessary force.",
     "You win the point because your opponent didnt hit the ball back to your side of the court.",
     "Your opponent wins the point because you engaged in unsportsmanlike conduct."
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "When was Italian football club A.C. Milan founded?",
-   "correct": "16 December 1899",
-   "wrong": [
-    "12 March 1900",
-    "29 November 1899",
-    "22 January 1900"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -55187,17 +52921,6 @@
     "Mussolini and Gratsiani",
     "Luciano Pavarotti and Luca Damiano",
     "Verdi and Rafaelo"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "In what year did AC Milan win their first UEFA champions league final?",
-   "correct": "1963",
-   "wrong": [
-    "1970",
-    "1980",
-    "1945"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -55379,34 +53102,12 @@
   },
   {
    "category": "sport",
-   "text": "The team that became Gloucester RFC played their first game on this site in 1873, which was later developed as the clubs home.",
-   "correct": "Kingsholm",
-   "wrong": [
-    "Franklins Gardens",
-    "Queensholm",
-    "The Shed"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Which English Premier rugby teams ground is furthest north?",
    "correct": "Newcastle",
    "wrong": [
     "Leeds",
     "Glasgow",
     "Sale"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "What was the previous name of the club that became Harlequins in 1860?",
-   "correct": "Hampstead Football Club",
-   "wrong": [
-    "Hanwell Football Club",
-    "Hanworth Football Club",
-    "Harrow Football Club"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -55566,17 +53267,6 @@
   },
   {
    "category": "sport",
-   "text": "What year did football become a program for the University of Utah?",
-   "correct": "1892",
-   "wrong": [
-    "1911",
-    "1905",
-    "1900"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Who was the head football coach for Utah from 1990-1998?",
    "correct": "Ron McBride",
    "wrong": [
@@ -55605,17 +53295,6 @@
     "St. Louis",
     "Chicago",
     "Philadelphia"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "In the 1958 season, the Brooklyn Dodgers moved to what city?",
-   "correct": "Los Angeles",
-   "wrong": [
-    "Tampa",
-    "Chicago",
-    "Nashville"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -55715,17 +53394,6 @@
     "Adelaide",
     "Sydney",
     "Canberra"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "In which year was the Association of Tennis Professionals (ATP) formed?",
-   "correct": "1972",
-   "wrong": [
-    "1960",
-    "1983",
-    "1951"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -55863,28 +53531,6 @@
   },
   {
    "category": "sport",
-   "text": "Having played only one season in the majors with the 1959 Phillies, this player, popularly known as Sparky, later made his mark as a manager.",
-   "correct": "George Anderson",
-   "wrong": [
-    "John McGraw",
-    "Earl Weaver",
-    "Walter Alston"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Old Aches and Pains played twenty years for the Chicago White Sox, winning batting titles in 1936 and 1943. What is his real name?",
-   "correct": "Luke Appling",
-   "wrong": [
-    "Luis Aparicio",
-    "Frank Malzone",
-    "Tony Lazzeri"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "This player, nicknamed Mr. Cub, spent nineteen seasons in the Windy City with the Chicago Cubs.",
    "correct": "Ernie Banks",
    "wrong": [
@@ -55918,17 +53564,6 @@
   },
   {
    "category": "sport",
-   "text": "This diminutive second baseman, known as Nellie Fox, led the Chicago White Sox into the World Series in 1959 against the Dodgers.",
-   "correct": "Jacob Nelson",
-   "wrong": [
-    "Samuel Sheridan",
-    "Mordecai Abraham",
-    "Frank James"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "This player was caught stealing a total of 335 bases in his major league career.",
    "correct": "Rickey Henderson",
    "wrong": [
@@ -55946,28 +53581,6 @@
     "Joe Morgan",
     "Al Kaline",
     "John Roseboro"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "This batter was hit by a pitch 50 times in a season in 1971.",
-   "correct": "Ron Hunt",
-   "wrong": [
-    "Dock Ellis",
-    "Gary Carter",
-    "Reggie Jackson"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Which old timer struck out a total of 4 times in 1920 while playing with the Indians?",
-   "correct": "Joe Sewell",
-   "wrong": [
-    "Jimmy Foxx",
-    "Billy Martin",
-    "Don Mattingly"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -56050,17 +53663,6 @@
   },
   {
    "category": "sport",
-   "text": "During which season did Arsenal become Englands Champion for the first time?",
-   "correct": "1930-31",
-   "wrong": [
-    "1970-71",
-    "1932-33",
-    "1942-43"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "During which season was the number of teams in the English Premiership reduced to 20?",
    "correct": "1995-96",
    "wrong": [
@@ -56116,39 +53718,6 @@
   },
   {
    "category": "sport",
-   "text": "This Joe roamed the outfield during the Oakland As heyday of the early 1970s.",
-   "correct": "Rudi",
-   "wrong": [
-    "Girardi",
-    "Morgan",
-    "Carter"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "This Joe played primarily first base for the Yankees starting in 1962.",
-   "correct": "Pepitone",
-   "wrong": [
-    "Skowron",
-    "Jacoby",
-    "Jeter"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "This second baseman hit a game winning home run in the 1960 world series.",
-   "correct": "Bill Mazeroski",
-   "wrong": [
-    "Pete Rose",
-    "Jackie Robinson",
-    "Joe Morgan"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Which second baseman was known for breaking the color barrier?",
    "correct": "Jackie Robinson",
    "wrong": [
@@ -56166,17 +53735,6 @@
     "Bill Mazeroski",
     "Frank Grant",
     "Nap Lajoie"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "This second baseman had a batting average of .424 in 1924 while playing with the St. Louis Cardinals.",
-   "correct": "Rogers Hornsby",
-   "wrong": [
-    "Ryne Sandberg",
-    "Ty Cobb",
-    "Tony Lazzeri"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -56248,17 +53806,6 @@
   },
   {
    "category": "sport",
-   "text": "During the 1970-1971 season, which Eastern Conference team had the best record and got the Most Valuable Player Award?",
-   "correct": "Milwaukee Bucks",
-   "wrong": [
-    "NY Knicks",
-    "Boston Celtics",
-    "Philadelphia 76ers"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "The San Diego Clippers, who moved to Los Angeles, California and changed their name to the Los Angeles Clippers, finished 1984 with what record?",
    "correct": "31-51",
    "wrong": [
@@ -56270,45 +53817,12 @@
   },
   {
    "category": "sport",
-   "text": "This shortstop had a great year in 1962 winning his second consecutive Gold Glove, the NL MVP Award, and hitting a homerun both rightly and lefty in one game.",
-   "correct": "Maury Wills",
-   "wrong": [
-    "Ernie Banks",
-    "Alvin Dark",
-    "Dick Groat"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "This Venezuelan was a great fielding shortstop for the White Sox. On White Sox he teamed with Nellie Fox to form a great fielding duo. Who was this famous #11?",
    "correct": "Luis Aparicio",
    "wrong": [
     "Felix Lopez",
     "Chico Fernandez",
     "Chico Carrasquel"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "This switch hitter, known as the Commerce Comet, was inducted into the Hall of Fame in 1974.",
-   "correct": "Mickey Mantle",
-   "wrong": [
-    "Ken Singleton",
-    "Eddie Murray",
-    "Bobby Murcer"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "What year was Babe Ruth born?",
-   "correct": "1895",
-   "wrong": [
-    "1901",
-    "1902",
-    "1899"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -56721,45 +54235,12 @@
   },
   {
    "category": "sport",
-   "text": "The first FA Cup final took place on this date.",
-   "correct": "16 March 1872",
-   "wrong": [
-    "19 March 1913",
-    "1 May 1900",
-    "22 April 1895"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "This number of trophies have been in use during the competitions long history.",
    "correct": "4",
    "wrong": [
     "3",
     "2",
     "1"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "The White Horse Final took place on this date.",
-   "correct": "28 April 1923",
-   "wrong": [
-    "4 May 1924",
-    "4 April 1924",
-    "28 April 1924"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Which team won the most FA cups during the 1909-2005 period?",
-   "correct": "Manchester United",
-   "wrong": [
-    "Liverpool",
-    "Tottenham Hotspur",
-    "Arsenal"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -56776,34 +54257,12 @@
   },
   {
    "category": "sport",
-   "text": "This side defeated Herbert Chapmans great Arsenal side 2-0 in 1933.",
-   "correct": "Walsall",
-   "wrong": [
-    "Swansea",
-    "Yeovil",
-    "Bristol City"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Clubs from the top divisions and the Premier League join the competition at this stage.",
    "correct": "Third Round",
    "wrong": [
     "Fifth Round",
     "Fourth Round",
     "Second Round"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "In 1978, Sir Bobby Robson wins his first FA Cup trophy as a manager of this team.",
-   "correct": "Ipswich Town",
-   "wrong": [
-    "Derby County",
-    "Newcastle United",
-    "Portsmouth"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -56919,17 +54378,6 @@
   },
   {
    "category": "sport",
-   "text": "This man, born in 1963 in New york, is the inventor of the ollie, a skateboarding move.",
-   "correct": "Alan Gelfand",
-   "wrong": [
-    "Mike McGill",
-    "Tommy Guerro",
-    "Natas Kapas"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "He invented the aerial skateboarding trick, McTwist and first performed it in public in 1984 at the Del-Mar Skatepark contest.",
    "correct": "Mike McGill",
    "wrong": [
@@ -57013,17 +54461,6 @@
     "Chicago Red Stockings",
     "Chicago Dolphins",
     "Chicago Bears"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "Which of these became the Red Soxs home ballpark in 1912?",
-   "correct": "Fenway Park",
-   "wrong": [
-    "Wrigley Fields",
-    "PNC Park",
-    "National Park"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -57216,45 +54653,12 @@
   },
   {
    "category": "sport",
-   "text": "On May 26, 1959 this pitcher pitched 12 perfect innings.",
-   "correct": "Harvey Haddix",
-   "wrong": [
-    "Bob Gibson",
-    "Don Drysdale",
-    "Warren Sphan"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "What do these major leaguers have in common: Jim Bibby, Robin Roberts, Curt Simmons, and Woody Fryman?",
    "correct": "They all pitched 27 consecutive outs but had perfect games foiled by the first batter.",
    "wrong": [
     "They all hit winning homers in perfect games.",
     "They were all losing pitchers in two perfect games.",
     "They were all on the field for two perfect games."
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "This famous actor/singer owned the Pittsburgh Pirates in the 1940s.",
-   "correct": "Bing Crosby",
-   "wrong": [
-    "Frank Sinatra",
-    "Bob Hope",
-    "Dean Martin"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "This song by Sister Sledge was the anthem of the 1979 World Champion Pittsburgh Pirates.",
-   "correct": "We Are Family!",
-   "wrong": [
-    "Reach Your Peak!",
-    "Easy Street!",
-    "Blockbuster Boy!"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -57502,28 +54906,6 @@
   },
   {
    "category": "sport",
-   "text": "In what season did the Montreal Canadiens win their first Stanley Cup?",
-   "correct": "1915-1916",
-   "wrong": [
-    "1917-1918",
-    "1916-1918",
-    "1919-1920"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "What year was the Montreal Canadiens hockey team founded?",
-   "correct": "1909",
-   "wrong": [
-    "1908",
-    "1917",
-    "1902"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Before the 2009 playoffs began, New York Rangers head coach Tom Renney and this assistant coach were fired.",
    "correct": "Perry Pearn",
    "wrong": [
@@ -57579,17 +54961,6 @@
   },
   {
    "category": "sport",
-   "text": "The Open Championship was first played on 17 October 1860 at this golf course.",
-   "correct": "Prestwick",
-   "wrong": [
-    "St. Andrews",
-    "Royal Birkdale",
-    "Lahinch Golf Club"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "Where was the first ever US Masters Golf tournament played?",
    "correct": "Augusta National",
    "wrong": [
@@ -57623,17 +54994,6 @@
   },
   {
    "category": "sport",
-   "text": "The US Open Tennis Championships were first contested in 1881 as the US National Championships. What events did the players compete in?",
-   "correct": "mens singles",
-   "wrong": [
-    "mens singles and mens doubles",
-    "mens singles and womens singles",
-    "mens singles and womens doubles"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
    "text": "What tennis player won the US Open in 1990, becoming the youngest ever US Open champion in mens singles?",
    "correct": "Pete Sampras",
    "wrong": [
@@ -57662,17 +55022,6 @@
     "2008",
     "2000",
     "1998"
-   ],
-   "source": "OpenTriviaQA, Kategorie sports"
-  },
-  {
-   "category": "sport",
-   "text": "The production of the worlds first commercially available bicycles began in what year?",
-   "correct": "1867",
-   "wrong": [
-    "1973",
-    "1493",
-    "1843"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },

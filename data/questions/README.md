@@ -43,26 +43,36 @@ Jede Frage trägt ihre Quelle im Feld `source`.
 
 | Datei | Fragen | Quelle | Lizenz |
 | --- | --- | --- | --- |
-| `de-extra.json` / `en-extra.json` | 174 / 199 | Eigene Fragen (Schwerpunkt Deutschland/DACH, Olympia, Fußball-WM), Fakten anhand Wikipedia geprüft | CC BY-SA 4.0 |
+| `de-extra.json` / `en-extra.json` | 140 / 166 | Eigene Fragen (Schwerpunkt Deutschland/DACH, Olympia, Fußball-WM), Fakten anhand Wikipedia geprüft | CC BY-SA 4.0 |
 | `de-quiz.json` / `en-quiz.json` | 436 / 394 | Eigene Fragen nach festen Mustern (Nachbarländer und Landgrenzen, fehlende Hauptstädte, Elementsymbole und -namen, Regie, „In welchem Film nicht?“, Interpreten, Erscheinungsjahre, Autoren, „Welches Buch nicht?“, Erfinder, Herkunft von Speisen und Instrumenten, Rekorde und Flüsse, Tierfakten, Amtssprachen, Serienhauptrollen), gegen vorhandene Fragen auf Dubletten geprüft; erzeugt mit `scripts/questions/quiz_build.py` | CC BY-SA 4.0 |
 | `de-food.json` / `en-food.json` | 128 / 112 | Eigene Fragen zu Essen und Trinken (Cocktails und Zutaten, Biermarken und Bierwissen, Käse, Wein, Kaffee, Küchenbegriffe, Saucen, regionale Namen in Deutschland, Österreich und der Schweiz – diese nur deutsch), erzeugt mit `scripts/questions/food_build.py` | CC BY-SA 4.0 |
 | `de-sport.json` / `en-sport.json` | 319 / 230 | Eigene Sportfragen (Mannschaftsgrößen, Zählweise, Spielzeiten, Maße und Gewichte, Begriffe, Ursprung, Trophäen, Stadien, Rennstrecken, Vereinsspitznamen – diese überwiegend nur deutsch –, Sportlerinnen und Sportler), ohne Austragungsorte Olympischer Spiele und ohne Sieger und Gastgeber der Fußball-WM der Männer; erzeugt mit `scripts/questions/sport_build.py` | CC BY-SA 4.0 |
 | `de-learnclash.json` / `en-learnclash.json` | 51 / 69 | [LearnClash Open Trivia](https://github.com/Pluxia-GmbH/learnclash-open-trivia): kuratierte Auswahl, Antworten gekürzt, falsche Antworten ergänzt | CC BY 4.0 |
 | `de-wikidata.json` / `en-wikidata.json` | 515 / 646 | Aus [Wikidata](https://www.wikidata.org) erzeugt (Hauptstädte, Währungen, Elemente, Romane, Gemälde, Opern, Filme, Monde, Berge, Welterbe, Literaturnobelpreis, Landeshauptstädte, Flüsse) | CC0 1.0 |
-| `en-opentdb.json` | 2353 | [Open Trivia Database](https://opentdb.com), nur geprüfte Fragen; ohne zeitabhängige, „All of the above“- und sehr spezielle Popkultur-Fragen | CC BY-SA 4.0 |
+| `en-opentdb.json` | 2349 | [Open Trivia Database](https://opentdb.com), nur geprüfte Fragen; ohne zeitabhängige, „All of the above“- und sehr spezielle Popkultur-Fragen | CC BY-SA 4.0 |
 | `de-opentdb.json` | 1229 | Open Trivia Database, ins Deutsche übersetzt (deutsche Werktitel, metrische Einheiten) und für ein deutsches Publikum ausgewählt | CC BY-SA 4.0 |
-| `de-quizfragen.json` | 478 | [nicoruti/quizfragen](https://github.com/nicoruti/quizfragen), gesammelt aus Wer-wird-Millionär-Nachbauten (Patrick-DE/OOT_WWM, PatrikLeg/WerWirdMillionaer); Schweizer Schreibweise angepasst, falsche Lösungen der Vorlage korrigiert | **unklar** (keine Lizenzangabe) |
-| `en-opentriviaqa.json` | 9872 | [OpenTriviaQA](https://github.com/uberspot/OpenTriviaQA); ohne Musik/Film/TV, US-spezifische, zeitabhängige und Wahr/Falsch-Fragen | CC BY-SA 4.0 laut Repository, **Herkunft der Fragen unklar** |
-| `de-opentriviaqa.json` | 2436 | OpenTriviaQA, ins Deutsche übersetzt (deutsche Titel und Namen), für ein deutsches Publikum ausgewählt; falsche Angaben der Vorlage korrigiert | CC BY-SA 4.0 laut Repository, **Herkunft der Fragen unklar** |
-| `de-obmannskinder.json` | 1148 | [ThomasAchatz/obmanns-kinder](https://github.com/ThomasAchatz/obmanns-kinder), Fragenpakete aus den Datenbankmigrationen | **unklar** (keine Lizenzangabe) |
+| `de-quizfragen.json` | 477 | [nicoruti/quizfragen](https://github.com/nicoruti/quizfragen), gesammelt aus Wer-wird-Millionär-Nachbauten (Patrick-DE/OOT_WWM, PatrikLeg/WerWirdMillionaer); Schweizer Schreibweise angepasst, falsche Lösungen der Vorlage korrigiert | **unklar** (keine Lizenzangabe) |
+| `en-opentriviaqa.json` | 9631 | [OpenTriviaQA](https://github.com/uberspot/OpenTriviaQA); ohne Musik/Film/TV, US-spezifische, zeitabhängige und Wahr/Falsch-Fragen | CC BY-SA 4.0 laut Repository, **Herkunft der Fragen unklar** |
+| `de-opentriviaqa.json` | 2421 | OpenTriviaQA, ins Deutsche übersetzt (deutsche Titel und Namen), für ein deutsches Publikum ausgewählt; falsche Angaben der Vorlage korrigiert | CC BY-SA 4.0 laut Repository, **Herkunft der Fragen unklar** |
+| `de-obmannskinder.json` | 1135 | [ThomasAchatz/obmanns-kinder](https://github.com/ThomasAchatz/obmanns-kinder), Fragenpakete aus den Datenbankmigrationen | **unklar** (keine Lizenzangabe) |
 | `de-quizzie.json` | 606 | [bym0/quizzie](https://github.com/bym0/quizzie) | MIT laut README, **Herkunft der Fragen unklar** |
-| `de-zepcon.json` | 220 | [Zepcon/quiz](https://github.com/Zepcon/quiz) | MIT laut Repository, **Herkunft der Fragen unklar** |
+| `de-zepcon.json` | 219 | [Zepcon/quiz](https://github.com/Zepcon/quiz) | MIT laut Repository, **Herkunft der Fragen unklar** |
 | `de-sp4c38.json` | 45 | [sp4c38/WerWirdMillionaer](https://github.com/sp4c38/WerWirdMillionaer), ein Wer-wird-Millionär-Nachbau | **unklar** (keine Lizenzangabe) |
 | `de-gerritkainz.json` | 451 | [GerritKainz/wer_wird_millionaer](https://github.com/GerritKainz/wer_wird_millionaer); Umlaute wiederhergestellt | GPL-3.0 laut Repository, **Fragen offenbar aus der Fernsehsendung „Wer wird Millionär?“** |
 
 Bereits in den Startdateien enthaltene Fragen und inhaltliche Dubletten zwischen den Dateien sind entfernt.
 `packages/server/test/question-files.test.ts` prüft alle Dateien hier (Format, Kategorien, Dubletten je Sprache).
 Die Dateien werden mit den Skripten in `scripts/questions/` erzeugt (Ablauf siehe dortige README).
+
+### Entfernte Fragen zu alten Ereignissen
+
+342 Fragen (64 deutsche, 278 englische) fehlen, weil sie nach Ereignissen vor 1980 fragen, die kein Allgemeinwissen sind:
+Austragungsorte der Olympischen Spiele und Sieger und Gastgeber der Fußball-WM der Männer bis 1978 (außer Berlin 1936 und
+München 1972 sowie den WM-Siegen 1954, 1966 und 1974), Meister, Rekorde und Einzelheiten alter Jahre aus
+US-Baseball, -Football, -Basketball und Little League sowie weitere Sportereignisse. Die Liste steht in
+`scripts/questions/data/veraltet.txt`; `scripts/questions/retire.py` entfernt sie aus den Dateien, und Migration
+`0036_retire_outdated_questions.sql` setzt die Fragen auf bestehenden Instanzen auf „removed“. Beides läuft zuletzt,
+auch nach einem Neuerzeugen der Dateien.
 
 ### Redaktionelle Prüfung der deutschen Fragen
 

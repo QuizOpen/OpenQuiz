@@ -2785,16 +2785,6 @@
   },
   {
    "category": "sport",
-   "text": "Welcher Verein wurde 1964 der erste Meister der Fußball-Bundesliga?",
-   "correct": "1. FC Köln",
-   "wrong": [
-    "Hamburger SV",
-    "Borussia Dortmund",
-    "TSV 1860 München"
-   ]
-  },
-  {
-   "category": "sport",
    "text": "Welcher Fußballer aus Nördlingen wurde „Bomber der Nation“ genannt?",
    "correct": "Gerd Müller",
    "wrong": [
@@ -2895,16 +2885,6 @@
   },
   {
    "category": "sport",
-   "text": "Welches Land wurde 1930 der erste Fußball-Weltmeister?",
-   "correct": "Uruguay",
-   "wrong": [
-    "Argentinien",
-    "Brasilien",
-    "Italien"
-   ]
-  },
-  {
-   "category": "sport",
    "text": "Welcher Verein trug den Beinamen „Bundesliga-Dino“, bis er 2018 erstmals abstieg?",
    "correct": "Hamburger SV",
    "wrong": [
@@ -2935,16 +2915,6 @@
   },
   {
    "category": "sport",
-   "text": "Welcher Verein gewann 1966 als erster deutscher Klub einen Europapokal?",
-   "correct": "Borussia Dortmund",
-   "wrong": [
-    "FC Bayern München",
-    "Hamburger SV",
-    "TSV 1860 München"
-   ]
-  },
-  {
-   "category": "sport",
    "text": "Wer erzielte im WM-Finale 1966 das umstrittene „Wembley-Tor“?",
    "correct": "Geoff Hurst",
    "wrong": [
@@ -2961,16 +2931,6 @@
     "Karl Schranz",
     "Franz Klammer",
     "Anderl Molterer"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Welcher Rennfahrer wurde 1970 nach seinem tödlichen Unfall in Monza posthum Formel-1-Weltmeister?",
-   "correct": "Jochen Rindt",
-   "wrong": [
-    "Jim Clark",
-    "Jo Siffert",
-    "Piers Courage"
    ]
   },
   {
@@ -3021,16 +2981,6 @@
     "11",
     "12",
     "13"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "In welchem Ort fanden 1936 die Olympischen Winterspiele statt?",
-   "correct": "Garmisch-Partenkirchen",
-   "wrong": [
-    "Innsbruck",
-    "St. Moritz",
-    "Oberstdorf"
    ]
   },
   {
@@ -8715,32 +8665,12 @@
   },
   {
    "category": "sport",
-   "text": "Wie viele Tore erzielte der Franzose Just Fontaine bei der WM 1958?",
-   "correct": "13",
-   "wrong": [
-    "9",
-    "11",
-    "15"
-   ]
-  },
-  {
-   "category": "sport",
    "text": "Wer erzielte 1963 das erste Tor der Bundesliga-Geschichte?",
    "correct": "Timo Konietzka",
    "wrong": [
     "Uwe Seeler",
     "Lothar Emmerich",
     "Hans Schäfer"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Welcher Verein stieg 1969 als amtierender Deutscher Meister aus der Bundesliga ab?",
-   "correct": "1. FC Nürnberg",
-   "wrong": [
-    "Eintracht Braunschweig",
-    "TSV 1860 München",
-    "Werder Bremen"
    ]
   },
   {
@@ -8775,52 +8705,12 @@
   },
   {
    "category": "sport",
-   "text": "Welcher Ort war 1928 und 1948 Gastgeber Olympischer Winterspiele?",
-   "correct": "St. Moritz",
-   "wrong": [
-    "Chamonix",
-    "Lake Placid",
-    "Davos"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Welcher Läufer gewann 1952 in Helsinki Gold über 5.000 m, 10.000 m und im Marathon?",
-   "correct": "Emil Zátopek",
-   "wrong": [
-    "Paavo Nurmi",
-    "Lasse Virén",
-    "Abebe Bikila"
-   ]
-  },
-  {
-   "category": "sport",
    "text": "Welcher finnische Skispringer gewann 1988 in Calgary drei olympische Goldmedaillen?",
    "correct": "Matti Nykänen",
    "wrong": [
     "Janne Ahonen",
     "Toni Nieminen",
     "Jani Soininen"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Welcher bayerische Eishockeyclub wurde 1970 und 1983 Deutscher Meister?",
-   "correct": "EV Landshut",
-   "wrong": [
-    "EV Füssen",
-    "SB Rosenheim",
-    "Deggendorfer SC"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Welcher Tennisspieler gewann 1962 und 1969 jeweils alle vier Grand-Slam-Turniere eines Jahres?",
-   "correct": "Rod Laver",
-   "wrong": [
-    "Ken Rosewall",
-    "Roy Emerson",
-    "John Newcombe"
    ]
   },
   {
@@ -8885,32 +8775,12 @@
   },
   {
    "category": "sport",
-   "text": "Welches Team gewann 1967 den allerersten Super Bowl?",
-   "correct": "Green Bay Packers",
-   "wrong": [
-    "Kansas City Chiefs",
-    "Dallas Cowboys",
-    "New York Jets"
-   ]
-  },
-  {
-   "category": "sport",
    "text": "In welcher Höhe über dem Boden hängt beim Steeldarts die Mitte der Scheibe (das Bullseye)?",
    "correct": "1,73 m",
    "wrong": [
     "1,63 m",
     "1,83 m",
     "1,93 m"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Welcher deutsche Schachspieler war von 1894 bis 1921 Weltmeister?",
-   "correct": "Emanuel Lasker",
-   "wrong": [
-    "Siegbert Tarrasch",
-    "Adolf Anderssen",
-    "Efim Bogoljubow"
    ]
   },
   {
