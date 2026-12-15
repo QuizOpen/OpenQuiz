@@ -4,10 +4,11 @@
 
 Fragen, die es in einer anderen Datei derselben Sprache schon gibt, lässt das Skript weg und nennt sie.
 """
-import json
 import os
-import re
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from own_common import write
 
 out = sys.argv[1]
 Q = []  # (de, en) = (frage, richtig, [3 falsch]); en None: nur deutsch
@@ -309,73 +310,4 @@ COVERED = {
 assert COVERED <= {de[0] for de, _ in Q}, COVERED - {de[0] for de, _ in Q}
 
 
-# ---------------------------------------------------------------- schreiben
-def check(q):
-    text, right, wrong = q
-    assert 10 <= len(text) <= 300 and text[-1] in '?.:…', text
-    assert len(wrong) == 3 and len({right.lower(), *[w.lower() for w in wrong]}) == 4, (text, right, wrong)
-    assert all(1 <= len(a) <= 100 for a in [right, *wrong]), text
-
-
-# Dubletten wie in quiz_build.py: gleiche richtige Antwort und gleicher Titel in Anführungszeichen
-# oder (nach Abzug von Füllwörtern) mindestens die Hälfte der seltenen Fragewörter gemeinsam.
-STOP = set('''der die das ein eine einer eines welche welcher welches wie wer was wo wann in im auf von zu mit und oder ist hat sind
-heißt nennt man wird den dem des für als nicht aus am an bei nach stammt land stadt welchem welchen bundesland französischen region
-the a an of is are was which who what where when to and or for from by with not this that does do country come'''.split())
-
-
-def norm(s):
-    return ' '.join(re.findall(r'\w+', s.lower()))
-
-
-def toks(s):
-    return {w for w in norm(s).split() if w not in STOP and len(w) > 2}
-
-
-def quoted(s):
-    return {norm(m) for m in re.findall(r'[„"“]([^“"”]+)[“"”]', s)}
-
-
-def load_existing(lang):
-    pool, df = {}, {}
-    for f in sorted(os.listdir(out)):
-        if f.startswith(lang + '-') and f.endswith('.json') and f != f'{lang}-food.json':
-            for q in json.load(open(os.path.join(out, f), encoding='utf-8'))['questions']:
-                pool.setdefault(q['correct'].lower(), []).append(q['text'])
-                for w in toks(q['text']):
-                    df[w] = df.get(w, 0) + 1
-    return pool, df
-
-
-def duplicate_of(text, right, pool, df):
-    rare = lambda t: {w for w in t if df.get(w, 0) <= 60}
-    tq, qq = rare(toks(text)), quoted(text)
-    for other in pool.get(right.lower(), []):
-        if qq & quoted(other):
-            return other
-        to = rare(toks(other))
-        if tq and to and len(tq & to) / min(len(tq), len(to)) >= 0.5:
-            return other
-    return next((t for ts in pool.values() for t in ts if norm(t) == norm(text)), None)
-
-
-for lang, idx, src in (('de', 0, 'OpenQuiz-Projekt (eigene Fragen zu Essen und Trinken)'), ('en', 1, 'OpenQuiz project (original questions on food and drink)')):
-    qs, seen = [], set()
-    pool, df = load_existing(lang)
-    for item in Q:
-        q = item[idx]
-        if not q or q[0] in COVERED:
-            continue
-        check(q)
-        if norm(q[0]) in seen:
-            raise SystemExit(f'Doppelte Frage: {q[0]}')
-        seen.add(norm(q[0]))
-        dup = duplicate_of(q[0], q[1], pool, df)
-        if dup:
-            print(f'  [{lang}] entfernt: {q[0]}  (schon vorhanden: {dup})')
-            continue
-        qs.append({'category': 'essen', 'text': q[0], 'correct': q[1], 'wrong': list(q[2])})
-    with open(os.path.join(out, f'{lang}-food.json'), 'w', encoding='utf-8') as f:
-        json.dump({'language': lang, 'source': src, 'license': 'CC BY-SA 4.0', 'questions': qs}, f, ensure_ascii=False, indent=1)
-        f.write('\n')
-    print(lang, len(qs))
+write(out, Q, 'food', 'essen', ('OpenQuiz-Projekt (eigene Fragen zu Essen und Trinken)', 'OpenQuiz project (original questions on food and drink)'), COVERED)

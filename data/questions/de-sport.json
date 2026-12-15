@@ -1,0 +1,3197 @@
+{
+ "language": "de",
+ "source": "OpenQuiz-Projekt (eigene Sportfragen)",
+ "license": "CC BY-SA 4.0",
+ "questions": [
+  {
+   "category": "sport",
+   "text": "Wie viele Spieler einer Wasserballmannschaft sind gleichzeitig im Wasser (inklusive Torwart)?",
+   "correct": "7",
+   "wrong": [
+    "5",
+    "6",
+    "9"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie viele Spieler stehen beim Beachvolleyball pro Team auf dem Feld?",
+   "correct": "2",
+   "wrong": [
+    "3",
+    "4",
+    "6"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie viele Spieler einer Basketballmannschaft stehen gleichzeitig auf dem Feld?",
+   "correct": "5",
+   "wrong": [
+    "6",
+    "7",
+    "4"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie viele Spieler einer Feldhockeymannschaft stehen gleichzeitig auf dem Platz?",
+   "correct": "11",
+   "wrong": [
+    "9",
+    "10",
+    "7"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie viele Spieler einer Mannschaft stehen beim Rugby League auf dem Feld?",
+   "correct": "13",
+   "wrong": [
+    "11",
+    "15",
+    "12"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie viele Spieler bilden beim Polo eine Mannschaft?",
+   "correct": "4",
+   "wrong": [
+    "6",
+    "5",
+    "8"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie viele Spieler bilden beim Curling ein Team auf dem Eis (ohne Mixed-Doubles)?",
+   "correct": "4",
+   "wrong": [
+    "3",
+    "5",
+    "6"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie viele Spieler einer Netball-Mannschaft stehen gleichzeitig auf dem Feld?",
+   "correct": "7",
+   "wrong": [
+    "5",
+    "6",
+    "9"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Bis zu wie vielen Punkten wird ein Satz im Tischtennis gespielt?",
+   "correct": "11",
+   "wrong": [
+    "15",
+    "21",
+    "9"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Nach wie vielen Punkten wechselt beim Tischtennis normalerweise der Aufschlag?",
+   "correct": "2",
+   "wrong": [
+    "1",
+    "3",
+    "5"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Bis zu wie vielen Punkten geht im Hallenvolleyball der entscheidende fünfte Satz?",
+   "correct": "15",
+   "wrong": [
+    "25",
+    "21",
+    "11"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie viele Punkte braucht man beim Tennis mindestens, um einen normalen Tiebreak zu gewinnen?",
+   "correct": "7",
+   "wrong": [
+    "5",
+    "6",
+    "10"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie hoch ist das höchstmögliche Break beim Snooker ohne Fouls des Gegners?",
+   "correct": "147",
+   "wrong": [
+    "155",
+    "180",
+    "137"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie viele Punkte sind beim Bowling in einem Spiel höchstens möglich?",
+   "correct": "300",
+   "wrong": [
+    "200",
+    "360",
+    "250"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Was ist beim Darts das höchste Finish, das sich mit drei Pfeilen und einem Doppel als letztem Wurf erzielen lässt?",
+   "correct": "170",
+   "wrong": [
+    "180",
+    "160",
+    "167"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie viele Punkte zählt beim Darts das rote Zentrum (Bullseye)?",
+   "correct": "50",
+   "wrong": [
+    "25",
+    "60",
+    "100"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie viele Punkte bringt ein Versuch (Try) im Rugby Union?",
+   "correct": "5",
+   "wrong": [
+    "3",
+    "4",
+    "7"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie viele Punkte bringt ein Field Goal im American Football?",
+   "correct": "3",
+   "wrong": [
+    "1",
+    "2",
+    "6"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie viele Punkte zählt ein verwandelter Freiwurf im Basketball?",
+   "correct": "1",
+   "wrong": [
+    "2",
+    "3",
+    "0,5"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie viele Punkte ist beim Snooker eine rote Kugel wert?",
+   "correct": "1",
+   "wrong": [
+    "2",
+    "5",
+    "7"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welche Farbe hat beim Snooker die Kugel, die 6 Punkte zählt?",
+   "correct": "Pink",
+   "wrong": [
+    "Blau",
+    "Braun",
+    "Gelb"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie viele Punkte erhält der Sieger eines Formel-1-Grand-Prix für die Weltmeisterschaft?",
+   "correct": "25",
+   "wrong": [
+    "10",
+    "20",
+    "30"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie lange dauert ein Viertel beim Basketball nach den Regeln des Weltverbands FIBA?",
+   "correct": "10 Minuten",
+   "wrong": [
+    "12 Minuten",
+    "15 Minuten",
+    "8 Minuten"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie lange dauert ein Viertel in der nordamerikanischen Basketballliga NBA?",
+   "correct": "12 Minuten",
+   "wrong": [
+    "10 Minuten",
+    "15 Minuten",
+    "20 Minuten"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie lange dauert eine Runde beim Profiboxen der Männer?",
+   "correct": "3 Minuten",
+   "wrong": [
+    "2 Minuten",
+    "4 Minuten",
+    "5 Minuten"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie lange dauert ein Spiel im Rugby Union (reguläre Spielzeit)?",
+   "correct": "80 Minuten",
+   "wrong": [
+    "60 Minuten",
+    "90 Minuten",
+    "70 Minuten"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Aus welcher Entfernung wird ein Strafwurf im Handball geworfen?",
+   "correct": "7 Meter",
+   "wrong": [
+    "6 Meter",
+    "9 Meter",
+    "11 Meter"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie hoch ist das Netz im Hallenvolleyball der Männer?",
+   "correct": "2,43 m",
+   "wrong": [
+    "2,24 m",
+    "2,60 m",
+    "3,05 m"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie breit ist der Schwebebalken im Turnen?",
+   "correct": "10 cm",
+   "wrong": [
+    "5 cm",
+    "16 cm",
+    "20 cm"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie lang ist eine Runde in einem Leichtathletikstadion auf der Innenbahn?",
+   "correct": "400 Meter",
+   "wrong": [
+    "200 Meter",
+    "300 Meter",
+    "500 Meter"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie lang ist die Hürdenstrecke der Männer im olympischen Sprint?",
+   "correct": "110 Meter",
+   "wrong": [
+    "100 Meter",
+    "120 Meter",
+    "150 Meter"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Über welche Distanz führt der klassische Hindernislauf in der Leichtathletik?",
+   "correct": "3000 Meter",
+   "wrong": [
+    "1500 Meter",
+    "5000 Meter",
+    "2000 Meter"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie schwer ist der Speer der Männer in der Leichtathletik?",
+   "correct": "800 Gramm",
+   "wrong": [
+    "600 Gramm",
+    "1000 Gramm",
+    "1200 Gramm"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie schwer ist der Diskus der Männer?",
+   "correct": "2 kg",
+   "wrong": [
+    "1 kg",
+    "1,5 kg",
+    "3 kg"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie schwer ist die Kugel beim Kugelstoßen der Frauen?",
+   "correct": "4 kg",
+   "wrong": [
+    "3 kg",
+    "5 kg",
+    "6 kg"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie weit schwimmt man beim Ironman-Triathlon ungefähr?",
+   "correct": "3,8 km",
+   "wrong": [
+    "1,5 km",
+    "2,5 km",
+    "5 km"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie weit wird beim olympischen Triathlon geschwommen?",
+   "correct": "1,5 km",
+   "wrong": [
+    "750 m",
+    "3,8 km",
+    "2,5 km"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Reihenfolge werden die Disziplinen beim Triathlon absolviert?",
+   "correct": "Schwimmen, Radfahren, Laufen",
+   "wrong": [
+    "Laufen, Radfahren, Schwimmen",
+    "Schwimmen, Laufen, Radfahren",
+    "Radfahren, Schwimmen, Laufen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Mit welcher Disziplin beginnt der Zehnkampf der Männer?",
+   "correct": "100-Meter-Lauf",
+   "wrong": [
+    "Weitsprung",
+    "Kugelstoßen",
+    "400-Meter-Lauf"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welche Disziplin ersetzt nach den Spielen von Paris 2024 im Modernen Fünfkampf das Springreiten?",
+   "correct": "Hindernislauf",
+   "wrong": [
+    "Radfahren",
+    "Bogenschießen",
+    "Klettern"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Eskimorolle“?",
+   "correct": "Kanusport",
+   "wrong": [
+    "Schwimmen",
+    "Turnen",
+    "Rudern"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Riposte“?",
+   "correct": "Fechten",
+   "wrong": [
+    "Boxen",
+    "Judo",
+    "Tennis"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Rochade“?",
+   "correct": "Schach",
+   "wrong": [
+    "Dame",
+    "Go",
+    "Backgammon"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Scrum (Gedränge)“?",
+   "correct": "Rugby",
+   "wrong": [
+    "Handball",
+    "Lacrosse",
+    "Wasserball"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Icing“?",
+   "correct": "Eishockey",
+   "wrong": [
+    "Curling",
+    "Eiskunstlauf",
+    "Eisschnelllauf"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Dohyō“?",
+   "correct": "Sumo",
+   "wrong": [
+    "Judo",
+    "Kendo",
+    "Karate"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Chukka“?",
+   "correct": "Polo",
+   "wrong": [
+    "Cricket",
+    "Rudern",
+    "Curling"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Ollie“?",
+   "correct": "Skateboarding",
+   "wrong": [
+    "Surfen",
+    "Klettern",
+    "Turnen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Flickflack“?",
+   "correct": "Turnen",
+   "wrong": [
+    "Tanzen",
+    "Fechten",
+    "Gewichtheben"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Pritschen“?",
+   "correct": "Volleyball",
+   "wrong": [
+    "Basketball",
+    "Handball",
+    "Faustball"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Dunking“?",
+   "correct": "Basketball",
+   "wrong": [
+    "Volleyball",
+    "Handball",
+    "Wasserball"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Wicket“?",
+   "correct": "Cricket",
+   "wrong": [
+    "Baseball",
+    "Golf",
+    "Polo"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Homerun“?",
+   "correct": "Baseball",
+   "wrong": [
+    "Cricket",
+    "American Football",
+    "Golf"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Butterfly“?",
+   "correct": "Schwimmen",
+   "wrong": [
+    "Rudern",
+    "Turnen",
+    "Eiskunstlauf"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Toeloop“?",
+   "correct": "Eiskunstlauf",
+   "wrong": [
+    "Turnen",
+    "Skispringen",
+    "Snowboard"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Waza-ari“?",
+   "correct": "Judo",
+   "wrong": [
+    "Ringen",
+    "Boxen",
+    "Fechten"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Tsukahara“?",
+   "correct": "Turnen",
+   "wrong": [
+    "Eiskunstlauf",
+    "Wasserspringen",
+    "Skispringen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Bodycheck“?",
+   "correct": "Eishockey",
+   "wrong": [
+    "Tennis",
+    "Golf",
+    "Rudern"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Quarterback“?",
+   "correct": "American Football",
+   "wrong": [
+    "Baseball",
+    "Basketball",
+    "Cricket"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Pick and Roll“?",
+   "correct": "Basketball",
+   "wrong": [
+    "Volleyball",
+    "Baseball",
+    "Tennis"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Buzzer Beater“?",
+   "correct": "Basketball",
+   "wrong": [
+    "Golf",
+    "Schach",
+    "Segeln"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Spare“?",
+   "correct": "Bowling",
+   "wrong": [
+    "Darts",
+    "Billard",
+    "Golf"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Checkout“?",
+   "correct": "Darts",
+   "wrong": [
+    "Billard",
+    "Bowling",
+    "Golf"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Mulligan“?",
+   "correct": "Golf",
+   "wrong": [
+    "Curling",
+    "Bowling",
+    "Polo"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Stableford“?",
+   "correct": "Golf",
+   "wrong": [
+    "Pferderennen",
+    "Cricket",
+    "Rudern"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Karambolage“?",
+   "correct": "Billard",
+   "wrong": [
+    "Bowling",
+    "Darts",
+    "Schach"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Gambit“?",
+   "correct": "Schach",
+   "wrong": [
+    "Fechten",
+    "Golf",
+    "Darts"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Halse“?",
+   "correct": "Segeln",
+   "wrong": [
+    "Rudern",
+    "Schwimmen",
+    "Reiten"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Skullboot“?",
+   "correct": "Rudern",
+   "wrong": [
+    "Segeln",
+    "Rodeln",
+    "Surfen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Peloton“?",
+   "correct": "Radsport",
+   "wrong": [
+    "Rudern",
+    "Skispringen",
+    "Fechten"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Besenwagen“?",
+   "correct": "Radsport",
+   "wrong": [
+    "Curling",
+    "Reiten",
+    "Golf"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Uppercut“?",
+   "correct": "Boxen",
+   "wrong": [
+    "Fechten",
+    "Judo",
+    "Ringen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Suplex“?",
+   "correct": "Ringen",
+   "wrong": [
+    "Boxen",
+    "Fechten",
+    "Taekwondo"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Reißen und Stoßen“?",
+   "correct": "Gewichtheben",
+   "wrong": [
+    "Kugelstoßen",
+    "Ringen",
+    "Rudern"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Oxer“?",
+   "correct": "Springreiten",
+   "wrong": [
+    "Hürdenlauf",
+    "Skispringen",
+    "Turnen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Kata“?",
+   "correct": "Karate",
+   "wrong": [
+    "Boxen",
+    "Ringen",
+    "Fechten"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Strafecke“?",
+   "correct": "Feldhockey",
+   "wrong": [
+    "Fußball",
+    "Handball",
+    "Lacrosse"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Bunt“?",
+   "correct": "Baseball",
+   "wrong": [
+    "Golf",
+    "Tennis",
+    "Polo"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Googly“?",
+   "correct": "Cricket",
+   "wrong": [
+    "Baseball",
+    "Tischtennis",
+    "Polo"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Rollwende“?",
+   "correct": "Schwimmen",
+   "wrong": [
+    "Turnen",
+    "Segeln",
+    "Eiskunstlauf"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Loipe“?",
+   "correct": "Skilanglauf",
+   "wrong": [
+    "Rodeln",
+    "Bobsport",
+    "Eisschnelllauf"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Hillsize“?",
+   "correct": "Skispringen",
+   "wrong": [
+    "Klettern",
+    "Radsport",
+    "Golf"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Toprope“?",
+   "correct": "Klettern",
+   "wrong": [
+    "Segeln",
+    "Turnen",
+    "Wasserski"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart gibt es den Begriff „Köcher“?",
+   "correct": "Bogenschießen",
+   "wrong": [
+    "Fechten",
+    "Curling",
+    "Polo"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart heißt das Spielgerät „Shuttlecock“?",
+   "correct": "Badminton",
+   "wrong": [
+    "Tischtennis",
+    "Squash",
+    "Tennis"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Was ist beim Skispringen ein „Telemark“?",
+   "correct": "Eine Landung mit Ausfallschritt",
+   "wrong": [
+    "Der Absprung am Schanzentisch",
+    "Die Flughaltung mit gekreuzten Ski",
+    "Der Anlauf in der Hocke"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Was bezeichnet man im Golf als „Bogey“?",
+   "correct": "Einen Schlag über Par",
+   "wrong": [
+    "Einen Schlag unter Par",
+    "Genau Par",
+    "Zwei Schläge unter Par"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie nennt man im Tennis einen direkten Punkt durch einen Aufschlag, den der Gegner nicht berührt?",
+   "correct": "Ass",
+   "wrong": [
+    "Lob",
+    "Volley",
+    "Slice"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie nennt man im Fußball drei Tore eines Spielers in einem Spiel?",
+   "correct": "Hattrick",
+   "wrong": [
+    "Triple",
+    "Grand Slam",
+    "Treble"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Was muss ein Biathlet im Sprintrennen nach einem Fehlschuss tun?",
+   "correct": "Eine Strafrunde laufen",
+   "wrong": [
+    "Das Rennen beenden",
+    "Eine Minute am Schießstand warten",
+    "Den Schuss wiederholen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Was bedeutet beim Boxen die Abkürzung „K. o.“?",
+   "correct": "Knockout",
+   "wrong": [
+    "Kampfordnung",
+    "Kick-off",
+    "Körpertreffer oben"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Was bezeichnet man im Golf als „Par“?",
+   "correct": "Die vorgesehene Zahl an Schlägen",
+   "wrong": [
+    "Den ersten Abschlag",
+    "Die Länge des Platzes",
+    "Den Gleichstand im Stechen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Was drückt beim Golf das „Handicap“ aus?",
+   "correct": "Die Spielstärke",
+   "wrong": [
+    "Die Zahl der Schläger",
+    "Die Schwierigkeit des Wetters",
+    "Eine Strafe wegen Zeitspiels"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Was ist beim Schach ein „Patt“?",
+   "correct": "Kein gültiger Zug, aber kein Schach",
+   "wrong": [
+    "Ein Matt in zwei Zügen",
+    "Der Verlust der Dame",
+    "Eine Niederlage nach Zeit"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welche Figur kann im Schach „en passant“ geschlagen werden?",
+   "correct": "Ein Bauer",
+   "wrong": [
+    "Ein Turm",
+    "Ein Springer",
+    "Die Dame"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Was bedeutet „Powerplay“ im Eishockey?",
+   "correct": "Spiel in Überzahl",
+   "wrong": [
+    "Spiel ohne Torwart",
+    "Die Verlängerung",
+    "Ein Schuss mit voller Kraft"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Was bedeutet im Basketball ein „Triple-Double“?",
+   "correct": "Zweistellige Werte in drei Statistiken",
+   "wrong": [
+    "Drei Dreier in Folge",
+    "Sechs Punkte in einem Angriff",
+    "Drei Spiele in zwei Tagen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Was ist im Basketball ein „Alley-oop“?",
+   "correct": "Hohes Zuspiel, im Sprung direkt verwertet",
+   "wrong": [
+    "Wurf von der Mittellinie",
+    "Dribbling hinter dem Rücken",
+    "Block am höchsten Punkt"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Was ist im Baseball ein „Grand Slam“?",
+   "correct": "Homerun bei voll besetzten Bases",
+   "wrong": [
+    "Vier Strikeouts in Folge",
+    "Sieg in allen Spielen einer Serie",
+    "Homerun beim ersten Schlag der Partie"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Was ist im Tennis ein „Bagel“?",
+   "correct": "Ein Satzgewinn mit 6:0",
+   "wrong": [
+    "Ein Aufschlag ins Netz",
+    "Ein Sieg im Tiebreak",
+    "Ein Schlag zwischen den Beinen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wer ist bei einem Tennisturnier ein „Lucky Loser“?",
+   "correct": "Ein Nachrücker aus der Qualifikation",
+   "wrong": [
+    "Der Verlierer des Finales",
+    "Ein Spieler mit Wildcard",
+    "Der bestplatzierte Ungesetzte"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Was ist im Boxen ein „Rechtsausleger“?",
+   "correct": "Ein Boxer mit rechter Hand vorn",
+   "wrong": [
+    "Ein Boxer mit starker Rechter",
+    "Ein Schlag von rechts außen",
+    "Der rechte Eckpfosten"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Was ist im Radsport ein „Wasserträger“?",
+   "correct": "Ein Helfer für den Kapitän",
+   "wrong": [
+    "Der Fahrer auf dem letzten Platz",
+    "Ein Betreuer am Straßenrand",
+    "Der Sieger der Sprintwertung"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wen bezeichnet bei der Tour de France die „Rote Laterne“?",
+   "correct": "Den Letzten der Gesamtwertung",
+   "wrong": [
+    "Den Führenden der Bergwertung",
+    "Den ältesten Fahrer",
+    "Den Sieger der Schlussetappe"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Was bedeutet es beim Rudern, „einen Krebs zu fangen“?",
+   "correct": "Das Ruderblatt bleibt im Wasser hängen",
+   "wrong": [
+    "Das Boot läuft auf Grund",
+    "Ein Frühstart",
+    "Ein Überholen auf der Innenbahn"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Was ist beim Curling ein „End“?",
+   "correct": "Ein Spielabschnitt",
+   "wrong": [
+    "Der letzte Stein",
+    "Die Zielzone",
+    "Eine Strafe"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Was bedeutet beim alpinen Slalom „Einfädeln“?",
+   "correct": "Eine Torstange gerät zwischen die Ski",
+   "wrong": [
+    "Ein Ski löst sich am Start",
+    "Ein Tor wird von oben angefahren",
+    "Zwei Läufer sind gleichzeitig im Kurs"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Was versteht man in der Formel 1 unter einem „Undercut“?",
+   "correct": "Früher Boxenstopp, um so zu überholen",
+   "wrong": [
+    "Abkürzen einer Kurve",
+    "Ein Unterboden ohne Spoiler",
+    "Fahren im Windschatten"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Was ist im Motorsport die „Pole-Position“?",
+   "correct": "Der erste Startplatz",
+   "wrong": [
+    "Die schnellste Rennrunde",
+    "Der Platz des Sicherheitswagens",
+    "Die Führung bei Rennhälfte"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Was ist beim Klettern eine „Onsight“-Begehung?",
+   "correct": "Im ersten Versuch ohne Vorwissen",
+   "wrong": [
+    "Klettern ohne Seil",
+    "Klettern bei Nacht",
+    "Aufstieg mit künstlichen Hilfen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Was passiert beim Segeln bei einer „Halse“?",
+   "correct": "Das Heck dreht durch den Wind",
+   "wrong": [
+    "Der Bug dreht durch den Wind",
+    "Das Segel wird eingeholt",
+    "Das Boot ankert"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Was ist im Fußball ein „Panenka“?",
+   "correct": "Ein Elfmeter, sanft in die Mitte gelupft",
+   "wrong": [
+    "Ein Freistoß unter der Mauer hindurch",
+    "Ein Einwurf mit Salto",
+    "Ein Eckball direkt ins Tor"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Was ist im Fußball eine „Rabona“?",
+   "correct": "Ein Schuss hinter dem Standbein vorbei",
+   "wrong": [
+    "Ein Fallrückzieher",
+    "Ein Kopfball im Flug",
+    "Ein Pass mit der Hacke"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Was ist beim Handball ein „Kempa-Trick“?",
+   "correct": "Fangen und Werfen im Sprung in den Torraum",
+   "wrong": [
+    "Ein Wurf zwischen den Beinen des Torwarts",
+    "Ein Dribbling hinter dem Rücken",
+    "Ein angetäuschter Siebenmeter"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wofür steht beim Skispringen der „K-Punkt“?",
+   "correct": "Konstruktionspunkt",
+   "wrong": [
+    "Kampfrichterpunkt",
+    "Kurvenpunkt",
+    "Kontrollpunkt"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Was ist beim Marathon der sprichwörtliche „Mann mit dem Hammer“?",
+   "correct": "Ein plötzlicher Leistungseinbruch",
+   "wrong": [
+    "Der Starter",
+    "Ein Muskelkrampf vor dem Start",
+    "Der letzte Läufer im Feld"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Was ist beim Snowboarden eine „goofy“ Fahrweise?",
+   "correct": "Mit dem rechten Fuß vorn",
+   "wrong": [
+    "Mit dem linken Fuß vorn",
+    "Rückwärts den Hang hinab",
+    "Ohne befestigte Bindung"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Was ist im Fußball ein „Abstauber“?",
+   "correct": "Ein Tor aus kurzer Distanz nach Abpraller",
+   "wrong": [
+    "Ein Schuss aus der eigenen Hälfte",
+    "Ein Tor direkt vom Anstoß",
+    "Ein Foul im Strafraum"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Was ist im Fußball eine „Bananenflanke“?",
+   "correct": "Eine stark angeschnittene Flanke",
+   "wrong": [
+    "Eine flache Flanke ins Aus",
+    "Eine Flanke mit dem Kopf",
+    "Eine Flanke von der Mittellinie"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Was nennt man im Fußball „Tunnel“?",
+   "correct": "Den Ball durch die Beine des Gegners spielen",
+   "wrong": [
+    "Den Ball unter der Latte versenken",
+    "Eine Mauer beim Freistoß",
+    "Ein Pass durch die ganze Abwehrreihe"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welche Flagge zeigt im Motorsport das Ende eines Rennens an?",
+   "correct": "Die schwarz-weiß karierte",
+   "wrong": [
+    "Die rote",
+    "Die blaue",
+    "Die grüne"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Was bedeutet die blaue Flagge in der Formel 1 für einen Fahrer?",
+   "correct": "Ein schnellerer Wagen will überrunden",
+   "wrong": [
+    "Das Rennen wird abgebrochen",
+    "Auf der Strecke liegt Öl",
+    "Er ist disqualifiziert"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welche Flagge bedeutet in der Formel 1, dass das Rennen oder Training unterbrochen ist?",
+   "correct": "Die rote",
+   "wrong": [
+    "Die gelbe",
+    "Die blaue",
+    "Die schwarze"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welche Kartenfarbe führte der Handball 2016 zusätzlich zu Gelb und Rot ein?",
+   "correct": "Blau",
+   "wrong": [
+    "Grün",
+    "Weiß",
+    "Schwarz"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welche Trikotfarbe trägt bei der Tour de France der Führende der Punktewertung?",
+   "correct": "Grün",
+   "wrong": [
+    "Weiß",
+    "Rot",
+    "Rosa"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welche Fahrer tragen bei der Tour de France das Weiße Trikot?",
+   "correct": "Den besten Nachwuchsfahrer",
+   "wrong": [
+    "Den besten Bergfahrer",
+    "Den kämpferischsten Fahrer",
+    "Den amtierenden Weltmeister"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welche Farbe hat das Trikot des Gesamtführenden beim Giro d'Italia?",
+   "correct": "Rosa",
+   "wrong": [
+    "Gelb",
+    "Rot",
+    "Blau"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welche Farbe hat das Führungstrikot der Spanien-Rundfahrt Vuelta?",
+   "correct": "Rot",
+   "wrong": [
+    "Gelb",
+    "Rosa",
+    "Grün"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Aus welchem Land stammt die Sportart Capoeira?",
+   "correct": "Brasilien",
+   "wrong": [
+    "Kuba",
+    "Angola",
+    "Portugal"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Aus welchem Land stammt die Sportart Judo?",
+   "correct": "Japan",
+   "wrong": [
+    "China",
+    "Südkorea",
+    "Thailand"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Aus welchem Land stammt die Sportart Taekwondo?",
+   "correct": "Korea",
+   "wrong": [
+    "Japan",
+    "China",
+    "Vietnam"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Aus welchem Land stammt die Sportart Muay Thai?",
+   "correct": "Thailand",
+   "wrong": [
+    "Myanmar",
+    "Kambodscha",
+    "Indonesien"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Aus welchem Land stammt die Sportart Hurling?",
+   "correct": "Irland",
+   "wrong": [
+    "Schottland",
+    "Wales",
+    "Island"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Aus welchem Land stammt die Sportart Korfball?",
+   "correct": "Niederlande",
+   "wrong": [
+    "Belgien",
+    "Dänemark",
+    "Schweden"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Aus welchem Land stammt die Sportart Padel?",
+   "correct": "Mexiko",
+   "wrong": [
+    "Spanien",
+    "Argentinien",
+    "Portugal"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wer gilt als Begründer des Judo?",
+   "correct": "Kanō Jigorō",
+   "wrong": [
+    "Funakoshi Gichin",
+    "Ueshiba Morihei",
+    "Mas Oyama"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Nach welchem englischen Landsitz ist die Sportart Badminton benannt?",
+   "correct": "Badminton House",
+   "wrong": [
+    "Balmoral Castle",
+    "Blenheim Palace",
+    "Highclere Castle"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Nach welcher englischen Stadt mit berühmter Schule ist eine Ballsportart benannt?",
+   "correct": "Rugby",
+   "wrong": [
+    "Eton",
+    "Harrow",
+    "Winchester"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wer erfand 1895 das Volleyballspiel?",
+   "correct": "William G. Morgan",
+   "wrong": [
+    "James Naismith",
+    "Walter Camp",
+    "Abner Doubleday"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wer gilt als Begründer der Olympischen Spiele der Neuzeit?",
+   "correct": "Pierre de Coubertin",
+   "wrong": [
+    "Avery Brundage",
+    "Henri de Baillet-Latour",
+    "Jules Rimet"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welcher deutsch-britische Neurologe begründete in Stoke Mandeville den Vorläufer der Paralympics?",
+   "correct": "Ludwig Guttmann",
+   "wrong": [
+    "Carl Diem",
+    "Ferdinand Sauerbruch",
+    "Theodor Lewald"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wer ist in Deutschland als „Turnvater“ bekannt?",
+   "correct": "Friedrich Ludwig Jahn",
+   "wrong": [
+    "Carl Diem",
+    "Johann GutsMuths",
+    "Adolf Spieß"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welcher Eiskunstlaufsprung heißt im Englischen „Loop“?",
+   "correct": "Rittberger",
+   "wrong": [
+    "Salchow",
+    "Lutz",
+    "Axel"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welcher Eiskunstlaufsprung ist nach einem Schweden benannt?",
+   "correct": "Salchow",
+   "wrong": [
+    "Lutz",
+    "Axel",
+    "Toeloop"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welches dieser Turngeräte gehört nur zum Wettkampf der Frauen?",
+   "correct": "Stufenbarren",
+   "wrong": [
+    "Reck",
+    "Ringe",
+    "Pauschenpferd"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welches dieser Turngeräte gehört nur zum Wettkampf der Männer?",
+   "correct": "Pauschenpferd",
+   "wrong": [
+    "Schwebebalken",
+    "Sprungtisch",
+    "Boden"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Um welche Trophäe spielen die Golfprofis Europas gegen die der USA bei den Männern?",
+   "correct": "Ryder Cup",
+   "wrong": [
+    "Davis Cup",
+    "Presidents Cup",
+    "Walker Cup"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie heißt der wichtigste Mannschaftswettbewerb im Herrentennis?",
+   "correct": "Davis Cup",
+   "wrong": [
+    "Ryder Cup",
+    "Thomas Cup",
+    "America's Cup"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wird der America's Cup ausgetragen?",
+   "correct": "Segeln",
+   "wrong": [
+    "Rudern",
+    "Polo",
+    "Golf"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Zwischen welchen beiden Ländern wird im Cricket um „The Ashes“ gespielt?",
+   "correct": "England und Australien",
+   "wrong": [
+    "Indien und Pakistan",
+    "Australien und Neuseeland",
+    "England und Südafrika"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wird der Webb Ellis Cup vergeben?",
+   "correct": "Rugby",
+   "wrong": [
+    "Cricket",
+    "Polo",
+    "Netball"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welches Kleidungsstück bekommt der Sieger des Masters-Golfturniers in Augusta?",
+   "correct": "Ein grünes Jackett",
+   "wrong": [
+    "Eine rote Weste",
+    "Ein gelbes Trikot",
+    "Einen blauen Umhang"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie heißt die Siegertrophäe der British Open im Golf?",
+   "correct": "Claret Jug",
+   "wrong": [
+    "Wanamaker Trophy",
+    "Vardon Trophy",
+    "Borg-Warner Trophy"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Um welche Trophäe wird im Super Bowl gespielt?",
+   "correct": "Vince Lombardi Trophy",
+   "wrong": [
+    "Larry O'Brien Trophy",
+    "Commissioner's Trophy",
+    "Heisman Trophy"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie wird die Meisterschale der Fußball-Bundesliga scherzhaft genannt?",
+   "correct": "Salatschüssel",
+   "wrong": [
+    "Suppenterrine",
+    "Bratpfanne",
+    "Kuchenplatte"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Stadt findet seit 1985 das Finale des DFB-Pokals statt?",
+   "correct": "Berlin",
+   "wrong": [
+    "Frankfurt am Main",
+    "Dortmund",
+    "München"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welches Land gewann die im Jahr 2021 ausgetragene Fußball-Europameisterschaft der Männer?",
+   "correct": "Italien",
+   "wrong": [
+    "England",
+    "Spanien",
+    "Frankreich"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welches Land gewann 2024 die Fußball-Europameisterschaft der Männer?",
+   "correct": "Spanien",
+   "wrong": [
+    "England",
+    "Deutschland",
+    "Niederlande"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welches Land wurde 1988 in München Fußball-Europameister der Männer?",
+   "correct": "Niederlande",
+   "wrong": [
+    "Sowjetunion",
+    "Italien",
+    "BR Deutschland"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welches Land gewann 2022 die Fußball-Europameisterschaft der Frauen?",
+   "correct": "England",
+   "wrong": [
+    "Deutschland",
+    "Spanien",
+    "Schweden"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welches Land gewann 2023 die Fußball-Weltmeisterschaft der Frauen?",
+   "correct": "Spanien",
+   "wrong": [
+    "England",
+    "USA",
+    "Schweden"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Stadt steht das Stadion „Anfield“?",
+   "correct": "Liverpool",
+   "wrong": [
+    "Manchester",
+    "Leeds",
+    "Birmingham"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Stadt steht das Stadion „Camp Nou“?",
+   "correct": "Barcelona",
+   "wrong": [
+    "Madrid",
+    "Valencia",
+    "Sevilla"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Stadt steht das Stadion „San Siro“?",
+   "correct": "Mailand",
+   "wrong": [
+    "Turin",
+    "Rom",
+    "Genua"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Stadt steht das Stadion „Maracanã“?",
+   "correct": "Rio de Janeiro",
+   "wrong": [
+    "São Paulo",
+    "Brasília",
+    "Buenos Aires"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Stadt steht das Stadion „La Bombonera“?",
+   "correct": "Buenos Aires",
+   "wrong": [
+    "Montevideo",
+    "Santiago de Chile",
+    "Madrid"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Stadt steht das Stadion „Parc des Princes“?",
+   "correct": "Paris",
+   "wrong": [
+    "Lyon",
+    "Marseille",
+    "Brüssel"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Stadt steht das Stadion „Celtic Park“?",
+   "correct": "Glasgow",
+   "wrong": [
+    "Edinburgh",
+    "Dublin",
+    "Belfast"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Stadt steht die Veltins-Arena, die Heimat des FC Schalke 04?",
+   "correct": "Gelsenkirchen",
+   "wrong": [
+    "Bochum",
+    "Essen",
+    "Duisburg"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Stadt steht das Millerntor-Stadion?",
+   "correct": "Hamburg",
+   "wrong": [
+    "Bremen",
+    "Lübeck",
+    "Kiel"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Stadt steht das Stadion auf dem Betzenberg?",
+   "correct": "Kaiserslautern",
+   "wrong": [
+    "Saarbrücken",
+    "Mainz",
+    "Karlsruhe"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welchem Land liegt die Rennstrecke von Monza?",
+   "correct": "Italien",
+   "wrong": [
+    "Monaco",
+    "Spanien",
+    "Frankreich"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welchem Land liegt die Rennstrecke von Silverstone?",
+   "correct": "Großbritannien",
+   "wrong": [
+    "Australien",
+    "USA",
+    "Irland"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welchem Land liegt die Rennstrecke von Spa-Francorchamps?",
+   "correct": "Belgien",
+   "wrong": [
+    "Frankreich",
+    "Niederlande",
+    "Luxemburg"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welchem Land liegt die Rennstrecke von Suzuka?",
+   "correct": "Japan",
+   "wrong": [
+    "China",
+    "Südkorea",
+    "Malaysia"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welchem Land liegt die Rennstrecke von Zandvoort?",
+   "correct": "Niederlande",
+   "wrong": [
+    "Belgien",
+    "Dänemark",
+    "Südafrika"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Stadt liegt die Formel-1-Rennstrecke Interlagos?",
+   "correct": "São Paulo",
+   "wrong": [
+    "Rio de Janeiro",
+    "Buenos Aires",
+    "Mexiko-Stadt"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welches Grand-Slam-Tennisturnier wird in Flushing Meadows ausgetragen?",
+   "correct": "US Open",
+   "wrong": [
+    "French Open",
+    "Wimbledon",
+    "Australian Open"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Stadt werden die Australian Open im Tennis ausgetragen?",
+   "correct": "Melbourne",
+   "wrong": [
+    "Sydney",
+    "Brisbane",
+    "Perth"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welchem Schweizer Ort findet das Lauberhornrennen statt?",
+   "correct": "Wengen",
+   "wrong": [
+    "Adelboden",
+    "St. Moritz",
+    "Zermatt"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welcher Fußballverein trägt den Spitznamen „Die Fohlen“?",
+   "correct": "Borussia Mönchengladbach",
+   "wrong": [
+    "VfB Stuttgart",
+    "Hannover 96",
+    "Werder Bremen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welcher Fußballverein trägt den Spitznamen „Die Werkself“?",
+   "correct": "Bayer 04 Leverkusen",
+   "wrong": [
+    "VfL Wolfsburg",
+    "FC Ingolstadt 04",
+    "TSG Hoffenheim"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welcher Fußballverein trägt den Spitznamen „Die Lilien“?",
+   "correct": "SV Darmstadt 98",
+   "wrong": [
+    "Fortuna Düsseldorf",
+    "VfL Bochum",
+    "SC Paderborn"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welcher Fußballverein trägt den Spitznamen „Die Störche“?",
+   "correct": "Holstein Kiel",
+   "wrong": [
+    "Hansa Rostock",
+    "VfB Lübeck",
+    "Werder Bremen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welcher Fußballverein trägt den Spitznamen „Die Kiezkicker“?",
+   "correct": "FC St. Pauli",
+   "wrong": [
+    "Union Berlin",
+    "Altona 93",
+    "Hamburger SV"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welcher Fußballverein trägt den Spitznamen „Die Eisernen“?",
+   "correct": "1. FC Union Berlin",
+   "wrong": [
+    "Energie Cottbus",
+    "Rot-Weiss Essen",
+    "Erzgebirge Aue"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie heißt das Maskottchen des 1. FC Köln, ein Geißbock?",
+   "correct": "Hennes",
+   "wrong": [
+    "Erwin",
+    "Fritzle",
+    "Emma"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welcher Handballverein trägt den Beinamen „Die Zebras“?",
+   "correct": "THW Kiel",
+   "wrong": [
+    "SG Flensburg-Handewitt",
+    "Füchse Berlin",
+    "SC Magdeburg"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welcher italienische Fußballverein wird „Die alte Dame“ genannt?",
+   "correct": "Juventus Turin",
+   "wrong": [
+    "AC Mailand",
+    "AS Rom",
+    "SSC Neapel"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welcher Londoner Fußballverein wird „The Gunners“ genannt?",
+   "correct": "FC Arsenal",
+   "wrong": [
+    "FC Chelsea",
+    "Tottenham Hotspur",
+    "FC Fulham"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Magnus Carlsen bekannt?",
+   "correct": "Schach",
+   "wrong": [
+    "Darts",
+    "Biathlon",
+    "Golf"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Simone Biles bekannt?",
+   "correct": "Turnen",
+   "wrong": [
+    "Leichtathletik",
+    "Schwimmen",
+    "Eiskunstlauf"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Eliud Kipchoge bekannt?",
+   "correct": "Marathonlauf",
+   "wrong": [
+    "Radsport",
+    "Boxen",
+    "Fußball"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Katie Ledecky bekannt?",
+   "correct": "Schwimmen",
+   "wrong": [
+    "Turnen",
+    "Tennis",
+    "Leichtathletik"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Armand Duplantis bekannt?",
+   "correct": "Stabhochsprung",
+   "wrong": [
+    "Hochsprung",
+    "Speerwurf",
+    "Zehnkampf"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Ronnie O’Sullivan bekannt?",
+   "correct": "Snooker",
+   "wrong": [
+    "Darts",
+    "Golf",
+    "Cricket"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Valentino Rossi bekannt?",
+   "correct": "Motorradrennsport",
+   "wrong": [
+    "Radsport",
+    "Ski alpin",
+    "Segeln"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Kelly Slater bekannt?",
+   "correct": "Surfen",
+   "wrong": [
+    "Skateboarding",
+    "Snowboarding",
+    "Segeln"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Tony Hawk bekannt?",
+   "correct": "Skateboarding",
+   "wrong": [
+    "Surfen",
+    "BMX",
+    "Snowboarding"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Wayne Gretzky bekannt?",
+   "correct": "Eishockey",
+   "wrong": [
+    "Baseball",
+    "American Football",
+    "Basketball"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Sachin Tendulkar bekannt?",
+   "correct": "Cricket",
+   "wrong": [
+    "Feldhockey",
+    "Badminton",
+    "Polo"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Jonah Lomu bekannt?",
+   "correct": "Rugby",
+   "wrong": [
+    "Boxen",
+    "Cricket",
+    "Basketball"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Mikaela Shiffrin bekannt?",
+   "correct": "Ski alpin",
+   "wrong": [
+    "Biathlon",
+    "Eiskunstlauf",
+    "Snowboard"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Usain Bolt bekannt?",
+   "correct": "Sprint",
+   "wrong": [
+    "Weitsprung",
+    "Boxen",
+    "Basketball"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Serena Williams bekannt?",
+   "correct": "Tennis",
+   "wrong": [
+    "Golf",
+    "Turnen",
+    "Basketball"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Michael Jordan bekannt?",
+   "correct": "Basketball",
+   "wrong": [
+    "American Football",
+    "Boxen",
+    "Leichtathletik"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Tiger Woods bekannt?",
+   "correct": "Golf",
+   "wrong": [
+    "Tennis",
+    "Cricket",
+    "Baseball"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Tadej Pogačar bekannt?",
+   "correct": "Radsport",
+   "wrong": [
+    "Ski alpin",
+    "Fußball",
+    "Tennis"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Ian Thorpe bekannt?",
+   "correct": "Schwimmen",
+   "wrong": [
+    "Rudern",
+    "Rugby",
+    "Surfen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Michael van Gerwen bekannt?",
+   "correct": "Darts",
+   "wrong": [
+    "Snooker",
+    "Eisschnelllauf",
+    "Radsport"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Lindsey Vonn bekannt?",
+   "correct": "Ski alpin",
+   "wrong": [
+    "Snowboard",
+    "Eiskunstlauf",
+    "Turnen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Marcel Hirscher bekannt?",
+   "correct": "Ski alpin",
+   "wrong": [
+    "Skispringen",
+    "Biathlon",
+    "Rodeln"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Ole Einar Bjørndalen bekannt?",
+   "correct": "Biathlon",
+   "wrong": [
+    "Skispringen",
+    "Eisschnelllauf",
+    "Curling"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Marit Bjørgen bekannt?",
+   "correct": "Skilanglauf",
+   "wrong": [
+    "Eisschnelllauf",
+    "Handball",
+    "Skispringen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Yuzuru Hanyu bekannt?",
+   "correct": "Eiskunstlauf",
+   "wrong": [
+    "Turnen",
+    "Judo",
+    "Skispringen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Shaun White bekannt?",
+   "correct": "Snowboard",
+   "wrong": [
+    "Surfen",
+    "Ski alpin",
+    "BMX"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Marc Márquez bekannt?",
+   "correct": "Motorradrennsport",
+   "wrong": [
+    "Fußball",
+    "Tennis",
+    "Radsport"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Haile Gebrselassie bekannt?",
+   "correct": "Langstreckenlauf",
+   "wrong": [
+    "Sprint",
+    "Boxen",
+    "Radsport"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Allyson Felix bekannt?",
+   "correct": "Sprint",
+   "wrong": [
+    "Turnen",
+    "Tennis",
+    "Schwimmen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Manny Pacquiao bekannt?",
+   "correct": "Boxen",
+   "wrong": [
+    "Snooker",
+    "Judo",
+    "Ringen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Rory McIlroy bekannt?",
+   "correct": "Golf",
+   "wrong": [
+    "Snooker",
+    "Rugby",
+    "Fußball"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Annika Sörenstam bekannt?",
+   "correct": "Golf",
+   "wrong": [
+    "Tennis",
+    "Skilanglauf",
+    "Schwimmen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Jan-Ove Waldner bekannt?",
+   "correct": "Tischtennis",
+   "wrong": [
+    "Tennis",
+    "Eishockey",
+    "Badminton"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Lin Dan bekannt?",
+   "correct": "Badminton",
+   "wrong": [
+    "Tischtennis",
+    "Turnen",
+    "Wasserspringen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Teddy Riner bekannt?",
+   "correct": "Judo",
+   "wrong": [
+    "Ringen",
+    "Boxen",
+    "Gewichtheben"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Alexander Karelin bekannt?",
+   "correct": "Ringen",
+   "wrong": [
+    "Gewichtheben",
+    "Boxen",
+    "Eishockey"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Jelena Issinbajewa bekannt?",
+   "correct": "Stabhochsprung",
+   "wrong": [
+    "Turnen",
+    "Hochsprung",
+    "Tennis"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Javier Sotomayor bekannt?",
+   "correct": "Hochsprung",
+   "wrong": [
+    "Weitsprung",
+    "Boxen",
+    "Baseball"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Jan Železný bekannt?",
+   "correct": "Speerwurf",
+   "wrong": [
+    "Diskuswurf",
+    "Eishockey",
+    "Tennis"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Tom Brady bekannt?",
+   "correct": "American Football",
+   "wrong": [
+    "Baseball",
+    "Basketball",
+    "Eishockey"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Babe Ruth bekannt?",
+   "correct": "Baseball",
+   "wrong": [
+    "American Football",
+    "Boxen",
+    "Golf"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Shane Warne bekannt?",
+   "correct": "Cricket",
+   "wrong": [
+    "Rugby",
+    "Tennis",
+    "Surfen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Kōhei Uchimura bekannt?",
+   "correct": "Turnen",
+   "wrong": [
+    "Judo",
+    "Tischtennis",
+    "Schwimmen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Adam Peaty bekannt?",
+   "correct": "Schwimmen",
+   "wrong": [
+    "Rudern",
+    "Boxen",
+    "Radsport"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Alberto Tomba bekannt?",
+   "correct": "Ski alpin",
+   "wrong": [
+    "Bobsport",
+    "Fußball",
+    "Radsport"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Adam Ondra bekannt?",
+   "correct": "Klettern",
+   "wrong": [
+    "Skispringen",
+    "Kanuslalom",
+    "Eishockey"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Judit Polgár bekannt?",
+   "correct": "Schach",
+   "wrong": [
+    "Fechten",
+    "Schwimmen",
+    "Tennis"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Timo Boll bekannt?",
+   "correct": "Tischtennis",
+   "wrong": [
+    "Tennis",
+    "Badminton",
+    "Squash"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Jan Frodeno bekannt?",
+   "correct": "Triathlon",
+   "wrong": [
+    "Radsport",
+    "Schwimmen",
+    "Biathlon"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Fabian Hambüchen bekannt?",
+   "correct": "Turnen",
+   "wrong": [
+    "Ringen",
+    "Leichtathletik",
+    "Gewichtheben"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Isabell Werth bekannt?",
+   "correct": "Dressurreiten",
+   "wrong": [
+    "Springreiten",
+    "Sportschießen",
+    "Segeln"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Natalie Geisenberger bekannt?",
+   "correct": "Rennrodeln",
+   "wrong": [
+    "Bobfahren",
+    "Skeleton",
+    "Eisschnelllauf"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Francesco Friedrich bekannt?",
+   "correct": "Bobsport",
+   "wrong": [
+    "Rennrodeln",
+    "Skispringen",
+    "Nordische Kombination"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Kristina Vogel bekannt?",
+   "correct": "Bahnradsport",
+   "wrong": [
+    "Mountainbike",
+    "Eisschnelllauf",
+    "Rudern"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Birgit Fischer bekannt?",
+   "correct": "Kanurennsport",
+   "wrong": [
+    "Rudern",
+    "Schwimmen",
+    "Segeln"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Oliver Zeidler bekannt?",
+   "correct": "Rudern",
+   "wrong": [
+    "Kanu",
+    "Schwimmen",
+    "Segeln"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Malaika Mihambo bekannt?",
+   "correct": "Weitsprung",
+   "wrong": [
+    "Hochsprung",
+    "Sprint",
+    "Hürdenlauf"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Niklas Kaul bekannt?",
+   "correct": "Zehnkampf",
+   "wrong": [
+    "Speerwurf",
+    "Stabhochsprung",
+    "Marathon"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Matthias Steiner bekannt?",
+   "correct": "Gewichtheben",
+   "wrong": [
+    "Ringen",
+    "Kugelstoßen",
+    "Judo"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Britta Heidemann bekannt?",
+   "correct": "Fechten",
+   "wrong": [
+    "Judo",
+    "Taekwondo",
+    "Sportschießen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Henry Maske bekannt?",
+   "correct": "Boxen",
+   "wrong": [
+    "Ringen",
+    "Judo",
+    "Handball"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Franziska van Almsick bekannt?",
+   "correct": "Schwimmen",
+   "wrong": [
+    "Leichtathletik",
+    "Eiskunstlauf",
+    "Tennis"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Leon Draisaitl bekannt?",
+   "correct": "Eishockey",
+   "wrong": [
+    "Handball",
+    "Basketball",
+    "Feldhockey"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Stefan Kretzschmar bekannt?",
+   "correct": "Handball",
+   "wrong": [
+    "Volleyball",
+    "Eishockey",
+    "Basketball"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Anni Friesinger bekannt?",
+   "correct": "Eisschnelllauf",
+   "wrong": [
+    "Eiskunstlauf",
+    "Ski alpin",
+    "Nordische Kombination"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Martin Kaymer bekannt?",
+   "correct": "Golf",
+   "wrong": [
+    "Tennis",
+    "Darts",
+    "Segeln"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Laura Dahlmeier bekannt?",
+   "correct": "Biathlon",
+   "wrong": [
+    "Rennrodeln",
+    "Eiskunstlauf",
+    "Skispringen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Felix Neureuther bekannt?",
+   "correct": "Ski alpin",
+   "wrong": [
+    "Skispringen",
+    "Snowboard",
+    "Biathlon"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Maria Höfl-Riesch bekannt?",
+   "correct": "Ski alpin",
+   "wrong": [
+    "Biathlon",
+    "Rennrodeln",
+    "Eisschnelllauf"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Katja Seizinger bekannt?",
+   "correct": "Ski alpin",
+   "wrong": [
+    "Skilanglauf",
+    "Schwimmen",
+    "Tennis"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Jens Weißflog bekannt?",
+   "correct": "Skispringen",
+   "wrong": [
+    "Bobsport",
+    "Ski alpin",
+    "Biathlon"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Martin Schmitt bekannt?",
+   "correct": "Skispringen",
+   "wrong": [
+    "Ski alpin",
+    "Eishockey",
+    "Radsport"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Eric Frenzel bekannt?",
+   "correct": "Nordische Kombination",
+   "wrong": [
+    "Ski alpin",
+    "Bobsport",
+    "Eisschnelllauf"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Gunda Niemann-Stirnemann bekannt?",
+   "correct": "Eisschnelllauf",
+   "wrong": [
+    "Eiskunstlauf",
+    "Skilanglauf",
+    "Schwimmen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Claudia Pechstein bekannt?",
+   "correct": "Eisschnelllauf",
+   "wrong": [
+    "Eiskunstlauf",
+    "Rennrodeln",
+    "Biathlon"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Aljona Savchenko bekannt?",
+   "correct": "Eiskunstlauf",
+   "wrong": [
+    "Turnen",
+    "Eisschnelllauf",
+    "Tennis"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Felix Loch bekannt?",
+   "correct": "Rennrodeln",
+   "wrong": [
+    "Bobsport",
+    "Ski alpin",
+    "Skispringen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde André Lange bekannt?",
+   "correct": "Bobsport",
+   "wrong": [
+    "Skispringen",
+    "Gewichtheben",
+    "Biathlon"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Michael Groß bekannt?",
+   "correct": "Schwimmen",
+   "wrong": [
+    "Rudern",
+    "Leichtathletik",
+    "Handball"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Britta Steffen bekannt?",
+   "correct": "Schwimmen",
+   "wrong": [
+    "Rudern",
+    "Turnen",
+    "Leichtathletik"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Florian Wellbrock bekannt?",
+   "correct": "Schwimmen",
+   "wrong": [
+    "Triathlon",
+    "Rudern",
+    "Kanu"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Ulrike Meyfarth bekannt?",
+   "correct": "Hochsprung",
+   "wrong": [
+    "Weitsprung",
+    "Turnen",
+    "Speerwurf"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Heike Drechsler bekannt?",
+   "correct": "Weitsprung",
+   "wrong": [
+    "Hochsprung",
+    "Kugelstoßen",
+    "Schwimmen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Armin Hary bekannt?",
+   "correct": "Sprint",
+   "wrong": [
+    "Boxen",
+    "Radsport",
+    "Skispringen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Gina Lückenkemper bekannt?",
+   "correct": "Sprint",
+   "wrong": [
+    "Hochsprung",
+    "Speerwurf",
+    "Schwimmen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Robert Harting bekannt?",
+   "correct": "Diskuswurf",
+   "wrong": [
+    "Speerwurf",
+    "Ringen",
+    "Gewichtheben"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Thomas Röhler bekannt?",
+   "correct": "Speerwurf",
+   "wrong": [
+    "Diskuswurf",
+    "Kugelstoßen",
+    "Stabhochsprung"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde David Storl bekannt?",
+   "correct": "Kugelstoßen",
+   "wrong": [
+    "Speerwurf",
+    "Gewichtheben",
+    "Ringen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Betty Heidler bekannt?",
+   "correct": "Hammerwurf",
+   "wrong": [
+    "Speerwurf",
+    "Gewichtheben",
+    "Fechten"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Jürgen Hingsen bekannt?",
+   "correct": "Zehnkampf",
+   "wrong": [
+    "Schwimmen",
+    "Boxen",
+    "Radsport"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Ralf Schumann bekannt?",
+   "correct": "Sportschießen",
+   "wrong": [
+    "Bogenschießen",
+    "Fechten",
+    "Motorsport"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Michael Jung bekannt?",
+   "correct": "Vielseitigkeitsreiten",
+   "wrong": [
+    "Radsport",
+    "Rudern",
+    "Fechten"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Ludger Beerbaum bekannt?",
+   "correct": "Springreiten",
+   "wrong": [
+    "Segeln",
+    "Golf",
+    "Radsport"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Anja Fichtel bekannt?",
+   "correct": "Fechten",
+   "wrong": [
+    "Turnen",
+    "Judo",
+    "Tennis"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Sebastian Brendel bekannt?",
+   "correct": "Kanurennsport",
+   "wrong": [
+    "Segeln",
+    "Schwimmen",
+    "Triathlon"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Ricarda Funk bekannt?",
+   "correct": "Kanuslalom",
+   "wrong": [
+    "Ski alpin",
+    "Segeln",
+    "Surfen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Erik Zabel bekannt?",
+   "correct": "Radsport",
+   "wrong": [
+    "Fußball",
+    "Tennis",
+    "Motorsport"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Sabine Spitz bekannt?",
+   "correct": "Mountainbike",
+   "wrong": [
+    "Skilanglauf",
+    "Klettern",
+    "Triathlon"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Regina Halmich bekannt?",
+   "correct": "Boxen",
+   "wrong": [
+    "Judo",
+    "Turnen",
+    "Gewichtheben"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Sven Ottke bekannt?",
+   "correct": "Boxen",
+   "wrong": [
+    "Ringen",
+    "Handball",
+    "Radsport"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Dimitrij Ovtcharov bekannt?",
+   "correct": "Tischtennis",
+   "wrong": [
+    "Tennis",
+    "Schach",
+    "Turnen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Marc Zwiebler bekannt?",
+   "correct": "Badminton",
+   "wrong": [
+    "Tischtennis",
+    "Tennis",
+    "Squash"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Alexander Zverev bekannt?",
+   "correct": "Tennis",
+   "wrong": [
+    "Eishockey",
+    "Golf",
+    "Basketball"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Stefan Bradl bekannt?",
+   "correct": "Motorradrennsport",
+   "wrong": [
+    "Radsport",
+    "Ski alpin",
+    "Skispringen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Jutta Kleinschmidt bekannt?",
+   "correct": "Rallyesport",
+   "wrong": [
+    "Segeln",
+    "Reiten",
+    "Skilanglauf"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Boris Herrmann bekannt?",
+   "correct": "Segeln",
+   "wrong": [
+    "Rudern",
+    "Schwimmen",
+    "Klettern"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Alexander Megos bekannt?",
+   "correct": "Klettern",
+   "wrong": [
+    "Turnen",
+    "Snowboard",
+    "Ringen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Moritz Fürste bekannt?",
+   "correct": "Feldhockey",
+   "wrong": [
+    "Eishockey",
+    "Handball",
+    "Polo"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Heiner Brand bekannt?",
+   "correct": "Handball",
+   "wrong": [
+    "Eishockey",
+    "Volleyball",
+    "Ringen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Uwe Gensheimer bekannt?",
+   "correct": "Handball",
+   "wrong": [
+    "Basketball",
+    "Volleyball",
+    "Eishockey"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Detlef Schrempf bekannt?",
+   "correct": "Basketball",
+   "wrong": [
+    "Handball",
+    "Volleyball",
+    "American Football"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Dennis Schröder bekannt?",
+   "correct": "Basketball",
+   "wrong": [
+    "Leichtathletik",
+    "Handball",
+    "Boxen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Georg Grozer bekannt?",
+   "correct": "Volleyball",
+   "wrong": [
+    "Handball",
+    "Basketball",
+    "Wasserball"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Laura Ludwig bekannt?",
+   "correct": "Beachvolleyball",
+   "wrong": [
+    "Tennis",
+    "Handball",
+    "Leichtathletik"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Gabriel Clemens bekannt?",
+   "correct": "Darts",
+   "wrong": [
+    "Snooker",
+    "Golf",
+    "Handball"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Vincent Keymer bekannt?",
+   "correct": "Schach",
+   "wrong": [
+    "Darts",
+    "Tennis",
+    "Golf"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Darja Varfolomeev bekannt?",
+   "correct": "Rhythmische Sportgymnastik",
+   "wrong": [
+    "Eiskunstlauf",
+    "Wasserspringen",
+    "Fechten"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Yemisi Ogunleye bekannt?",
+   "correct": "Kugelstoßen",
+   "wrong": [
+    "Judo",
+    "Sprint",
+    "Boxen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welcher Sportart wurde Markus Rehm bekannt?",
+   "correct": "Para-Weitsprung",
+   "wrong": [
+    "Para-Schwimmen",
+    "Rollstuhlbasketball",
+    "Para-Tischtennis"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Aus welchem Metall bestehen olympische Goldmedaillen überwiegend?",
+   "correct": "Silber",
+   "wrong": [
+    "Gold",
+    "Bronze",
+    "Kupfer"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie lautete das ursprüngliche olympische Motto „Citius, altius, fortius“ auf Deutsch?",
+   "correct": "Schneller, höher, stärker",
+   "wrong": [
+    "Weiter, höher, schneller",
+    "Dabei sein ist alles",
+    "Kraft, Mut und Ehre"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie viele Figuren hat jeder Spieler zu Beginn einer Schachpartie?",
+   "correct": "16",
+   "wrong": [
+    "12",
+    "14",
+    "20"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welche Schachfigur darf über andere Figuren springen?",
+   "correct": "Springer",
+   "wrong": [
+    "Läufer",
+    "Turm",
+    "Dame"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welche Angriffsfläche zählt beim Florettfechten?",
+   "correct": "Nur der Rumpf",
+   "wrong": [
+    "Der ganze Körper",
+    "Alles oberhalb der Hüfte",
+    "Nur die Arme"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welches Alpin-Ski-Rennen erreicht die höchsten Geschwindigkeiten?",
+   "correct": "Abfahrt",
+   "wrong": [
+    "Slalom",
+    "Riesenslalom",
+    "Super-G"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie heißt das Spielgerät beim Eishockey?",
+   "correct": "Puck",
+   "wrong": [
+    "Jack",
+    "Pin",
+    "Disc"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Wie heißt beim Boule die kleine Zielkugel?",
+   "correct": "Schweinchen",
+   "wrong": [
+    "Mäuschen",
+    "Küken",
+    "Häschen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Womit „wischen“ die Spieler beim Curling vor dem gleitenden Stein?",
+   "correct": "Mit Besen",
+   "wrong": [
+    "Mit Handschuhen",
+    "Mit Schiebern",
+    "Mit Tüchern"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welche Sportart wird auf einer „Planche“ ausgetragen?",
+   "correct": "Fechten",
+   "wrong": [
+    "Gewichtheben",
+    "Ringen",
+    "Bogenschießen"
+   ]
+  }
+ ]
+}

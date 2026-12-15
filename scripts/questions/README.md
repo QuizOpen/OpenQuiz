@@ -57,6 +57,10 @@ python3 -I scripts/questions/swap.py data/questions
 `food_build.py <data/questions>` erzeugt `de-food.json` und `en-food.json` (Cocktails, Bier, Käse, Wein, Kaffee, Küche, regionale Namen) und
 lässt weg, was es in einer anderen Datei schon gibt.
 
+`sport_build.py <data/questions>` erzeugt ebenso `de-sport.json` und `en-sport.json` (Regeln, Maße, Begriffe, Trophäen,
+Stadien, Sportlerinnen und Sportler). Prüfen, Dublettensuche und Schreiben teilt es sich mit `food_build.py` in
+`own_common.py`.
+
 `quiz_build.py <data/questions>` erzeugt `de-quiz.json` und `en-quiz.json` aus Tabellen im Skript (Nachbarländer werden gegen
 Nachbarlisten geprüft, Dubletten gegenüber allen anderen Dateien entfernt und angezeigt). Es braucht die übrigen Dateien im Zielordner.
 
