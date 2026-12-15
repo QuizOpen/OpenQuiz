@@ -1,6 +1,7 @@
 import { Hono, type Context, type MiddlewareHandler } from 'hono';
 import { cors } from 'hono/cors';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
+import { routePath } from 'hono/route';
 import { z, ZodError } from 'zod';
 import { assetLinks } from './app-links';
 import { pickLanguage } from './i18n';
@@ -89,6 +90,14 @@ import {
 
 import type { Operator } from './operator';
 
+/** Eine Anfrage, die länger dauerte als `slowRequestMs`. `route` ist das Muster (`/api/games/:id/answer`), nie der konkrete Pfad. */
+export interface SlowRequest {
+  method: string;
+  route: string;
+  status: number;
+  ms: number;
+}
+
 export interface ApiContext {
   /** Alle Module der Instanz (`createServices`); Uhr und Zeitzone kommen nur von dort. */
   services: Services;
@@ -103,6 +112,9 @@ export interface ApiContext {
   androidCertSha256?: string[];
   /** Push-Einstellungen des Betreibers; ohne Angabe sind nur Postfach-Abfragen (Polling) möglich. */
   push?: { vapidPublicKey?: string | null; fcmEnabled?: boolean; allowPrivateEndpoints?: boolean };
+  /** Wird für jede Anfrage gerufen, die `slowRequestMs` (Standard 2000) oder länger dauerte. */
+  onSlowRequest?: (request: SlowRequest) => void;
+  slowRequestMs?: number;
 }
 
 export const SESSION_COOKIE = 'oq_session';
@@ -165,6 +177,21 @@ export function createApp(ctx: ApiContext) {
   const { services } = ctx;
   const now = services.now;
   const view = (a: Account) => publicAccount(a, now(), services.timeZone);
+
+  // Zeit von der Annahme bis zur fertigen Antwort. Nur damit lässt sich ein Hänger im Spiel hinterher einordnen:
+  // Zusammen mit den Meldungen der Datenbankschicht zeigt er, ob die Anfrage auf eine Verbindung, eine Sperre
+  // oder den Prozess selbst gewartet hat.
+  if (ctx.onSlowRequest) {
+    const slowMs = ctx.slowRequestMs ?? 2000;
+    app.use('/api/*', async (c, next) => {
+      const started = performance.now();
+      await next();
+      const ms = performance.now() - started;
+      if (ms >= slowMs) {
+        ctx.onSlowRequest!({ method: c.req.method, route: routePath(c, -1) || '(unbekannt)', status: c.res.status, ms: Math.round(ms) });
+      }
+    });
+  }
 
   app.use(
     '/api/*',

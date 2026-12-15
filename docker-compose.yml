@@ -10,6 +10,9 @@ services:
       POSTGRES_USER: openquiz
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD in .env setzen}
       POSTGRES_DB: openquiz
+    # Langsames ins Log: Abfragen ab 1 s und Wartezeiten auf Sperren ab 1 s (mit der wartenden und der haltenden Abfrage),
+    # siehe docs/deploy.md, „Langsame Anfragen“.
+    command: ['postgres', '-c', 'log_min_duration_statement=1000', '-c', 'log_lock_waits=on']
     # Ab PostgreSQL 18 liegen die Daten unter /var/lib/postgresql/<Version>/docker. Das Volume pgdata
     # (PostgreSQL 16) übernimmt scripts/postgres-upgrade.sh, siehe docs/deploy.md.
     volumes:

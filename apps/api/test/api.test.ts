@@ -851,3 +851,39 @@ describe('Clubs', () => {
     expect((await call('GET', '/api/clubs', { token: lena.token })).body.clubs).toEqual([]);
   });
 });
+
+describe('Langsame Anfragen', () => {
+  const slowApp = (slowRequestMs: number) => {
+    const seen: { method: string; route: string; status: number; ms: number }[] = [];
+    const a = createApp({
+      services: env.services,
+      corsOrigins: [],
+      trustProxy: false,
+      cookieSecure: false,
+      slowRequestMs,
+      onSlowRequest: (r) => seen.push(r),
+    });
+    return { a, seen };
+  };
+
+  it('meldet die Anfrage mit Routenmuster statt konkretem Pfad', async () => {
+    const { a, seen } = slowApp(0);
+    const res = await a.request('/api/invites/geheimer-code-123');
+    expect(seen).toHaveLength(1);
+    expect(seen[0]).toMatchObject({ method: 'GET', route: '/api/invites/:code', status: res.status });
+    expect(JSON.stringify(seen)).not.toContain('geheimer-code-123');
+  });
+
+  it('meldet auch Anfragen, die mit einem Fehler enden, und unbekannte Pfade ohne deren Wortlaut', async () => {
+    const { a, seen } = slowApp(0);
+    await a.request('/api/me');
+    await a.request('/api/gibt-es-nicht');
+    expect(seen.map((r) => [r.status, r.route])).toEqual([[401, '/api/me'], [404, '/api/*']]);
+  });
+
+  it('schweigt unter der Schwelle', async () => {
+    const { a, seen } = slowApp(60_000);
+    await a.request('/api/health');
+    expect(seen).toEqual([]);
+  });
+});
