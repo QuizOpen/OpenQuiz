@@ -77,14 +77,27 @@ export const nextMasteryAt = (correct: number): number | null => MASTERY_TIERS.f
 
 // --- Tage und Serien -----------------------------------------------------------
 
+const formatters = new Map<string, Intl.DateTimeFormat>();
+
+/**
+ * `Intl.DateTimeFormat` je Sprache, Zeitzone und Format nur einmal anlegen: Das Anlegen ist teuer, und diese
+ * Funktionen laufen auf dem Server bei fast jeder Anfrage. `name` kennzeichnet das Format.
+ */
+function formatter(name: string, locale: string, timeZone: string, options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat {
+  const key = `${name}|${timeZone}`;
+  let format = formatters.get(key);
+  if (!format) formatters.set(key, (format = new Intl.DateTimeFormat(locale, { timeZone, ...options })));
+  return format;
+}
+
 /** Stunde (0 bis 23) eines Zeitpunkts in der angegebenen Zeitzone. */
 export function localHour(date: Date | number, timeZone: string = DEFAULT_TIME_ZONE): number {
-  return Number(new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', hourCycle: 'h23' }).format(date));
+  return Number(formatter('hour', 'en-GB', timeZone, { hour: '2-digit', hourCycle: 'h23' }).format(date));
 }
 
 /** Kalendertag (YYYY-MM-DD) eines Zeitpunkts in der angegebenen Zeitzone. */
 export function dayKey(date: Date | number, timeZone: string = DEFAULT_TIME_ZONE): string {
-  return new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(date);
+  return formatter('day', 'en-CA', timeZone, { year: 'numeric', month: '2-digit', day: '2-digit' }).format(date);
 }
 
 const dayNumber = (key: string): number => {
@@ -229,7 +242,7 @@ export function mergeStreaks(a: StreakState, b: StreakState, today: string): Str
 // --- Wochen ----------------------------------------------------------------------
 
 function offsetMinutes(at: number, timeZone: string): number {
-  const part = new Intl.DateTimeFormat('en-US', { timeZone, timeZoneName: 'longOffset' })
+  const part = formatter('offset', 'en-US', timeZone, { timeZoneName: 'longOffset' })
     .formatToParts(at)
     .find((p) => p.type === 'timeZoneName')?.value;
   const m = /GMT([+-])(\d{2}):(\d{2})/.exec(part ?? '');
@@ -250,7 +263,7 @@ export function startOfDay(key: string, timeZone: string = DEFAULT_TIME_ZONE): D
 /** Beginn der aktuellen Woche (Montag 0 Uhr) in der Zeitzone. */
 export function weekStart(now: Date | number, timeZone: string = DEFAULT_TIME_ZONE): Date {
   const key = dayKey(now, timeZone);
-  const weekday = new Intl.DateTimeFormat('en-US', { timeZone, weekday: 'short' }).format(now);
+  const weekday = formatter('weekday', 'en-US', timeZone, { weekday: 'short' }).format(now);
   const sinceMonday = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(weekday);
   const monday = new Date((dayNumber(key) - sinceMonday) * 86_400_000).toISOString().slice(0, 10);
   return startOfDay(monday, timeZone);

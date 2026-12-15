@@ -132,6 +132,15 @@ function level(a: Account) {
   return { level: progress, levelUp: progress.level > a.levelSeen ? { from: a.levelSeen, to: progress.level } : null };
 }
 
+/**
+ * Prüfschemas der häufig aufgerufenen Routen. Sie werden einmal beim Laden gebaut: Ein Schema bei jeder
+ * Anfrage neu zusammenzusetzen, kostet unter Last spürbar Rechenzeit.
+ */
+const idSchema = z.string().uuid();
+const categorySchema = z.object({ categoryId: z.string().max(60) });
+const answerSchema = z.object({ choice: z.number().int().min(0).max(3).nullable() });
+const leaderboardKindSchema = z.enum(['weekly', 'elo', 'authors']);
+
 /** Öffentliche Sicht auf das eigene Konto. „Heute“ ist der Kalendertag in der Zeitzone der Instanz. */
 export function publicAccount(a: Account, now: Date, timeZone: string) {
   const today = dayKey(now, timeZone);
@@ -260,7 +269,7 @@ export function createApp(ctx: ApiContext) {
     keys: z.object({ p256dh: z.string().max(200), auth: z.string().max(100) }).nullish(),
   });
 
-  const gameId = (c: Context) => z.string().uuid().parse(c.req.param('id'));
+  const gameId = (c: Context) => idSchema.parse(c.req.param('id'));
 
   const reasons = z.enum(REPORT_REASONS);
 
@@ -271,7 +280,7 @@ export function createApp(ctx: ApiContext) {
     source: z.string().max(300).nullish().transform((v) => v ?? null),
   });
 
-  const uuid = (c: Context, name: string) => z.string().uuid().parse(c.req.param(name));
+  const uuid = (c: Context, name: string) => idSchema.parse(c.req.param(name));
 
   const routes = app
     .get('/api/health', (c) => c.json({ ok: true }))
@@ -531,7 +540,7 @@ export function createApp(ctx: ApiContext) {
     })
 
     .post('/api/games/:id/category', async (c) => {
-      const { categoryId } = await json(c, z.object({ categoryId: z.string().max(60) }));
+      const { categoryId } = await json(c, categorySchema);
       return c.json(await chooseCategory(services.games, gameId(c), requireAccount(c).id, categoryId));
     })
 
@@ -546,7 +555,7 @@ export function createApp(ctx: ApiContext) {
     })
 
     .post('/api/games/:id/answer', async (c) => {
-      const { choice } = await json(c, z.object({ choice: z.number().int().min(0).max(3).nullable() }));
+      const { choice } = await json(c, answerSchema);
       return c.json(await submitAnswer(services.games, gameId(c), requireAccount(c).id, choice));
     })
 
@@ -578,7 +587,7 @@ export function createApp(ctx: ApiContext) {
     // --- Ranglisten ---------------------------------------------------------------
 
     .get('/api/leaderboards/:kind', async (c) => {
-      const kind = z.enum(['weekly', 'elo', 'authors']).parse(c.req.param('kind'));
+      const kind = leaderboardKindSchema.parse(c.req.param('kind'));
       const board = await services.leaderboards.get(kind, {
         viewerId: c.get('account')?.id ?? null,
         securedOnly: c.req.query('securedOnly') === '1',
