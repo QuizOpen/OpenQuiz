@@ -139,6 +139,23 @@ auschecken und `docker compose up -d`; was seit dem Umzug geschrieben wurde, feh
 - **UnifiedPush/ntfy im eigenen Netz:** `PUSH_ALLOW_PRIVATE_ENDPOINTS=true`.
 - Die F-Droid-App braucht nichts davon, sie fragt `GET /api/notifications` ab.
 
+## Langsame Anfragen
+
+Hängt das Spiel einmal (der Klick auf eine Antwort braucht Sekunden), steht im Log, woran es lag. `docker compose logs app`
+und `docker compose logs postgres` zeigen die Zeitpunkte; gesucht wird um die Uhrzeit des Hängers.
+
+| Meldung | Bedeutung |
+| --- | --- |
+| `Anfrage langsam: POST /api/games/:id/answer 200 nach 10234 ms` | Die Anfrage dauerte ab 2 s. Das Muster nennt die Route, nie IDs oder Codes. |
+| `Datenbank langsam: wartete auf eine Verbindung …` | Alle Verbindungen des Pools waren belegt (`DATABASE_POOL_SIZE`, Standard 20). Die Klammer zeigt offen, frei und wartend. |
+| `Datenbank langsam: Transaktion dauerte …` oder `Abfrage dauerte …: SELECT …` | Die Datenbank war langsam oder eine Sperre hielt auf; die Abfrage steht im Postgres-Log. |
+| `Prozess langsam: Ereignisschleife stand bis zu … ms still` | Der Node-Prozess selbst hing (Rechnen, Speicherbereinigung, überlasteter Server); die Datenbank merkt davon nichts. |
+| Postgres: `process … still waiting for ShareLock …` mit `Process holding the lock` | Eine Abfrage wartete auf eine Sperre; das Log nennt auch die haltende Abfrage. |
+| Postgres: `duration: … ms  statement: …` | Eine Abfrage lief länger als 1 s. |
+
+Fehlt jede dieser Meldungen, obwohl der Spieler Sekunden gewartet hat, lag es vor der API: Netz, Reverse-Proxy oder Gerät.
+Beim ersten Start nach dieser Änderung startet Postgres einmal neu, weil sich sein Start-Kommando geändert hat.
+
 ## Sicherung
 
 Der Dienst `backup` schreibt täglich einen Dump nach `./backups` und behält 14 Tage. Wiederherstellen:

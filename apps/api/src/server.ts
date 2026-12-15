@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { monitorEventLoopDelay } from 'node:perf_hooks';
 import { fileURLToPath } from 'node:url';
 import { serve } from '@hono/node-server';
 import {
@@ -44,7 +45,14 @@ const MIGRATIONS_DIR = process.env.MIGRATIONS_DIR ?? fileURLToPath(new URL('../.
 const QUESTIONS_DIR = process.env.QUESTIONS_DIR || fileURLToPath(new URL('../../../data/questions', import.meta.url));
 
 async function main() {
-  const db = createPgDb(required('DATABASE_URL'), { maxConnections: Number(process.env.DATABASE_POOL_SIZE) || undefined });
+  // Langsames melden, damit ein Hänger im Spiel hinterher erklärbar ist (siehe docs/deploy.md, „Langsame Anfragen“).
+  const db = createPgDb(required('DATABASE_URL'), {
+    maxConnections: Number(process.env.DATABASE_POOL_SIZE) || undefined,
+    onSlow: (e) => {
+      const what = { connect: 'wartete auf eine Verbindung', transaction: 'Transaktion dauerte', query: 'Abfrage dauerte' }[e.kind];
+      console.warn(`Datenbank langsam: ${what} ${e.ms} ms (Pool: ${e.pool.total} offen, ${e.pool.idle} frei, ${e.pool.waiting} wartend)${e.sql ? `: ${e.sql}` : ''}`);
+    },
+  });
   const applied = await migrate(db, MIGRATIONS_DIR);
   if (applied.length) console.log(`Migrationen angewendet: ${applied.join(', ')}`);
 
@@ -87,6 +95,7 @@ async function main() {
     corsOrigins,
     trustProxy: process.env.TRUST_PROXY === 'true',
     cookieSecure: baseUrl.startsWith('https://'),
+    onSlowRequest: (r) => console.warn(`Anfrage langsam: ${r.method} ${r.route} ${r.status} nach ${r.ms} ms`),
     operator: operatorFromEnv(process.env),
     androidCertSha256: certFingerprintsFromEnv(process.env),
     push: { vapidPublicKey: vapid?.publicKey ?? null, fcmEnabled: Boolean(fcmJson), allowPrivateEndpoints: allowPrivate },
@@ -115,6 +124,16 @@ async function main() {
     void tick();
     setInterval(() => void tick(), ms).unref();
   };
+  // Steht der Prozess selbst still (lange Berechnung, Speicherbereinigung, überlasteter Rechner), hängen alle Anfragen
+  // gleichzeitig, ohne dass die Datenbank etwas merkt. Das zeigt sich hier als Verzögerung der Ereignisschleife.
+  const loop = monitorEventLoopDelay({ resolution: 20 });
+  loop.enable();
+  setInterval(() => {
+    const maxMs = Math.round(loop.max / 1e6);
+    if (maxMs >= 500) console.warn(`Prozess langsam: Ereignisschleife stand bis zu ${maxMs} ms still (letzte 10 s)`);
+    loop.reset();
+  }, 10_000).unref();
+
   every(10 * 60_000, 'Inaktivität', async () => {
     const r = await processInactivity(games);
     if (r.reminded || r.expired) console.log('Inaktivität:', r);
