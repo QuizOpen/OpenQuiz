@@ -13,6 +13,11 @@ const replaced = readFileSync(new URL('../../../scripts/questions/data/obmanns-t
   .split('\n')
   .filter((line) => line && !line.startsWith('#'))
   .map((line) => line.slice(line.indexOf('|') + 1));
+// Vier der neuen Fassungen hat Migration 0036 später als veraltet entfernt; sie stehen nicht mehr in der Datei.
+const retired = readFileSync(new URL('../../../scripts/questions/data/veraltet.txt', import.meta.url), 'utf8')
+  .split('\n')
+  .filter((line) => line && !line.startsWith('#'))
+  .map((line) => line.slice(line.indexOf('|') + 1));
 
 const OLD = 'Wie heißt die Hauptstadt des Staates Kenia?';
 const NEW = 'Was ist die Hauptstadt von Kenia?';
@@ -83,7 +88,7 @@ describe('Migration 0025 (Formulierungen aus Obmanns Kinder)', () => {
     );
     expect(rows.filter((r) => r.n > 1)).toEqual([]);
     expect(rows.filter((r) => replaced.includes(r.text))).toEqual([]);
-    expect(rows).toHaveLength(swapped.length);
+    expect(rows.filter((r) => !retired.includes(r.text))).toHaveLength(swapped.length);
   }, 30_000);
 
   it('entfernt überzählige Dubletten', async () => {

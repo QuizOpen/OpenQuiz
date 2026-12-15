@@ -18024,16 +18024,6 @@
    ]
   },
   {
-   "category": "sport",
-   "text": "Gegen welches Team spielte Schottland 1872 das erste offizielle Fußball-Länderspiel?",
-   "correct": "England",
-   "wrong": [
-    "Wales",
-    "Irland",
-    "Frankreich"
-   ]
-  },
-  {
    "category": "geschichte",
    "text": "Welcher Richtung des Protestantismus gehört die Church of Scotland an?",
    "correct": "Presbyterianisch",
@@ -19471,16 +19461,6 @@
     "Grand National",
     "Kentucky Derby",
     "Prix de l’Arc de Triomphe"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Seit welchem Jahr wird der Boston-Marathon ausgetragen?",
-   "correct": "1897",
-   "wrong": [
-    "1910",
-    "1920",
-    "1936"
    ]
   },
   {
@@ -22224,16 +22204,6 @@
    ]
   },
   {
-   "category": "sport",
-   "text": "In welchem Jahr fanden in Tokio erstmals Olympische Sommerspiele statt?",
-   "correct": "1964",
-   "wrong": [
-    "1940",
-    "1936",
-    "1972"
-   ]
-  },
-  {
    "category": "geografie",
    "text": "Was liegt NICHT in Tokio?",
    "correct": "Flughafen Narita",
@@ -22995,26 +22965,6 @@
   },
   {
    "category": "sport",
-   "text": "Welcher US-Athlet gewann 1912 olympisches Gold im Fünfkampf und im Zehnkampf?",
-   "correct": "Jim Thorpe",
-   "wrong": [
-    "Jesse Owens",
-    "Bob Mathias",
-    "Carl Lewis"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Welcher Schwergewichts-Boxweltmeister trat ungeschlagen zurück und starb 1969 bei einem Flugzeugabsturz?",
-   "correct": "Rocky Marciano",
-   "wrong": [
-    "Floyd Patterson",
-    "Joe Louis",
-    "Sonny Liston"
-   ]
-  },
-  {
-   "category": "sport",
    "text": "Gegen wen gewann Muhammad Ali (damals Cassius Clay) 1964 erstmals den WM-Titel im Schwergewicht?",
    "correct": "Sonny Liston",
    "wrong": [
@@ -23135,16 +23085,6 @@
   },
   {
    "category": "sport",
-   "text": "In welcher Stadt fanden die Reitwettbewerbe der Olympischen Spiele von Melbourne 1956 statt?",
-   "correct": "Stockholm",
-   "wrong": [
-    "Helsinki",
-    "Amsterdam",
-    "London"
-   ]
-  },
-  {
-   "category": "sport",
    "text": "Nach welchem Fußballer ist eine berühmte Körpertäuschung, der „Turn“, benannt?",
    "correct": "Johan Cruyff",
    "wrong": [
@@ -23231,16 +23171,6 @@
     "Ivan Lendl",
     "Jimmy Connors",
     "Pete Sampras"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "In welchem Jahr wurde das Internationale Olympische Komitee gegründet?",
-   "correct": "1894",
-   "wrong": [
-    "1896",
-    "1900",
-    "1912"
    ]
   },
   {
@@ -23445,16 +23375,6 @@
   },
   {
    "category": "sport",
-   "text": "Wer schlug Brasilien im entscheidenden Spiel der WM 1950 im Maracanã?",
-   "correct": "Uruguay",
-   "wrong": [
-    "Argentinien",
-    "Deutschland",
-    "Schweden"
-   ]
-  },
-  {
-   "category": "sport",
    "text": "Welches Land wurde in den 1970er-Jahren für seinen „totalen Fußball“ bekannt?",
    "correct": "Niederlande",
    "wrong": [
@@ -23531,16 +23451,6 @@
     "Ronaldinho",
     "Rivaldo",
     "Kaká"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Welcher argentinische Stürmer prägte Real Madrids Siegesserie im Europapokal der 1950er-Jahre?",
-   "correct": "Alfredo Di Stéfano",
-   "wrong": [
-    "Diego Maradona",
-    "Mario Kempes",
-    "Omar Sívori"
    ]
   },
   {
@@ -23705,16 +23615,6 @@
   },
   {
    "category": "sport",
-   "text": "Welcher Wettbewerb wurde beim ersten Wimbledon-Turnier 1877 ausgetragen?",
-   "correct": "Herreneinzel",
-   "wrong": [
-    "Dameneinzel",
-    "Herrendoppel",
-    "Mixed"
-   ]
-  },
-  {
-   "category": "sport",
    "text": "Mit welchem Vorsprung gewann Michael Phelps 2008 über 100 Meter Schmetterling gegen Milorad Čavić?",
    "correct": "Eine Hundertstelsekunde",
    "wrong": [
@@ -23805,16 +23705,6 @@
   },
   {
    "category": "sport",
-   "text": "Wer lief 1968 als Erster bei Olympia die 100 Meter unter zehn Sekunden?",
-   "correct": "Jim Hines",
-   "wrong": [
-    "Carl Lewis",
-    "Armin Hary",
-    "Bob Hayes"
-   ]
-  },
-  {
-   "category": "sport",
    "text": "Was geschah im Slalom der Männer bei den Winterspielen 1984 in Sarajevo?",
    "correct": "Zwei Brüder belegten die Plätze 1 und 2",
    "wrong": [
@@ -23855,32 +23745,12 @@
   },
   {
    "category": "sport",
-   "text": "Wer gewann 1938 als erster Tennisspieler den Grand Slam?",
-   "correct": "Don Budge",
-   "wrong": [
-    "Rod Laver",
-    "Fred Perry",
-    "Bill Tilden"
-   ]
-  },
-  {
-   "category": "sport",
    "text": "In welcher Stadt wurde 1857 der älteste noch bestehende Fußballverein der Welt gegründet?",
    "correct": "Sheffield",
    "wrong": [
     "London",
     "Manchester",
     "Liverpool"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Welche Sportart brachte Major Walter Clopton Wingfield 1874 in ihre moderne Form?",
-   "correct": "Tennis",
-   "wrong": [
-    "Rugby",
-    "Cricket",
-    "Badminton"
    ]
   },
   {
@@ -23921,16 +23791,6 @@
     "Man Ray",
     "Pablo Picasso",
     "Henri Matisse"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Welcher Schachweltmeister verlor seinen Titel 1935 an Max Euwe?",
-   "correct": "Alexander Aljechin",
-   "wrong": [
-    "José Raúl Capablanca",
-    "Emanuel Lasker",
-    "Michail Botwinnik"
    ]
   },
   {
@@ -24041,16 +23901,6 @@
     "Prinzessin Anne",
     "Prinz Harry",
     "Prinz Edward"
-   ]
-  },
-  {
-   "category": "sport",
-   "text": "Bei welchen Olympischen Spielen hatte Elisabeth II. vor London 2012 schon einmal die Eröffnung erklärt?",
-   "correct": "Montreal 1976",
-   "wrong": [
-    "München 1972",
-    "Melbourne 1956",
-    "Calgary 1988"
    ]
   },
   {

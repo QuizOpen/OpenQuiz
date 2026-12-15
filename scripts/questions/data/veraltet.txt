@@ -1,0 +1,346 @@
+# Entfernte Fragen zu Ereignissen vor 1980, die kein Allgemeinwissen sind (Austragungsorte und Sieger von Olympia und
+# Fußball-WM, US-Ligasport, Meister und Rekorde alter Jahre). Anwendung: retire.py; auf bestehenden Instanzen
+# Migration 0036_retire_outdated_questions.sql.
+# Sprache|Text der Frage
+de|Als was wurde Henry Rono 1978 berühmt?
+de|Bei welchen Olympischen Spielen hatte Elisabeth II. vor London 2012 schon einmal die Eröffnung erklärt?
+de|Gegen welches Team spielte Schottland 1872 das erste offizielle Fußball-Länderspiel?
+de|In welchem Jahr fanden in Tokio erstmals Olympische Sommerspiele statt?
+de|In welchem Jahr wurde das Internationale Olympische Komitee gegründet?
+de|In welchem Land fand die Fußball-Weltmeisterschaft der Männer 1938 statt?
+de|In welchem Land fand die Fußball-Weltmeisterschaft der Männer 1950 statt?
+de|In welchem Land fand die Fußball-Weltmeisterschaft der Männer 1954 statt?
+de|In welchem Land fand die Fußball-Weltmeisterschaft der Männer 1958 statt?
+de|In welchem Land fand die Fußball-Weltmeisterschaft der Männer 1962 statt?
+de|In welchem Land fand die Fußball-Weltmeisterschaft der Männer 1970 statt?
+de|In welchem Ort fanden 1936 die Olympischen Winterspiele statt?
+de|In welcher Stadt fanden die Olympischen Sommerspiele 1900 statt?
+de|In welcher Stadt fanden die Olympischen Sommerspiele 1908 statt?
+de|In welcher Stadt fanden die Olympischen Sommerspiele 1912 statt?
+de|In welcher Stadt fanden die Olympischen Sommerspiele 1920 statt?
+de|In welcher Stadt fanden die Olympischen Sommerspiele 1928 statt?
+de|In welcher Stadt fanden die Olympischen Sommerspiele 1932 statt?
+de|In welcher Stadt fanden die Olympischen Sommerspiele 1952 statt?
+de|In welcher Stadt fanden die Olympischen Sommerspiele 1956 statt?
+de|In welcher Stadt fanden die Olympischen Sommerspiele 1960 statt?
+de|In welcher Stadt fanden die Olympischen Sommerspiele 1964 statt?
+de|In welcher Stadt fanden die Olympischen Sommerspiele 1968 statt?
+de|In welcher Stadt fanden die Olympischen Sommerspiele 1972 statt?
+de|In welcher Stadt fanden die Olympischen Sommerspiele 1976 statt?
+de|In welcher Stadt fanden die Olympischen Winterspiele 1924 statt?
+de|In welcher Stadt fanden die Olympischen Winterspiele 1952 statt?
+de|In welcher Stadt fanden die Olympischen Winterspiele 1956 statt?
+de|In welcher Stadt fanden die Olympischen Winterspiele 1964 statt?
+de|In welcher Stadt fanden die Olympischen Winterspiele 1968 statt?
+de|In welcher Stadt fanden die Olympischen Winterspiele 1972 statt?
+de|In welcher Stadt fanden die Reitwettbewerbe der Olympischen Spiele von Melbourne 1956 statt?
+de|Seit welchem Jahr wird der Boston-Marathon ausgetragen?
+de|Welche Nationalmannschaft gewann die Fußball-Weltmeisterschaft der Männer 1934?
+de|Welche Nationalmannschaft gewann die Fußball-Weltmeisterschaft der Männer 1938?
+de|Welche Nationalmannschaft gewann die Fußball-Weltmeisterschaft der Männer 1950?
+de|Welche Nationalmannschaft gewann die Fußball-Weltmeisterschaft der Männer 1954?
+de|Welche Nationalmannschaft gewann die Fußball-Weltmeisterschaft der Männer 1958?
+de|Welche Nationalmannschaft gewann die Fußball-Weltmeisterschaft der Männer 1962?
+de|Welche Nationalmannschaft gewann die Fußball-Weltmeisterschaft der Männer 1970?
+de|Welche Nationalmannschaft gewann die Fußball-Weltmeisterschaft der Männer 1974?
+de|Welche Nationalmannschaft gewann die Fußball-Weltmeisterschaft der Männer 1978?
+de|Welche Sportart brachte Major Walter Clopton Wingfield 1874 in ihre moderne Form?
+de|Welcher Läufer gewann 1952 in Helsinki Gold über 5.000 m, 10.000 m und im Marathon?
+de|Welcher Ort war 1928 und 1948 Gastgeber Olympischer Winterspiele?
+de|Welcher Rennfahrer wurde 1970 nach seinem tödlichen Unfall in Monza posthum Formel-1-Weltmeister?
+de|Welcher Schachweltmeister verlor seinen Titel 1935 an Max Euwe?
+de|Welcher Schwergewichts-Boxweltmeister trat ungeschlagen zurück und starb 1969 bei einem Flugzeugabsturz?
+de|Welcher Tennisspieler gewann 1962 und 1969 jeweils alle vier Grand-Slam-Turniere eines Jahres?
+de|Welcher US-Athlet gewann 1912 olympisches Gold im Fünfkampf und im Zehnkampf?
+de|Welcher Verein gewann 1966 als erster deutscher Klub einen Europapokal?
+de|Welcher Verein stieg 1969 als amtierender Deutscher Meister aus der Bundesliga ab?
+de|Welcher Verein wurde 1964 der erste Meister der Fußball-Bundesliga?
+de|Welcher Wettbewerb wurde beim ersten Wimbledon-Turnier 1877 ausgetragen?
+de|Welcher argentinische Stürmer prägte Real Madrids Siegesserie im Europapokal der 1950er-Jahre?
+de|Welcher bayerische Eishockeyclub wurde 1970 und 1983 Deutscher Meister?
+de|Welcher deutsche Schachspieler war von 1894 bis 1921 Weltmeister?
+de|Welches Land wurde 1930 der erste Fußball-Weltmeister?
+de|Welches Team gewann 1967 den allerersten Super Bowl?
+de|Wer gewann 1938 als erster Tennisspieler den Grand Slam?
+de|Wer gewann 1950 die erste Formel-1-Weltmeisterschaft?
+de|Wer lief 1968 als Erster bei Olympia die 100 Meter unter zehn Sekunden?
+de|Wer schlug Brasilien im entscheidenden Spiel der WM 1950 im Maracanã?
+de|Wie viele Tore erzielte der Franzose Just Fontaine bei der WM 1958?
+en|A perfect game was pitched for the Philadelphia Phillies on June 21, 1964. What was extra special about this game?
+en|According to Dickinson poll, in 1928 this football team, coached by Howard Jones, won its first national title.
+en|After the 1974 season, the Milwaukee Brewers traded Dave May and Roger Alexander for this slugger.
+en|Although the New York Mets drafted this right hander in 1978, he was 29 years old by the time he made his major league debut in 1986.
+en|Arguably the second most important sports car race held in the world is the 24 hours of Daytona. In what year was the inaugural 24 hours of Daytona held?
+en|Complete, live color TV broadcasts of the Olympics were featured first in this Olympic year.
+en|During the 1963-64 season, he set the United record for most goals in one season -- 46.
+en|During the 1970-1971 season, which Eastern Conference team had the best record and got the Most Valuable Player Award?
+en|During which season did Arsenal become Englands Champion for the first time?
+en|During which season did Manchester United first become English Champions?
+en|Frank Robinson had a long and successful playing career. Which team did Frank debut with on April 17, 1956?
+en|Fred Gehrke was a running back for the then Los Angeles Rams. Which of the following did he do in 1948?
+en|From 1880 to 1903 only two perfect games were thrown. Who were the two winning pitchers?
+en|Guess the nickname of Ty Cobb, who Won the Triple Crown in 1909.
+en|Having played only one season in the majors with the 1959 Phillies, this player, popularly known as Sparky, later made his mark as a manager.
+en|How many members of the 1972 Miami Dolphins made it to the Pro Bowl that year?
+en|How many wins did Tom Seaver accumulate in 1969?
+en|How old was Jack Quinn when he hit a home run on June 27, 1932?
+en|In 1874 Major Clopton Wingfield revolutionized this sport.
+en|In 1886, Ab Smith added this term to sports vocabulary.
+en|In 1890 MIZZOU played its first football game against whom?
+en|In 1914, this catcher broke the record for throwing out base runners in an inning.
+en|In 1942 Yogi Berra was not signed by the team he wanted to play for. Which team was his first choice?
+en|In 1945 catcher Harry ONeill was killed on Iwo Jima. In 1979 catcher Thurmond Munson died in a plane crash. How did catcher Bo Diaz die in 1990?
+en|In 1954, this nation, widely believed to be the greatest team of all time, were stunned by West Germany in the final.
+en|In 1957, a large crowd came to hear this man speak at Yankee Stadium.
+en|In 1960, the New York Yankees set a record for having three catchers each of whom hit at least twenty home runs. Who were they?
+en|In 1961Ludwig von Bersuda was looking for a game that would also be a good conditioning sport. What sport did he invent?
+en|In 1962, this former Philadelphia 76er set the record for most points scored in a game.
+en|In 1963 a sports contest was held in Hermosa, California. Why was it significant?
+en|In 1963 the National Football League suspended these two players for gambling.
+en|In 1968, Catfish Hunter pitched a perfect game for the Oakland Athletics, beating the Minnesota Twins 4 to 0. What is Catfishs real name?
+en|In 1969 this quarterback passed for three touchdowns and 436 yards against Alabama, but the Tide won 33-32, who is he?
+en|In 1972 RB Larry Csonka rushed 213 times for how many yards?
+en|In 1972 Yogi Berra became manager of this team.
+en|In 1972 the Yankees retired Yogi Berras uniform number. What was the number?
+en|In 1978 the Missouri Tigers travelled to Nebraska and won 35-31. What year was the next Tiger victory over Nebraska ?
+en|In 1978, Sir Bobby Robson wins his first FA Cup trophy as a manager of this team.
+en|In 1979, she became the first person to swim from the Bahamas to Florida.
+en|In June 1964 the St. Louis Cardinals traded Bobby Shantz, Ernie Broglio and Doug Clemens to the Chicago Cubs for which future Hall of Famer?
+en|In a 1942 fight, Tommy Cross entered the ring and then had to suddenly leave. Why?
+en|In his career, Nolan Ryan had 5,714 strikeouts. How many of them came while he played with the Houston Astros?
+en|In its very first year, 1877, Wimbledon began with 22 contestants, competing for this title.
+en|In the 1956 World Series against the Brooklyn Dodgers, Yogi Berra caught a very special game. What is untrue about the game?
+en|In the 1958 season, the Brooklyn Dodgers moved to what city?
+en|In the 1960s the Brunswick Sporting Goods Company made a Snurfer, water ski with a rope in the front. This toy led to the development of which of the following?
+en|In what city did the same skier win all three Olympic alpine events for the first time in history, in 1956?
+en|In what season did the Montreal Canadiens win their first Stanley Cup?
+en|In what year did AC Milan win their first UEFA champions league final?
+en|In what year did Babe Ruth hit 60 home runs?
+en|In what year did Berlin host the Olympics, allowing Germany to use the event as a Nazi propaganda tool?
+en|In what year did Paul Bryant become head coach for the University of Alabama?
+en|In what year did Ray Harroun win the first Indianapolis 500?
+en|In what year did Roger Staubach win the Heisman Trophy?
+en|In what year did Ted Williams debut with the Boston Red Sox?
+en|In what year did a young John McEnroe first qualify and amazingly reach the semi finals at Wimbledon ?
+en|In what year did the Chicago Cubs win their first World Series?
+en|In what year did the Pittsburgh Penguins win their first Playoff Series?
+en|In what year did the first televised basketball game air?
+en|In what year was the longest overtime game in the Stanley Cup playoffs played, prior to the 2006/2007 seasons playoffs.
+en|In which World Series did the New York Yankees become world champions led by Mantle and Berra?
+en|In which year was the Association of Tennis Professionals (ATP) formed?
+en|It is widely known that the New York Mets traded Tom Seaver on June 15, 1977. Who else did the Mets trade that same day?
+en|Jim Brown was a fullback from 1957 - 1965 and was elected to the Hall Of Fame in 1971. Which team did he play for?
+en|John Patrick McEnroe was born on February the 16th 1959 in which European country ?
+en|Joining the team in 1962, this former infielder, manager and coach was the first 3rd baseman to play for the New York Mets.
+en|Mike Marshall and John Slatberger invented this sport in 1972.
+en|North Carolina State won the 1974 National Collegiate Athletic Association basketball championship, defeating which team?
+en|Old Aches and Pains played twenty years for the Chicago White Sox, winning batting titles in 1936 and 1943. What is his real name?
+en|On April 18, 1923 Babe Ruth hit the first home run in Yankee Stadium against this team.
+en|On April 30, 1922, Charlie Robertson pitched a perfect game for the Chicago White Sox. What team lost that day?
+en|On July 27 2012, Queen Elizabeth II opened the Olympic Games for the second time in her reign. When was the first time she opened the Olympic Games?
+en|On June 21, 1964, the Philadelphia Phillies beat the New York Mets 6 to 0 behind a perfect game pitched by this player.
+en|On May 26, 1959 this pitcher pitched 12 perfect innings.
+en|On September 9, 1965, this Hall of Fame Pitcher threw a perfect game against the Chicago Cubs. Who was he and what team did he pitch for?
+en|On what date did the Toronto Blue Jays play their first regular season game?
+en|Patty Berg was quite a fine golfer. She won the first US Womans Open in 1946. What significant accomplishment did she make in 1959?
+en|Paul Hines was the first Triple Crown winner in the Majors. When did he win the award?
+en|Pete Rose got his debut on April 8th of what year?
+en|Professional wrestler Ric Flair, better known by the ring name The Nature Boy was involved in what kind of accident in 1975?
+en|Roy Campanella starred for the Brooklyn Dodgers during the 1950s at which position?
+en|Tampa, FL. lost the 1975 Little League World Series to which team?
+en|The 24 Hours of Le Mans has been held almost every year since 1923. The race was cancelled from 1940 to 1948 due to WWII and in what other year?
+en|The Cowboys had the first selection in the 1974 draft. Who did they take?
+en|The Detroit Red Wings won their first Stanley Cup, after defeating the Toronto Maple Leafs in what year?
+en|The Dodger starting infield for the 1965 season set this record.
+en|The Milwaukee Braves won the World Series in what year?
+en|The Monaco Grand Prix is the crown jewel of Formula One. In what year was the inaugural race run?
+en|The Open Championship was first played on 17 October 1860 at this golf course.
+en|The Philadelphia 76ers are a basketball team. What does 76 represent?
+en|The Pittsburgh Pirates, nicknamed The Bucs, won which World Series in the 1970s?
+en|The Steelers lost their first playoff game against this team in 1947.
+en|The US Open Tennis Championships were first contested in 1881 as the US National Championships. What events did the players compete in?
+en|The White Horse Final took place on this date.
+en|The first FA Cup final took place on this date.
+en|The first number retired by the Montreal Canadiens on November 2, 1932 belonged to Howie Morenz. What number did he wear?
+en|The first official Winter Olympic games, initially called ‘The International Winter Sports Week, were held in 1924 in this Alpine town.
+en|The inaugural Indianapolis 500 held in 1911 was won by Ray Harroun driving a Marmon “Wasp”. What was his average winning speed?
+en|The javelin discipline has been part of the Summer Olympics since what year?
+en|The parade of the nations is part of the opening ceremony of the Olympic Games. Since the1928 Summer Olympics, which nation traditionally leads the parade?
+en|The production of the worlds first commercially available bicycles began in what year?
+en|The second perfect game in the 20th century took place on October 2, 1908 and was pitched by Addie Joss for what team?
+en|The team that became Gloucester RFC played their first game on this site in 1873, which was later developed as the clubs home.
+en|The true origin of racquetball is questionable, but which decade did the shortened racquet appear?
+en|The year 1969 was a championship season for all of these New York teams, except this one.
+en|This Hall of Fame first baseman played with the New York Giants from 1923 to 1936 and was their manager in the period 1932-1941.
+en|This Hall of Famer played for The Philadelphia Athletics from 1925 to 1935.
+en|This Joe played primarily first base for the Yankees starting in 1962.
+en|This Joe roamed the outfield during the Oakland As heyday of the early 1970s.
+en|This Philadelphia-born athlete was in five Pro Bowls, and in the 1960s All-Decade Team. In 1980, he was inducted into the Pro Football Hall of Fame.
+en|This batter was hit by a pitch 50 times in a season in 1971.
+en|This country hosted the 1924 Summer Olympics, officially known as the Games of the VIII Olympiad.
+en|This country scored one of soccer World Cups biggest upsets when it defeated Brazil at the 1950 World Cup in Brazil?
+en|This defensive back played for Detroit from 1952-1953 and 1956-1964. Not only was he a starting defensive back but he was also the teams punter.
+en|This diminutive second baseman, known as Nellie Fox, led the Chicago White Sox into the World Series in 1959 against the Dodgers.
+en|This famous actor/singer owned the Pittsburgh Pirates in the 1940s.
+en|This famous football nation won its first World Cup in 1978.
+en|This former linebacker for the Dallas Cowboys played for the University of Alabama from 1960-1962.
+en|This golf course, the venue for the 2007 PGA Championship, was established in 1936.
+en|This great defensive back played from 1964-1977 for the Dallas Cowboys after a great career at Oregon. He was selected to the Pro Bowl 10 times.
+en|This great pitcher of the New York Mets won the Rookie of the Year award in 1972 by going 15-10 with a 2.32 ERA.
+en|This great player was in seven Pro Bowls, and was a seven time All-League Cornerback. He played from 1967-1977 for the Detroit Lions.
+en|This left-handed pitcher, who was also a basketball player, won the National League Triple Crown for the Dodgers in 1963, 1965, and 1966.
+en|This man was the head coach of the Pittsburgh Steelers from 1969 through 1991.
+en|This man, born in 1963 in New york, is the inventor of the ollie, a skateboarding move.
+en|This person, who coached at Michigan State from 1954-1972, said Football is not a contact sport - it is a collision sport. Dancing is a contact sport.
+en|This pitcher ended Pete Roses 44 game hit streak in 1978 with a strikeout.
+en|This player from Alabama University was the Championship MVP in 1968.
+en|This player was drafted in 1962 by the Celtics. He is also known as Hondo.
+en|This player, drafted by The Steelers in 1969, is widely known for being mean and a for Coke commercial with a little kid.
+en|This quarterback won the 1966 Heisman Trophy.
+en|This second baseman had a batting average of .424 in 1924 while playing with the St. Louis Cardinals.
+en|This second baseman hit a game winning home run in the 1960 world series.
+en|This shortstop had a great year in 1962 winning his second consecutive Gold Glove, the NL MVP Award, and hitting a homerun both rightly and lefty in one game.
+en|This side defeated Herbert Chapmans great Arsenal side 2-0 in 1933.
+en|This song by Sister Sledge was the anthem of the 1979 World Champion Pittsburgh Pirates.
+en|This spare outfielder came to the Mets on June 15, 1977 as part of the infamous Tom Seaver trade with the Reds. He hit only .230 in four seasons at Shea.
+en|This switch hitter, known as the Commerce Comet, was inducted into the Hall of Fame in 1974.
+en|This team moved to Detroit in 1957. It was founded by Fred Zollner in 1940.
+en|This team won its first division title in the 1969-70 season, when Spencer Heywood signed with the club.
+en|Walter Payton played for this team from 1975 - 1987.
+en|What 1968 Olympic citys altitude was responsible for many track and field records being broken because of the rarefied air?
+en|What Hall of Fame coach was with the Tigers from 1958-1970?
+en|What Oriole made the final out of the 1969 World Series?
+en|What Russian-French grandmaster was world chess champion from 1927-1935, and then promptly lost the title to Max Euwe?
+en|What country hosted the 1948 Summer Olympics, officially known as the Games of the XIV Olympiad?
+en|What country was the host of the 1968 Summer Olympics, or Games of the XIX Olympiad?
+en|What did the football teams of Syracuse, Alabama, and Penn State have in common in 1965?
+en|What former catcher managed the New York Mets in 1973?
+en|What nickname was applied to the St. Louis Cardinals team of the 1934?
+en|What team did the Toronto Blue Jays beat on May 9, 1990, for their 1000th regular season win?
+en|What was Bob Gibsons earned run average in 1968?
+en|What was impressive about Reggie Jacksons homers in Game 6 of the 1977 Series?
+en|What was the Detroit Red Wings nickname from 1926 to 1930?
+en|What was the date for the first induction class into the Pro Football Hall of Fame?
+en|What was the first year Olympians marched into the stadium behind their countrys flag?
+en|What was the home run record until 1879?
+en|What was the name of the Pittsburgh Steelers when the team was founded in 1933?
+en|What was the nickname of the Minnesota Vikings defensive line in the late 1960s?
+en|What was the previous name of the club that became Harlequins in 1860?
+en|What was the year of estabilishment of the Bari Italian Football Club?
+en|What year did Auburns Pat Sullivan win the Heisman Trophy?
+en|What year did Thurman Munson win the Rookie of the Year Award?
+en|What year did football become a program for the University of Utah?
+en|What year did the Braves move to Atlanta?
+en|What year did the New England Patriots become a franchise?
+en|What year was Babe Ruth born?
+en|What year was Ewell Blackwell elected to the Reds Hall of Fame?
+en|What year was the Montreal Canadiens hockey team founded?
+en|What year was the St. Louis Cardinals team established?
+en|What year was the first F1 US Grand Prix held?
+en|When did Mean Joe Greenes Coke commercial first air on TV?
+en|When did Norm Stewart win his first Conference Championship?
+en|When did Phil Rizzuto play for the Yankees?
+en|When did The New York Mets win their first World Series?
+en|When did the New York Giants win the World Series over the Cleveland Indians?
+en|When did the Oakland Athletics win their first of three consecutive World Series?
+en|When did the Pittsburgh Pirates win the World Series?
+en|When did the tragic fire that killed Kane and the Undertakers parents occur according to a WrestleMania storyline?
+en|When was Brett Favre born?
+en|When was Dale Earnhardt Jr. born?
+en|When was Italian football club A.C. Milan founded?
+en|When was the FC Schalke 04 founded?
+en|When was the Federation Internationale de Football Association formed?
+en|When was the International Olympic Committee founded?
+en|When was the Missouri Tigers first conference championship?
+en|When was the first Busch Stadium built?
+en|When was the first Daytona 500 held?
+en|When was the first Little League World Series played?
+en|When was the first Pro Bowl game held?
+en|When was the first US auto race held?
+en|When was the first Virginia 500 held?
+en|When was the first ice dance competition held at the World Championships?
+en|When was the first intercollegiate basketball game played?
+en|When was the first intercollegiate womens basketball game played?
+en|When was the first official international game played?
+en|When was the last time teams played to a tie in a Series game?
+en|When were the Olympics held south of the equator?
+en|When were the first formal rules of basketball devised?
+en|Where did professional boxing start in 1891?
+en|Where did the 1928 Summer Olympics, or the Games of the IX Olympiad, take place?
+en|Where were the winter Olympics held in 1960, the first time the host country won the gold medal in ice hockey?
+en|Which 20-year-old first baseman made his debut for the New York Mets during the 1974 season?
+en|Which Argentinean top goal scorer played most of his career for the famous 1950s Real Madrid team as they dominated the European Club Cup?
+en|Which Dodger pitcher was named the 1963 World Series most valuable player?
+en|Which US team won the Little League World Series championship game in 1970?
+en|Which big legend of Manchester United survived an airplane crash in 1958?
+en|Which boxer became the youngest world champion in 1976?
+en|Which boxers shared the boxing heavyweight crown in 1978 ?
+en|Which championship game was called The Greatest Game Ever Played and was the first championship game to go into overtime?
+en|Which city hosted the 1900 Summer Olympics?
+en|Which city hosted the 1908 Summer Olympics?
+en|Which city hosted the 1912 Summer Olympics?
+en|Which city hosted the 1920 Summer Olympics?
+en|Which city hosted the 1924 Winter Olympics?
+en|Which city hosted the 1928 Summer Olympics?
+en|Which city hosted the 1928 Winter Olympics?
+en|Which city hosted the 1932 Summer Olympics?
+en|Which city hosted the 1936 Winter Olympics?
+en|Which city hosted the 1952 Summer Olympics?
+en|Which city hosted the 1952 Winter Olympics?
+en|Which city hosted the 1956 Summer Olympics?
+en|Which city hosted the 1956 Winter Olympics?
+en|Which city hosted the 1960 Summer Olympics?
+en|Which city hosted the 1964 Summer Olympics?
+en|Which city hosted the 1964 Winter Olympics?
+en|Which city hosted the 1968 Summer Olympics?
+en|Which city hosted the 1968 Winter Olympics?
+en|Which city hosted the 1972 Winter Olympics?
+en|Which city hosted the 1976 Summer Olympics?
+en|Which citys retractable dome stadium wasnt completed in time for the 1976 Olympics due to a construction strike?
+en|Which country hosted the 1938 FIFA World Cup?
+en|Which country hosted the 1950 FIFA World Cup?
+en|Which country hosted the 1958 FIFA World Cup?
+en|Which country hosted the 1962 FIFA World Cup?
+en|Which country hosted the 1970 FIFA World Cup?
+en|Which country won the inaugural ICC World Cup of 1975 (aka Prudential Cup 1975)?
+en|Which member of the 1972 Miami Dolphins once said, Perfection ends a lot of arguments.?
+en|Which national team won the 1930 FIFA World Cup?
+en|Which national team won the 1934 FIFA World Cup?
+en|Which national team won the 1938 FIFA World Cup?
+en|Which national team won the 1950 FIFA World Cup?
+en|Which national team won the 1958 FIFA World Cup?
+en|Which national team won the 1962 FIFA World Cup?
+en|Which national team won the 1970 FIFA World Cup?
+en|Which national team won the 1978 FIFA World Cup?
+en|Which of the following players has won a Heisman Trophy in 1973 while in the Pennsylvania State University?
+en|Which of the following schools was not a charter member of the Sun Belt Conference when the conference was formed in 1976?
+en|Which of these became the Red Soxs home ballpark in 1912?
+en|Which old timer struck out a total of 4 times in 1920 while playing with the Indians?
+en|Which pitcher was not on the Mets staff in 1969?
+en|Which player hit 336 homers in 1423 games while playing for the Toronto Blue Jays?
+en|Which player, born in Venezuela, played for the New York Mets in 1962?
+en|Which previous Olympic city hosted the equestrian events of 1956, five months before the rest of the games took place in Melbourne?
+en|Which statement about Philip Rizzutos birth is true?
+en|Which team had Manuel Francisco dos Santos, the legendary Garrincha, playing for them for 45 minutes in a game against the Fluminense/RJ in the 1960s.
+en|Which team was the winner of the 1951 Little League World Series?
+en|Which team won the 1940 National Football League Championship Game with 73-0?
+en|Which team won the Brazilian Championship in 1978, beating Sao Paulo?
+en|Which team won the most FA cups during the 1909-2005 period?
+en|Which team won the second Little League World Series in 1948?
+en|Which versatile athlete, inducted into the Pro Football Hall of Fame in 1963, won Olympic gold medals in the pentathlon and decathlon?
+en|Which year and what grand slam did John McEnroe first claim ?
+en|Which year was the third Super Bowl held?
+en|Who had the longest hitting streak until 1941?
+en|Who managed the Reds to the World Series victory in 1975?
+en|Who replaced coach Don Faurot when he retired in 1956?
+en|Who scored the game winning goal for the Detroit Red Wings in the 1950 Stanley Cup finals?
+en|Who started at third base for the New York Mets on Opening Day in 1962?
+en|Who was not one of the starting outfielders for the Mets in the 1969 World Series?
+en|Who was the Boston Bruins head coach during their 1971-1972 Stanley Cup winning season?
+en|Who was the Greenbay Packers first round draft pick in 1961?
+en|Who was the Man of the Series in the inaugural ICC World Cup of 1975?
+en|Who was the Mets manager in 1969?
+en|Who was the Mets starting third baseman in 1969?
+en|Who was the winning pitcher in game five of the 1969 World Series, clinching the Series for the Mets?
+en|Who won the 1962 Little League World Series?
+en|Who won the MVP of the 1969 World Series?
