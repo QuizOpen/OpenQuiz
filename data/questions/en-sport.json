@@ -1,0 +1,2307 @@
+{
+ "language": "en",
+ "source": "OpenQuiz project (original sports questions)",
+ "license": "CC BY-SA 4.0",
+ "questions": [
+  {
+   "category": "sport",
+   "text": "How many players of a water polo team are in the water at once, including the goalkeeper?",
+   "correct": "7",
+   "wrong": [
+    "5",
+    "6",
+    "9"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "How many players per team are on court in beach volleyball?",
+   "correct": "2",
+   "wrong": [
+    "3",
+    "4",
+    "6"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "How many players of a basketball team are on the court at once?",
+   "correct": "5",
+   "wrong": [
+    "6",
+    "7",
+    "4"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "How many players of a field hockey team are on the pitch at once?",
+   "correct": "11",
+   "wrong": [
+    "9",
+    "10",
+    "7"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "How many players per team are on the field in rugby league?",
+   "correct": "13",
+   "wrong": [
+    "11",
+    "15",
+    "12"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "How many players make up a polo team?",
+   "correct": "4",
+   "wrong": [
+    "6",
+    "5",
+    "8"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "How many players make up a curling team, not counting mixed doubles?",
+   "correct": "4",
+   "wrong": [
+    "3",
+    "5",
+    "6"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "How many players of a netball team are on court at once?",
+   "correct": "7",
+   "wrong": [
+    "5",
+    "6",
+    "9"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Up to how many points is a game of table tennis played?",
+   "correct": "11",
+   "wrong": [
+    "15",
+    "21",
+    "9"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "After how many points does the serve usually change in table tennis?",
+   "correct": "2",
+   "wrong": [
+    "1",
+    "3",
+    "5"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Up to how many points is the deciding fifth set in indoor volleyball played?",
+   "correct": "15",
+   "wrong": [
+    "25",
+    "21",
+    "11"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What is the minimum number of points needed to win a standard tennis tiebreak?",
+   "correct": "7",
+   "wrong": [
+    "5",
+    "6",
+    "10"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What is the highest possible break in snooker without any fouls by the opponent?",
+   "correct": "147",
+   "wrong": [
+    "155",
+    "180",
+    "137"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What is the maximum score in a single game of ten-pin bowling?",
+   "correct": "300",
+   "wrong": [
+    "200",
+    "360",
+    "250"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What is the highest checkout in darts with three darts, finishing on a double?",
+   "correct": "170",
+   "wrong": [
+    "180",
+    "160",
+    "167"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "How many points is the bullseye worth in darts?",
+   "correct": "50",
+   "wrong": [
+    "25",
+    "60",
+    "100"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "How many points is a try worth in rugby union?",
+   "correct": "5",
+   "wrong": [
+    "3",
+    "4",
+    "7"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "How many points is a field goal worth in American football?",
+   "correct": "3",
+   "wrong": [
+    "1",
+    "2",
+    "6"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "How many points is a made free throw worth in basketball?",
+   "correct": "1",
+   "wrong": [
+    "2",
+    "3",
+    "0.5"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "How many points is a red ball worth in snooker?",
+   "correct": "1",
+   "wrong": [
+    "2",
+    "5",
+    "7"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Which colour is the snooker ball worth 6 points?",
+   "correct": "Pink",
+   "wrong": [
+    "Blue",
+    "Brown",
+    "Yellow"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "How many championship points does the winner of a Formula 1 Grand Prix receive?",
+   "correct": "25",
+   "wrong": [
+    "10",
+    "20",
+    "30"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "How long is a quarter in basketball under FIBA rules?",
+   "correct": "10 minutes",
+   "wrong": [
+    "12 minutes",
+    "15 minutes",
+    "8 minutes"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "How long is a quarter in the NBA?",
+   "correct": "12 minutes",
+   "wrong": [
+    "10 minutes",
+    "15 minutes",
+    "20 minutes"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "How long is a round in men's professional boxing?",
+   "correct": "3 minutes",
+   "wrong": [
+    "2 minutes",
+    "4 minutes",
+    "5 minutes"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What is the regular playing time of a rugby union match?",
+   "correct": "80 minutes",
+   "wrong": [
+    "60 minutes",
+    "90 minutes",
+    "70 minutes"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "From what distance is a penalty throw taken in handball?",
+   "correct": "7 metres",
+   "wrong": [
+    "6 metres",
+    "9 metres",
+    "11 metres"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "How high is the net in men's indoor volleyball?",
+   "correct": "2.43 m",
+   "wrong": [
+    "2.24 m",
+    "2.60 m",
+    "3.05 m"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "How wide is the balance beam in gymnastics?",
+   "correct": "10 cm",
+   "wrong": [
+    "5 cm",
+    "16 cm",
+    "20 cm"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "How long is one lap of a standard outdoor athletics track?",
+   "correct": "400 metres",
+   "wrong": [
+    "200 metres",
+    "300 metres",
+    "500 metres"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Over what distance do men run the Olympic sprint hurdles?",
+   "correct": "110 metres",
+   "wrong": [
+    "100 metres",
+    "120 metres",
+    "150 metres"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What is the standard distance of the steeplechase in athletics?",
+   "correct": "3000 metres",
+   "wrong": [
+    "1500 metres",
+    "5000 metres",
+    "2000 metres"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "How heavy is the men's javelin in athletics?",
+   "correct": "800 grams",
+   "wrong": [
+    "600 grams",
+    "1000 grams",
+    "1200 grams"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "How heavy is the men's discus?",
+   "correct": "2 kg",
+   "wrong": [
+    "1 kg",
+    "1.5 kg",
+    "3 kg"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "How heavy is the shot in women's shot put?",
+   "correct": "4 kg",
+   "wrong": [
+    "3 kg",
+    "5 kg",
+    "6 kg"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Roughly how far is the swim in an Ironman triathlon?",
+   "correct": "3.8 km",
+   "wrong": [
+    "1.5 km",
+    "2.5 km",
+    "5 km"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "How far is the swim in the Olympic-distance triathlon?",
+   "correct": "1.5 km",
+   "wrong": [
+    "750 m",
+    "3.8 km",
+    "2.5 km"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which order are the disciplines of a triathlon completed?",
+   "correct": "Swim, bike, run",
+   "wrong": [
+    "Run, bike, swim",
+    "Swim, run, bike",
+    "Bike, swim, run"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Which event opens the men's decathlon?",
+   "correct": "100 metres",
+   "wrong": [
+    "Long jump",
+    "Shot put",
+    "400 metres"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Which discipline replaces show jumping in modern pentathlon after the 2024 Paris Games?",
+   "correct": "Obstacle course racing",
+   "wrong": [
+    "Cycling",
+    "Archery",
+    "Climbing"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"Eskimo roll\"?",
+   "correct": "Kayaking",
+   "wrong": [
+    "Swimming",
+    "Gymnastics",
+    "Rowing"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"riposte\"?",
+   "correct": "Fencing",
+   "wrong": [
+    "Boxing",
+    "Judo",
+    "Tennis"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"castling\"?",
+   "correct": "Chess",
+   "wrong": [
+    "Draughts",
+    "Go",
+    "Backgammon"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"scrum\"?",
+   "correct": "Rugby",
+   "wrong": [
+    "Handball",
+    "Lacrosse",
+    "Water polo"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"icing\"?",
+   "correct": "Ice hockey",
+   "wrong": [
+    "Curling",
+    "Figure skating",
+    "Speed skating"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"dohyō\"?",
+   "correct": "Sumo",
+   "wrong": [
+    "Judo",
+    "Kendo",
+    "Karate"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"chukka\"?",
+   "correct": "Polo",
+   "wrong": [
+    "Cricket",
+    "Rowing",
+    "Curling"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"ollie\"?",
+   "correct": "Skateboarding",
+   "wrong": [
+    "Surfing",
+    "Climbing",
+    "Gymnastics"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"flic-flac\"?",
+   "correct": "Gymnastics",
+   "wrong": [
+    "Ballroom dancing",
+    "Fencing",
+    "Weightlifting"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"setting with the fingertips (overhand pass)\"?",
+   "correct": "Volleyball",
+   "wrong": [
+    "Basketball",
+    "Handball",
+    "Water polo"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"slam dunk\"?",
+   "correct": "Basketball",
+   "wrong": [
+    "Volleyball",
+    "Handball",
+    "Water polo"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"wicket\"?",
+   "correct": "Cricket",
+   "wrong": [
+    "Baseball",
+    "Golf",
+    "Polo"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"home run\"?",
+   "correct": "Baseball",
+   "wrong": [
+    "Cricket",
+    "American football",
+    "Golf"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"butterfly stroke\"?",
+   "correct": "Swimming",
+   "wrong": [
+    "Rowing",
+    "Gymnastics",
+    "Figure skating"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"toe loop\"?",
+   "correct": "Figure skating",
+   "wrong": [
+    "Gymnastics",
+    "Ski jumping",
+    "Snowboarding"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"waza-ari\"?",
+   "correct": "Judo",
+   "wrong": [
+    "Wrestling",
+    "Boxing",
+    "Fencing"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"Tsukahara\"?",
+   "correct": "Gymnastics",
+   "wrong": [
+    "Figure skating",
+    "Diving",
+    "Ski jumping"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"body check\"?",
+   "correct": "Ice hockey",
+   "wrong": [
+    "Tennis",
+    "Golf",
+    "Rowing"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"quarterback\"?",
+   "correct": "American football",
+   "wrong": [
+    "Baseball",
+    "Basketball",
+    "Cricket"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"pick and roll\"?",
+   "correct": "Basketball",
+   "wrong": [
+    "Volleyball",
+    "Baseball",
+    "Tennis"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"buzzer beater\"?",
+   "correct": "Basketball",
+   "wrong": [
+    "Golf",
+    "Chess",
+    "Sailing"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"spare\"?",
+   "correct": "Ten-pin bowling",
+   "wrong": [
+    "Darts",
+    "Billiards",
+    "Golf"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"checkout\"?",
+   "correct": "Darts",
+   "wrong": [
+    "Billiards",
+    "Bowling",
+    "Golf"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"mulligan\"?",
+   "correct": "Golf",
+   "wrong": [
+    "Curling",
+    "Bowling",
+    "Polo"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"Stableford\"?",
+   "correct": "Golf",
+   "wrong": [
+    "Horse racing",
+    "Cricket",
+    "Rowing"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"carom\"?",
+   "correct": "Billiards",
+   "wrong": [
+    "Bowling",
+    "Darts",
+    "Chess"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"gambit\"?",
+   "correct": "Chess",
+   "wrong": [
+    "Fencing",
+    "Golf",
+    "Darts"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"jibe\"?",
+   "correct": "Sailing",
+   "wrong": [
+    "Rowing",
+    "Swimming",
+    "Equestrian sport"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"sculling boat\"?",
+   "correct": "Rowing",
+   "wrong": [
+    "Sailing",
+    "Luge",
+    "Surfing"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"peloton\"?",
+   "correct": "Road cycling",
+   "wrong": [
+    "Rowing",
+    "Ski jumping",
+    "Fencing"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"broom wagon\"?",
+   "correct": "Road cycling",
+   "wrong": [
+    "Curling",
+    "Equestrian sport",
+    "Golf"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"uppercut\"?",
+   "correct": "Boxing",
+   "wrong": [
+    "Fencing",
+    "Judo",
+    "Wrestling"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"suplex\"?",
+   "correct": "Wrestling",
+   "wrong": [
+    "Boxing",
+    "Fencing",
+    "Taekwondo"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"snatch and clean and jerk\"?",
+   "correct": "Weightlifting",
+   "wrong": [
+    "Shot put",
+    "Wrestling",
+    "Rowing"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"oxer\"?",
+   "correct": "Show jumping",
+   "wrong": [
+    "Hurdling",
+    "Ski jumping",
+    "Gymnastics"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"kata\"?",
+   "correct": "Karate",
+   "wrong": [
+    "Boxing",
+    "Wrestling",
+    "Fencing"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"penalty corner\"?",
+   "correct": "Field hockey",
+   "wrong": [
+    "Football",
+    "Handball",
+    "Lacrosse"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"bunt\"?",
+   "correct": "Baseball",
+   "wrong": [
+    "Golf",
+    "Tennis",
+    "Polo"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"googly\"?",
+   "correct": "Cricket",
+   "wrong": [
+    "Baseball",
+    "Table tennis",
+    "Polo"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"tumble turn\"?",
+   "correct": "Swimming",
+   "wrong": [
+    "Gymnastics",
+    "Sailing",
+    "Figure skating"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"cross-country ski trail\"?",
+   "correct": "Cross-country skiing",
+   "wrong": [
+    "Luge",
+    "Bobsleigh",
+    "Speed skating"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"hill size\"?",
+   "correct": "Ski jumping",
+   "wrong": [
+    "Climbing",
+    "Road cycling",
+    "Golf"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"top rope\"?",
+   "correct": "Climbing",
+   "wrong": [
+    "Sailing",
+    "Gymnastics",
+    "Water skiing"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport would you hear the term \"quiver\"?",
+   "correct": "Archery",
+   "wrong": [
+    "Fencing",
+    "Curling",
+    "Polo"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What is a \"telemark\" in ski jumping?",
+   "correct": "A landing with one foot ahead of the other",
+   "wrong": [
+    "The take-off from the table",
+    "Flying with crossed skis",
+    "The crouched in-run"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What is a \"bogey\" in golf?",
+   "correct": "One stroke over par",
+   "wrong": [
+    "One stroke under par",
+    "Exactly par",
+    "Two strokes under par"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What is a serve that the opponent cannot touch called in tennis?",
+   "correct": "Ace",
+   "wrong": [
+    "Lob",
+    "Volley",
+    "Slice"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What is it called when a footballer scores three goals in one match?",
+   "correct": "Hat-trick",
+   "wrong": [
+    "Triple",
+    "Grand slam",
+    "Treble"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What does a biathlete have to do after missing a target in a sprint race?",
+   "correct": "Ski a penalty loop",
+   "wrong": [
+    "Leave the race",
+    "Sit out for a minute",
+    "Shoot again"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What does \"KO\" stand for in boxing?",
+   "correct": "Knockout",
+   "wrong": [
+    "Keep out",
+    "Kick-off",
+    "Knock over"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What does \"par\" mean in golf?",
+   "correct": "The expected number of strokes",
+   "wrong": [
+    "The first tee shot",
+    "The length of the course",
+    "A tie in a play-off"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What does a golf \"handicap\" express?",
+   "correct": "A player's level of ability",
+   "wrong": [
+    "The number of clubs carried",
+    "How bad the weather is",
+    "A penalty for slow play"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What is a \"stalemate\" in chess?",
+   "correct": "No legal move, but not in check",
+   "wrong": [
+    "A mate in two moves",
+    "Losing the queen",
+    "A loss on time"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Which chess piece can be captured \"en passant\"?",
+   "correct": "A pawn",
+   "wrong": [
+    "A rook",
+    "A knight",
+    "The queen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What is a \"power play\" in ice hockey?",
+   "correct": "Playing with more skaters than the opponent",
+   "wrong": [
+    "Playing without a goalkeeper",
+    "Overtime",
+    "A shot at full power"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What is a \"triple-double\" in basketball?",
+   "correct": "Double figures in three statistical categories",
+   "wrong": [
+    "Three three-pointers in a row",
+    "Six points in one possession",
+    "Three games in two days"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What is an \"alley-oop\" in basketball?",
+   "correct": "A lob finished by a teammate in mid-air",
+   "wrong": [
+    "A shot from half court",
+    "A behind-the-back dribble",
+    "A block at the highest point"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What is a \"grand slam\" in baseball?",
+   "correct": "A home run with the bases loaded",
+   "wrong": [
+    "Four strikeouts in a row",
+    "Winning every game of a series",
+    "A home run on the first pitch"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What is a \"bagel\" in tennis?",
+   "correct": "A set won 6-0",
+   "wrong": [
+    "A serve into the net",
+    "A tiebreak win",
+    "A shot between the legs"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Who is a \"lucky loser\" at a tennis tournament?",
+   "correct": "A qualifying loser who gets into the main draw",
+   "wrong": [
+    "The losing finalist",
+    "A wild card entrant",
+    "The best unseeded player"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What is a \"southpaw\" in boxing?",
+   "correct": "A boxer who leads with the right hand",
+   "wrong": [
+    "A boxer with a weak left hand",
+    "A punch thrown from below",
+    "The referee's assistant"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What is a \"domestique\" in road cycling?",
+   "correct": "A rider who works for the team leader",
+   "wrong": [
+    "The rider in last place",
+    "A helper at the roadside",
+    "The winner of the sprint classification"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Who is the \"lanterne rouge\" of the Tour de France?",
+   "correct": "The last rider in the overall standings",
+   "wrong": [
+    "The leader of the mountains classification",
+    "The oldest rider",
+    "The winner of the final stage"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What does \"catching a crab\" mean in rowing?",
+   "correct": "The oar blade gets stuck in the water",
+   "wrong": [
+    "The boat runs aground",
+    "A false start",
+    "Overtaking on the inside lane"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What is an \"end\" in curling?",
+   "correct": "A period of play",
+   "wrong": [
+    "The last stone",
+    "The target area",
+    "A penalty"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What happens when a skier \"straddles\" a gate in slalom?",
+   "correct": "The pole passes between the skis",
+   "wrong": [
+    "A ski comes off at the start",
+    "The gate is taken from above",
+    "Two racers are on the course at once"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What is an \"undercut\" in Formula 1?",
+   "correct": "Pitting early to get ahead of a rival",
+   "wrong": [
+    "Cutting a corner",
+    "A floor without a spoiler",
+    "Driving in the slipstream"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What is \"pole position\" in motor racing?",
+   "correct": "The first place on the starting grid",
+   "wrong": [
+    "The fastest lap of the race",
+    "The safety car's spot",
+    "The lead at half distance"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What does an \"onsight\" ascent mean in climbing?",
+   "correct": "First try, with no prior information",
+   "wrong": [
+    "Climbing without a rope",
+    "Climbing at night",
+    "Climbing with artificial aids"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What happens when a sailing boat jibes?",
+   "correct": "The stern turns through the wind",
+   "wrong": [
+    "The bow turns through the wind",
+    "The sail is taken down",
+    "The boat drops anchor"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What is a \"Panenka\" in football?",
+   "correct": "A penalty softly chipped down the middle",
+   "wrong": [
+    "A free kick under the wall",
+    "A somersault throw-in",
+    "A corner scored directly"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What is a \"rabona\" in football?",
+   "correct": "Kicking with one leg wrapped behind the other",
+   "wrong": [
+    "An overhead kick",
+    "A diving header",
+    "A back-heel pass"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What is a \"Kempa trick\" in handball?",
+   "correct": "Catching and shooting while airborne over the goal area",
+   "wrong": [
+    "A shot through the keeper's legs",
+    "A behind-the-back dribble",
+    "A faked penalty throw"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What is the \"K-point\" of a ski jumping hill?",
+   "correct": "The construction point used to score distance",
+   "wrong": [
+    "The spot where the judges sit",
+    "The end of the outrun",
+    "The take-off point"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What do marathon runners mean by \"hitting the wall\"?",
+   "correct": "A sudden loss of energy",
+   "wrong": [
+    "Colliding with a barrier",
+    "A cramp before the start",
+    "Finishing last"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What does riding \"goofy\" mean in snowboarding?",
+   "correct": "With the right foot forward",
+   "wrong": [
+    "With the left foot forward",
+    "Riding backwards",
+    "Riding without bindings"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Which flag signals the end of a motor race?",
+   "correct": "The chequered flag",
+   "wrong": [
+    "The red flag",
+    "The blue flag",
+    "The green flag"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What does a blue flag tell a Formula 1 driver?",
+   "correct": "A faster car is about to lap them",
+   "wrong": [
+    "The race is stopped",
+    "There is oil on the track",
+    "They are disqualified"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Which flag means a Formula 1 session has been stopped?",
+   "correct": "Red",
+   "wrong": [
+    "Yellow",
+    "Blue",
+    "Black"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Which extra card colour did handball introduce in 2016, besides yellow and red?",
+   "correct": "Blue",
+   "wrong": [
+    "Green",
+    "White",
+    "Black"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Which colour is the jersey of the points classification leader in the Tour de France?",
+   "correct": "Green",
+   "wrong": [
+    "White",
+    "Red",
+    "Pink"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Who wears the white jersey in the Tour de France?",
+   "correct": "The best young rider",
+   "wrong": [
+    "The best climber",
+    "The most combative rider",
+    "The reigning world champion"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What colour is the leader's jersey in the Giro d'Italia?",
+   "correct": "Pink",
+   "wrong": [
+    "Yellow",
+    "Red",
+    "Blue"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What colour is the leader's jersey in the Vuelta a España?",
+   "correct": "Red",
+   "wrong": [
+    "Yellow",
+    "Pink",
+    "Green"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Which country does the sport of capoeira come from?",
+   "correct": "Brazil",
+   "wrong": [
+    "Cuba",
+    "Angola",
+    "Portugal"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Which country does the sport of judo come from?",
+   "correct": "Japan",
+   "wrong": [
+    "China",
+    "South Korea",
+    "Thailand"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Which country does the sport of taekwondo come from?",
+   "correct": "Korea",
+   "wrong": [
+    "Japan",
+    "China",
+    "Vietnam"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Which country does the sport of Muay Thai come from?",
+   "correct": "Thailand",
+   "wrong": [
+    "Myanmar",
+    "Cambodia",
+    "Indonesia"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Which country does the sport of hurling come from?",
+   "correct": "Ireland",
+   "wrong": [
+    "Scotland",
+    "Wales",
+    "Iceland"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Which country does the sport of korfball come from?",
+   "correct": "Netherlands",
+   "wrong": [
+    "Belgium",
+    "Denmark",
+    "Sweden"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Which country does the sport of padel come from?",
+   "correct": "Mexico",
+   "wrong": [
+    "Spain",
+    "Argentina",
+    "Portugal"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Who is regarded as the founder of judo?",
+   "correct": "Kanō Jigorō",
+   "wrong": [
+    "Gichin Funakoshi",
+    "Morihei Ueshiba",
+    "Mas Oyama"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Which English country house gave badminton its name?",
+   "correct": "Badminton House",
+   "wrong": [
+    "Balmoral Castle",
+    "Blenheim Palace",
+    "Highclere Castle"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Which English town with a famous school gave its name to a ball game?",
+   "correct": "Rugby",
+   "wrong": [
+    "Eton",
+    "Harrow",
+    "Winchester"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Who invented volleyball in 1895?",
+   "correct": "William G. Morgan",
+   "wrong": [
+    "James Naismith",
+    "Walter Camp",
+    "Abner Doubleday"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Who is considered the founder of the modern Olympic Games?",
+   "correct": "Pierre de Coubertin",
+   "wrong": [
+    "Avery Brundage",
+    "Henri de Baillet-Latour",
+    "Jules Rimet"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Which German-born neurologist started the forerunner of the Paralympics at Stoke Mandeville?",
+   "correct": "Ludwig Guttmann",
+   "wrong": [
+    "Carl Diem",
+    "Ferdinand Sauerbruch",
+    "Theodor Lewald"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Which figure skating jump is called the \"Rittberger\" in German?",
+   "correct": "Loop",
+   "wrong": [
+    "Salchow",
+    "Lutz",
+    "Axel"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Which figure skating jump is named after a Swedish skater?",
+   "correct": "Salchow",
+   "wrong": [
+    "Lutz",
+    "Axel",
+    "Toe loop"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Which of these apparatus is used only in women's gymnastics?",
+   "correct": "Uneven bars",
+   "wrong": [
+    "Horizontal bar",
+    "Rings",
+    "Pommel horse"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Which of these apparatus is used only in men's gymnastics?",
+   "correct": "Pommel horse",
+   "wrong": [
+    "Balance beam",
+    "Vault",
+    "Floor"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Which trophy do the men's golf teams of Europe and the USA play for?",
+   "correct": "Ryder Cup",
+   "wrong": [
+    "Davis Cup",
+    "Presidents Cup",
+    "Walker Cup"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What is the premier international team competition in men's tennis called?",
+   "correct": "Davis Cup",
+   "wrong": [
+    "Ryder Cup",
+    "Thomas Cup",
+    "America's Cup"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport is the America's Cup contested?",
+   "correct": "Sailing",
+   "wrong": [
+    "Rowing",
+    "Polo",
+    "Golf"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Which two countries play cricket for \"The Ashes\"?",
+   "correct": "England and Australia",
+   "wrong": [
+    "India and Pakistan",
+    "Australia and New Zealand",
+    "England and South Africa"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport is the Webb Ellis Cup awarded?",
+   "correct": "Rugby union",
+   "wrong": [
+    "Cricket",
+    "Polo",
+    "Netball"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What item of clothing is given to the winner of the Masters golf tournament?",
+   "correct": "A green jacket",
+   "wrong": [
+    "A red waistcoat",
+    "A yellow jersey",
+    "A blue cape"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What is the trophy of golf's Open Championship called?",
+   "correct": "Claret Jug",
+   "wrong": [
+    "Wanamaker Trophy",
+    "Vardon Trophy",
+    "Borg-Warner Trophy"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Which trophy is awarded to the winner of the Super Bowl?",
+   "correct": "Vince Lombardi Trophy",
+   "wrong": [
+    "Larry O'Brien Trophy",
+    "Commissioner's Trophy",
+    "Heisman Trophy"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Which country won the men's European Football Championship played in 2021?",
+   "correct": "Italy",
+   "wrong": [
+    "England",
+    "Spain",
+    "France"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Which country won the men's European Football Championship in 2024?",
+   "correct": "Spain",
+   "wrong": [
+    "England",
+    "Germany",
+    "Netherlands"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Which country won the 1988 men's European Championship final in Munich?",
+   "correct": "Netherlands",
+   "wrong": [
+    "Soviet Union",
+    "Italy",
+    "West Germany"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Which country won the Women's Euro in 2022?",
+   "correct": "England",
+   "wrong": [
+    "Germany",
+    "Spain",
+    "Sweden"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Which country won the 2023 FIFA Women's World Cup?",
+   "correct": "Spain",
+   "wrong": [
+    "England",
+    "United States",
+    "Sweden"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which city is the Anfield stadium?",
+   "correct": "Liverpool",
+   "wrong": [
+    "Manchester",
+    "Leeds",
+    "Birmingham"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which city is the Camp Nou stadium?",
+   "correct": "Barcelona",
+   "wrong": [
+    "Madrid",
+    "Valencia",
+    "Seville"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which city is the San Siro stadium?",
+   "correct": "Milan",
+   "wrong": [
+    "Turin",
+    "Rome",
+    "Genoa"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which city is the Maracanã stadium?",
+   "correct": "Rio de Janeiro",
+   "wrong": [
+    "São Paulo",
+    "Brasília",
+    "Buenos Aires"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which city is the La Bombonera stadium?",
+   "correct": "Buenos Aires",
+   "wrong": [
+    "Montevideo",
+    "Santiago",
+    "Madrid"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which city is the Parc des Princes stadium?",
+   "correct": "Paris",
+   "wrong": [
+    "Lyon",
+    "Marseille",
+    "Brussels"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which city is the Celtic Park stadium?",
+   "correct": "Glasgow",
+   "wrong": [
+    "Edinburgh",
+    "Dublin",
+    "Belfast"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which country is the Monza race circuit?",
+   "correct": "Italy",
+   "wrong": [
+    "Monaco",
+    "Spain",
+    "France"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which country is the Silverstone race circuit?",
+   "correct": "United Kingdom",
+   "wrong": [
+    "Australia",
+    "United States",
+    "Ireland"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which country is the Spa-Francorchamps race circuit?",
+   "correct": "Belgium",
+   "wrong": [
+    "France",
+    "Netherlands",
+    "Luxembourg"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which country is the Suzuka race circuit?",
+   "correct": "Japan",
+   "wrong": [
+    "China",
+    "South Korea",
+    "Malaysia"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which country is the Zandvoort race circuit?",
+   "correct": "Netherlands",
+   "wrong": [
+    "Belgium",
+    "Denmark",
+    "South Africa"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which city is the Interlagos race circuit?",
+   "correct": "São Paulo",
+   "wrong": [
+    "Rio de Janeiro",
+    "Buenos Aires",
+    "Mexico City"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Which Grand Slam tennis tournament is played at Flushing Meadows?",
+   "correct": "US Open",
+   "wrong": [
+    "French Open",
+    "Wimbledon",
+    "Australian Open"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which Swiss village is the Lauberhorn downhill race held?",
+   "correct": "Wengen",
+   "wrong": [
+    "Adelboden",
+    "St. Moritz",
+    "Zermatt"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Which Italian football club is nicknamed \"The Old Lady\"?",
+   "correct": "Juventus",
+   "wrong": [
+    "AC Milan",
+    "Roma",
+    "Napoli"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Which London football club is nicknamed \"The Gunners\"?",
+   "correct": "Arsenal",
+   "wrong": [
+    "Chelsea",
+    "Tottenham Hotspur",
+    "Fulham"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Magnus Carlsen become famous?",
+   "correct": "Chess",
+   "wrong": [
+    "Darts",
+    "Biathlon",
+    "Golf"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Simone Biles become famous?",
+   "correct": "Gymnastics",
+   "wrong": [
+    "Athletics",
+    "Swimming",
+    "Figure skating"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Eliud Kipchoge become famous?",
+   "correct": "Marathon running",
+   "wrong": [
+    "Cycling",
+    "Boxing",
+    "Football"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Katie Ledecky become famous?",
+   "correct": "Swimming",
+   "wrong": [
+    "Gymnastics",
+    "Tennis",
+    "Athletics"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Armand Duplantis become famous?",
+   "correct": "Pole vault",
+   "wrong": [
+    "High jump",
+    "Javelin",
+    "Decathlon"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Ronnie O’Sullivan become famous?",
+   "correct": "Snooker",
+   "wrong": [
+    "Darts",
+    "Golf",
+    "Cricket"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Valentino Rossi become famous?",
+   "correct": "Motorcycle racing",
+   "wrong": [
+    "Road cycling",
+    "Alpine skiing",
+    "Sailing"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Kelly Slater become famous?",
+   "correct": "Surfing",
+   "wrong": [
+    "Skateboarding",
+    "Snowboarding",
+    "Sailing"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Tony Hawk become famous?",
+   "correct": "Skateboarding",
+   "wrong": [
+    "Surfing",
+    "BMX",
+    "Snowboarding"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Wayne Gretzky become famous?",
+   "correct": "Ice hockey",
+   "wrong": [
+    "Baseball",
+    "American football",
+    "Basketball"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Sachin Tendulkar become famous?",
+   "correct": "Cricket",
+   "wrong": [
+    "Field hockey",
+    "Badminton",
+    "Polo"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Jonah Lomu become famous?",
+   "correct": "Rugby",
+   "wrong": [
+    "Boxing",
+    "Cricket",
+    "Basketball"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Mikaela Shiffrin become famous?",
+   "correct": "Alpine skiing",
+   "wrong": [
+    "Biathlon",
+    "Figure skating",
+    "Snowboarding"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Usain Bolt become famous?",
+   "correct": "Sprinting",
+   "wrong": [
+    "Long jump",
+    "Boxing",
+    "Basketball"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Serena Williams become famous?",
+   "correct": "Tennis",
+   "wrong": [
+    "Golf",
+    "Gymnastics",
+    "Basketball"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Michael Jordan become famous?",
+   "correct": "Basketball",
+   "wrong": [
+    "American football",
+    "Boxing",
+    "Athletics"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Tiger Woods become famous?",
+   "correct": "Golf",
+   "wrong": [
+    "Tennis",
+    "Cricket",
+    "Baseball"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Tadej Pogačar become famous?",
+   "correct": "Road cycling",
+   "wrong": [
+    "Alpine skiing",
+    "Football",
+    "Tennis"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Ian Thorpe become famous?",
+   "correct": "Swimming",
+   "wrong": [
+    "Rowing",
+    "Rugby",
+    "Surfing"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Michael van Gerwen become famous?",
+   "correct": "Darts",
+   "wrong": [
+    "Snooker",
+    "Speed skating",
+    "Road cycling"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Lindsey Vonn become famous?",
+   "correct": "Alpine skiing",
+   "wrong": [
+    "Snowboarding",
+    "Figure skating",
+    "Gymnastics"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Marcel Hirscher become famous?",
+   "correct": "Alpine skiing",
+   "wrong": [
+    "Ski jumping",
+    "Biathlon",
+    "Luge"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Ole Einar Bjørndalen become famous?",
+   "correct": "Biathlon",
+   "wrong": [
+    "Ski jumping",
+    "Speed skating",
+    "Curling"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Marit Bjørgen become famous?",
+   "correct": "Cross-country skiing",
+   "wrong": [
+    "Speed skating",
+    "Handball",
+    "Ski jumping"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Yuzuru Hanyu become famous?",
+   "correct": "Figure skating",
+   "wrong": [
+    "Gymnastics",
+    "Judo",
+    "Ski jumping"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Shaun White become famous?",
+   "correct": "Snowboarding",
+   "wrong": [
+    "Surfing",
+    "Alpine skiing",
+    "BMX"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Marc Márquez become famous?",
+   "correct": "Motorcycle racing",
+   "wrong": [
+    "Football",
+    "Tennis",
+    "Road cycling"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Haile Gebrselassie become famous?",
+   "correct": "Long-distance running",
+   "wrong": [
+    "Sprinting",
+    "Boxing",
+    "Road cycling"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Allyson Felix become famous?",
+   "correct": "Sprinting",
+   "wrong": [
+    "Gymnastics",
+    "Tennis",
+    "Swimming"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Manny Pacquiao become famous?",
+   "correct": "Boxing",
+   "wrong": [
+    "Snooker",
+    "Judo",
+    "Wrestling"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Rory McIlroy become famous?",
+   "correct": "Golf",
+   "wrong": [
+    "Snooker",
+    "Rugby",
+    "Football"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Annika Sörenstam become famous?",
+   "correct": "Golf",
+   "wrong": [
+    "Tennis",
+    "Cross-country skiing",
+    "Swimming"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Jan-Ove Waldner become famous?",
+   "correct": "Table tennis",
+   "wrong": [
+    "Tennis",
+    "Ice hockey",
+    "Badminton"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Lin Dan become famous?",
+   "correct": "Badminton",
+   "wrong": [
+    "Table tennis",
+    "Gymnastics",
+    "Diving"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Teddy Riner become famous?",
+   "correct": "Judo",
+   "wrong": [
+    "Wrestling",
+    "Boxing",
+    "Weightlifting"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Alexander Karelin become famous?",
+   "correct": "Wrestling",
+   "wrong": [
+    "Weightlifting",
+    "Boxing",
+    "Ice hockey"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Yelena Isinbayeva become famous?",
+   "correct": "Pole vault",
+   "wrong": [
+    "Gymnastics",
+    "High jump",
+    "Tennis"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Javier Sotomayor become famous?",
+   "correct": "High jump",
+   "wrong": [
+    "Long jump",
+    "Boxing",
+    "Baseball"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Jan Železný become famous?",
+   "correct": "Javelin",
+   "wrong": [
+    "Discus",
+    "Ice hockey",
+    "Tennis"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Tom Brady become famous?",
+   "correct": "American football",
+   "wrong": [
+    "Baseball",
+    "Basketball",
+    "Ice hockey"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Babe Ruth become famous?",
+   "correct": "Baseball",
+   "wrong": [
+    "American football",
+    "Boxing",
+    "Golf"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Shane Warne become famous?",
+   "correct": "Cricket",
+   "wrong": [
+    "Rugby",
+    "Tennis",
+    "Surfing"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Kōhei Uchimura become famous?",
+   "correct": "Gymnastics",
+   "wrong": [
+    "Judo",
+    "Table tennis",
+    "Swimming"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Adam Peaty become famous?",
+   "correct": "Swimming",
+   "wrong": [
+    "Rowing",
+    "Boxing",
+    "Road cycling"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Alberto Tomba become famous?",
+   "correct": "Alpine skiing",
+   "wrong": [
+    "Bobsleigh",
+    "Football",
+    "Road cycling"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Adam Ondra become famous?",
+   "correct": "Climbing",
+   "wrong": [
+    "Ski jumping",
+    "Canoe slalom",
+    "Ice hockey"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Judit Polgár become famous?",
+   "correct": "Chess",
+   "wrong": [
+    "Fencing",
+    "Swimming",
+    "Tennis"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Sir Steve Redgrave win five Olympic gold medals?",
+   "correct": "Rowing",
+   "wrong": [
+    "Sailing",
+    "Cycling",
+    "Swimming"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Sir Chris Hoy become a multiple Olympic champion?",
+   "correct": "Track cycling",
+   "wrong": [
+    "Rowing",
+    "Athletics",
+    "Sailing"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In which sport did Tom Daley win Olympic gold?",
+   "correct": "Diving",
+   "wrong": [
+    "Swimming",
+    "Gymnastics",
+    "Trampoline"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What are Olympic gold medals mostly made of?",
+   "correct": "Silver",
+   "wrong": [
+    "Gold",
+    "Bronze",
+    "Copper"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "How many pieces does each player have at the start of a game of chess?",
+   "correct": "16",
+   "wrong": [
+    "12",
+    "14",
+    "20"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Which chess piece can jump over other pieces?",
+   "correct": "Knight",
+   "wrong": [
+    "Bishop",
+    "Rook",
+    "Queen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What is the valid target area in foil fencing?",
+   "correct": "The torso only",
+   "wrong": [
+    "The whole body",
+    "Everything above the waist",
+    "The arms only"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Which alpine skiing event reaches the highest speeds?",
+   "correct": "Downhill",
+   "wrong": [
+    "Slalom",
+    "Giant slalom",
+    "Super-G"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What is the disc used in ice hockey called?",
+   "correct": "Puck",
+   "wrong": [
+    "Jack",
+    "Pin",
+    "Discus"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What is the small target ball in lawn bowls called?",
+   "correct": "The jack",
+   "wrong": [
+    "The queen",
+    "The pin",
+    "The puck"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "What do curlers use to sweep the ice in front of the stone?",
+   "correct": "Brooms",
+   "wrong": [
+    "Gloves",
+    "Squeegees",
+    "Towels"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Which sport takes place on a \"piste\" that is 14 metres long?",
+   "correct": "Fencing",
+   "wrong": [
+    "Weightlifting",
+    "Wrestling",
+    "Archery"
+   ]
+  }
+ ]
+}
