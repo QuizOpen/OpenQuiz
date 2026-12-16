@@ -22,7 +22,7 @@
   </div>
   <div class="mid">
     <div class="vs" aria-hidden="true">VS</div>
-    <div class="muted mode">{mode}</div>
+    {#if mode}<div class="muted mode">{mode}</div>{/if}
   </div>
   <div class="side right">
     <div class="hop"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={88} /></div>

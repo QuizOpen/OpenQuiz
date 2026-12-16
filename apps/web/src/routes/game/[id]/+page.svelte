@@ -259,7 +259,8 @@
   const opponentName = $derived(detail?.opponent?.nickname ?? (detail?.status === 'waiting' ? '…' : t('common.deletedPlayer')));
   const me = $derived({ id: session.account?.id ?? null, avatar: session.account?.avatar ?? null, flame: flameDays(session.account?.streakDays ?? 0), nickname: session.account?.nickname ?? t('game.you') });
   const opponent = $derived({ id: detail?.opponent?.id ?? null, avatar: detail?.opponent?.avatar ?? null, flame: detail?.opponent?.flame ?? 0, nickname: opponentName });
-  const modeLabel = $derived(detail?.mode === 'random' ? t('common.randomOpponent') : t('game.friendGame'));
+  /** Nur die Zufallspartie wird benannt; bei allen anderen bleibt das Label leer. */
+  const modeLabel = $derived(detail?.mode === 'random' ? t('common.randomOpponent') : '');
   /** Zu Beginn (noch keine eigene Antwort) stehen sich die Avatare groß gegenüber, außerhalb einer laufenden Frage. */
   const duelStart = $derived(
     detail?.status === 'active' && !!view && view.rounds.every((r) => r.myAnswers.length === 0) && !question && !intro,
@@ -412,7 +413,7 @@
       <LevelMedal delayMs={1500} />
       <div class="card result">
         <h1 class={result.cls}>{result.text}</h1>
-        <p class="muted mode">{modeLabel}{#if detail.eloChange !== null}&nbsp;· Elo {signed(detail.eloChange)}{/if}</p>
+        {#if modeLabel}<p class="muted mode">{modeLabel}{#if detail.eloChange !== null}&nbsp;· Elo {signed(detail.eloChange)}{/if}</p>{/if}
         {#if detail.status === 'forfeited'}<p class="muted mode">{t('game.forfeited')}</p>{/if}
         <div class="finale" class:draw={view.winner === 'draw'}>
           {#each [{ p: me, slot: mySlot }, { p: opponent, slot: mySlot === 0 ? 1 : 0 }] as side (side.slot)}
