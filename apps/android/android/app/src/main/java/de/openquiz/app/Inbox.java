@@ -11,7 +11,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/** Fragt das Postfach des Servers ab und zeigt neue Einträge an; gemeinsam genutzt von PollWorker und ListenService. */
+/** Fragt das Postfach des Servers ab und zeigt neue Einträge an oder überspringt sie; genutzt von PollWorker, ListenService und MainActivity. */
 final class Inbox {
     /** Sitzung abgelaufen, die Zugangsdaten sind gelöscht. */
     static final int UNAUTHORIZED = -1;
@@ -24,6 +24,44 @@ final class Inbox {
     private static final Object LOCK = new Object();
 
     private Inbox() {}
+
+    /**
+     * Merkt sich alles, was jetzt im Postfach liegt, als gesehen, ohne es anzuzeigen. Für das Öffnen der App: Sonst meldete
+     * der nächste Abruf noch, was der Spieler gerade in der App sieht. Blockiert, also nicht im Hauptthread aufrufen.
+     */
+    static void markSeen(Prefs prefs) {
+        String server = prefs.serverUrl();
+        String token = prefs.token();
+        if (server == null || token == null) return;
+
+        HttpURLConnection conn = null;
+        try {
+            conn = (HttpURLConnection) new URL(server + "/api/notifications?after=" + Math.max(prefs.lastId(), 0)).openConnection();
+            conn.setConnectTimeout(15_000);
+            conn.setReadTimeout(15_000);
+            conn.setRequestProperty("Authorization", "Bearer " + token);
+            if (conn.getResponseCode() != 200) return;
+            long latest = new JSONObject(read(conn)).getLong("latestId");
+            synchronized (LOCK) {
+                // Inzwischen abgemeldet oder anders angemeldet: Der Stand gehört zur alten Sitzung.
+                if (!token.equals(prefs.token())) return;
+                if (latest > prefs.lastId()) prefs.setLastId(latest);
+            }
+        } catch (IOException | JSONException e) {
+            // Nicht erreichbar: Dann zeigt der nächste Abruf die Einträge doch noch.
+        } finally {
+            if (conn != null) conn.disconnect();
+        }
+    }
+
+    private static String read(HttpURLConnection conn) throws IOException {
+        StringBuilder sb = new StringBuilder();
+        try (BufferedReader r = new BufferedReader(new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8))) {
+            String line;
+            while ((line = r.readLine()) != null) sb.append(line);
+        }
+        return sb.toString();
+    }
 
     /**
      * Ein Abruf. Mit {@code waitSeconds > 0} hält der Server die Anfrage offen, bis etwas Neues da ist (Long-Polling).
@@ -53,12 +91,7 @@ final class Inbox {
             }
             if (status != 200) return RETRY;
 
-            StringBuilder sb = new StringBuilder();
-            try (BufferedReader r = new BufferedReader(new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8))) {
-                String line;
-                while ((line = r.readLine()) != null) sb.append(line);
-            }
-            JSONObject body = new JSONObject(sb.toString());
+            JSONObject body = new JSONObject(read(conn));
             JSONArray items = body.getJSONArray("items");
             synchronized (LOCK) {
                 long known = prefs.lastId();

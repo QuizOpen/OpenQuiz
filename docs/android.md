@@ -38,6 +38,13 @@ Ein Tipp auf eine Benachrichtigung öffnet die Partie: `NotificationHelper` gibt
 `NotifyPlugin` meldet ihn wie einen App Link an die Oberfläche (`app-link.ts` lässt nur eine Partie-ID zu). Dafür steht kein
 Filter im Manifest, der Intent geht direkt an `MainActivity`.
 
+### Meldungen beim Öffnen der App
+
+Kommt die App in den Vordergrund, entfernt `MainActivity` alle Partie-Meldungen aus der Leiste (Kanal `games`; die Dauermeldung
+des Vordergrunddienstes bleibt). Die `fdroid`-Variante merkt sich dabei außerdem den Stand des Postfachs (`Inbox.markSeen`),
+sonst zeigte der nächste Abruf noch Meldungen zu dem, was man gerade in der App gesehen hat. Meldungen des Browsers kann die
+App nicht entfernen.
+
 ## Bauen
 
 Ohne lokales JDK und Android SDK, nur mit Node 24 und Docker:
@@ -109,6 +116,20 @@ Wer nur testen will, trägt den Debug-Fingerabdruck zusätzlich in `ANDROID_CERT
 zeigt auf dem Gerät `adb shell pm get-app-links de.openquiz.app` (Play-Variante: `de.openquiz.app.play`; `verified` bei `www.openquiz.de`). Schlägt das fehl, lässt sich der Link
 unter Einstellungen → Apps → OpenQuiz → „Standardmäßig öffnen“ → Links hinzufügen von Hand freigeben. Ohne die App öffnet der
 Link wie bisher die Web-Oberfläche. Der Code aus der E-Mail funktioniert weiterhin.
+
+## Keine doppelten Benachrichtigungen mit der PWA
+
+Wer im Browser Web-Push erlaubt hat und danach die App installiert, bekäme jede Meldung zweimal. Deshalb meldet die
+Weboberfläche ihr Web-Push-Abo ab, sobald Chrome auf Android ihr die App als installiert nennt, und wieder an, wenn die App
+weg ist (`apps/web/src/lib/app-handover.ts`). Im Nutzermenü lässt es sich trotz App wieder einschalten. Zwei Dinge gehören
+zusammen:
+
+- `related_applications` in `apps/web/static/manifest.webmanifest` nennt beide applicationIds.
+- Die App nennt ihre Domain in `asset_statements` (`build.gradle`, aus demselben `APP_LINK_HOST` wie die App Links). Eine für
+  eine andere Domain gebaute App erkennt die PWA nicht, dort bleibt Web-Push an.
+
+Die Prüfung läuft beim Öffnen der PWA und wenn sie wieder in den Vordergrund kommt. Sie sagt nur, dass die App installiert
+ist, nicht, dass man dort angemeldet ist. Browser ohne `getInstalledRelatedApps` ändern nichts.
 
 ## Lizenzen
 
