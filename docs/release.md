@@ -13,8 +13,24 @@ auf `main` startet: in GitHub unter Actions → CI → „Run workflow“, oder
 gh workflow run ci.yml --ref main
 ```
 
-Claude-Sessions stoßen ein Release nur an, wenn der Nutzer darum bittet. Vorher nennen sie die Pull Requests seit dem
-letzten Tag und die Version, die herauskommt; danach prüfen sie, ob der Lauf grün ist (`gh run watch`).
+Claude-Sessions stoßen ein Release nur an, wenn der Nutzer darum bittet („mach ein Release“), und dann vollständig:
+
+1. Die Pull Requests seit dem letzten Tag und die Version nennen, die herauskommt.
+2. Die CI starten und prüfen, ob der Lauf grün ist (`gh run watch`).
+3. Das App Bundle für Google Play bauen (siehe unten). Gehört zu jedem Release, auch wenn sich an der App nichts geändert hat.
+4. Dem Nutzer den Pfad zur `.aab` und Versionshinweise für die Play Console nennen (Deutsch und Englisch, je höchstens
+   500 Zeichen, aus Sicht der Spieler).
+
+## App Bundle für Google Play
+
+```bash
+scripts/play-build.sh
+```
+
+Baut den neuesten Release-Tag (oder den übergebenen: `scripts/play-build.sh v1.29.1`) signiert und mit Firebase, prüft
+Signatur und Firebase-Konfiguration und nennt am Ende die Datei `openquiz-play-<Version>.aab`. Das läuft lokal und nicht
+in der CI, weil Upload-Schlüssel (`~/.openquiz-signing/`) und `google-services.json` nur auf diesem Rechner liegen.
+Hochgeladen wird von Hand in der Play Console.
 
 ## Ablauf eines Releases
 
