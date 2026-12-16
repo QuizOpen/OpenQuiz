@@ -1,10 +1,22 @@
 # Versionen und Releases
 
 Die Version der App steht in keiner Datei. Sie ist der Git-Tag `v<major>.<minor>.<patch>` ([SemVer](https://semver.org/lang/de/)),
-und die CI setzt ihn bei jedem Push auf `main`. So gibt es keine Versionsänderung, die in Pull Requests kollidiert,
+und die CI setzt ihn, wenn ein Release angestoßen wird. So gibt es keine Versionsänderung, die in Pull Requests kollidiert,
 und keinen Bot-Commit auf `main`.
 
-## Ablauf bei einem Merge auf `main`
+## Release anstoßen
+
+Ein Merge auf `main` wird nur getestet und veröffentlicht nichts. Ein Release entsteht, wenn jemand die CI von Hand
+auf `main` startet: in GitHub unter Actions → CI → „Run workflow“, oder
+
+```bash
+gh workflow run ci.yml --ref main
+```
+
+Claude-Sessions stoßen ein Release nur an, wenn der Nutzer darum bittet. Vorher nennen sie die Pull Requests seit dem
+letzten Tag und die Version, die herauskommt; danach prüfen sie, ob der Lauf grün ist (`gh run watch`).
+
+## Ablauf eines Releases
 
 1. Alle Tests sind grün (Job `test`).
 2. Job `release` bestimmt die nächste Version (`scripts/version.ts next`), setzt den Tag und legt ein GitHub-Release
@@ -13,7 +25,7 @@ und keinen Bot-Commit auf `main`.
    (ohne `v`) und `:sha-<commit>`. Das Image trägt die Version im Label `org.opencontainers.image.version`;
    `scripts/deploy.sh` nennt sie am Ende.
 
-Der erste Tag ist `v1.1.0`; danach zählt jeder Merge hoch.
+Der erste Tag ist `v1.1.0`; danach zählt jedes Release einmal hoch, egal wie viele Pull Requests es enthält.
 
 ## Welche Stufe? Labels am Pull Request
 
@@ -30,8 +42,7 @@ Der Pull Request bekommt das Label vor dem Merge; bei Claude-Sessions setzt es d
 gh label create breaking --color B60205 --description "Inkompatible Änderung (hebt die Hauptversion)"
 ```
 
-Zählen mehrere Pull Requests seit dem letzten Tag (ein Lauf der CI fiel aus oder wurde übersprungen), gilt die höchste Stufe
-aller. Von Hand erzwingen: `BUMP=minor node scripts/version.ts next` zeigt, was herauskäme; in der CI setzt man `BUMP` im Job `release`.
+Ein Release enthält in der Regel mehrere Pull Requests; es gilt die höchste Stufe aller seit dem letzten Tag. Von Hand erzwingen: `BUMP=minor node scripts/version.ts next` zeigt, was herauskäme; in der CI setzt man `BUMP` im Job `release`.
 
 ## Wo die Version erscheint
 

@@ -14,6 +14,11 @@ on:
 permissions:
   contents: read
 
+# Ein neuer Push auf einen Pull Request bricht dessen laufenden Lauf ab.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   # Der ganze Baum aus package-lock.json, auch Werkzeuge wie die Capacitor-CLI.
   # Ab Schweregrad high schlägt der Check fehl; low und moderate stehen nur im Log.

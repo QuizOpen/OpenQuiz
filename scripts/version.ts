@@ -1,5 +1,5 @@
 // Version der App. Sie steht in keiner Datei, sondern in den Git-Tags `v<major>.<minor>.<patch>`:
-// Die CI setzt den Tag bei jedem Push auf main (siehe docs/release.md).
+// Die CI setzt den Tag, wenn ein Release angestoßen wird (siehe docs/release.md).
 //
 //   node scripts/version.ts        Version dieses Checkouts: genau auf einem Tag `0.3.1`, sonst `0.3.1+4.gabc1234`
 //   node scripts/version.ts next   Version des nächsten Releases (nur in der CI, braucht gh und alle Tags)
