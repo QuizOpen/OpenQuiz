@@ -68,7 +68,7 @@ Eine Karte statt zwei, darunter die Runden.
    - „Bilanz gegen Mia 3 : 2“ mit schmalem Balken
    - „+3 Ligapunkte · Familie, Büro“ (alle Clubs in einer Zeile, weil die Punkte überall gleich sind)
    - „Verein: diese Woche schon 3 Partien gewertet“, nur wenn man sonst Punkte bekommen hätte
-   - „Als Freund speichern“, nur solange der Gegner keiner ist
+   - „Als Freund speichern“, nur solange der Gegner keiner ist (in der laufenden Partie steht es unter den Runden, außer während einer Frage)
 4. **Ein Hauptknopf** „Revanche“, darunter „Nächste Partie“ (wenn man anderswo dran ist) und als Textlinks „Neuer Gegner“ und „Zur Startseite“.
 
 Ohne Ligapunkte (Niederlage) fehlt die Club-Zeile. Höchstens zwei Club-Zeilen, gleich in wie vielen Clubs beide sind.

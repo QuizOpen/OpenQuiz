@@ -372,6 +372,17 @@ describe('Freunde', () => {
     expect(await listFriends(deps, b)).toEqual([]);
   });
 
+  it('nimmt einen Gegner schon während der laufenden Partie auf', async () => {
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db);
+    const { inviteCode } = await createFriendGame(deps, a);
+    const { gameId } = await joinFriendGame(deps, inviteCode, b);
+    expect(await getGame(deps, gameId, a)).toMatchObject({ status: 'active', opponentIsFriend: false });
+    await addFriend(deps, a, b);
+    expect(await getGame(deps, gameId, a)).toMatchObject({ status: 'active', opponentIsFriend: true });
+    expect(await listFriends(deps, a)).toMatchObject([{ id: b, gameId }]);
+  });
+
   it('nimmt nur Spieler auf, gegen die man gespielt hat, nicht sich selbst und keine Blockierten', async () => {
     const a = await makeAccount(deps.db);
     const b = await makeAccount(deps.db);

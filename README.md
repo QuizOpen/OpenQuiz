@@ -90,7 +90,7 @@ you do not wait, you carry on with your next game. The clock only starts when yo
 share menu directly): anyone who opens it can accept the challenge right away – **without an account**. The link never
 expires and can be used any number of times; every new visitor starts a new game against you.
 
-After a game together you can **save your opponent as a friend**. Your friends list shows running games and lets you
+You can **save your opponent as a friend** during a game or after it. Your friends list shows running games and lets you
 challenge again with one tap; after any game you can also start a **rematch** directly,
 even against a random opponent. A rematch is always an unrated friend game. Whoever is invited to a
 rematch can **decline** it as long as they have not answered a question yet: the game is then cancelled and does not count
