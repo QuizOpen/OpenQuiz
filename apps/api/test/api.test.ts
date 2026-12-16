@@ -750,6 +750,72 @@ describe('Benachrichtigungen über die API', () => {
     expect((await call('DELETE', '/api/push/subscriptions', { token, body: sub })).status).toBe(200);
   });
 
+  describe('beim Abmelden', () => {
+    const email = 'zwei-geraete@example.com';
+    async function login(token?: string) {
+      expect((await call('POST', '/api/auth/request', { token, body: { email } })).status).toBe(200);
+      const res = await call('POST', '/api/auth/verify-code', { token, body: { email, code: lastLogin(env.mailer).code } });
+      expect(res.status).toBe(200);
+      return res.body.sessionToken as string;
+    }
+    async function register(token: string, body: { channel: string; endpoint: string; keys?: object }) {
+      expect((await call('POST', '/api/push/subscriptions', { token, body })).status).toBe(201);
+    }
+    async function endpoints() {
+      const { rows } = await env.deps.db.query<{ endpoint: string }>(
+        `SELECT p.endpoint FROM push_subscriptions p JOIN accounts a ON a.id = p.account_id
+          WHERE a.email = $1 ORDER BY p.endpoint`,
+        [email],
+      );
+      return rows.map((r) => r.endpoint);
+    }
+    const fcm = { channel: 'fcm', endpoint: 'fcm-token-handy' };
+    const webpush = { channel: 'webpush', endpoint: 'https://push.example/browser', keys: { p256dh: 'p', auth: 'a' } };
+
+    it.each([
+      ['FCM', fcm, webpush],
+      ['Web-Push', webpush, fcm],
+    ])('endet das Abo dieses Geräts (%s), das eines anderen Geräts bleibt', async (_, mine, other) => {
+      const here = await login();
+      const there = await login();
+      await register(here, mine);
+      await register(there, other);
+      expect(await endpoints()).toHaveLength(2);
+
+      expect((await call('POST', '/api/auth/logout', { token: here })).status).toBe(200);
+      expect(await endpoints()).toEqual([other.endpoint]);
+    });
+
+    it('registriert erneutes Anmelden das Gerät wieder', async () => {
+      const first = await login();
+      await register(first, fcm);
+      await call('POST', '/api/auth/logout', { token: first });
+      expect(await endpoints()).toEqual([]);
+
+      await register(await login(), fcm);
+      expect(await endpoints()).toEqual([fcm.endpoint]);
+    });
+
+    it('zählt die Sitzung, die das Gerät zuletzt gemeldet hat', async () => {
+      const guest = await newGuest();
+      await register(guest.token, fcm);
+      const token = await login(guest.token);
+      await register(token, fcm);
+
+      await call('POST', '/api/auth/logout', { token });
+      expect(await endpoints()).toEqual([]);
+    });
+
+    it('lässt ein Abo stehen, das inzwischen eine neuere Sitzung gemeldet hat', async () => {
+      const old = await login();
+      await register(old, fcm);
+      await register(await login(), fcm);
+
+      await call('POST', '/api/auth/logout', { token: old });
+      expect(await endpoints()).toEqual([fcm.endpoint]);
+    });
+  });
+
   it('liefert das Postfach seit der letzten ID', async () => {
     const a = await newGuest('Alice');
     const b = await newGuest('Bob');
