@@ -110,6 +110,7 @@ erDiagram
         push_channel channel "UK zusammen mit endpoint"
         text endpoint "URL oder FCM-Token"
         jsonb keys "optional, nur Web-Push"
+        smallint client_version "bekannte Arten von Benachrichtigungen"
         text session_hash "Sitzung der letzten Meldung, Abmelden löscht das Abo"
         timestamptz created_at
     }
@@ -208,6 +209,7 @@ erDiagram
     games             |o--o{ mastery_awards    : "bringt"
     accounts          ||--o{ notifications     : "empfängt"
     games             |o--o{ notifications     : "betrifft"
+    club_invitations  |o--o{ notifications     : "meldet"
 
     games {
         uuid id PK
@@ -289,6 +291,7 @@ erDiagram
         uuid account_id FK
         text kind
         uuid game_id FK "optional"
+        uuid club_invitation_id FK "optional"
         timestamptz created_at
     }
 ```

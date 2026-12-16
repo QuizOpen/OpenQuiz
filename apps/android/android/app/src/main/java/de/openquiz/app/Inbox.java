@@ -20,6 +20,9 @@ final class Inbox {
     /** Antwort nicht lesbar, ein neuer Versuch ändert daran nichts. */
     static final int FAILED = -3;
 
+    /** Welche Arten von Meldungen {@link NotificationHelper} kennt; der Server liefert keine neueren. Wie in `native.ts`. */
+    private static final int NOTIFICATION_VERSION = 2;
+
     /** Verhindert, dass Worker und Dienst denselben Eintrag zweimal anzeigen. */
     private static final Object LOCK = new Object();
 
@@ -78,7 +81,7 @@ final class Inbox {
         int wait = last < 0 ? 0 : waitSeconds;
         HttpURLConnection conn = null;
         try {
-            String query = "?after=" + Math.max(last, 0) + (wait > 0 ? "&wait=" + wait : "");
+            String query = "?v=" + NOTIFICATION_VERSION + "&after=" + Math.max(last, 0) + (wait > 0 ? "&wait=" + wait : "");
             conn = (HttpURLConnection) new URL(server + "/api/notifications" + query).openConnection();
             conn.setConnectTimeout(15_000);
             conn.setReadTimeout(wait * 1000 + 15_000);

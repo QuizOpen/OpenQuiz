@@ -33,7 +33,7 @@ beforeEach(async () => {
 });
 
 const payload: PushPayload = { kind: 'your_turn', gameId: 'g1', url: '/game/g1', title: 'Du bist dran', body: 'Alice hat gespielt.' };
-const sub = (over: Partial<Subscription> = {}): Subscription => ({ id: 's1', accountId: 'a', channel: 'unifiedpush', endpoint: 'https://push.example/up/abc', keys: null, ...over });
+const sub = (over: Partial<Subscription> = {}): Subscription => ({ id: 's1', accountId: 'a', channel: 'unifiedpush', endpoint: 'https://push.example/up/abc', keys: null, clientVersion: 1, ...over });
 
 describe('Netzwerk-Schutz', () => {
   it.each([

@@ -25,7 +25,7 @@ import {
   startRematch,
   submitAnswer,
   type GameDeps,
-  type NotificationKind,
+  type NotificationEvent,
 } from '../src/games';
 import { getPlayerStats } from '../src/progression';
 import { createTestEnv, makeAccount, playFriendGame, playOut, seedQuestions, shownIndex, type TestEnv, makeUser } from './helpers';
@@ -36,7 +36,7 @@ const DAY = 86_400_000;
 
 let env: TestEnv;
 let deps: GameDeps;
-let events: { accountId: string; gameId: string; kind: NotificationKind }[];
+let events: NotificationEvent[];
 
 beforeEach(async () => {
   env = await createTestEnv();

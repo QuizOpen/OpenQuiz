@@ -26,6 +26,12 @@ export interface LiveState {
 
 const Notify = registerPlugin<NotifyPlugin>('Notify');
 
+/**
+ * Welche Arten von Benachrichtigungen die App anzeigen kann (`NotificationHelper`); der Server schickt ihr keine neueren.
+ * 2: Clubeinladungen. Dieselbe Zahl schickt der Hintergrund-Abruf in `Inbox.java`.
+ */
+const NOTIFICATION_VERSION = 2;
+
 /** Nach Anmeldung bzw. App-Start aufrufen. */
 export async function syncNative(token: string | null): Promise<void> {
   if (!APP_MODE) return;
@@ -36,7 +42,7 @@ export async function syncNative(token: string | null): Promise<void> {
     }
     await Notify.setCredentials({ serverUrl: serverUrl(), token });
     const { token: fcm } = await Notify.getFcmToken();
-    if (fcm) await api('POST', '/push/subscriptions', { body: { channel: 'fcm', endpoint: fcm } });
+    if (fcm) await api('POST', '/push/subscriptions', { body: { channel: 'fcm', endpoint: fcm, version: NOTIFICATION_VERSION } });
   } catch {
     // Plugin nicht vorhanden (z. B. Browser-Test der App-Variante) oder Server nicht erreichbar: ignorieren.
   }

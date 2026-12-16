@@ -23,6 +23,8 @@ Wer in keinem **Club** ist, sieht fast nichts davon. Es gibt keine neue Navigati
 - Die Grenzen (30 Mitglieder, 10 Clubs) gelten beim Annehmen. In einen Club, der schon voll ist, lässt sich nicht einladen.
 - Eine offene Einladung verfällt, wenn der Einladende den Club verlässt, der Club aufgelöst wird oder einer den anderen blockiert.
 - Tritt der Eingeladene bei, auch über den Clublink, ist die Einladung erledigt. Wird er später entfernt, kann er neu eingeladen werden.
+- Eine neue Einladung löst eine Benachrichtigung aus, von derselben Person höchstens eine am Tag: Freundschaften sind einseitig, und mit neuen Clubs ließe sich sonst beliebig oft klingeln. Die Einladung selbst steht in jedem Fall auf der Startseite.
+- Android-Apps bauen den Text ihrer Benachrichtigungen selbst. Sie melden dem Server deshalb, welche Arten sie kennen (`version` am FCM-Token, `v` beim Abruf des Postfachs); ältere bekommen diese nicht. Eine neue Art braucht dort die nächste Version.
 
 ### Gründer
 
@@ -48,7 +50,7 @@ Wer in keinem **Club** ist, sieht fast nichts davon. Es gibt keine neue Navigati
 - Die Herausforderung aus dem Club kann **abgelehnt** werden wie eine **Revanche**, solange man keine Frage beantwortet hat.
 - Haben sich zwei Mitglieder blockiert, bleiben beide im Club und in der Rangliste, ohne „Spielen“ zueinander.
 - Die Partie-Limits (Gäste 5, registriert 30) gelten unverändert.
-- Es gibt keine neuen Arten von Benachrichtigungen, auch nicht für eine **Clubeinladung**.
+- Für Clubpartien gibt es keine eigenen Benachrichtigungen. Die einzige, die zu Clubs gehört, meldet eine **Clubeinladung**.
 
 ## Oberfläche
 
@@ -171,7 +173,7 @@ Flamme und Rahmen erscheinen überall, wo ein Avatar steht: Clubseite und Vorwoc
 
 ## Nicht in diesem Konzept
 
-Club gegen Club, Chat, Clubbilder, neue Benachrichtigungen, Beitrittsanfragen, Moderationsansicht für Clubnamen.
+Club gegen Club, Chat, Clubbilder, Benachrichtigungen über Clubpartien und Ranglisten, Beitrittsanfragen, Moderationsansicht für Clubnamen.
 
 ## Bewusst in Kauf genommen
 

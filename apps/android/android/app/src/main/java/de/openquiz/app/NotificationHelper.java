@@ -42,6 +42,7 @@ final class NotificationHelper {
             case "idle": return "Lange nicht gesehen";
             case "last_call": return "Letzte Chance";
             case "streak": return "Deine Serie wartet";
+            case "club_invitation": return "Einladung in einen Club";
             default: return "OpenQuiz";
         }
     }
@@ -55,6 +56,7 @@ final class NotificationHelper {
             case "idle": return "Du bist in einer Partie am Zug.";
             case "last_call": return "Eine Partie läuft in weniger als 4 Stunden ab.";
             case "streak": return "Du bist am Zug. Beantworte heute eine Frage, um deine Serie zu halten.";
+            case "club_invitation": return "Ein Freund lädt dich in einen Club ein. Sieh nach.";
             default: return "";
         }
     }
@@ -67,6 +69,8 @@ final class NotificationHelper {
         Intent open = new Intent(context, MainActivity.class).setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         // Mit der Partie als Daten führt der Tipp dorthin (NotifyPlugin meldet den Link der Oberfläche).
         if (gameId != null) open.setAction(Intent.ACTION_VIEW).setData(Uri.parse("openquiz://game/" + gameId));
+        // Eine Clubeinladung steht auf der Startseite, egal wo die App zuletzt war.
+        else if ("club_invitation".equals(kind)) open.setAction(Intent.ACTION_VIEW).setData(Uri.parse("openquiz://invitations"));
         PendingIntent pending = PendingIntent.getActivity(context, 0, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         android.app.Notification n = new NotificationCompat.Builder(context, CHANNEL_ID)
                 .setSmallIcon(R.mipmap.ic_launcher)

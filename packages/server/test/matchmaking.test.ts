@@ -12,13 +12,13 @@ import {
   purgeStaleQueue,
   submitAnswer,
   type GameDeps,
-  type NotificationKind,
+  type NotificationEvent,
 } from '../src/games';
 import { createTestEnv, makeAccount, playOut as playOutSteps, seedQuestions, shownIndex, type TestEnv } from './helpers';
 
 let env: TestEnv;
 let deps: GameDeps;
-let events: { accountId: string; gameId: string; kind: NotificationKind }[];
+let events: NotificationEvent[];
 
 beforeEach(async () => {
   env = await createTestEnv();

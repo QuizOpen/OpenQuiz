@@ -956,6 +956,19 @@ describe('Clubeinladungen', () => {
     expect((await call('POST', `/api/clubs/${family}/invitations`, { token: lena.token, body: { accountId: 'kein-konto' } })).status).toBe(400);
     expect((await call('GET', '/api/club-invitations')).status).toBe(401);
   });
+
+  it('gibt die Benachrichtigung nur an Apps, die sie kennen, und merkt sich die Version eines Geräts', async () => {
+    const ben = await newGuest('Ben');
+    const db = env.deps.db;
+    await db.query("INSERT INTO notifications (account_id, kind, created_at) VALUES ($1, 'club_invitation', $2)", [ben.id, env.clock.now]);
+    expect((await call('GET', '/api/notifications', { token: ben.token })).body.items).toEqual([]);
+    expect((await call('GET', '/api/notifications?v=2', { token: ben.token })).body.items).toEqual([
+      expect.objectContaining({ kind: 'club_invitation', gameId: null }),
+    ]);
+
+    expect((await call('POST', '/api/push/subscriptions', { token: ben.token, body: { channel: 'fcm', endpoint: 'token-1', version: 2 } })).status).toBe(201);
+    expect((await db.query('SELECT client_version FROM push_subscriptions')).rows).toEqual([{ client_version: 2 }]);
+  });
 });
 
 describe('Langsame Anfragen', () => {

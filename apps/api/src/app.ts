@@ -300,6 +300,8 @@ export function createApp(ctx: ApiContext) {
     channel: z.enum(['webpush', 'unifiedpush', 'fcm']),
     endpoint: z.string().max(4096),
     keys: z.object({ p256dh: z.string().max(200), auth: z.string().max(100) }).nullish(),
+    // Welche Arten von Benachrichtigungen die App kennt; ohne Angabe Version 1.
+    version: z.number().int().min(1).max(1000).optional(),
   });
 
   const gameId = (c: Context) => idSchema.parse(c.req.param('id'));
@@ -451,12 +453,14 @@ export function createApp(ctx: ApiContext) {
 
     // Postfach zum Abfragen (F-Droid-App ohne Google-Dienste): nur Neues seit der letzten ID.
     // Mit `wait=<Sekunden>` (höchstens 30) hält der Server die Anfrage offen, bis etwas Neues da ist.
+    // `v=<Version>` sagt, welche Arten die App kennt; ältere Apps schicken nichts und bekommen die neueren nicht.
     .get('/api/notifications', async (c) => {
       const account = requireAccount(c);
       const after = Math.max(0, Number(c.req.query('after') ?? 0) || 0);
       const wait = Math.min(Math.max(Number(c.req.query('wait') ?? 0) || 0, 0), 30);
-      if (wait === 0) return c.json(await listNotifications(services.db, account.id, after));
-      return c.json(await waitForNotifications(services.db, account.id, after, { waitMs: wait * 1000, signal: c.req.raw.signal }));
+      const version = Math.min(Math.max(Math.trunc(Number(c.req.query('v') ?? 1)) || 1, 1), 1000);
+      if (wait === 0) return c.json(await listNotifications(services.db, account.id, after, { version }));
+      return c.json(await waitForNotifications(services.db, account.id, after, { waitMs: wait * 1000, signal: c.req.raw.signal, version }));
     })
 
     // --- Blockieren -------------------------------------------------------------

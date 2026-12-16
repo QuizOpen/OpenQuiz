@@ -51,6 +51,11 @@ describe('Benachrichtigung in der App', () => {
     expect(appPathForLink(`openquiz://game/${id}`)).toBe(`/game/${id}`);
   });
 
+  it('führt bei einer Clubeinladung zur Startseite', () => {
+    expect(appPathForLink('openquiz://invitations')).toBe('/');
+    expect(appPathForLink('openquiz://invitations/../admin')).toBeNull();
+  });
+
   it('ignoriert alles, was keine Partie-ID ist', () => {
     expect(appPathForLink('openquiz://game/../login')).toBeNull();
     expect(appPathForLink(`openquiz://game/${id}/forfeit`)).toBeNull();

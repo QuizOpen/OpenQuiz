@@ -19,6 +19,8 @@ export interface SubscribeInput {
   channel: PushChannel;
   endpoint: string;
   keys?: { p256dh: string; auth: string } | null;
+  /** Meldet die Android-App mit ihrem Token; ohne Angabe gilt Version 1. */
+  version?: number;
 }
 
 /**
@@ -57,11 +59,20 @@ export async function addSubscription(
   }
   // Ein Gerät kann nur zu einem Konto gehören: bei neuem Login wechselt die Zuordnung.
   await db.query(
-    `INSERT INTO push_subscriptions (account_id, channel, endpoint, keys, created_at, session_hash)
-     VALUES ($1, $2, $3, $4::jsonb, $5, $6)
+    `INSERT INTO push_subscriptions (account_id, channel, endpoint, keys, created_at, session_hash, client_version)
+     VALUES ($1, $2, $3, $4::jsonb, $5, $6, $7)
      ON CONFLICT (channel, endpoint) DO UPDATE
-       SET account_id = EXCLUDED.account_id, keys = EXCLUDED.keys, session_hash = EXCLUDED.session_hash`,
-    [accountId, input.channel, input.endpoint, input.keys ? JSON.stringify(input.keys) : null, now, sessionToken ? sha256(sessionToken) : null],
+       SET account_id = EXCLUDED.account_id, keys = EXCLUDED.keys, session_hash = EXCLUDED.session_hash,
+           client_version = EXCLUDED.client_version`,
+    [
+      accountId,
+      input.channel,
+      input.endpoint,
+      input.keys ? JSON.stringify(input.keys) : null,
+      now,
+      sessionToken ? sha256(sessionToken) : null,
+      input.version ?? 1,
+    ],
   );
 }
 
@@ -80,8 +91,8 @@ export async function removeSubscription(db: Queryable, accountId: string, chann
 
 export async function listSubscriptions(db: Queryable, accountId: string): Promise<Subscription[]> {
   const { rows } = await db.query<Record<string, any>>(
-    'SELECT id, account_id, channel, endpoint, keys FROM push_subscriptions WHERE account_id = $1',
+    'SELECT id, account_id, channel, endpoint, keys, client_version FROM push_subscriptions WHERE account_id = $1',
     [accountId],
   );
-  return rows.map((r) => ({ id: r.id, accountId: r.account_id, channel: r.channel, endpoint: r.endpoint, keys: r.keys ?? null }));
+  return rows.map((r) => ({ id: r.id, accountId: r.account_id, channel: r.channel, endpoint: r.endpoint, keys: r.keys ?? null, clientVersion: r.client_version }));
 }

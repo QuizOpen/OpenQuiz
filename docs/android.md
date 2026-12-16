@@ -34,7 +34,12 @@ Eintrag nicht doppelt angezeigt wird.
 
 UnifiedPush ist serverseitig vorbereitet (`channel: "unifiedpush"`), die App nutzt es noch nicht.
 
-Ein Tipp auf eine Benachrichtigung öffnet die Partie: `NotificationHelper` gibt dem Intent `openquiz://game/<id>` mit,
+Die Texte der Benachrichtigungen stehen in `NotificationHelper`, der Server schickt nur die Art. Damit eine installierte App
+keine leere Meldung zeigt, bekommt sie nur Arten, die sie kennt: Bei einer neuen Art steigt `NOTIFICATION_VERSION` in `Inbox.java`
+und in `apps/web/src/lib/native.ts`, und der Server trägt die Art in `SINCE_VERSION` (`packages/server/src/push/types.ts`) ein.
+
+Ein Tipp auf eine Clubeinladung öffnet die Startseite (`openquiz://invitations`).
+Ein Tipp auf eine Benachrichtigung zu einer Partie öffnet die Partie: `NotificationHelper` gibt dem Intent `openquiz://game/<id>` mit,
 `NotifyPlugin` meldet ihn wie einen App Link an die Oberfläche (`app-link.ts` lässt nur eine Partie-ID zu). Dafür steht kein
 Filter im Manifest, der Intent geht direkt an `MainActivity`.
 

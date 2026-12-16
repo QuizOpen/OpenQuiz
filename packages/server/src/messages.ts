@@ -43,6 +43,8 @@ const CATALOG = {
   'Dieser Club ist voll.': 'This club is full.',
   'Dieser Spieler ist schon in diesem Club': 'This player is already in this club',
   'Diese Einladung gilt nicht mehr': 'This invitation is no longer valid',
+  'Einladung in einen Club': 'Club invitation',
+  '{name} lädt dich in „{club}“ ein.': '{name} invites you to “{club}”.',
   'Du kannst in höchstens {limit} Clubs sein.': 'You can be in at most {limit} clubs.',
   'Zum Gründen eines Clubs brauchst du ein gesichertes Konto': 'You need a secured account to found a club',
   'Diese Sprache gibt es nicht': 'This language does not exist',

@@ -1,4 +1,5 @@
 import { CLUB } from '@openquiz/core';
+import { consume } from '../auth/rate-limit';
 import type { Queryable } from '../db/types';
 import { isBlocked, isFriend, nowOf, todayOf } from '../games/service';
 import type { GameDeps } from '../games/types';
@@ -8,6 +9,8 @@ import { ClubError, type ClubInvitation, type InvitableClub } from './types';
 
 // Clubeinladungen: Ein Mitglied lädt einen Freund in seinen Club ein, beitreten muss der Freund selbst.
 // Freundschaften sind einseitig; ohne das Annehmen könnte jeder frühere Gegner einen in seinen Club setzen.
+
+const DAY_MS = 86_400_000;
 
 const notAFriend = () => new ClubError('not_found', 'Dieser Spieler ist nicht in deiner Freundesliste');
 const invitationGone = () => new ClubError('not_found', 'Diese Einladung gilt nicht mehr');
@@ -39,19 +42,35 @@ export async function listInvitableClubs(deps: GameDeps, accountId: string, frie
  */
 export async function inviteToClub(deps: GameDeps, clubId: string, accountId: string, friendId: string): Promise<void> {
   const now = nowOf(deps);
-  await deps.db.transaction(async (tx) => {
+  const invitationId = await deps.db.transaction(async (tx) => {
     await lockClub(tx, clubId, accountId);
     if (!(await isFriend(tx, accountId, friendId)) || (await isBlocked(tx, accountId, friendId))) throw notAFriend();
     const friend = await tx.query('SELECT 1 FROM accounts WHERE id = $1 AND deleted_at IS NULL', [friendId]);
     if (friend.rowCount === 0) throw notAFriend();
     if (await isMember(tx, clubId, friendId)) throw new ClubError('invalid_state', 'Dieser Spieler ist schon in diesem Club');
     await assertNotFull(tx, clubId);
-    await tx.query(
+    const { rows } = await tx.query<{ id: string }>(
       `INSERT INTO club_invitations (club_id, inviter_id, invitee_id, created_at) VALUES ($1, $2, $3, $4)
-       ON CONFLICT (club_id, invitee_id) DO NOTHING`,
+       ON CONFLICT (club_id, invitee_id) DO NOTHING RETURNING id`,
       [clubId, accountId, friendId, now],
     );
+    return rows[0]?.id ?? null;
   });
+  if (invitationId) await notifyInvitee(deps, accountId, friendId, invitationId);
+}
+
+/**
+ * Meldet eine neue Einladung, von derselben Person höchstens einmal am Tag: Sonst ließen sich mit neuen Clubs oder
+ * Austritt und Wiedereintritt beliebig viele Benachrichtigungen an jemanden auslösen, der nie zugestimmt hat.
+ */
+async function notifyInvitee(deps: GameDeps, inviterId: string, inviteeId: string, invitationId: string): Promise<void> {
+  if (!deps.notifier) return;
+  try {
+    await consume(deps.db, `club-invitation:${inviterId}:${inviteeId}`, 1, DAY_MS, nowOf(deps));
+    await deps.notifier.notify({ accountId: inviteeId, kind: 'club_invitation', invitationId });
+  } catch {
+    // Heute schon gemeldet, oder die Benachrichtigung scheiterte: Die Einladung steht trotzdem auf der Startseite.
+  }
 }
 
 /** Offene Einladungen an den Spieler, die älteste zuerst. */
@@ -105,9 +124,13 @@ export async function acceptClubInvitation(deps: GameDeps, invitationId: string,
 
 /** Lehnt eine Einladung ab. Die Zeile bleibt, damit aus diesem Club niemand erneut fragt. */
 export async function declineClubInvitation(deps: GameDeps, invitationId: string, accountId: string): Promise<void> {
-  const { rowCount } = await deps.db.query(
-    'UPDATE club_invitations SET declined_at = $3 WHERE id = $1 AND invitee_id = $2 AND declined_at IS NULL',
-    [invitationId, accountId, nowOf(deps)],
-  );
-  if (rowCount === 0) throw invitationGone();
+  await deps.db.transaction(async (tx) => {
+    const { rowCount } = await tx.query(
+      'UPDATE club_invitations SET declined_at = $3 WHERE id = $1 AND invitee_id = $2 AND declined_at IS NULL',
+      [invitationId, accountId, nowOf(deps)],
+    );
+    if (rowCount === 0) throw invitationGone();
+    // Beim Annehmen verschwindet die Benachrichtigung mit der Einladung; hier bleibt die Zeile, also von Hand.
+    await tx.query('DELETE FROM notifications WHERE club_invitation_id = $1', [invitationId]);
+  });
 }
