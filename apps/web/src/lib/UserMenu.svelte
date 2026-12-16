@@ -182,6 +182,7 @@
             {#if notifications.enabled}
               <button role="menuitem" class="item" disabled={notifications.busy} onclick={() => notifications.disable()}>{t('notify.disable')}</button>
             {:else}
+              {#if notifications.byApp}<p class="muted note">{t('notify.viaApp')}</p>{/if}
               <button role="menuitem" class="item" disabled={notifications.busy} onclick={() => notifications.enable()}>{t('notify.enable')}</button>
             {/if}
           {/if}

@@ -235,9 +235,11 @@ Die Fragen stehen unter **CC BY-SA 4.0**, genau wie der Open-Trivia-DB-Bestand, 
 
 - **Im Browser:** Die Oberfläche ist für das Handy gebaut und lässt sich als **Web-App (PWA)** zum Startbildschirm
   hinzufügen. Dann benachrichtigt sie dich per Web-Push, sobald du dran bist, eine Einladung angenommen wurde oder
-  eine Partie zu Ende ist. Im Benutzermenü schaltest du die Benachrichtigungen ein und aus.
+  eine Partie zu Ende ist. Im Benutzermenü schaltest du die Benachrichtigungen ein und aus. Ist auf demselben Gerät
+  die Android-App installiert, überlässt Chrome ihr die Benachrichtigungen, damit sie nicht doppelt kommen.
 - **Android-App:** Dieselbe Oberfläche als App, in zwei Varianten: `fdroid` ohne jede Google-Bibliothek (die App
-  fragt im Hintergrund etwa alle 15 Minuten nach) und `play` mit Firebase-Benachrichtigungen. Die App verbindet sich
+  fragt im Hintergrund etwa alle 15 Minuten nach) und `play` mit Firebase-Benachrichtigungen. Beim Öffnen der App
+  verschwinden ihre Benachrichtigungen. Die App verbindet sich
   ohne weitere Einstellung mit [www.openquiz.de](https://www.openquiz.de); in den Einstellungen trägst du eine andere Instanz ein.
   Bauen und Signieren beschreibt [docs/android.md](docs/android.md).
 

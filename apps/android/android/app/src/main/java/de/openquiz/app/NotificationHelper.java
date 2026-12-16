@@ -7,6 +7,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
+import android.service.notification.StatusBarNotification;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 
@@ -21,6 +22,15 @@ final class NotificationHelper {
         NotificationChannel channel = new NotificationChannel(CHANNEL_ID, "Partien", NotificationManager.IMPORTANCE_DEFAULT);
         channel.setDescription("Du bist dran, neue Partien und Ergebnisse");
         context.getSystemService(NotificationManager.class).createNotificationChannel(channel);
+    }
+
+    /** Entfernt alle angezeigten Partie-Meldungen; die Dauermeldung des Vordergrunddienstes hat einen eigenen Kanal und bleibt. */
+    static void clear(Context context) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return;
+        NotificationManager manager = context.getSystemService(NotificationManager.class);
+        for (StatusBarNotification shown : manager.getActiveNotifications()) {
+            if (CHANNEL_ID.equals(shown.getNotification().getChannelId())) manager.cancel(shown.getTag(), shown.getId());
+        }
     }
 
     static String title(String kind) {

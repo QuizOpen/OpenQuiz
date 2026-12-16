@@ -7,6 +7,10 @@
   "display": "standalone",
   "background_color": "#f5f5fb",
   "theme_color": "#4338ca",
+  "related_applications": [
+    { "platform": "play", "id": "de.openquiz.app" },
+    { "platform": "play", "id": "de.openquiz.app.play" }
+  ],
   "icons": [
     {
       "src": "icon.svg",

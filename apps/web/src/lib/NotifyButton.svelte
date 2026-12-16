@@ -7,7 +7,7 @@
 </script>
 
 <!-- Nur zum Einschalten; ausschalten geht im Benutzermenü. -->
-{#if notifications.supported && notifications.permission !== 'denied' && !notifications.enabled}
+{#if notifications.supported && notifications.permission !== 'denied' && !notifications.enabled && !notifications.byApp}
   <button class="secondary" disabled={notifications.busy} onclick={() => notifications.enable()}>{t('notify.enable')}</button>
   {#if notifications.error}<p class="error">{notifications.error}</p>{/if}
 {/if}

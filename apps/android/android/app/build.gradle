@@ -25,7 +25,12 @@ android {
         versionCode = Math.max(1, appVersionCode)
         versionName = appVersion
         // Domain der Instanz, deren Anmeldelinks die App öffnet (Standard: DEFAULT_APP_SERVER in apps/web/src/lib/api.ts).
-        manifestPlaceholders = [appLinkHost: findProperty('APP_LINK_HOST') ?: 'www.openquiz.de']
+        def appLinkHost = findProperty('APP_LINK_HOST') ?: 'www.openquiz.de'
+        manifestPlaceholders = [appLinkHost: appLinkHost]
+        // Nennt Chrome die Domain, zu der die App gehört: Nur dann erkennt die PWA die installierte App und gibt ihr die
+        // Benachrichtigungen ab (apps/web/src/lib/app-handover.ts). Die Anführungszeichen sind für die String-Ressource maskiert.
+        resValue "string", "asset_statements",
+            '[{\\"relation\\": [\\"delegate_permission/common.handle_all_urls\\"], \\"target\\": {\\"namespace\\": \\"web\\", \\"site\\": \\"https://' + appLinkHost + '\\"}}]'
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     androidResources {
@@ -35,6 +40,7 @@ android {
     }
     buildFeatures {
         buildConfig = true
+        resValues = true
     }
 
     // Zwei Varianten: `fdroid` ohne Google-Bibliotheken (Abruf im Hintergrund), `play` mit FCM.

@@ -7,6 +7,17 @@ import androidx.activity.OnBackPressedCallback;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
+    /** Wer die App vor sich hat, braucht ihre Meldungen nicht mehr. */
+    @Override
+    public void onResume() {
+        super.onResume();
+        NotificationHelper.clear(this);
+        if (BuildConfig.USE_POLLING) {
+            Prefs prefs = new Prefs(this);
+            new Thread(() -> Inbox.markSeen(prefs), "openquiz-mark-seen").start();
+        }
+    }
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         // Nur beim echten Start: Nach dem Wiederherstellen der Activity wäre der Link aus dem Start-Intent schon eingelöst.

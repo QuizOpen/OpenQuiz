@@ -9,12 +9,16 @@
  *   solange sie im Hintergrund liegt.
  *
  * Beide nutzen denselben `tag` (`game-<id>`), eine doppelte Meldung ersetzt die erste.
- * In der Android-App (APP_MODE) übernimmt die App das, hier ist alles aus.
+ * In der Android-App (APP_MODE) übernimmt die App das, hier ist alles aus. Ist die App auf dem Gerät installiert,
+ * gibt auch der Browser die Benachrichtigungen an sie ab (`app-handover.ts`).
  */
 import { APP_MODE, api } from './api';
+import { handoverStep, nativeAppInstalled } from './app-handover';
 import { t } from './i18n.svelte';
 
 const OFF_KEY = 'oq_notify_off';
+const BY_APP_KEY = 'oq_notify_by_app';
+const KEEP_KEY = 'oq_notify_keep';
 
 function stored(key: string): boolean {
   try {
@@ -45,6 +49,8 @@ class Notifications {
   permission = $state<NotificationPermission>('default');
   /** Der Spieler hat sie hier ausdrücklich ausgeschaltet (die Erlaubnis selbst lässt sich nicht zurücknehmen). */
   off = $state(stored(OFF_KEY));
+  /** Die installierte Android-App übernimmt, hier ist deshalb aus. */
+  byApp = $state(stored(BY_APP_KEY));
   /** Web-Push ist beim Betreiber eingerichtet; sonst nur Benachrichtigungen bei offener Seite. */
   push = $state(false);
   busy = $state(false);
@@ -52,14 +58,16 @@ class Notifications {
 
   #publicKey: string | null = null;
   #init: Promise<void> | null = null;
+  #keep = stored(KEEP_KEY);
+  #syncing: Promise<void> = Promise.resolve();
 
   get enabled(): boolean {
-    return this.supported && this.permission === 'granted' && !this.off;
+    return this.supported && this.permission === 'granted' && !this.off && !this.byApp;
   }
 
   /** Nachfragen lohnt sich: noch nie gefragt. Weglassen lässt sich die Frage nicht, das Spiel braucht Benachrichtigungen. */
   get askable(): boolean {
-    return this.supported && this.permission === 'default';
+    return this.supported && this.permission === 'default' && !this.byApp;
   }
 
   /** Einmal pro Seite aufrufen, nachdem das Konto feststeht. Hält ein bestehendes Push-Abo aktuell. */
@@ -75,22 +83,72 @@ class Notifications {
     if (!('serviceWorker' in navigator)) return;
     try {
       await navigator.serviceWorker.register('/sw.js');
-      if (!('PushManager' in window)) return;
-      const config = await api('GET', '/push/config');
-      this.#publicKey = config.webpush?.publicKey ?? null;
-      this.push = Boolean(this.#publicKey);
-      if (!this.enabled || !this.push) return;
-      const reg = await navigator.serviceWorker.ready;
-      if (await reg.pushManager.getSubscription()) {
-        await this.#subscribe(); // bestehendes Abo beim Server auffrischen
-      } else {
-        // Erlaubt, aber kein Abo: Der Spieler hat Push früher ausgeschaltet. Das bleibt so, bis er es wieder einschaltet.
-        this.off = true;
-        store(OFF_KEY, true);
+      if ('PushManager' in window) {
+        const config = await api('GET', '/push/config');
+        this.#publicKey = config.webpush?.publicKey ?? null;
+        this.push = Boolean(this.#publicKey);
       }
     } catch {
       /* Push nicht verfügbar: lokale Benachrichtigungen gehen trotzdem */
     }
+    // Die App kann installiert oder entfernt werden, während die PWA im Hintergrund offen bleibt.
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') void this.#sync();
+    });
+    await this.#sync();
+  }
+
+  /** Gleicht Abo und installierte App ab; Läufe folgen nacheinander. */
+  #sync(): Promise<void> {
+    this.#syncing = this.#syncing.then(() => this.#syncOnce()).catch(() => {
+      /* Push nicht verfügbar oder Server nicht erreichbar: der nächste Lauf versucht es wieder */
+    });
+    return this.#syncing;
+  }
+
+  async #syncOnce() {
+    this.permission = Notification.permission;
+    const installed = await nativeAppInstalled(navigator);
+    if (installed === false) this.#setKeep(false);
+    const step = handoverStep(installed, { byApp: this.byApp, keep: this.#keep, off: this.off, permission: this.permission });
+    if (step === 'pause') {
+      this.#setByApp(true);
+      if (this.push) await this.#unsubscribe();
+      return;
+    }
+    if (step === 'clear') this.#setByApp(false);
+    if (!this.push || this.permission !== 'granted' || this.off) return;
+    if (step === 'resume') {
+      await this.#subscribe();
+      this.#setByApp(false); // Erst nach dem Anmelden: sonst sähe das fehlende Abo wie „selbst ausgeschaltet“ aus.
+      return;
+    }
+    const reg = await navigator.serviceWorker.ready;
+    if (await reg.pushManager.getSubscription()) {
+      await this.#subscribe(); // bestehendes Abo beim Server auffrischen
+    } else {
+      // Erlaubt, aber kein Abo: Der Spieler hat Push früher ausgeschaltet. Das bleibt so, bis er es wieder einschaltet.
+      this.off = true;
+      store(OFF_KEY, true);
+    }
+  }
+
+  #setByApp(on: boolean) {
+    this.byApp = on;
+    store(BY_APP_KEY, on);
+  }
+
+  #setKeep(on: boolean) {
+    this.#keep = on;
+    store(KEEP_KEY, on);
+  }
+
+  async #unsubscribe() {
+    const reg = await navigator.serviceWorker.ready;
+    const sub = await reg.pushManager.getSubscription();
+    if (!sub) return;
+    await api('DELETE', '/push/subscriptions', { body: { channel: 'webpush', endpoint: sub.endpoint } });
+    await sub.unsubscribe();
   }
 
   /**
@@ -125,6 +183,10 @@ class Notifications {
       await this.init();
       this.permission = await Notification.requestPermission();
       if (this.permission !== 'granted') throw new Error(t('notify.denied'));
+      // Ausdrücklich eingeschaltet: Das gilt auch, wenn die App installiert ist.
+      this.#setKeep(true);
+      await this.#syncing;
+      this.#setByApp(false);
       this.off = false;
       store(OFF_KEY, false);
       if (this.push) await this.#subscribe();
@@ -141,14 +203,7 @@ class Notifications {
     try {
       this.off = true;
       store(OFF_KEY, true);
-      if (this.push) {
-        const reg = await navigator.serviceWorker.ready;
-        const sub = await reg.pushManager.getSubscription();
-        if (sub) {
-          await api('DELETE', '/push/subscriptions', { body: { channel: 'webpush', endpoint: sub.endpoint } });
-          await sub.unsubscribe();
-        }
-      }
+      if (this.push) await this.#unsubscribe();
     } catch (e) {
       this.error = e instanceof Error ? e.message : t('notify.disableFailed');
     } finally {
