@@ -8,6 +8,7 @@
   import NotifyPrompt from '#lib/NotifyPrompt.svelte';
   import { notifications, watchTurns } from '#lib/notifications.svelte.ts';
   import ClubsCard from '#lib/ClubsCard.svelte';
+  import ClubInvitations from '#lib/ClubInvitations.svelte';
   import Avatar from '#lib/Avatar.svelte';
   import StandCard from '#lib/StandCard.svelte';
   import LevelMedal from '#lib/LevelMedal.svelte';
@@ -240,6 +241,8 @@
         </ul>
       </section>
     {/if}
+
+    <ClubInvitations />
 
     <StandCard account={session.account} />
     <ClubsCard />

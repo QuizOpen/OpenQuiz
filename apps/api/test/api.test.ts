@@ -918,6 +918,46 @@ describe('Clubs', () => {
   });
 });
 
+describe('Clubeinladungen', () => {
+  it('Freund einladen, ablehnen in dem einen Club, annehmen in dem anderen', async () => {
+    const lena = await newGuest('Lena');
+    const ben = await newGuest('Ben');
+    const db = env.deps.db;
+    await db.query('UPDATE accounts SET email = $2 WHERE id = $1', [lena.id, 'lena@example.com']);
+    await db.query('INSERT INTO friends (account_id, friend_id, created_at) VALUES ($1, $2, $3)', [lena.id, ben.id, env.clock.now]);
+    const create = async (name: string) => {
+      env.clock.advance(1000);
+      return (await call('POST', '/api/clubs', { token: lena.token, body: { name, language: 'de' } })).body.clubId as string;
+    };
+    const family = await create('Familie');
+    const office = await create('Büro');
+
+    for (const clubId of [family, office]) {
+      env.clock.advance(1000);
+      expect((await call('POST', `/api/clubs/${clubId}/invitations`, { token: lena.token, body: { accountId: ben.id } })).status).toBe(200);
+    }
+    expect((await call('GET', `/api/friends/${ben.id}/clubs`, { token: lena.token })).body.clubs).toEqual([
+      { id: family, name: 'Familie', state: 'invited' },
+      { id: office, name: 'Büro', state: 'invited' },
+    ]);
+
+    const { invitations } = (await call('GET', '/api/club-invitations', { token: ben.token })).body;
+    expect(invitations.map((i: any) => [i.club.name, i.inviter.nickname])).toEqual([['Familie', 'Lena'], ['Büro', 'Lena']]);
+
+    expect((await call('POST', `/api/club-invitations/${invitations[0].id}/accept`, { token: ben.token })).body).toEqual({ clubId: family });
+    expect((await call('POST', `/api/club-invitations/${invitations[1].id}/decline`, { token: ben.token })).status).toBe(200);
+    expect((await call('GET', '/api/club-invitations', { token: ben.token })).body.invitations).toEqual([]);
+    expect((await call('GET', `/api/friends/${ben.id}/clubs`, { token: lena.token })).body.clubs).toEqual([
+      { id: family, name: 'Familie', state: 'member' },
+      { id: office, name: 'Büro', state: 'invited' },
+    ]);
+
+    expect((await call('POST', `/api/club-invitations/${invitations[1].id}/accept`, { token: ben.token })).status).toBe(404);
+    expect((await call('POST', `/api/clubs/${family}/invitations`, { token: lena.token, body: { accountId: 'kein-konto' } })).status).toBe(400);
+    expect((await call('GET', '/api/club-invitations')).status).toBe(401);
+  });
+});
+
 describe('Langsame Anfragen', () => {
   const slowApp = (slowRequestMs: number) => {
     const seen: { method: string; route: string; status: number; ms: number }[] = [];

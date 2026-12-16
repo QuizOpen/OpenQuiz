@@ -17,6 +17,8 @@ export async function removeMembership(tx: Queryable, clubId: string, accountId:
   // `FOR NO KEY UPDATE`, damit die Abrechnung einer Partie, die auf den Club verweist, nicht blockiert.
   await tx.query('SELECT 1 FROM clubs WHERE id = $1 FOR NO KEY UPDATE', [clubId]);
   await tx.query('DELETE FROM club_members WHERE club_id = $1 AND account_id = $2', [clubId, accountId]);
+  // Offene Einladungen gelten nur, solange der Einladende dabei ist. Abgelehnte bleiben, sonst könnte man erneut fragen.
+  await tx.query('DELETE FROM club_invitations WHERE club_id = $1 AND inviter_id = $2 AND declined_at IS NULL', [clubId, accountId]);
   const next = await tx.query<{ account_id: string }>(
     `SELECT m.account_id FROM club_members m JOIN accounts a ON a.id = m.account_id
       WHERE m.club_id = $1

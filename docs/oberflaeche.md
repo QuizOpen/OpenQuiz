@@ -33,6 +33,8 @@ Reihenfolge von oben:
 | 6 | Beendet | die letzten drei, dann „Alle anzeigen“ | wenn vorhanden |
 | 7 | Fragen beisteuern | Textlink | wie heute |
 
+Offene **Clubeinladungen** stehen als eigene Karte „Einladungen“ zwischen „Du bist dran“ und „Dein Stand“ ([clubs.md](clubs.md)).
+
 Bedingte Hinweise (Konto sichern, Benachrichtigungen erlauben, laufende Gegnersuche) bleiben, wo sie heute sind, direkt unter „Spielen“ beziehungsweise „Du bist dran“.
 
 Die Erinnerung an Benachrichtigungen bleibt auf der Startseite, solange sie im Browser ausgeschaltet sind: Wartet man auf einen Gegner und wurde noch nie gefragt, als Hinweiskasten mit Begründung, sonst als einzelner Knopf „Benachrichtigungen aktivieren“. Sie ist wichtig, weil man sonst den eigenen Zug verpasst; das Benutzermenü allein reicht dafür nicht.

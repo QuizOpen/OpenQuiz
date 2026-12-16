@@ -6,6 +6,7 @@
   import { session } from '#lib/session.svelte.ts';
   import Avatar from '#lib/Avatar.svelte';
   import ClubRows from '#lib/ClubRows.svelte';
+  import FriendMenu from '#lib/FriendMenu.svelte';
   import InviteShare from '#lib/InviteShare.svelte';
   import { t } from '#lib/i18n.svelte.ts';
 
@@ -98,9 +99,7 @@
               <button class:secondary={!!f.gameId} disabled={busy !== null} onclick={() => play(f)}>
                 {f.gameId ? t('friends.toGame') : t('friends.play')}
               </button>
-              <button class="secondary icon" onclick={() => remove(f)} aria-label={t('friends.remove', { name: f.nickname })} title={t('friends.remove', { name: f.nickname })}>
-                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-              </button>
+              <FriendMenu friend={f} onremove={() => remove(f)} />
             </div>
           </li>
         {/each}
@@ -143,6 +142,4 @@
   .text { display: flex; flex-direction: column; min-width: 0; }
   .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
   .record { font-size: 0.8rem; }
-  .icon { display: grid; place-items: center; padding: 0 0.7rem; align-self: stretch; }
-  svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 </style>

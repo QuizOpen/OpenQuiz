@@ -31,13 +31,13 @@ function clubNameOf(raw: string): string {
 
 const notFound = () => new ClubError('not_found', 'Club nicht gefunden');
 
-async function isMember(tx: Queryable, clubId: string, accountId: string): Promise<boolean> {
+export async function isMember(tx: Queryable, clubId: string, accountId: string): Promise<boolean> {
   const { rowCount } = await tx.query('SELECT 1 FROM club_members WHERE club_id = $1 AND account_id = $2', [clubId, accountId]);
   return rowCount > 0;
 }
 
 /** Sperrt den Club für eine Änderung durch ein Mitglied; mit `founderOnly` nur durch den Gründer. */
-async function lockClub(tx: Queryable, clubId: string, accountId: string, founderOnly = false): Promise<void> {
+export async function lockClub(tx: Queryable, clubId: string, accountId: string, founderOnly = false): Promise<void> {
   const { rows } = await tx.query<{ founder_id: string }>('SELECT founder_id FROM clubs WHERE id = $1 FOR NO KEY UPDATE', [clubId]);
   if (!rows[0] || !(await isMember(tx, clubId, accountId))) throw notFound();
   if (founderOnly && rows[0].founder_id !== accountId) {
@@ -46,7 +46,7 @@ async function lockClub(tx: Queryable, clubId: string, accountId: string, founde
 }
 
 /** Sperrt das Konto, damit zwei gleichzeitige Beitritte die Grenze je Spieler nicht umgehen. */
-async function lockAccountBelowClubLimit(tx: Queryable, accountId: string): Promise<{ isGuest: boolean }> {
+export async function lockAccountBelowClubLimit(tx: Queryable, accountId: string): Promise<{ isGuest: boolean }> {
   const { rows } = await tx.query<{ is_guest: boolean }>(
     'SELECT is_guest FROM accounts WHERE id = $1 AND deleted_at IS NULL FOR NO KEY UPDATE',
     [accountId],
@@ -59,8 +59,11 @@ async function lockAccountBelowClubLimit(tx: Queryable, accountId: string): Prom
   return { isGuest: rows[0].is_guest };
 }
 
-const addMember = (tx: Queryable, clubId: string, accountId: string, now: Date) =>
-  tx.query('INSERT INTO club_members (club_id, account_id, joined_at) VALUES ($1, $2, $3)', [clubId, accountId, now]);
+/** Nimmt ein Mitglied auf; eine Einladung in diesen Club hat sich damit erledigt, auf welchem Weg es auch kommt. */
+export async function addMember(tx: Queryable, clubId: string, accountId: string, now: Date): Promise<void> {
+  await tx.query('INSERT INTO club_members (club_id, account_id, joined_at) VALUES ($1, $2, $3)', [clubId, accountId, now]);
+  await tx.query('DELETE FROM club_invitations WHERE club_id = $1 AND invitee_id = $2', [clubId, accountId]);
+}
 
 export async function createClub(
   deps: GameDeps,
@@ -235,8 +238,12 @@ async function findByCode(tx: Queryable, code: string, lock = false) {
   return rows[0];
 }
 
-const memberCount = async (tx: Queryable, clubId: string): Promise<number> =>
+export const memberCount = async (tx: Queryable, clubId: string): Promise<number> =>
   (await tx.query<{ n: number }>('SELECT count(*)::int AS n FROM club_members WHERE club_id = $1', [clubId])).rows[0]!.n;
+
+export async function assertNotFull(tx: Queryable, clubId: string): Promise<void> {
+  if ((await memberCount(tx, clubId)) >= CLUB.maxMembers) throw new ClubError('limit_reached', 'Dieser Club ist voll.');
+}
 
 export async function getClubInvite(deps: GameDeps, code: string, viewerId: string | null): Promise<ClubInvite> {
   const club = await findByCode(deps.db, code);
@@ -257,7 +264,7 @@ export async function joinClub(deps: GameDeps, code: string, accountId: string):
   return deps.db.transaction(async (tx) => {
     const club = await findByCode(tx, code, true);
     if (await isMember(tx, club.id, accountId)) return { clubId: club.id };
-    if ((await memberCount(tx, club.id)) >= CLUB.maxMembers) throw new ClubError('limit_reached', 'Dieser Club ist voll.');
+    await assertNotFull(tx, club.id);
     await lockAccountBelowClubLimit(tx, accountId);
     await addMember(tx, club.id, accountId, now);
     return { clubId: club.id };

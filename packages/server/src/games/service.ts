@@ -188,6 +188,12 @@ export async function blockAccount(deps: GameDeps, blockerId: string, targetId: 
       'DELETE FROM friends WHERE (account_id = $1 AND friend_id = $2) OR (account_id = $2 AND friend_id = $1)',
       [blockerId, targetId],
     );
+    // Auch offene Clubeinladungen zwischen beiden enden, und zwar endgültig: Aufheben bringt sie nicht zurück.
+    await tx.query(
+      `DELETE FROM club_invitations
+        WHERE declined_at IS NULL AND ((inviter_id = $1 AND invitee_id = $2) OR (inviter_id = $2 AND invitee_id = $1))`,
+      [blockerId, targetId],
+    );
   });
 }
 

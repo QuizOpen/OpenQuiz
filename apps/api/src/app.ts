@@ -46,6 +46,11 @@ import {
   unblockAccount,
   addFriend,
   challengeFriend,
+  acceptClubInvitation,
+  declineClubInvitation,
+  inviteToClub,
+  listClubInvitations,
+  listInvitableClubs,
   listFriends,
   removeFriend,
   challengeClubMember,
@@ -554,6 +559,29 @@ export function createApp(ctx: ApiContext) {
     .post('/api/club-invites/:code/join', async (c) => {
       const account = requireAccount(c);
       return c.json(await joinClub(services.games, c.req.param('code'), account.id));
+    })
+
+    // Die eigenen Clubs, je mit dem, was man dort mit diesem Freund tun kann (Menü in der Freundesliste).
+    .get('/api/friends/:accountId/clubs', async (c) =>
+      c.json({ clubs: await listInvitableClubs(services.games, requireAccount(c).id, uuid(c, 'accountId')) }),
+    )
+
+    .post('/api/clubs/:id/invitations', async (c) => {
+      const account = requireAccount(c);
+      const { accountId } = await json(c, z.object({ accountId: idSchema }));
+      await inviteToClub(services.games, uuid(c, 'id'), account.id, accountId);
+      return c.json({ ok: true });
+    })
+
+    .get('/api/club-invitations', async (c) => c.json({ invitations: await listClubInvitations(services.games, requireAccount(c).id) }))
+
+    .post('/api/club-invitations/:id/accept', async (c) =>
+      c.json(await acceptClubInvitation(services.games, uuid(c, 'id'), requireAccount(c).id)),
+    )
+
+    .post('/api/club-invitations/:id/decline', async (c) => {
+      await declineClubInvitation(services.games, uuid(c, 'id'), requireAccount(c).id);
+      return c.json({ ok: true });
     })
 
     // --- Partien -------------------------------------------------------------
