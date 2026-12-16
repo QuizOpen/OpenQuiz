@@ -58,6 +58,20 @@ export interface ClubInvite {
   clubId: string | null;
 }
 
+/** Einer der eigenen Clubs im Menü eines Freundes. `invited` gilt auch nach einer Absage. */
+export interface InvitableClub {
+  id: string;
+  name: string;
+  state: 'invitable' | 'invited' | 'member' | 'full';
+}
+
+/** Eine offene Einladung an den Spieler. */
+export interface ClubInvitation {
+  id: string;
+  club: { name: string; language: string; memberCount: number; full: boolean };
+  inviter: OpponentInfo;
+}
+
 /** Was eine beendete Partie in einem Club gebracht hat; `points: null` heißt über der Wochengrenze. */
 export interface ClubResult {
   clubId: string;

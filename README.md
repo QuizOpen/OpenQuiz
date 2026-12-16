@@ -109,7 +109,8 @@ just for fun.
 ### Clubs: compete with your people
 
 A **club** is a circle with its own leaderboard – family, office, pub team. Starting one takes a secured account; whoever
-opens the **club link** is in right away, guests included. **Every game between two members** earns league points (3 for a
+opens the **club link** is in right away, guests included. Or invite a friend from your friends list (the “⋯” next to
+their name): they find the invitation on their start page and accept or decline it. **Every game between two members** earns league points (3 for a
 win, 1 for a draw), however it was started; only 3 games per opponent count each week. There is a ranking for **this week**
 and one for **all time**, and from the club page you challenge any member with one tap – the challenge can be declined like
 a rematch. You can be in up to 10 clubs with up to 30 members each. Whoever is in no club sees nothing of it but one

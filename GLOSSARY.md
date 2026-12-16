@@ -70,6 +70,10 @@ _Avoid_: Admin (das ist eine **Rolle**), Owner, Kapitän
 Der Link eines **Clubs**, den jedes **Mitglied** weitergeben darf; wer ihn öffnet, kann dem Club ohne Freigabe beitreten.
 _Avoid_: Einladungslink (das ist der persönliche Link eines Spielers), Clubcode
 
+**Clubeinladung**:
+Das Angebot eines **Mitglieds** an einen **Freund**, seinem **Club** beizutreten. Mitglied wird er erst, wenn er sie annimmt; lehnt er ab, kann er aus diesem Club nicht erneut eingeladen werden, über den **Clublink** aber beitreten.
+_Avoid_: Einladung (allein), Beitrittsanfrage, Einladungslink
+
 **Clubherausforderung**:
 Eine **Freundespartie**, die ein **Mitglied** von der Seite eines **Clubs** gegen ein anderes startet; wer herausfordert, ist zuerst am **Zug**. Der Herausgeforderte kann sie ablehnen wie eine **Revanche**.
 _Avoid_: Clubpartie (für die Wertung zählt jede **Partie** zwischen **Mitgliedern**)

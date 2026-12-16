@@ -111,7 +111,8 @@ Freundespartien verändern keine Wertung, sie sind reiner Spaß.
 ### Clubs: gegen deine Leute antreten
 
 Ein **Club** ist ein Kreis mit eigener Rangliste – Familie, Büro, Kneipenrunde. Gründen kannst du ihn mit gesichertem
-Konto; wer den **Clublink** öffnet, ist sofort dabei, auch als Gast. **Jede Partie zwischen zwei Mitgliedern** bringt
+Konto; wer den **Clublink** öffnet, ist sofort dabei, auch als Gast. Oder du lädst aus deiner Freundesliste ein (das „⋯“
+neben dem Namen): Dein Freund findet die Einladung auf seiner Startseite und nimmt sie an oder lehnt ab. **Jede Partie zwischen zwei Mitgliedern** bringt
 Ligapunkte (3 für den Sieg, 1 für das Unentschieden), egal wie sie gestartet wurde; je Gegner zählen nur 3 Partien pro
 Woche. Es gibt eine Rangliste für **diese Woche** und eine **gesamte**, und auf der Clubseite forderst du jedes Mitglied
 mit einem Tipp heraus – ablehnen geht wie bei der Revanche. Du kannst in bis zu 10 Clubs mit je höchstens 30 Mitgliedern

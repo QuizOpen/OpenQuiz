@@ -58,7 +58,8 @@
       <li>
         dein Spielstand: Partien, deine Antworten samt Antwortzeit, Elo-Zahl, Erfahrungspunkte (XP), Level, Tagesserie (mit längster Serie und
         Schutztagen), Freunde und blockierte Spieler, Einladungslinks, Clubmitgliedschaften mit Beitrittszeit und die Ligapunkte, die deine
-        Partien dort gebracht haben, gemeldete und gesehene Fragen,
+        Partien dort gebracht haben, Clubeinladungen (wer dich wann in welchen Club eingeladen hat, wen du eingeladen hast und ob eine
+        Einladung abgelehnt wurde), gemeldete und gesehene Fragen,
       </li>
       <li>der Zeitpunkt deiner letzten Aktivität und die Tage, an denen du zuletzt erinnert wurdest,</li>
       <li>
@@ -70,7 +71,8 @@
       <strong>Sichtbarkeit:</strong> Spitzname, Avatar und Spielstatistik (zum Beispiel Level, Elo, Siege) sind für Mitspieler und in den
       Ranglisten sichtbar. Ab sieben Tagen in Folge zeigt eine Flamme an deinem Avatar ihnen auch die Länge deiner Serie. Wähle deshalb keinen Spitznamen, der dich erkennbar macht, wenn du das nicht willst. Deine E-Mail-Adresse
       sehen andere Spieler nie. In einem Club sehen die Mitglieder außerdem, dass du dazugehörst, und deine Ligapunkte dort. Wer den
-      Clublink hat, sieht vor dem Beitritt nur Clubname, Fragensprache und Zahl der Mitglieder.
+      Clublink hat oder in den Club eingeladen ist, sieht vor dem Beitritt nur Clubname, Fragensprache und Zahl der Mitglieder, bei einer
+      Einladung auch, wer sie geschickt hat.
     </p>
     <p>
       <strong>Cookie und lokaler Speicher:</strong> Im Browser setzt OpenQuiz ein einziges Cookie, <code>oq_session</code> (Sitzung,
@@ -254,7 +256,7 @@
       <li>a randomly assigned nickname (you can change it) and your avatar,</li>
       <li>
         your progress: games, your answers with response times, Elo rating, experience points (XP), level, daily streak (with longest streak and protection days),
-        friends and blocked players, invite links, club memberships with the time you joined and the league points your games earned there,
+        friends and blocked players, invite links, club memberships with the time you joined and the league points your games earned there, club invitations (who invited you to which club and when, whom you invited, and whether an invitation was declined),
         reported and seen questions,
       </li>
       <li>the time of your last activity and the days you were last reminded,</li>
@@ -263,7 +265,7 @@
     <p>
       <strong>Visibility:</strong> Nickname, avatar and game statistics (such as level, Elo, wins) are visible to other players and in the
       leaderboards. From seven days in a row, a flame on your avatar also shows them how long your streak is. Do not pick a nickname that identifies you if you do not want that. Other players never see your email address. In a club, the members also see that you belong to it and your league points there. Whoever
-      has the club link sees only the club name, question language and number of members before joining.
+      has the club link or is invited to the club sees only the club name, question language and number of members before joining, and with an invitation also who sent it.
     </p>
     <p>
       <strong>Cookie and local storage:</strong> In the browser OpenQuiz sets a single cookie, <code>oq_session</code> (session, HttpOnly,

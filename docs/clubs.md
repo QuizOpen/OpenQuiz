@@ -16,6 +16,14 @@ Wer in keinem **Club** ist, sieht fast nichts davon. Es gibt keine neue Navigati
 - Beim Gründen wird eine **Fragensprache** gewählt. Sie gilt für alle Partien, die aus dem Club gestartet werden.
 - Es gibt einen **Clublink** pro Club. Jedes Mitglied darf ihn teilen; wer ihn öffnet, tritt ohne Freigabe bei.
 
+### Einladen aus der Freundesliste
+
+- Jedes Mitglied kann einen **Freund** in den Club einladen (**Clubeinladung**). Mitglied wird der Freund erst, wenn er annimmt: Freundschaften sind einseitig, sonst könnte jeder frühere Gegner ihn in seinen Club setzen.
+- Je Club und Eingeladenem gibt es eine Einladung. Wird sie abgelehnt, sieht der Einladende weiter „Eingeladen“, und aus diesem Club kann niemand erneut fragen.
+- Die Grenzen (30 Mitglieder, 10 Clubs) gelten beim Annehmen. In einen Club, der schon voll ist, lässt sich nicht einladen.
+- Eine offene Einladung verfällt, wenn der Einladende den Club verlässt, der Club aufgelöst wird oder einer den anderen blockiert.
+- Tritt der Eingeladene bei, auch über den Clublink, ist die Einladung erledigt. Wird er später entfernt, kann er neu eingeladen werden.
+
 ### Gründer
 
 - Er kann umbenennen, den Clublink erneuern, Mitglieder entfernen und den Club auflösen.
@@ -40,7 +48,7 @@ Wer in keinem **Club** ist, sieht fast nichts davon. Es gibt keine neue Navigati
 - Die Herausforderung aus dem Club kann **abgelehnt** werden wie eine **Revanche**, solange man keine Frage beantwortet hat.
 - Haben sich zwei Mitglieder blockiert, bleiben beide im Club und in der Rangliste, ohne „Spielen“ zueinander.
 - Die Partie-Limits (Gäste 5, registriert 30) gelten unverändert.
-- Es gibt keine neuen Arten von Benachrichtigungen.
+- Es gibt keine neuen Arten von Benachrichtigungen, auch nicht für eine **Clubeinladung**.
 
 ## Oberfläche
 
@@ -64,8 +72,13 @@ Die Skizzen zeigen Inhalt und Anordnung, nicht die Gestaltung.
 
 ### Seite „Gegen Freund spielen“
 
+- In der Zeile jedes Freundes öffnet „⋯“ ein Menü: die eigenen Clubs zum Einladen (mit „Eingeladen“, „Ist dabei“ oder „Voll“, wo das nicht geht) und darunter „Freund entfernen“. Ohne Club steht dort nur „Freund entfernen“.
 - Mit Clubs: oben eine Liste der eigenen Clubs mit Rang und Punkten dieser Woche wie auf der Startseite, darunter wie heute Freunde und persönlicher Link.
 - Ohne Club: unter dem persönlichen Link eine kleine Karte „Club gründen“ mit einem Satz Erklärung, damit das Teilen des Links nicht nach unten rutscht. Kommt man über „Deine Clubs“ im Benutzermenü, steht sie ganz oben. Gäste bekommen dort den Hinweis, zuerst ihr Konto zu sichern.
+
+### Startseite: Karte „Einladungen“
+
+Offene Clubeinladungen stehen unter „Du bist dran“, je Einladung mit Einladendem, Clubname, Zahl der Mitglieder, Fragensprache und den Knöpfen „Beitreten“ und „Ablehnen“. Nach dem Beitreten öffnet sich die Clubseite. Ohne Einladung fehlt die Karte.
 
 ### Clubseite
 
@@ -106,6 +119,7 @@ Je gemeinsamem Club eine Zeile mit Sprung zur Clubseite: „Familie: +3 Ligapunk
 | `clubs` | Name, Sprache, Code des Clublinks (eindeutig), Gründer, Gründungszeit |
 | `club_members` | Club, Konto, Beitrittszeit |
 | `club_results` | Club, Partie, Konto, Gegner, Punkte (leer = über der Wochengrenze), Ende der Partie |
+| `club_invitations` | Club, Einladender, Eingeladener, Zeitpunkt, Zeitpunkt der Absage |
 | `games` (neue Spalte) | Kennzeichen „aus dem Club gestartet“, macht die Partie ablehnbar |
 
 - `club_results` wird bei der Abrechnung der Partie geschrieben, in derselben Transaktion wie XP. Die Mitgliedschaft wird dabei einmal geprüft und nicht später nachgerechnet.
@@ -127,12 +141,17 @@ Je gemeinsamem Club eine Zeile mit Sprung zur Clubseite: „Familie: +3 Ligapunk
 | `POST /api/clubs/:id/members/:accountId/game` | herausfordern |
 | `GET /api/club-invites/:code` | Vorschau der Beitrittsseite |
 | `POST /api/club-invites/:code/join` | beitreten |
+| `GET /api/friends/:accountId/clubs` | eigene Clubs mit dem, was mit diesem Freund geht (Menü in der Freundesliste) |
+| `POST /api/clubs/:id/invitations` | Freund einladen |
+| `GET /api/club-invitations` | offene Einladungen an mich (Startseite) |
+| `POST /api/club-invitations/:id/accept` | Einladung annehmen |
+| `POST /api/club-invitations/:id/decline` | Einladung ablehnen |
 
 Ablehnen läuft über die bestehende Route der Revanche (`/api/games/:id/rematch/decline`): Die Android-App bringt ihre Oberfläche mit, ältere Versionen sollen weiter funktionieren. Sie kennen keine Clubs, sehen Clubpartien aber als gewöhnliche Freundespartien.
 
 ### Stellen, die leicht vergessen werden
 
-- **Gast wird Konto** (`AccountTransfer`): Mitgliedschaften, Gründerrolle und `club_results` (Konto und Gegner) übertragen. Sind beide im selben Club, bleibt die ältere Mitgliedschaft. Ergebnisse, die dadurch gegen sich selbst gingen, entfallen. Ein Test verlangt jede neue Spalte mit Verweis auf `accounts`.
+- **Gast wird Konto** (`AccountTransfer`): Mitgliedschaften, Gründerrolle, `club_results` (Konto und Gegner) und `club_invitations` (beide Seiten) übertragen. Sind beide im selben Club, bleibt die ältere Mitgliedschaft. Ergebnisse, die dadurch gegen sich selbst gingen, entfallen. Ein Test verlangt jede neue Spalte mit Verweis auf `accounts`.
 - **Konto löschen:** Mitgliedschaften entfernen, Gründerrolle weitergeben; die Ergebnisse der anderen bleiben.
 - **Android-Links:** Der Clublink liegt unter `/club/join/<code>`, nicht unter `/join/`. Ältere App-Versionen fangen `/join/` ab und könnten ihn nicht öffnen. Die neue App braucht den Pfad im Manifest und in `app-link.ts`.
 - **Texte:** Fehlermeldungen mit englischer Fassung in `messages.ts`, `README.md` und `README.de.md`, Spielregeln-Seiten, Datenschutzerklärung (Mitglieder sehen Spitzname, Avatar und Ligapunkte), [datenbank.md](datenbank.md).
@@ -152,7 +171,7 @@ Flamme und Rahmen erscheinen überall, wo ein Avatar steht: Clubseite und Vorwoc
 
 ## Nicht in diesem Konzept
 
-Club gegen Club, Chat, Clubbilder, neue Benachrichtigungen, Beitrittsanfragen, Direkteinladungen aus der Freundesliste, Moderationsansicht für Clubnamen.
+Club gegen Club, Chat, Clubbilder, neue Benachrichtigungen, Beitrittsanfragen, Moderationsansicht für Clubnamen.
 
 ## Bewusst in Kauf genommen
 

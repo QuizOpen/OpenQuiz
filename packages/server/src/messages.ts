@@ -41,6 +41,8 @@ const CATALOG = {
   'Dieser Spieler ist nicht in diesem Club': 'This player is not in this club',
   'Dieser Clublink gilt nicht mehr': 'This club link is no longer valid',
   'Dieser Club ist voll.': 'This club is full.',
+  'Dieser Spieler ist schon in diesem Club': 'This player is already in this club',
+  'Diese Einladung gilt nicht mehr': 'This invitation is no longer valid',
   'Du kannst in höchstens {limit} Clubs sein.': 'You can be in at most {limit} clubs.',
   'Zum Gründen eines Clubs brauchst du ein gesichertes Konto': 'You need a secured account to found a club',
   'Diese Sprache gibt es nicht': 'This language does not exist',

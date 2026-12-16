@@ -307,6 +307,9 @@ erDiagram
     accounts ||--o{ club_results : "punktet"
     accounts |o--o{ club_results : "Gegner"
     clubs    |o--o{ games        : "gestartet aus"
+    clubs    ||--o{ club_invitations : "lädt ein"
+    accounts ||--o{ club_invitations : "lädt ein"
+    accounts ||--o{ club_invitations : "ist eingeladen"
 
     clubs {
         uuid id PK
@@ -328,6 +331,14 @@ erDiagram
         uuid opponent_id FK "optional, NULL nach Löschung"
         smallint points "optional, NULL = über der Wochengrenze"
         timestamptz finished_at
+    }
+    club_invitations {
+        uuid id PK
+        uuid club_id FK "UK zusammen mit invitee_id"
+        uuid inviter_id FK
+        uuid invitee_id FK
+        timestamptz created_at
+        timestamptz declined_at "optional, gesetzt bei Absage"
     }
 ```
 
