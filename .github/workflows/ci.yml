@@ -4,8 +4,15 @@ on:
   push:
     branches: [main]
   pull_request:
-  # Von Hand starten (Actions → CI → Run workflow), etwa wenn GitHub einen Push nicht ausgelöst hat.
+  # Von Hand auf main gestartet (Actions → CI → Run workflow oder `gh workflow run ci.yml --ref main`)
+  # ist das ein Release: Tag, GitHub-Release und Image. Ein Merge allein veröffentlicht nichts.
   workflow_dispatch:
+
+# Ein neuer Push auf einen Pull Request bricht dessen laufenden Lauf ab. Alle anderen Läufe bekommen
+# über run_id eine eigene Gruppe und laufen zu Ende.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
 
 jobs:
   test:
@@ -64,12 +71,12 @@ jobs:
           name: e2e-results
           path: e2e/results/
 
-  # Setzt nach einem Push auf main mit grünen Tests den nächsten Versions-Tag (v1.2.3) samt GitHub-Release.
+  # Setzt bei einem von Hand gestarteten Lauf auf main mit grünen Tests den nächsten Versions-Tag (v1.2.3) samt GitHub-Release.
   # Die Stufe folgt den Labels der Pull Requests seit dem letzten Tag (siehe docs/release.md). Ein Lauf nach
-  # dem anderen, damit zwei schnelle Merges nicht dieselbe Version bekommen.
+  # dem anderen, damit zwei schnell gestartete Releases nicht dieselbe Version bekommen.
   release:
     needs: test
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     concurrency:
       group: release
@@ -98,19 +105,19 @@ jobs:
           gh release view "v$VERSION" >/dev/null 2>&1 ||
             gh release create "v$VERSION" --target "$GITHUB_SHA" --title "v$VERSION" --generate-notes
 
-  # Baut das Image. Nach einem Push auf main mit grünen Tests und gesetztem Tag wird es zusätzlich in der GitHub
+  # Baut das Image. Bei einem Release (grüne Tests, gesetzter Tag) wird es zusätzlich in der GitHub
   # Container Registry veröffentlicht (ghcr.io/<owner>/<repo>, Tags: latest, die Version und sha-<commit>).
   # Auf dem Server holt `scripts/deploy.sh` es dann ab.
   docker:
     needs: [test, release]
-    # Auf Pull Requests entfällt `release`; dann wird das Image nur gebaut, nicht veröffentlicht.
+    # Ohne Release (Pull Request, Push) entfällt `release`; dann wird das Image nur gebaut, nicht veröffentlicht.
     if: ${{ !cancelled() && needs.test.result == 'success' && needs.release.result != 'failure' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: write
     env:
-      PUBLISH: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+      PUBLISH: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' }}
       VERSION: ${{ needs.release.outputs.version }}
     steps:
       - uses: actions/checkout@v7
@@ -139,7 +146,8 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           build-args: APP_VERSION=${{ env.VERSION }}
           cache-from: type=gha
-          cache-to: type=gha,mode=max
+          # Nur main schreibt den Cache; Pull Requests lesen ihn. Sonst füllen sie die 10 GB des Repositorys.
+          cache-to: ${{ github.ref == 'refs/heads/main' && 'type=gha,mode=max' || '' }}
 
   android:
     runs-on: ubuntu-latest

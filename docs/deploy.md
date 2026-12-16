@@ -70,8 +70,8 @@ Einstellung dorthin (`DEFAULT_APP_SERVER` in `apps/web/src/lib/api.ts`, siehe [a
 
 ## Updates (Image aus der CI)
 
-Nach jedem Push auf `main` mit grünen Tests baut die CI das Image und legt es in der GitHub Container Registry ab:
-`ghcr.io/<owner>/<repo>:latest`, zusätzlich `:<version>` (z. B. `:0.3.1`, siehe [release.md](release.md)) und `:sha-<commit>` für jeden Stand. Live geht es erst, wenn du auf dem
+Bei jedem Release (von Hand angestoßen, siehe [release.md](release.md)) baut die CI das Image und legt es in der GitHub Container Registry ab:
+`ghcr.io/<owner>/<repo>:latest`, zusätzlich `:<version>` (z. B. `:0.3.1`, siehe [release.md](release.md)) und `:sha-<commit>` für den Commit des Releases. Live geht es erst, wenn du auf dem
 Server das Deploy-Skript startest.
 
 Einmalig einrichten:
