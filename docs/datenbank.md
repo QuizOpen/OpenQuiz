@@ -110,6 +110,7 @@ erDiagram
         push_channel channel "UK zusammen mit endpoint"
         text endpoint "URL oder FCM-Token"
         jsonb keys "optional, nur Web-Push"
+        text session_hash "Sitzung der letzten Meldung, Abmelden löscht das Abo"
         timestamptz created_at
     }
 ```

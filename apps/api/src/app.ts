@@ -61,6 +61,7 @@ import {
   listCategories,
   addSubscription,
   removeSubscription,
+  removeSessionSubscriptions,
   listNotifications,
   waitForNotifications,
   getPlayerStats,
@@ -371,7 +372,10 @@ export function createApp(ctx: ApiContext) {
 
     .post('/api/auth/logout', async (c) => {
       const token = c.get('token');
-      if (token) await deleteSession(services.db, token);
+      if (token) {
+        await removeSessionSubscriptions(services.db, token);
+        await deleteSession(services.db, token);
+      }
       deleteCookie(c, SESSION_COOKIE, { path: '/' });
       return c.json({ ok: true });
     })
@@ -429,7 +433,7 @@ export function createApp(ctx: ApiContext) {
     .post('/api/push/subscriptions', async (c) => {
       const account = requireAccount(c);
       const input = await json(c, subscribeSchema);
-      await addSubscription(services.db, account.id, input, now(), { allowPrivate: ctx.push?.allowPrivateEndpoints });
+      await addSubscription(services.db, account.id, input, now(), { allowPrivate: ctx.push?.allowPrivateEndpoints }, c.get('token'));
       return c.json({ ok: true }, 201);
     })
 

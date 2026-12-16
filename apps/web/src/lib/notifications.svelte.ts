@@ -93,6 +93,21 @@ class Notifications {
     }
   }
 
+  /**
+   * Nach einer Anmeldung aufrufen: Abmelden löscht das Abo dieses Browsers auf dem Server, und `init` läuft nur
+   * einmal pro Seite.
+   */
+  async resubscribe() {
+    await this.init();
+    if (!this.enabled || !this.push) return;
+    try {
+      const reg = await navigator.serviceWorker.ready;
+      if (await reg.pushManager.getSubscription()) await this.#subscribe();
+    } catch {
+      /* Server nicht erreichbar: der nächste Aufruf von `init` meldet das Abo */
+    }
+  }
+
   async #subscribe() {
     const reg = await navigator.serviceWorker.ready;
     const sub =

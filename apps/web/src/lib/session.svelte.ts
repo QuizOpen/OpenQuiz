@@ -1,4 +1,5 @@
 import { syncNative } from './native';
+import { notifications } from './notifications.svelte';
 import { t } from './i18n.svelte';
 import { ApiError, api, clearToken, currentToken, storeToken, type Account, type Action, type Role, type RoleProgress } from './api';
 
@@ -41,6 +42,7 @@ class Session {
     this.account = account;
     this.ready = true;
     void syncNative(currentToken());
+    void notifications.resubscribe();
     void this.refresh().catch(() => {});
   }
 

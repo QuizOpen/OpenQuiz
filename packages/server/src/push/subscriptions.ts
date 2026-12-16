@@ -1,3 +1,4 @@
+import { sha256 } from '../auth/tokens';
 import type { Queryable } from '../db/types';
 import { DomainError } from '../errors';
 import type { Message, MessageParams } from '../messages';
@@ -20,13 +21,17 @@ export interface SubscribeInput {
   keys?: { p256dh: string; auth: string } | null;
 }
 
-/** Meldet ein Gerät für Benachrichtigungen an (oder aktualisiert die Zuordnung). */
+/**
+ * Meldet ein Gerät für Benachrichtigungen an (oder aktualisiert die Zuordnung).
+ * `sessionToken` ist die Sitzung des Geräts; meldet es sich mit ihr ab, endet auch das Abo.
+ */
 export async function addSubscription(
   db: Queryable,
   accountId: string,
   input: SubscribeInput,
   now: Date,
   net: SafeNetOptions = {},
+  sessionToken: string | null = null,
 ): Promise<void> {
   if (!CHANNELS.includes(input.channel)) throw new PushError('invalid_input', 'Unbekannter Kanal');
   if (input.channel === 'fcm') {
@@ -52,11 +57,17 @@ export async function addSubscription(
   }
   // Ein Gerät kann nur zu einem Konto gehören: bei neuem Login wechselt die Zuordnung.
   await db.query(
-    `INSERT INTO push_subscriptions (account_id, channel, endpoint, keys, created_at)
-     VALUES ($1, $2, $3, $4::jsonb, $5)
-     ON CONFLICT (channel, endpoint) DO UPDATE SET account_id = EXCLUDED.account_id, keys = EXCLUDED.keys`,
-    [accountId, input.channel, input.endpoint, input.keys ? JSON.stringify(input.keys) : null, now],
+    `INSERT INTO push_subscriptions (account_id, channel, endpoint, keys, created_at, session_hash)
+     VALUES ($1, $2, $3, $4::jsonb, $5, $6)
+     ON CONFLICT (channel, endpoint) DO UPDATE
+       SET account_id = EXCLUDED.account_id, keys = EXCLUDED.keys, session_hash = EXCLUDED.session_hash`,
+    [accountId, input.channel, input.endpoint, input.keys ? JSON.stringify(input.keys) : null, now, sessionToken ? sha256(sessionToken) : null],
   );
+}
+
+/** Beim Abmelden: Das Gerät dieser Sitzung bekommt keine Benachrichtigungen mehr, andere Geräte des Kontos weiterhin. */
+export async function removeSessionSubscriptions(db: Queryable, sessionToken: string): Promise<void> {
+  await db.query('DELETE FROM push_subscriptions WHERE session_hash = $1', [sha256(sessionToken)]);
 }
 
 export async function removeSubscription(db: Queryable, accountId: string, channel: PushChannel, endpoint: string): Promise<void> {
