@@ -373,17 +373,35 @@ describe('Spieleransicht', () => {
     expect(view.rounds[0]!.myAnswers[0]!.correctIndex).toBe(3);
   });
 
-  it('zeigt die Antworten des Gegners erst nach der eigenen Runde', () => {
+  it('zeigt die Antworten des Gegners nur zu Fragen, die man selbst beantwortet hat', () => {
     let g = newGame();
     g = chooseCategory(g, 0, 'geo', questionsFor('geo'), 1);
-    for (let i = 0; i < 3; i++) ({ state: g } = answer(g, 0, 1, 2, 1));
-    // Slot 1 hat noch nicht gespielt: Slot 0 sieht noch nichts vom Gegner.
-    // Slot 0 hat seine Runde beendet und sieht daher (leere) Gegner-Antworten.
-    expect(toPlayerView(g, 1).rounds[0]!.opponentAnswers).toBeNull();
+    for (const choice of [1, 0, 1]) ({ state: g } = answer(g, 0, choice, 2, 1));
+    // Slot 0 hat seine Runde beendet, Slot 1 noch nicht gespielt.
     expect(toPlayerView(g, 0).rounds[0]!.opponentAnswers).toEqual([]);
+    expect(toPlayerView(g, 1).rounds[0]!.opponentAnswers).toBeNull();
 
-    for (let i = 0; i < 3; i++) ({ state: g } = answer(g, 1, 1, 3, 1));
-    expect(toPlayerView(g, 1).rounds[0]!.opponentAnswers).toHaveLength(3);
+    for (let n = 1; n <= 3; n++) {
+      ({ state: g } = answer(g, 1, 1, 3, 1));
+      expect(toPlayerView(g, 1).rounds[0]!.opponentAnswers).toEqual(g.rounds[0]!.answers[0].slice(0, n));
+    }
+  });
+
+  it('zählt die Punkte des Gegners nach jeder eigenen Antwort mit', () => {
+    let g = newGame();
+    g = chooseCategory(g, 0, 'geo', questionsFor('geo'), 1);
+    for (const choice of [1, 0, 1]) ({ state: g } = answer(g, 0, choice, 2, 1));
+    const seen = [toPlayerView(g, 1).scores];
+    for (let i = 0; i < 3; i++) {
+      ({ state: g } = answer(g, 1, 0, 3, 1));
+      seen.push(toPlayerView(g, 1).scores);
+    }
+    expect(seen).toEqual([
+      [0, 0],
+      [1, 0],
+      [1, 0],
+      [2, 0],
+    ]);
   });
 
   it('zeigt einen Punktestand nur aus sichtbaren Antworten', () => {

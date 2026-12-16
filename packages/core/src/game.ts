@@ -417,7 +417,7 @@ export interface PlayerRoundView {
   questionIds: string[];
   /** Eigene Antworten inklusive der richtigen Antwort der bereits beantworteten Fragen. */
   myAnswers: (AnswerRecord & { correctIndex: number })[];
-  /** Antworten des Gegners, erst sichtbar, wenn man die Runde selbst beendet hat. */
+  /** Antworten des Gegners auf die Fragen, die man selbst schon beantwortet hat; `null` vor der eigenen ersten Antwort. */
   opponentAnswers: AnswerRecord[] | null;
 }
 
@@ -435,14 +435,13 @@ export interface PlayerView {
 export function toPlayerView(state: GameState, slot: Slot): PlayerView {
   const rounds = state.rounds.map((round): PlayerRoundView => {
     const mine = round.answers[slot];
-    const myDone = mine.length === GAME_CONFIG.questionsPerRound;
     return {
       chooser: round.chooser,
       categoryChoices: [...round.categoryChoices],
       categoryId: round.categoryId,
       questionIds: round.questions.map((q) => q.id),
       myAnswers: mine.map((a, i) => ({ ...a, correctIndex: round.questions[i]!.correctIndex })),
-      opponentAnswers: myDone ? round.answers[other(slot)].map((a) => ({ ...a })) : null,
+      opponentAnswers: mine.length > 0 ? round.answers[other(slot)].slice(0, mine.length).map((a) => ({ ...a })) : null,
     };
   });
   // Punktestand nur aus sichtbaren Antworten, damit er nichts vorab verrät.
