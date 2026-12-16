@@ -292,7 +292,8 @@
         {#if g.newResult}{t('home.gameOver')}
         {:else if over}{resultLabel(g)}
         {:else if g.status === 'waiting'}{t('home.notAccepted')}
-        {:else}{g.mode === 'random' ? t('common.randomOpponent') : t('home.friend')}{#if !g.myTurn && g.opponent}&nbsp;· {t('home.waitingFor', { name: g.opponent.nickname })}{/if}{/if}
+        {:else if g.mode === 'random'}{t('common.randomOpponent')}{#if !g.myTurn && g.opponent}&nbsp;· {t('home.waitingFor', { name: g.opponent.nickname })}{/if}
+        {:else if !g.myTurn && g.opponent}{t('home.waitingForAlone', { name: g.opponent.nickname })}{/if}
         {#if g.rematched && !g.newResult}<span class="badge">{t('home.rematched')}</span>{/if}
       </span>
     </span>
