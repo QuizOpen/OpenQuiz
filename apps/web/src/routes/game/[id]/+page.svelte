@@ -292,6 +292,11 @@
   });
 </script>
 
+{#snippet friendAction()}
+  {#if detail?.opponentIsFriend}<span class="muted small">{t('friends.added')}</span>
+  {:else}<button class="textlink" onclick={addFriend}>{t('friends.add')}</button>{/if}
+{/snippet}
+
 {#snippet roundCells(r: NonNullable<typeof view>['rounds'][number], i: number, reviewable: boolean)}
   <span class="muted">{i + 1}</span>
   <span class="cname">
@@ -447,10 +452,7 @@
           </p>
         {/if}
         {#if detail.opponent && (!detail.opponentIsFriend || savedFriend)}
-          <p class="fact" aria-live="polite">
-            {#if detail.opponentIsFriend}<span class="muted small">{t('friends.added')}</span>
-            {:else}<button class="textlink" onclick={addFriend}>{t('friends.add')}</button>{/if}
-          </p>
+          <p class="fact" aria-live="polite">{@render friendAction()}</p>
         {/if}
 
         <div class="actions-end">
@@ -566,6 +568,10 @@
           {/if}
         {/each}
       </div>
+      <!-- Während einer Frage läuft die Zeit, dann lenkt hier nichts ab. -->
+      {#if detail.status === 'active' && !question && !intro && detail.opponent && (!detail.opponentIsFriend || savedFriend)}
+        <p class="friend" aria-live="polite">{@render friendAction()}</p>
+      {/if}
       {#if detail.status === 'active'}<button class="danger" onclick={forfeit}>{t('game.forfeit')}</button>{/if}
     </div>
     {#if error}<p class="error">{error}</p>{/if}
@@ -623,6 +629,7 @@
   .clubs a:not(:last-child)::after { content: ', '; }
   .mastery { display: flex; align-items: center; gap: 0.6rem; }
   .mastery a { flex: 1; font-weight: 600; }
+  .friend { margin: 0; text-align: center; }
   .textlink { background: transparent; color: var(--primary); border: 0; padding: 0.35rem 0; font-size: 0.875rem; }
   .actions-end { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.25rem; }
   @keyframes cheer { 0%, 100% { transform: none; } 40% { transform: translateY(-14px) rotate(-4deg); } 70% { transform: translateY(0) rotate(3deg); } }

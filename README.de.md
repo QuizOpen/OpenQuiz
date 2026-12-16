@@ -92,7 +92,7 @@ Unter „Gegen Freund spielen“ bekommst du deinen **persönlichen Einladungsli
 weiter (auf dem Handy öffnet „Teilen“ direkt das Teilen-Menü): Wer ihn öffnet, kann die Herausforderung sofort annehmen – **ganz ohne Konto**. Der Link läuft nie
 ab und lässt sich beliebig oft benutzen, jeder neue Besucher startet eine neue Partie gegen dich.
 
-Nach einer gemeinsamen Partie kannst du den Gegner als **Freund speichern**. Deine Freundesliste zeigt laufende
+Den Gegner kannst du schon während der Partie oder danach als **Freund speichern**. Deine Freundesliste zeigt laufende
 Partien und lässt dich mit einem Tipp neu herausfordern; nach jeder Partie geht auch eine **Revanche** direkt,
 auch gegen einen Zufallsgegner. Die Revanche ist immer eine Freundespartie ohne Wertung.
 Wer zur Revanche eingeladen wird, kann sie **ablehnen**, solange er selbst noch keine Frage beantwortet hat: Die Partie ist

@@ -29,7 +29,7 @@ Der persönliche Link eines **Spielers**. Er läuft nie ab; jeder, der ihn öffn
 _Avoid_: Einladungscode (das ist nur der Teil im Link)
 
 **Freund**:
-Ein **Spieler**, den ein anderer nach einer gemeinsamen **Partie** in seine Freundesliste aufgenommen hat, um ihn direkt zu einer **Freundespartie** herauszufordern; wer herausfordert, ist zuerst am **Zug**. Die Liste gehört dem, der sie anlegt; Blockieren beendet die Freundschaft in beide Richtungen.
+Ein **Spieler**, den ein anderer während oder nach einer gemeinsamen **Partie** in seine Freundesliste aufgenommen hat, um ihn direkt zu einer **Freundespartie** herauszufordern; wer herausfordert, ist zuerst am **Zug**. Die Liste gehört dem, der sie anlegt; Blockieren beendet die Freundschaft in beide Richtungen.
 _Avoid_: Kontakt, Follower
 
 **Neues Ergebnis**:
