@@ -125,6 +125,10 @@
       </li>
     </ul>
     <p>
+      Lädt dich ein Freund in einen Club ein, bekommst du ebenfalls eine Benachrichtigung, von derselben Person höchstens eine am Tag. Beim
+      Web-Push stehen darin der Spitzname des Freundes und der Clubname (verschlüsselt); an Firebase geht nur die Art der Nachricht.
+    </p>
+    <p>
       Droht deine Serie zu reißen und bist du in einer Partie am Zug, erinnern wir dich am Abend höchstens einmal am Tag. Diese
       Serien-Warnung kannst du im Benutzermenü abschalten.
     </p>
@@ -313,6 +317,10 @@
         minutes). No third parties are involved.
       </li>
     </ul>
+    <p>
+      If a friend invites you to a club, you also get a notification, at most one a day from the same person. With web push it contains the
+      friend’s nickname and the club name (encrypted); Firebase only receives the type of message.
+    </p>
     <p>
       If your streak is about to break and it is your turn in a game, we remind you in the evening, at most once a day. You can turn this
       streak warning off in the user menu.

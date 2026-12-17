@@ -24,11 +24,18 @@ export class GameError extends DomainError<GameErrorCode> {
   }
 }
 
-export type NotificationKind = 'game_started' | 'your_turn' | 'reminder' | 'game_finished' | 'idle' | 'last_call' | 'streak';
+/** Benachrichtigungen, die zu einer Partie gehören. */
+export type GameNotificationKind = 'game_started' | 'your_turn' | 'reminder' | 'game_finished' | 'idle' | 'last_call' | 'streak';
+
+export type NotificationKind = GameNotificationKind | 'club_invitation';
+
+export type NotificationEvent =
+  | { accountId: string; kind: GameNotificationKind; gameId: string }
+  | { accountId: string; kind: 'club_invitation'; invitationId: string };
 
 /** Wird vom Benachrichtigungsdienst (Web-Push, UnifiedPush, FCM) implementiert. */
 export interface Notifier {
-  notify(event: { accountId: string; gameId: string; kind: NotificationKind }): Promise<void>;
+  notify(event: NotificationEvent): Promise<void>;
 }
 
 /** Sprachen, in denen Partien gespielt werden können. */

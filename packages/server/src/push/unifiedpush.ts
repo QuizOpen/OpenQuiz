@@ -9,7 +9,7 @@ export function createUnifiedPushSender(opts: SafeNetOptions = {}): ChannelSende
   return async (sub, payload) => {
     try {
       const url = validateEndpointUrl(sub.endpoint, opts);
-      const body = JSON.stringify({ k: payload.kind, g: payload.gameId, t: 'OpenQuiz', b: 'Du bist dran' });
+      const body = JSON.stringify({ k: payload.kind, g: payload.gameId, t: 'OpenQuiz', b: payload.gameId ? 'Du bist dran' : payload.title });
       const { status } = await postSafe(url, body, { 'content-type': 'application/json' }, opts);
       if (status >= 200 && status < 300) return 'ok';
       return status === 404 || status === 410 ? 'gone' : 'error';

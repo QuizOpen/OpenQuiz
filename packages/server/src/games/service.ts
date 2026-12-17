@@ -50,7 +50,7 @@ import {
   type GameDetail,
   type GamesConfig,
   type GameSummary,
-  type NotificationKind,
+  type GameNotificationKind,
   type OpponentInfo,
   type QuestionForPlayer,
 } from './types';
@@ -126,7 +126,7 @@ async function saveState(tx: Queryable, gameId: string, state: GameState) {
   );
 }
 
-export async function notify(deps: GameDeps, accountId: string | null | undefined, gameId: string, kind: NotificationKind) {
+export async function notify(deps: GameDeps, accountId: string | null | undefined, gameId: string, kind: GameNotificationKind) {
   if (!accountId || !deps.notifier) return;
   try {
     await deps.notifier.notify({ accountId, gameId, kind });
@@ -649,7 +649,7 @@ export async function listGames(deps: GameDeps, accountId: string): Promise<Game
 // Die Regeln selbst (wer am Zug ist, was erlaubt ist, wie lange eine Frage läuft) stehen nur in core.
 // ---------------------------------------------------------------------------
 
-type Notification = { accountId: string | null; kind: NotificationKind };
+type Notification = { accountId: string | null; kind: GameNotificationKind };
 
 interface MoveContext {
   tx: Queryable;

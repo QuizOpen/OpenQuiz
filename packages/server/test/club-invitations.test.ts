@@ -6,6 +6,7 @@ import {
   listInvitableClubs, removeClubMember,
 } from '../src/clubs';
 import { addFriend, type GameDeps } from '../src/games';
+import { addSubscription, createNotifier, listNotifications, waitForNotifications, type PushPayload, type Subscription } from '../src/push';
 import { createTestEnv, lastLogin, makeAccount, playFriendGame, seedQuestions, type TestEnv } from './helpers';
 
 let env: TestEnv;
@@ -290,5 +291,138 @@ describe('Gast wird Konto', () => {
     await loginAs(guest, ben);
     expect((await listClubInvitations(deps, dana)).map((i) => i.inviter.id)).toEqual([ben]);
     expect(await listClubInvitations(deps, ben)).toEqual([]);
+  });
+});
+
+describe('Benachrichtigung', () => {
+  const DAY = 86_400_000;
+  let sent: { endpoint: string; payload: PushPayload }[];
+  let notifying: GameDeps;
+  let settled: () => Promise<void>;
+
+  beforeEach(() => {
+    sent = [];
+    const send = async (sub: Subscription, payload: PushPayload) => {
+      sent.push({ endpoint: sub.endpoint, payload });
+      return 'ok' as const;
+    };
+    const notifier = createNotifier({ db: deps.db, now: deps.now, senders: { webpush: send, fcm: send, unifiedpush: send } });
+    notifying = { ...deps, notifier };
+    settled = () => notifier.settled();
+  });
+
+  const subscribe = (channel: 'webpush' | 'fcm' | 'unifiedpush', endpoint: string, version?: number) =>
+    addSubscription(deps.db, ben, { channel, endpoint, version, keys: { p256dh: 'p', auth: 'a' } }, env.clock.now);
+
+  async function invite(club = clubId): Promise<void> {
+    await inviteToClub(notifying, club, lena, ben);
+    await settled();
+  }
+
+  const inbox = async (version = 2) => (await listNotifications(deps.db, ben, 0, { version })).items;
+
+  it('nennt dem Eingeladenen den Einladenden und den Club und führt zur Startseite', async () => {
+    await subscribe('webpush', 'https://push.example/ben');
+    await invite();
+    expect(sent.map((s) => s.payload)).toEqual([
+      { kind: 'club_invitation', gameId: null, url: '/', title: 'Einladung in einen Club', body: 'Lena lädt dich in „Familie“ ein.' },
+    ]);
+    expect(await inbox()).toEqual([expect.objectContaining({ kind: 'club_invitation', gameId: null })]);
+  });
+
+  it('kommt in der Sprache des Clubs', async () => {
+    const pub = (await createClub(deps, lena, { name: 'Pub team', language: 'en' })).clubId;
+    await subscribe('webpush', 'https://push.example/ben');
+    await invite(pub);
+    expect(sent[0]!.payload).toMatchObject({ title: 'Club invitation', body: 'Lena invites you to “Pub team”.' });
+  });
+
+  it('kommt nicht noch einmal, wenn es die Einladung schon gibt', async () => {
+    await invite();
+    env.clock.advance(2 * DAY);
+    await invite();
+    expect(await inbox()).toHaveLength(1);
+  });
+
+  it('kommt von derselben Person höchstens einmal am Tag, auch aus verschiedenen Clubs', async () => {
+    const office = (await createClub(deps, lena, { name: 'Büro', language: 'de' })).clubId;
+    const pub = (await createClub(deps, lena, { name: 'Kneipe', language: 'de' })).clubId;
+    await invite();
+    env.clock.advance(DAY - 1000);
+    await invite(office);
+    expect(await inbox()).toHaveLength(1);
+    expect(await listClubInvitations(deps, ben)).toHaveLength(2);
+    env.clock.advance(2000);
+    await invite(pub);
+    expect(await inbox()).toHaveLength(2);
+  });
+
+  it('kommt von einer anderen Person auch am selben Tag', async () => {
+    const cem = await friendOf(lena, 'Cem');
+    await befriend(cem, ben);
+    const other = (await createClub(deps, cem, { name: 'Cems Runde', language: 'de' })).clubId;
+    await invite();
+    await inviteToClub(notifying, other, cem, ben);
+    await settled();
+    expect(await inbox()).toHaveLength(2);
+  });
+
+  it('kommt nicht, wenn die Einladung scheitert', async () => {
+    await join(ben);
+    await expect(invite()).rejects.toEqual(code('invalid_state'));
+    expect(await inbox()).toEqual([]);
+  });
+
+  it('lässt die Einladung gelten, wenn der Benachrichtigungsdienst ausfällt', async () => {
+    const broken: GameDeps = { ...deps, notifier: { notify: async () => { throw new Error('kaputt'); } } };
+    await inviteToClub(broken, clubId, lena, ben);
+    expect(await listClubInvitations(deps, ben)).toHaveLength(1);
+  });
+
+  it('geht an ältere Apps nicht, die den Text selbst bauen; Web-Push bekommt sie immer', async () => {
+    await subscribe('webpush', 'https://push.example/browser');
+    await subscribe('fcm', 'alte-app');
+    await subscribe('fcm', 'neue-app', 2);
+    await subscribe('unifiedpush', 'https://push.example/alt');
+    await invite();
+    expect(sent.map((s) => s.endpoint).sort()).toEqual(['https://push.example/browser', 'neue-app']);
+  });
+
+  it('merkt sich die Version, wenn die App nach einem Update ihr Token erneut meldet', async () => {
+    await subscribe('fcm', 'dieselbe-app');
+    await subscribe('fcm', 'dieselbe-app', 2);
+    await invite();
+    expect(sent.map((s) => s.endpoint)).toEqual(['dieselbe-app']);
+  });
+
+  it('steht im Postfach nur für Apps, die sie kennen', async () => {
+    await invite();
+    expect(await inbox(1)).toEqual([]);
+    expect(await inbox(2)).toHaveLength(1);
+  });
+
+  it('weckt das Long-Polling einer älteren App nicht', async () => {
+    await invite();
+    const started = Date.now();
+    const res = await waitForNotifications(deps.db, ben, 0, { waitMs: 300, pollMs: 50, version: 1 });
+    expect(res.items).toEqual([]);
+    expect(Date.now() - started).toBeGreaterThanOrEqual(250);
+    expect((await waitForNotifications(deps.db, ben, 0, { waitMs: 5000, version: 2 })).items).toHaveLength(1);
+  });
+
+  it.each([
+    ['annimmt', async () => void (await acceptClubInvitation(deps, await invitationFor(), ben))],
+    ['ablehnt', async () => declineClubInvitation(deps, await invitationFor(), ben)],
+    ['über den Clublink kommt', async () => join(ben)],
+  ])('verschwindet aus dem Postfach, wenn der Eingeladene %s', async (_, act) => {
+    await invite();
+    await act();
+    expect(await inbox()).toEqual([]);
+  });
+
+  it('verschwindet aus dem Postfach, wenn der Club aufgelöst wird', async () => {
+    await invite();
+    await dissolveClub(deps, clubId, lena);
+    expect(await inbox()).toEqual([]);
   });
 });

@@ -72,7 +72,7 @@ export function createFcmSender(opts: FcmOptions): ChannelSender {
         body: JSON.stringify({
           message: {
             token: sub.endpoint,
-            data: { k: payload.kind, g: payload.gameId },
+            data: { k: payload.kind, ...(payload.gameId ? { g: payload.gameId } : {}) },
             android: { priority: 'HIGH', ttl: '86400s' },
           },
         }),
