@@ -16,6 +16,7 @@ import {
 } from '@openquiz/core';
 import type { Queryable } from '../db/types';
 import { DEFAULT_GAMES_CONFIG } from '../games/types';
+import { NEWS_CATEGORY_ID } from './news';
 import { categoryExists, insertVersion, loadVersion, mapContent, sameContent, validateContent } from './content';
 import { awardXp } from '../progression/xp';
 import { loadQuestionStats } from '../stats/service';
@@ -188,6 +189,8 @@ export async function submitQuestion(
   const now = nowOf(deps);
   return deps.db.transaction(async (tx) => {
     if (!(await categoryExists(tx, categoryId))) throw new QuestionError('invalid_input', 'Unbekannte Kategorie');
+    // Aktuelle Fragen kommen nur aus den Wochenausgaben; ein Spieler kann ihre Quelle nicht prüfen.
+    if (categoryId === NEWS_CATEGORY_ID) throw new QuestionError('forbidden', 'In dieser Kategorie kannst du keine Fragen einreichen');
     await assertPendingLimit(deps, tx, authorId);
     const q = await tx.query<{ id: string }>(
       `INSERT INTO questions (category_id, language, status, origin, created_by, created_at)
@@ -205,7 +208,7 @@ export async function submitQuestion(
   });
 }
 
-/** Schlägt eine Korrektur für eine bestehende Frage vor. */
+/** Schlägt eine Korrektur für eine bestehende Frage vor. Aktuelle Fragen laufen über `submitCorrection`. */
 export async function proposeCorrection(
   deps: QuestionDeps,
   authorId: string,
@@ -216,14 +219,15 @@ export async function proposeCorrection(
   const content = validateContent(input);
   const now = nowOf(deps);
   return deps.db.transaction(async (tx) => {
-    const q = await tx.query<{ status: QuestionStatus; current_version: number }>(
-      'SELECT status, current_version FROM questions WHERE id = $1 FOR UPDATE',
+    const q = await tx.query<{ status: QuestionStatus; current_version: number; category_id: string }>(
+      'SELECT status, current_version, category_id FROM questions WHERE id = $1 FOR UPDATE',
       [questionId],
     );
     const question = q.rows[0];
     if (!question || (question.status !== 'approved' && question.status !== 'locked')) {
       throw new QuestionError('not_found', 'Diese Frage kann nicht korrigiert werden');
     }
+    if (question.category_id === NEWS_CATEGORY_ID) throw new QuestionError('forbidden', 'Diese Frage kann nicht korrigiert werden');
     await assertPendingLimit(deps, tx, authorId);
     const mine = await tx.query(
       "SELECT 1 FROM contributions WHERE question_id = $1 AND author_id = $2 AND status = 'pending' AND kind = 'correction'",
@@ -248,6 +252,50 @@ export async function proposeCorrection(
     );
     return { contributionId: c.rows[0]!.id };
   });
+}
+
+/**
+ * Nimmt einen Korrekturvorschlag entgegen, auch für aktuelle Fragen. Dort gibt es keinen Beitrag zur Prüfung durch
+ * andere Spieler, denn niemand außer der Quelle kann beurteilen, was stimmt. Die Frage wird stattdessen sofort
+ * gesperrt, und der Vorschlag steht als Meldung im Review; ein Admin korrigiert die Frage dort oder entfernt sie.
+ */
+export async function submitCorrection(
+  deps: QuestionDeps,
+  authorId: string,
+  questionId: string,
+  input: QuestionInput,
+): Promise<{ contributionId: string | null; locked: boolean }> {
+  const category = await deps.db.query<{ category_id: string }>('SELECT category_id FROM questions WHERE id = $1', [questionId]);
+  if (category.rows[0]?.category_id !== NEWS_CATEGORY_ID) return { ...(await proposeCorrection(deps, authorId, questionId, input)), locked: false };
+
+  await requirePermission(deps, authorId, 'propose_correction');
+  const content = validateContent(input);
+  const now = nowOf(deps);
+  await deps.db.transaction(async (tx) => {
+    const q = await tx.query<{ status: QuestionStatus; current_version: number }>(
+      'SELECT status, current_version FROM questions WHERE id = $1 FOR UPDATE',
+      [questionId],
+    );
+    const question = q.rows[0];
+    if (!question || (question.status !== 'approved' && question.status !== 'locked')) {
+      throw new QuestionError('not_found', 'Diese Frage kann nicht korrigiert werden');
+    }
+    // Die Quelle kann ein Spieler nicht ändern; das Formular schickt sie nicht mit.
+    const current = await loadVersion(tx, questionId, question.current_version);
+    if (sameContent(current, { ...content, source: current.source })) {
+      throw new QuestionError('invalid_input', 'Die Korrektur ändert nichts');
+    }
+    await assertReportLimit(tx, authorId, questionId, now);
+    const proposal = content.answers.map((a, i) => (i === content.correctIndex ? `[${a}]` : a)).join(' | ');
+    await tx.query(
+      `INSERT INTO question_reports (question_id, reporter_id, reason, created_at, comment)
+       VALUES ($1, $2, 'wrong_answer', $3, $4)
+       ON CONFLICT (question_id, reporter_id) DO UPDATE SET comment = EXCLUDED.comment`,
+      [questionId, authorId, now, `Korrekturvorschlag: ${content.text} | ${proposal}`.slice(0, MAX_REPORT_COMMENT)],
+    );
+    await tx.query("UPDATE questions SET status = 'locked' WHERE id = $1 AND status = 'approved'", [questionId]);
+  });
+  return { contributionId: null, locked: true };
 }
 
 export async function listMyContributions(deps: QuestionDeps, accountId: string): Promise<MyContribution[]> {

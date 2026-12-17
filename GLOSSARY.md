@@ -129,6 +129,18 @@ _Avoid_: Level, Rang
 
 ## Fragen pflegen
 
+**Aktuelle Frage**:
+Eine von KI aus Nachrichtenquellen erzeugte Frage zu einem Ereignis der letzten Wochen, gespielt in der **Kategorie** „Aktuelles (KI)“. Nach sechs Wochen ist sie **abgelaufen**; sie geht nicht in eine andere Kategorie über.
+_Avoid_: News-Frage, Newsfrage, aktuelles Thema
+
+**Wochenausgabe**:
+Die Fragen der **Kategorie** „Aktuelles (KI)“ für eine Woche, in einer Datei, die nach dem Datum ihrer Woche heißt. Die Datenbank übernimmt jede Wochenausgabe genau einmal; danach pflegt man ihre Fragen wie alle anderen.
+_Avoid_: Paket, Charge, Import
+
+**Abgelaufen**:
+Der Zustand einer **aktuellen Frage** nach ihren sechs Wochen. Mit **gesperrt** hat er nichts zu tun: Er folgt aus dem Alter, nicht aus **Meldungen**.
+_Avoid_: veraltet (das ist ein Grund einer **Meldung**), archiviert
+
 **Beitrag**:
 Eine eingereichte neue Frage oder **Korrektur**, über die ein Reviewer entscheidet.
 _Avoid_: Einreichung, Contribution, Vorschlag

@@ -38,6 +38,7 @@ import type { Queryable } from '../db/types';
 import { getHeadToHeads } from '../progression/player-stats';
 import { flameColumns, flameOf, recordStreakDay, streakOf, type StreakRow } from '../progression/streak';
 import { awardMastery, getMasteryAwards } from '../progression/mastery';
+import { NEWS_CATEGORY_ID, NEWS_MIN_FRESH_QUESTIONS } from '../questions/news';
 import { awardXp } from '../progression/xp';
 import { recordProgress } from '../stats/record';
 import { loadBalancing } from '../stats/service';
@@ -425,7 +426,9 @@ export const CATEGORY_CACHE_MS = 60_000;
 const categoryCache = new WeakMap<GameDeps, Map<string, { at: number; ids: string[] }>>();
 
 /**
- * Kategorien, aus denen genug freigegebene Fragen vorhanden sind. Jeder Partiestart braucht sie, und das
+ * Kategorien, aus denen genug freigegebene Fragen vorhanden sind. Abgelaufene Fragen zählen nicht mit; die
+ * Kategorie „Aktuelles“ braucht deutlich mehr frische Fragen als die anderen (`NEWS_MIN_FRESH_QUESTIONS`),
+ * sonst wiederholte sie sich zu schnell. Jeder Partiestart braucht sie, und das
  * Zählen geht über alle Fragen der Sprache, deshalb gilt das Ergebnis `CATEGORY_CACHE_MS` lang: Eine neu
  * freigegebene oder gesperrte Frage wirkt sich erst danach auf die Auswahl aus. Reicht es noch für keine
  * Partie (neue Datenbank während der Erstbefüllung), wird nichts gemerkt.
@@ -440,9 +443,10 @@ async function playableCategories(deps: GameDeps, tx: Queryable, language: strin
   if (hit && at >= hit.at && at - hit.at < CATEGORY_CACHE_MS) return hit.ids;
   const { rows } = await tx.query<{ category_id: string }>(
     `SELECT category_id FROM questions
-      WHERE status = 'approved' AND language = $1
-      GROUP BY category_id HAVING count(*) >= $2 ORDER BY category_id`,
-    [language, min],
+      WHERE status = 'approved' AND language = $1 AND (expires_at IS NULL OR expires_at > $3)
+      GROUP BY category_id HAVING count(*) >= CASE WHEN category_id = $4 THEN $5::int ELSE $2::int END
+      ORDER BY category_id`,
+    [language, min, new Date(at), NEWS_CATEGORY_ID, NEWS_MIN_FRESH_QUESTIONS],
   );
   const ids = rows.map((r) => r.category_id);
   if (ids.length >= GAME_CONFIG.categoryChoices) cache.set(key, { at, ids });
@@ -723,7 +727,8 @@ async function loadPoolForCategory(
   language: string,
   categoryId: string,
   players: [string | null, string | null],
-): Promise<{ pool: PoolQuestion[]; tallies: Map<string, Tally>; seen: Set<string> }> {
+  now: Date,
+): Promise<{ pool: PoolQuestion[]; expired: Set<string>; tallies: Map<string, Tally>; seen: Set<string> }> {
   const { rows } = await tx.query<{
     id: string;
     category_id: string;
@@ -732,18 +737,20 @@ async function loadPoolForCategory(
     answers: number | null;
     correct: number | null;
     seen: boolean;
+    expired: boolean;
   }>(
-    `SELECT q.id, q.category_id, v.correct_index, v.version, t.answers, t.correct,
+    `SELECT q.id, q.category_id, v.correct_index, v.version, t.answers, t.correct, (q.expires_at <= $5) AS expired,
             EXISTS (SELECT 1 FROM seen_questions s
                      WHERE s.question_id = q.id AND s.account_id IN ($3::uuid, $4::uuid)) AS seen
        FROM questions q
        JOIN question_versions v ON v.question_id = q.id AND v.version = q.current_version
        LEFT JOIN answer_tallies t ON t.question_id = q.id AND t.version = q.current_version
       WHERE q.status = 'approved' AND q.language = $1 AND q.category_id = $2`,
-    [language, categoryId, players[0], players[1]],
+    [language, categoryId, players[0], players[1], now],
   );
   return {
     pool: rows.map((r) => ({ id: r.id, categoryId: r.category_id, correctIndex: r.correct_index, version: r.version })),
+    expired: new Set(rows.filter((r) => r.expired).map((r) => r.id)),
     tallies: new Map(rows.map((r) => [r.id, { answers: r.answers ?? 0, correct: r.correct ?? 0 }])),
     seen: new Set(rows.filter((r) => r.seen).map((r) => r.id)),
   };
@@ -766,15 +773,22 @@ export async function chooseCategory(deps: GameDeps, gameId: string, accountId: 
     // Zuerst die Regeln, damit ein unberechtigter Zug keine Fragen auswählt.
     checkCategoryChoice(state, slot, categoryId);
     const players: [string | null, string | null] = [game.player0_id, game.player1_id];
-    const { pool, tallies, seen } = await loadPoolForCategory(tx, game.language, categoryId, players);
+    const { pool, expired, tallies, seen } = await loadPoolForCategory(tx, game.language, categoryId, players, now);
     const balancing = await loadBalancing(tx);
     const used = new Set(state.rounds.flatMap((r) => r.questions.map((q) => q.id)));
-    let picked: PoolQuestion[];
-    try {
-      picked = pickQuestions(pool, categoryId, used, seen, rngOf(deps), GAME_CONFIG.questionsPerRound, {
+    const pick = (from: readonly PoolQuestion[]) =>
+      pickQuestions(from, categoryId, used, seen, rngOf(deps), GAME_CONFIG.questionsPerRound, {
         bandOf: (q) => bandOf(tallies.get(q.id), balancing.minAnswers, balancing.config),
         balancing: balancing.config,
       });
+    let picked: PoolQuestion[];
+    try {
+      // Abgelaufene Fragen kommen nur dran, wenn eine laufende Partie sonst keine Runde mehr füllen könnte.
+      try {
+        picked = pick(pool.filter((q) => !expired.has(q.id)));
+      } catch {
+        picked = pick(pool);
+      }
     } catch {
       throw new GameError('not_enough_questions', 'In dieser Kategorie sind nicht genug Fragen vorhanden');
     }

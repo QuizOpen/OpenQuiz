@@ -15,6 +15,8 @@
    ```bash
    docker compose run --rm --no-deps app sh -c 'cd apps/api && node --import tsx src/cli/import-questions.ts ../../data/questions/de-seed.json --approve'
    ```
+   Die Kategorie „Aktuelles (KI)“ bekommt ihre Fragen nicht so, sondern wöchentlich von einer Quelle im Netz
+   ([aktuelles.md](aktuelles.md)); ohne `NEWS_QUESTIONS_URL` bleibt sie leer und wird nicht angeboten.
 5. Dich selbst zum Admin machen (vorher einmal per E-Mail anmelden):
    ```bash
    docker compose run --rm --no-deps app sh -c 'cd apps/api && node --import tsx src/cli/make-admin.ts name@example.org'

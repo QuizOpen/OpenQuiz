@@ -87,7 +87,7 @@ import {
   getRoleInfo,
   getRoundReview,
   listMyContributions,
-  proposeCorrection,
+  submitCorrection,
   releaseLockedQuestion,
   reportQuestion,
   setAdminFlag,
@@ -676,7 +676,7 @@ export function createApp(ctx: ApiContext) {
 
     .post('/api/questions/:id/corrections', async (c) => {
       const input = await json(c, questionInput);
-      return c.json(await proposeCorrection(services.questions, requireAccount(c).id, uuid(c, 'id'), input), 201);
+      return c.json(await submitCorrection(services.questions, requireAccount(c).id, uuid(c, 'id'), input), 201);
     })
 
     // --- Review ---------------------------------------------------------------------

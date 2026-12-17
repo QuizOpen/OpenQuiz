@@ -145,6 +145,7 @@ erDiagram
         question_status status
         integer current_version "zeigt auf question_versions.version"
         timestamptz protected_until "optional, Schutzfrist"
+        timestamptz expires_at "optional, ab dann abgelaufen (aktuelle Fragen)"
         timestamptz reports_reset_at "optional, ältere Meldungen zählen nicht"
         text origin "user, import, ai"
         uuid created_by FK "optional"
@@ -364,6 +365,13 @@ erDiagram
         boolean id PK "nur eine Zeile"
         timestamptz started_at
         timestamptz finished_at "optional"
+    }
+    news_editions {
+        text file PK "z. B. 2026-12-14.json"
+        date edition
+        timestamptz started_at
+        timestamptz finished_at "optional, NULL = begonnen, nicht abgeschlossen"
+        integer imported
     }
     schema_migrations {
         text name PK

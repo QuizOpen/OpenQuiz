@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { api, type ApiOutput, type Category, type QuestionContent } from '#lib/api.ts';
+  import { NEWS_CATEGORY_ID } from '#lib/categoryIcons.ts';
   import QuestionForm from '#lib/QuestionForm.svelte';
   import { session } from '#lib/session.svelte.ts';
   import { i18n, languageName, t } from '#lib/i18n.svelte.ts';
@@ -42,10 +43,10 @@
     try {
       const { categoryId, ...content } = v;
       if (correction) {
-        await api('POST', '/questions/:id/corrections', { params: { id: correction.questionId }, body: content });
+        const res = await api('POST', '/questions/:id/corrections', { params: { id: correction.questionId }, body: content });
         sessionStorage.removeItem('oq_correction');
         correction = null;
-        message = t('contrib.thanksCorrection');
+        message = t(res.locked ? 'contrib.thanksNewsCorrection' : 'contrib.thanksCorrection');
       } else {
         await api('POST', '/contributions', { body: { categoryId, ...content } });
         message = t('contrib.thanksQuestion');
@@ -84,7 +85,7 @@
     <div class="card stack">
       {#if correction}
         <h2>{t('contrib.suggestCorrection')}</h2>
-        <p class="muted">{t('contrib.correctionHint')}</p>
+        <p class="muted">{t(correction.categoryId === NEWS_CATEGORY_ID ? 'contrib.correctionHintNews' : 'contrib.correctionHint')}</p>
         <button class="secondary" onclick={dropCorrection}>{t('contrib.newInstead')}</button>
       {:else}
         <h2>{t('contrib.submitNew')}</h2>
@@ -92,7 +93,7 @@
       {/if}
       {#key formKey}
         <QuestionForm
-          {categories}
+          categories={correction ? categories : categories.filter((c) => c.id !== NEWS_CATEGORY_ID)}
           fixedCategory={!!correction}
           initial={correction ? { ...correction.content, categoryId: correction.categoryId } : {}}
           submitLabel={correction ? t('contrib.submitCorrection') : t('contrib.submitQuestion')}
