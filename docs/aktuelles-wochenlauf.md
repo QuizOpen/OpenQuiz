@@ -1,0 +1,75 @@
+# Wochenlauf für „Aktuelles (KI)“
+
+Anleitung für den Agenten, der jeden Montag die Wochenausgabe der Kategorie „Aktuelles (KI)“ schreibt und als Pull Request
+vorlegt. Format, Übernahme und Ablauf in der App: [aktuelles.md](aktuelles.md). Ein Mensch prüft und merged den Pull Request;
+erst danach sieht die App die Fragen.
+
+## Ort der Ausgaben
+
+Die Ausgaben liegen nicht auf `main`, sondern auf dem eigenen Branch **`aktuelles-fragen`**, damit eine App-Version pro Woche
+nicht nötig ist. Im Wurzelordner des Branches stehen `index.json` und die Dateien `YYYY-MM-DD.json`. Die Instanz liest sie über
+`NEWS_QUESTIONS_URL=https://raw.githubusercontent.com/QuizOpen/OpenQuiz/aktuelles-fragen`.
+
+Der Pull Request kommt von `aktuelles/YYYY-MM-DD` nach `aktuelles-fragen`, enthält genau eine neue Datei plus den neuen Eintrag in
+`index.json`, und sein Titel lautet „Add the current-affairs edition of YYYY-MM-DD“ (Englisch wie alle Pull Requests).
+
+## Ablauf
+
+1. Aktuellen Stand holen: `main` (dort liegen Prüfskript und diese Anleitung) und `aktuelles-fragen` (als eigener Worktree).
+2. Das Datum des Montags der laufenden Woche bestimmen. Gibt es die Datei schon, endet der Lauf ohne Änderung.
+3. **Artikel sammeln** aus den erlaubten Quellen (unten), Zeitraum: die letzten 7 Tage vor dem Montag. Gelesen werden Titel,
+   Teaser und der Artikeltext selbst.
+4. **Fragen schreiben**, rund 100 Kandidaten, danach die besten 50 bis 60 auswählen:
+
+   | Thema (`topic`) | Anteil | Beispiele |
+   | --- | --- | --- |
+   | `politik` | 28 % | Wahlen, Regierungen, Gesetze, Außenpolitik |
+   | `wirtschaft` | 14 % | Unternehmen, Märkte, Preise, Arbeit |
+   | `sport` | 14 % | Ergebnisse, Wechsel, Rekorde |
+   | `wissen` | 10 % | Wissenschaft, Technik, Kurioses |
+   | `unterhaltung` | 34 % | Promis und Boulevard, Film, Musik, TV, Medien |
+
+   Etwa zwei Drittel der Unterhaltungsfragen sind Promi- und Boulevard-Fragen, der Rest Film, Musik und Fernsehen.
+5. **Jede Frage belegen.** Zu jeder Frage gehört ein wörtlicher Satz aus dem Artikel, der die richtige Antwort trägt. Das Prüfen
+   geschieht im Arbeitsverzeichnis, nicht in der Datei: Stimmt ein Satz nicht wörtlich mit dem geladenen Artikel überein, fliegt
+   die Frage raus oder wird umgeschrieben. Die Wissensbasis des Modells ist keine Quelle, auch nicht zum „Gegenprüfen“.
+6. Datei schreiben, `index.json` ergänzen, dann prüfen:
+   ```bash
+   node scripts/news/validate-edition.ts <Worktree von aktuelles-fragen>/YYYY-MM-DD.json
+   ```
+   Fehler müssen weg sein; Warnungen liest man und begründet im Pull Request, falls sie bleiben.
+7. Pull Request öffnen. Im Text: Zahl der Fragen je Thema, Warnungen des Prüfskripts, auffällige Quellen.
+
+## Regeln für die Fragen
+
+- **Zeitbezug in der Frage.** „Im Dezember 2026 …“, „nach der Wahl am Sonntag …“. Die Frage muss auch in vier Wochen noch
+  eindeutig sein und darf nicht von „heute“ oder „gestern“ leben.
+- **Eine richtige Antwort**, drei falsche, die glaubhaft, aber eindeutig falsch sind. Keine „alle/keine der genannten“. Falsche
+  Antworten dürfen aus dem Allgemeinwissen kommen, die richtige nie.
+- **Kurz**: Frage höchstens 300 Zeichen, Antworten höchstens 100.
+- **Quelle**: `Name, 8. Dezember 2026 https://…` mit dem Namen der Quelle und dem Veröffentlichungsdatum des Artikels.
+- **Keine Dubletten** zu den Ausgaben der vergangenen Wochen: Die Fragen der letzten beiden Dateien vorher lesen.
+- **Gossip-Tabus**: keine Gerüchte, keine Verdachts- und Ermittlungsmeldungen, keine Gesundheit, keine Sexualität, keine Kinder,
+  keine Todesfälle und keine Opferzahlen. Im Zweifel weglassen. Das Prüfskript warnt bei einigen Stichwörtern; die Warnung
+  ersetzt das Lesen nicht.
+- **Keine Wertung**: Meinungen, Kommentare und Umfragen zur Beliebtheit sind keine Fragen.
+
+## Erlaubte Quellen
+
+Nur Seiten, deren Nutzungsbedingungen oder `robots.txt` automatisiertes Lesen nicht ausschließen (geprüft im Dezember 2026):
+
+| Quelle | Themen |
+| --- | --- |
+| deutschlandfunk.de, deutschlandfunkkultur.de | Politik, Wirtschaft, Sport, Wissen, Kultur |
+| nachrichtenleicht.de | Politik und Alltag in einfacher Sprache |
+| de.wikipedia.org (Ereignisse des Monats) | nur zur Orientierung, nicht als `source` |
+| promiflash.de | Promis und Boulevard |
+| filmstarts.de | Film und Fernsehen |
+| musikwoche.de | Musik |
+
+Nicht nutzbar sind Spiegel, Zeit, Tagesschau, n-tv, Sportschau, DWDL, RND, ORF, SRF, BR, NDR, MDR, Watson und Heise. Das
+Prüfskript lässt in `source` nur die Seiten der Tabelle zu. Neue Quellen kommen erst in die Liste (`ALLOWED_HOSTS` im
+Prüfskript, diese Tabelle), wenn jemand ihre Bedingungen gelesen hat. Beim Abruf gilt: höflich bleiben (ein Aufruf pro
+Sekunde, bei Deutschlandfunk fünf Sekunden Pause laut `robots.txt`), `robots.txt` beachten, keine Anmeldung umgehen.
+
+Die RSS-Feeds der Seiten decken oft nur wenige Tage ab; für die ganze Woche hilft die Suche der jeweiligen Seite.

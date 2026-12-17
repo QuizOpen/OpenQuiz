@@ -41,6 +41,11 @@ Inhaltlich gilt: Quellen sind nur Seiten, die automatisierte Nutzung nicht aussc
 Filmstarts, MusikWoche); nie das Wissen des Modells. Gossip nur über öffentliche oder selbst bestätigte Ereignisse, nichts zu
 Gerüchten, Ermittlungen, Gesundheit, Sexualität oder Kindern, keine Opferzahlen bei Anschlägen und Katastrophen.
 
+Wie die Wochenausgabe entsteht (Branch, Quellen, Regeln), steht in [aktuelles-wochenlauf.md](aktuelles-wochenlauf.md); das Skript
+`scripts/news/validate-edition.ts` prüft Format, Quellenliste und Themenverteilung (`node scripts/news/validate-edition.ts <Datei>`).
+Dafür trägt jede Frage in der Datei zusätzlich ein Feld `topic` (`politik`, `wirtschaft`, `sport`, `wissen`, `unterhaltung`); die
+App ignoriert es.
+
 ## Übernahme
 
 `NEWS_QUESTIONS_URL` in der `.env` zeigt auf den Ordner mit `index.json` (https; zum Entwickeln auch `http://localhost`).
