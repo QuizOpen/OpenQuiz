@@ -1,0 +1,1206 @@
+{
+ "edition": "2026-12-14",
+ "language": "de",
+ "questions": [
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "In welchem Bundesland wurde im Dezember 2026 erstmals ein AfD-Politiker zum Ministerpräsidenten gewählt?",
+   "correct": "Sachsen-Anhalt",
+   "wrong": [
+    "Sachsen",
+    "Mecklenburg-Vorpommern",
+    "Thüringen"
+   ],
+   "source": "Deutschlandfunk, 8. Dezember 2026 https://www.deutschlandfunk.de/reaktionen-auf-siegmund-wahl-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Wer löste im Dezember 2026 Benjamin Netanjahu als Ministerpräsident Israels ab?",
+   "correct": "Gadi Eisenkot",
+   "wrong": [
+    "Naftali Bennett",
+    "Jair Lapid",
+    "Benny Gantz"
+   ],
+   "source": "Deutschlandfunk, 10. Dezember 2026 https://www.deutschlandfunk.de/eisenkot-loest-netanjahu-als-israelischer-ministerpraesident-ab-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "In welche zwei Länder will Israels neue Regierung laut Ankündigung vom Dezember 2026 wieder Botschafter entsenden?",
+   "correct": "Spanien und Irland",
+   "wrong": [
+    "Norwegen und Belgien",
+    "Frankreich und Portugal",
+    "Schweden und Slowenien"
+   ],
+   "source": "Deutschlandfunk, 13. Dezember 2026 https://www.deutschlandfunk.de/neuer-aussenminister-lapid-kuendigt-kehrtwende-in-der-diplomatie-an-108.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Wer kündigte im Dezember 2026 an, für den Vorsitz der SPD zu kandidieren, aber trotzdem ein Land weiterregieren zu wollen?",
+   "correct": "Manuela Schwesig",
+   "wrong": [
+    "Anke Rehlinger",
+    "Andreas Bovenschulte",
+    "Olaf Lies"
+   ],
+   "source": "Deutschlandfunk, 9. Dezember 2026 https://www.deutschlandfunk.de/schwesig-kuendigt-kandidatur-fuer-spd-vorsitz-an-110.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Woran war der belgische Premier Bart De Wever gescheitert, bevor er im Dezember 2026 zurücktrat?",
+   "correct": "An einer Einigung auf ein Sparpaket",
+   "wrong": [
+    "An einer Vertrauensfrage zur NATO",
+    "An einer Staatsreform für Flandern",
+    "An einem Gesetz zum Atomausstieg"
+   ],
+   "source": "Deutschlandfunk, 14. Dezember 2026 https://www.deutschlandfunk.de/belgische-regierungsparteien-wollen-nach-ruecktritt-von-de-wever-neuwahlen-verhindern-106.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Der Bundestag beschloss im Dezember 2026, dass man ohne Widerspruch als Organspender gilt. Ab welchem Jahr soll das gelten?",
+   "correct": "2030",
+   "wrong": [
+    "2035",
+    "2027",
+    "2028"
+   ],
+   "source": "Deutschlandfunk, 9. Dezember 2026 https://www.deutschlandfunk.de/widerspruchsregelung-beschlossen-worum-geht-es-bei-der-organspende-entscheidung-102.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Welches G20-Mitglied hatte Donald Trump zum Gipfel in Miami im Dezember 2026 gar nicht erst eingeladen?",
+   "correct": "Südafrika",
+   "wrong": [
+    "Indien",
+    "Brasilien",
+    "Türkei"
+   ],
+   "source": "Deutschlandfunk, 13. Dezember 2026 https://www.deutschlandfunk.de/g20-gipfel-in-trumps-golfclub-das-sind-die-gaeste-und-themen-in-miami-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Welches Thema kam in der Abschlusserklärung des G20-Gipfels 2026 zum ersten Mal in der Geschichte der G20 nicht vor?",
+   "correct": "Der Klimawandel",
+   "wrong": [
+    "Die Schifffahrt",
+    "Rohölvorräte",
+    "Künstliche Intelligenz"
+   ],
+   "source": "Deutschlandfunk, 16. Dezember 2026 https://www.deutschlandfunk.de/abschlusserklaerung-ohne-aussagen-zu-klimawandel-und-ukraine-krieg-brasilien-stimmt-nicht-zu-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Mit wem vereinbarte Donald Trump zum Abschluss des G20-Gipfels 2026 eine Zusammenarbeit bei Halbleitern?",
+   "correct": "Xi Jinping",
+   "wrong": [
+    "Wladimir Putin",
+    "Narendra Modi",
+    "Emmanuel Macron"
+   ],
+   "source": "Deutschlandfunk, 16. Dezember 2026 https://www.deutschlandfunk.de/trump-und-xi-vereinbaren-kooperation-bei-halbleitern-und-ki-102.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Was bot Wolodymyr Selenskyj im Dezember 2026 für den Fall an, dass Russland den Krieg beendet?",
+   "correct": "Sein Amt abzugeben",
+   "wrong": [
+    "Auf einen EU-Beitritt zu verzichten",
+    "Nach Moskau zu reisen",
+    "Die Armee zu halbieren"
+   ],
+   "source": "Deutschlandfunk, 16. Dezember 2026 https://www.deutschlandfunk.de/selenskyj-bietet-amtsverzicht-bei-kriegsende-an-merz-allergroesster-respekt-trump-stellt-sich-hinter-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Kuba kündigte im Dezember 2026 an, mehr als 700 Gefangene zu begnadigen. Wer hatte das mit ausgehandelt?",
+   "correct": "Der Vatikan",
+   "wrong": [
+    "Spanien",
+    "Mexiko",
+    "Die Vereinten Nationen"
+   ],
+   "source": "Deutschlandfunk, 16. Dezember 2026 https://www.deutschlandfunk.de/kubas-regierung-kuendigt-begnadigung-von-mehr-als-700-gefangenen-an-102.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Frankreich verschärfte im Dezember 2026 seine Cyber-Vorgaben. Was hatten Hacker zuvor in Hunderten Supermärkten angestellt?",
+   "correct": "Kühlschränke und Truhen wärmer gestellt",
+   "wrong": [
+    "Die automatischen Türen verriegelt",
+    "Alle Preise auf einen Cent gesetzt",
+    "Propaganda über die Lautsprecher gespielt"
+   ],
+   "source": "Deutschlandfunk, 16. Dezember 2026 https://www.deutschlandfunk.de/frankreich-verschaerft-vorgaben-fuer-cybersicherheit-deutlich-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Die AfD will, dass Sachsen-Anhalt die Rundfunk-Staatsverträge kündigt. Was würde dann aus dem MDR?",
+   "correct": "Ein Sender nur noch für Sachsen und Thüringen",
+   "wrong": [
+    "Ein Teil des NDR",
+    "Ein reiner Radiosender",
+    "Ein werbefinanzierter Privatsender"
+   ],
+   "source": "Deutschlandfunk, 16. Dezember 2026 https://www.deutschlandfunk.de/bsw-politikerin-wittig-verteidigt-moegliche-kuendigung-der-rundfunkstaatsvertraege-in-sachsen-anhalt-102.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Linke, Grüne und SPD wollen in Berlin Wohnungskonzerne vergesellschaften. Ab welcher Größe soll es einen Konzern treffen?",
+   "correct": "Mehr als 10.000 Wohnungen",
+   "wrong": [
+    "Mehr als 500 Wohnungen",
+    "Mehr als 50.000 Wohnungen",
+    "Mehr als 250.000 Wohnungen"
+   ],
+   "source": "Deutschlandfunk, 16. Dezember 2026 https://www.deutschlandfunk.de/bundesregierung-will-vergesellschaftung-von-wohnungsbestaenden-erschweren-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Bund und Länder vereinbarten im Dezember 2026 Fortschritte bei einer „digitalen Brieftasche“. Was soll damit aufs Smartphone?",
+   "correct": "Ausweis und Führerschein",
+   "wrong": [
+    "Impfpass und Rezepte",
+    "Zeugnisse und Abschlüsse",
+    "Steuerbescheid und Rentenkonto"
+   ],
+   "source": "Deutschlandfunk, 10. Dezember 2026 https://www.deutschlandfunk.de/ministerpraesidentenkonferenz-kanzler-merz-betont-einigkeit-trotz-differenzen-mit-afd-regierungschef-106.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Was will die neue AfD-Minderheitsregierung in Sachsen-Anhalt laut ihren Plänen an öffentlichen Schulen verbieten?",
+   "correct": "Regenbogenflaggen",
+   "wrong": [
+    "Handys auf dem Schulhof",
+    "Schulfahrten ins Ausland",
+    "Das Gendern in Schulaufgaben"
+   ],
+   "source": "Deutschlandfunk, 14. Dezember 2026 https://www.deutschlandfunk.de/sachsen-anhalts-ministerpraesident-siegmund-gibt-erste-regierungserklaerung-ab-102.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Wer mahnte Ulrich Siegmund nach seiner Wahl zum Ministerpräsidenten schriftlich zur Verfassungstreue?",
+   "correct": "Bundespräsident Steinmeier",
+   "wrong": [
+    "EU-Kommissionspräsidentin von der Leyen",
+    "Der Zentralrat der Juden",
+    "Bundestagspräsidentin Klöckner"
+   ],
+   "source": "Deutschlandfunk, 8. Dezember 2026 https://www.deutschlandfunk.de/reaktionen-auf-siegmund-wahl-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "In welcher Stadt soll im Januar 2027 ein SPD-Parteitag über die neue Parteispitze entscheiden?",
+   "correct": "Bremen",
+   "wrong": [
+    "Leipzig",
+    "Hannover",
+    "Nürnberg"
+   ],
+   "source": "Deutschlandfunk, 9. Dezember 2026 https://www.deutschlandfunk.de/schwesig-kuendigt-kandidatur-fuer-spd-vorsitz-an-110.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Wer hatte schon vor Manuela Schwesig erklärt, SPD-Vorsitzender werden zu wollen?",
+   "correct": "Hubertus Heil",
+   "wrong": [
+    "Karl Lauterbach",
+    "Boris Pistorius",
+    "Kevin Kühnert"
+   ],
+   "source": "Deutschlandfunk, 9. Dezember 2026 https://www.deutschlandfunk.de/schwesig-kuendigt-kandidatur-fuer-spd-vorsitz-an-110.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Binnen welcher Frist müssten in Belgien nach De Wevers Rücktritt Neuwahlen stattfinden, wenn die Kammer aufgelöst wird?",
+   "correct": "40 Tagen",
+   "wrong": [
+    "Sechs Monaten",
+    "90 Tagen",
+    "14 Tagen"
+   ],
+   "source": "Deutschlandfunk, 12. Dezember 2026 https://www.deutschlandfunk.de/belgischer-koenig-nimmt-ruecktrittsgesuch-von-ministerpraesident-de-wever-an-112.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Welches Bundesland führt derzeit den Vorsitz der Ministerpräsidentenkonferenz?",
+   "correct": "Rheinland-Pfalz",
+   "wrong": [
+    "Bayern",
+    "Nordrhein-Westfalen",
+    "Niedersachsen"
+   ],
+   "source": "Deutschlandfunk, 10. Dezember 2026 https://www.deutschlandfunk.de/ministerpraesidentenkonferenz-kanzler-merz-betont-einigkeit-trotz-differenzen-mit-afd-regierungschef-106.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Was ließ Donald Trump vor dem G20-Gipfel in seinem Golfclub in Doral aufstellen?",
+   "correct": "Ein fast fünf Meter hohes goldenes Standbild von sich selbst",
+   "wrong": [
+    "Ein goldenes Modell des Weißen Hauses",
+    "Einen Triumphbogen aus Marmor",
+    "Eine goldene Freiheitsstatue"
+   ],
+   "source": "Deutschlandfunk, 13. Dezember 2026 https://www.deutschlandfunk.de/g20-gipfel-in-trumps-golfclub-das-sind-die-gaeste-und-themen-in-miami-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Welche Entschädigung verlangt der Gesetzentwurf von Innenminister Dobrindt, wenn Wohnungen vergesellschaftet werden?",
+   "correct": "Den vollen Verkehrswert",
+   "wrong": [
+    "Die Hälfte des Marktwerts",
+    "Den Buchwert",
+    "Einen symbolischen Euro"
+   ],
+   "source": "Deutschlandfunk, 16. Dezember 2026 https://www.deutschlandfunk.de/bundesregierung-will-vergesellschaftung-von-wohnungsbestaenden-erschweren-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Welche Blockade verhängte Donald Trump gegen Kuba, das ohnehin in einer tiefen Wirtschaftskrise steckt?",
+   "correct": "Eine Ölblockade",
+   "wrong": [
+    "Eine Telefonsperre",
+    "Eine Zuckerblockade",
+    "Ein Flugverbot"
+   ],
+   "source": "Deutschlandfunk, 16. Dezember 2026 https://www.deutschlandfunk.de/kubas-regierung-kuendigt-begnadigung-von-mehr-als-700-gefangenen-an-102.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Bis wann will die Bundesregierung laut „Politico“ eigene KI-Modelle für Roboter haben?",
+   "correct": "2031",
+   "wrong": [
+    "2028",
+    "2040",
+    "2035"
+   ],
+   "source": "Deutschlandfunk, 16. Dezember 2026 https://www.deutschlandfunk.de/bundesregierung-strebt-bis-2031-deutsche-ki-modelle-fuer-roboter-an-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Ab welcher Überhöhung der Miete kann nach geltendem Recht in sehr krassen Fällen Mietwucher vorliegen?",
+   "correct": "20 Prozent",
+   "wrong": [
+    "50 Prozent",
+    "10 Prozent",
+    "5 Prozent"
+   ],
+   "source": "Deutschlandfunk, 15. Dezember 2026 https://www.deutschlandfunk.de/kommentar-mietrechtskommission-mietpreisbremse-wucher-mieten-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Für wie viele Firmen und Kommunen gelten in Frankreich künftig strengere Vorgaben zur Cybersicherheit?",
+   "correct": "Mehr als 15.000",
+   "wrong": [
+    "Etwa 2.000",
+    "Mehr als 100.000",
+    "Etwa 500"
+   ],
+   "source": "Deutschlandfunk, 16. Dezember 2026 https://www.deutschlandfunk.de/frankreich-verschaerft-vorgaben-fuer-cybersicherheit-deutlich-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Wo schloss Selenskyj Gespräche mit Putin aus, obwohl er an einem neutralen Ort verhandeln würde?",
+   "correct": "In Moskau",
+   "wrong": [
+    "In Riad",
+    "In Istanbul",
+    "In Genf"
+   ],
+   "source": "Deutschlandfunk, 16. Dezember 2026 https://www.deutschlandfunk.de/selenskyj-bietet-amtsverzicht-bei-kriegsende-an-merz-allergroesster-respekt-trump-stellt-sich-hinter-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wirtschaft",
+   "text": "Die EZB hat im Dezember 2026 über das Design der nächsten Euro-Scheine entschieden. Was wird darauf zu sehen sein?",
+   "correct": "Vögel",
+   "wrong": [
+    "Beethoven, Curie und da Vinci",
+    "Berühmte Brücken",
+    "Schmetterlinge"
+   ],
+   "source": "Deutschlandfunk, 15. Dezember 2026 https://www.deutschlandfunk.de/euroscheine-zieren-kuenftig-vogelmotive-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wirtschaft",
+   "text": "Mit welchem Land schloss die EU im Dezember 2026 nach über 20 Jahren Verhandlungen ein Handelsabkommen?",
+   "correct": "Indien",
+   "wrong": [
+    "Indonesien",
+    "Australien",
+    "Thailand"
+   ],
+   "source": "Deutschlandfunk, 16. Dezember 2026 https://www.deutschlandfunk.de/eu-und-indien-unterzeichnen-handelsabkommen-102.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wirtschaft",
+   "text": "Wie viel zahlt der Staat ab 2027 bei der „Frühstartrente“ monatlich für ein Kind ein?",
+   "correct": "10 Euro",
+   "wrong": [
+    "25 Euro",
+    "50 Euro",
+    "100 Euro"
+   ],
+   "source": "Deutschlandfunk, 11. Dezember 2026 https://www.deutschlandfunk.de/fruehstartrente-altersvorsorge-2027-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wirtschaft",
+   "text": "Wie groß war der unbereinigte Gender Pay Gap in Deutschland laut den im Dezember 2026 veröffentlichten Zahlen?",
+   "correct": "15 Prozent",
+   "wrong": [
+    "29 Prozent",
+    "22 Prozent",
+    "6 Prozent"
+   ],
+   "source": "Deutschlandfunk, 16. Dezember 2026 https://www.deutschlandfunk.de/gender-pay-gap-frauen-verdienen-15-prozent-weniger-als-maenner-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wirtschaft",
+   "text": "Wie voll waren die deutschen Gasspeicher Mitte Dezember 2026 ungefähr?",
+   "correct": "45 Prozent",
+   "wrong": [
+    "70 Prozent",
+    "20 Prozent",
+    "90 Prozent"
+   ],
+   "source": "Deutschlandfunk, 16. Dezember 2026 https://www.deutschlandfunk.de/niedrige-fuellstaende-der-gasspeicher-spd-politiker-zorn-fordert-wirtschaftsministerin-zum-handeln-a-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wirtschaft",
+   "text": "Seit dem Fahrplanwechsel im Dezember 2026: Wie lange braucht der schnellste ICE von Hamburg nach München?",
+   "correct": "5 Stunden 20",
+   "wrong": [
+    "6 Stunden 15",
+    "6 Stunden 50",
+    "4 Stunden 5"
+   ],
+   "source": "Deutschlandfunk, 13. Dezember 2026 https://www.deutschlandfunk.de/neuer-bahn-fahrplan-gilt-ab-heute-mehr-sprinter-mehr-verbindungen-aber-auch-streichungen-und-neue-ba-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wirtschaft",
+   "text": "Laut einem Urteil vom Dezember 2026 müssen auch Drogeriemärkte in der Regel etwas zurücknehmen. Was?",
+   "correct": "Alte Elektrokleingeräte",
+   "wrong": [
+    "Leere Parfümflakons",
+    "Abgelaufene Medikamente",
+    "Benutzte Rasierklingen"
+   ],
+   "source": "Deutschlandfunk, 16. Dezember 2026 https://www.deutschlandfunk.de/auch-drogeriemaerkte-muessen-elektroschrott-annehmen-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wirtschaft",
+   "text": "Saturn verschwindet fast vollständig von Deutschlands Fassaden. Welche Filiale soll ab Frühjahr 2027 als einzige den Namen behalten?",
+   "correct": "Berlin, Alexanderplatz",
+   "wrong": [
+    "München, Stachus",
+    "Hamburg, Mönckebergstraße",
+    "Köln, Hansaring"
+   ],
+   "source": "MusikWoche, 15. Dezember 2026 https://musikwoche.de/recorded-publishing/saturn-verschwindet-von-den-fassaden/"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wirtschaft",
+   "text": "Wie viel Geld kann der Bund aus dem auf zwölf Jahre angelegten Schuldenpaket investieren?",
+   "correct": "300 Milliarden Euro",
+   "wrong": [
+    "1.000 Milliarden Euro",
+    "500 Milliarden Euro",
+    "100 Milliarden Euro"
+   ],
+   "source": "Deutschlandfunk, 16. Dezember 2026 https://www.deutschlandfunk.de/ministerium-veroeffentlicht-liste-mit-projekten-aus-sonderschulden-paket-104.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wirtschaft",
+   "text": "Wie hoch war die Inflation in der Eurozone im November 2026 laut Eurostat?",
+   "correct": "3,7 Prozent",
+   "wrong": [
+    "2,9 Prozent",
+    "4,8 Prozent",
+    "2,1 Prozent"
+   ],
+   "source": "Deutschlandfunk, 1. Dezember 2026 https://www.deutschlandfunk.de/inflation-in-der-eurozone-sinkt-im-november-auf-3-7-prozent-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wirtschaft",
+   "text": "Welchen Depotwert verspricht das Finanzministerium bei der Frühstartrente bis zum 65. Lebensjahr allein mit den staatlichen Zahlungen?",
+   "correct": "Etwa 53.000 Euro",
+   "wrong": [
+    "Etwa 320.000 Euro",
+    "Etwa 120.000 Euro",
+    "Etwa 12.000 Euro"
+   ],
+   "source": "Deutschlandfunk, 11. Dezember 2026 https://www.deutschlandfunk.de/fruehstartrente-altersvorsorge-2027-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wirtschaft",
+   "text": "Was verlangt der VW-Vorstand laut IG Metall in den Tarifverhandlungen für die kommenden beiden Jahre?",
+   "correct": "Nullrunden",
+   "wrong": [
+    "Kurzarbeit in allen Werken",
+    "Ein Verbot von Leiharbeit",
+    "Zusätzliche Urlaubstage"
+   ],
+   "source": "Deutschlandfunk, 16. Dezember 2026 https://www.deutschlandfunk.de/vw-vorstand-will-laut-ig-metall-in-tarifverhandlungen-ueber-werke-in-zwickau-emden-und-hannvor-sprec-112.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wirtschaft",
+   "text": "Wie hoch ist laut Deutscher Umwelthilfe die Sammelquote alter Elektrogeräte in Deutschland, vorgeschrieben sind 65 Prozent?",
+   "correct": "Rund 28 Prozent",
+   "wrong": [
+    "Rund 12 Prozent",
+    "Rund 59 Prozent",
+    "Rund 45 Prozent"
+   ],
+   "source": "Deutschlandfunk, 16. Dezember 2026 https://www.deutschlandfunk.de/auch-drogeriemaerkte-muessen-elektroschrott-annehmen-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wirtschaft",
+   "text": "Zwischen welchen Städten fährt die Bahn seit dem Fahrplanwechsel im Dezember 2026 wieder im Halbstundentakt?",
+   "correct": "Hamburg und Berlin",
+   "wrong": [
+    "Berlin und Leipzig",
+    "München und Stuttgart",
+    "Köln und Frankfurt"
+   ],
+   "source": "Deutschlandfunk, 13. Dezember 2026 https://www.deutschlandfunk.de/neuer-bahn-fahrplan-gilt-ab-heute-mehr-sprinter-mehr-verbindungen-aber-auch-streichungen-und-neue-ba-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "sport",
+   "text": "Mit einem 38:20 zogen die deutschen Handballerinnen im Dezember 2026 ins EM-Halbfinale ein. Gegen wen?",
+   "correct": "Kroatien",
+   "wrong": [
+    "Spanien",
+    "Schweden",
+    "Frankreich"
+   ],
+   "source": "Deutschlandfunk, 16. Dezember 2026 https://www.deutschlandfunk.de/handball-frauen-erreichen-em-halbfinale-112.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "sport",
+   "text": "Was nannten die deutschen Handballerinnen bei der EM im Dezember 2026 „absolut asozial“?",
+   "correct": "Den Spielplan",
+   "wrong": [
+    "Die Schiedsrichterinnen",
+    "Das Hotelessen",
+    "Den Hallenboden"
+   ],
+   "source": "Deutschlandfunk, 15. Dezember 2026 https://www.deutschlandfunk.de/handball-frauen-kritisieren-em-spielplan-110.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "sport",
+   "text": "Das IOC hat eine Streichliste für Olympia 2032 vorgelegt. Welcher dieser Sportarten droht das Aus?",
+   "correct": "Dressurreiten",
+   "wrong": [
+    "Tischtennis",
+    "Rudern",
+    "Judo"
+   ],
+   "source": "Deutschlandfunk, 16. Dezember 2026 https://www.deutschlandfunk.de/pferdesport-auf-streichliste-fuer-olympische-spiele-106.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "sport",
+   "text": "Welches Land ist Stand Dezember 2026 der einzige Kandidat für die Olympischen Winterspiele 2038?",
+   "correct": "Die Schweiz",
+   "wrong": [
+    "Deutschland",
+    "Schweden",
+    "Norwegen"
+   ],
+   "source": "Deutschlandfunk, 16. Dezember 2026 https://www.deutschlandfunk.de/schweiz-nimmt-wichtige-huerde-bei-bewerbung-um-olympische-winterspiele-106.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "sport",
+   "text": "Max Verstappen gewann im Dezember 2026 das Saisonfinale der Formel 1. Aber wer stand da schon als Weltmeister fest?",
+   "correct": "Kimi Antonelli",
+   "wrong": [
+    "Lando Norris",
+    "Oscar Piastri",
+    "George Russell"
+   ],
+   "source": "Deutschlandfunk, 6. Dezember 2026 https://www.deutschlandfunk.de/verstappen-gewinnt-formel-1-rennen-in-abu-dhabi-108.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "sport",
+   "text": "Gegen wen gewann Borussia Dortmund im Dezember 2026 in der Champions League durch ein Tor in der Nachspielzeit 2:1?",
+   "correct": "Inter Mailand",
+   "wrong": [
+    "OSC Lille",
+    "FC Arsenal",
+    "Real Madrid"
+   ],
+   "source": "Deutschlandfunk, 10. Dezember 2026 https://www.deutschlandfunk.de/dortmund-gewinnt-stuttgart-verliert-106.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "sport",
+   "text": "Aus welcher Stadt kam die Mannschaft, die dem FC Bayern im Dezember 2026 eine Heimpleite in der Champions League zufügte?",
+   "correct": "Prag",
+   "wrong": [
+    "Brügge",
+    "Glasgow",
+    "Lissabon"
+   ],
+   "source": "Deutschlandfunk, 9. Dezember 2026 https://www.deutschlandfunk.de/bayern-verliert-gegen-prag-leipzig-spielt-1-1-in-manchester-102.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "sport",
+   "text": "In welchem Stadion erkämpfte sich RB Leipzig im Dezember 2026 ein 1:1 in der Champions League?",
+   "correct": "Old Trafford",
+   "wrong": [
+    "Anfield",
+    "San Siro",
+    "Parc des Princes"
+   ],
+   "source": "Deutschlandfunk, 9. Dezember 2026 https://www.deutschlandfunk.de/bayern-verliert-gegen-prag-leipzig-spielt-1-1-in-manchester-102.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "sport",
+   "text": "Welche Nation ist Titelverteidiger der Handball-EM der Frauen, bei der Deutschland im Dezember 2026 im Halbfinale steht?",
+   "correct": "Norwegen",
+   "wrong": [
+    "Ungarn",
+    "Dänemark",
+    "Frankreich"
+   ],
+   "source": "Deutschlandfunk, 16. Dezember 2026 https://www.deutschlandfunk.de/handball-frauen-erreichen-em-halbfinale-112.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "sport",
+   "text": "Wann soll die IOC-Generalversammlung über die gestrichenen Sportarten für Olympia 2032 entscheiden?",
+   "correct": "Ende April 2027",
+   "wrong": [
+    "Im Juli 2027",
+    "Im Februar 2027",
+    "Erst im Jahr 2029"
+   ],
+   "source": "Deutschlandfunk, 16. Dezember 2026 https://www.deutschlandfunk.de/pferdesport-auf-streichliste-fuer-olympische-spiele-106.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "sport",
+   "text": "Wo finden die Olympischen Winterspiele 2034 statt?",
+   "correct": "In Utah (USA)",
+   "wrong": [
+    "In Vancouver (Kanada)",
+    "In Oslo (Norwegen)",
+    "In der Schweiz"
+   ],
+   "source": "Deutschlandfunk, 16. Dezember 2026 https://www.deutschlandfunk.de/schweiz-nimmt-wichtige-huerde-bei-bewerbung-um-olympische-winterspiele-106.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "sport",
+   "text": "Wer startete beim Formel-1-Finale in Abu Dhabi 2026 überraschend von der Pole Position, wurde aber nur Achter?",
+   "correct": "Isack Hadjar",
+   "wrong": [
+    "Lando Norris",
+    "Nico Hülkenberg",
+    "Oscar Piastri"
+   ],
+   "source": "Deutschlandfunk, 6. Dezember 2026 https://www.deutschlandfunk.de/verstappen-gewinnt-formel-1-rennen-in-abu-dhabi-108.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "sport",
+   "text": "Gegen welchen Bayern-Bezwinger verlor der VfB Stuttgart im Dezember 2026 in der Champions League mit 0:1?",
+   "correct": "OSC Lille",
+   "wrong": [
+    "Club Brügge",
+    "PSV Eindhoven",
+    "Inter Mailand"
+   ],
+   "source": "Deutschlandfunk, 10. Dezember 2026 https://www.deutschlandfunk.de/dortmund-gewinnt-stuttgart-verliert-106.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "sport",
+   "text": "Wer verwandelte für Borussia Dortmund gegen Inter Mailand einen Foulelfmeter?",
+   "correct": "Serhou Guirassy",
+   "wrong": [
+    "Maximilian Beier",
+    "Karim Adeyemi",
+    "Julian Brandt"
+   ],
+   "source": "Deutschlandfunk, 10. Dezember 2026 https://www.deutschlandfunk.de/dortmund-gewinnt-stuttgart-verliert-106.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wissen",
+   "text": "Zwei Deutsche nahmen im Dezember 2026 den Medizin-Nobelpreis entgegen. Für Pionierarbeit auf welchem Gebiet?",
+   "correct": "Optogenetik",
+   "wrong": [
+    "Genscheren",
+    "Krebs-Immuntherapie",
+    "mRNA-Impfstoffe"
+   ],
+   "source": "Deutschlandfunk, 11. Dezember 2026 https://www.deutschlandfunk.de/deutsche-forscher-hegemann-und-nagel-nehmen-medizin-nobelpreis-in-stockholm-entgegen-104.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wissen",
+   "text": "Der Physik-Nobelpreis 2026 ging an Francis Halzen. Womit fängt man nach seiner Methode Teilchen aus den Tiefen des Alls ein?",
+   "correct": "Mit dem Eis am Südpol",
+   "wrong": [
+    "Mit Sand in der Atacama-Wüste",
+    "Mit einem Ballon in der Stratosphäre",
+    "Mit einem Salzbergwerk"
+   ],
+   "source": "Deutschlandfunk, 11. Dezember 2026 https://www.deutschlandfunk.de/deutsche-forscher-hegemann-und-nagel-nehmen-medizin-nobelpreis-in-stockholm-entgegen-104.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wissen",
+   "text": "Mitte Dezember regnete es wieder Geminiden. Durch wessen Staubspur fliegt die Erde dabei?",
+   "correct": "Die eines Asteroiden",
+   "wrong": [
+    "Die des Halleyschen Kometen",
+    "Die von altem Satellitenschrott",
+    "Die des Mars"
+   ],
+   "source": "Deutschlandfunk, 13. Dezember 2026 https://www.deutschlandfunk.de/bis-zu-80-sternschnuppen-pro-stunde-geminiden-erreichen-heute-nacht-ihren-hoehepunkt-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wissen",
+   "text": "OpenAI veröffentlichte im Dezember 2026 Verbrauchszahlen. Wie viel Wasser braucht eine durchschnittliche ChatGPT-Anfrage direkt im Rechenzentrum?",
+   "correct": "Einen Milliliter",
+   "wrong": [
+    "Eine Tasse",
+    "Ein Schnapsglas",
+    "Einen halben Liter"
+   ],
+   "source": "Deutschlandfunk, 10. Dezember 2026 https://www.deutschlandfunk.de/ki-entwickler-stellt-studie-zu-verbrauch-von-wasser-und-strom-seines-modells-chatgpt-vor-106.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wissen",
+   "text": "Was ist das Wort des Jahres 2026?",
+   "correct": "Anpassungskrise",
+   "wrong": [
+    "Tankrabatt",
+    "Timmy-Krimi",
+    "Brandmauer"
+   ],
+   "source": "Deutschlandfunk, 11. Dezember 2026 https://www.deutschlandfunk.de/wort-des-jahres-ist-anpassungskrise-124.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wissen",
+   "text": "Europa will Astronauten künftig selbst ins All bringen. Was will die ESA dafür vor allem entwickeln?",
+   "correct": "Eine eigene Raumkapsel",
+   "wrong": [
+    "Eine Raumstation am Mond",
+    "Ein eigenes Space Shuttle",
+    "Eine Startrampe auf Helgoland"
+   ],
+   "source": "Deutschlandfunk, 16. Dezember 2026 https://www.deutschlandfunk.de/so-will-die-esa-die-europaeische-raumfahrt-unabhaengiger-machen-108.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wissen",
+   "text": "Die Deutschen haben 2025 etwas weniger Müll produziert. Von was haben sie aber rund 10 Prozent mehr weggeworfen?",
+   "correct": "Textilien",
+   "wrong": [
+    "Bioabfall",
+    "Papier",
+    "Glas"
+   ],
+   "source": "Deutschlandfunk, 16. Dezember 2026 https://www.deutschlandfunk.de/haushalte-produzieren-etwas-weniger-muell-102.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wissen",
+   "text": "Wie alt ist der französische Chemiker Henri Kagan, der im Dezember 2026 den Chemie-Nobelpreis entgegennahm?",
+   "correct": "95 Jahre",
+   "wrong": [
+    "82 Jahre",
+    "71 Jahre",
+    "88 Jahre"
+   ],
+   "source": "Deutschlandfunk, 11. Dezember 2026 https://www.deutschlandfunk.de/deutsche-forscher-hegemann-und-nagel-nehmen-medizin-nobelpreis-in-stockholm-entgegen-104.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wissen",
+   "text": "In welchem Land stieß ein Bohrteam 1987 zufällig auf natürlichen Wasserstoff, mit dem ein Dorf jahrelang Strom erzeugte?",
+   "correct": "Mali",
+   "wrong": [
+    "Kasachstan",
+    "Namibia",
+    "Island"
+   ],
+   "source": "Deutschlandfunk, 10. Dezember 2026 https://www.deutschlandfunk.de/natuerlicher-wasserstoff-energiewende-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wissen",
+   "text": "Wie teuer wird es nach ESA-Schätzung, in zehn Jahren ein eigenes Transportsystem für Astronauten zu entwickeln?",
+   "correct": "10 Milliarden Euro",
+   "wrong": [
+    "100 Milliarden Euro",
+    "2 Milliarden Euro",
+    "500 Millionen Euro"
+   ],
+   "source": "Deutschlandfunk, 16. Dezember 2026 https://www.deutschlandfunk.de/so-will-die-esa-die-europaeische-raumfahrt-unabhaengiger-machen-108.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wissen",
+   "text": "Wie viele Anfragen bekommt ChatGPT nach Angaben von OpenAI etwa pro Tag?",
+   "correct": "2,5 Milliarden",
+   "wrong": [
+    "25 Millionen",
+    "250 Millionen",
+    "25 Milliarden"
+   ],
+   "source": "Deutschlandfunk, 10. Dezember 2026 https://www.deutschlandfunk.de/ki-entwickler-stellt-studie-zu-verbrauch-von-wasser-und-strom-seines-modells-chatgpt-vor-106.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Welches Spiel wurde bei den Game Awards im Dezember 2026 zum Videospiel des Jahres gekürt, keinen Monat nach seinem Erscheinen?",
+   "correct": "GTA 6",
+   "wrong": [
+    "The Elder Scrolls VI",
+    "The Witcher 4",
+    "Marvel’s Wolverine"
+   ],
+   "source": "Deutschlandfunk, 11. Dezember 2026 https://www.deutschlandfunk.de/gta-6-ist-videospiel-des-jahres-110.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Valeska Grisebach aus Bremen steht mit „Das geträumte Abenteuer“ auf der Oscar-Shortlist. Für welches Land?",
+   "correct": "Bulgarien",
+   "wrong": [
+    "Deutschland",
+    "Österreich",
+    "Polen"
+   ],
+   "source": "Deutschlandfunk, 16. Dezember 2026 https://www.deutschlandfunk.de/das-getraeumte-abenteuer-schafft-es-in-die-vorrunde-der-oscars-114.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Mit welchem Album holte Helene Fischer im Dezember 2026 ihre neunte Nummer eins?",
+   "correct": "„Wir“",
+   "wrong": [
+    "„Endlich“",
+    "„Farbenspiel“",
+    "„Rausch“"
+   ],
+   "source": "MusikWoche, 11. Dezember 2026 https://musikwoche.de/charts/charts-kw50-neunte-nummer-eins-fuer-helene-fischer/"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Wie heißt das Abschiedsalbum der Toten Hosen, das 2026 sogar die Rolling Stones in den Vinyl-Jahrescharts schlug?",
+   "correct": "„Trink aus! Wir müssen gehen“",
+   "wrong": [
+    "„Zahlen bitte!“",
+    "„Licht aus, es war schön“",
+    "„Einer geht noch“"
+   ],
+   "source": "MusikWoche, 14. Dezember 2026 https://musikwoche.de/recorded-publishing/toten-hosen-schlagen-rolling-stones-in-vinyl-jahrescharts/"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "In Klagenfurt eröffnet 2027 ein Udo-Jürgens-Museum. Welches Kleidungsstück darf dort natürlich nicht fehlen?",
+   "correct": "Sein Bademantel",
+   "wrong": [
+    "Seine Lederjacke",
+    "Sein Trachtenjanker",
+    "Sein Glitzersakko"
+   ],
+   "source": "MusikWoche, 15. Dezember 2026 https://musikwoche.de/recorded-publishing/udo-juergens-museum-oeffnet-im-mai/"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Stefan Raab hat im Dezember 2026 im Fernsehen verraten, wie viel gesetzliche Rente er einmal bekommen soll. Wie viel ist es im Monat?",
+   "correct": "611,40 Euro",
+   "wrong": [
+    "84,20 Euro",
+    "2.953,10 Euro",
+    "1.480,90 Euro"
+   ],
+   "source": "Promiflash, 16. Dezember 2026 https://www.promiflash.de/news/2026/12/16/stefan-raab-verraet-so-wenig-rente-wird-er-spaeter-bekommen.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Wo stand James Blunt im Dezember 2026 plötzlich und ohne Ankündigung auf der Bühne?",
+   "correct": "Auf einem Berliner Weihnachtsmarkt",
+   "wrong": [
+    "Beim Adventssingen von Union Berlin",
+    "Auf der Münchner Eisbahn",
+    "In einer Karaokebar auf St. Pauli"
+   ],
+   "source": "Promiflash, 16. Dezember 2026 https://www.promiflash.de/news/2026/12/16/james-blunt-singt-ploetzlich-auf-deutschem-weihnachtsmarkt.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Mit welcher Action-Komödie landete Cameron Diaz im Dezember 2026 weltweit ganz oben in den Netflix-Charts?",
+   "correct": "„Bad Day“",
+   "wrong": [
+    "„Bad Teacher 2“",
+    "„Back in Town“",
+    "„Long Weekend“"
+   ],
+   "source": "Filmstarts, 16. Dezember 2026 https://www.filmstarts.de/nachrichten/1000237443.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Bei „Ein Herz für Kinder“ sang Howard Carpendale im Dezember 2026 ein Duett, das es nur ein einziges Mal geben soll. Mit wem?",
+   "correct": "Mit seinem Sohn Wayne",
+   "wrong": [
+    "Mit Roland Kaiser",
+    "Mit Florian Silbereisen",
+    "Mit Helene Fischer"
+   ],
+   "source": "Promiflash, 15. Dezember 2026 https://www.promiflash.de/news/2026/12/15/howard-und-wayne-carpendale-begeistern-mit-einmaligem-duett.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Welche Daily Soap begann im Dezember 2026 nach mehr als drei Jahrzehnten ihre allerletzte Drehwoche?",
+   "correct": "„Unter uns“",
+   "wrong": [
+    "„Alles was zählt“",
+    "„Gute Zeiten, schlechte Zeiten“",
+    "„Sturm der Liebe“"
+   ],
+   "source": "Promiflash, 16. Dezember 2026 https://www.promiflash.de/news/2026/12/16/unter-uns-stars-nehmen-emotional-abschied-vom-set.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Thomas Helmer und Yasmina Filali feierten ihr Liebes-Comeback 2026 mit neuen Ringen, allein in ihrer Hochzeitskirche. Was hatten sie dabei an?",
+   "correct": "Jogginghosen",
+   "wrong": [
+    "Bayern-Trikots",
+    "Friesennerze",
+    "Ihre Hochzeitskleidung von 2005"
+   ],
+   "source": "Promiflash, 16. Dezember 2026 https://www.promiflash.de/news/2026/12/16/thomas-helmer-und-yasmina-neue-ringe-fuers-liebes-comeback.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Welche deutsche Serie sprang im Dezember 2026 mit ihrer letzten Staffel bei Prime Video sofort auf Platz eins?",
+   "correct": "„Maxton Hall“",
+   "wrong": [
+    "„Perfekt verpasst“",
+    "„Die Discounter“",
+    "„Der Greif“"
+   ],
+   "source": "Promiflash, 15. Dezember 2026 https://www.promiflash.de/news/2026/12/15/maxton-hall-stuermte-mit-finaler-staffel-die-prime-charts.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "In welchem New Yorker Restaurant feierte Taylor Swift im Dezember 2026 ihren 37. Geburtstag mit Freunden?",
+   "correct": "Waverly Inn",
+   "wrong": [
+    "Balthazar",
+    "Katz’s Delicatessen",
+    "Carbone"
+   ],
+   "source": "Promiflash, 15. Dezember 2026 https://www.promiflash.de/news/2026/12/15/taylor-swift-wird-37-diese-stars-feiern-mit-ihr.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Der Schlagzeuger welcher Band steckt hinter der Coverband, bei der Mick Jagger im Dezember 2026 in New York überraschend auftrat?",
+   "correct": "Red Hot Chili Peppers",
+   "wrong": [
+    "Metallica",
+    "Green Day",
+    "Foo Fighters"
+   ],
+   "source": "Promiflash, 15. Dezember 2026 https://www.promiflash.de/news/2026/12/15/mick-jagger-und-bruce-springsteen-lassen-fans-ausrasten.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Wann startet die sechste und letzte Staffel von „Emily in Paris“ auf Netflix?",
+   "correct": "Am 24. Dezember",
+   "wrong": [
+    "Am 1. Januar",
+    "Am 14. Januar",
+    "Am 26. Dezember"
+   ],
+   "source": "Promiflash, 15. Dezember 2026 https://www.promiflash.de/news/2026/12/15/lily-collins-traenen-beim-abschied-von-emily-in-paris.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "In welchem Jahrzehnt soll nach Jennifer Greys Angaben die Fortsetzung von „Dirty Dancing“ spielen?",
+   "correct": "In den 1990er-Jahren",
+   "wrong": [
+    "In den 2000er-Jahren",
+    "In den 1980er-Jahren",
+    "In den 1970er-Jahren"
+   ],
+   "source": "Promiflash, 15. Dezember 2026 https://www.promiflash.de/news/2026/12/15/dirty-dancing-2-jennifer-grey-macht-den-fans-hoffnung.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Mit wem streitet ABBA-Musiker Benny Andersson im Dezember 2026 vor Schwedens höchstem Gericht um Pachtkosten?",
+   "correct": "Mit dem schwedischen Königshaus",
+   "wrong": [
+    "Mit seinen früheren Bandkollegen",
+    "Mit seiner Plattenfirma",
+    "Mit der Stadt Stockholm"
+   ],
+   "source": "Promiflash, 15. Dezember 2026 https://www.promiflash.de/news/2026/12/15/abba-star-benny-andersson-verklagt-schwedisches-koenigshaus.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Wer lädt im Dezember 2026 im ZDF zu „Bares für Rares XXL: Es weihnachtet sehr“ ein?",
+   "correct": "Horst Lichter",
+   "wrong": [
+    "Johannes B. Kerner",
+    "Thomas Gottschalk",
+    "Günther Jauch"
+   ],
+   "source": "Promiflash, 16. Dezember 2026 https://www.promiflash.de/news/2026/12/16/weihnachtsspecial-bei-bares-fuer-rares-der-termin-steht.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Auf wie viel schätzt die Sunday Times Rich List das Vermögen von Boxer Anthony Joshua?",
+   "correct": "Rund 276 Millionen Euro",
+   "wrong": [
+    "Rund 90 Millionen Euro",
+    "Rund 186 Millionen Euro",
+    "Rund 412 Millionen Euro"
+   ],
+   "source": "Promiflash, 16. Dezember 2026 https://www.promiflash.de/news/2026/12/16/anthony-joshua-sein-millionen-vorsprung-vor-tyson-fury.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Wie viele Menschen sahen zu, als Bill und Tom Kaulitz im Dezember 2026 „Wetten, dass..?“ moderierten?",
+   "correct": "Fast zehn Millionen",
+   "wrong": [
+    "Rund drei Millionen",
+    "Rund fünf Millionen",
+    "Mehr als 15 Millionen"
+   ],
+   "source": "Promiflash, 15. Dezember 2026 https://www.promiflash.de/news/2026/12/15/wetten-dass-mehrheit-lehnt-eine-kaulitz-zugabe-ab.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Welche Kultkomödie diente Robert Pattinson neben „Lawrence von Arabien“ als Vorbild für die Stimme seiner Figur in „Dune: Part Three“?",
+   "correct": "Mrs. Doubtfire",
+   "wrong": [
+    "Die nackte Kanone",
+    "Ace Ventura",
+    "Kevin – Allein zu Haus"
+   ],
+   "source": "Promiflash, 15. Dezember 2026 https://www.promiflash.de/news/2026/12/15/fuer-dune-3-pattinson-verraet-seinen-skurrilen-stimmenmix.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Welchen Preis überreichte Kurt Russell im Dezember 2026 seiner Lebensgefährtin Goldie Hawn?",
+   "correct": "Den Paley Honors Award",
+   "wrong": [
+    "Den Cecil B. DeMille Award",
+    "Den SAG Life Achievement Award",
+    "Den Kennedy-Preis"
+   ],
+   "source": "Promiflash, 15. Dezember 2026 https://www.promiflash.de/news/2026/12/15/kurt-russell-verraet-so-verliebte-er-sich-in-goldie-hawn.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Wo trat Angelina Jolie im Dezember 2026 nach rund zwei Jahrzehnten erstmals wieder in Indien auf?",
+   "correct": "Bei der ersten Time100-Next-India-Gala in Mumbai",
+   "wrong": [
+    "Beim Filmfestival in Goa",
+    "Beim Jaipur Literature Festival",
+    "Bei den Filmfare Awards"
+   ],
+   "source": "Promiflash, 16. Dezember 2026 https://www.promiflash.de/news/2026/12/16/nach-fast-20-jahren-angelina-jolie-ueberrascht-in-indien.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Wo will MrBeast seinen Wettbewerb „Beast Games: World Champions“ produzieren, was viel Kritik auslöst?",
+   "correct": "Im Kolosseum in Rom",
+   "wrong": [
+    "Im Schloss Versailles",
+    "Auf der Akropolis in Athen",
+    "Vor den Pyramiden von Gizeh"
+   ],
+   "source": "Promiflash, 15. Dezember 2026 https://www.promiflash.de/news/2026/12/15/entweihung-mrbeasts-kolosseum-plaene-sorgen-fuer-wut.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Über wen schimpfte Königin Camilla bei einem Empfang im Buckingham-Palast für Feuerwehrleute?",
+   "correct": "Über Menschen, die mit Einweggrills Waldbrände verursachen",
+   "wrong": [
+    "Über Leute, die Silvesterböller zünden",
+    "Über Wanderer, die Müll liegen lassen",
+    "Über Drohnenpiloten an Einsatzorten"
+   ],
+   "source": "Promiflash, 15. Dezember 2026 https://www.promiflash.de/news/2026/12/15/koenigin-camilla-schimpft-ueber-dumme-grillnutzer.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Für die Broadway-Adaption welches Films gab Lena Dunham im Dezember 2026 den Job als Autorin ab?",
+   "correct": "„10 Dinge, die ich an dir hasse“",
+   "wrong": [
+    "„Clueless“",
+    "„Eine wie keine“",
+    "„Plötzlich Prinzessin“"
+   ],
+   "source": "Promiflash, 15. Dezember 2026 https://www.promiflash.de/news/2026/12/15/nach-drei-monaten-lena-dunham-gibt-musical-autorenjob-ab.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Wie viele Zuschauer sahen „Joko & Klaas gegen ProSieben“ am Mittwochabend nach dem Quoten-Absturz?",
+   "correct": "710.000",
+   "wrong": [
+    "1,4 Millionen",
+    "2,1 Millionen",
+    "270.000"
+   ],
+   "source": "Promiflash, 15. Dezember 2026 https://www.promiflash.de/news/2026/12/15/joko-und-klaas-feiern-staffelrekord-nach-dem-quoten-absturz.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Welche Figur aus „GTA VI“ spricht die Schauspielerin Manni L. Perez, die in einem Travis-Scott-Musikvideo auftreten soll?",
+   "correct": "Lucia Caminos",
+   "wrong": [
+    "Boobie Ike",
+    "Jason Duval",
+    "Cal Hampton"
+   ],
+   "source": "Promiflash, 15. Dezember 2026 https://www.promiflash.de/news/2026/12/15/travis-scott-holt-sich-lucias-gta-vi-stimme-fuer-musikvideo.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Wie viel kostet der günstigste der zehn signierten Kunstdrucke, die König Charles III. im Dezember 2026 verkauft?",
+   "correct": "Rund 3.500 Euro",
+   "wrong": [
+    "Rund 350.000 Euro",
+    "Rund 350 Euro",
+    "Rund 35.000 Euro"
+   ],
+   "source": "Promiflash, 15. Dezember 2026 https://www.promiflash.de/news/2026/12/15/koenig-charles-verkauft-eigene-kunstdrucke-fuer-guten-zweck.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Mit welchem Kollegen gab Sonja Zietlow ein RTL-Interview, in dem sie über frühere Dschungelcamper lästerte?",
+   "correct": "Jan Köppen",
+   "wrong": [
+    "Oliver Pocher",
+    "Jochen Schropp",
+    "Daniel Hartwich"
+   ],
+   "source": "Promiflash, 16. Dezember 2026 https://www.promiflash.de/news/2026/12/16/sonja-zietlow-findet-dschungelcamper-waren-frueher-geiler.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Wie lange soll jede Staffel der neuen HBO-Serie „Harry Potter“ ungefähr dauern?",
+   "correct": "Rund acht Stunden",
+   "wrong": [
+    "Rund fünfzehn Stunden",
+    "Rund vier Stunden",
+    "Rund zweieinhalb Stunden"
+   ],
+   "source": "Filmstarts, 15. Dezember 2026 https://www.filmstarts.de/nachrichten/1000237389.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Aus wie vielen Teilen besteht die Netflix-Doku, die Johnny Depp 2027 einen privaten Einblick in sein Leben geben soll?",
+   "correct": "Aus vier",
+   "wrong": [
+    "Aus zwei",
+    "Aus zehn",
+    "Aus sechs"
+   ],
+   "source": "Filmstarts, 16. Dezember 2026 https://www.filmstarts.de/nachrichten/1000237436.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Welchen Film hat „Avengers: Endgame“ dank einer Wiederaufführung wieder vom Thron der erfolgreichsten Filme aller Zeiten gestoßen?",
+   "correct": "„Avatar – Aufbruch nach Pandora“",
+   "wrong": [
+    "„Titanic“",
+    "„Avengers: Infinity War“",
+    "„Star Wars: Das Erwachen der Macht“"
+   ],
+   "source": "Filmstarts, 16. Dezember 2026 https://www.filmstarts.de/nachrichten/1000237437.html"
+  }
+ ]
+}
