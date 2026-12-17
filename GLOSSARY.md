@@ -20,6 +20,10 @@ _Avoid_: Turn, Spielzug (für die ganze Runde)
 Ein Themengebiet, aus dem der wählende **Spieler** einer **Runde** eine von drei angebotenen nimmt. Eine gespielte Kategorie wird in derselben **Partie** nicht noch einmal angeboten.
 _Avoid_: Thema, Rubrik
 
+**Spielbare Kategorie**:
+Eine **Kategorie** mit genug freigegebenen, nicht **abgelaufenen** Fragen in der Sprache einer **Partie**; nur sie wird in neuen **Partien** angeboten. „Aktuelles (KI)“ braucht deutlich mehr als die anderen.
+_Avoid_: aktive Kategorie, verfügbare Kategorie
+
 **Freundespartie**:
 Eine **Partie** gegen einen selbst gewählten Gegner (**Einladungslink**, Herausforderung eines **Freundes**, **Clubherausforderung** oder **Revanche**); sie verändert kein **Elo**.
 _Avoid_: Privatspiel
@@ -174,7 +178,7 @@ Wie stark eine **Meldung** zählt: registrierte **Spieler** mehr als **Gäste**,
 _Avoid_: Punkte, Score
 
 **Gesperrt**:
-Der Zustand einer Frage, deren **Meldungen** zusammen die Sperrschwelle erreicht haben; sie kommt bis zur Prüfung nicht mehr in **Partien**. **Meldungen** sperren nie so viel, dass eine **Kategorie** aus dem Spiel fällt.
+Der Zustand einer Frage, deren **Meldungen** zusammen die Sperrschwelle erreicht haben; sie kommt bis zur Prüfung nicht mehr in **Partien**. **Meldungen** sperren nie so viel, dass eine **Kategorie** nicht mehr **spielbar** ist.
 _Avoid_: deaktiviert, blockiert
 
 **Schutzfrist**:

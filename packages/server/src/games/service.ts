@@ -38,7 +38,7 @@ import type { Queryable } from '../db/types';
 import { getHeadToHeads } from '../progression/player-stats';
 import { flameColumns, flameOf, recordStreakDay, streakOf, type StreakRow } from '../progression/streak';
 import { awardMastery, getMasteryAwards } from '../progression/mastery';
-import { NEWS_CATEGORY_ID, NEWS_MIN_FRESH_QUESTIONS } from '../questions/news';
+import { playableCategoryIds } from '../questions/playable';
 import { awardXp } from '../progression/xp';
 import { recordProgress } from '../stats/record';
 import { loadBalancing } from '../stats/service';
@@ -426,9 +426,7 @@ export const CATEGORY_CACHE_MS = 60_000;
 const categoryCache = new WeakMap<GameDeps, Map<string, { at: number; ids: string[] }>>();
 
 /**
- * Kategorien, aus denen genug freigegebene Fragen vorhanden sind. Abgelaufene Fragen zählen nicht mit; die
- * Kategorie „Aktuelles“ braucht deutlich mehr frische Fragen als die anderen (`NEWS_MIN_FRESH_QUESTIONS`),
- * sonst wiederholte sie sich zu schnell. Jeder Partiestart braucht sie, und das
+ * Kategorien, die spielbar sind (siehe `questions/playable.ts`). Jeder Partiestart braucht sie, und das
  * Zählen geht über alle Fragen der Sprache, deshalb gilt das Ergebnis `CATEGORY_CACHE_MS` lang: Eine neu
  * freigegebene oder gesperrte Frage wirkt sich erst danach auf die Auswahl aus. Reicht es noch für keine
  * Partie (neue Datenbank während der Erstbefüllung), wird nichts gemerkt.
@@ -441,14 +439,7 @@ async function playableCategories(deps: GameDeps, tx: Queryable, language: strin
   if (!cache) categoryCache.set(deps, (cache = new Map()));
   const hit = cache.get(key);
   if (hit && at >= hit.at && at - hit.at < CATEGORY_CACHE_MS) return hit.ids;
-  const { rows } = await tx.query<{ category_id: string }>(
-    `SELECT category_id FROM questions
-      WHERE status = 'approved' AND language = $1 AND (expires_at IS NULL OR expires_at > $3)
-      GROUP BY category_id HAVING count(*) >= CASE WHEN category_id = $4 THEN $5::int ELSE $2::int END
-      ORDER BY category_id`,
-    [language, min, new Date(at), NEWS_CATEGORY_ID, NEWS_MIN_FRESH_QUESTIONS],
-  );
-  const ids = rows.map((r) => r.category_id);
+  const ids = await playableCategoryIds(tx, language, min, new Date(at));
   if (ids.length >= GAME_CONFIG.categoryChoices) cache.set(key, { at, ids });
   return ids;
 }

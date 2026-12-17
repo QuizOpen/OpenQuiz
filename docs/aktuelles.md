@@ -71,7 +71,8 @@ sie übernommen wurde.
 
 - Eingereicht werden aktuelle Fragen nicht; der Server lehnt das ab, auch von älteren App-Versionen.
 - **Melden** geht wie überall, mit automatischer Sperre.
-- **Korrektur vorschlagen** sperrt die Frage sofort. Der Vorschlag steht als Kommentar einer Meldung im Review; ein Admin
+- **Korrektur vorschlagen** sperrt die Frage sofort, außer die Kategorie hätte danach weniger als 50 frische Fragen und würde nicht
+  mehr angeboten; dann bleibt die Frage im Spiel. Der Vorschlag steht als Kommentar einer Meldung im Review; ein Admin
   korrigiert die Frage dort (Administration) und gibt sie wieder frei oder entfernt sie. Niemand sonst kann beurteilen, was
   stimmt, deshalb gibt es keine Abstimmung unter Spielern.
 - Ältere App-Versionen zeigen die Kategorie ohne Icon an; Name und Fragen kommen vom Server. Eine Abhängigkeit von der

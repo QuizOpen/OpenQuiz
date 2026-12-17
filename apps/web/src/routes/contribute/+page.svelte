@@ -46,7 +46,7 @@
         const res = await api('POST', '/questions/:id/corrections', { params: { id: correction.questionId }, body: content });
         sessionStorage.removeItem('oq_correction');
         correction = null;
-        message = t(res.locked ? 'contrib.thanksNewsCorrection' : 'contrib.thanksCorrection');
+        message = t(res.contributionId ? 'contrib.thanksCorrection' : res.locked ? 'contrib.thanksNewsCorrection' : 'contrib.thanksNewsCorrectionOpen');
       } else {
         await api('POST', '/contributions', { body: { categoryId, ...content } });
         message = t('contrib.thanksQuestion');

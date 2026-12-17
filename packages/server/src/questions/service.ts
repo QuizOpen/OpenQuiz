@@ -5,7 +5,6 @@ import {
   adminStatusChange,
   canReviewSubmission,
   decideContribution as decisionEffects,
-  releaseLock,
   reportWeight,
   shouldLockQuestion,
   totalReportWeight,
@@ -17,6 +16,8 @@ import {
 import type { Queryable } from '../db/types';
 import { DEFAULT_GAMES_CONFIG } from '../games/types';
 import { NEWS_CATEGORY_ID } from './news';
+import type { Message } from '../messages';
+import { liftLock, lockIfCategoryStaysPlayable } from './locking';
 import { categoryExists, insertVersion, loadVersion, mapContent, sameContent, validateContent } from './content';
 import { awardXp } from '../progression/xp';
 import { loadQuestionStats } from '../stats/service';
@@ -74,30 +75,52 @@ export async function reportQuestion(
       'SELECT status, category_id, language, protected_until, reports_reset_at FROM questions WHERE id = $1 FOR UPDATE',
       [questionId],
     );
-    const question = q.rows[0];
-    if (!question || (question.status !== 'approved' && question.status !== 'locked')) {
-      throw new QuestionError('not_found', 'Diese Frage kann nicht gemeldet werden');
-    }
+    const question = assertOpenQuestion(q.rows[0], 'Diese Frage kann nicht gemeldet werden');
     const seen = await tx.query('SELECT 1 FROM seen_questions WHERE account_id = $1 AND question_id = $2', [accountId, questionId]);
     if (!seen.rowCount) throw new QuestionError('not_seen', 'Du kannst nur Fragen melden, die du im Spiel gesehen hast');
 
     await assertReportLimit(tx, accountId, questionId, now);
     // Wer dieselbe Frage nochmal meldet, zählt nicht neu; ein neuer Kommentar ersetzt aber den alten.
-    await tx.query(
-      `INSERT INTO question_reports (question_id, reporter_id, reason, created_at, comment)
-       VALUES ($1, $2, $3, $4, $5)
-       ON CONFLICT (question_id, reporter_id) DO UPDATE SET comment = coalesce(EXCLUDED.comment, question_reports.comment)`,
-      [questionId, accountId, reason, now, comment?.trim().slice(0, MAX_REPORT_COMMENT) || null],
-    );
+    await recordReport(tx, questionId, accountId, reason, comment, now, 'keep');
 
     const reports = await loadReports(tx, questionId, question.reports_reset_at);
     const protectedUntil = question.protected_until ? new Date(question.protected_until).getTime() : null;
     const lock = shouldLockQuestion(reports, protectedUntil, now.getTime());
     if (question.status === 'locked') return { locked: true };
     if (!lock) return { locked: false };
-    const min = deps.minQuestionsPerCategory ?? DEFAULT_GAMES_CONFIG.minQuestionsPerCategory;
-    return { locked: await lockIfCategoryStaysPlayable(tx, questionId, question.category_id, question.language, min) };
+    return { locked: await lockIfCategoryStaysPlayable(tx, { id: questionId, categoryId: question.category_id, language: question.language }, minPlayable(deps), now) };
   });
+}
+
+/** Eine Frage, die Spieler melden oder korrigieren dürfen: freigegeben oder gesperrt. */
+function assertOpenQuestion<T extends { status: QuestionStatus }>(question: T | undefined, message: Message): T {
+  if (!question || (question.status !== 'approved' && question.status !== 'locked')) throw new QuestionError('not_found', message);
+  return question;
+}
+
+/** Mindestmenge an Fragen, ab der eine Kategorie spielbar ist (siehe `playable.ts`). */
+const minPlayable = (deps: QuestionDeps): number => deps.minQuestionsPerCategory ?? DEFAULT_GAMES_CONFIG.minQuestionsPerCategory;
+
+/**
+ * Legt die Meldung eines Kontos zu einer Frage an. Wer dieselbe Frage nochmal meldet, zählt nicht neu. Bei
+ * `keep` bleibt ein vorhandener Kommentar, wenn der neue leer ist; bei `replace` ersetzt der neue den alten.
+ */
+async function recordReport(
+  tx: Queryable,
+  questionId: string,
+  reporterId: string,
+  reason: ReportReason,
+  comment: string | undefined,
+  now: Date,
+  onRepeat: 'keep' | 'replace',
+): Promise<void> {
+  const onConflict = onRepeat === 'keep' ? 'coalesce(EXCLUDED.comment, question_reports.comment)' : 'EXCLUDED.comment';
+  await tx.query(
+    `INSERT INTO question_reports (question_id, reporter_id, reason, created_at, comment)
+     VALUES ($1, $2, $3, $4, $5)
+     ON CONFLICT (question_id, reporter_id) DO UPDATE SET comment = ${onConflict}`,
+    [questionId, reporterId, reason, now, comment?.trim().slice(0, MAX_REPORT_COMMENT) || null],
+  );
 }
 
 /** Wirft, wenn das Konto sein Tageskontingent an Meldungen verbraucht hat. Eine schon gemeldete Frage zählt nicht neu. */
@@ -111,28 +134,6 @@ async function assertReportLimit(tx: Queryable, accountId: string, questionId: s
   if (!rows[0]!.repeated && rows[0]!.n >= limit) {
     throw new QuestionError('limit_reached', 'Du kannst höchstens {limit} Fragen am Tag melden. Bitte versuch es später wieder.', { limit });
   }
-}
-
-/**
- * Sperrt die Frage, außer in ihrer Kategorie und Sprache blieben dann weniger als `min` freigegebene Fragen:
- * sonst könnten Meldungen dafür sorgen, dass keine Partie mehr startet. Die Meldungen bleiben zur Prüfung liegen.
- */
-async function lockIfCategoryStaysPlayable(
-  tx: Queryable,
-  questionId: string,
-  categoryId: string,
-  language: string,
-  min: number,
-): Promise<boolean> {
-  // Gleichzeitige Sperren in derselben Kategorie zählen nacheinander.
-  await tx.query('SELECT pg_advisory_xact_lock(hashtext($1))', [`lock:${categoryId}:${language}`]);
-  const { rows } = await tx.query<{ n: number }>(
-    "SELECT count(*)::int AS n FROM questions WHERE status = 'approved' AND category_id = $1 AND language = $2",
-    [categoryId, language],
-  );
-  if (rows[0]!.n === min) return false;
-  await tx.query("UPDATE questions SET status = 'locked' WHERE id = $1", [questionId]);
-  return true;
 }
 
 /** Offene Meldungen einer Frage, älteste zuerst, mit dem, was Admins über den Melder sehen. */
@@ -223,10 +224,7 @@ export async function proposeCorrection(
       'SELECT status, current_version, category_id FROM questions WHERE id = $1 FOR UPDATE',
       [questionId],
     );
-    const question = q.rows[0];
-    if (!question || (question.status !== 'approved' && question.status !== 'locked')) {
-      throw new QuestionError('not_found', 'Diese Frage kann nicht korrigiert werden');
-    }
+    const question = assertOpenQuestion(q.rows[0], 'Diese Frage kann nicht korrigiert werden');
     if (question.category_id === NEWS_CATEGORY_ID) throw new QuestionError('forbidden', 'Diese Frage kann nicht korrigiert werden');
     await assertPendingLimit(deps, tx, authorId);
     const mine = await tx.query(
@@ -256,8 +254,9 @@ export async function proposeCorrection(
 
 /**
  * Nimmt einen Korrekturvorschlag entgegen, auch für aktuelle Fragen. Dort gibt es keinen Beitrag zur Prüfung durch
- * andere Spieler, denn niemand außer der Quelle kann beurteilen, was stimmt. Die Frage wird stattdessen sofort
- * gesperrt, und der Vorschlag steht als Meldung im Review; ein Admin korrigiert die Frage dort oder entfernt sie.
+ * andere Spieler, denn niemand außer der Quelle kann beurteilen, was stimmt. Die Frage wird stattdessen gesperrt
+ * wie bei einer Meldung (nur nicht, wenn die Kategorie dadurch nicht mehr spielbar wäre), und der Vorschlag steht
+ * als Meldung im Review; ein Admin korrigiert die Frage dort oder entfernt sie.
  */
 export async function submitCorrection(
   deps: QuestionDeps,
@@ -271,15 +270,12 @@ export async function submitCorrection(
   await requirePermission(deps, authorId, 'propose_correction');
   const content = validateContent(input);
   const now = nowOf(deps);
-  await deps.db.transaction(async (tx) => {
-    const q = await tx.query<{ status: QuestionStatus; current_version: number }>(
-      'SELECT status, current_version FROM questions WHERE id = $1 FOR UPDATE',
+  const locked = await deps.db.transaction(async (tx) => {
+    const q = await tx.query<{ status: QuestionStatus; current_version: number; language: string }>(
+      'SELECT status, current_version, language FROM questions WHERE id = $1 FOR UPDATE',
       [questionId],
     );
-    const question = q.rows[0];
-    if (!question || (question.status !== 'approved' && question.status !== 'locked')) {
-      throw new QuestionError('not_found', 'Diese Frage kann nicht korrigiert werden');
-    }
+    const question = assertOpenQuestion(q.rows[0], 'Diese Frage kann nicht korrigiert werden');
     // Die Quelle kann ein Spieler nicht ändern; das Formular schickt sie nicht mit.
     const current = await loadVersion(tx, questionId, question.current_version);
     if (sameContent(current, { ...content, source: current.source })) {
@@ -287,15 +283,11 @@ export async function submitCorrection(
     }
     await assertReportLimit(tx, authorId, questionId, now);
     const proposal = content.answers.map((a, i) => (i === content.correctIndex ? `[${a}]` : a)).join(' | ');
-    await tx.query(
-      `INSERT INTO question_reports (question_id, reporter_id, reason, created_at, comment)
-       VALUES ($1, $2, 'wrong_answer', $3, $4)
-       ON CONFLICT (question_id, reporter_id) DO UPDATE SET comment = EXCLUDED.comment`,
-      [questionId, authorId, now, `Korrekturvorschlag: ${content.text} | ${proposal}`.slice(0, MAX_REPORT_COMMENT)],
-    );
-    await tx.query("UPDATE questions SET status = 'locked' WHERE id = $1 AND status = 'approved'", [questionId]);
+    await recordReport(tx, questionId, authorId, 'wrong_answer', `Korrekturvorschlag: ${content.text} | ${proposal}`, now, 'replace');
+    if (question.status === 'locked') return true;
+    return lockIfCategoryStaysPlayable(tx, { id: questionId, categoryId: NEWS_CATEGORY_ID, language: question.language }, minPlayable(deps), now);
   });
-  return { contributionId: null, locked: true };
+  return { contributionId: null, locked };
 }
 
 export async function listMyContributions(deps: QuestionDeps, accountId: string): Promise<MyContribution[]> {
@@ -541,17 +533,6 @@ async function applyDecision(
       [c.question_id, c.id, now],
     );
   }
-}
-
-/** Hebt die Sperre einer Frage auf: Sie spielt wieder mit, ihre Meldungen sind erledigt, die Schutzfrist beginnt. */
-async function liftLock(tx: Queryable, questionId: string, now: Date): Promise<void> {
-  const release = releaseLock(now.getTime());
-  await tx.query('UPDATE questions SET status = $2, protected_until = $3, reports_reset_at = $4 WHERE id = $1', [
-    questionId,
-    release.status,
-    new Date(release.protectedUntil),
-    new Date(release.reportsResetAt),
-  ]);
 }
 
 /**
