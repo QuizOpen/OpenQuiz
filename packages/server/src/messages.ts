@@ -105,6 +105,7 @@ const CATALOG = {
   'Version nicht gefunden': 'Version not found',
   'Beitrag nicht gefunden': 'Contribution not found',
   'Unbekannte Kategorie': 'Unknown category',
+  'In dieser Kategorie kannst du keine Fragen einreichen': 'You cannot submit questions in this category',
   'Unbekannte Kategorie "{category}"': 'Unknown category "{category}"',
   'Unbekannte Sprache': 'Unknown language',
   'Unbekannter Status': 'Unknown status',

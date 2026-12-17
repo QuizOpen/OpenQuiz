@@ -4,6 +4,9 @@
 
   /** Eine Fassung einer Frage; mit `other` ist markiert, was sich gegenüber dieser Fassung ändert. */
   let { content, other }: { content: QuestionContent; other?: QuestionContent | null } = $props();
+
+  /** Die Quelle einer aktuellen Frage steht als „Name, Datum https://…“; die Adresse wird zum Link, nur http(s). */
+  const sourceParts = $derived((content.source ?? '').split(/(https?:\/\/\S+)/).filter(Boolean));
 </script>
 
 <div class="stack">
@@ -13,7 +16,11 @@
       <li class:correct={i === content.correctIndex} class:changed={other && other.answers[i] !== a}>{a}{#if i === content.correctIndex} ✓{/if}</li>
     {/each}
   </ol>
-  {#if content.source}<div class="muted">{t('review.source', { source: content.source })}</div>{/if}
+  {#if content.source}
+    <div class="muted">
+      {t('review.source', { source: '' })}{#each sourceParts as part, i (i)}{#if /^https?:\/\//.test(part)}<a href={part} target="_blank" rel="noopener noreferrer">{part}</a>{:else}{part}{/if}{/each}
+    </div>
+  {/if}
 </div>
 
 <style>

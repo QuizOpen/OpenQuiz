@@ -41,7 +41,12 @@ export const CATEGORY_ICONS: Record<string, string[]> = {
   technik: ['M5 6a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -12', 'M9 9h6v6h-6l0 -6', 'M3 10h2', 'M3 14h2', 'M10 3v2', 'M14 3v2', 'M21 10h-2', 'M21 14h-2', 'M14 21v-2', 'M10 21v-2'],
   // building-bank
   politik: ['M3 21l18 0', 'M3 10l18 0', 'M5 6l7 -3l7 3', 'M4 10l0 11', 'M20 10l0 11', 'M8 14l0 3', 'M12 14l0 3', 'M16 14l0 3'],
+  // news
+  aktuelles: ['M16 6h3a1 1 0 0 1 1 1v11a2 2 0 0 1 -4 0v-13a1 1 0 0 0 -1 -1h-10a1 1 0 0 0 -1 1v12a3 3 0 0 0 3 3h11', 'M8 8l4 0', 'M8 12l4 0', 'M8 16l4 0'],
 };
+
+/** Kategorie der KI-erzeugten aktuellen Fragen (wie `NEWS_CATEGORY_ID` im Server): Spieler können dort nichts einreichen. */
+export const NEWS_CATEGORY_ID = 'aktuelles';
 
 /** Kennfarbe je Rubrik; im dunklen Modus hellt die Komponente sie auf. */
 export const CATEGORY_COLORS: Record<string, string> = {
@@ -57,4 +62,5 @@ export const CATEGORY_COLORS: Record<string, string> = {
   essen: '#D97706',
   technik: '#1D9E75',
   politik: '#64748B',
+  aktuelles: '#A21CAF',
 };

@@ -23,6 +23,8 @@ export interface ImportOptions {
   /** `unverified` (Standard) braucht noch eine Freigabe; `approved` ist sofort im Spiel. */
   status?: 'unverified' | 'approved';
   origin?: 'import' | 'ai';
+  /** Ab diesem Zeitpunkt gilt jede importierte Frage als abgelaufen (siehe Kategorie „Aktuelles“). */
+  expiresAt?: Date;
   /** Fest vorgegebener Zufall macht den Import wiederholbar. */
   now?: () => Date;
 }
@@ -75,8 +77,8 @@ export async function importQuestions(db: Db, file: ImportFile, opts: ImportOpti
       seen.add(content.text.toLowerCase());
       await db.transaction(async (tx) => {
         const { rows } = await tx.query<{ id: string }>(
-          `INSERT INTO questions (category_id, language, status, origin, created_at) VALUES ($1, $2, $3, $4, $5) RETURNING id`,
-          [q.category, language, status, origin, now],
+          `INSERT INTO questions (category_id, language, status, origin, created_at, expires_at) VALUES ($1, $2, $3, $4, $5, $6) RETURNING id`,
+          [q.category, language, status, origin, now, opts.expiresAt ?? null],
         );
         await tx.query(
           `INSERT INTO question_versions (question_id, version, text, answers, correct_index, source, license_note, created_at)

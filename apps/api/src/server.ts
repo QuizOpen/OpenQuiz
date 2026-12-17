@@ -18,6 +18,8 @@ import {
   purgeNotifications,
   vapidFromEnv,
   importInitialQuestions,
+  importNewsEditions,
+  parseNewsUrl,
   migrate,
   matchWaiting,
   processInactivity,
@@ -43,6 +45,8 @@ function required(name: string): string {
 const MIGRATIONS_DIR = process.env.MIGRATIONS_DIR ?? fileURLToPath(new URL('../../../packages/db/migrations', import.meta.url));
 // Fragendateien für die Erstbefüllung einer neuen Datenbank; QUESTIONS_DIR=off schaltet sie ab.
 const QUESTIONS_DIR = process.env.QUESTIONS_DIR || fileURLToPath(new URL('../../../data/questions', import.meta.url));
+// Wochenausgaben der Kategorie „Aktuelles (KI)“ (siehe docs/deploy.md). Ohne Adresse bleibt die Kategorie leer und ungenutzt.
+const NEWS_QUESTIONS_URL = process.env.NEWS_QUESTIONS_URL ? parseNewsUrl(process.env.NEWS_QUESTIONS_URL) : null;
 
 async function main() {
   // Langsames melden, damit ein Hänger im Spiel hinterher erklärbar ist (siehe docs/deploy.md, „Langsame Anfragen“).
@@ -150,6 +154,16 @@ async function main() {
   every(6 * 60 * 60_000, 'Postfach', () => purgeNotifications(db, new Date(Date.now() - 14 * 86_400_000)));
   every(24 * 60 * 60_000, 'Gäste', () => cleanupInactiveGuests(auth));
   every(24 * 60 * 60_000, 'Sitzungen', () => purgeExpiredLogins(db, new Date()));
+
+  if (NEWS_QUESTIONS_URL) {
+    every(6 * 60 * 60_000, 'Aktuelle Fragen', async () => {
+      for (const r of await importNewsEditions(db, NEWS_QUESTIONS_URL)) {
+        if (r.error) console.error(`Aktuelle Fragen aus ${r.file}: ${r.error}`);
+        else if (r.expired) console.log(`Aktuelle Fragen aus ${r.file}: schon abgelaufen, nicht übernommen`);
+        else console.log(`Aktuelle Fragen aus ${r.file}: ${r.imported} importiert, ${r.duplicates} vorhanden, ${r.invalid?.length ?? 0} ungültig`);
+      }
+    });
+  }
 
   // Neue Datenbank: alle mitgelieferten Fragen laden. Läuft im Hintergrund, damit die App sofort antwortet.
   if (QUESTIONS_DIR !== 'off' && existsSync(QUESTIONS_DIR)) {

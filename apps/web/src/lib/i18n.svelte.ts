@@ -275,6 +275,7 @@ const de = {
   'contrib.status.rejected': 'Abgelehnt',
   'contrib.status.withdrawn': 'Zurückgezogen',
   'contrib.thanksCorrection': 'Danke! Deine Korrektur wird geprüft.',
+  'contrib.thanksNewsCorrection': 'Danke! Die Frage ist gesperrt, bis ein Admin sie geprüft hat.',
   'contrib.thanksQuestion': 'Danke! Deine Frage wird geprüft.',
   'contrib.title': 'Fragen beisteuern',
   'contrib.requirements': 'Fragen einreichen und korrigieren dürfen Spieler mit etwas Erfahrung. So stellen wir die Qualität sicher.',
@@ -285,6 +286,7 @@ const de = {
   'contrib.meanwhile': 'Bis dahin kannst du Fragen im Spiel als falsch melden.',
   'contrib.suggestCorrection': 'Korrektur vorschlagen',
   'contrib.correctionHint': 'Ändere, was falsch oder missverständlich ist. Ein Reviewer prüft deinen Vorschlag.',
+  'contrib.correctionHintNews': 'Ändere, was falsch oder missverständlich ist. Bei aktuellen Fragen prüft ein Admin deinen Vorschlag; die Frage ist bis dahin gesperrt.',
   'contrib.newInstead': 'Stattdessen eine neue Frage einreichen',
   'contrib.submitNew': 'Neue Frage einreichen',
   'contrib.submitCorrection': 'Korrektur einreichen',
@@ -803,6 +805,7 @@ const en: Record<Key, Msg> = {
   'contrib.status.rejected': 'Rejected',
   'contrib.status.withdrawn': 'Withdrawn',
   'contrib.thanksCorrection': 'Thanks! Your correction will be reviewed.',
+  'contrib.thanksNewsCorrection': 'Thanks! The question is locked until an admin has checked it.',
   'contrib.thanksQuestion': 'Thanks! Your question will be reviewed.',
   'contrib.title': 'Contribute questions',
   'contrib.requirements': 'Players with some experience can submit and correct questions. This is how we ensure quality.',
@@ -813,6 +816,7 @@ const en: Record<Key, Msg> = {
   'contrib.meanwhile': 'Until then, you can report wrong questions in the game.',
   'contrib.suggestCorrection': 'Suggest a correction',
   'contrib.correctionHint': 'Change whatever is wrong or misleading. A reviewer will check your suggestion.',
+  'contrib.correctionHintNews': 'Change whatever is wrong or misleading. For current-affairs questions an admin checks your suggestion; the question stays locked until then.',
   'contrib.newInstead': 'Submit a new question instead',
   'contrib.submitNew': 'Submit a new question',
   'contrib.submitCorrection': 'Submit correction',
@@ -1088,6 +1092,7 @@ const CATEGORIES_EN: Record<string, string> = {
   essen: 'Food & Drink',
   technik: 'Technology & Computers',
   politik: 'Politics & Society',
+  aktuelles: 'Current Affairs (AI)',
 };
 
 const DICTS: Record<Lang, Record<Key, Msg>> = { de, en };
