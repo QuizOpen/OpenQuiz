@@ -21,7 +21,7 @@ Ein Themengebiet, aus dem der wählende **Spieler** einer **Runde** eine von dre
 _Avoid_: Thema, Rubrik
 
 **Spielbare Kategorie**:
-Eine **Kategorie** mit genug freigegebenen, nicht **abgelaufenen** Fragen in der Sprache einer **Partie**; nur sie wird in neuen **Partien** angeboten. „Aktuelles (KI)“ braucht deutlich mehr als die anderen.
+Eine **Kategorie** mit genug freigegebenen, nicht **abgelaufenen** Fragen in der Sprache einer **Partie**; nur sie wird in neuen **Partien** angeboten. „Aktuelles“ braucht deutlich mehr als die anderen.
 _Avoid_: aktive Kategorie, verfügbare Kategorie
 
 **Freundespartie**:
