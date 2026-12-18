@@ -71,29 +71,6 @@ Die App läuft ab Android 8.0 (`minSdkVersion` 26, Vorgabe von Capacitor 9). Die
 `apps/android/android/` hebt Renovate nicht; sie folgen den Migrationsanleitungen von Capacitor
 (capacitorjs.com/docs/updating), zusammen mit dem Update der Capacitor-Pakete.
 
-### Prüfsummen der Downloads
-
-In diesem Container läuft Gradle auch mit Release-Schlüssel und Passwörtern. Die beiden Werkzeug-Downloads sind deshalb auf
-einen SHA-256 festgelegt; passt er nicht, bricht der Build ab. Renovate hebt keinen der beiden, die Summe änderst du bei
-einer neuen Version von Hand mit.
-
-- **Gradle:** `distributionSha256Sum` in `apps/android/android/gradle/wrapper/gradle-wrapper.properties`, passend zu
-  `distributionUrl` (die `-all`-Distribution). Den Wert nennen https://gradle.org/release-checksums/ und die Datei
-  `<distributionUrl>.sha256`. Version und Summe zusammen setzt in `apps/android/android`:
-
-  ```bash
-  ./gradlew wrapper --gradle-version <Version> --distribution-type all --gradle-distribution-sha256-sum <SHA-256>
-  ```
-
-  Der Wrapper prüft nur beim Herunterladen. Eine schon entpackte Distribution in `~/.cache/openquiz-gradle/wrapper/` prüft er
-  nicht erneut; wer sie neu geprüft haben will, löscht diesen Ordner.
-- **Android Command-line Tools:** die Zeile mit `sha256sum -c` in `apps/android/build.Dockerfile`. Google nennt in
-  `https://dl.google.com/android/repository/repository2-3.xml` nur SHA-1 und Größe: die neue Datei laden, beides
-  vergleichen, dann mit `sha256sum` die neue Summe bilden.
-
-SDK-Plattform und Build-Tools lädt der `sdkmanager` selbst, die Maven-Abhängigkeiten lädt Gradle. Beide sind hier nicht
-auf Prüfsummen festgelegt.
-
 ```bash
 npm install
 npm run sync -w @openquiz/android   # anderer Standardserver: VITE_API_BASE=https://… davor
@@ -110,6 +87,50 @@ Play-Variante mit FCM: `google-services.json` (Paketname `de.openquiz.app.play`)
 ```
 
 Auf dem Server dazu `FCM_SERVICE_ACCOUNT` setzen (siehe `.env.example`).
+
+### Prüfsummen der Downloads
+
+In diesem Container läuft Gradle auch mit Release-Schlüssel und Passwörtern. Die beiden Werkzeug-Downloads sowie alle
+Bibliotheken und Gradle-Plugins sind deshalb auf einen SHA-256 festgelegt; passt er nicht, bricht der Build ab. Renovate hebt
+keine dieser Summen, du änderst sie bei einer neuen Version von Hand mit.
+
+- **Gradle:** `distributionSha256Sum` in `apps/android/android/gradle/wrapper/gradle-wrapper.properties`, passend zu
+  `distributionUrl` (die `-all`-Distribution). Den Wert nennen https://gradle.org/release-checksums/ und die Datei
+  `<distributionUrl>.sha256`. Version und Summe zusammen setzt in `apps/android/android`:
+
+  ```bash
+  ./gradlew wrapper --gradle-version <Version> --distribution-type all --gradle-distribution-sha256-sum <SHA-256>
+  ```
+
+  Der Wrapper prüft nur beim Herunterladen. Eine schon entpackte Distribution in `~/.cache/openquiz-gradle/wrapper/` prüft er
+  nicht erneut; wer sie neu geprüft haben will, löscht diesen Ordner.
+- **Android Command-line Tools:** die Zeile mit `sha256sum -c` in `apps/android/build.Dockerfile`. Google nennt in
+  `https://dl.google.com/android/repository/repository2-3.xml` nur SHA-1 und Größe: die neue Datei laden, beides
+  vergleichen, dann mit `sha256sum` die neue Summe bilden.
+- **Bibliotheken und Gradle-Plugins:** `apps/android/android/gradle/verification-metadata.xml`
+  ([Gradle Dependency Verification](https://docs.gradle.org/current/userguide/dependency_verification.html)), siehe unten.
+
+SDK-Plattform und Build-Tools lädt der `sdkmanager` selbst; sie sind hier nicht auf Prüfsummen festgelegt.
+
+#### `verification-metadata.xml` neu erzeugen
+
+Nötig nach jeder Änderung an Abhängigkeiten oder Plugins (Android Gradle Plugin, Firebase, WorkManager, Gradle selbst) und
+nach einem Update der Capacitor-Pakete, falls es deren Gradle-Abhängigkeiten ändert: Dann bricht auch der CI-Job `android`
+mit „Dependency verification failed“ ab. Im Repo-Ordner, nach `npm ci`:
+
+```bash
+rm apps/android/android/gradle/verification-metadata.xml
+XDG_CACHE_HOME="$HOME/.cache/openquiz-verification" scripts/android-build.sh --write-verification-metadata sha256 --rerun-tasks \
+  assembleFdroidDebug assemblePlayDebug assembleFdroidRelease assemblePlayRelease bundlePlayRelease -PwithFirebase=true
+rm -rf "$HOME/.cache/openquiz-verification"
+```
+
+- Der leere Cache und `--rerun-tasks` sind nötig. Ohne sie fehlen Einträge für Werkzeuge, die Gradle nur bei wirklich
+  ausgeführten Tasks lädt, und ein frischer Checkout (etwa beim Play-Release) scheitert.
+- Die Datei hält fest, was in diesem Moment geladen wird. Deshalb den Diff ansehen: Bei unveränderter Version darf sich keine
+  Prüfsumme ändern.
+- Erfasst sind nur die genannten Tasks und `aapt2` nur für Linux. Andere Tasks (etwa Tests), der Sync in Android Studio oder
+  ein Build mit eigener Toolchain unter macOS oder Windows können an fehlenden Einträgen scheitern.
 
 ## App Links (Anmelde-, Einladungs- und Clublink)
 
