@@ -60,7 +60,7 @@ case ${1:-} in
     docker run -d --name "$CONTAINER" -p "127.0.0.1:$PG_PORT:5432" \
       --cpuset-cpus "$SERVER_CPUS" --memory 4g --memory-swap 4g \
       -e POSTGRES_USER=openquiz -e POSTGRES_PASSWORD=openquiz -e POSTGRES_DB=openquiz \
-      postgres:19-alpine -c shared_preload_libraries=pg_stat_statements >/dev/null
+      postgres:19-alpine@sha256:6b82e2d3451fb17269ec8993e3aaad8e02f8d729c8c207a0a3cb83a3e938b6b8 -c shared_preload_libraries=pg_stat_statements >/dev/null
     until docker exec "$CONTAINER" pg_isready -h 127.0.0.1 -U openquiz >/dev/null 2>&1; do sleep 1; done
     start_api
     echo "Warte auf die Erstbefüllung mit Fragen …"

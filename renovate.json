@@ -1,7 +1,9 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
+    "config:recommended",
+    "docker:pinDigests",
+    "helpers:pinGitHubActionDigests"
   ],
   "timezone": "Europe/Berlin",
   "labels": [
@@ -11,7 +13,24 @@
   "ignorePaths": [
     "apps/android/android/**"
   ],
+  "customManagers": [
+    {
+      "description": "Docker-Images in Shell-Scripten, die kein eingebauter Manager liest.",
+      "customType": "regex",
+      "managerFilePatterns": ["/^scripts/.+\\.sh$/"],
+      "matchStrings": ["(?<depName>[a-z0-9./-]+):(?<currentValue>[A-Za-z0-9._-]+)@(?<currentDigest>sha256:[a-f0-9]{64})"],
+      "datasourceTemplate": "docker"
+    }
+  ],
   "packageRules": [
+    {
+      "description": "npm-Paket und Browser-Image von Playwright müssen dieselbe Version haben.",
+      "matchDepNames": [
+        "@playwright/test",
+        "mcr.microsoft.com/playwright"
+      ],
+      "groupName": "Playwright"
+    },
     {
       "description": "Node.js in .nvmrc, Dockerfile und CI zusammen mit @types/node heben.",
       "matchDepNames": [

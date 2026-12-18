@@ -6,4 +6,4 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 mapfile -t files < <(git ls-files '*.sh')
-exec docker run --rm -v "$PWD":/mnt -w /mnt koalaman/shellcheck:v0.10.0 "${files[@]}"
+exec docker run --rm -v "$PWD":/mnt -w /mnt koalaman/shellcheck:v0.10.0@sha256:2097951f02e735b613f4a34de20c40f937a6c8f18ecb170612c88c34517221fb "${files[@]}"

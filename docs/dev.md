@@ -100,7 +100,9 @@ Im Browser (oder in Playwright) ist dasselbe Token das Cookie `oq_session` für 
 
 Renovate (GitHub-App, Konfiguration in [`renovate.json`](../renovate.json)) öffnet PRs für npm-Pakete, GitHub Actions, Docker-Images und Node.js. Eine neue Version muss mindestens 48 Stunden veröffentlicht sein, bevor ein PR kommt; Sicherheitsupdates kommen sofort. Die Übersicht steht im Issue „Dependency Dashboard“.
 
-- Gruppiert: Capacitor-Pakete; Node.js in `.nvmrc`, `Dockerfile`, CI und `@types/node`; das JDK in `apps/android/build.Dockerfile` und CI.
+Actions sind auf den Commit-SHA gepinnt (die Version steht als Kommentar dahinter), fremde Docker-Images auf `Tag@sha256:…`. Neue Verweise genauso eintragen, `scripts/test/pinning.test.ts` prüft das. Renovate hält die Hashes aktuell, auch in den Scripten unter `scripts/`; ein neu gebautes Image unter demselben Tag kommt deshalb als eigener PR. Nicht gepinnt ist das eigene Image `ghcr.io/…/openquiz` (Version über `OPENQUIZ_TAG`). Die Images in `branding/` hebt man von Hand.
+
+- Gruppiert: Capacitor-Pakete; Playwright als npm-Paket und Image; Node.js in `.nvmrc`, `Dockerfile`, CI und `@types/node`; das JDK in `apps/android/build.Dockerfile` und CI.
 - Kein PR für einen Postgres-Major: der braucht Dump und Restore, das geht nur von Hand.
 - `apps/android/android/` ist ausgenommen, die Gradle-Dateien folgen der Capacitor-Version.
 - Nichts wird automatisch gemergt.
