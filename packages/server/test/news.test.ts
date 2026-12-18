@@ -11,6 +11,7 @@ import {
   newsExpiry,
   parseNewsUrl,
   proposeCorrection,
+  reportQuestion,
   submitCorrection,
   submitQuestion,
   type FetchText,
@@ -43,6 +44,9 @@ async function seedNews(fresh: number, old = 0): Promise<void> {
     );
   }
 }
+
+const freshNewsQuestionId = async (): Promise<string> =>
+  (await deps.db.query<{ id: string }>("SELECT id FROM questions WHERE category_id = 'aktuelles' AND expires_at > $1 ORDER BY id LIMIT 1", [T0])).rows[0]!.id;
 
 async function readState(gameId: string): Promise<GameState> {
   return (await deps.db.query('SELECT state FROM games WHERE id = $1', [gameId])).rows[0]!.state;
@@ -96,6 +100,36 @@ describe('Ablauf der aktuellen Fragen im Spiel', () => {
     env.clock.advance(60 * DAY);
     await chooseCategory(deps, gameId, a, NEWS_CATEGORY_ID);
     expect((await readState(gameId)).rounds[0]!.questions).toHaveLength(3);
+  });
+});
+
+describe('Meldungen und die Schwelle der aktuellen Fragen', () => {
+  /** Zwei registrierte Konten melden die Frage; zusammen haben sie genug Gewicht für eine Sperre. */
+  async function reportByTwo(questionId: string): Promise<boolean> {
+    let locked = false;
+    for (let i = 0; i < 2; i++) {
+      const id = await makeUser(deps.db, 'player');
+      await deps.db.query('INSERT INTO seen_questions (account_id, question_id) VALUES ($1, $2)', [id, questionId]);
+      locked = (await reportQuestion(deps, id, questionId, 'wrong_answer')).locked;
+    }
+    return locked;
+  }
+
+  it('sperrt nicht, wenn die Kategorie dadurch unter ihre Schwelle an frischen Fragen fiele', async () => {
+    await seedNews(NEWS_MIN_FRESH_QUESTIONS);
+    const qid = await freshNewsQuestionId();
+    expect(await reportByTwo(qid)).toBe(false);
+    expect((await deps.db.query('SELECT status FROM questions WHERE id = $1', [qid])).rows[0]!.status).toBe('approved');
+  });
+
+  it('sperrt, solange danach noch genug frische Fragen bleiben', async () => {
+    await seedNews(NEWS_MIN_FRESH_QUESTIONS + 1);
+    expect(await reportByTwo(await freshNewsQuestionId())).toBe(true);
+  });
+
+  it('zählt abgelaufene Fragen nicht zu den Fragen, die bleiben', async () => {
+    await seedNews(NEWS_MIN_FRESH_QUESTIONS, 20);
+    expect(await reportByTwo(await freshNewsQuestionId())).toBe(false);
   });
 });
 
@@ -233,6 +267,28 @@ describe('Aktuelle Fragen pflegen', () => {
     expect(item?.locked).toBe(true);
     expect(item?.comments).toEqual([{ reason: 'wrong_answer', text: 'Korrekturvorschlag: Wer wurde gestern Kanzler? | A | [B] | C | D' }]);
     expect(item?.content.source).toContain('https://example.org/a');
+  });
+
+  it('sperrt nicht, wenn die Kategorie dadurch unter ihre Schwelle an frischen Fragen fiele, legt den Vorschlag aber ins Review', async () => {
+    await seedNews(NEWS_MIN_FRESH_QUESTIONS);
+    const author = await makeUser(deps.db, 'author');
+    const reviewer = await makeUser(deps.db, 'reviewer');
+    const id = await freshNewsQuestionId();
+    const r = await submitCorrection(deps, author, id, { text: 'Wer wurde gestern Kanzler?', answers: ['A', 'B', 'C', 'D'], correctIndex: 1 });
+    expect(r).toEqual({ contributionId: null, locked: false });
+    expect((await deps.db.query('SELECT status FROM questions WHERE id = $1', [id])).rows[0]!.status).toBe('approved');
+
+    const item = (await getReviewQueue(deps, reviewer)).reportedQuestions.find((q) => q.questionId === id);
+    expect(item).toMatchObject({ locked: false, reportCount: 1 });
+    expect(item?.comments[0]!.text).toContain('Korrekturvorschlag: Wer wurde gestern Kanzler?');
+  });
+
+  it('sperrt, solange nach der Sperre noch genug frische Fragen bleiben', async () => {
+    await seedNews(NEWS_MIN_FRESH_QUESTIONS + 1);
+    const author = await makeUser(deps.db, 'author');
+    const id = await freshNewsQuestionId();
+    const r = await submitCorrection(deps, author, id, { text: 'Wer wurde gestern Kanzler?', answers: ['A', 'B', 'C', 'D'], correctIndex: 1 });
+    expect(r).toEqual({ contributionId: null, locked: true });
   });
 
   it('prüft eine unveränderte Korrektur wie sonst und lässt proposeCorrection hier nicht zu', async () => {
