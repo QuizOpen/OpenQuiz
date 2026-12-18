@@ -51,6 +51,7 @@
   }
 
   async function decline(invitation: Invitation) {
+    if (!confirm(t('clubInvite.confirmDecline', { club: invitation.club.name }))) return;
     busy = true;
     error = '';
     try {

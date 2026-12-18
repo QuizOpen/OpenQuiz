@@ -111,6 +111,7 @@
   }
 
   async function cancelInvite() {
+    if (!confirm(t('game.confirmWithdrawInvite'))) return;
     try {
       await api('DELETE', '/games/:id', { params: { id } });
       await goto('/');
@@ -186,6 +187,26 @@
       overLimit: lost ? [] : results.filter((r) => r.points === null),
     };
   });
+  /** Die drei Zeichen ●✕○ einer Runde in Worten. */
+  const marksLabel = (label: string, answers: readonly { correct: boolean }[] | null | undefined) =>
+    `${label}: ${[0, 1, 2]
+      .map((n) => {
+        const a = answers?.[n];
+        return t(a ? (a.correct ? 'game.markRight' : 'game.markWrong') : 'game.markOpen');
+      })
+      .join(', ')}`;
+
+  /*
+   * Fokus im Spiel: Knöpfe verschwinden, während der Zug weiterläuft. Jede neue Frage bekommt den Fokus, damit
+   * Screenreader sie vorlesen. Andere Überschriften nur, wenn der Spieler gezogen hat und der Fokus verloren
+   * ging; Nachladen allein nimmt ihn nie.
+   */
+  let played = false;
+  const focusQuestion = (node: HTMLElement) => node.focus();
+  function focusIfLost(node: HTMLElement) {
+    if (played && (!document.activeElement || document.activeElement === document.body)) node.focus();
+  }
+
   const signed = (n: number) => (n < 0 ? `−${-n}` : `+${n}`);
 
   /** Startet sofort eine neue Partie gegen denselben Gegner. */
@@ -237,6 +258,7 @@
     reporting = null;
     reportState = {};
     savedFriend = false;
+    played = false;
     unchangedPolls = 0;
     void load();
   });
@@ -315,10 +337,10 @@
     <span class="ctext">{r.categoryId ? catName(r.categoryId) : '–'}</span>
     {#if reviewable}<span class="chev" aria-hidden="true">›</span>{/if}
   </span>
-  <span class="marks" aria-label={t('game.yourAnswers')}>
+  <span class="marks" role="img" aria-label={marksLabel(t('game.yourAnswers'), r.myAnswers)}>
     {#each [0, 1, 2] as n (n)}{@const a = r.myAnswers[n]}<span class={a ? (a.correct ? 'pill-ok' : 'pill-bad') : 'muted'}>{a ? (a.correct ? '●' : '✕') : '○'}</span>{/each}
   </span>
-  <span class="marks" aria-label={t('game.opponentAnswers')}>
+  <span class="marks" role="img" aria-label={marksLabel(t('game.opponentAnswers'), r.opponentAnswers)}>
     {#each [0, 1, 2] as n (n)}{@const a = r.opponentAnswers?.[n]}<span class={a ? (a.correct ? 'pill-ok' : 'pill-bad') : 'muted'}>{a ? (a.correct ? '●' : '✕') : '○'}</span>{/each}
   </span>
 {/snippet}
@@ -388,10 +410,12 @@
           <span class="qcat"><CategoryIcon id={question.categoryId} size={24} />{catName(question.categoryId)} · {t('game.questionOf', { n: question.questionIndex + 1, total: question.totalQuestions })}</span>
           <span aria-live="off">{Math.ceil(timeLeft)} s</span>
         </div>
-        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax={question.secondsLimit} aria-valuenow={Math.ceil(timeLeft)}>
+        <div class="bar" role="progressbar" aria-label={t('game.timeLeft')} aria-valuetext={t('game.seconds', { n: Math.ceil(timeLeft) })} aria-valuemin="0" aria-valuemax={question.secondsLimit} aria-valuenow={Math.ceil(timeLeft)}>
           <div class="fill" class:low={timeLeft < 5} style="width: {(timeLeft / question.secondsLimit) * 100}%"></div>
         </div>
-        <h2>{question.text}</h2>
+        <!-- Steht leer bereit, damit die Warnung angesagt wird, sobald sie erscheint. -->
+        <p class="sr-only" role="status">{!feedback && timeLeft > 0 && timeLeft <= 5 ? t('game.timeAlmostUp') : ''}</p>
+        <h2 tabindex="-1" use:focusQuestion>{question.text}</h2>
         <div class="stack" aria-live="polite">
           {#each question.answers as text, i (i)}
             {@const mine = !!feedback && feedback.choice === i}
@@ -401,9 +425,11 @@
               class:ok={feedback && i === feedback.correctIndex}
               class:bad={feedback && i === feedback.choice && !feedback.correct}
               class:crowded={mine && theirs}
-              disabled={busy || !!feedback}
-              onclick={() => turnFlow.answer(i)}
-              >{text}{#if mine || theirs}<span class="pins"
+              aria-disabled={busy || !!feedback}
+              onclick={() => { played = true; void turnFlow.answer(i); }}
+              >{text}{#if feedback && i === feedback.correctIndex}<span aria-hidden="true">&nbsp;✓</span><span class="sr-only">{` (${t('game.answerRight')})`}</span
+                >{:else if mine && feedback && !feedback.correct}<span aria-hidden="true">&nbsp;✕</span><span class="sr-only">{` (${t('game.answerWrong')})`}</span
+                >{/if}{#if mine || theirs}<span class="pins"
                   >{#if mine}<span class="pin"><Avatar id={me.id} avatar={me.avatar} flame={me.flame} size={32} label={t('game.youChose')} /></span>{/if}{#if theirs}<span class="pin theirs"
                       ><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={32} label={t('game.opponentChose', { name: opponentName })} /></span
                     >{/if}</span
@@ -422,7 +448,7 @@
     {:else if result}
       <LevelMedal delayMs={1500} />
       <div class="card result">
-        <h1 class={result.cls}>{result.text}</h1>
+        <h1 class={result.cls} tabindex="-1" use:focusIfLost>{result.text}</h1>
         {#if modeLabel}<p class="muted mode">{modeLabel}{#if detail.eloChange !== null}&nbsp;· Elo {signed(detail.eloChange)}{/if}</p>{/if}
         {#if detail.status === 'forfeited'}<p class="muted mode">{t('game.forfeited')}</p>{/if}
         <div class="finale" class:draw={view.winner === 'draw'}>
@@ -473,9 +499,9 @@
       </div>
     {:else if myTurn && turn?.action === 'choose_category'}
       <div class="card stack">
-        <h2>{t('game.chooseCategory', { n: turn.roundIndex + 1 })}</h2>
+        <h2 tabindex="-1" use:focusIfLost>{t('game.chooseCategory', { n: turn.roundIndex + 1 })}</h2>
         {#each view.rounds[turn.roundIndex]?.categoryChoices ?? [] as cid (cid)}
-          <button class="secondary cat" disabled={busy} onclick={() => turnFlow.chooseCategory(cid)}><CategoryIcon id={cid} size={32} />{catName(cid)}{@render aiBadge(cid)}</button>
+          <button class="secondary cat" disabled={busy} onclick={() => { played = true; void turnFlow.chooseCategory(cid); }}><CategoryIcon id={cid} size={32} />{catName(cid)}{@render aiBadge(cid)}</button>
         {/each}
       </div>
     {:else if myTurn && intro}
@@ -489,13 +515,13 @@
     {:else if myTurn && turn?.action === 'answer' && !ui.started}
       {@const cid = view.rounds[turn.roundIndex]?.categoryId ?? null}
       <div class="card stack ready">
-        <h2>{t('game.yourTurnAgain')}</h2>
+        <h2 tabindex="-1" use:focusIfLost>{t('game.yourTurnAgain')}</h2>
         <div class="ready-cat">
           <CategoryIcon id={cid} size={96} />
           <span class="ready-name">{catName(cid)}</span>
           {@render aiBadge(cid)}
         </div>
-        <button onclick={turnFlow.start}>{t('game.startTurn')}</button>
+        <button onclick={() => { played = true; void turnFlow.start(); }}>{t('game.startTurn')}</button>
       </div>
     {:else if myTurn}
       <p class="muted">{t('game.loadingQuestion')}</p>
@@ -503,7 +529,7 @@
       <div class="card stack">
         <div class="waiting">
           <span class="thinker"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={56} /><span class="thought" aria-hidden="true"><span></span><span></span><span></span></span></span>
-          <h2>{t('game.opponentsTurn', { name: opponentName })}</h2>
+          <h2 tabindex="-1" use:focusIfLost>{t('game.opponentsTurn', { name: opponentName })}</h2>
         </div>
         {#if APP_MODE || (notifications.enabled && notifications.push)}
           <p class="muted">{t('game.notifyLater')}</p>
@@ -532,7 +558,11 @@
               class:current
               class:open={openRound === i}
               aria-expanded={openRound === i}
-              aria-label={t('game.roundReview', { n: i + 1, category: catName(r.categoryId) })}
+              aria-label={[
+                t('game.roundReview', { n: i + 1, category: catName(r.categoryId) }),
+                marksLabel(t('game.yourAnswers'), r.myAnswers),
+                marksLabel(t('game.opponentAnswers'), r.opponentAnswers),
+              ].join('. ')}
               onclick={() => toggleRound(i)}>
               {@render roundCells(r, i, true)}
             </button>
@@ -610,8 +640,12 @@
   /* Haben beide dasselbe gewählt, stehen beide Avatare nebeneinander. */
   .answer.crowded { padding-right: 6.25rem; }
   /* Gesperrt nur den Text dämpfen, damit die Avatare kräftig bleiben. */
-  .answer:disabled { opacity: 1; }
-  .answer:disabled:not(.ok):not(.bad) { color: var(--muted); }
+  .answer[aria-disabled='true'] { cursor: default; }
+  /* Während der Auflösung gibt es nichts zu bedienen; der Fokus bleibt für Screenreader, der Ring stört nur. */
+  .answer[aria-disabled='true']:focus-visible { outline: none; }
+  .answer[aria-disabled='true']:not(.ok):not(.bad) { color: var(--muted); }
+  /* Überschriften bekommen den Fokus nur fürs Vorlesen; bedienen lässt sich daran nichts. */
+  h1[tabindex='-1']:focus, h2[tabindex='-1']:focus { outline: none; }
   .pins { position: absolute; right: 0.5rem; top: 50%; display: flex; gap: 0.25rem; line-height: 0; transform: translateY(-50%); }
   /* Die eigene Wahl erscheint sofort, die des Gegners kurz danach. */
   .pin { transform: scale(0); animation: pin-pop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) 0.1s forwards; }

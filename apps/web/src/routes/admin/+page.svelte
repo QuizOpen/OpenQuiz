@@ -125,6 +125,7 @@
   }
 
   async function resolveCorrection(id: string, decision: 'apply' | 'withdraw') {
+    if (decision === 'withdraw' && !confirm(t('admin.confirmWithdrawCorrection'))) return;
     try {
       await api('POST', '/admin/contributions/:id', { params: { id }, body: { decision } });
       await loadQuestions();
@@ -145,6 +146,7 @@
   }
 
   async function toggleAdmin(a: AA) {
+    if (!confirm(t(a.isAdmin ? 'admin.confirmRevokeAdmin' : 'admin.confirmMakeAdmin', { name: a.nickname }))) return;
     try {
       await api('POST', '/admin/accounts/:id/admin', { params: { id: a.id }, body: { isAdmin: !a.isAdmin } });
       await loadAccounts();
