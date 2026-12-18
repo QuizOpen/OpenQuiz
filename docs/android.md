@@ -71,6 +71,29 @@ Die App läuft ab Android 8.0 (`minSdkVersion` 26, Vorgabe von Capacitor 9). Die
 `apps/android/android/` hebt Renovate nicht; sie folgen den Migrationsanleitungen von Capacitor
 (capacitorjs.com/docs/updating), zusammen mit dem Update der Capacitor-Pakete.
 
+### Prüfsummen der Downloads
+
+In diesem Container läuft Gradle auch mit Release-Schlüssel und Passwörtern. Die beiden Werkzeug-Downloads sind deshalb auf
+einen SHA-256 festgelegt; passt er nicht, bricht der Build ab. Renovate hebt keinen der beiden, die Summe änderst du bei
+einer neuen Version von Hand mit.
+
+- **Gradle:** `distributionSha256Sum` in `apps/android/android/gradle/wrapper/gradle-wrapper.properties`, passend zu
+  `distributionUrl` (die `-all`-Distribution). Den Wert nennen https://gradle.org/release-checksums/ und die Datei
+  `<distributionUrl>.sha256`. Version und Summe zusammen setzt in `apps/android/android`:
+
+  ```bash
+  ./gradlew wrapper --gradle-version <Version> --distribution-type all --gradle-distribution-sha256-sum <SHA-256>
+  ```
+
+  Der Wrapper prüft nur beim Herunterladen. Eine schon entpackte Distribution in `~/.cache/openquiz-gradle/wrapper/` prüft er
+  nicht erneut; wer sie neu geprüft haben will, löscht diesen Ordner.
+- **Android Command-line Tools:** die Zeile mit `sha256sum -c` in `apps/android/build.Dockerfile`. Google nennt in
+  `https://dl.google.com/android/repository/repository2-3.xml` nur SHA-1 und Größe: die neue Datei laden, beides
+  vergleichen, dann mit `sha256sum` die neue Summe bilden.
+
+SDK-Plattform und Build-Tools lädt der `sdkmanager` selbst, die Maven-Abhängigkeiten lädt Gradle. Beide sind hier nicht
+auf Prüfsummen festgelegt.
+
 ```bash
 npm install
 npm run sync -w @openquiz/android   # anderer Standardserver: VITE_API_BASE=https://… davor
