@@ -11,8 +11,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-OLD_IMAGE=postgres:16-alpine
-NEW_IMAGE=postgres:19-alpine
+OLD_IMAGE=postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
+NEW_IMAGE=postgres:19-alpine@sha256:6b82e2d3451fb17269ec8993e3aaad8e02f8d729c8c207a0a3cb83a3e938b6b8
 OLD_VOLUME_KEY=pgdata
 NEW_VOLUME_KEY=postgres-data
 export PGUSER=openquiz
@@ -30,8 +30,8 @@ project=$("${compose[@]}" config | sed -n 's/^name: //p' | head -n 1)
 old_volume=${project}_$OLD_VOLUME_KEY
 new_volume=${project}_$NEW_VOLUME_KEY
 
-if ! "${compose[@]}" config --images | grep -qx "$NEW_IMAGE"; then
-  echo "Die Compose-Datei nutzt nicht $NEW_IMAGE. Erst den aktuellen Stand holen (git pull)." >&2
+if ! "${compose[@]}" config --images | sed 's/@.*//' | grep -qx "${NEW_IMAGE%@*}"; then
+  echo "Die Compose-Datei nutzt nicht ${NEW_IMAGE%@*}. Erst den aktuellen Stand holen (git pull)." >&2
   exit 1
 fi
 if ! volume_exists "$old_volume"; then

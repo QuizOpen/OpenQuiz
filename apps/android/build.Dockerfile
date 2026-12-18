@@ -1,6 +1,6 @@
 # Build-Umgebung für die APKs: JDK 25 und Android SDK 37 (Capacitor 9).
 # Wird von scripts/android-build.sh gebaut und benutzt; Node läuft auf dem Host.
-FROM eclipse-temurin:25-jdk
+FROM eclipse-temurin:25-jdk@sha256:a3004be8af9de358fb952d3535a3c3475d16d32430b9dff29f91a6fb8f9c8677
 RUN apt-get update && apt-get install -y --no-install-recommends unzip curl ca-certificates && rm -rf /var/lib/apt/lists/*
 ENV ANDROID_HOME=/opt/android
 RUN mkdir -p $ANDROID_HOME/cmdline-tools && cd /tmp \

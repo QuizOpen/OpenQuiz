@@ -106,6 +106,9 @@ scripts/deploy.sh 0.3.1
 Ein späteres `scripts/deploy.sh` ohne Angabe geht wieder auf `latest`. Ändern sich `docker-compose.yml` oder die
 Skripte selbst, vorher im Server-Verzeichnis `git pull` ausführen.
 
+Das Postgres-Image ist in der `docker-compose.yml` auf einen Digest festgelegt. Patches für Postgres kommen deshalb erst
+mit `git pull`, danach `docker compose up -d`.
+
 Ohne Registry geht es weiterhin direkt auf dem Server: `git pull && docker compose up -d --build`.
 
 ## PostgreSQL 19

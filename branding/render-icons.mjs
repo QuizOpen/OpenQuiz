@@ -1,7 +1,7 @@
 // Erzeugt PNG-Icons (Web und Android) aus den SVGs in diesem Ordner.
 // Aufruf aus dem Repo-Wurzelverzeichnis (Playwright mit Chromium nötig), z. B.:
 //   docker run --rm -v "$PWD:/work" -w /work --user "$(id -u):$(id -g)" -e HOME=/tmp \
-//     mcr.microsoft.com/playwright:v1.49.1-noble sh -c 'cd /tmp && npm i -s playwright@1.49.1 && NODE_PATH=/tmp/node_modules node /work/branding/render-icons.mjs'
+//     mcr.microsoft.com/playwright:v1.49.1-noble@sha256:70e367e0cbf60340a5b5fd562f6247a34eb3196efab9f88a3dd56482d9fe09d2 sh -c 'cd /tmp && npm i -s playwright@1.49.1 && NODE_PATH=/tmp/node_modules node /work/branding/render-icons.mjs'
 import { createRequire } from 'node:module';
 import { readFileSync, readdirSync } from 'node:fs';
 const { chromium } = createRequire(import.meta.url)(process.env.NODE_PATH ? `${process.env.NODE_PATH}/playwright` : 'playwright');
