@@ -1,8 +1,10 @@
-# Aktuelles (KI)
+# Aktuelles
 
-Die Kategorie „Aktuelles (KI)“ (`aktuelles`) stellt Fragen zu Ereignissen der letzten Wochen: Politik, Wirtschaft, Sport,
+Die Kategorie „Aktuelles“ (`aktuelles`) stellt Fragen zu Ereignissen der letzten Wochen: Politik, Wirtschaft, Sport,
 Wissenschaft und vor allem Unterhaltung und Promis. Eine KI schreibt sie jede Woche aus Nachrichtenquellen. Im Spiel verhält
-sich die Kategorie wie jede andere (Auswahl, Zufallspartien, Elo, Meisterschaft), nur auf Deutsch.
+sich die Kategorie wie jede andere (Auswahl, Zufallspartien, Elo, Meisterschaft), nur auf Deutsch. Dass eine KI die Fragen
+schreibt, steht nicht im Namen: Die Kategorieauswahl und die Bildschirme vor der ersten Frage zeigen dazu das Emblem
+„KI“.
 
 Begriffe: [Aktuelle Frage, Wochenausgabe, abgelaufen](../GLOSSARY.md). Entscheidung zur Übernahme:
 [ADR 0005](adr/0005-wochenausgaben-werden-einmal-uebernommen.md).

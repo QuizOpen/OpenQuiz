@@ -1,4 +1,4 @@
-// Prüft eine Wochenausgabe der Kategorie „Aktuelles (KI)“, bevor sie in den Pull Request kommt (siehe docs/aktuelles.md).
+// Prüft eine Wochenausgabe der Kategorie „Aktuelles“, bevor sie in den Pull Request kommt (siehe docs/aktuelles.md).
 //
 //   node scripts/news/validate-edition.ts data/aktuelles/2026-12-14.json
 //

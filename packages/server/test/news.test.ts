@@ -31,7 +31,7 @@ beforeEach(async () => {
 
 /** Legt `fresh` frische und `old` abgelaufene Fragen der Kategorie „Aktuelles“ an. */
 async function seedNews(fresh: number, old = 0): Promise<void> {
-  await deps.db.query("INSERT INTO categories (id, name, position) VALUES ('aktuelles', 'Aktuelles (KI)', 13) ON CONFLICT DO NOTHING");
+  await deps.db.query("INSERT INTO categories (id, name, position) VALUES ('aktuelles', 'Aktuelles', 13) ON CONFLICT DO NOTHING");
   for (let n = 0; n < fresh + old; n++) {
     const expires = n < fresh ? new Date(T0.getTime() + 20 * DAY) : new Date(T0.getTime() - DAY);
     const q = await deps.db.query<{ id: string }>(
@@ -163,7 +163,7 @@ describe('Wochenausgaben übernehmen', () => {
   };
 
   beforeEach(async () => {
-    await deps.db.query("INSERT INTO categories (id, name, position) VALUES ('aktuelles', 'Aktuelles (KI)', 13)");
+    await deps.db.query("INSERT INTO categories (id, name, position) VALUES ('aktuelles', 'Aktuelles', 13)");
   });
 
   it('importiert freigegeben, als KI-Herkunft, mit Ablauf sechs Wochen nach dem Datum der Ausgabe', async () => {
