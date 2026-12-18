@@ -9,6 +9,7 @@
   import { APP_MODE, api, inviteUrl, type ApiOutput } from '#lib/api.ts';
   import Avatar from '#lib/Avatar.svelte';
   import CategoryIcon from '#lib/CategoryIcon.svelte';
+  import { NEWS_CATEGORY_ID, SPARKLES_ICON } from '#lib/categoryIcons.ts';
   import { fireConfetti } from '#lib/confetti.ts';
   import DuelStage from '#lib/DuelStage.svelte';
   import InviteShare from '#lib/InviteShare.svelte';
@@ -298,6 +299,15 @@
   {:else}<button class="textlink" onclick={addFriend}>{t('friends.add')}</button>{/if}
 {/snippet}
 
+{#snippet aiBadge(cid: string | null)}
+  {#if cid === NEWS_CATEGORY_ID}
+    <span class="badge ai">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={SPARKLES_ICON} /></svg>
+      {t('game.aiBadge')}
+    </span>
+  {/if}
+{/snippet}
+
 {#snippet roundCells(r: NonNullable<typeof view>['rounds'][number], i: number, reviewable: boolean)}
   <span class="muted">{i + 1}</span>
   <span class="cname">
@@ -465,7 +475,7 @@
       <div class="card stack">
         <h2>{t('game.chooseCategory', { n: turn.roundIndex + 1 })}</h2>
         {#each view.rounds[turn.roundIndex]?.categoryChoices ?? [] as cid (cid)}
-          <button class="secondary cat" disabled={busy} onclick={() => turnFlow.chooseCategory(cid)}><CategoryIcon id={cid} size={32} />{catName(cid)}</button>
+          <button class="secondary cat" disabled={busy} onclick={() => turnFlow.chooseCategory(cid)}><CategoryIcon id={cid} size={32} />{catName(cid)}{@render aiBadge(cid)}</button>
         {/each}
       </div>
     {:else if myTurn && intro}
@@ -474,6 +484,7 @@
         <div class="intro-label">{t('game.round', { n: (turn?.roundIndex ?? 0) + 1 })}</div>
         <div class="intro-icon"><CategoryIcon id={intro} size={64} /></div>
         <div class="intro-name">{catName(intro)}</div>
+        {@render aiBadge(intro)}
       </div>
     {:else if myTurn && turn?.action === 'answer' && !ui.started}
       {@const cid = view.rounds[turn.roundIndex]?.categoryId ?? null}
@@ -482,6 +493,7 @@
         <div class="ready-cat">
           <CategoryIcon id={cid} size={96} />
           <span class="ready-name">{catName(cid)}</span>
+          {@render aiBadge(cid)}
         </div>
         <button onclick={turnFlow.start}>{t('game.startTurn')}</button>
       </div>
@@ -584,6 +596,10 @@
   .big { font-size: 2rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
   .cat, .answer { text-align: left; }
   .cat { display: flex; align-items: center; gap: 0.75rem; }
+  .ai { display: inline-flex; align-items: center; gap: 0.17rem; font-size: 0.5rem; line-height: 1.5; padding: 0.07rem 0.33rem; }
+  .ai svg { width: 0.57rem; height: 0.57rem; }
+  /* In der Kategorieauswahl sitzt das Emblem unten rechts im Knopf. */
+  .cat .ai { flex: none; align-self: flex-end; margin: 0 -0.5rem -0.35rem auto; }
   .ready-cat { display: grid; justify-items: center; gap: 0.4rem; padding: 0.5rem 0; line-height: 0; }
   .ready-name { font-size: 1.6rem; font-weight: 800; color: var(--primary); line-height: 1.2; text-align: center; }
   .scoreboard { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0.5rem; text-align: center; }

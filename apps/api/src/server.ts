@@ -45,7 +45,7 @@ function required(name: string): string {
 const MIGRATIONS_DIR = process.env.MIGRATIONS_DIR ?? fileURLToPath(new URL('../../../packages/db/migrations', import.meta.url));
 // Fragendateien für die Erstbefüllung einer neuen Datenbank; QUESTIONS_DIR=off schaltet sie ab.
 const QUESTIONS_DIR = process.env.QUESTIONS_DIR || fileURLToPath(new URL('../../../data/questions', import.meta.url));
-// Wochenausgaben der Kategorie „Aktuelles (KI)“ (siehe docs/deploy.md). Ohne Adresse bleibt die Kategorie leer und ungenutzt.
+// Wochenausgaben der Kategorie „Aktuelles“ (siehe docs/deploy.md). Ohne Adresse bleibt die Kategorie leer und ungenutzt.
 const NEWS_QUESTIONS_URL = process.env.NEWS_QUESTIONS_URL ? parseNewsUrl(process.env.NEWS_QUESTIONS_URL) : null;
 
 async function main() {

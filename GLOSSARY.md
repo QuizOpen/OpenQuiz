@@ -21,7 +21,7 @@ Ein Themengebiet, aus dem der wählende **Spieler** einer **Runde** eine von dre
 _Avoid_: Thema, Rubrik
 
 **Spielbare Kategorie**:
-Eine **Kategorie** mit genug freigegebenen, nicht **abgelaufenen** Fragen in der Sprache einer **Partie**; nur sie wird in neuen **Partien** angeboten. „Aktuelles (KI)“ braucht deutlich mehr als die anderen.
+Eine **Kategorie** mit genug freigegebenen, nicht **abgelaufenen** Fragen in der Sprache einer **Partie**; nur sie wird in neuen **Partien** angeboten. „Aktuelles“ braucht deutlich mehr als die anderen.
 _Avoid_: aktive Kategorie, verfügbare Kategorie
 
 **Freundespartie**:
@@ -134,11 +134,11 @@ _Avoid_: Level, Rang
 ## Fragen pflegen
 
 **Aktuelle Frage**:
-Eine von KI aus Nachrichtenquellen erzeugte Frage zu einem Ereignis der letzten Wochen, gespielt in der **Kategorie** „Aktuelles (KI)“. Nach sechs Wochen ist sie **abgelaufen**; sie geht nicht in eine andere Kategorie über.
+Eine von KI aus Nachrichtenquellen erzeugte Frage zu einem Ereignis der letzten Wochen, gespielt in der **Kategorie** „Aktuelles“. Nach sechs Wochen ist sie **abgelaufen**; sie geht nicht in eine andere Kategorie über.
 _Avoid_: News-Frage, Newsfrage, aktuelles Thema
 
 **Wochenausgabe**:
-Die Fragen der **Kategorie** „Aktuelles (KI)“ für eine Woche, in einer Datei, die nach dem Datum ihrer Woche heißt. Die Datenbank übernimmt jede Wochenausgabe genau einmal; danach pflegt man ihre Fragen wie alle anderen.
+Die Fragen der **Kategorie** „Aktuelles“ für eine Woche, in einer Datei, die nach dem Datum ihrer Woche heißt. Die Datenbank übernimmt jede Wochenausgabe genau einmal; danach pflegt man ihre Fragen wie alle anderen.
 _Avoid_: Paket, Charge, Import
 
 **Abgelaufen**:

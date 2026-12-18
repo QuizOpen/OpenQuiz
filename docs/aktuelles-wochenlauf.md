@@ -1,6 +1,6 @@
-# Wochenlauf für „Aktuelles (KI)“
+# Wochenlauf für „Aktuelles“
 
-Anleitung für den Agenten, der jeden Montag die Wochenausgabe der Kategorie „Aktuelles (KI)“ schreibt und als Pull Request
+Anleitung für den Agenten, der jeden Montag die Wochenausgabe der Kategorie „Aktuelles“ schreibt und als Pull Request
 vorlegt. Format, Übernahme und Ablauf in der App: [aktuelles.md](aktuelles.md). Ein Mensch prüft und merged den Pull Request;
 erst danach sieht die App die Fragen.
 

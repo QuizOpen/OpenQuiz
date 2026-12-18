@@ -1,6 +1,6 @@
 # Wochenausgaben werden einmal übernommen, danach gehören die Fragen der Datenbank
 
-Die Fragen der Kategorie „Aktuelles (KI)“ kommen jede Woche als Datei aus einem Branch im Repository. Der Server übernimmt jede Datei genau einmal ([Aktuelles (KI)](../aktuelles.md)); danach sind die Fragen gewöhnliche Zeilen in der Datenbank. Melden, Korrigieren, Sperren und Entfernen laufen über die vorhandene Oberfläche, und der Ablauf nach sechs Wochen steht als `expires_at` an der Frage.
+Die Fragen der Kategorie „Aktuelles“ kommen jede Woche als Datei aus einem Branch im Repository. Der Server übernimmt jede Datei genau einmal ([Aktuelles](../aktuelles.md)); danach sind die Fragen gewöhnliche Zeilen in der Datenbank. Melden, Korrigieren, Sperren und Entfernen laufen über die vorhandene Oberfläche, und der Ablauf nach sechs Wochen steht als `expires_at` an der Frage.
 
 Die Datei bleibt die Quelle für neue Fragen, nicht für den Zustand bestehender: Sie wird nie erneut abgeglichen.
 

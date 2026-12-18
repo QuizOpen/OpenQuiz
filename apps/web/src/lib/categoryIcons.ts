@@ -48,6 +48,9 @@ export const CATEGORY_ICONS: Record<string, string[]> = {
 /** Kategorie der KI-erzeugten aktuellen Fragen (wie `NEWS_CATEGORY_ID` im Server): Spieler können dort nichts einreichen. */
 export const NEWS_CATEGORY_ID = 'aktuelles';
 
+/** Zeichen im Emblem „KI“ (Tabler „sparkles“, Lizenz wie oben). */
+export const SPARKLES_ICON = 'M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6';
+
 /** Kennfarbe je Rubrik; im dunklen Modus hellt die Komponente sie auf. */
 export const CATEGORY_COLORS: Record<string, string> = {
   geografie: '#378ADD',

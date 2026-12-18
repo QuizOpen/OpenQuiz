@@ -243,6 +243,7 @@ const de = {
   'game.cancelledByYou': 'Du hast die Revanche abgelehnt. Die Partie wurde abgebrochen und geht nicht in die Statistik ein.',
   'game.cancelledByOpponent': (p: Params) => `${p.name} hat die Revanche abgelehnt. Die Partie wurde abgebrochen und geht nicht in die Statistik ein.`,
   'game.chooseCategory': 'Runde {n}: Wähle eine Kategorie',
+  'game.aiBadge': 'KI',
   'game.questionOf': 'Frage {n}/{total}',
   'game.correct': 'Richtig!',
   'game.timeUp': 'Zeit abgelaufen',
@@ -783,6 +784,7 @@ const en: Record<Key, Msg> = {
   'game.cancelledByYou': 'You declined the rematch. The game was cancelled and does not count in the statistics.',
   'game.cancelledByOpponent': (p) => `${p.name} declined the rematch. The game was cancelled and does not count in the statistics.`,
   'game.chooseCategory': 'Round {n}: Choose a category',
+  'game.aiBadge': 'AI',
   'game.questionOf': 'Question {n}/{total}',
   'game.correct': 'Correct!',
   'game.timeUp': "Time's up",
@@ -1110,7 +1112,7 @@ const CATEGORIES_EN: Record<string, string> = {
   essen: 'Food & Drink',
   technik: 'Technology & Computers',
   politik: 'Politics & Society',
-  aktuelles: 'Current Affairs (AI)',
+  aktuelles: 'Current Affairs',
 };
 
 const DICTS: Record<Lang, Record<Key, Msg>> = { de, en };

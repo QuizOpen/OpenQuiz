@@ -59,7 +59,7 @@ you do not wait, you carry on with your next game. The clock only starts when yo
 - Every round mixes easy, medium and hard questions. How hard a question is follows from how often all players answer it
   correctly, not from an estimate.
 - A category is played only once per game. The categories are Geography, History, Science, Nature & Animals, Sports,
-  Art & Culture, Music, Film & TV, Literature, Food & Drink, Technology & Computers, Politics & Society, and Current Affairs (AI): questions about the last few weeks that an AI
+  Art & Culture, Music, Film & TV, Literature, Food & Drink, Technology & Computers, Politics & Society, and Current Affairs: questions about the last few weeks that an AI
   writes from news sources and that drop out of play after six weeks (see [docs/aktuelles.md](docs/aktuelles.md)).
 - After each round you can look at the questions again and report wrong or unclear ones
   (see [the question catalogue](#the-question-catalogue-report-mistakes-contribute-questions)).
