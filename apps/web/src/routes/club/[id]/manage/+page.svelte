@@ -57,11 +57,13 @@
     });
   }
 
-  const renew = () =>
-    run(async () => {
+  function renew() {
+    if (!confirm(t('club.confirmRenew'))) return;
+    void run(async () => {
       await api('POST', '/clubs/:id/link', { params: { id } });
       done = 'renewed';
     });
+  }
 
   function remove(member: Member) {
     if (!confirm(t('club.confirmRemove', { name: member.nickname }))) return;

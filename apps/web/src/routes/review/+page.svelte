@@ -44,6 +44,7 @@
   });
 
   async function decide(id: string, decision: 'accept' | 'reject') {
+    if (decision === 'reject' && !confirm(t('review.confirmReject'))) return;
     try {
       await api('POST', '/review/contributions/:id', { params: { id }, body: { decision, note: notes[id] || undefined } });
       await load();
@@ -52,9 +53,10 @@
     }
   }
 
-  async function release(questionId: string) {
+  async function release(q: Reported) {
+    if (!confirm(t(q.locked ? 'review.confirmUnlock' : 'review.confirmDismiss'))) return;
     try {
-      await api('POST', '/review/questions/:id/release', { params: { id: questionId } });
+      await api('POST', '/review/questions/:id/release', { params: { id: q.questionId } });
       await load();
     } catch (e) {
       error = e instanceof Error ? e.message : t('common.error');
@@ -175,7 +177,7 @@
             </p>
           {/if}
           <div class="row wrap">
-            <button onclick={() => release(q.questionId)}>{q.locked ? t('review.unlock') : t('review.dismiss')}</button>
+            <button onclick={() => release(q)}>{q.locked ? t('review.unlock') : t('review.dismiss')}</button>
             <button class="secondary" disabled={q.ownCorrectionPending} onclick={() => correct(q)}>{t('review.correct')}</button>
             <button class="secondary" onclick={() => copyForClaude(q.questionId, [q])}>
               {copied === q.questionId ? t('review.copied') : t('review.copy')}
