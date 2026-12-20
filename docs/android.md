@@ -132,6 +132,12 @@ rm -rf "$HOME/.cache/openquiz-verification"
 - Erfasst sind nur die genannten Tasks und `aapt2` nur für Linux. Andere Tasks (etwa Tests), der Sync in Android Studio oder
   ein Build mit eigener Toolchain unter macOS oder Windows können an fehlenden Einträgen scheitern.
 
+## Einladungen teilen
+
+Die WebView kennt `navigator.share` nicht. „Teilen“ (`InviteShare.svelte`: Partie-, Freundes- und Clubeinladung) öffnet deshalb
+über `SharePlugin` den Teilen-Dialog von Android. Einladungstext und Link gehen als ein Text an den Messenger; die Texte stehen
+als `game.shareText` und `club.shareText` in `apps/web/src/lib/i18n.svelte.ts`.
+
 ## App Links (Anmelde-, Einladungs- und Clublink)
 
 Die Links `https://<Domain>/login/verify?token=…` (Anmeldung per E-Mail), `https://<Domain>/join/<Code>` (Herausforderung)

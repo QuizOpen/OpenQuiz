@@ -26,6 +26,8 @@ export interface LiveState {
 
 const Notify = registerPlugin<NotifyPlugin>('Notify');
 
+const Share = registerPlugin<{ send(opts: { text: string }): Promise<void> }>('Share');
+
 /**
  * Welche Arten von Benachrichtigungen die App anzeigen kann (`NotificationHelper`); der Server schickt ihr keine neueren.
  * 2: Clubeinladungen. Dieselbe Zahl schickt der Hintergrund-Abruf in `Inbox.java`.
@@ -59,6 +61,17 @@ export async function onAppLink(open: (path: string) => void): Promise<() => voi
     return () => void handle.remove();
   } catch {
     return () => {};
+  }
+}
+
+/** Öffnet den Teilen-Dialog von Android; `false`, wo es ihn nicht gibt (Browser, auch der Browser-Test der App-Variante). */
+export async function shareNative(text: string): Promise<boolean> {
+  if (!APP_MODE) return false;
+  try {
+    await Share.send({ text });
+    return true;
+  } catch {
+    return false;
   }
 }
 

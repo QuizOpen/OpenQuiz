@@ -1,5 +1,7 @@
 <script lang="ts">
+  import { APP_MODE } from '#lib/api.ts';
   import { t } from '#lib/i18n.svelte.ts';
+  import { shareNative } from '#lib/native.ts';
 
   /** Vollständiger Einladungslink; `text` steht beim Teilen davor (ohne Angabe: Einladung zur Partie). */
   let { link, text }: { link: string; text?: string } = $props();
@@ -21,10 +23,15 @@
     timer = setTimeout(() => (copied = false), 2000);
   }
 
+  const canShare = APP_MODE || (typeof navigator !== 'undefined' && 'share' in navigator);
+
   async function share() {
+    const message = text ?? t('game.shareText');
+    // In der App ein einziger Text: Android kennt für den Link kein eigenes Feld.
+    if (await shareNative(`${message}\n${link}`)) return;
     if (navigator.share) {
       try {
-        await navigator.share({ title: 'OpenQuiz', text: text ?? t('game.shareText'), url: link });
+        await navigator.share({ title: 'OpenQuiz', text: message, url: link });
         return;
       } catch {
         /* abgebrochen: Link wird kopiert */
@@ -45,7 +52,7 @@
   </button>
 </div>
 <p class="muted copied" aria-live="polite">{copied ? t('game.linkCopied') : ''}</p>
-{#if typeof navigator !== 'undefined' && 'share' in navigator}
+{#if canShare}
   <button onclick={share}>{t('game.share')}</button>
 {/if}
 
