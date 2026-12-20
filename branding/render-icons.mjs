@@ -12,8 +12,7 @@ const page = await b.newPage();
 async function render(svgFile, size, outFile, options) {
   await renderSvg(readFileSync(root + svgFile, 'utf8'), size, outFile, options);
 }
-async function renderSvg(svg, size, outFile, { round = false, square = false } = {}) {
-  if (square) svg = svg.replace(/ rx="\d+"/, ''); // Ecken nicht vorab runden
+async function renderSvg(svg, size, outFile, { round = false } = {}) {
   await page.setViewportSize({ width: size, height: size });
   await page.setContent(
     `<style>html,body{margin:0;background:transparent}svg{display:block;width:${size}px;height:${size}px;${round ? 'border-radius:50%;' : ''}}</style>${svg}`,
@@ -35,8 +34,8 @@ for (const [d, f] of Object.entries(dens)) {
 await render('branding/logo.svg', 192, 'apps/web/static/icon-192.png');
 await render('branding/maskable.svg', 512, 'apps/web/static/icon-512-maskable.png');
 await render('branding/logo.svg', 512, 'branding/logo-512.png');
-// Play-Symbol: volles Quadrat ohne abgerundete Ecken, die Rundung setzt Google Play selbst.
-await render('branding/logo.svg', 512, 'fastlane/metadata/android/de-DE/images/icon.png', { square: true });
+// Play-Symbol: eigenes, detailreicheres Motiv als volles Quadrat, die Rundung setzt Google Play selbst.
+for (const lang of ['de-DE', 'en-US']) await render('branding/play-icon.svg', 512, `fastlane/metadata/android/${lang}/images/icon.png`);
 // Startbildschirme (Capacitor): dunkle Fläche der App-Icons mit dem Motiv in der Mitte, Größen wie vorhanden.
 for (const dir of readdirSync(root + res).filter((d) => d.startsWith('drawable'))) {
   const file = `${res}/${dir}/splash.png`;

@@ -565,22 +565,19 @@ s_play_declarations() {
 
 s_play_listing() {
   stage "Play Console: Store-Eintrag"
-  local meta=fastlane/metadata/android/de-DE
+  local meta=fastlane/metadata/android/de-DE de=docs/store/play-de-DE
   say "Hauptseite des Eintrags: Wachstum → Store-Präsenz → Standard-Eintrag."
   open_url "https://play.google.com/console/"
-  say "Texte aus $meta (die lange Beschreibung angepasst, weil sie von F-Droid handelt):"
+  say "Texte aus $de (eigene Fassung für Play; die Texte unter fastlane/ sind für F-Droid):"
   printf '\n'
   step "App-Name"
-  offer_text "Titel" "$(<"$meta/title.txt")"
+  offer_text "Titel" "$(<"$de/title.txt")"
   pause "Eingefügt? Enter für die nächste Angabe."
   step "Kurzbeschreibung (max. 80 Zeichen)"
-  offer_text "Kurzbeschreibung" "$(<"$meta/short_description.txt")"
+  offer_text "Kurzbeschreibung" "$(<"$de/short_description.txt")"
   pause "Eingefügt? Enter für die nächste Angabe."
-  step "Ausführliche Beschreibung (ohne den Satz „keine Google-Dienste“, Play nutzt FCM)"
-  local desc
-  desc="$(sed -e 's/, keine Google-Dienste in dieser Version//' -e '/^Benachrichtigungen werden bei dieser Version/d' "$meta/full_description.txt")"
-  desc+=$'\n\nBenachrichtigungen („Du bist dran“) sind freiwillig und lassen sich im Menü jederzeit ausschalten.'
-  offer_text "Ausführliche Beschreibung" "$desc"
+  step "Ausführliche Beschreibung"
+  offer_text "Ausführliche Beschreibung" "$(<"$de/full_description.txt")"
   pause "Eingefügt? Enter für die Grafiken."
   printf '\n'
   step "App-Symbol (512×512, volles Quadrat ohne Rundung): $meta/images/icon.png"
@@ -606,7 +603,7 @@ s_play_listing() {
     offer_text "Full description" "$(<"$en/full_description.txt")"
     pause "Eingefügt? Enter für die Grafiken."
     step "Screenshots (Telefon, 7-Zoll, 10-Zoll): fastlane/metadata/android/en-US/images/{phone,sevenInch,tenInch}Screenshots"
-    note "Symbol und Funktionsgrafik (deutscher Text) lassen sich von der Standardsprache übernehmen."
+    note "Funktionsgrafik und Video gibt es auch auf Englisch (en-US/images/featureGraphic.jpg), das Symbol lässt sich übernehmen."
     open_url "$(pwd)/fastlane/metadata/android/en-US/images/phoneScreenshots"
     pause "Übersetzung gespeichert? Weiter mit Enter."
   fi

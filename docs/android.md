@@ -218,8 +218,10 @@ Store-Eintrag, App Bundle, Test, `ANDROID_CERT_SHA256`). Es muss auf einem Check
 
 Die Screenshots für Play entstehen mit `scripts/play-screenshots.sh` (alle 9:16): Telefon `phoneScreenshots/` (1080×1920), 7-Zoll-Tablet
 `sevenInchScreenshots/` (1080×1920) und 10-Zoll-Tablet `tenInchScreenshots/` (1440×2560) unter `fastlane/metadata/android/de-DE/images/`. Das Skript (`SHOT_LANG=en` für Englisch nach `en-US/images/`) legt über `apps/api/src/cli/screenshot-seed.ts` erfundene Spieler und Partien in der lokalen Datenbank an
-(Konten `screenshots-*@openquiz.test`, frühere Läufe räumt es ab) und fotografiert sie mit Playwright. Die englischen Store-Texte für Play stehen in `docs/store/play-en-US/`. Voraussetzung ist die laufende Umgebung
+(Konten `screenshots-*@openquiz.test`, frühere Läufe räumt es ab) und fotografiert sie mit Playwright. Die Store-Texte für Play stehen in `docs/store/play-de-DE/` und `docs/store/play-en-US/`. Voraussetzung ist die laufende Umgebung
 (`scripts/dev.sh start`) mit Fragen. Play verlangt 9:16 (oder 16:9), mindestens 1080 Pixel und vier Bilder; die Bilder in `docs/screenshots/` erfüllen das nicht.
+
+Das Werbevideo erzeugt `scripts/play-video.sh` (deutsch und englisch, 1920×1080, gut 30 Sekunden, ohne Ton) nach `store-video/`, das nicht in Git liegt. Play nimmt nur eine YouTube-Adresse: Video selbst hochladen (öffentlich oder nicht gelistet, ohne Monetarisierung und ohne Altersbeschränkung) und die Adresse im Store-Eintrag unter „Video“ eintragen, je Sprache.
 
 ## Stand
 
