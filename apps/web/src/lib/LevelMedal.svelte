@@ -56,8 +56,8 @@
         {/each}
       </svg>
       <svg class="medal" viewBox="0 0 250 320" aria-hidden="true">
-        <path d="M55 0h55l35 130h-50z" fill="#4338ca" />
-        <path d="M195 0h-55l-35 130h50z" fill="#818cf8" />
+        <path d="M55 0h55l35 130h-50z" fill="#1d6f73" />
+        <path d="M195 0h-55l-35 130h50z" fill="#69c3ae" />
         <circle cx="125" cy="205" r="105" fill="#f59e0b" stroke="#92400e" stroke-width="5" />
         <circle cx="125" cy="205" r="84" fill="#fcd34d" stroke="#b45309" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" />
         <text x="125" y="173" text-anchor="middle" font-size="24" font-weight="800" letter-spacing="3" fill="#78350f">LEVEL</text>
@@ -78,15 +78,15 @@
 {/if}
 
 <style>
-  dialog { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #1e1b4b; }
+  dialog { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #0d2023; }
   .stage { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 0.9rem; width: 100%; height: 100%; padding: 1rem; overflow: hidden auto; background: transparent; color: #fff; border: 0; border-radius: 0; font-weight: 500; }
   .stage > * { position: relative; flex: none; }
-  .stage .rays { position: absolute; top: 40%; left: 50%; width: 190vmax; height: 190vmax; margin: -95vmax 0 0 -95vmax; fill: rgb(251 191 36 / 0.16); animation: spin 30s linear infinite; }
+  .stage .rays { position: absolute; top: 40%; left: 50%; width: 190vmax; height: 190vmax; margin: -95vmax 0 0 -95vmax; fill: rgb(105 195 174 / 0.14); animation: spin 30s linear infinite; }
   .medal { width: min(15.5rem, 55vw); transform-origin: top center; animation: drop 1.1s cubic-bezier(0.3, 0.7, 0.4, 1) both; }
   .title { font-size: 1.75rem; }
-  .unlock { display: flex; align-items: center; gap: 1.4rem; padding: 1rem 1.4rem; background: #312e81; border-radius: 16px; }
+  .unlock { display: flex; align-items: center; gap: 1.4rem; padding: 1rem 1.4rem; background: #16383c; border-radius: 16px; }
   .text { display: flex; flex-direction: column; text-align: left; }
-  .small { font-size: 0.85rem; color: #c7d2fe; }
+  .small { font-size: 0.85rem; color: #b9ded8; }
   .late { animation: up 0.5s ease-out 0.9s both; }
   @keyframes drop {
     0% { transform: translateY(-520px) rotate(-14deg); }

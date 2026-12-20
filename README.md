@@ -8,6 +8,9 @@ Play against friends or random opponents, whenever and wherever it suits you: ea
 nobody has to sit in front of the screen waiting for the other. The source code is open, and anyone can run their own
 server.
 
+You may know this kind of turn-based game from QuizDuel. OpenQuiz is an independent project and is not affiliated with
+QuizDuel or its provider, MAG Interactive.
+
 ### Play now: [www.openquiz.de](https://www.openquiz.de)
 
 This is the project's public instance. You do not need an account: open the page and start playing. You only link an
@@ -48,7 +51,7 @@ you do not wait, you carry on with your next game. The clock only starts when yo
     <td align="center"><img src="docs/screenshots/en/04-zug-starten.png" width="210" alt="Your turn again, start turn"><br><sub><b>3.</b> … or, if your opponent has already chosen, you see the category and start your turn.</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/en/05-frage.png" width="210" alt="Question with four answers and a progress bar"><br><sub><b>4.</b> Three questions per round, 20 seconds each.</sub></td>
+    <td align="center"><img src="docs/screenshots/en/05-frage.png" width="210" alt="Question with four answers, the time running out as a line around it"><br><sub><b>4.</b> Three questions per round, 20 seconds each.</sub></td>
     <td align="center"><img src="docs/screenshots/en/06-antwort.png" width="210" alt="Correct answer marked green, the opponent's guess shown as an avatar"><br><sub><b>5.</b> The solution right away – and what your opponent picked.</sub></td>
     <td align="center"><img src="docs/screenshots/en/07-sieg.png" width="210" alt="Victory with Elo change and round overview"><br><sub><b>6.</b> After the sixth round the result is final.</sub></td>
   </tr>
@@ -101,8 +104,8 @@ just for fun.
 <table>
   <tr>
     <td align="center"><img src="docs/screenshots/en/09-einladung.png" width="190" alt="Sharing an invite link"><br><sub>Share the link</sub></td>
-    <td align="center"><img src="docs/screenshots/en/10-herausforderung.png" width="190" alt="Emma challenges you"><br><sub>Your friend accepts – no account needed</sub></td>
-    <td align="center"><img src="docs/screenshots/en/12-warten.png" width="190" alt="Jack's turn"><br><sub>Waiting for your opponent</sub></td>
+    <td align="center"><img src="docs/screenshots/en/10-herausforderung.png" width="190" alt="Lena challenges you"><br><sub>Your friend accepts – no account needed</sub></td>
+    <td align="center"><img src="docs/screenshots/en/12-warten.png" width="190" alt="Felix's turn"><br><sub>Waiting for your opponent</sub></td>
     <td align="center"><img src="docs/screenshots/en/11-freunde.png" width="190" alt="Friends list and invite link"><br><sub>Friends and your link</sub></td>
   </tr>
 </table>

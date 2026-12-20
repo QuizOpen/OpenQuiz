@@ -138,8 +138,10 @@
   <div class="menu" bind:this={root}>
     <button class="who" aria-haspopup="menu" aria-expanded={open} onclick={toggle}>
       <Avatar id={session.account.id} avatar={session.account.avatar} flame={flameDays(session.account.streakDays)} size={28} />
-      {session.account.nickname}
-      {#if session.account.isGuest}<span class="badge">{t('common.guest')}</span>{/if}
+      <span class="label">
+        <span class="name">{session.account.nickname}</span>
+        {#if session.account.isGuest}<span class="badge">{t('common.guest')}</span>{/if}
+      </span>
       {#if reviewTasks.count && session.can('review_submission')}<span class="dot" title={t('menu.reviewTasks', { n: reviewTasks.count })}></span>{/if}
       <span class="caret" aria-hidden="true">▾</span>
     </button>
@@ -225,14 +227,21 @@
 {/if}
 
 <style>
-  .menu { position: relative; }
-  .who { display: flex; gap: 0.4rem; align-items: center; background: transparent; color: var(--text); border: 1px solid transparent; padding: 0.4rem 0.6rem; border-radius: 10px; font-weight: 600; }
+  .menu { position: relative; min-width: 0; }
+  .who { display: flex; gap: 0.4rem; align-items: center; background: transparent; color: var(--text); border: 1px solid transparent; padding: 0.4rem 0.6rem; border-radius: 10px; font-weight: 600; max-width: 100%; }
+  /* „Gast“ steht unter dem Namen und nimmt ihm so keine Breite. */
+  .label { display: grid; grid-template-columns: minmax(0, auto); justify-items: start; min-width: 0; line-height: 1.2; }
+  /* Auf schmalen Schirmen kürzt sich der Name, damit die Kopfzeile nicht über den Rand ragt. */
+  .name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .label .badge { font-size: 0.65rem; padding: 0 0.4rem; }
+  .who :global(.avatar), .who .caret, .who .dot { flex: none; }
+  @media (max-width: 339px) { .name, .label .badge { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); } }
   .who:hover, .who[aria-expanded='true'] { border-color: var(--border); background: var(--card); }
   /* In der Kopfzeile ist kein Platz für den Abstand um den Rahmen; er ragt in die Lücke zum Namen. */
   .who :global(.avatar.framed) { margin: 0; }
   .caret { font-size: 0.75rem; color: var(--muted); }
   .dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--accent); }
-  .count { display: inline-block; margin-left: 0.4rem; min-width: 1.4em; padding: 0 0.4rem; border-radius: 999px; background: var(--accent); color: #3b2a00; font-size: 0.8rem; font-weight: 700; text-align: center; }
+  .count { display: inline-block; margin-left: 0.4rem; min-width: 1.4em; padding: 0 0.4rem; border-radius: 999px; background: var(--button); color: var(--button-text); font-size: 0.8rem; font-weight: 700; text-align: center; }
   .panel { position: absolute; right: 0; top: calc(100% + 0.35rem); z-index: 20; min-width: 14rem; display: grid; padding: 0.35rem; background: var(--card); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.12); }
   .item { display: block; text-align: left; background: transparent; color: var(--text); border: 0; border-radius: 8px; padding: 0.6rem 0.75rem; font-weight: 500; text-decoration: none; }
   button.item:hover, a.item:hover { background: var(--bg); }

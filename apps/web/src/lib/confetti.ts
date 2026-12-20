@@ -4,7 +4,7 @@
  * Bei „Bewegung reduzieren“ bleibt es aus.
  */
 
-const COLORS = ['#4338ca', '#818cf8', '#fbbf24', '#f472b6', '#34d399', '#f87171', '#38bdf8'];
+const COLORS = ['#1d6f73', '#69c3ae', '#fbbf24', '#f472b6', '#34d399', '#f87171', '#38bdf8'];
 
 interface Piece {
   x: number;

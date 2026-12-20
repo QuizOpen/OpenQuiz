@@ -8,6 +8,9 @@ Du spielst gegen Freunde oder gegen Zufallsgegner, wann und wo es dir passt: Jed
 niemand muss vor dem Bildschirm auf den anderen warten. Der Quellcode ist offen, und wer will, betreibt seinen
 eigenen Server.
 
+Diese Art rundenbasiertes Spiel kennst du vielleicht von Quizduell. OpenQuiz ist ein eigenständiges Projekt und steht in
+keiner Verbindung zu Quizduell oder dessen Anbieter MAG Interactive.
+
 ### Jetzt mitspielen: [www.openquiz.de](https://www.openquiz.de)
 
 Das ist die offene Instanz des Projekts. Du brauchst kein Konto: Seite öffnen, losspielen. Eine E-Mail-Adresse
@@ -48,7 +51,7 @@ wartet nicht, sondern macht mit der nächsten Partie weiter. Die Zeit läuft ers
     <td align="center"><img src="docs/screenshots/04-zug-starten.png" width="210" alt="Du bist wieder dran, Zug starten"><br><sub><b>3.</b> … oder, wenn dein Gegner schon gewählt hat, siehst du die Kategorie und startest deinen Zug.</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/05-frage.png" width="210" alt="Frage mit vier Antworten und Fortschrittsbalken"><br><sub><b>4.</b> Drei Fragen pro Runde, jede mit 20 Sekunden.</sub></td>
+    <td align="center"><img src="docs/screenshots/05-frage.png" width="210" alt="Frage mit vier Antworten, die Zeit läuft als Linie um die Frage ab"><br><sub><b>4.</b> Drei Fragen pro Runde, jede mit 20 Sekunden.</sub></td>
     <td align="center"><img src="docs/screenshots/06-antwort.png" width="210" alt="Richtige Antwort grün markiert, Tipp des Gegners als Avatar"><br><sub><b>5.</b> Sofort die Auflösung – und was dein Gegner getippt hat.</sub></td>
     <td align="center"><img src="docs/screenshots/07-sieg.png" width="210" alt="Gewonnen mit Elo-Anzeige und Rundenübersicht"><br><sub><b>6.</b> Nach der sechsten Runde steht das Ergebnis fest.</sub></td>
   </tr>
@@ -104,7 +107,7 @@ Freundespartien verändern keine Wertung, sie sind reiner Spaß.
   <tr>
     <td align="center"><img src="docs/screenshots/09-einladung.png" width="190" alt="Einladung teilen mit Link"><br><sub>Link teilen</sub></td>
     <td align="center"><img src="docs/screenshots/10-herausforderung.png" width="190" alt="Lena fordert dich heraus"><br><sub>Der Freund nimmt an – ohne Konto</sub></td>
-    <td align="center"><img src="docs/screenshots/12-warten.png" width="190" alt="Jonas ist dran"><br><sub>Warten, bis der Gegner zieht</sub></td>
+    <td align="center"><img src="docs/screenshots/12-warten.png" width="190" alt="Felix ist dran"><br><sub>Warten, bis der Gegner zieht</sub></td>
     <td align="center"><img src="docs/screenshots/11-freunde.png" width="190" alt="Freundesliste und Einladungslink"><br><sub>Freunde und dein Link</sub></td>
   </tr>
 </table>

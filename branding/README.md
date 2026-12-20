@@ -1,12 +1,17 @@
 # Logo
 
-Zwei Sprechblasen (Duell) mit Fragezeichen. Farben: Indigo `#4338ca`, Bernstein `#fbbf24`, Weiß.
+Zwei Sprechblasen (Duell) mit Fragezeichen, als Silhouette mit Verlauf: Grün `#b4d69a` über `#69c3ae` nach Petrol `#2f95ae`,
+auf fast schwarzer Kachel `#0b1012`.
 
 - `mark.svgfrag` – das Motiv (Quelle für alle Varianten)
-- `logo.svg` – App-Icon mit abgerundetem Hintergrund (Kopien: `apps/web/static/icon.svg`, `apps/web/src/lib/assets/logo.svg`)
+- `logo.svg` – App-Icon mit abgerundetem Hintergrund (Kopie: `apps/web/static/icon.svg`)
+- `apps/web/static/logo-light.svg`, `logo-dark.svg` – Zeichen in der Kopfzeile von App und Infoseiten: dasselbe Motiv ohne Kachel,
+  je für helles (kräftigerer Verlauf) und dunkles Design
 - `maskable.svg` – vollflächig für maskierbare Icons und Android-Launcher
-- `foreground.svg` – Vordergrund für adaptive Android-Icons (Hintergrundfarbe in `ic_launcher_background.xml`)
-- `render-icons.mjs` – erzeugt alle PNGs (Aufruf siehe Dateikopf), auch das Play-Symbol `fastlane/metadata/android/de-DE/images/icon.png`
+- `foreground.svg` – Vordergrund für adaptive Android-Icons (Hintergrundfarbe in `ic_launcher_background.xml`; dieselbe Farbe
+  steht in `render-icons.mjs` für die Startbildschirme und in `feature-graphic.svg`)
+- `render-icons.mjs` – erzeugt alle PNGs (Aufruf siehe Dateikopf), auch das weiße Symbol der Android-Benachrichtigungen
+  (`res/drawable-*/ic_stat_openquiz.png`, aus `mark.svgfrag`) und das Play-Symbol `fastlane/metadata/android/de-DE/images/icon.png`
   (aus `logo.svg` ohne abgerundete Ecken: Play verlangt ein volles Quadrat und rundet selbst). Das Skript schreibt alle Icons neu und
   verändert dabei oft unbeteiligte PNGs byteweise; committe nur, was du ändern wolltest
 - `feature-graphic.svg` – Funktionsgrafik für Google Play und F-Droid (1024×500); `render-feature-graphic.mjs` rendert sie nach

@@ -10,6 +10,6 @@
 
 <style>
   .shield { flex: none; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linejoin: round; }
-  .shield.full { fill: #4338ca; stroke: #4338ca; }
+  .shield.full { fill: var(--primary); stroke: var(--primary); }
   .shield .check { fill: none; stroke: #fff; }
 </style>

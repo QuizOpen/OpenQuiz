@@ -1,6 +1,6 @@
 # OpenQuiz
 
-Rundenbasiertes Quizduell zwischen zwei Spielern, dessen Fragen die Spieler selbst beisteuern, prüfen und pflegen.
+Rundenbasiertes Wissensduell zwischen zwei Spielern, dessen Fragen die Spieler selbst beisteuern, prüfen und pflegen.
 
 ## Spiel
 
