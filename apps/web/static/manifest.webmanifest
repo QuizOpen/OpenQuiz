@@ -5,8 +5,8 @@
   "lang": "de",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f5f5fb",
-  "theme_color": "#4338ca",
+  "background_color": "#f5f6f9",
+  "theme_color": "#f5f6f9",
   "related_applications": [
     { "platform": "play", "id": "de.openquiz.app" },
     { "platform": "play", "id": "de.openquiz.app.play" }

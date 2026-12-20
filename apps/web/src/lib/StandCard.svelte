@@ -33,7 +33,7 @@
 
 <section class="card stand" aria-label={t('stand.title')}>
   <div class="row between">
-    <h2>{t('stand.title')}</h2>
+    <h2 class="card-title">{t('stand.title')}</h2>
     <a class="more" href="/stats">{t('stand.stats')}</a>
   </div>
 
@@ -94,7 +94,7 @@
 <style>
   .stand { position: relative; display: flex; flex-direction: column; gap: 0.55rem; padding: 0.75rem; }
   /* Die ganze Box führt zur Statistik; die beiden Ränge liegen darüber und führen zu ihrer Rangliste. */
-  .more::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: 14px; }
+  .more::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: 20px; }
   h2 { margin: 0; }
   .more { font-size: 0.875rem; font-weight: 600; text-decoration: none; padding: 0.35rem 0; margin: -0.35rem 0; }
   .days { font-size: 1.1rem; }
@@ -108,7 +108,7 @@
   .name { font-size: 0.7rem; }
   .dot { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border); line-height: 0; }
   .dot.played { background: #f59e0b; border-color: #f59e0b; color: #451a03; }
-  .dot.bridged { background: #e0e7ff; border-color: #e0e7ff; }
+  .dot.bridged { background: color-mix(in srgb, var(--primary) 18%, var(--card)); border-color: transparent; }
   .dot.open { border: 2px dashed var(--warn); }
   .dot.future { opacity: 0.5; }
   .hint { margin: 0; padding: 0.4rem 0.65rem; border-radius: 10px; background: #fef3c7; color: #78350f; font-size: 0.875rem; font-weight: 600; }

@@ -26,6 +26,7 @@
 
   /** Zug-Ablauf (Frage holen, Countdown, Antwort): siehe #lib/turn.ts. */
   const ui = $state(emptyTurnView());
+  const LETTERS = ['A', 'B', 'C', 'D'];
   const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
   const fail = (e: unknown) => (ui.error = e instanceof Error ? e.message : t('common.error'));
   const turnFlow = createTurn(
@@ -366,15 +367,16 @@
     {#if duelStart}
       <DuelStage me={{ ...me, score: view.scores[mySlot] }} opponent={{ ...opponent, score: view.scores[mySlot === 0 ? 1 : 0] }} mode={modeLabel} />
     {:else if !result || question}
-      <div class="card scoreboard">
+      <!-- Während einer Frage schrumpft der Stand auf eine Zeile, damit Frage und Antworten auf den Schirm passen. -->
+      <div class="card scoreboard" class:compact={!!question}>
         <div class="player">
-          <Avatar id={me.id} avatar={me.avatar} flame={me.flame} size={48} />
+          <Avatar id={me.id} avatar={me.avatar} flame={me.flame} size={question ? 28 : 48} />
           <div class="muted pname">{me.nickname}</div>
           <div class="big">{view.scores[mySlot]}</div>
         </div>
-        <div class="muted">{modeLabel}</div>
-        <div class="player">
-          <Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={48} />
+        <div class="muted mid">{question ? ':' : modeLabel}</div>
+        <div class="player theirs">
+          <Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={question ? 28 : 48} />
           <div class="muted pname">{opponentName}</div>
           <div class="big">{view.scores[mySlot === 0 ? 1 : 0]}</div>
         </div>
@@ -383,32 +385,44 @@
 
     {#if question}
       <!-- Vor dem Ergebnis: Die Auflösung der letzten Frage bleibt stehen, auch wenn die Partie schon vorbei ist. -->
-      <div class="card stack">
-        <div class="row between muted">
-          <span class="qcat"><CategoryIcon id={question.categoryId} size={24} />{catName(question.categoryId)} · {t('game.questionOf', { n: question.questionIndex + 1, total: question.totalQuestions })}</span>
-          <span aria-live="off">{Math.ceil(timeLeft)} s</span>
-        </div>
-        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax={question.secondsLimit} aria-valuenow={Math.ceil(timeLeft)}>
-          <div class="fill" class:low={timeLeft < 5} style="width: {(timeLeft / question.secondsLimit) * 100}%"></div>
-        </div>
-        <h2>{question.text}</h2>
-        <div class="stack" aria-live="polite">
-          {#each question.answers as text, i (i)}
-            {@const mine = !!feedback && feedback.choice === i}
-            {@const theirs = !!feedback?.opponent && feedback.opponent.choice === i}
-            <button
-              class="answer"
-              class:ok={feedback && i === feedback.correctIndex}
-              class:bad={feedback && i === feedback.choice && !feedback.correct}
-              class:crowded={mine && theirs}
-              disabled={busy || !!feedback}
-              onclick={() => turnFlow.answer(i)}
-              >{text}{#if mine || theirs}<span class="pins"
-                  >{#if mine}<span class="pin"><Avatar id={me.id} avatar={me.avatar} flame={me.flame} size={32} label={t('game.youChose')} /></span>{/if}{#if theirs}<span class="pin theirs"
-                      ><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={32} label={t('game.opponentChose', { name: opponentName })} /></span
-                    >{/if}</span
-                >{/if}</button>
+      {@const n = question.questionIndex + 1}
+      <div class="turnview">
+        <div class="path" role="img" aria-label={t('game.questionOf', { n, total: question.totalQuestions })}>
+          {#each { length: question.totalQuestions }, i}
+            {#if i}<span class="link" class:done={i < n}></span>{/if}
+            <span class="dot" class:done={i < n - 1} class:now={i === n - 1}></span>
           {/each}
+        </div>
+
+        <!-- Die Restzeit läuft als Linie im Verlauf des Logos um die Frage ab. -->
+        <div class="question">
+          <svg class="frame" aria-hidden="true">
+            <defs><linearGradient id="question-frame" x1="0" y1="1" x2="1" y2="0"><stop class="from" offset="0" /><stop class="to" offset="1" /></linearGradient></defs>
+            <rect class="track" x="1" y="1" rx="24" />
+            <rect class="run" class:low={timeLeft < 5} x="1" y="1" rx="24" pathLength="100" stroke="url(#question-frame)" style:stroke-dashoffset={100 - (timeLeft / question.secondsLimit) * 100} />
+          </svg>
+          <span class="qcat"><CategoryIcon id={question.categoryId} size={20} />{catName(question.categoryId)}</span>
+          <h2>{question.text}</h2>
+          <span class="secs" role="progressbar" aria-valuemin="0" aria-valuemax={question.secondsLimit} aria-valuenow={Math.ceil(timeLeft)}>{Math.ceil(timeLeft)} s</span>
+        </div>
+
+        <div class="stack" aria-live="polite">
+          <ol class="answers">
+            {#each question.answers as text, i (i)}
+              {@const mine = !!feedback && feedback.choice === i}
+              {@const theirs = !!feedback?.opponent && feedback.opponent.choice === i}
+              {@const right = !!feedback && i === feedback.correctIndex}
+              {@const wrong = !!feedback && i === feedback.choice && !feedback.correct}
+              <li>
+                <button class="answer" class:ok={right} class:bad={wrong} class:crowded={mine && theirs} disabled={busy || !!feedback} onclick={() => turnFlow.answer(i)}
+                  ><span class="node" aria-hidden="true">{right ? '✓' : wrong ? '✕' : LETTERS[i]}</span><span class="text">{text}</span>{#if mine || theirs}<span class="pins"
+                      >{#if mine}<span class="pin"><Avatar id={me.id} avatar={me.avatar} flame={me.flame} size={32} label={t('game.youChose')} /></span>{/if}{#if theirs}<span class="pin theirs"
+                          ><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={32} label={t('game.opponentChose', { name: opponentName })} /></span
+                        >{/if}</span
+                    >{/if}</button>
+              </li>
+            {/each}
+          </ol>
           {#if feedback}
             <p class={feedback.correct ? 'pill-ok' : 'pill-bad'}>
               {feedback.correct ? t('game.correct') : feedback.timedOut ? t('game.timeUp') : t('game.wrong')}
@@ -520,7 +534,7 @@
     <div class="card stack">
       <div class="rounds">
         <div class="round head">
-          <h2>{t('game.rounds')}</h2>
+          <h2 class="card-title">{t('game.rounds')}</h2>
           <span class="who"><Avatar id={me.id} avatar={me.avatar} flame={me.flame} size={28} label={t('game.yourAnswers')} /></span>
           <span class="who"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={28} label={t('game.opponentAnswers')} /></span>
         </div>
@@ -605,8 +619,40 @@
   .scoreboard { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0.5rem; text-align: center; }
   .player { display: grid; justify-items: center; gap: 0.2rem; min-width: 0; }
   .pname { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .qcat { display: inline-flex; align-items: center; gap: 0.4rem; }
-  .answer { position: relative; padding-right: 3.25rem; }
+  .scoreboard.compact { padding: 0.5rem 0.75rem; }
+  .compact .player { display: flex; align-items: center; gap: 0.5rem; }
+  .compact .player.theirs { flex-direction: row-reverse; }
+  .compact .pname { flex: 1; text-align: left; }
+  .compact .theirs .pname { text-align: right; }
+  .compact .big { font-size: 1.35rem; }
+  .turnview { display: flex; flex-direction: column; gap: 1rem; }
+  .path { display: flex; align-items: center; padding: 0 20%; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--border); flex: none; }
+  .dot.done { background: var(--primary); border-color: var(--primary); }
+  .dot.now { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent); }
+  .link { flex: 1; height: 1.5px; background: var(--border); }
+  .link.done { background: var(--primary); }
+  .question { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; gap: 0.6rem; min-height: 11rem; margin-bottom: 0.5rem; padding: 1.5rem 1.25rem 1.75rem; text-align: center; background: var(--card); border-radius: 24px; }
+  .frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .frame rect { width: calc(100% - 2px); height: calc(100% - 2px); fill: none; }
+  .from { stop-color: var(--grad-from); }
+  .to { stop-color: var(--grad-to); }
+  .track { stroke: var(--border); stroke-width: 1.5; }
+  .run { stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 100; transition: stroke-dashoffset 0.1s linear; }
+  .run.low { stroke: var(--bad); }
+  .qcat { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--primary); }
+  .question h2 { margin: 0; max-width: 100%; font-size: 1.35rem; font-weight: 500; line-height: 1.3; overflow-wrap: break-word; hyphens: auto; }
+  .secs { position: absolute; bottom: -0.75rem; background: var(--bg); border-radius: 999px; padding: 0 0.7rem; font-size: 1.1rem; font-variant-numeric: tabular-nums; color: var(--primary); }
+  /* Die Antworten hängen an einer feinen Linie mit den Buchstaben als Knoten. */
+  .answers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+  .answers li { position: relative; display: grid; }
+  .answers li + li::before { content: ''; position: absolute; left: 1.85rem; top: -0.65rem; height: 1.4rem; width: 1.5px; background: var(--border); }
+  .answer { position: relative; display: flex; align-items: center; gap: 0.9rem; min-height: 3.6rem; padding: 0.55rem 3.25rem 0.55rem 0.8rem; font-weight: 500; }
+  .answer:active:not(:disabled) { transform: scale(0.98); }
+  .node { flex: none; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--primary) 45%, transparent); background: var(--card); font-size: 0.85rem; color: var(--primary); }
+  .ok .node { background: var(--ok); border-color: var(--ok); color: var(--card); font-weight: 800; }
+  .bad .node { border-color: var(--bad); color: var(--bad); }
+  .text { flex: 1; min-width: 0; overflow-wrap: break-word; hyphens: auto; }
   /* Haben beide dasselbe gewählt, stehen beide Avatare nebeneinander. */
   .answer.crowded { padding-right: 6.25rem; }
   /* Gesperrt nur den Text dämpfen, damit die Avatare kräftig bleiben. */
@@ -657,9 +703,6 @@
   .answer { background: var(--card); color: var(--text); border-color: var(--border); }
   .answer.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--text); }
   .answer.bad { background: var(--bad-bg); border-color: var(--bad); color: var(--text); }
-  .bar { height: 8px; border-radius: 99px; background: var(--border); overflow: hidden; }
-  .fill { height: 100%; background: var(--primary); transition: width 0.1s linear; }
-  .fill.low { background: var(--bad); }
   .rounds { display: grid; gap: 0.35rem; }
   /* Feste Spaltenbreiten: Jede Zeile ist ein eigenes Grid, die Spalten sollen trotzdem untereinander stehen. */
   .round { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr) 3.6rem 3.6rem; gap: 0.75rem; align-items: center; padding: 0.25rem 0.5rem; border-radius: 8px; }

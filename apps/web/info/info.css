@@ -1,32 +1,35 @@
 /* Farben wie in src/app.css; die Infoseiten sind eigenständiges HTML ohne die App. */
 :root {
-  --bg: #f5f5fb;
+  --bg: #f5f6f9;
   --card: #ffffff;
-  --text: #1f2037;
-  --muted: #6b6d8a;
-  --primary: #4338ca;
-  --primary-text: #ffffff;
-  --border: #e0e0ee;
-  --accent: #fbbf24;
+  --text: #1b2430;
+  --muted: #626d7f;
+  --primary: #1d6f73;
+  --button: #1b2b33;
+  --button-text: #ffffff;
+  --border: #e2e5ec;
+  --accent: #2f95ae;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #14142a;
-    --card: #1e1e3a;
-    --text: #ececf8;
-    --muted: #9c9eca;
-    --primary: #818cf8;
-    --primary-text: #14142a;
-    --border: #34345a;
+    --bg: #0a0d0f;
+    --card: #12171a;
+    --text: #e8eeee;
+    --muted: #8b999d;
+    --primary: #7fc4bb;
+    --button: #1f5f5b;
+    --button-text: #f1fbf9;
+    --border: #222b2f;
+    --accent: #69c3ae;
   }
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
 .page { max-width: 720px; margin: 0 auto; padding: 1rem; }
 header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
-.brand { display: flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.25rem; text-decoration: none; color: var(--primary); }
-.brand img { display: block; border-radius: 8px; }
+.brand { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: 1.2rem; letter-spacing: 0.03em; text-decoration: none; color: var(--text); }
+.brand img { display: block; }
 h1, h2, h3 { line-height: 1.2; }
 h1 { font-size: 1.8rem; margin: 0 0 0.75rem; }
 h2 { font-size: 1.3rem; margin: 2.5rem 0 0.75rem; }
@@ -36,7 +39,7 @@ ul { padding-left: 1.25rem; }
 li { margin-bottom: 0.35rem; }
 a { color: var(--primary); }
 a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.play { display: inline-block; font-weight: 700; text-decoration: none; border-radius: 12px; padding: 0.75rem 1.5rem; background: var(--primary); color: var(--primary-text); }
+.play { display: inline-block; font-weight: 700; text-decoration: none; border-radius: 12px; padding: 0.75rem 1.5rem; background: var(--button); color: var(--button-text); }
 .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin: 1rem 0; }
 figure { margin: 0; }
 figure img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }

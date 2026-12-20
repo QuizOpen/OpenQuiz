@@ -8,6 +8,9 @@ Play against friends or random opponents, whenever and wherever it suits you: ea
 nobody has to sit in front of the screen waiting for the other. The source code is open, and anyone can run their own
 server.
 
+You may know this kind of turn-based game from QuizDuel. OpenQuiz is an independent project and is not affiliated with
+QuizDuel or its provider, MAG Interactive.
+
 ### Play now: [www.openquiz.de](https://www.openquiz.de)
 
 This is the project's public instance. You do not need an account: open the page and start playing. You only link an

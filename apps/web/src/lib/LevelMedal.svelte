@@ -56,8 +56,8 @@
         {/each}
       </svg>
       <svg class="medal" viewBox="0 0 250 320" aria-hidden="true">
-        <path d="M55 0h55l35 130h-50z" fill="#4338ca" />
-        <path d="M195 0h-55l-35 130h50z" fill="#818cf8" />
+        <path d="M55 0h55l35 130h-50z" fill="#1d6f73" />
+        <path d="M195 0h-55l-35 130h50z" fill="#69c3ae" />
         <circle cx="125" cy="205" r="105" fill="#f59e0b" stroke="#92400e" stroke-width="5" />
         <circle cx="125" cy="205" r="84" fill="#fcd34d" stroke="#b45309" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" />
         <text x="125" y="173" text-anchor="middle" font-size="24" font-weight="800" letter-spacing="3" fill="#78350f">LEVEL</text>

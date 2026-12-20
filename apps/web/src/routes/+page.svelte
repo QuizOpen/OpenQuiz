@@ -233,7 +233,7 @@
 
     {#if newResults.length || myTurn.length}
       <section class="card games">
-        <h2>{t('home.yourTurn')}</h2>
+        <h2 class="card-title">{t('home.yourTurn')}</h2>
         <ul>
           {#each [...newResults, ...myTurn] as g (g.id)}
             <li>{@render gameRow(g)}</li>
@@ -249,13 +249,13 @@
 
     {#if waitingForOpponent.length || invites.length}
       <section class="card games">
-        <h2>{t('home.running')}</h2>
+        <h2 class="card-title">{t('home.running')}</h2>
         {@render shortList(waitingForOpponent, waitingForOpponent.length, allWaiting, () => (allWaiting = !allWaiting), invites)}
       </section>
     {/if}
     {#if finished.length}
       <section class="card games">
-        <h2>{t('home.finished')}</h2>
+        <h2 class="card-title">{t('home.finished')}</h2>
         {@render shortList(finished, FINISHED_EXPANDED, allFinished, () => (allFinished = !allFinished))}
       </section>
     {/if}
@@ -264,9 +264,9 @@
     {/if}
 
     <div class="links">
-      <a class="contribute" href="/contribute">{t('home.contribute')}</a>
+      <a class="button secondary contribute" href="/contribute">{t('home.contribute')}</a>
       <!-- Auch ohne eine Partie: Wer schon ein Konto hat (neues Gerät), meldet sich hier an. -->
-      {#if session.account.isGuest}<a class="contribute" href="/login">{t('menu.login')}</a>{/if}
+      {#if session.account.isGuest}<a class="button secondary contribute" href="/login">{t('menu.login')}</a>{/if}
     </div>
   </div>
   <LevelMedal />
@@ -311,7 +311,7 @@
   .intro h1 { font-size: 1.4rem; margin: 0 0 0.25rem; }
   .intro p { margin: 0; }
   .play { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
-  .play > * { display: flex; align-items: center; justify-content: center; }
+  .play > * { display: flex; align-items: center; justify-content: center; min-height: 3.6rem; }
   .last { margin: 0; }
   .games { padding: 0.75rem; }
   .games h2 { margin: 0 0 0.25rem; }
@@ -323,8 +323,8 @@
   .who strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .sub { font-size: 0.8rem; }
   .more { width: 100%; margin-top: 0.5rem; padding: 0.5rem; }
-  .links { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 1.5rem; }
-  .contribute { display: flex; align-items: center; min-height: 44px; font-size: 0.875rem; font-weight: 600; text-decoration: none; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .contribute { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 44px; font-size: 0.875rem; }
   .search { display: flex; align-items: center; justify-content: center; gap: 1.25rem; padding: 0.5rem 0; }
   .search .me { line-height: 0; animation: search-bob 2.4s ease-in-out infinite; }
   .search .vs { font-weight: 900; color: var(--primary); }

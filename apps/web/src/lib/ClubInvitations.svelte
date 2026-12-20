@@ -68,7 +68,7 @@
 
 {#if invitations.length || error}
   <section class="card" aria-label={t('clubInvite.title')}>
-    <h2>{t('clubInvite.title')}</h2>
+    <h2 class="card-title">{t('clubInvite.title')}</h2>
     <ul>
       {#each invitations as i (i.id)}
         <li>
