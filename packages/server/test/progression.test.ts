@@ -286,12 +286,12 @@ describe('Ranglisten', () => {
     const mid = await getLeaderboard(deps.db, 'elo', { viewerId: ids[6], limit: 3 });
     expect(mid.total).toBe(12);
     expect(mid.me?.rank).toBe(7);
-    expect(mid.around.map((e) => e.nickname)).toEqual(["Spieler4", "Spieler5", "Spieler6", "Spieler7", "Spieler8"]);
+    expect(mid.around.map((e) => e.nickname)).toEqual(Array.from({ length: 11 }, (_, i) => `Spieler${i + 1}`));
     expect(mid.entries.map((e) => e.nickname)).toEqual(['Spieler0', 'Spieler1', 'Spieler2']);
     const top = await getLeaderboard(deps.db, 'elo', { viewerId: ids[0] });
-    expect(top.around.map((e) => e.nickname)).toEqual(['Spieler0', 'Spieler1', 'Spieler2']);
+    expect(top.around.map((e) => e.rank)).toEqual([1, 2, 3, 4, 5, 6]);
     const last = await getLeaderboard(deps.db, 'elo', { viewerId: ids[11] });
-    expect(last.around.map((e) => e.rank)).toEqual([10, 11, 12]);
+    expect(last.around.map((e) => e.rank)).toEqual([7, 8, 9, 10, 11, 12]);
     const outsider = await getLeaderboard(deps.db, 'elo', { viewerId: await player('Neuling', { games: 2 }), limit: 1 });
     expect(outsider.me).toBeNull();
     expect(outsider.around).toEqual([]);
