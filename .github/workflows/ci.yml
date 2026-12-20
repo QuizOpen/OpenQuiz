@@ -31,7 +31,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 26
+          node-version: 24
           cache: npm
       - run: npm ci
       # Derselbe Befehl wie im Pre-Commit-Hook: Typprüfung, svelte-check, Tests (PGlite).
@@ -52,7 +52,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 26
+          node-version: 24
           cache: npm
       - run: npm ci
       - name: .env aus der Vorlage
@@ -94,7 +94,7 @@ jobs:
           fetch-depth: 0 # alle Tags und Commits seit dem letzten Tag
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 26
+          node-version: 24
       - id: next
         run: echo "version=$(node scripts/version.ts next)" >> "$GITHUB_OUTPUT"
       # Ein erneuter Lauf für denselben Commit findet Tag und Release schon vor und lässt sie in Ruhe.
@@ -155,7 +155,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 26
+          node-version: 24
           cache: npm
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
