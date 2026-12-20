@@ -43,7 +43,7 @@ running_pid() {
   kill -0 "$pid" 2>/dev/null && echo "$pid"
 }
 
-port_busy() { ss -ltn "sport = :$1" | grep -q LISTEN; }
+port_busy() { grep -q LISTEN < <(ss -ltn "sport = :$1"); }
 
 # Ein Worktree bekommt einmalig eigene Ports (3000+n, 5173+n) und eine eigene Datenbank openquiz_<ordner>,
 # damit er neben dem Hauptordner und anderen Worktrees laufen kann.

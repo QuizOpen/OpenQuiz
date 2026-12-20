@@ -30,7 +30,7 @@ project=$("${compose[@]}" config | sed -n 's/^name: //p' | head -n 1)
 old_volume=${project}_$OLD_VOLUME_KEY
 new_volume=${project}_$NEW_VOLUME_KEY
 
-if ! "${compose[@]}" config --images | sed 's/@.*//' | grep -qx "${NEW_IMAGE%@*}"; then
+if ! grep -qx "${NEW_IMAGE%@*}" < <("${compose[@]}" config --images | sed 's/@.*//'); then
   echo "Die Compose-Datei nutzt nicht ${NEW_IMAGE%@*}. Erst den aktuellen Stand holen (git pull)." >&2
   exit 1
 fi

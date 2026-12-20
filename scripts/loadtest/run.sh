@@ -32,7 +32,7 @@ stop_api() {
 trap stop_api EXIT
 
 start_api() {
-  if ss -ltnH "sport = :$API_PORT" | grep -q .; then
+  if grep -q . < <(ss -ltnH "sport = :$API_PORT"); then
     echo "Port $API_PORT ist belegt (API_PORT setzen)" >&2
     exit 1
   fi
@@ -64,7 +64,7 @@ case ${1:-} in
     until docker exec "$CONTAINER" pg_isready -h 127.0.0.1 -U openquiz >/dev/null 2>&1; do sleep 1; done
     start_api
     echo "Warte auf die Erstbefüllung mit Fragen …"
-    until docker exec "$CONTAINER" psql -U openquiz -tAc 'SELECT count(*) FROM initial_question_import' | grep -qx 1 &&
+    until grep -qx 1 < <(docker exec "$CONTAINER" psql -U openquiz -tAc 'SELECT count(*) FROM initial_question_import') &&
       grep -q 'Fragen aus en-wikidata' "$LOGS/api.log"; do sleep 3; done
     capped 4G taskset -c "$CLIENT_CPUS" node scripts/loadtest/seed.mjs
     stop_api

@@ -122,6 +122,7 @@ ask() {
 }
 
 # ask_secret KEY "Prompt" is like ask, but input is hidden.
+# shellcheck disable=SC2329 # Teil der wizard-Vorlage, hier ungenutzt
 ask_secret() {
   local key="$1" prompt="$2" current input rc=0
   current=$(_existing "$key" || true)
@@ -155,6 +156,7 @@ write_env() {
 
 # set_secret NAME VALUE sets a GitHub Actions repo secret via gh. Falls back
 # to a warning (and records it) if gh is unavailable or unauthenticated.
+# shellcheck disable=SC2329 # Teil der wizard-Vorlage, hier ungenutzt
 set_secret() {
   local name="$1" value="$2"
   if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
@@ -169,6 +171,7 @@ set_secret() {
 }
 
 # set_var NAME VALUE sets a GitHub Actions repo variable (non-secret).
+# shellcheck disable=SC2329 # Teil der wizard-Vorlage, hier ungenutzt
 set_var() {
   local name="$1" value="$2"
   if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
@@ -639,7 +642,7 @@ s_build_aab() {
   fi
   if ! command -v unzip >/dev/null 2>&1; then
     note "unzip fehlt, die Firebase-Konfiguration im Bundle wurde nicht geprüft."
-  elif unzip -p "$AAB" base/resources.pb 2>/dev/null | grep -aq google_app_id; then
+  elif grep -aq google_app_id < <(unzip -p "$AAB" base/resources.pb 2>/dev/null); then
     say "✓ Die Firebase-Konfiguration steckt im Bundle."
   else
     warn "Im Bundle ist keine Firebase-Konfiguration; Push würde in der Play-Variante nicht gehen."
