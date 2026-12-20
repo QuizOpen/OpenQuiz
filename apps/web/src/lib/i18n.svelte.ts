@@ -209,7 +209,7 @@ const de = {
 
   // Partie
   'game.confirmForfeit': 'Partie wirklich aufgeben? Sie zählt als verloren.',
-  'game.shareText': 'Ich fordere dich bei OpenQuiz heraus!',
+  'game.shareText': 'Lust auf ein Wissensduell? Ich fordere dich bei OpenQuiz heraus – mal sehen, wer mehr weiß!',
   'game.yourTurnTitle': '● Du bist dran – OpenQuiz',
   'game.draw': 'Unentschieden',
   'game.won': 'Gewonnen! 🎉',
@@ -549,7 +549,7 @@ const de = {
   'club.invite': 'Einladen',
   'club.inviteTitle': 'Lade deine Leute ein',
   'club.inviteText': 'Wer den Link öffnet, ist sofort im Club – auch ohne Konto.',
-  'club.shareText': 'Komm in meinen OpenQuiz-Club „{name}“:',
+  'club.shareText': 'Komm in meinen OpenQuiz-Club „{name}“! Wir spielen Wissensduelle um den Wochensieg – bist du dabei?',
   'club.lastWinner': 'Sieger der Vorwoche',
   'club.pointsEach': (p: Params) => `je ${p.n} ${plural(p.n, 'Punkt', 'Punkte')}`,
   'club.thisWeek': 'Diese Woche',
@@ -767,7 +767,7 @@ const en: Record<Key, Msg> = {
   'report.offensive': 'Offensive',
 
   'game.confirmForfeit': 'Really forfeit the game? It counts as a loss.',
-  'game.shareText': 'I challenge you on OpenQuiz!',
+  'game.shareText': 'Up for a quiz duel? I challenge you on OpenQuiz – let’s see who knows more!',
   'game.yourTurnTitle': '● Your turn – OpenQuiz',
   'game.draw': 'Draw',
   'game.won': 'You won! 🎉',
@@ -1100,7 +1100,7 @@ const en: Record<Key, Msg> = {
   'club.invite': 'Invite',
   'club.inviteTitle': 'Invite your people',
   'club.inviteText': 'Whoever opens the link is in the club right away – no account needed.',
-  'club.shareText': 'Join my OpenQuiz club “{name}”:',
+  'club.shareText': 'Join my OpenQuiz club “{name}”! We play quiz duels for the weekly win – are you in?',
   'club.lastWinner': "Last week's winner",
   'club.pointsEach': (p) => `${p.n} ${plural(p.n, 'point', 'points')} each`,
   'club.thisWeek': 'This week',
