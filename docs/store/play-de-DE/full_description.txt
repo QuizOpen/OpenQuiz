@@ -1,9 +1,7 @@
-KEINE WERBUNG. KEINE IN-APP-KÄUFE.
+OpenQuiz ist ein Wissensduell, bei dem es nur um eines geht: Wer weiß mehr?
 
-Kein Werbevideo zwischen zwei Fragen, keine Banner, keine Münzen, keine Leben, nichts zum Freikaufen. OpenQuiz ist ein Wissensduell, bei dem es nur um eines geht: Wer weiß mehr?
+Keine Werbung, keine In-App-Käufe: kein Werbevideo zwischen zwei Fragen, keine Münzen, keine Leben, nichts zum Freikaufen.
 
-✔ Ohne Werbung
-✔ Ohne In-App-Käufe und Abos
 ✔ Ohne Tracking
 ✔ Ohne Anmeldung sofort losspielen
 ✔ Open Source

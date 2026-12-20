@@ -1,9 +1,7 @@
-NO ADS. NO IN-APP PURCHASES.
+OpenQuiz is a trivia duel about one thing only: who knows more?
 
-No video ads between two questions, no banners, no coins, no lives, nothing to pay to get past. OpenQuiz is a trivia duel about one thing only: who knows more?
+No ads, no in-app purchases: no video ads between two questions, no coins, no lives, nothing to pay to get past.
 
-✔ No ads
-✔ No in-app purchases or subscriptions
 ✔ No tracking
 ✔ Start playing without signing up
 ✔ Open source
