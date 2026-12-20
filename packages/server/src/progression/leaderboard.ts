@@ -23,12 +23,15 @@ export interface Leaderboard {
   me: LeaderboardEntry | null;
   /** Anzahl aller Plätze in dieser Liste. */
   total: number;
-  /** Bis zu zwei Plätze über und unter dem Betrachter (inklusive ihm selbst), sonst leer. */
+  /** Bis zu fünf Plätze über und unter dem Betrachter (inklusive ihm selbst), sonst leer. */
   around: LeaderboardEntry[];
   /** Anfang des Zeitraums (nur Wochenliste). */
   since: Date | null;
   minGames: number;
 }
+
+/** So viele Plätze über und unter dem Betrachter liefert `around`. */
+const AROUND = 5;
 
 export interface LeaderboardOptions {
   viewerId?: string | null;
@@ -128,7 +131,7 @@ async function loadRanking(db: Db, kind: LeaderboardKind, since: Date | null, se
   return rows.map((r) => ({ id: r.id, nickname: r.nickname, avatar: r.avatar ?? null, flame: flameOf(r, today), isGuest: r.is_guest, value: r.value, rank: r.rank }));
 }
 
-/** Sicht eines Betrachters auf eine Liste: Top-Plätze, sein Platz und bis zu zwei Plätze darüber und darunter. */
+/** Sicht eines Betrachters auf eine Liste: Top-Plätze, sein Platz und bis zu fünf Plätze darüber und darunter. */
 function assemble(kind: LeaderboardKind, since: Date | null, ranking: RankedRow[], opts: LeaderboardOptions): Leaderboard {
   const limit = Math.min(Math.max(opts.limit ?? 50, 1), 100);
   const entry = (r: RankedRow): LeaderboardEntry => ({
@@ -152,7 +155,7 @@ function assemble(kind: LeaderboardKind, since: Date | null, ranking: RankedRow[
     entries,
     me: pos >= 0 ? entry(ranking[pos]!) : null,
     total: ranking.length,
-    around: pos >= 0 ? ranking.slice(Math.max(0, pos - 2), pos + 3).map(entry) : [],
+    around: pos >= 0 ? ranking.slice(Math.max(0, pos - AROUND), pos + AROUND + 1).map(entry) : [],
     since,
     minGames: LEADERBOARD_MIN_GAMES,
   };

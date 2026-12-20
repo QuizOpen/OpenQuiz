@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { ELO_CONFIG, MASTERY_XP, XP } from '@openquiz/core';
   import { onMount } from 'svelte';
   import { api, type Leaderboard } from '#lib/api.ts';
   import Avatar from '#lib/Avatar.svelte';
@@ -6,32 +7,41 @@
   import { t } from '#lib/i18n.svelte.ts';
 
   type Kind = Leaderboard['kind'];
-  const TABS: { kind: Kind; label: () => string; unit: () => string }[] = [
+  const ALL_TABS: { kind: Kind; label: () => string; unit: () => string }[] = [
     { kind: 'weekly', label: () => t('lb.weekly'), unit: () => 'XP' },
     { kind: 'elo', label: () => t('lb.elo'), unit: () => 'Elo' },
     { kind: 'authors', label: () => t('lb.authors'), unit: () => t('lb.contributions') },
   ];
+  /** Die Autoren-Liste ist ausgeblendet, solange es für sie noch zu wenig Inhalt gibt. */
+  const TABS = ALL_TABS.filter((tab) => tab.kind !== 'authors');
 
   const fromUrl = typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('kind');
   let kind = $state<Kind>(TABS.some((tab) => tab.kind === fromUrl) ? (fromUrl as Kind) : 'weekly');
-  let securedOnly = $state(false);
   let board = $state<Leaderboard | null>(null);
   let error = $state('');
   let loading = $state(true);
 
   const unit = $derived(TABS.find((tab) => tab.kind === kind)!.unit());
 
-  /** Die eigene Umgebung (zwei davor, zwei dahinter), soweit sie nicht schon in der Liste steht. */
-  const neighbours = $derived.by(() => {
-    const b = board;
-    if (!b?.me || b.entries.some((e) => e.isMe)) return [];
-    return b.around.filter((a) => !b.entries.some((e) => e.accountId === a.accountId));
+  /** So viele Plätze der Spitze stehen immer oben. */
+  const TOP = 5;
+
+  /**
+   * Die Spitze, darunter die eigene Umgebung (fünf davor, fünf dahinter), soweit sie nicht schon oben steht.
+   * Überschneiden sich beide, ist es eine durchgehende Liste, sonst stehen zwei mit Abstand.
+   */
+  const lists = $derived.by(() => {
+    const top = board?.entries.slice(0, TOP) ?? [];
+    const around = board?.around ?? [];
+    const rest = around.filter((a) => !top.some((e) => e.accountId === a.accountId));
+    if (rest.length < around.length) return [[...top, ...rest]];
+    return rest.length ? [top, rest] : [top];
   });
 
   async function load() {
     loading = true;
     try {
-      board = await api('GET', '/leaderboards/:kind', { params: { kind }, query: { securedOnly: securedOnly ? 1 : undefined } });
+      board = await api('GET', '/leaderboards/:kind', { params: { kind } });
       error = '';
     } catch (e) {
       error = e instanceof Error ? e.message : t('common.error');
@@ -52,9 +62,21 @@
   /** Warum man in Wochen- oder Gesamtrangliste (noch) keinen Platz hat. */
   const gamesLeft = $derived(Math.max(0, (board?.minGames ?? 3) - (session.account?.gamesPlayed ?? 0)));
 
-  const resetInfo = $derived(
-    kind === 'weekly' ? t('lb.resetWeekly') : kind === 'elo' ? t('lb.resetElo') : t('lb.resetAuthors'),
+  const about = $derived(
+    kind === 'weekly' ? `${t('lb.aboutWeekly')} ${t('lb.resetWeekly')}` : kind === 'elo' ? t('lb.aboutElo') : t('lb.resetAuthors'),
   );
+
+  /** Die Werte kommen aus core, damit die Erklärung nicht von den Regeln abweicht. */
+  const xpRows = $derived([
+    [t('lb.xpWin'), `${XP.win} XP`],
+    [t('lb.xpDraw'), `${XP.draw} XP`],
+    [t('lb.xpLoss'), `${XP.loss} XP`],
+    [t('lb.xpForfeit'), `${XP.forfeitWin} XP`],
+    [t('lb.xpStreak'), t('lb.xpStreakValue', { n: XP.streakBonusPerDay, max: XP.streakBonusPerDay * XP.streakBonusMaxDays })],
+    [t('lb.xpQuestion'), `${XP.contributionAccepted} XP`],
+    [t('lb.xpCorrection'), `${XP.correctionAccepted} XP`],
+    [t('lb.xpMastery'), `${MASTERY_XP.join(' / ')} XP`],
+  ]);
 </script>
 
 <div class="stack">
@@ -64,12 +86,6 @@
       <button role="tab" aria-selected={kind === tab.kind} class:secondary={kind !== tab.kind} onclick={() => pick(tab.kind)}>{tab.label()}</button>
     {/each}
   </div>
-  <label class="row check">
-    <input type="checkbox" bind:checked={securedOnly} onchange={load} disabled={kind === 'authors'} />
-    <span>{t('lb.securedOnly')}</span>
-  </label>
-  <p class="muted">{resetInfo} {#if kind !== 'authors'}{t('lb.minGames', { n: board?.minGames ?? 3 })}{/if}</p>
-
   {#if error}<p class="error">{error}</p>{/if}
   {#if loading}<p class="muted">{t('common.loading')}</p>
   {:else if board}
@@ -80,21 +96,38 @@
         {:else}{t('rank.soon')}{/if}
       </p>
     {/if}
-    <ol class="list">
-      {#each board.entries as e (e.accountId)}
-        {@render row(e)}
-      {:else}
-        <li class="muted">{t('lb.empty')}</li>
-      {/each}
-    </ol>
-    <!-- Wer nicht in der Spitze steht, sieht sich mit den Nachbarn davor und dahinter. -->
-    {#if neighbours.length}
-      <ol class="list around">
-        {#each neighbours as e (e.accountId)}
+    {#each lists as list, i (i)}
+      <ol class="list" class:around={i > 0}>
+        {#each list as e (e.accountId)}
           {@render row(e)}
+        {:else}
+          <li class="muted">{t('lb.empty')}</li>
         {/each}
       </ol>
-    {/if}
+    {/each}
+  {/if}
+  <p class="muted about">{about}</p>
+  {#if kind === 'weekly'}
+    <details class="card">
+      <summary>{t('lb.xpTitle')}</summary>
+      <ul class="xp">
+        {#each xpRows as [activity, value] (activity)}
+          <li class="row between"><span>{activity}</span><strong class="val">{value}</strong></li>
+        {/each}
+      </ul>
+      <p class="muted note">{t('lb.xpNone')}</p>
+    </details>
+  {:else if kind === 'elo'}
+    <details class="card">
+      <summary>{t('lb.eloTitle')}</summary>
+      <ul class="elo">
+        <li>{t('lb.eloStart', { n: ELO_CONFIG.startRating })}</li>
+        <li>{t('lb.eloRandom')}</li>
+        <li>{t('lb.eloResult')}</li>
+        <li>{t('lb.eloStrength')}</li>
+        <li>{t('lb.eloExample', { n: ELO_CONFIG.kFactor / 2 })}</li>
+      </ul>
+    </details>
   {/if}
   <a class="button secondary" href="/">{t('common.back')}</a>
 </div>
@@ -114,7 +147,11 @@
   .who { min-width: 0; }
   .nick { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .val { font-weight: 700; flex: none; font-variant-numeric: tabular-nums; }
-  .check { font-weight: 400; }
+  summary { cursor: pointer; font-weight: 600; }
+  .xp { list-style: none; margin: .75rem 0; padding: 0; display: grid; gap: .5rem; }
+  .xp li { gap: 1rem; }
+  .note { margin: 0; }
+  .about { margin: .75rem 0 0; }
+  .elo { margin: .75rem 0 0; padding-left: 1.2rem; display: grid; gap: .5rem; }
   .unranked { margin: 0; }
-  .check input { width: 1.2rem; height: 1.2rem; }
 </style>
