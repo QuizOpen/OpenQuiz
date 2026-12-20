@@ -3,7 +3,9 @@
 Zwei Sprechblasen (Duell) mit Fragezeichen. Farben: Indigo `#4338ca`, Bernstein `#fbbf24`, Weiß.
 
 - `mark.svgfrag` – das Motiv (Quelle für alle Varianten)
-- `logo.svg` – App-Icon mit abgerundetem Hintergrund (Kopien: `apps/web/static/icon.svg`, `apps/web/src/lib/assets/logo.svg`)
+- `logo.svg` – App-Icon mit abgerundetem Hintergrund (Kopie: `apps/web/static/icon.svg`)
+- `apps/web/static/logo-light.svg`, `logo-dark.svg` – Zeichen in der Kopfzeile von App und Infoseiten: dasselbe Motiv als freistehende Silhouette mit
+  Verlauf (Grün nach Petrol), je für helles und dunkles Design. App-Icons und Store-Grafiken haben noch die alten Farben
 - `maskable.svg` – vollflächig für maskierbare Icons und Android-Launcher
 - `foreground.svg` – Vordergrund für adaptive Android-Icons (Hintergrundfarbe in `ic_launcher_background.xml`)
 - `render-icons.mjs` – erzeugt alle PNGs (Aufruf siehe Dateikopf), auch das Play-Symbol `fastlane/metadata/android/de-DE/images/icon.png`

@@ -23,7 +23,7 @@
 {#if clubs.length}
   <section class="card clubs" aria-label={t('club.yours')}>
     <div class="row between">
-      <h2>{t('club.yours')}</h2>
+      <h2 class="card-title">{t('club.yours')}</h2>
       <span class="muted small">{t('club.thisWeekShort')}</span>
     </div>
     <ClubRows clubs={clubs.slice(0, SHOWN)} />

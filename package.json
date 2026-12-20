@@ -2,7 +2,7 @@
   "name": "openquiz",
   "private": true,
   "version": "0.0.0",
-  "description": "Open-Source-Variante eines rundenbasierten Quizduells",
+  "description": "Open-Source-Variante eines rundenbasierten Wissensduells",
   "license": "AGPL-3.0-or-later",
   "type": "module",
   "engines": {

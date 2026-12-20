@@ -8,6 +8,9 @@ Du spielst gegen Freunde oder gegen Zufallsgegner, wann und wo es dir passt: Jed
 niemand muss vor dem Bildschirm auf den anderen warten. Der Quellcode ist offen, und wer will, betreibt seinen
 eigenen Server.
 
+Diese Art rundenbasiertes Spiel kennst du vielleicht von Quizduell. OpenQuiz ist ein eigenständiges Projekt und steht in
+keiner Verbindung zu Quizduell oder dessen Anbieter MAG Interactive.
+
 ### Jetzt mitspielen: [www.openquiz.de](https://www.openquiz.de)
 
 Das ist die offene Instanz des Projekts. Du brauchst kein Konto: Seite öffnen, losspielen. Eine E-Mail-Adresse

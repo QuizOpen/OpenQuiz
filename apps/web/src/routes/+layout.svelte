@@ -5,7 +5,6 @@
   import { onAppLink } from '#lib/native.ts';
   import UserMenu from '#lib/UserMenu.svelte';
   import LangSwitch from '#lib/LangSwitch.svelte';
-  import logo from '#lib/assets/logo.svg';
   import { APP_VERSION, REPOSITORY_URL } from '#lib/version.ts';
   import { rulesPath, t } from '#lib/i18n.svelte.ts';
   import { APP_MODE } from '#lib/api.ts';
@@ -20,7 +19,10 @@
 
 <main>
   <header class="row between">
-    <a class="brand" href="/"><img src={logo} alt="" width="32" height="32" />OpenQuiz</a>
+    <a class="brand" href="/">
+      <picture><source media="(prefers-color-scheme: dark)" srcset="/logo-dark.svg" /><img src="/logo-light.svg" alt="" width="44" height="44" /></picture>
+      <span class="word"><strong>OpenQuiz</strong><span>{t('header.tagline')}</span></span>
+    </a>
     <div class="row tools"><LangSwitch /><UserMenu /></div>
   </header>
   {@render children()}
@@ -40,10 +42,17 @@
   main { max-width: 640px; margin: 0 auto; padding: 1rem; padding-top: max(1rem, env(safe-area-inset-top)); }
   header { margin-bottom: 1rem; }
   footer { margin-top: 2rem; text-align: center; font-size: 0.75rem; }
-  .brand { display: flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.25rem; text-decoration: none; color: var(--primary); }
+  .brand { flex: none; display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--text); }
+  .word { display: grid; line-height: 1.15; }
+  .word strong { font-size: 1.2rem; font-weight: 600; letter-spacing: 0.03em; }
+  .word span { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--primary); white-space: nowrap; }
   .legal { justify-content: center; gap: 1rem; margin-bottom: 0.25rem; }
   .legal a, .rules a, .version { color: inherit; }
   .rules { margin: 0 0 0.25rem; }
-  .tools { gap: 0.25rem; align-items: center; }
-  .brand img { display: block; border-radius: 8px; }
+  .tools { gap: 0.25rem; align-items: center; min-width: 0; }
+  .brand img { display: block; }
+  /* Im Dunkeln sitzt das Zeichen wie ein App-Icon auf einer eigenen Kachel. */
+  @media (prefers-color-scheme: dark) {
+    .brand img { width: 42px; height: 42px; padding: 3px; border: 1px solid var(--border); border-radius: 12px; background: #0b1012; }
+  }
 </style>

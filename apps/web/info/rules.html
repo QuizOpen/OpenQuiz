@@ -3,7 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#4338ca" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f6f9" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0d0f" />
     <title>Rules and features – OpenQuiz, the free knowledge duel</title>
     <meta name="description" content="How OpenQuiz works: six rounds, 18 questions, against friends or random opponents. Free, no ads and no sign-up." />
     <meta property="og:type" content="website" />
@@ -17,7 +18,7 @@
   <body>
     <div class="page">
       <header>
-        <a class="brand" href="/"><img src="/icon.svg" alt="" width="32" height="32" />OpenQuiz</a>
+        <a class="brand" href="/"><picture><source media="(prefers-color-scheme: dark)" srcset="/logo-dark.svg" /><img src="/logo-light.svg" alt="" width="40" height="40" /></picture>OpenQuiz</a>
         <a href="/spielregeln" hreflang="de" lang="de">Deutsch</a>
       </header>
       <main>
@@ -25,6 +26,10 @@
         <p>
           OpenQuiz is a free knowledge duel for two: six rounds, 18 questions, against friends or random opponents. You take
           your turn whenever it suits you. The game costs nothing, has no ads and needs no sign-up.
+        </p>
+        <p>
+          You may know this kind of turn-based game from QuizDuel. OpenQuiz is an independent project and is not affiliated
+          with QuizDuel or its provider, MAG Interactive.
         </p>
         <p><a class="play" href="/">Play now</a></p>
 

@@ -1,36 +1,43 @@
 :root {
-  --bg: #f5f5fb;
+  --bg: #f5f6f9;
   --card: #ffffff;
-  --text: #1f2037;
-  --muted: #6b6d8a;
-  --primary: #4338ca;
-  --primary-text: #ffffff;
-  --ok: #15803d;
-  --ok-bg: #dcfce7;
-  --bad: #b91c1c;
-  --bad-bg: #fee2e2;
+  --text: #1b2430;
+  --muted: #626d7f;
+  --primary: #1d6f73;
+  --button: #1b2b33;
+  --button-text: #ffffff;
+  --ok: #247a4b;
+  --ok-bg: #ebf6ef;
+  --bad: #b03f3f;
+  --bad-bg: #fbeeee;
   --warn: #b45309;
-  --border: #e0e0ee;
-  --accent: #fbbf24;
-  /* Fokusring: braucht 3:1 zum Hintergrund, Gelb schafft das nur im dunklen Design. */
-  --focus: #767af0;
+  --border: #e2e5ec;
+  --accent: #2f95ae;
+  /* Fokusring: braucht 3:1 zum Hintergrund; die Akzentfarbe schafft das hell wie dunkel. */
+  --focus: var(--accent);
+  /* Verlauf des Logos; er bleibt feinen Linien vorbehalten, Flächen sind einfarbig.
+     Im Hellen ist das Grün dunkler als im Zeichen, damit die Restzeit 3:1 zur Karte hat. */
+  --grad-from: #5f9a4e;
+  --grad-to: #2f95ae;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #14142a;
-    --card: #1e1e3a;
-    --text: #ececf8;
-    --muted: #9c9eca;
-    --primary: #818cf8;
-    --primary-text: #14142a;
-    --ok: #4ade80;
-    --ok-bg: #14532d;
-    --bad: #f87171;
-    --bad-bg: #7f1d1d;
+    --bg: #0a0d0f;
+    --card: #12171a;
+    --text: #e8eeee;
+    --muted: #8b999d;
+    --primary: #7fc4bb;
+    --button: #1f5f5b;
+    --button-text: #f1fbf9;
+    --ok: #6dbf8f;
+    --ok-bg: #13241b;
+    --bad: #dd8080;
+    --bad-bg: #271617;
     --warn: #fbbf24;
-    --border: #34345a;
-    --focus: #fbbf24;
+    --border: #222b2f;
+    --accent: #69c3ae;
+    --grad-from: #8fbf7a;
   }
 }
 * { box-sizing: border-box; }
@@ -46,13 +53,15 @@ p { margin: 0 0 .75rem; }
 .row { display: flex; align-items: center; gap: .5rem; }
 .row.between { justify-content: space-between; }
 .wrap { flex-wrap: wrap; }
-.card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1rem; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 1rem; }
+/* Überschrift einer Karte: klein und gesperrt, der Inhalt steht im Vordergrund. */
+.card-title { font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
 button, .button {
   font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; text-align: center;
-  border: 1px solid transparent; border-radius: 12px; padding: .75rem 1rem;
-  background: var(--primary); color: var(--primary-text);
+  border: 1px solid transparent; border-radius: 14px; padding: .75rem 1rem;
+  background: var(--button); color: var(--button-text);
 }
-button.secondary, .button.secondary { background: transparent; color: var(--primary); border-color: var(--border); }
+button.secondary, .button.secondary { background: var(--card); color: var(--text); border-color: var(--border); }
 button.danger { background: transparent; color: var(--bad); border-color: var(--border); }
 button:disabled { opacity: .55; cursor: default; }
 button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
@@ -63,7 +72,7 @@ input {
 label { font-weight: 600; display: block; margin-bottom: .25rem; }
 .error { color: var(--bad); font-weight: 600; }
 .badge { display: inline-block; font-size: .75rem; font-weight: 700; padding: .1rem .5rem; border-radius: 999px; background: var(--border); color: var(--muted); }
-.badge.turn { background: var(--accent); color: #3b2a00; }
+.badge.turn { background: transparent; color: var(--primary); box-shadow: inset 0 0 0 1px currentColor; }
 .pill-ok { color: var(--ok); } .pill-bad { color: var(--bad); }
 /* Nur für Screenreader. */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
