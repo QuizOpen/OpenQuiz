@@ -73,7 +73,7 @@ final class NotificationHelper {
         else if ("club_invitation".equals(kind)) open.setAction(Intent.ACTION_VIEW).setData(Uri.parse("openquiz://invitations"));
         PendingIntent pending = PendingIntent.getActivity(context, 0, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         android.app.Notification n = new NotificationCompat.Builder(context, CHANNEL_ID)
-                .setSmallIcon(R.mipmap.ic_launcher)
+                .setSmallIcon(R.drawable.ic_stat_openquiz)
                 .setContentTitle(title(kind))
                 .setContentText(body(kind))
                 .setContentIntent(pending)
