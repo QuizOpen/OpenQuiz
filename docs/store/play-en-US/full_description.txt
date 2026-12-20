@@ -1,38 +1,45 @@
-OpenQuiz is the free knowledge duel: play against friends or random opponents whenever and wherever it suits you. Nobody has to sit in front of the screen waiting for the other player.
+OpenQuiz is a trivia duel about one thing only: who knows more?
 
-HOW A GAME WORKS
-A game has six rounds of three questions each, 18 questions in total. In every round you pick one of three categories. Each question has four possible answers and 20 seconds on the clock. After every answer you see the solution right away and what your opponent picked. In the end, whoever answered more questions correctly wins.
+No ads, no in-app purchases: no video ads between two questions, no coins, no lives, nothing to pay to get past.
 
-Games are asynchronous: everybody plays when they have time. Once you have played a round, simply carry on with your next game. The clock only starts when you tap "Start turn".
+✔ No tracking
+✔ Start playing without signing up
+✔ Open source
+
+HOW A DUEL WORKS
+• Six rounds of three questions each
+• In every round one of you picks one of three categories
+• Four answers, 20 seconds – watch the time run out around the question
+• Right after each answer you see the solution and what your opponent picked
+• Play whenever you have time. Nobody has to wait, and the clock only starts when you tap "Start turn"
 
 WHO YOU PLAY AGAINST
-• Friends, via an invite link
-• Random opponents of the same language and a similar skill level
-• Up to five games at once as a guest, up to 30 with a linked email address
+• Friends and family: share a link and you're in
+• Random opponents who speak your language and play at your level
+• Clubs: a ranking of your own for family, office or friends
 
-CATEGORIES
-Geography, history, science, nature & animals, sports, art & culture, music, film & TV, literature, food & drink, technology & computers, and politics & society. Every round mixes easy, medium and hard questions. How hard a question is follows from how often all players get it right.
+12 CATEGORIES PLUS CURRENT EVENTS
+Geography, history, science, nature & animals, sports, art & culture, music, film & TV, literature, food & drink, technology & computers, and politics & society. Plus "Current Affairs": questions about events of the past weeks, created with AI and labelled as such.
 
-PROGRESS AND LEADERBOARDS
-• Earn XP, level up and keep your daily streak going
-• Weekly and overall leaderboards
-• An Elo rating for random matches
-• Pick your avatar from over 30 hand-drawn animals with colors and accessories, and change your nickname any time
+A REASON TO COME BACK
+• XP, levels and daily streaks
+• Weekly leaderboard and Elo rating
+• Bronze, silver and gold mastery for every category
+• Your statistics: strengths, weaknesses and favourite opponents
+• Your own avatar: over 30 cartoon animals with colours and accessories
 
-A QUESTION CATALOGUE EVERYONE LOOKS AFTER
-After each round you can look at the questions again at your own pace. If a question is wrong or unclear, report it right in the app. You can also submit your own questions and suggest corrections. The community reviews and approves them, so the catalogue keeps getting better.
+QUESTIONS BY EVERYONE, FOR EVERYONE
+A question is wrong or unclear? Report it right in the app. You can also submit your own questions and suggest corrections. The community reviews and approves them.
 
 ENGLISH AND GERMAN
-Play in English or German. Questions only appear in games of the same language.
+Every game is played in one language, with questions in that language.
 
-JUST START PLAYING
-• No sign-up needed: start playing right away as a guest
-• Secure your account later with an e-mail link and carry on on a second device
-• No ads and no trackers
-• Notifications ("It's your turn") are optional and can be switched off in the menu at any time
-• You can delete your account at any time (menu → Delete account)
+YOUR DATA
+• Play as a guest without an email address
+• Secure your account later with an email link and carry on on other devices
+• Notifications ("It's your turn") are optional and can be switched off at any time
+• Delete your account whenever you like (menu → Delete account)
 
-FREE AND OPEN
-The source code is open (AGPL-3.0-or-later), the questions are licensed under CC BY-SA 4.0. In the settings you can switch the server and run your own instance.
+The source code is licensed under AGPL-3.0-or-later, the questions under CC BY-SA 4.0. You can switch servers or run your own instance.
 
-More info and the source code at www.openquiz.de.
+More info: www.openquiz.de

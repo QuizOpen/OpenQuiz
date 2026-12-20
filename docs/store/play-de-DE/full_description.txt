@@ -1,0 +1,45 @@
+OpenQuiz ist ein Wissensduell, bei dem es nur um eines geht: Wer weiß mehr?
+
+Keine Werbung, keine In-App-Käufe: kein Werbevideo zwischen zwei Fragen, keine Münzen, keine Leben, nichts zum Freikaufen.
+
+✔ Ohne Tracking
+✔ Ohne Anmeldung sofort losspielen
+✔ Open Source
+
+SO FUNKTIONIERT EIN DUELL
+• Sechs Runden mit je drei Fragen
+• In jeder Runde wählt einer von euch eine von drei Kategorien
+• Vier Antworten, 20 Sekunden – die Zeit läuft sichtbar um die Frage ab
+• Direkt nach jeder Antwort siehst du die Lösung und was dein Gegner getippt hat
+• Du spielst, wann du Zeit hast. Niemand muss warten, und die Uhr startet erst mit „Zug starten“
+
+GEGEN WEN DU SPIELST
+• Freunde und Familie: Link teilen, fertig
+• Zufallsgegner in deiner Sprache und auf ähnlichem Niveau
+• Clubs: eigene Rangliste für Familie, Büro oder Freundeskreis
+
+12 KATEGORIEN UND AKTUELLES
+Geografie, Geschichte, Wissenschaft, Natur & Tiere, Sport, Kunst & Kultur, Musik, Film & TV, Literatur, Essen & Trinken, Technik & Computer, Politik & Gesellschaft. Dazu „Aktuelles“: Fragen zu Ereignissen der letzten Wochen, mit KI erstellt und als solche gekennzeichnet.
+
+DRANBLEIBEN LOHNT SICH
+• XP, Level und tägliche Serien
+• Wochenrangliste und Elo-Wertung
+• Meisterschaft in Bronze, Silber und Gold je Kategorie
+• Deine Statistik: Stärken, Schwächen und Lieblingsgegner
+• Dein eigener Avatar: über 30 Comic-Tiere mit Farben und Zubehör
+
+FRAGEN VON ALLEN, FÜR ALLE
+Eine Frage ist falsch oder unklar? Melde sie direkt in der App. Du kannst auch eigene Fragen einreichen und Korrekturen vorschlagen. Die Community prüft sie und gibt sie frei.
+
+DEUTSCH UND ENGLISCH
+Jede Partie läuft in einer Sprache, mit Fragen in dieser Sprache.
+
+DEINE DATEN
+• Gastzugang ohne E-Mail-Adresse
+• Später per E-Mail-Link sichern und auf weiteren Geräten weiterspielen
+• Benachrichtigungen („Du bist dran“) sind freiwillig und jederzeit abschaltbar
+• Konto jederzeit löschbar (Menü → Konto löschen)
+
+Der Quellcode steht unter AGPL-3.0-or-later, die Fragen unter CC BY-SA 4.0. Du kannst den Server wechseln oder eine eigene Instanz betreiben.
+
+Mehr Infos: www.openquiz.de
