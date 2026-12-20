@@ -151,7 +151,7 @@ beating a weaker one.
   streak; from 7 days a flame on your avatar shows it to others (new colours at 30, 100 and 365 days). Every new level
   brings a medal on screen, and levels unlock parts for your avatar: accessories at 2, 3, 5, 8 and 12, frames at 10, 15 and 20.
 - **Leaderboards:** the **weekly leaderboard** (XP, reset every Monday at midnight), the **overall leaderboard** by Elo and
-  the **authors' leaderboard** (accepted questions). You appear after 3 games. “Secured accounts only” hides guests.
+  the **authors' leaderboard** (accepted questions). You appear after 3 games.
 - **Statistics:** “Statistics” on the start page opens a page with your games, wins, losses and
   draws, your **overall hit rate** and all categories from best to worst (the best and weakest three highlighted), your
   most and least chosen category, and the opponents you have beaten or lost to most often. Each category also earns a

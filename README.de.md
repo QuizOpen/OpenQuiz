@@ -155,8 +155,7 @@ stärker als bei einem Sieg gegen einen schwächeren.
   an deinem Avatar (neue Farbe bei 30, 100 und 365 Tagen). Jedes neue Level zeigt eine Medaille, und Level schalten
   Teile für den Avatar frei: Zubehör bei 2, 3, 5, 8 und 12, Rahmen bei 10, 15 und 20.
 - **Ranglisten:** Die **Wochenrangliste** (XP, wird jeden Montag um 0 Uhr zurückgesetzt), die **Gesamtrangliste**
-  nach Elo und die **Autoren-Rangliste** (angenommene Fragen). Du erscheinst nach 3 gespielten Partien. Mit „Nur
-  gesicherte Konten“ blendest du Gäste aus.
+  nach Elo und die **Autoren-Rangliste** (angenommene Fragen). Du erscheinst nach 3 gespielten Partien.
 - **Statistik:** „Statistik“ auf der Startseite öffnet die Seite mit deinen Partien,
   Siegen, Niederlagen und Unentschieden, deiner **Trefferquote gesamt** und allen Kategorien von gut nach schlecht (die
   besten und schwächsten drei farbig hervorgehoben), deiner am häufigsten und am seltensten gewählten Kategorie und den

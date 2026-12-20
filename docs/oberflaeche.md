@@ -47,7 +47,7 @@ Die Erinnerung an Benachrichtigungen bleibt auf der Startseite, solange sie im B
 | Karte „Profil“ mit Level, Elo, Partien | Level in „Dein Stand“, Elo beim Gesamtrang, Partienzahl in der Statistik, Avatar ändern im Benutzermenü |
 | Ranglisten-Karte | Wochenrang und Gesamtrang in „Dein Stand“ |
 | Nächste Freischaltung, Erklärtext zu Schutztagen | Seite „Statistik“, oben |
-| Zeilen der Ranglisten-Vorschau | Seite „Ranglisten“; wer nicht in der Spitze steht, sieht dort seine Nachbarn (zwei davor, zwei dahinter) |
+| Zeilen der Ranglisten-Vorschau | Seite „Ranglisten“; wer nicht in der Spitze steht, sieht dort seine Nachbarn (fünf davor, fünf dahinter) |
 | „Anmelden“ in der Karte „Profil“ | Textlink neben „Fragen beisteuern“, für jeden Gast |
 
 **„Dein Stand“ im Einzelnen:**
