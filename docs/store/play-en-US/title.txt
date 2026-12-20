@@ -1,1 +1,1 @@
-OpenQuiz: Trivia Quiz Duel
+OpenQuiz: Quiz & Trivia Battle
