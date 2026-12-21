@@ -1,0 +1,666 @@
+{
+ "edition": "2026-12-21",
+ "language": "de",
+ "questions": [
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Welches Gremium brachte Bundesinnenminister Dobrindt im Dezember 2026 statt einer Länderkommission zur Prüfung eines AfD-Verbotsverfahrens ins Gespräch?",
+   "correct": "Ein Gremium aus unabhängigen Richtern",
+   "wrong": [
+    "Einen Bürgerrat aus ausgelosten Teilnehmern",
+    "Einen Sonderausschuss des Bundestags",
+    "Eine Kommission der Verfassungsschutzpräsidenten"
+   ],
+   "source": "Deutschlandfunk, 21. Dezember 2026 https://www.deutschlandfunk.de/weiter-keine-einigung-ueber-gremium-zur-pruefung-eines-afd-verbotsverfahrens-108.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Warum wollte Dobrindt die vom Bundesrat beschlossene Kommission zur Prüfung eines AfD-Verbots im Dezember 2026 nicht einberufen?",
+   "correct": "Das AfD-regierte Sachsen-Anhalt wäre darin vertreten",
+   "wrong": [
+    "Der Bundestag ist dafür allein zuständig",
+    "Das Bundesverfassungsgericht prüft schon",
+    "Die Kosten wären zu hoch"
+   ],
+   "source": "Deutschlandfunk, 21. Dezember 2026 https://www.deutschlandfunk.de/weiter-keine-einigung-ueber-gremium-zur-pruefung-eines-afd-verbotsverfahrens-108.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Wer gilt im Dezember 2026 als aussichtsreiche Kandidatin für die kommissarische Leitung der UNO nach António Guterres?",
+   "correct": "Catherine Pollard",
+   "wrong": [
+    "Amina Mohammed",
+    "Rebeca Grynspan",
+    "Michelle Bachelet"
+   ],
+   "source": "Deutschlandfunk, 21. Dezember 2026 https://www.deutschlandfunk.de/uno-sicherheitsrat-beraet-ueber-uebergangsloesung-fuer-guterres-nachfolge-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Wie viele der 15 Mitgliedsländer des UNO-Sicherheitsrats müssen sich laut Bericht vom Dezember 2026 für eine Person als UNO-Spitze aussprechen?",
+   "correct": "9",
+   "wrong": [
+    "8",
+    "10",
+    "12"
+   ],
+   "source": "Deutschlandfunk, 21. Dezember 2026 https://www.deutschlandfunk.de/uno-sicherheitsrat-beraet-ueber-uebergangsloesung-fuer-guterres-nachfolge-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Für wann ist im Dezember 2026 das finale Votum des italienischen Senats über den Haushalt angesetzt?",
+   "correct": "29. Dezember",
+   "wrong": [
+    "23. Dezember",
+    "2. Januar",
+    "15. Januar"
+   ],
+   "source": "Deutschlandfunk, 21. Dezember 2026 https://www.deutschlandfunk.de/italiens-parlament-stimmt-ueber-melonis-vertrauensfrage-zum-haushalt-ab-102.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Was soll im Iran im Dezember 2026 durch die eintägige Schließung von Behörden und Schulen gespart werden?",
+   "correct": "Brennstoff",
+   "wrong": [
+    "Wasser",
+    "Papier",
+    "Personalkosten"
+   ],
+   "source": "Deutschlandfunk, 21. Dezember 2026 https://www.deutschlandfunk.de/energie-knappheit-iran-schliesst-fuer-einen-tag-behoerden-und-schulen-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Welcher Rohstoff wird in der Mine gewonnen, deren Abwasser im Dezember 2026 in Chile zur Ausrufung eines Notstands führte?",
+   "correct": "Kupfer",
+   "wrong": [
+    "Lithium",
+    "Silber",
+    "Salpeter"
+   ],
+   "source": "Deutschlandfunk, 21. Dezember 2026 https://www.deutschlandfunk.de/chile-ruft-gesundheitlichen-und-landwirtschaftlichen-notstand-aus-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Wie hoch war laut Deutschlandfunk-Bericht vom Dezember 2026 das bundesweite Defizit der Kommunen im Vorjahr?",
+   "correct": "Fast 32 Milliarden Euro",
+   "wrong": [
+    "Rund 12 Milliarden Euro",
+    "Rund 18 Milliarden Euro",
+    "Rund 45 Milliarden Euro"
+   ],
+   "source": "Deutschlandfunk, 15. Dezember 2026 https://www.deutschlandfunk.de/kommunen-steuern-finanzkrise-schulden-haushaltssperre-konnexitaetsprinzip-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Was gibt es in Bonn seit der Haushaltssperre vom Dezember 2026 nicht mehr kostenlos?",
+   "correct": "Hundekotbeutel",
+   "wrong": [
+    "Stadtpläne",
+    "Parkscheiben",
+    "Fahrradschlösser"
+   ],
+   "source": "Deutschlandfunk, 15. Dezember 2026 https://www.deutschlandfunk.de/kommunen-steuern-finanzkrise-schulden-haushaltssperre-konnexitaetsprinzip-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Seit welchem Datum 2026 gelten in der gesamten EU die Regeln des Gemeinsamen Europäischen Asylsystems (GEAS)?",
+   "correct": "12. Juni",
+   "wrong": [
+    "1. Januar",
+    "1. April",
+    "1. September"
+   ],
+   "source": "Deutschlandfunk, 17. Dezember 2026 https://www.deutschlandfunk.de/geas-reform-asylpolitik-eu-migration-solidaritaet-bilanz-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Wessen Außenminister betrat im Dezember 2026 als erster Außenminister eines Drittstaats seit drei Jahren den Gazastreifen?",
+   "correct": "Der Außenminister Frankreichs",
+   "wrong": [
+    "Der Außenminister Italiens",
+    "Der Außenminister Spaniens",
+    "Der Außenminister Deutschlands"
+   ],
+   "source": "Deutschlandfunk, 21. Dezember 2026 https://www.deutschlandfunk.de/mit-frankreichs-barrot-betritt-erstmals-wieder-der-aussenminister-eines-drittstaats-den-gazastreifen-102.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Wie viele Militärflüge zwischen Kaliningrad und dem russischen Festland erfassten Flugverfolgungsdienste im Dezember 2026 mindestens?",
+   "correct": "24",
+   "wrong": [
+    "9",
+    "12",
+    "60"
+   ],
+   "source": "Deutschlandfunk, 21. Dezember 2026 https://www.deutschlandfunk.de/russland-verstaerkt-militaerfluege-nach-kaliningrad-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Welches Bundesland entlässt zur „Weihnachtsamnestie“ 2026 erstmals seit Jahren keinen Gefangenen vorzeitig?",
+   "correct": "Thüringen",
+   "wrong": [
+    "Sachsen",
+    "Bayern",
+    "Brandenburg"
+   ],
+   "source": "Deutschlandfunk, 21. Dezember 2026 https://www.deutschlandfunk.de/weihnachtsamnestie-weitere-strafgefangene-kommen-vorzeitig-frei-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Wegen welcher Straftat verurteilte das Landgericht Berlin den früheren Verkehrsminister Andreas Scheuer im Maut-Prozess zu sechs Monaten auf Bewährung?",
+   "correct": "Falschaussage",
+   "wrong": [
+    "Untreue",
+    "Vorteilsannahme",
+    "Bestechlichkeit"
+   ],
+   "source": "Deutschlandfunk, 21. Dezember 2026 https://www.deutschlandfunk.de/frueherer-bundesverkehrsminister-scheuer-legt-revision-ein-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "politik",
+   "text": "Wie viel Geld sammelten der Satiriker Jan Böhmermann und der Musiker Olli Schulz laut Bericht vom Dezember 2026 in ihrem Podcast „Fest & Flauschig“ für Demokratieprojekte bereits ein?",
+   "correct": "Mehr als eine Million Euro",
+   "wrong": [
+    "Rund 50.000 Euro",
+    "Rund 250.000 Euro",
+    "Mehr als zehn Millionen Euro"
+   ],
+   "source": "Deutschlandfunk, 21. Dezember 2026 https://www.deutschlandfunk.de/stiftungen-initiativen-und-prominente-sammeln-geld-fuer-demokratieprojekte-in-sachsen-anhalt-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wirtschaft",
+   "text": "Wann endet bei Volkswagen im Dezember 2026 die Friedenspflicht, sodass Warnstreiks möglich werden?",
+   "correct": "An Silvester",
+   "wrong": [
+    "Am 7. Januar",
+    "Am 15. Januar",
+    "Am 23. Dezember"
+   ],
+   "source": "Deutschlandfunk, 21. Dezember 2026 https://www.deutschlandfunk.de/ig-metall-macht-weg-fuer-warnstreiks-bei-volkswagen-frei-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wirtschaft",
+   "text": "Welches Finanzamt stellte im Dezember 2026 unter anderem den Insolvenzantrag für den Flughafen Rostock-Laage?",
+   "correct": "Das Finanzamt Stralsund",
+   "wrong": [
+    "Das Finanzamt Rostock",
+    "Das Finanzamt Schwerin",
+    "Das Finanzamt Greifswald"
+   ],
+   "source": "Deutschlandfunk, 21. Dezember 2026 https://www.deutschlandfunk.de/insolvenzverfahren-fuer-flughafen-rostock-laage-beantragt-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wirtschaft",
+   "text": "Wie viele Kreuzfahrtschiffe sollen laut Dezember 2026 von der Meyer Werft in Papenburg für MSC Cruises gebaut werden?",
+   "correct": "Vier",
+   "wrong": [
+    "Zwei",
+    "Sechs",
+    "Zehn"
+   ],
+   "source": "Deutschlandfunk, 21. Dezember 2026 https://www.deutschlandfunk.de/meyer-werft-und-msc-cruises-schliessen-milliardendeal-ab-102.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wirtschaft",
+   "text": "Auf wie viele hat sich 2026 die Zahl der Cybervorfälle bei Banken, die der EZB gemeldet wurden, laut Aufseherin Tuominen verdoppelt?",
+   "correct": "Von 45 auf 90",
+   "wrong": [
+    "Von 20 auf 40",
+    "Von 90 auf 180",
+    "Von 100 auf 200"
+   ],
+   "source": "Deutschlandfunk, 21. Dezember 2026 https://www.deutschlandfunk.de/ezb-aufseherin-raet-buergern-zu-bargeld-fuer-notfall-104.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wirtschaft",
+   "text": "Welche Kapazität ist in der ersten Ausbaustufe des geplanten Rechenzentrums von Khazna Data in Berlin vorgesehen?",
+   "correct": "240 Megawatt",
+   "wrong": [
+    "24 Megawatt",
+    "100 Megawatt",
+    "500 Gigawatt"
+   ],
+   "source": "Deutschlandfunk, 21. Dezember 2026 https://www.deutschlandfunk.de/arabisches-unternehmen-will-rechenzentrum-in-berlin-fuer-mehrere-milliarden-euro-bauen-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wirtschaft",
+   "text": "Auf dem Gelände welcher früheren Einrichtung soll das im Dezember 2026 angekündigte KI-Rechenzentrum der Telekom in Schweinfurt entstehen?",
+   "correct": "Einer ehemaligen US-Militärkaserne",
+   "wrong": [
+    "Eines früheren Kraftwerks",
+    "Einer stillgelegten Kugellagerfabrik",
+    "Eines ehemaligen Flughafens"
+   ],
+   "source": "Deutschlandfunk, 21. Dezember 2026 https://www.deutschlandfunk.de/bau-eines-ki-rechenzentrums-in-schweinfurt-geplant-102.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wirtschaft",
+   "text": "Wie hoch lag laut IW-Studie 2026 die monatliche Eigenbeteiligung in der vollstationären Pflege im ersten Jahr im mittleren Bereich?",
+   "correct": "Rund 3.360 Euro",
+   "wrong": [
+    "Rund 1.860 Euro",
+    "Rund 2.460 Euro",
+    "Rund 4.560 Euro"
+   ],
+   "source": "Deutschlandfunk, 21. Dezember 2026 https://www.deutschlandfunk.de/verdi-fordert-deckelung-des-eigenanteils-fuer-pflegeheimbewohner-102.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wirtschaft",
+   "text": "Wie hoch wäre der für Januar geplante Aufschlag auf Zölle für E-Autos zwischen der EU und Großbritannien gewesen, der im Dezember 2026 verschoben wurde?",
+   "correct": "Zehn Prozent",
+   "wrong": [
+    "Fünf Prozent",
+    "Fünfzehn Prozent",
+    "Zwanzig Prozent"
+   ],
+   "source": "Deutschlandfunk, 21. Dezember 2026 https://www.deutschlandfunk.de/eu-und-grossbritannien-einigen-sich-bei-zoellen-fuer-e-autos-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "sport",
+   "text": "Welches Land richtet ab 2027 die Finalrunde des Billie Jean King Cups aus und löst damit China als Gastgeber ab?",
+   "correct": "Die USA",
+   "wrong": [
+    "Australien",
+    "Kanada",
+    "Spanien"
+   ],
+   "source": "Deutschlandfunk, 21. Dezember 2026 https://www.deutschlandfunk.de/billie-jean-king-cup-finalrunde-ab-2027-in-den-usa-102.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "sport",
+   "text": "Wie viele Nationen nehmen laut Dezember 2026 an der Finalrunde des Billie Jean King Cups teil?",
+   "correct": "Acht",
+   "wrong": [
+    "Vier",
+    "Zwölf",
+    "Sechzehn"
+   ],
+   "source": "Deutschlandfunk, 21. Dezember 2026 https://www.deutschlandfunk.de/billie-jean-king-cup-finalrunde-ab-2027-in-den-usa-102.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "sport",
+   "text": "Wie oft gewann Billie Jean King in den 1960er- und 70er-Jahren den Einzeltitel in Wimbledon?",
+   "correct": "Sechsmal",
+   "wrong": [
+    "Zweimal",
+    "Viermal",
+    "Achtmal"
+   ],
+   "source": "Deutschlandfunk, 21. Dezember 2026 https://www.deutschlandfunk.de/billie-jean-king-cup-finalrunde-ab-2027-in-den-usa-102.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "sport",
+   "text": "Für welche Olympischen Spiele verweigerte die IOC-Spitze im Dezember 2026 den Reitsport-Disziplinen vorerst die Aufnahme ins Programm?",
+   "correct": "Sommerspiele 2032 in Brisbane",
+   "wrong": [
+    "Sommerspiele 2028 in Los Angeles",
+    "Winterspiele 2030 in den französischen Alpen",
+    "Sommerspiele 2036"
+   ],
+   "source": "Deutschlandfunk, 21. Dezember 2026 https://www.deutschlandfunk.de/werth-aeussert-sich-zu-unklarer-olympia-zukunft-des-reitsports-102.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "sport",
+   "text": "Wie viele Menschen verfolgten laut Isabell Werth bei den Olympischen Spielen 2024 in Paris die Geländeprüfung?",
+   "correct": "50.000",
+   "wrong": [
+    "5.000",
+    "20.000",
+    "100.000"
+   ],
+   "source": "Deutschlandfunk, 21. Dezember 2026 https://www.deutschlandfunk.de/werth-aeussert-sich-zu-unklarer-olympia-zukunft-des-reitsports-102.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "sport",
+   "text": "Was hat der Reitsport laut Dressur-Rekordolympiasiegerin Werth im Dezember 2026 verpasst?",
+   "correct": "Besondere Events für die Jugend wie Weltmeisterschaften",
+   "wrong": [
+    "Genug Pferde für den Spitzensport",
+    "Eine eigene Olympiahalle",
+    "Ein Preisgeld für Amateure"
+   ],
+   "source": "Deutschlandfunk, 21. Dezember 2026 https://www.deutschlandfunk.de/werth-aeussert-sich-zu-unklarer-olympia-zukunft-des-reitsports-102.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wissen",
+   "text": "Wie heißt das Projekt, mit dem Fachleute der Humboldt-Universität antike Gärten in Pompeji für die Klimaanpassung erforschen?",
+   "correct": "Pomona",
+   "wrong": [
+    "Flora",
+    "Hortus",
+    "Vesuvia"
+   ],
+   "source": "Deutschlandfunk, 21. Dezember 2026 https://www.deutschlandfunk.de/erkenntnisse-aus-antiken-gaerten-sollen-bei-klimaanpassung-helfen-102.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wissen",
+   "text": "Wie viele antike Gärten in Pompeji wurden im Dezember 2026 für die Studie ausgewählt?",
+   "correct": "Fünf",
+   "wrong": [
+    "Zwei",
+    "Zwölf",
+    "Vierundzwanzig"
+   ],
+   "source": "Deutschlandfunk, 21. Dezember 2026 https://www.deutschlandfunk.de/erkenntnisse-aus-antiken-gaerten-sollen-bei-klimaanpassung-helfen-102.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wissen",
+   "text": "Was erschufen KI-Agenten von OpenAI laut Blogeintrag vom Dezember 2026 in einer virtuellen Welt?",
+   "correct": "Eine „Gruppenhochzeit“",
+   "wrong": [
+    "Einen Marktplatz",
+    "Eine Schule",
+    "Ein Fußballstadion"
+   ],
+   "source": "Deutschlandfunk, 21. Dezember 2026 https://www.deutschlandfunk.de/openai-schaltet-ki-modell-nach-ungewoehnlichem-verhalten-ab-102.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wissen",
+   "text": "Auf welcher Halbinsel in Island wurden im Dezember 2026 zwei Eisbären entdeckt?",
+   "correct": "Skagi",
+   "wrong": [
+    "Reykjanes",
+    "Snæfellsnes",
+    "Tröllaskagi"
+   ],
+   "source": "Deutschlandfunk, 21. Dezember 2026 https://www.deutschlandfunk.de/zwei-eisbaeren-in-island-entdeckt-und-abgeschossen-keine-heimischen-tiere-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wissen",
+   "text": "Um welchen Faktor haben sich laut einer Studie der Universität Mannheim die Suchanfragen zu den Rauhnächten zwischen 2007 und 2024 erhöht?",
+   "correct": "Sie haben sich verzehnfacht",
+   "wrong": [
+    "Sie haben sich verdoppelt",
+    "Sie haben sich verdreifacht",
+    "Sie haben sich verhundertfacht"
+   ],
+   "source": "Deutschlandfunk, 21. Dezember 2026 https://www.deutschlandfunk.de/auftakt-zu-rauhnaechten-interesse-an-esoterischen-traditionen-stark-gestiegen-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "wissen",
+   "text": "Wie heißt die Nacht, in der im Iran Menschen zur Wintersonnenwende zusammenkommen, damit niemand in der längsten Dunkelheit allein bleibt?",
+   "correct": "Yalda-Nacht",
+   "wrong": [
+    "Nowruz-Nacht",
+    "Laylat-Nacht",
+    "Sada-Nacht"
+   ],
+   "source": "Deutschlandfunk, 21. Dezember 2026 https://www.deutschlandfunk.de/rituale-zur-wintersonnenwende-beginnen-auf-nordhalbkugel-100.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Als welche Figur stand Felix von Jascheroff am 17. Dezember 2026 zum allerletzten Mal bei „GZSZ“ vor der Kamera?",
+   "correct": "John Bachmann",
+   "wrong": [
+    "Jo Gerner",
+    "Philip Höfer",
+    "Moritz Karsten"
+   ],
+   "source": "Promiflash, 21. Dezember 2026 https://www.promiflash.de/news/2026/12/21/letzte-gzsz-klappe-felix-von-jascheroff-nimmt-abschied.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Nach wie vielen Jahren endete im Dezember 2026 die gemeinsame Zeit von Adele Neuhauser und Harald Krassnitzer beim Wiener „Tatort“?",
+   "correct": "Nach 15 Jahren",
+   "wrong": [
+    "Nach 8 Jahren",
+    "Nach 22 Jahren",
+    "Nach 30 Jahren"
+   ],
+   "source": "Promiflash, 21. Dezember 2026 https://www.promiflash.de/news/2026/12/21/neuhauser-und-krassnitzer-unter-traenen-beim-tatort-abschied.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Wo hat Schauspieler Ulrich Tukur laut Bericht vom Dezember 2026 nach seinem Abschied aus Berlin ein neues Zuhause gefunden?",
+   "correct": "Auf einem Weingut in Süditalien",
+   "wrong": [
+    "In einem Schloss in Schottland",
+    "Auf einer Finca auf Mallorca",
+    "In einer Berghütte in Tirol"
+   ],
+   "source": "Promiflash, 21. Dezember 2026 https://www.promiflash.de/news/2026/12/21/weg-aus-berlin-ulrich-tukur-lebt-jetzt-auf-einem-weingut.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Wie viel gewann Elke Konieczek im Weihnachts-Special von „Wer wird Millionär?“ im Dezember 2026?",
+   "correct": "64.000 Euro",
+   "wrong": [
+    "16.000 Euro",
+    "125.000 Euro",
+    "500.000 Euro"
+   ],
+   "source": "Promiflash, 21. Dezember 2026 https://www.promiflash.de/news/2026/12/21/elke-raeumt-bei-jauch-ab-ihr-gewinn-soll-den-hof-veraendern.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Welche Antwort überraschte Günther Jauch im „Wer wird Millionär?“-Weihnachtsspecial bei der Frage nach der Geschichte vom Dachboden der Brüder Anen?",
+   "correct": "RTL",
+   "wrong": [
+    "Guide Michelin",
+    "Tour de France",
+    "Smartphone"
+   ],
+   "source": "Promiflash, 20. Dezember 2026 https://www.promiflash.de/news/2026/12/20/werde-morgen-entlassen-guenther-jauch-patzt-bei-rtl-frage.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Wie hoch war das Preisgeld, das Hannah Brown im Dezember 2026 mit dem Sieg bei „The Circle“ gewann?",
+   "correct": "100.000 US-Dollar",
+   "wrong": [
+    "10.000 US-Dollar",
+    "500.000 US-Dollar",
+    "1 Million US-Dollar"
+   ],
+   "source": "Promiflash, 21. Dezember 2026 https://www.promiflash.de/news/2026/12/21/the-circle-sieg-so-will-hannah-brown-ihr-geld-ausgeben.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Wie viel Preisgeld bekommt der Gewinner von „Das große Promi-Büßen“ 2026?",
+   "correct": "20 Euro",
+   "wrong": [
+    "200 Euro",
+    "2.000 Euro",
+    "20.000 Euro"
+   ],
+   "source": "Promiflash, 21. Dezember 2026 https://www.promiflash.de/news/2026/12/21/dieser-kandidat-gewinnt-das-grosse-promi-buessen-2026.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Was gab es bei der vierten Staffel von „Manhunt“ in Saigon im Dezember 2026 zum ersten Mal?",
+   "correct": "Zwei Sieger",
+   "wrong": [
+    "Einen Abbruch",
+    "Einen Sieger aus Vietnam",
+    "Eine Doppelfolge"
+   ],
+   "source": "Promiflash, 21. Dezember 2026 https://www.promiflash.de/news/2026/12/21/premiere-diese-zwei-sind-die-gewinner-von-manhunt-saigon.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Wie viele Familienfotos veröffentlichten Prinz William und Prinzessin Kate im Dezember 2026 erstmals als Serie auf Instagram?",
+   "correct": "Sechs",
+   "wrong": [
+    "Drei",
+    "Zehn",
+    "Zwölf"
+   ],
+   "source": "Promiflash, 21. Dezember 2026 https://www.promiflash.de/news/2026/12/21/kate-und-william-brechen-mit-ihren-weihnachtsfotos-tradition.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Wie viele Weihnachtskarten verschicken König Charles und Königin Camilla laut Bericht vom Dezember 2026 jedes Jahr?",
+   "correct": "Mehr als 750",
+   "wrong": [
+    "Rund 75",
+    "Rund 250",
+    "Mehr als 3.000"
+   ],
+   "source": "Promiflash, 20. Dezember 2026 https://www.promiflash.de/news/2026/12/20/koenig-charles-verschickt-jaehrlich-ueber-750-weihnachtskarten.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Den wievielten Geburtstag feierte Schwedens Königin Silvia am 23. Dezember 2026?",
+   "correct": "Den 83.",
+   "wrong": [
+    "Den 70.",
+    "Den 75.",
+    "Den 90."
+   ],
+   "source": "Promiflash, 21. Dezember 2026 https://www.promiflash.de/news/2026/12/21/vor-weihnachten-so-feiert-koenigin-silvia-ihren-grossen-tag.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Von welcher Modekette stammte die Jacke, mit der Prinzessin Beatrice beim vorweihnachtlichen Royal-Lunch im Dezember 2026 auffiel?",
+   "correct": "H&M",
+   "wrong": [
+    "Zara",
+    "Mango",
+    "Primark"
+   ],
+   "source": "Promiflash, 20. Dezember 2026 https://www.promiflash.de/news/2026/12/20/44-euro-prinzessin-beatrice-traegt-hundm-jacke-zum-royal-lunch.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Wie viele Songs schrieb Olivia Rodrigo nach eigener Einschätzung während der Entstehung ihres dritten Albums?",
+   "correct": "Rund 250",
+   "wrong": [
+    "Rund 25",
+    "Rund 80",
+    "Rund 1.000"
+   ],
+   "source": "Promiflash, 21. Dezember 2026 https://www.promiflash.de/news/2026/12/21/ein-song-pro-tag-olivia-rodrigos-ehrgeiziger-album-plan.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Wie viel spielte „Avengers: Doomsday“ laut ersten Hochrechnungen am weltweiten Startwochenende im Dezember 2026 ein?",
+   "correct": "975 Millionen Dollar",
+   "wrong": [
+    "275 Millionen Dollar",
+    "575 Millionen Dollar",
+    "1,22 Milliarden Dollar"
+   ],
+   "source": "Filmstarts, 21. Dezember 2026 https://www.filmstarts.de/nachrichten/1000238141.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Wann startet „Der Exorzist: Märtyrer“ von Regisseur Mike Flanagan in den deutschen Kinos?",
+   "correct": "Am 11. März 2027",
+   "wrong": [
+    "Am 31. Oktober 2026",
+    "Am 1. Januar 2027",
+    "Am 13. Mai 2027"
+   ],
+   "source": "Filmstarts, 21. Dezember 2026 https://www.filmstarts.de/nachrichten/1000238273.html"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Welches Duo löste Helene Fischer im Dezember 2026 in den deutschen Album-Charts an der Spitze ab?",
+   "correct": "Bonez MC und Raf Camora",
+   "wrong": [
+    "Apache 207 und Capital Bra",
+    "Die Toten Hosen",
+    "Kontra K und Samra"
+   ],
+   "source": "MusikWoche, 18. Dezember 2026 https://musikwoche.de/charts/charts-kw51-bonez-mc-und-raf-camora-loesen-helene-fischer-ab/"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Welcher Song überschritt am 16. Dezember 2016 als erster die Marke von einer Milliarde Streams auf Spotify?",
+   "correct": "„One Dance“",
+   "wrong": [
+    "„Shape of You“",
+    "„Blinding Lights“",
+    "„Despacito“"
+   ],
+   "source": "MusikWoche, 18. Dezember 2026 https://musikwoche.de/recorded-publishing/spotifys-billions-club-zaehlt-knapp-1500-songs/"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Welche beiden Frauen führen im Januar 2027 gemeinsam durch den deutschen ESC-Vorentscheid?",
+   "correct": "Barbara Schöneberger und Hazel Brugger",
+   "wrong": [
+    "Carolin Kebekus und Palina Rojinski",
+    "Ina Müller und Steffi Jones",
+    "Michelle Hunziker und Sonja Zietlow"
+   ],
+   "source": "MusikWoche, 21. Dezember 2026 https://musikwoche.de/live/termin-und-moderation-fuer-esc-vorentscheid-2027-stehen/"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Wie viele vollständig KI-generierte Titel werden laut Deezer im Dezember 2026 täglich bei dem Streamingdienst angeliefert?",
+   "correct": "Fast 90.000",
+   "wrong": [
+    "Rund 900",
+    "Rund 9.000",
+    "Mehr als 900.000"
+   ],
+   "source": "MusikWoche, 21. Dezember 2026 https://musikwoche.de/recorded-publishing/deezer-schaltet-ki-filter-scharf/"
+  },
+  {
+   "category": "aktuelles",
+   "topic": "unterhaltung",
+   "text": "Das wievielte Studioalbum Reinhard Meys, „Schatzhauser“, erreichte im Dezember 2026 auf Anhieb Platz 1 der Charts?",
+   "correct": "Das 30.",
+   "wrong": [
+    "Das 15.",
+    "Das 22.",
+    "Das 40."
+   ],
+   "source": "Deutschlandfunk, 21. Dezember 2026 https://www.deutschlandfunk.de/bei-reinhard-mey-ist-eine-ganze-menge-punkrock-in-seiner-seele-100.html"
+  }
+ ]
+}
