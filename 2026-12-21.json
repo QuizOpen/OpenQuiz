@@ -293,18 +293,6 @@
   {
    "category": "aktuelles",
    "topic": "sport",
-   "text": "Wie viele Nationen nehmen laut Dezember 2026 an der Finalrunde des Billie Jean King Cups teil?",
-   "correct": "Acht",
-   "wrong": [
-    "Vier",
-    "Zwölf",
-    "Sechzehn"
-   ],
-   "source": "Deutschlandfunk, 21. Dezember 2026 https://www.deutschlandfunk.de/billie-jean-king-cup-finalrunde-ab-2027-in-den-usa-102.html"
-  },
-  {
-   "category": "aktuelles",
-   "topic": "sport",
    "text": "Wie oft gewann Billie Jean King in den 1960er- und 70er-Jahren den Einzeltitel in Wimbledon?",
    "correct": "Sechsmal",
    "wrong": [
@@ -323,18 +311,6 @@
     "Sommerspiele 2028 in Los Angeles",
     "Winterspiele 2030 in den französischen Alpen",
     "Sommerspiele 2036"
-   ],
-   "source": "Deutschlandfunk, 21. Dezember 2026 https://www.deutschlandfunk.de/werth-aeussert-sich-zu-unklarer-olympia-zukunft-des-reitsports-102.html"
-  },
-  {
-   "category": "aktuelles",
-   "topic": "sport",
-   "text": "Wie viele Menschen verfolgten laut Isabell Werth bei den Olympischen Spielen 2024 in Paris die Geländeprüfung?",
-   "correct": "50.000",
-   "wrong": [
-    "5.000",
-    "20.000",
-    "100.000"
    ],
    "source": "Deutschlandfunk, 21. Dezember 2026 https://www.deutschlandfunk.de/werth-aeussert-sich-zu-unklarer-olympia-zukunft-des-reitsports-102.html"
   },
@@ -449,18 +425,6 @@
   {
    "category": "aktuelles",
    "topic": "unterhaltung",
-   "text": "Wo hat Schauspieler Ulrich Tukur laut Bericht vom Dezember 2026 nach seinem Abschied aus Berlin ein neues Zuhause gefunden?",
-   "correct": "Auf einem Weingut in Süditalien",
-   "wrong": [
-    "In einem Schloss in Schottland",
-    "Auf einer Finca auf Mallorca",
-    "In einer Berghütte in Tirol"
-   ],
-   "source": "Promiflash, 21. Dezember 2026 https://www.promiflash.de/news/2026/12/21/weg-aus-berlin-ulrich-tukur-lebt-jetzt-auf-einem-weingut.html"
-  },
-  {
-   "category": "aktuelles",
-   "topic": "unterhaltung",
    "text": "Wie viel gewann Elke Konieczek im Weihnachts-Special von „Wer wird Millionär?“ im Dezember 2026?",
    "correct": "64.000 Euro",
    "wrong": [
@@ -473,7 +437,7 @@
   {
    "category": "aktuelles",
    "topic": "unterhaltung",
-   "text": "Welche Antwort überraschte Günther Jauch im „Wer wird Millionär?“-Weihnachtsspecial bei der Frage nach der Geschichte vom Dachboden der Brüder Anen?",
+   "text": "Welche Antwort war im „Wer wird Millionär?“-Weihnachtsspecial bei der Frage nach der Geschichte vom Dachboden der Brüder Anen richtig?",
    "correct": "RTL",
    "wrong": [
     "Guide Michelin",
@@ -517,18 +481,6 @@
     "Eine Doppelfolge"
    ],
    "source": "Promiflash, 21. Dezember 2026 https://www.promiflash.de/news/2026/12/21/premiere-diese-zwei-sind-die-gewinner-von-manhunt-saigon.html"
-  },
-  {
-   "category": "aktuelles",
-   "topic": "unterhaltung",
-   "text": "Wie viele Familienfotos veröffentlichten Prinz William und Prinzessin Kate im Dezember 2026 erstmals als Serie auf Instagram?",
-   "correct": "Sechs",
-   "wrong": [
-    "Drei",
-    "Zehn",
-    "Zwölf"
-   ],
-   "source": "Promiflash, 21. Dezember 2026 https://www.promiflash.de/news/2026/12/21/kate-und-william-brechen-mit-ihren-weihnachtsfotos-tradition.html"
   },
   {
    "category": "aktuelles",
