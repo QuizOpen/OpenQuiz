@@ -394,11 +394,6 @@ export function applyExpiry(state: GameState, now: number): GameState {
   return status.kind === 'expired' ? forfeit(state, status.slot, now) : state;
 }
 
-/** Zählt die Partie für Elo? Nur Zufallsgegner. */
-export function countsForElo(state: GameState): boolean {
-  return state.mode === 'random';
-}
-
 /** Ergebnis aus Sicht von Slot 0: 1, 0.5 oder 0. `null`, solange die Partie läuft. */
 export function scoreForSlot0(state: GameState): 0 | 0.5 | 1 | null {
   if (state.status === 'active' || state.winner === null) return null;

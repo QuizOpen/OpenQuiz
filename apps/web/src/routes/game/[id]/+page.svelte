@@ -463,7 +463,7 @@
       <LevelMedal delayMs={1500} />
       <div class="card result">
         <h1 class={result.cls} tabindex="-1" use:focusIfLost>{result.text}</h1>
-        {#if modeLabel}<p class="muted mode">{modeLabel}{#if detail.eloChange !== null}&nbsp;· Elo {signed(detail.eloChange)}{/if}</p>{/if}
+        {#if modeLabel || detail.eloChange !== null}<p class="muted mode">{modeLabel}{#if detail.eloChange !== null}{#if modeLabel}&nbsp;· {/if}Elo {signed(detail.eloChange)}{/if}</p>{/if}
         {#if detail.status === 'forfeited'}<p class="muted mode">{t('game.forfeited')}</p>{/if}
         <div class="finale" class:draw={view.winner === 'draw'}>
           {#each [{ p: me, slot: mySlot }, { p: opponent, slot: mySlot === 0 ? 1 : 0 }] as side (side.slot)}

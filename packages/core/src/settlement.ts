@@ -1,5 +1,5 @@
 import { updateElo } from './elo';
-import { countsForElo, scoreForSlot0, type GameState, type Slot } from './game';
+import { scoreForSlot0, type GameState, type Slot } from './game';
 import { xpForGame, type GameOutcome } from './progression';
 
 /** Was die Abrechnung über einen Spieler wissen muss, gelesen beim Partie-Ende. */
@@ -23,14 +23,14 @@ export interface PlayerSettlement {
 export interface GameSettlement {
   /** `null` für einen Platz ohne Konto. */
   players: [PlayerSettlement | null, PlayerSettlement | null];
-  /** Elo vorher und nachher; `null`, wenn die Partie nicht für Elo zählt. */
+  /** Elo vorher und nachher; `null`, wenn ein Konto fehlt oder gelöscht ist. */
   elo: { before: [number, number]; after: [number, number] } | null;
 }
 
 /**
  * Alle Folgen einer beendeten Partie für Fortschritt und Spielstärke, rein berechnet:
  * - jeder Spieler bekommt XP nach Ergebnis; nach Aufgabe bekommt der Aufgebende keine,
- * - Elo ändert sich nur in Zufallspartien und nur, wenn beide Konten noch da sind.
+ * - Elo ändert sich in jeder Partie mit Ergebnis, aber nur, wenn beide Konten noch da sind.
  * Die Serie gehört nicht dazu: Sie zählt beim Antworten (`updateStreak`).
  */
 export function settleGame(
@@ -52,7 +52,7 @@ export function settleGame(
   const score0 = scoreForSlot0(state);
   const [s0, s1] = standings;
   const elo =
-    countsForElo(state) && score0 !== null && s0 && s1
+    score0 !== null && s0 && s1
       ? { before: [s0.elo, s1.elo] as [number, number], after: updateElo(s0.elo, s1.elo, score0) }
       : null;
 

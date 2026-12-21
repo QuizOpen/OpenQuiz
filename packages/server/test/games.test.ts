@@ -671,7 +671,7 @@ describe('Spielzüge', () => {
     expect(final.status).toBe('finished');
     expect(final.view?.winner).toBe(0);
     expect(final.view?.scores).toEqual([18, 0]);
-    expect(final.eloChange).toBeNull(); // Freundespartie
+    expect(final.eloChange).toBe(16); // auch eine Freundespartie ändert Elo
     expect(events.at(-1)).toEqual({ accountId: b, gameId, kind: 'game_finished' });
 
     const { rows } = await deps.db.query('SELECT games_played FROM accounts WHERE id IN ($1, $2) ORDER BY id', [a, b]);

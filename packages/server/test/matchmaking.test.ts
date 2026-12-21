@@ -213,7 +213,7 @@ describe('Zufallsgegner', () => {
   });
 });
 
-describe('Elo nach Zufallspartien', () => {
+describe('Elo nach Partien', () => {
   async function matchedGame(eloA = 1000, eloB = 1000) {
     const a = await makeAccount(deps.db, { elo: eloA });
     const b = await makeAccount(deps.db, { elo: eloB });
@@ -263,15 +263,16 @@ describe('Elo nach Zufallspartien', () => {
     expect(await getGame(deps, gameId, b)).toMatchObject({ status: 'cancelled', eloChange: null });
   });
 
-  it('verändert Elo bei Freundespartien nicht', async () => {
+  it('verändert Elo auch bei Freundespartien und zeigt die Änderung', async () => {
     const { createFriendGame, joinFriendGame } = await import('../src/games');
     const a = await makeAccount(deps.db);
     const b = await makeAccount(deps.db);
     const { inviteCode } = await createFriendGame(deps, b);
     const { gameId } = await joinFriendGame(deps, inviteCode, a);
     await playOut(gameId, [a, b], [true, false]);
-    expect(await elo(a)).toBe(1000);
-    expect(await elo(b)).toBe(1000);
+    expect(await elo(a)).toBe(1016);
+    expect(await elo(b)).toBe(984);
+    expect((await getGame(deps, gameId, a)).eloChange).toBe(16);
   });
 });
 

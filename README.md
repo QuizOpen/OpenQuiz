@@ -133,7 +133,7 @@ No friend at hand? OpenQuiz finds you an opponent with the **same language and a
 wait: leave the page open or come back later, the game starts as soon as someone is found. The search runs for up to
 24 hours. Whoever is searching at that moment picks the first category.
 
-Only random games change your **Elo rating**, your playing strength. Beating a stronger opponent raises it more than
+Every game changes your **Elo rating**, your playing strength, against friends too. Beating a stronger opponent raises it more than
 beating a weaker one.
 
 <table>
