@@ -6,7 +6,6 @@ import {
   applyExpiry,
   checkInactivity,
   chooseCategory,
-  countsForElo,
   createGame,
   currentActor,
   forfeit,
@@ -353,10 +352,6 @@ describe('Aufgabe und Elo-Wertung', () => {
     expect(scoreForSlot0(newGame())).toBeNull();
   });
 
-  it('zählt nur Zufallsgegner-Partien für Elo', () => {
-    expect(countsForElo(newGame({ mode: 'random' }))).toBe(true);
-    expect(countsForElo(newGame({ mode: 'friend' }))).toBe(false);
-  });
 });
 
 describe('Spieleransicht', () => {

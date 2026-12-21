@@ -11,5 +11,5 @@ Eine Partie gehört nicht zu einem Club. Sie zählt in jedem Club, in dem beide 
 ## Folgen
 
 - Dieselbe Partie kann in mehreren Clubs Punkte bringen.
-- Weil Zufallspartien mitzählen, kann eine Partie Elo und Ligapunkte zugleich ändern.
+- Jede Partie ändert Elo ([ADR 0006](0006-jede-partie-zaehlt-fuer-elo.md)), eine Clubpartie also Elo und Ligapunkte zugleich.
 - Was beim Partie-Ende nicht festgehalten wurde, lässt sich nicht verlässlich nachtragen: Frühere Mitgliedschaften werden nicht aufbewahrt.

@@ -122,7 +122,7 @@
       <summary>{t('lb.eloTitle')}</summary>
       <ul class="elo">
         <li>{t('lb.eloStart', { n: ELO_CONFIG.startRating })}</li>
-        <li>{t('lb.eloRandom')}</li>
+        <li>{t('lb.eloAll')}</li>
         <li>{t('lb.eloResult')}</li>
         <li>{t('lb.eloStrength')}</li>
         <li>{t('lb.eloExample', { n: ELO_CONFIG.kFactor / 2 })}</li>

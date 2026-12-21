@@ -136,7 +136,7 @@ Hast du gerade keinen Freund zur Hand, sucht OpenQuiz dir einen Gegner **gleiche
 Spielstärke**. Du musst nicht warten: Lass die Seite einfach offen oder komm später zurück, die Partie beginnt, sobald
 jemand gefunden ist. Gesucht wird bis zu 24 Stunden. Wer gerade sucht, wählt die erste Kategorie.
 
-Nur Zufallspartien verändern deine **Elo-Zahl**, die Spielstärke. Gewinnst du gegen einen stärkeren Gegner, steigt sie
+Jede Partie verändert deine **Elo-Zahl**, die Spielstärke, auch gegen Freunde. Gewinnst du gegen einen stärkeren Gegner, steigt sie
 stärker als bei einem Sieg gegen einen schwächeren.
 
 <table>

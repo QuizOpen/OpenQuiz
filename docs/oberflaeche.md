@@ -64,7 +64,7 @@ Im Mockup ist die Seite damit etwa halb so lang (rund 1100 px bei ähnlich viele
 
 Eine Karte statt zwei, darunter die Runden.
 
-1. **Ausgang** als Überschrift („Gewonnen!“), beim Zufallsgegner darunter klein die Art der Partie mit der Elo-Änderung („Zufallsgegner · Elo −12“). Andere Partien bekommen kein Label: „Freund“ läse sich wie ein Eintrag in der Freundesliste.
+1. **Ausgang** als Überschrift („Gewonnen!“), darunter klein die Elo-Änderung, beim Zufallsgegner mit der Art der Partie („Zufallsgegner · Elo −12“). Freundespartien bekommen nur die Elo-Änderung („Elo −12“), kein Label: „Freund“ läse sich wie ein Eintrag in der Freundesliste.
 2. **Beide Spieler** nebeneinander mit Name und großem Punktestand. Der Sieger ist größer, der Verlierer blass, der Pokal steht **neben dem Namen**. Der gelbe Siegerring entfällt, so sieht jeder Rahmen gleich gut aus.
 3. **Zeilen**, je eine:
    - „Bilanz gegen Mia 3 : 2“ mit schmalem Balken

@@ -108,7 +108,7 @@ export interface GameDetail {
   record: HeadToHead | null;
   view: PlayerView | null;
   categories: Record<string, string>;
-  /** Elo-Änderung des Spielers nach einer beendeten Zufallspartie. */
+  /** Elo-Änderung des Spielers nach einer beendeten Partie. */
   eloChange: number | null;
   lastActivityAt: Date;
 }

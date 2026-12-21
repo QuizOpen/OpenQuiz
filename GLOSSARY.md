@@ -25,7 +25,7 @@ Eine **Kategorie** mit genug freigegebenen, nicht **abgelaufenen** Fragen in der
 _Avoid_: aktive Kategorie, verfügbare Kategorie
 
 **Freundespartie**:
-Eine **Partie** gegen einen selbst gewählten Gegner (**Einladungslink**, Herausforderung eines **Freundes**, **Clubherausforderung** oder **Revanche**); sie verändert kein **Elo**.
+Eine **Partie** gegen einen selbst gewählten Gegner (**Einladungslink**, Herausforderung eines **Freundes**, **Clubherausforderung** oder **Revanche**).
 _Avoid_: Privatspiel
 
 **Einladungslink**:
@@ -101,7 +101,7 @@ Die Stufe, die bestimmt, was ein **Spieler** an Fragen tun darf: Spieler, Autor,
 _Avoid_: Level (das ist der XP-Fortschritt), Rang
 
 **Elo**:
-Die Spielstärke eines **Spielers**, verändert nur durch **Zufallspartien**.
+Die Spielstärke eines **Spielers**, verändert durch jede beendete **Partie** mit Ergebnis ([ADR 0006](docs/adr/0006-jede-partie-zaehlt-fuer-elo.md)).
 _Avoid_: Rating, Punkte
 
 **Serie**:
