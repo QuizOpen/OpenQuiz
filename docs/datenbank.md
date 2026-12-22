@@ -168,6 +168,7 @@ erDiagram
         timestamptz created_at
         text image FK "optional, nur bei Bildfragen"
         text image_alt "optional, genau dann mit image"
+        float estimate_target "optional, richtiger Wert einer Schätzfrage"
     }
     images {
         text file PK "Name in data/images, folgt aus dem Inhalt"
@@ -281,6 +282,9 @@ erDiagram
         boolean correct
         integer elapsed_ms
         timestamptz answered_at
+        text duel "optional, zoom oder estimate"
+        float estimate "optional, gewählter Wert"
+        boolean point "nur Duellfragen, NULL = offen"
     }
     answer_tallies {
         uuid question_id PK, FK

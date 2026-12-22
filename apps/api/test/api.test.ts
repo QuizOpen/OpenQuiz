@@ -337,6 +337,42 @@ describe('Fragetypen der Oberfläche', () => {
   });
 });
 
+describe('Duellfragen über die API', () => {
+  const TYPES = '?questionTypes=text,estimate,zoom';
+
+  /** Alle Kategorien auf einen Fragetyp gestellt, Partie begonnen, erste Frage des Eingeladenen offen. */
+  async function openDuelQuestion(type: 'estimate' | 'zoom') {
+    await env.deps.db.query('UPDATE categories SET question_type = $1', [type]);
+    await env.deps.db.query('UPDATE question_versions SET estimate_target = 2962');
+    const alice = await newGuest('Alice');
+    const bob = await newGuest('Bob');
+    await call('GET', `/api/me${TYPES}`, { token: alice.token });
+    const { gameId, inviteCode } = (await call('POST', `/api/games${TYPES}`, { token: alice.token })).body;
+    await call('POST', `/api/invites/${inviteCode}/join${TYPES}`, { token: bob.token });
+    const detail = await call('GET', `/api/games/${gameId}${TYPES}`, { token: bob.token });
+    const categoryId = detail.body.view.rounds[0].categoryChoices[0];
+    await call('POST', `/api/games/${gameId}/category${TYPES}`, { token: bob.token, body: { categoryId } });
+    await call('GET', `/api/games/${gameId}/question${TYPES}`, { token: bob.token });
+    return (body: unknown) => call('POST', `/api/games/${gameId}/answer${TYPES}`, { token: bob.token, body });
+  }
+
+  it('nimmt den Wert einer Schätzfrage an', async () => {
+    const answer = await openDuelQuestion('estimate');
+    expect((await answer({ choice: null, estimate: 'viel' })).status).toBe(400);
+    const res = await answer({ choice: null, estimate: 2900.5 });
+    expect(res.status).toBe(200);
+    expect(res.body.duel).toMatchObject({ kind: 'estimate', target: 2962, mine: { point: null, estimate: 2900.5 } });
+  });
+
+  it('nimmt die Antwortzeit des Clients einer Zoomfrage an', async () => {
+    const answer = await openDuelQuestion('zoom');
+    env.clock.advance(1500);
+    const res = await answer({ choice: 0, clientMs: 900.4 });
+    expect(res.status).toBe(200);
+    expect(res.body.duel).toMatchObject({ kind: 'zoom', mine: { elapsedMs: 900 } });
+  });
+});
+
 describe('Freundespartie über die API', () => {
   it('spielt Einladung, Beitritt und mehrere Züge', async () => {
     const alice = await newGuest('Alice');

@@ -18,6 +18,8 @@ export interface Feedback {
   opponent: { choice: number | null } | null;
   /** Vollständige Angaben zum Bild einer Bildfrage, erst mit der Auflösung bekannt. */
   imageCredit: AnswerOutcome['imageCredit'];
+  /** Der Vergleich einer Duellfrage. */
+  duel: AnswerOutcome['duel'];
 }
 
 /** Was die Seite über den Zug anzeigt. Die Seite übergibt ein `$state`-Objekt, damit Änderungen reaktiv sind. */
@@ -162,7 +164,7 @@ export function createTurn(view: TurnView, api: TurnApi, clock: TurnClock, opts:
     stop();
     try {
       const out = await api.answer(choice);
-      view.feedback = { choice, correct: out.correct, correctIndex: out.correctIndex, timedOut: out.timedOut, opponent: out.opponentAnswer, imageCredit: out.imageCredit };
+      view.feedback = { choice, correct: out.correct, correctIndex: out.correctIndex, timedOut: out.timedOut, opponent: out.opponentAnswer, imageCredit: out.imageCredit, duel: out.duel };
       view.detail = out.game;
     } catch (e) {
       fail(e);

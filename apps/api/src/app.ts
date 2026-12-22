@@ -156,7 +156,13 @@ function level(a: Account) {
  */
 const idSchema = z.string().uuid();
 const categorySchema = z.object({ categoryId: z.string().max(60) });
-const answerSchema = z.object({ choice: z.number().int().min(0).max(3).nullable() });
+const answerSchema = z.object({
+  choice: z.number().int().min(0).max(3).nullable(),
+  /** Gewählter Wert einer Schätzfrage. */
+  estimate: z.number().finite().optional(),
+  /** Vom Client gemessene Antwortzeit einer Zoomfrage in ms; die Spielregeln prüfen sie. */
+  clientMs: z.number().finite().optional(),
+});
 const leaderboardKindSchema = z.enum(['weekly', 'elo', 'authors']);
 
 /** Öffentliche Sicht auf das eigene Konto. „Heute“ ist der Kalendertag in der Zeitzone der Instanz. */
@@ -622,8 +628,8 @@ export function createApp(ctx: ApiContext) {
     })
 
     .post('/api/games/:id/answer', async (c) => {
-      const { choice } = await json(c, answerSchema);
-      return c.json(await submitAnswer(services.games, gameId(c), requireAccount(c).id, choice));
+      const { choice, ...extra } = await json(c, answerSchema);
+      return c.json(await submitAnswer(services.games, gameId(c), requireAccount(c).id, choice, extra));
     })
 
     .post('/api/games/:id/forfeit', async (c) =>

@@ -17,8 +17,9 @@
   import { notifications, watchTurns } from '#lib/notifications.svelte.ts';
   import { session } from '#lib/session.svelte.ts';
   import { MAX_REPORT_COMMENT } from '@openquiz/core';
-  import { REPORT_REASON_KEYS, categoryName, reportReason as reasonLabel, t } from '#lib/i18n.svelte.ts';
+  import { REPORT_REASON_KEYS, categoryName, i18n, reportReason as reasonLabel, t } from '#lib/i18n.svelte.ts';
   import { browserClock, createTurn, emptyTurnView } from '#lib/turn.ts';
+  import { markOf, pointWinner, seconds } from '#lib/duel.ts';
   import NextGame from '#lib/NextGame.svelte';
   import QuestionImage from '#lib/QuestionImage.svelte';
   import { awaitsOthers, waitPollDelay } from '#lib/poll.ts';
@@ -194,13 +195,27 @@
     };
   });
   /** Die drei Zeichen ●✕○ einer Runde in Worten. */
-  const marksLabel = (label: string, answers: readonly { correct: boolean }[] | null | undefined) =>
-    `${label}: ${[0, 1, 2]
-      .map((n) => {
-        const a = answers?.[n];
-        return t(a ? (a.correct ? 'game.markRight' : 'game.markWrong') : 'game.markOpen');
-      })
-      .join(', ')}`;
+  /** Zeichen, Farbe und Vorlesetext je Antwort in der Rundenübersicht. */
+  const MARKS = {
+    unplayed: { sign: '○', cls: 'muted', label: 'game.markOpen' },
+    point: { sign: '●', cls: 'pill-ok', label: 'game.markRight' },
+    miss: { sign: '✕', cls: 'pill-bad', label: 'game.markWrong' },
+    pending: { sign: '◐', cls: '', label: 'game.markPending' },
+  } as const;
+  const marksLabel = (label: string, answers: readonly { correct: boolean; point?: boolean | null }[] | null | undefined) =>
+    `${label}: ${[0, 1, 2].map((n) => t(MARKS[markOf(answers?.[n])].label)).join(', ')}`;
+
+  /** Antwortzeiten stehen nur bei Zoomfragen an den Avataren. */
+  const zoomTime = (duel: ReviewQ['duel'] | undefined, side: 'mine' | 'theirs') => {
+    const answer = duel?.kind === 'zoom' ? duel[side] : null;
+    return answer ? seconds(answer.elapsedMs, i18n.lang) : null;
+  };
+  const POINT_TEXT = { me: 'game.pointMe', opponent: 'game.pointOpponent', both: 'game.pointBoth', none: 'game.pointNone' } as const;
+  /** Wer den Punkt einer Duellfrage hat; `null`, solange er offen ist. */
+  const pointLine = (duel: ReviewQ['duel'] | undefined) => {
+    const winner = pointWinner(duel);
+    return winner && t(POINT_TEXT[winner], { name: opponentName });
+  };
 
   /*
    * Fokus im Spiel: Knöpfe verschwinden, während der Zug weiterläuft. Jede neue Frage bekommt den Fokus, damit
@@ -344,10 +359,10 @@
     {#if reviewable}<span class="chev" aria-hidden="true">›</span>{/if}
   </span>
   <span class="marks" role="img" aria-label={marksLabel(t('game.yourAnswers'), r.myAnswers)}>
-    {#each [0, 1, 2] as n (n)}{@const a = r.myAnswers[n]}<span class={a ? (a.correct ? 'pill-ok' : 'pill-bad') : 'muted'}>{a ? (a.correct ? '●' : '✕') : '○'}</span>{/each}
+    {#each [0, 1, 2] as n (n)}{@const m = MARKS[markOf(r.myAnswers[n])]}<span class={m.cls}>{m.sign}</span>{/each}
   </span>
   <span class="marks" role="img" aria-label={marksLabel(t('game.opponentAnswers'), r.opponentAnswers)}>
-    {#each [0, 1, 2] as n (n)}{@const a = r.opponentAnswers?.[n]}<span class={a ? (a.correct ? 'pill-ok' : 'pill-bad') : 'muted'}>{a ? (a.correct ? '●' : '✕') : '○'}</span>{/each}
+    {#each [0, 1, 2] as n (n)}{@const m = MARKS[markOf(r.opponentAnswers?.[n])]}<span class={m.cls}>{m.sign}</span>{/each}
   </span>
 {/snippet}
 
@@ -448,8 +463,8 @@
               <li>
                 <button class="answer" class:ok={right} class:bad={wrong} class:crowded={mine && theirs} aria-disabled={busy || !!feedback} onclick={() => { played = true; void turnFlow.answer(i); }}
                   ><span class="node" aria-hidden="true">{right ? '✓' : wrong ? '✕' : LETTERS[i]}</span><span class="text">{text}{#if right || wrong}<span class="sr-only">{` (${t(right ? 'game.answerRight' : 'game.answerWrong')})`}</span>{/if}</span>{#if mine || theirs}<span class="pins"
-                      >{#if mine}<span class="pin"><Avatar id={me.id} avatar={me.avatar} flame={me.flame} size={32} label={t('game.youChose')} /></span>{/if}{#if theirs}<span class="pin theirs"
-                          ><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={32} label={t('game.opponentChose', { name: opponentName })} /></span
+                      >{#if mine}{@const time = zoomTime(feedback?.duel, 'mine')}<span class="pin"><Avatar id={me.id} avatar={me.avatar} flame={me.flame} size={32} label={t('game.youChose')} />{#if time}<span class="ptime">{time}</span>{/if}</span>{/if}{#if theirs}{@const time = zoomTime(feedback?.duel, 'theirs')}<span class="pin theirs"
+                          ><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={32} label={t('game.opponentChose', { name: opponentName })} />{#if time}<span class="ptime">{time}</span>{/if}</span
                         >{/if}</span
                     >{/if}</button>
               </li>
@@ -459,6 +474,7 @@
             <p class={feedback.correct ? 'pill-ok' : 'pill-bad'}>
               {feedback.correct ? t('game.correct') : feedback.timedOut ? t('game.timeUp') : t('game.wrong')}
             </p>
+            {#if pointLine(feedback.duel)}<p class="muted duel-point">{pointLine(feedback.duel)}</p>{/if}
             {#if feedback.opponent && feedback.opponent.choice === null}
               <p class="muted opp-timeout"><span class="pin-inline"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={24} /></span>{t('game.opponentTimedOut', { name: opponentName })}</p>
             {/if}
@@ -594,12 +610,15 @@
                     {#if q.image}<div class="rimage"><QuestionImage image={q.image} credit={q.image.credit} /></div>{/if}
                     <ul class="ans">
                       {#each q.answers as text, n (n)}
-                        <li class:ok={n === q.correctIndex} class:bad={n === q.myChoice && !q.correct} class:theirs={q.opponentAnswer?.choice === n}>
-                          {text}{#if n === q.correctIndex}&nbsp;✓{/if}{#if n === q.myChoice}&nbsp;<span class="muted">{t('game.yourChoice')}</span>{/if}
-                          {#if q.opponentAnswer?.choice === n}<span class="rpin"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={22} label={t('game.opponentChose', { name: opponentName })} /></span>{/if}
+                        {@const myTime = n === q.myChoice ? zoomTime(q.duel, 'mine') : null}
+                        {@const theirTime = q.opponentAnswer?.choice === n ? zoomTime(q.duel, 'theirs') : null}
+                        <li class:ok={n === q.correctIndex} class:bad={n === q.myChoice && !q.correct} class:theirs={q.opponentAnswer?.choice === n} class:timed={!!theirTime}>
+                          {text}{#if n === q.correctIndex}&nbsp;✓{/if}{#if n === q.myChoice}&nbsp;<span class="muted own">{t('game.yourChoice')}{#if myTime}&nbsp;{myTime}{/if}</span>{/if}
+                          {#if q.opponentAnswer?.choice === n}<span class="rpin"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={22} label={t('game.opponentChose', { name: opponentName })} />{#if theirTime}<span class="ptime">{theirTime}</span>{/if}</span>{/if}
                         </li>
                       {/each}
                     </ul>
+                    {#if pointLine(q.duel)}<p class="muted small duel-point">{pointLine(q.duel)}</p>{/if}
                     {#if q.myChoice === null}<p class="muted small">{t('game.timeUp')}</p>{/if}
                     {#if q.opponentAnswer && q.opponentAnswer.choice === null}
                       <p class="muted small opp-timeout"><span class="pin-inline"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={20} /></span>{t('game.opponentTimedOut', { name: opponentName })}</p>
@@ -715,6 +734,12 @@
   /* Die eigene Wahl erscheint sofort, die des Gegners kurz danach. */
   .pin { transform: scale(0); animation: pin-pop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) 0.1s forwards; }
   .pin.theirs { animation-delay: 0.35s; }
+  /* Zoomfrage: die Antwortzeit unter dem Avatar. */
+  .pin, .rpin { display: grid; justify-items: center; }
+  .ptime { font-size: 0.7rem; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--muted); }
+  .ans li.timed { padding-right: 2.6rem; }
+  .own { white-space: nowrap; }
+  .duel-point { margin: 0; }
   .ans li.theirs { position: relative; padding-right: 1.9rem; }
   .rpin { position: absolute; right: 0.2rem; top: 50%; transform: translateY(-50%); line-height: 0; }
   .waiting { display: flex; align-items: center; gap: 1.4rem; }

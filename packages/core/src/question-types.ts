@@ -1,3 +1,5 @@
+import type { DuelKind } from './duel';
+
 /**
  * Fragetypen (Glossar), die eine Oberfläche darstellen kann. Jede Kategorie hat genau einen
  * (`categories.question_type`); angeboten wird sie nur, wenn beide Spieler ihn können (docs/fragetypen.md, „Alte Apps“).
@@ -8,6 +10,16 @@ export const TEXT_QUESTION_TYPE = 'text';
 
 /** Ein Bild mit vier Antworten (**Bildfrage**). */
 export const IMAGE_QUESTION_TYPE = 'image';
+
+/** **Zoomfrage** und **Schätzfrage**, die beiden **Duellfragen**. Noch zeigt sie keine Oberfläche an. */
+export const ZOOM_QUESTION_TYPE = 'zoom';
+export const ESTIMATE_QUESTION_TYPE = 'estimate';
+
+/** Wie Fragen dieses Fragetyps im Duell verglichen werden; `undefined` bei Fragen, die für sich allein zählen. */
+export function duelKindOf(type: string): DuelKind | undefined {
+  if (type === ZOOM_QUESTION_TYPE) return 'zoom';
+  return type === ESTIMATE_QUESTION_TYPE ? 'estimate' : undefined;
+}
 
 /** Was diese Fassung der Oberfläche darstellen kann. Wer einen neuen Fragetyp anzeigen lernt, trägt ihn hier ein. */
 export const SUPPORTED_QUESTION_TYPES: readonly string[] = [TEXT_QUESTION_TYPE, IMAGE_QUESTION_TYPE];

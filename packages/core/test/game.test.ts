@@ -378,7 +378,7 @@ describe('Spieleransicht', () => {
 
     for (let n = 1; n <= 3; n++) {
       ({ state: g } = answer(g, 1, 1, 3, 1));
-      expect(toPlayerView(g, 1).rounds[0]!.opponentAnswers).toEqual(g.rounds[0]!.answers[0].slice(0, n));
+      expect(toPlayerView(g, 1).rounds[0]!.opponentAnswers).toMatchObject(g.rounds[0]!.answers[0].slice(0, n));
     }
   });
 

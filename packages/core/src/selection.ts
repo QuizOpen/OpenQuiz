@@ -1,5 +1,6 @@
 import { GAME_CONFIG } from './config';
 import { ROUND_BANDS, fallbackOrder, type BalancingConfig, type Band } from './balancing';
+import type { DuelKind } from './duel';
 import { shuffle, type Rng } from './random';
 
 export interface PoolQuestion {
@@ -11,6 +12,10 @@ export interface PoolQuestion {
    * auch wenn während der Partie eine Korrektur angenommen wird. Fehlt in Partien von vor der Umstellung.
    */
   version?: number;
+  /** Nur bei **Duellfragen**; der Punkt ergibt sich dann aus dem Vergleich beider Antworten. */
+  duel?: DuelKind;
+  /** Nur bei Schätzfragen: der richtige Wert. `correctIndex` hat dort keine Bedeutung. */
+  target?: number;
 }
 
 /**
