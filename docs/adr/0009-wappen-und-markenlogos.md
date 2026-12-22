@@ -1,6 +1,6 @@
 # Das Bilderrätsel zeigt Wappen und Markenlogos
 
-Aufgenommen sind die Wappen des Bundes, der 16 Länder und von 19 anderen Staaten sowie 33 Markenlogos. Beides ist auch bei gemeinfreier Bilddatei rechtlich nicht frei: Wappen sind Hoheitszeichen, Logos meist Marken. Ein Quiz benennt mit ihnen nur, wem sie gehören, und erweckt keinen amtlichen Anschein und keine Verbindung zum Markeninhaber. Ein Restrisiko bleibt und ist bewusst in Kauf genommen (Dezember 2026). Das ist eine eigene Recherche, keine Rechtsberatung; ein Gerichtsurteil zu Quizspielen wurde nicht gefunden.
+Aufgenommen sind die Wappen des Bundes, der 16 Länder und von 19 anderen Staaten sowie 73 Markenlogos. Beides ist auch bei gemeinfreier Bilddatei rechtlich nicht frei: Wappen sind Hoheitszeichen, Logos meist Marken. Ein Quiz benennt mit ihnen nur, wem sie gehören, und erweckt keinen amtlichen Anschein und keine Verbindung zum Markeninhaber. Ein Restrisiko bleibt und ist bewusst in Kauf genommen (Dezember 2026). Das ist eine eigene Recherche, keine Rechtsberatung; ein Gerichtsurteil zu Quizspielen wurde nicht gefunden.
 
 ## Rechtslage bei Wappen
 
@@ -18,7 +18,7 @@ Aufgenommen sind die Wappen des Bundes, der 16 Länder und von 19 anderen Staate
 ## Regeln für die Auswahl
 
 - Wappen: nur Bund, deutsche Länder und Staaten; keine Schweiz, keine Gemeinden, Kantone oder Regionen anderer Staaten. Keine Wappen, die den Staatsnamen zeigen.
-- Logos: nur schlichte Zeichen ohne Markennamen mit gemeinfreier Datei auf Commons. Keine Figuren und Illustrationen, keine Vereinswappen, nicht das Rote Kreuz und nicht die Olympischen Ringe (eigene Verbote).
+- Logos: nur schlichte Zeichen ohne Markennamen (einzelne Anfangsbuchstaben wie das G von Google sind erlaubt) mit gemeinfreier Datei auf Commons. Keine Figuren und Illustrationen, keine Vereinswappen, nicht das Rote Kreuz und nicht die Olympischen Ringe (eigene Verbote).
 
 ## Folgen
 

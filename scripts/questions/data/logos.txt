@@ -16,13 +16,21 @@ OPEL|auto|Opel|Opel-Logo 2017.svg||Blitz in einem Ring|Lightning bolt in a ring
 TOYOTA|auto|Toyota|Toyota carlogo.svg|0,0,0.275,1|Drei ineinanderliegende Ovale|Three nested ovals
 CITROEN|auto|Citroën|Citroen 2016 logo.svg|0,0,1,0.77|Zwei Winkel übereinander|Two chevrons, one above the other
 SUBARU|auto|Subaru|Subaru logo.svg|0,0,0.25,1|Oval mit sechs Sternen|Oval with six stars
+TESLA|auto|Tesla|Tesla T symbol.svg||Rotes spitz zulaufendes T unter einem Bogen|Red pointed T below an arc
+MAZDA|auto|Mazda|Mazda logo 2024.svg|0,0,0.33,1|Geschwungene Flügelform in einem Oval|Curved wing shape in an oval
+HYUNDAI|auto|Hyundai|Hyundai Motor Company logo.svg|0,0,0.28,1|Schräges H in einem Oval|Slanted H in an oval
+SEAT|auto|Seat|SEAT Logo from 2017.svg|0,0,1,0.74|Schwarzes S aus drei schrägen Balken|Black S made of three slanted bars
+SUZUKI|auto|Suzuki|Suzuki logo 2025 (vertical).svg|0,0,1,0.71|Rotes eckiges S|Red angular S
+LEXUS|auto|Lexus|Lexus.svg|0,0,0.27,1|L in einem Oval|L in an oval
+CHEVROLET|auto|Chevrolet|Chevrolet-logo.png|0,0,1,0.72|Goldenes flaches Kreuz|Flat golden cross
+SMART|auto|Smart|Smart logo.svg||Grauer Bogen mit gelbem Pfeil|Grey arc with a yellow arrow
 
 # Sport
 NIKE|sport|Nike|Logo NIKE.svg||Geschwungener Haken|Curved tick
 ADIDAS|sport|Adidas|Adidas Logo.svg|0,0,1,0.64|Drei schräg ansteigende Balken|Three slanted bars rising in height
 REEBOK|sport|Reebok|Reebok delta logo.svg|0.755,0,1,1|Rotes Dreieck aus drei Teilen|Red triangle made of three parts
 PUMA|sport|Puma||||
-UNDERARMOUR|sport|Under Armour||||
+UNDERARMOUR|sport|Under Armour|Under armour logo.svg|0,0,1,0.82|Zwei ineinandergreifende Bögen|Two interlocking arches
 
 # Internet und Technik
 APPLE|technik|Apple|Apple logo black.svg||Angebissene Frucht|Piece of fruit with a bite missing
@@ -33,6 +41,17 @@ CHROME|technik|Google Chrome|Google Chrome icon (February 2022).svg||Blauer Krei
 GMAIL|technik|Gmail|Gmail icon (2020).svg||Bunter Briefumschlag|Multicoloured envelope
 DROPBOX|technik|Dropbox|Dropbox Icon.svg||Offene Schachtel aus blauen Rauten|Open box made of blue diamonds
 SLACK|technik|Slack|Slack icon 2019.svg||Bunte Raute aus Strichen und Tropfen|Colourful hash of bars and drops
+GOOGLE|technik|Google|Google "G" logo.svg||Buntes G|Multicoloured G
+GOOGLEDRIVE|technik|Google Drive|Google Drive icon (2020).svg||Buntes Dreieck aus Bändern|Multicoloured triangle made of bands
+GOOGLEMAPS|technik|Google Maps|Google Maps icon (2020).svg||Bunte Ortsmarke|Multicoloured location pin
+GOOGLEPLAY|technik|Google Play|Google Play 2022 icon.svg||Buntes Dreieck, das nach rechts zeigt|Multicoloured triangle pointing right
+WINDOWS|technik|Windows|Windows logo - 2021.svg||Vier blaue Quadrate|Four blue squares
+XBOX|technik|Xbox|Xbox one logo.svg||Grüne Kugel mit weißem Kreuz|Green sphere with a white cross
+SWITCH|technik|Nintendo Switch|Nintendo Switch Logo.svg|0,0,1,0.65|Zwei abgerundete Hälften mit je einem Punkt|Two rounded halves with one dot each
+STEAM|technik|Steam|Steam icon logo.svg||Weißer Hebel mit zwei Kreisen auf blauer Scheibe|White lever with two circles on a blue disc
+APPSTORE|technik|App Store|App Store (iOS).svg||A aus Stäben auf blauem Quadrat|A made of sticks on a blue square
+ATARI|technik|Atari|Atari Official 2012 Logo.svg|0,0,1,0.66|Drei Streifen, die sich nach unten spreizen|Three stripes spreading towards the bottom
+ADOBE|technik|Adobe|Adobe Corporate logo.svg|0,0,0.34,1|Rotes A aus zwei Keilen|Red A made of two wedges
 
 # Apps und Dienste
 INSTAGRAM|app|Instagram|Instagram logo 2016.svg||Kamerasymbol auf buntem Verlauf|Camera symbol on a colourful gradient
@@ -44,6 +63,16 @@ YOUTUBE|app|YouTube|YouTube full-color icon (2017).svg||Weißes Dreieck in einem
 SPOTIFY|app|Spotify|Spotify logo without text.svg||Drei Bögen in einem grünen Kreis|Three arcs in a green circle
 TWITCH|app|Twitch|Twitch Glitch Logo Purple.svg||Violette eckige Sprechblase|Purple angular speech bubble
 AIRBNB|app|Airbnb|Airbnb Logo Bélo.svg|0,0,0.32,1|Rote geschlungene Linie|Red looping line
+FACEBOOK|app|Facebook|2023 Facebook icon.svg||Weißes f in einem blauen Kreis|White f in a blue circle
+MESSENGER|app|Facebook Messenger|Facebook Messenger logo 2025.svg||Blaue Sprechblase mit Blitz|Blue speech bubble with a lightning bolt
+LINKEDIN|app|LinkedIn|LinkedIn icon.svg||Weißes in auf blauem Quadrat|White in on a blue square
+PINTEREST|app|Pinterest|Pinterest-logo.png||Weißes P in einem roten Kreis|White P in a red circle
+NETFLIX|app|Netflix|Netflix 2016 N logo.svg||Rotes N aus einem Band|Red N made of a ribbon
+SHAZAM|app|Shazam|Shazam icon.svg||Zwei ineinandergreifende Haken in einem blauen Kreis|Two interlocking hooks in a blue circle
+APPLEMUSIC|app|Apple Music|Apple Music icon.svg||Weiße Doppelnote auf rotem Quadrat|White double note on a red square
+WIKIPEDIA|app|Wikipedia|Wikipedia's W.svg||Schwarzes W mit Serifen|Black W with serifs
+THREADS|app|Threads|Threads (app) logo.svg||Schwarze Schlaufe ähnlich einem At-Zeichen|Black loop resembling an at sign
+YOUTUBEMUSIC|app|YouTube Music|Youtube Music icon.svg||Abspieldreieck in einem Ring auf rotem Kreis|Play triangle in a ring on a red circle
 
 # Essen, Handel und Geld
 MCDONALDS|handel|McDonald's|McDonald's Golden Arches.svg||Zwei goldene Bögen|Two golden arches
@@ -51,3 +80,13 @@ PEPSI|handel|Pepsi|Pepsi logo 2008.svg|0,0,0.4,1|Rot-weiß-blaue Kugel|Red, whit
 TARGET|handel|Target|Target logo.svg|0,0,1,0.77|Roter Punkt in einem roten Ring|Red dot in a red ring
 MASTERCARD|handel|Mastercard|Mastercard-logo.svg|0,0,1,0.82|Zwei sich überschneidende Kreise in Rot und Orange|Two overlapping circles in red and orange
 DEUTSCHEBANK|handel|Deutsche Bank|Deutsche Bank logo without wordmark.svg||Schrägstrich in einem blauen Quadrat|Slash in a blue square
+AMAZON|handel|Amazon|Amazon icon.svg||Schwarzes a über einem orangen Bogenpfeil|Black a above an orange curved arrow
+PAYPAL|handel|PayPal|PayPal Logo Icon 2014.svg||Zwei versetzte blaue P|Two offset blue Ps
+SPARKASSE|handel|Sparkasse|Sparkasse.svg||Rotes S mit einem Punkt darüber|Red S with a dot above
+TELEKOM|handel|Deutsche Telekom|Deutsche Telekom 2022.svg||Magentafarbenes T mit zwei Quadraten|Magenta T with two squares
+DEUTSCHEPOST|handel|Deutsche Post|Deutsche Post-Logo.svg|0.705,0,0.97,1|Schwarzes Posthorn auf gelbem Grund|Black post horn on yellow
+COMMERZBANK|handel|Commerzbank|Commerzbank (2009).svg|0.82,0,1,1|Gelbes verschlungenes Band|Yellow folded ribbon
+DOMINOS|handel|Domino's|Domino's pizza logo.svg||Roter und blauer Spielstein mit Punkten|Red and blue game tile with dots
+EDEKA|handel|Edeka|Logo Edeka.svg|0,0,1,0.75|Blaues E auf gelbem Grund|Blue E on yellow
+BITCOIN|handel|Bitcoin|Bitcoin.svg||Weißes B mit zwei Strichen in einem orangen Kreis|White B with two strokes in an orange circle
+GUCCI|handel|Gucci|Gucci logo.svg|0,0.38,1,1|Zwei ineinandergreifende Ringe in Buchstabenform|Two interlocking letter-shaped rings
