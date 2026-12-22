@@ -46,8 +46,6 @@ toronto|amerika|Toronto|Toronto|43.6470|-79.3830|5
 buenosaires|amerika|Buenos Aires|Buenos Aires|-34.6050|-58.3850|5
 rio|amerika|Rio de Janeiro|Rio de Janeiro|-22.9500|-43.1800|9
 brasilia|amerika|Brasília|Brasília|-15.8000|-47.8850|13
-laplata|amerika|La Plata|La Plata|-34.9210|-57.9545|7
-mexiko|amerika|Mexiko-Stadt|Mexico City|19.4330|-99.1400|4
 havanna|amerika|Havanna|Havana|23.1370|-82.3550|5
 
 # Übrige Welt
@@ -60,4 +58,3 @@ sydney|welt|Sydney|Sydney|-33.8600|151.2100|5
 dubai|welt|Dubai|Dubai|25.1150|55.1380|11
 kairo|welt|Kairo|Cairo|30.0500|31.2300|6
 kapstadt|welt|Kapstadt|Cape Town|-33.9150|18.4200|6
-marrakesch|welt|Marrakesch|Marrakesh|31.6290|-7.9890|3
