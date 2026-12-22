@@ -222,6 +222,33 @@ obst|Zitrone|Lemon|Lemon|0.38,0.55
 obst|Rambutan|Rambutan|Rambutan|
 obst|Walnuss|Walnut|Walnut|0.76,0.4
 obst|Erdnuss|Peanut|File:Peanuts (Arachis hypogaea) - in shell, shell cracked open, shelled, peeled.jpg|0.34,0.5
+obst|Apfel|Apple|Apple|
+obst|Birne|Pear|Pear|
+obst|Banane|Banana|Banana|
+obst|Orange|Orange|Orange (fruit)|0.63,0.42
+obst|Pfirsich|Peach|Peach|0.3,0.24
+obst|Kirsche|Cherry|Cherry|
+obst|Weintraube|Grapes|Grape|0.32,0.5
+obst|Aprikose|Apricot|Apricot|
+obst|Pflaume|Plum|Plum|0.72,0.38
+obst|Limette|Lime|Lime (fruit)|0.48,0.52
+obst|Stachelbeere|Gooseberry|Gooseberry|
+obst|Johannisbeere|Redcurrant|Redcurrant|0.28,0.78
+obst|Cashew|Cashew|Cashew|0.3,0.45
+obst|Haselnuss|Hazelnut|Hazelnut|0.78,0.45
+obst|Pistazie|Pistachio|Pistachio|0.4,0.45
+obst|Mandel|Almond|Almond|0.3,0.35
+obst|Esskastanie|Sweet chestnut|Chestnut|0.46,0.24
+obst|Dattel|Date|Date palm|0.32,0.45
+obst|Kaki|Persimmon|Persimmon|0.68,0.48
+obst|Physalis|Physalis|Physalis peruviana|
+obst|Quitte|Quince|Quince|
+obst|Cranberry|Cranberry|Cranberry|0.45,0.42
+obst|Kumquat|Kumquat|Kumquat|0.52,0.62
+obst|Pampelmuse|Pomelo|Pomelo|0.76,0.62
+obst|Jackfrucht|Jackfruit|Jackfruit|
+obst|Durian|Durian|Durian|0.4,0.28
+obst|Mangostan|Mangosteen|Mangosteen|
 
 # Gemüse
 gemuese|Brokkoli|Broccoli|Broccoli|
@@ -240,6 +267,26 @@ gemuese|Paprika|Bell pepper|Bell pepper|0.68,0.7
 gemuese|Chili|Chili pepper|Chili pepper|0.6,0.16
 gemuese|Zwiebel|Onion|Onion|0.45,0.7
 gemuese|Rhabarber|Rhubarb|Rhubarb|0.25,0.3
+gemuese|Karotte|Carrot|Carrot|0.24,0.68
+gemuese|Tomate|Tomato|Tomato|0.48,0.32
+gemuese|Gurke|Cucumber|Cucumber|0.4,0.62
+gemuese|Kartoffel|Potato|Potato|0.4,0.45
+gemuese|Süßkartoffel|Sweet potato|Sweet potato|0.42,0.4
+gemuese|Blumenkohl|Cauliflower|Cauliflower|0.45,0.38
+gemuese|Zucchini|Zucchini|Zucchini|0.3,0.52
+gemuese|Lauch|Leek|Leek|0.5,0.72
+gemuese|Fenchel|Fennel|Fennel|
+gemuese|Sellerie|Celery|Celery|0.5,0.28
+gemuese|Rote Bete|Beetroot|Beetroot|0.38,0.72
+gemuese|Kohlrabi|Kohlrabi|Kohlrabi|0.55,0.52
+gemuese|Erbse|Peas|Pea|0.5,0.55
+gemuese|Grüne Bohne|Green beans|Green bean|
+gemuese|Okra|Okra|Okra|0.5,0.52
+gemuese|Avocado|Avocado|Avocado|0.4,0.65
+gemuese|Olive|Olive|Olive|
+gemuese|Wirsing|Savoy cabbage|Savoy cabbage|0.48,0.48
+gemuese|Chicorée|Chicory|Endive|
+gemuese|Pak Choi|Bok choy|Bok choy|0.5,0.8
 
 # Speisen
 speise|Pizza|Pizza|Pizza|0.28,0.5
@@ -258,6 +305,44 @@ speise|Baklava|Baklava|Baklava|
 speise|Falafel|Falafel|Falafel|0.5,0.6
 speise|Pfannkuchen|Pancakes|Pancake|0.45,0.45
 speise|Lebkuchen|Gingerbread|Lebkuchen|0.45,0.7
+speise|Hamburger|Hamburger|Hamburger|0.42,0.36
+speise|Hotdog|Hot dog|Hot dog|0.16,0.55
+speise|Taco|Taco|Taco|0.42,0.42
+speise|Burrito|Burrito|Burrito|0.35,0.52
+speise|Ramen|Ramen|Ramen|0.55,0.68
+speise|Dim Sum|Dim sum|Dim sum|0.5,0.48
+speise|Käsefondue|Cheese fondue|Fondue|
+speise|Currywurst|Currywurst|Currywurst|0.45,0.48
+speise|Döner Kebab|Doner kebab|Doner kebab|
+speise|Sauerkraut|Sauerkraut|Sauerkraut|
+speise|Gulasch|Goulash|Goulash|0.35,0.3
+speise|Risotto|Risotto|Risotto|0.55,0.5
+speise|Gnocchi|Gnocchi|Gnocchi|
+speise|Ravioli|Ravioli|Ravioli|0.5,0.68
+speise|Tiramisu|Tiramisu|Tiramisu|0.4,0.5
+speise|Crème brûlée|Crème brûlée|Crème brûlée|0.48,0.5
+speise|Apfelstrudel|Apple strudel|Apple strudel|0.5,0.45
+speise|Schwarzwälder Kirschtorte|Black Forest cake|Black Forest gateau|0.32,0.22
+speise|Baumkuchen|Baumkuchen|Baumkuchen|0.45,0.38
+speise|Käsekuchen|Cheesecake|Cheesecake|0.72,0.38
+speise|Muffin|Muffin|Muffin|0.62,0.7
+speise|Zimtschnecke|Cinnamon roll|Cinnamon roll|0.5,0.45
+speise|Baguette|Baguette|Baguette|0.48,0.45
+speise|Honigwabe|Honeycomb|Honeycomb|
+speise|Schokolade|Chocolate|Chocolate|0.35,0.55
+speise|Speiseeis|Ice cream|Ice cream|
+speise|Frühlingsrolle|Spring roll|Spring roll|0.52,0.45
+speise|Curry|Curry|Curry|0.45,0.5
+speise|Churros|Churro|Churro|
+speise|Weißwurst|Weisswurst|Weisswurst|
+speise|Knödel|Potato dumplings|Knödel|0.34,0.42
+speise|Tofu|Tofu|Tofu|0.44,0.3
+speise|Salami|Salami|Salami|
+speise|Hummus|Hummus|Hummus|0.55,0.45
+speise|Guacamole|Guacamole|Guacamole|0.4,0.52
+speise|Spiegelei|Fried egg|Fried egg|0.36,0.42
+speise|Käse|Cheese|Emmental cheese|
+speise|Crêpe|Crêpe|Crêpe|0.25,0.55
 
 # Blumen
 blume|Sonnenblume|Sunflower|Common sunflower|
@@ -278,6 +363,29 @@ blume|Kornblume|Cornflower|Centaurea cyanus|0.56,0.62
 blume|Hortensie|Hydrangea|Hydrangea macrophylla|0.68,0.3
 blume|Fingerhut|Foxglove|Digitalis purpurea|0.55,0.4
 blume|Strelitzie|Bird of paradise flower|Strelitzia reginae|0.4,0.34
+blume|Narzisse|Daffodil|Narcissus (plant)|
+blume|Krokus|Crocus|Crocus|0.4,0.4
+blume|Schwertlilie|Iris|Iris (plant)|0.25,0.55
+blume|Hibiskus|Hibiscus|Hibiscus|
+blume|Margerite|Oxeye daisy|Leucanthemum vulgare|0.4,0.4
+blume|Stiefmütterchen|Pansy|Pansy|0.52,0.28
+blume|Maiglöckchen|Lily of the valley|Lily of the valley|0.48,0.4
+blume|Nelke|Carnation|Dianthus caryophyllus|
+blume|Gerbera|Gerbera|Gerbera|0.65,0.55
+blume|Chrysantheme|Chrysanthemum|Chrysanthemum|0.72,0.52
+blume|Hyazinthe|Hyacinth|Hyacinth (plant)|0.5,0.4
+blume|Magnolie|Magnolia|Magnolia|0.55,0.5
+blume|Kirschblüte|Cherry blossom|Cherry blossom|0.3,0.3
+blume|Frangipani|Frangipani|Plumeria|0.62,0.5
+blume|Fuchsie|Fuchsia|Fuchsia|0.3,0.62
+blume|Clematis|Clematis|Clematis|0.62,0.4
+blume|Rittersporn|Larkspur|Delphinium|0.32,0.3
+blume|Pfingstrose|Peony|Peony|0.52,0.42
+blume|Buschwindröschen|Wood anemone|Anemonoides nemorosa|0.5,0.5
+blume|Kapuzinerkresse|Nasturtium|Tropaeolum majus|0.62,0.45
+blume|Enzian|Gentian|Gentiana|
+blume|Akelei|Columbine|Aquilegia|
+blume|Ringelblume|Marigold|Calendula officinalis|0.42,0.62
 
 # Pflanzen und Pilze
 pflanze|Fliegenpilz|Fly agaric|Amanita muscaria|0.78,0.42
@@ -294,6 +402,35 @@ pflanze|Kaffeepflanze|Coffee plant|Coffea arabica|0.45,0.2
 pflanze|Baumwolle|Cotton|Cotton|0.68,0.48
 pflanze|Sonnentau|Sundew|Drosera rotundifolia|0.28,0.48
 pflanze|Weizen|Wheat|Wheat|0.42,0.35
+pflanze|Aloe vera|Aloe vera|Aloe vera|
+pflanze|Efeu|Ivy|Hedera helix|0.6,0.55
+pflanze|Klee|Clover|Clover|
+pflanze|Brennnessel|Nettle|Urtica dioica|
+pflanze|Teepflanze|Tea plant|Camellia sinensis|0.4,0.4
+pflanze|Kakao|Cocoa|Cocoa bean|
+pflanze|Reis|Rice|Rice|0.55,0.4
+pflanze|Hafer|Oat|Oat|0.36,0.22
+pflanze|Gerste|Barley|Barley|0.42,0.5
+pflanze|Zuckerrohr|Sugarcane|Sugarcane|
+pflanze|Welwitschia|Welwitschia|Welwitschia|0.35,0.55
+pflanze|Rafflesia|Rafflesia|Rafflesia|0.28,0.72
+pflanze|Titanwurz|Titan arum|Amorphophallus titanum|0.4,0.62
+pflanze|Mimose|Sensitive plant|Mimosa pudica|0.66,0.34
+pflanze|Schachtelhalm|Horsetail|Equisetum|
+pflanze|Moos|Moss|Moss|0.35,0.75
+pflanze|Morchel|Morel|Morchella|0.5,0.35
+pflanze|Champignon|Button mushroom|Agaricus bisporus|
+pflanze|Mistel|Mistletoe|Viscum album|0.55,0.42
+pflanze|Distel|Thistle|Thistle|0.66,0.36
+pflanze|Rohrkolben|Cattail|Typha|
+pflanze|Eichel|Acorn|Acorn|0.46,0.24
+pflanze|Kastanie|Horse chestnut|Aesculus hippocastanum|0.76,0.84
+pflanze|Ahorn|Maple|Maple|0.28,0.42
+pflanze|Kannenpflanze|Pitcher plant|Nepenthes|
+pflanze|Rosmarin|Rosemary|Rosemary|0.4,0.35
+pflanze|Basilikum|Basil|Basil|0.6,0.45
+pflanze|Minze|Mint|Mentha|0.72,0.3
+pflanze|Bärlauch|Wild garlic|Allium ursinum|0.5,0.45
 
 # Instrumente
 instrument|Geige|Violin|Violin|
@@ -318,6 +455,26 @@ instrument|Pauke|Timpani|Timpani|
 instrument|Mundharmonika|Harmonica|Harmonica|0.68,0.7
 instrument|Drehleier|Hurdy-gurdy|Hurdy-gurdy|
 instrument|Sitar|Sitar|Sitar|
+instrument|Triangel|Triangle|Triangle (musical instrument)|
+instrument|Tamburin|Tambourine|Tambourine|
+instrument|Maracas|Maracas|Maraca|
+instrument|Bongos|Bongos|Bongo drum|
+instrument|Ukulele|Ukulele|Ukulele|
+instrument|Kontrabass|Double bass|Double bass|
+instrument|Fagott|Bassoon|Bassoon|
+instrument|Orgel|Organ|Pipe organ|0.5,0.62
+instrument|Blockflöte|Recorder|Recorder (musical instrument)|
+instrument|Panflöte|Pan flute|Pan flute|0.25,0.35
+instrument|Alphorn|Alphorn|Alphorn|0.14,0.66
+instrument|Didgeridoo|Didgeridoo|Didgeridoo|
+instrument|Gong|Gong|Gong|
+instrument|Kastagnetten|Castanets|Castanets|0.32,0.45
+instrument|Djembe|Djembe|Djembe|
+instrument|Balalaika|Balalaika|Balalaika|0.42,0.72
+instrument|Zither|Zither|Zither|0.48,0.45
+instrument|Marimba|Marimba|Marimba|
+instrument|Cembalo|Harpsichord|Harpsichord|0.4,0.55
+instrument|Schlagzeug|Drum kit|Drum kit|
 
 # Werkzeuge
 werkzeug|Hammer|Hammer|Claw hammer|0.72,0.72
@@ -332,6 +489,23 @@ werkzeug|Messschieber|Caliper|Calipers|0.55,0.5
 werkzeug|Amboss|Anvil|Anvil|0.34,0.4
 werkzeug|Schraubstock|Vise|Vise|
 werkzeug|Lötkolben|Soldering iron|Soldering iron|
+werkzeug|Bohrmaschine|Drill|Drill|
+werkzeug|Feile|File|File (tool)|0.72,0.76
+werkzeug|Meißel|Chisel|Chisel|
+werkzeug|Pinzette|Tweezers|Tweezers|0.35,0.62
+werkzeug|Rechen|Rake|Rake (tool)|
+werkzeug|Spaten|Spade|Spade|
+werkzeug|Schubkarre|Wheelbarrow|Wheelbarrow|
+werkzeug|Sense|Scythe|Scythe|
+werkzeug|Sichel|Sickle|Sickle|
+werkzeug|Maurerkelle|Trowel|Trowel|0.32,0.62
+werkzeug|Gartenschere|Secateurs|Pruning shears|
+werkzeug|Bohrer|Drill bit|Drill bit|
+werkzeug|Zollstock|Folding rule|Ruler|
+werkzeug|Maßband|Tape measure|Tape measure|
+werkzeug|Schraubzwinge|Clamp|C-clamp|
+werkzeug|Spitzhacke|Pickaxe|Pickaxe|0.4,0.76
+werkzeug|Heugabel|Pitchfork|Pitchfork|
 
 # Gegenstände
 ding|Sanduhr|Hourglass|Hourglass|
@@ -356,6 +530,54 @@ ding|Vorhängeschloss|Padlock|Padlock|
 ding|Glühlampe|Light bulb|Incandescent light bulb|
 ding|Zahnrad|Gear|Gear|
 ding|Stimmgabel|Tuning fork|Tuning fork|
+ding|Schere|Scissors|Scissors|
+ding|Brille|Glasses|Glasses|0.28,0.28
+ding|Regenschirm|Umbrella|Umbrella|
+ding|Schlüssel|Key|Key (lock)|0.24,0.62
+ding|Taschenuhr|Pocket watch|Pocket watch|0.76,0.5
+ding|Wecker|Alarm clock|Alarm clock|0.3,0.14
+ding|Schallplatte|Vinyl record|Phonograph record|
+ding|Wählscheibentelefon|Rotary phone|Rotary dial|0.24,0.34
+ding|Füllfederhalter|Fountain pen|Fountain pen|0.48,0.55
+ding|Bleistift|Pencil|Pencil|
+ding|Buntstifte|Colored pencils|Colored pencil|0.5,0.48
+ding|Pinsel|Paintbrush|Paintbrush|
+ding|Büroklammer|Paper clip|Paper clip|0.3,0.62
+ding|Reißzwecke|Drawing pin|Drawing pin|
+ding|Knopf|Button|Button|0.4,0.5
+ding|Wollknäuel|Ball of yarn|Yarn|0.52,0.68
+ding|Zahnbürste|Toothbrush|Toothbrush|0.45,0.48
+ding|Kamm|Comb|Comb|0.25,0.5
+ding|Korkenzieher|Corkscrew|Corkscrew|0.66,0.34
+ding|Schneebesen|Whisk|Whisk|
+ding|Nudelholz|Rolling pin|Rolling pin|
+ding|Reibe|Grater|Grater|0.42,0.5
+ding|Nussknacker|Nutcracker|Nutcracker|
+ding|Mörser|Mortar and pestle|Mortar and pestle|0.74,0.22
+ding|Thermometer|Thermometer|Thermometer|
+ding|Balkenwaage|Balance scale|Weighing scale|
+ding|Metronom|Metronome|Metronome|
+ding|Feuerzeug|Lighter|Lighter|0.6,0.5
+ding|Streichholz|Match|Match|0.45,0.68
+ding|Lupe|Magnifying glass|Magnifying glass|
+ding|Magnet|Magnet|Magnet|0.48,0.3
+ding|Murmeln|Marbles|Marble (toy)|0.52,0.55
+ding|Puzzle|Jigsaw puzzle|Jigsaw puzzle|0.52,0.65
+ding|Kreisel|Spinning top|Spinning top|
+ding|Jo-Jo|Yo-yo|Yo-yo|0.14,0.72
+ding|Lenkdrachen|Kite|Kite|
+ding|Öllampe|Oil lamp|Oil lamp|0.3,0.72
+ding|Mausefalle|Mousetrap|Mousetrap|
+ding|Quietscheente|Rubber duck|Rubber duck|0.45,0.48
+ding|Schneekugel|Snow globe|Snow globe|0.48,0.4
+ding|Kaleidoskop|Kaleidoscope|Kaleidoscope|0.72,0.24
+ding|Schraube|Screw|Screw|
+ding|Kugellager|Ball bearing|Ball bearing|
+ding|Schraubenfeder|Coil spring|Coil spring|
+ding|Kette|Chain|Chain|
+ding|Hufeisen|Horseshoe|Horseshoe|
+ding|Glocke|Bell|Bell|
+ding|Fingerabdruck|Fingerprint|Fingerprint|
 
 # Fahrzeuge
 fahrzeug|Dampflokomotive|Steam locomotive|Steam locomotive|0.5,0.72
@@ -372,3 +594,13 @@ fahrzeug|Traktor|Tractor|Tractor|0.16,0.5
 fahrzeug|Gondel|Gondola|Gondola|0.86,0.66
 fahrzeug|Kutsche|Carriage|Carriage|
 fahrzeug|Raumfähre|Space Shuttle|Space Shuttle|0.25,0.6
+fahrzeug|Rikscha|Rickshaw|Rickshaw|
+fahrzeug|Kanu|Canoe|Canoe|
+fahrzeug|Hundeschlitten|Dog sled|Dog sled|
+fahrzeug|Tandem|Tandem bicycle|Tandem bicycle|0.14,0.66
+fahrzeug|Motorroller|Scooter|Scooter (motorcycle)|0.5,0.78
+fahrzeug|Schaufelraddampfer|Paddle steamer|Paddle steamer|0.46,0.46
+fahrzeug|Feuerwehrauto|Fire engine|Fire engine|0.3,0.6
+fahrzeug|Tragflügelboot|Hydrofoil|Hydrofoil|
+fahrzeug|Luftkissenboot|Hovercraft|Hovercraft|
+fahrzeug|Draisine|Handcar|Handcar|

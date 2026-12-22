@@ -296,7 +296,7 @@ def build(source: Path, data_dir: Path, migration: Path | None) -> None:
                 'license': photo['license']}
         if photo['author']:
             info['author'] = photo['author']
-        info.update(title=photo['title'], sourceUrl=photo['sourceUrl'], modified=True)
+        info.update(title=photo['title'].strip(), sourceUrl=photo['sourceUrl'], modified=True)
         others = [s for s in table if s.group == subject.group and s.key != subject.key]
         by_name = {s.name['en']: s for s in others}
         wrong = [by_name[n] for n in stable(list(by_name), subject.key)[:3]]
