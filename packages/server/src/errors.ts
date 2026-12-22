@@ -19,6 +19,7 @@ export const ERROR_STATUS = {
   not_found: 404,
   forbidden: 403,
   invalid_state: 409,
+  update_required: 409,
   limit_reached: 429,
   blocked: 403,
   not_enough_questions: 409,

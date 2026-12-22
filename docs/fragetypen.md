@@ -1,6 +1,6 @@
 # Neue Fragetypen ohne Ton
 
-Status: **beschlossen (Dezember 2026), noch nicht umgesetzt**. Zurückgestellte und verworfene Ideen: [ideen.md](ideen.md). Begriffe: [Glossar](../GLOSSARY.md).
+Status: **beschlossen (Dezember 2026); umgesetzt ist Arbeitspaket 1**. Zurückgestellte und verworfene Ideen: [ideen.md](ideen.md). Begriffe: [Glossar](../GLOSSARY.md).
 
 ## Fragetypen und Kategorien
 
@@ -46,10 +46,11 @@ In Kauf genommen: Mit Entwicklerwerkzeugen lässt sich das ganze Bild sofort seh
 
 Die Android-App bringt ihre Oberfläche selbst mit, und der Server kennt ihre Version nicht. Eine alte App könnte eine neue Frage nicht darstellen, und der Spieler verlöre sie durch Zeitablauf.
 
-- Die Oberfläche meldet bei jeder Anfrage, welche **Fragetypen** sie kann. Fehlt die Angabe, gilt nur Text mit vier Antworten.
-- Neue Kategorien werden nur angeboten, wenn beide Spieler sie darstellen können.
-- Trifft doch eine alte App auf eine neue Frage (Gerätewechsel), startet der Server die Uhr nicht und antwortet mit „Bitte aktualisiere die App“. Alte Apps zeigen Fehlermeldungen des Servers bereits an.
-- Kein Zwangsupdate.
+- Die Oberfläche meldet bei jeder Anfrage, welche **Fragetypen** sie kann (`?questionTypes=…`, `SUPPORTED_QUESTION_TYPES` in `packages/core/src/question-types.ts`). Fehlt die Angabe, gilt nur Text mit vier Antworten. Der Fragetyp steht je Kategorie in `categories.question_type`.
+- Der Server merkt sich je Konto die Meldung der zuletzt benutzten Oberfläche; der Postfach-Abruf im Hintergrund zählt nicht.
+- Neue Kategorien werden nur angeboten, wenn beide Spieler sie darstellen können. Geprüft wird einmal, beim Start der **Partie**; bei Einladungen ist das die Annahme.
+- Trifft doch eine alte App auf eine neue Kategorie (Gerätewechsel), lehnt der Server schon ihre Wahl ab, und die anderen Angebote bleiben wählbar. Beim Abruf der Frage startet er die Uhr nicht. Beide Male antwortet er mit „Bitte aktualisiere die App“. Alte Apps zeigen Fehlermeldungen des Servers bereits an.
+- Kein Zwangsupdate. Der Verfall gilt wie sonst, auch für jemanden, der deshalb nicht spielen kann.
 
 ## Gilt für alle Bildfragen
 

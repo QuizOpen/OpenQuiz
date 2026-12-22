@@ -1,0 +1,22 @@
+/**
+ * Fragetypen (Glossar), die eine Oberfläche darstellen kann. Jede Kategorie hat genau einen
+ * (`categories.question_type`); angeboten wird sie nur, wenn beide Spieler ihn können (docs/fragetypen.md, „Alte Apps“).
+ */
+
+/** Nur Text mit vier Antworten. Den kann jede Oberfläche, auch eine, die nichts meldet. */
+export const TEXT_QUESTION_TYPE = 'text';
+
+/** Was diese Fassung der Oberfläche darstellen kann. Wer einen neuen Fragetyp anzeigen lernt, trägt ihn hier ein. */
+export const SUPPORTED_QUESTION_TYPES: readonly string[] = [TEXT_QUESTION_TYPE];
+
+/**
+ * Query-Parameter, mit dem die Oberfläche bei jeder Anfrage ihre Fragetypen meldet. Kein eigener Header: Den lehnte
+ * ein älterer selbst betriebener Server per CORS ab, und dort ginge die neue App gar nicht mehr.
+ */
+export const QUESTION_TYPES_PARAM = 'questionTypes';
+
+/** Liest die Meldung einer Anfrage (`text,image`), sortiert. Ungültiges fällt weg, Text gilt immer. */
+export function parseQuestionTypes(value: string | undefined): string[] {
+  const reported = (value ?? '').split(',').filter((type) => /^[a-z][a-z_]{0,29}$/.test(type));
+  return [...new Set([TEXT_QUESTION_TYPE, ...reported.slice(0, 20)])].sort();
+}
