@@ -33,13 +33,19 @@ describe('Migration 0047 (Reihenfolge)', () => {
     await db.exec(sql);
     await db.exec(sql);
     expect(await count()).toBe(TOTAL);
-    const sample = de.questions[0]!;
-    const v = await db.query<{ answers: string[]; correct_index: number; answer_values: string[] }>(
-      `SELECT v.answers, v.correct_index, v.answer_values FROM question_versions v
-        WHERE v.text = $1 AND v.answers @> $2::text[]`,
-      [sample.text, sample.order],
-    );
-    expect(v.rows).toEqual([{ answers: sample.order, correct_index: 0, answer_values: sample.values }]);
+    // Je eine Frage aus jeder Quelle (Wikidata, EltonTraits).
+    const samples = [...new Map(de.questions.map((q) => [q.source, q])).values()];
+    expect(samples).toHaveLength(2);
+    for (const sample of samples) {
+      const v = await db.query<{ answers: string[]; correct_index: number; answer_values: string[]; source: string; license_note: string }>(
+        `SELECT v.answers, v.correct_index, v.answer_values, v.source, v.license_note FROM question_versions v
+          WHERE v.text = $1 AND v.answers @> $2::text[]`,
+        [sample.text, sample.order],
+      );
+      expect(v.rows).toEqual([
+        { answers: sample.order, correct_index: 0, answer_values: sample.values, source: sample.source, license_note: `${de.source}, ${de.license}` },
+      ]);
+    }
   });
 
   it('doppelt nichts, was schon aus den Dateien importiert wurde, und umgekehrt', async () => {

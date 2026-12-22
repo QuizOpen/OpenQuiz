@@ -1,22 +1,29 @@
-"""Erzeugt de-order.json und en-order.json: Fragen der Kategorie „Reihenfolge“ (Daten aus Wikidata, CC0).
+"""Erzeugt de-order.json und en-order.json: Fragen der Kategorie „Reihenfolge“ (Daten aus Wikidata und, für Tiergewichte,
+EltonTraits 1.0; beide CC0).
 
     python3 -B scripts/questions/order_build.py <ablage für Abfragen> data/questions [--table]
 
 Abfragen werden in der Ablage zwischengespeichert. Die Themen stehen in order_data.py. Welche vier Einträge eine Frage
 bekommt, ist zufällig, aber bei gleichen Daten immer gleich. `--table` gibt alle Werte zum Gegenlesen aus.
 """
+import csv
 import hashlib
 import json
+import math
 import os
 import random
 import sys
+import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from order_data import NAMES, TOPICS
-from wd import q
+from order_data import ELTON_NAMES, NAMES, TOPICS
+from wd import UA, q
 
 DL, OUT = sys.argv[1], sys.argv[2]
-SOURCE = 'Wikidata (https://www.wikidata.org)'
+WIKIDATA = 'Wikidata (https://www.wikidata.org)'
+# EltonTraits 1.0 (Wilman u. a. 2014, CC0): Körpermasse aller Säugetiere und Vögel in Gramm.
+ELTON = 'EltonTraits 1.0 (https://doi.org/10.6084/m9.figshare.c.3306933)'
+ELTON_FILES = {'MamFuncDat.txt': 5631084, 'BirdFuncDat.txt': 5631081}
 PREFIX = ('PREFIX schema: <http://schema.org/> PREFIX psn: <http://www.wikidata.org/prop/statement/value-normalized/> ')
 
 
@@ -90,7 +97,27 @@ def latest(prop, ids, since=2020):
     return {i: sorted(by[max(by)])[len(by[max(by)]) // 2] for i, by in found.items()}
 
 
+def elton(names):
+    """Körpermasse je Kennung; `names`: Kennung -> wissenschaftlicher Name."""
+    mass = {}
+    for name, number in ELTON_FILES.items():
+        path = os.path.join(DL, name)
+        if not os.path.exists(path):
+            req = urllib.request.Request(f'https://ndownloader.figshare.com/files/{number}', headers={'User-Agent': UA})
+            data = urllib.request.urlopen(req, timeout=90).read()
+            with open(path, 'wb') as f:
+                f.write(data)
+        with open(path, encoding='latin-1', newline='') as f:
+            for row in csv.DictReader(f, delimiter='\t'):
+                if row['Scientific'] and row['BodyMass-Value']:
+                    mass[row['Scientific']] = float(row['BodyMass-Value'])
+    return {i: mass[n] for i, n in names.items() if n in mass}
+
+
 def values_of(kind, props, ids):
+    if kind == 'mass':
+        rows = ask(f'SELECT ?i ?n WHERE {{ VALUES ?i {{ {values(ids)} }} ?i wdt:P225 ?n }}')
+        return elton({qid(r['i']): ELTON_NAMES.get(r['n'], r['n']) for r in rows})
     if kind == 'population':
         return latest(props, ids)
     if kind == 'year':
@@ -128,6 +155,8 @@ def show(kind, v, lang):
         return group(int(round(v / 1000, -1)), lang) + ' km'
     if kind == 'population':
         return people(v, lang)
+    if kind == 'mass':
+        return weight(v, lang)
     km2 = v / 1e6
     # Drei gültige Stellen: Wikidata rundet Flächen verschieden, mehr Genauigkeit wäre vorgetäuscht.
     digits = len(str(int(km2)))
@@ -142,6 +171,16 @@ def people(v, lang):
             n = f'{v / size:g}'
             return f'{n.replace(".", ",")} {de}' if lang == 'de' else f'{n} {en}'
     return group(v, lang)
+
+
+def weight(grams, lang):
+    """Zwei gültige Stellen: Es sind Mittelwerte."""
+    for size, unit in ((10**6, 't'), (1000, 'kg'), (1, 'g')):
+        if grams >= size:
+            v = grams / size
+            v = round(v, 1 - math.floor(math.log10(v)))
+            n = group(int(v), lang) if v >= 10 else f'{v:g}'.replace('.', ',' if lang == 'de' else '.')
+            return f'{n} {unit}'
 
 
 def apart(kind, gap, a, b):
@@ -194,10 +233,11 @@ for topic, kind, props, gap, count, de, en, titles in TOPICS:
             shown = [show(kind, pool[t], lang) for t in four]
             # Nach dem Runden dürfen zwei Werte nicht gleich aussehen.
             assert len(set(shown)) == 4, (topic, four, shown)
-            QUESTIONS[lang].append({'category': 'reihenfolge', 'text': text, 'order': [ITEMS[t][lang] for t in four], 'values': shown})
+            QUESTIONS[lang].append({'category': 'reihenfolge', 'text': text, 'order': [ITEMS[t][lang] for t in four], 'values': shown,
+                                    'source': ELTON if kind == 'mass' else WIKIDATA})
 
 for lang, questions in QUESTIONS.items():
     with open(os.path.join(OUT, f'{lang}-order.json'), 'w', encoding='utf-8') as f:
-        json.dump({'language': lang, 'source': SOURCE, 'license': 'CC0 1.0', 'questions': questions}, f, ensure_ascii=False, indent=1)
+        json.dump({'language': lang, 'source': f'{WIKIDATA}, {ELTON}', 'license': 'CC0 1.0', 'questions': questions}, f, ensure_ascii=False, indent=1)
         f.write('\n')
     print(lang, len(questions))

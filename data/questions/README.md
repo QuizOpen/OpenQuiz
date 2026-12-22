@@ -49,11 +49,12 @@ Instanzen bekommen sie mit der Migration `0044_picture_puzzles.sql`.
 ## Reihenfolge-Fragen
 
 Fragen einer Kategorie mit Fragetyp `order` haben statt `correct` und `wrong` die vier Einträge in der richtigen Folge
-und je Eintrag den Wert, nach dem sortiert wird; die Auflösung zeigt ihn:
+und je Eintrag den Wert, nach dem sortiert wird; die Auflösung zeigt ihn. `source` nennt, woher er stammt:
 
 ```json
 { "category": "reihenfolge", "text": "Sortiere die Filme nach Erscheinungsjahr, den ältesten zuerst.",
-  "order": ["Der weiße Hai", "Alien", "E.T.", "Titanic"], "values": ["1975", "1979", "1982", "1997"] }
+  "order": ["Der weiße Hai", "Alien", "E.T.", "Titanic"], "values": ["1975", "1979", "1982", "1997"],
+  "source": "Wikidata (https://www.wikidata.org)" }
 ```
 
 Ein Eintrag hat höchstens 100 Zeichen (auf dem Handy passen rund 30), ein Wert höchstens 30. Doppelt ist eine Frage nur
@@ -84,7 +85,7 @@ Jede Frage trägt ihre Quelle im Feld `source`.
 | `de-quiz.json` / `en-quiz.json` | 436 / 394 | Eigene Fragen nach festen Mustern (Nachbarländer und Landgrenzen, fehlende Hauptstädte, Elementsymbole und -namen, Regie, „In welchem Film nicht?“, Interpreten, Erscheinungsjahre, Autoren, „Welches Buch nicht?“, Erfinder, Herkunft von Speisen und Instrumenten, Rekorde und Flüsse, Tierfakten, Amtssprachen, Serienhauptrollen), gegen vorhandene Fragen auf Dubletten geprüft; erzeugt mit `scripts/questions/quiz_build.py` | CC BY-SA 4.0 |
 | `de-food.json` / `en-food.json` | 128 / 112 | Eigene Fragen zu Essen und Trinken (Cocktails und Zutaten, Biermarken und Bierwissen, Käse, Wein, Kaffee, Küchenbegriffe, Saucen, regionale Namen in Deutschland, Österreich und der Schweiz – diese nur deutsch), erzeugt mit `scripts/questions/food_build.py` | CC BY-SA 4.0 |
 | `de-sport.json` / `en-sport.json` | 319 / 230 | Eigene Sportfragen (Mannschaftsgrößen, Zählweise, Spielzeiten, Maße und Gewichte, Begriffe, Ursprung, Trophäen, Stadien, Rennstrecken, Vereinsspitznamen – diese überwiegend nur deutsch –, Sportlerinnen und Sportler), ohne Austragungsorte Olympischer Spiele und ohne Sieger und Gastgeber der Fußball-WM der Männer; erzeugt mit `scripts/questions/sport_build.py` | CC BY-SA 4.0 |
-| `de-order.json` / `en-order.json` | 230 / 230 | Reihenfolge-Fragen aus [Wikidata](https://www.wikidata.org) (je zur Hälfte nach Jahreszahlen – Filme, Bücher, Spiele, Gemälde, Personen, Ereignisse, Bauwerke, Firmen, Kanzler, Präsidenten – und nach Größen – Höhen von Bergen und Bauwerken, Flächen von Ländern und Inseln, Einwohnerzahlen, Flusslängen, Ordnungszahlen, Planeten), erzeugt mit `scripts/questions/order_build.py` | CC0 1.0 |
+| `de-order.json` / `en-order.json` | 230 / 230 | Reihenfolge-Fragen aus [Wikidata](https://www.wikidata.org), Tiergewichte aus [EltonTraits 1.0](https://doi.org/10.6084/m9.figshare.c.3306933) (je zur Hälfte nach Jahreszahlen – Filme, Bücher, Spiele, Gemälde, Personen, Ereignisse, Bauwerke, Firmen, Kanzler, Präsidenten – und nach Größen – Höhen von Bergen und Bauwerken, Flächen von Ländern und Inseln, Einwohnerzahlen, Flusslängen, Tiergewichte, Ordnungszahlen, Planeten), erzeugt mit `scripts/questions/order_build.py` | CC0 1.0 |
 | `de-learnclash.json` / `en-learnclash.json` | 51 / 69 | [LearnClash Open Trivia](https://github.com/Pluxia-GmbH/learnclash-open-trivia): kuratierte Auswahl, Antworten gekürzt, falsche Antworten ergänzt | CC BY 4.0 |
 | `de-wikidata.json` / `en-wikidata.json` | 515 / 646 | Aus [Wikidata](https://www.wikidata.org) erzeugt (Hauptstädte, Währungen, Elemente, Romane, Gemälde, Opern, Filme, Monde, Berge, Welterbe, Literaturnobelpreis, Landeshauptstädte, Flüsse) | CC0 1.0 |
 | `de-bilder.json` / `en-bilder.json` | 247 / 247 | Eigene Bildfragen zu Flaggen ([Wikimedia Commons](https://commons.wikimedia.org/)) und Länderumrissen ([Natural Earth](https://www.naturalearthdata.com/), Grenzen in deutscher Sicht); Bilder gemeinfrei, erzeugt mit `scripts/questions/picture_build.py` | Fragen CC BY-SA 4.0, Bilder gemeinfrei |

@@ -1,6 +1,6 @@
 {
  "language": "de",
- "source": "Wikidata (https://www.wikidata.org)",
+ "source": "Wikidata (https://www.wikidata.org), EltonTraits 1.0 (https://doi.org/10.6084/m9.figshare.c.3306933)",
  "license": "CC0 1.0",
  "questions": [
   {
@@ -17,7 +17,8 @@
     "1960",
     "1999",
     "2008"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -33,7 +34,8 @@
     "1942",
     "1985",
     "2010"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -49,7 +51,8 @@
     "1972",
     "1990",
     "2003"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -65,7 +68,8 @@
     "1964",
     "1975",
     "1997"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -81,7 +85,8 @@
     "1977",
     "1994",
     "2013"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -97,7 +102,8 @@
     "1982",
     "2019",
     "2023"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -113,7 +119,8 @@
     "2000",
     "2009",
     "2014"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -129,7 +136,8 @@
     "1977",
     "1988",
     "1999"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -145,7 +153,8 @@
     "1985",
     "1997",
     "2010"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -161,7 +170,8 @@
     "1994",
     "2008",
     "2013"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -177,7 +187,8 @@
     "1972",
     "1990",
     "2000"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -193,7 +204,8 @@
     "1965",
     "1975",
     "1982"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -209,7 +221,8 @@
     "1964",
     "1979",
     "2023"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -225,7 +238,8 @@
     "2003",
     "2009",
     "2019"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -241,7 +255,8 @@
     "1960",
     "1988",
     "2014"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -257,7 +272,8 @@
     "1964",
     "1982",
     "1994"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -273,7 +289,8 @@
     "1876",
     "1967",
     "1997"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -289,7 +306,8 @@
     "1869",
     "1951",
     "1980"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -305,7 +323,8 @@
     "1924",
     "1943",
     "1959"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -321,7 +340,8 @@
     "1813",
     "1839",
     "1851"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -337,7 +357,8 @@
     "1925",
     "1949",
     "2003"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -353,7 +374,8 @@
     "1726",
     "1857",
     "1865"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -369,7 +391,8 @@
     "1901",
     "1932",
     "1952"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -385,7 +408,8 @@
     "1922",
     "1937",
     "1967"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -401,7 +425,8 @@
     "1925",
     "1952",
     "1980"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -417,7 +442,8 @@
     "1857",
     "1897",
     "1922"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -433,7 +459,8 @@
     "1883",
     "1924",
     "1959"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -449,7 +476,8 @@
     "1937",
     "1949",
     "1997"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -465,7 +493,8 @@
     "1986",
     "2016",
     "2022"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -481,7 +510,8 @@
     "1989",
     "1993",
     "2015"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -497,7 +527,8 @@
     "1996",
     "2000",
     "2017"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -513,7 +544,8 @@
     "1998",
     "2006",
     "2011"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -529,7 +561,8 @@
     "1978",
     "1985",
     "2004"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -545,7 +578,8 @@
     "2006",
     "2011",
     "2016"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -561,7 +595,8 @@
     "1996",
     "2004",
     "2022"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -577,7 +612,8 @@
     "1989",
     "1993",
     "2015"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -593,7 +629,8 @@
     "1991",
     "1998",
     "2017"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -609,7 +646,8 @@
     "1991",
     "1996",
     "2000"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -625,7 +663,8 @@
     "2011",
     "2017",
     "2022"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -641,7 +680,8 @@
     "1665",
     "1830",
     "1942"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -657,7 +697,8 @@
     "1485",
     "1642",
     "1931"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -673,7 +714,8 @@
     "1814",
     "1889",
     "1907"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -689,7 +731,8 @@
     "1872",
     "1893",
     "1937"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -705,7 +748,8 @@
     "1872",
     "1889",
     "1931"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -721,7 +765,8 @@
     "1830",
     "1893",
     "1942"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -737,7 +782,8 @@
     "1665",
     "1814",
     "1907"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -753,7 +799,8 @@
     "1485",
     "1503",
     "1817"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -769,7 +816,8 @@
     "1817",
     "1872",
     "1937"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -785,7 +833,8 @@
     "1656",
     "1830",
     "1942"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -801,7 +850,8 @@
     "1856",
     "1881",
     "1926"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -817,7 +867,8 @@
     "1483",
     "1867",
     "1918"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -833,7 +884,8 @@
     "1400",
     "1809",
     "1929"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -849,7 +901,8 @@
     "1685",
     "1756",
     "1818"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -865,7 +918,8 @@
     "1853",
     "1879",
     "1907"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -881,7 +935,8 @@
     "1564",
     "1770",
     "1869"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -897,7 +952,8 @@
     "1451",
     "1769",
     "1930"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -913,7 +969,8 @@
     "1756",
     "1879",
     "1929"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -929,7 +986,8 @@
     "1769",
     "1809",
     "1856"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -945,7 +1003,8 @@
     "1818",
     "1867",
     "1907"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -961,7 +1020,8 @@
     "1483",
     "1869",
     "1918"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -977,7 +1037,8 @@
     "1564",
     "1820",
     "1853"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -993,7 +1054,8 @@
     "1564",
     "1770",
     "1881"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1009,7 +1071,8 @@
     "1685",
     "1856",
     "1926"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1025,7 +1088,8 @@
     "1643",
     "1809",
     "1930"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1041,7 +1105,8 @@
     "1254",
     "1452",
     "1918"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1057,7 +1122,8 @@
     "1453",
     "1912",
     "1939"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1073,7 +1139,8 @@
     "1666",
     "1775",
     "1950"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1089,7 +1156,8 @@
     "1914",
     "1989",
     "2001"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1105,7 +1173,8 @@
     "1870",
     "1962",
     "1986"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1121,7 +1190,8 @@
     "1861",
     "1917",
     "1969"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1137,7 +1207,8 @@
     "1815",
     "1912",
     "1969"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1153,7 +1224,8 @@
     "1666",
     "1775",
     "1989"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1169,7 +1241,8 @@
     "1815",
     "1939",
     "1950"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1185,7 +1258,8 @@
     "1453",
     "1917",
     "1986"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1201,7 +1275,8 @@
     "1914",
     "1962",
     "2001"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1217,7 +1292,8 @@
     "1666",
     "1861",
     "1912"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1233,7 +1309,8 @@
     "1789",
     "1815",
     "1962"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1249,7 +1326,8 @@
     "1950",
     "1989",
     "2001"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1265,7 +1343,8 @@
     "1870",
     "1914",
     "1939"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1281,7 +1360,8 @@
     "1917",
     "1969",
     "1986"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1297,7 +1377,8 @@
     "1453",
     "1517",
     "1775"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1313,7 +1394,8 @@
     "1889",
     "1976",
     "2017"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1329,7 +1411,8 @@
     "1886",
     "1969",
     "2010"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1345,7 +1428,8 @@
     "1931",
     "1958",
     "1973"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1361,7 +1445,8 @@
     "1937",
     "1969",
     "2010"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1377,7 +1462,8 @@
     "1886",
     "1931",
     "2017"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1393,7 +1479,8 @@
     "1889",
     "1937",
     "1973"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1409,7 +1496,8 @@
     "1931",
     "1958",
     "1976"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1425,7 +1513,8 @@
     "1931",
     "1958",
     "1973"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1441,7 +1530,8 @@
     "1937",
     "1976",
     "2017"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1457,7 +1547,8 @@
     "1903",
     "1946",
     "1994"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1473,7 +1564,8 @@
     "1911",
     "1943",
     "1972"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1489,7 +1581,8 @@
     "1923",
     "1938",
     "1998"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1505,7 +1598,8 @@
     "1968",
     "1994",
     "2004"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1521,7 +1615,8 @@
     "1937",
     "1975",
     "2003"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1537,7 +1632,8 @@
     "1943",
     "1976",
     "2006"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1553,7 +1649,8 @@
     "1923",
     "1975",
     "2003"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1569,7 +1666,8 @@
     "1938",
     "1972",
     "2004"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1585,7 +1683,8 @@
     "1937",
     "1968",
     "1998"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1601,7 +1700,8 @@
     "1937",
     "1976",
     "2006"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1617,7 +1717,8 @@
     "1946",
     "1976",
     "2004"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1633,7 +1734,8 @@
     "1974",
     "2021",
     "2025"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1649,7 +1751,8 @@
     "1963",
     "1982",
     "2005"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1665,7 +1768,8 @@
     "1969",
     "1998",
     "2005"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1681,7 +1785,8 @@
     "1974",
     "1982",
     "2021"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1697,7 +1802,8 @@
     "1969",
     "1998",
     "2025"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1713,7 +1819,8 @@
     "1961",
     "1993",
     "2009"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1729,7 +1836,8 @@
     "1933",
     "1977",
     "2021"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1745,7 +1853,8 @@
     "1969",
     "1981",
     "2001"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1761,7 +1870,8 @@
     "1901",
     "1913",
     "1945"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1777,7 +1887,8 @@
     "1969",
     "1981",
     "1993"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1793,7 +1904,8 @@
     "1913",
     "1977",
     "2001"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1809,7 +1921,8 @@
     "1945",
     "1953",
     "2021"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1825,7 +1938,8 @@
     "1801",
     "1933",
     "2009"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1841,7 +1955,8 @@
     "1945",
     "1981",
     "2021"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1857,7 +1972,8 @@
     "5.642 m",
     "4.478 m",
     "1.494 m"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1873,7 +1989,8 @@
     "3.798 m",
     "3.403 m",
     "1.281 m"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1889,7 +2006,8 @@
     "5.895 m",
     "4.806 m",
     "3.777 m"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1905,7 +2023,8 @@
     "3.715 m",
     "2.918 m",
     "1.141 m"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1921,7 +2040,8 @@
     "3.724 m",
     "2.962 m",
     "2.228 m"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1937,7 +2057,8 @@
     "4.806 m",
     "3.777 m",
     "2.918 m"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1953,7 +2074,8 @@
     "3.403 m",
     "1.494 m",
     "1.141 m"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1969,7 +2091,8 @@
     "3.798 m",
     "2.962 m",
     "1.281 m"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -1985,7 +2108,8 @@
     "5.895 m",
     "3.724 m",
     "2.228 m"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2001,7 +2125,8 @@
     "4.478 m",
     "3.715 m",
     "2.228 m"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2017,7 +2142,8 @@
     "3.724 m",
     "2.918 m",
     "1.281 m"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2033,7 +2159,8 @@
     "5.895 m",
     "4.806 m",
     "3.715 m"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2049,7 +2176,8 @@
     "3.777 m",
     "2.962 m",
     "1.494 m"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2065,71 +2193,8 @@
     "4.478 m",
     "3.798 m",
     "3.403 m"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Berge nach ihrer Höhe in die richtige Reihenfolge, den höchsten zuerst.",
-   "order": [
-    "Mont Blanc",
-    "Matterhorn",
-    "Vesuv",
-    "Brocken"
    ],
-   "values": [
-    "4.806 m",
-    "4.478 m",
-    "1.281 m",
-    "1.141 m"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Berge nach ihrer Höhe in die richtige Reihenfolge, den höchsten zuerst.",
-   "order": [
-    "Denali",
-    "Elbrus",
-    "Ätna",
-    "Olymp"
-   ],
-   "values": [
-    "6.190 m",
-    "5.642 m",
-    "3.403 m",
-    "2.918 m"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Berge nach ihrer Höhe in die richtige Reihenfolge, den höchsten zuerst.",
-   "order": [
-    "Aconcagua",
-    "Großglockner",
-    "Mount Kosciuszko",
-    "Brocken"
-   ],
-   "values": [
-    "6.962 m",
-    "3.798 m",
-    "2.228 m",
-    "1.141 m"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Berge nach ihrer Höhe in die richtige Reihenfolge, den höchsten zuerst.",
-   "order": [
-    "K2",
-    "Kilimandscharo",
-    "Fuji",
-    "Zugspitze"
-   ],
-   "values": [
-    "8.611 m",
-    "5.895 m",
-    "3.777 m",
-    "2.962 m"
-   ]
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2145,7 +2210,8 @@
     "2.720.000 km²",
     "1.960.000 km²",
     "83.900 km²"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2161,7 +2227,8 @@
     "3.290.000 km²",
     "506.000 km²",
     "2.590 km²"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2177,7 +2244,8 @@
     "378.000 km²",
     "242.000 km²",
     "41.300 km²"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2193,7 +2261,8 @@
     "313.000 km²",
     "92.200 km²",
     "30.700 km²"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2209,7 +2278,8 @@
     "784.000 km²",
     "302.000 km²",
     "132.000 km²"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2225,7 +2295,8 @@
     "604.000 km²",
     "358.000 km²",
     "37.400 km²"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2241,7 +2312,8 @@
     "447.000 km²",
     "242.000 km²",
     "30.700 km²"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2257,7 +2329,8 @@
     "2.380.000 km²",
     "358.000 km²",
     "83.900 km²"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2273,7 +2346,8 @@
     "784.000 km²",
     "378.000 km²",
     "313.000 km²"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2289,7 +2363,8 @@
     "1.010.000 km²",
     "604.000 km²",
     "41.300 km²"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2305,7 +2380,8 @@
     "1.960.000 km²",
     "506.000 km²",
     "37.400 km²"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2321,7 +2397,8 @@
     "447.000 km²",
     "302.000 km²",
     "2.590 km²"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2337,7 +2414,8 @@
     "2.720.000 km²",
     "132.000 km²",
     "92.200 km²"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2353,7 +2431,8 @@
     "506.000 km²",
     "41.300 km²",
     "30.700 km²"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2369,7 +2448,8 @@
     "784.000 km²",
     "604.000 km²",
     "132.000 km²"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2385,71 +2465,8 @@
     "378.000 km²",
     "313.000 km²",
     "92.200 km²"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
-   "order": [
-    "Kanada",
-    "Indien",
-    "Mexiko",
-    "Luxemburg"
    ],
-   "values": [
-    "9.980.000 km²",
-    "3.290.000 km²",
-    "1.960.000 km²",
-    "2.590 km²"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
-   "order": [
-    "Argentinien",
-    "Schweden",
-    "Deutschland",
-    "Österreich"
-   ],
-   "values": [
-    "2.780.000 km²",
-    "447.000 km²",
-    "358.000 km²",
-    "83.900 km²"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
-   "order": [
-    "Algerien",
-    "Italien",
-    "Vereinigtes Königreich",
-    "Niederlande"
-   ],
-   "values": [
-    "2.380.000 km²",
-    "302.000 km²",
-    "242.000 km²",
-    "37.400 km²"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
-   "order": [
-    "Kanada",
-    "Australien",
-    "Kasachstan",
-    "Spanien"
-   ],
-   "values": [
-    "9.980.000 km²",
-    "7.690.000 km²",
-    "2.720.000 km²",
-    "506.000 km²"
-   ]
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2465,7 +2482,8 @@
     "17",
     "30",
     "80"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2481,7 +2499,8 @@
     "10",
     "47",
     "50"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2497,7 +2516,8 @@
     "16",
     "20",
     "79"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2513,7 +2533,8 @@
     "26",
     "78",
     "92"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2529,7 +2550,8 @@
     "11",
     "29",
     "53"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2545,7 +2567,8 @@
     "14",
     "26",
     "82"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2561,7 +2584,8 @@
     "6",
     "13",
     "92"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2577,7 +2601,8 @@
     "11",
     "14",
     "79"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2593,7 +2618,8 @@
     "12",
     "20",
     "29"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2609,7 +2635,8 @@
     "30",
     "50",
     "78"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2625,7 +2652,8 @@
     "10",
     "17",
     "82"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2641,71 +2669,8 @@
     "6",
     "13",
     "47"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Elemente nach ihrer Ordnungszahl in die richtige Reihenfolge, die kleinste zuerst.",
-   "order": [
-    "Silicium",
-    "Chlor",
-    "Iod",
-    "Quecksilber"
    ],
-   "values": [
-    "14",
-    "17",
-    "53",
-    "80"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Elemente nach ihrer Ordnungszahl in die richtige Reihenfolge, die kleinste zuerst.",
-   "order": [
-    "Helium",
-    "Kohlenstoff",
-    "Magnesium",
-    "Uran"
-   ],
-   "values": [
-    "2",
-    "6",
-    "12",
-    "92"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Elemente nach ihrer Ordnungszahl in die richtige Reihenfolge, die kleinste zuerst.",
-   "order": [
-    "Natrium",
-    "Eisen",
-    "Iod",
-    "Quecksilber"
-   ],
-   "values": [
-    "11",
-    "26",
-    "53",
-    "80"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Elemente nach ihrer Ordnungszahl in die richtige Reihenfolge, die kleinste zuerst.",
-   "order": [
-    "Lithium",
-    "Calcium",
-    "Zinn",
-    "Blei"
-   ],
-   "values": [
-    "3",
-    "20",
-    "50",
-    "82"
-   ]
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2721,7 +2686,8 @@
     "51.120 km",
     "12.740 km",
     "12.100 km"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2737,7 +2703,8 @@
     "120.540 km",
     "49.530 km",
     "4.880 km"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2753,7 +2720,8 @@
     "51.120 km",
     "49.530 km",
     "12.740 km"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2769,7 +2737,8 @@
     "49.530 km",
     "12.100 km",
     "4.880 km"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2785,7 +2754,8 @@
     "120.540 km",
     "12.100 km",
     "4.880 km"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2801,7 +2771,8 @@
     "12.740 km",
     "12.100 km",
     "4.880 km"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2817,7 +2788,8 @@
     "51.120 km",
     "49.530 km",
     "12.740 km"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2833,7 +2805,8 @@
     "49.530 km",
     "12.740 km",
     "12.100 km"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2849,7 +2822,8 @@
     "5.460 km",
     "2.330 km",
     "1.090 km"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2865,7 +2839,8 @@
     "1.050 km",
     "780 km",
     "450 km"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2881,7 +2856,8 @@
     "1.230 km",
     "1.010 km",
     "810 km"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2897,7 +2873,8 @@
     "2.850 km",
     "1.010 km",
     "520 km"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2913,7 +2890,8 @@
     "3.530 km",
     "850 km",
     "650 km"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2929,7 +2907,8 @@
     "650 km",
     "400 km",
     "290 km"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2945,7 +2924,8 @@
     "4.500 km",
     "1.090 km",
     "450 km"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2961,7 +2941,8 @@
     "3.530 km",
     "1.010 km",
     "520 km"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2977,7 +2958,8 @@
     "4.180 km",
     "2.850 km",
     "780 km"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -2993,7 +2975,8 @@
     "2.330 km",
     "850 km",
     "400 km"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3009,7 +2992,8 @@
     "1.230 km",
     "1.010 km",
     "810 km"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3025,39 +3009,8 @@
     "810 km",
     "650 km",
     "290 km"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Flüsse nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
-   "order": [
-    "Amazonas",
-    "Colorado",
-    "Elbe",
-    "Oder"
    ],
-   "values": [
-    "6.400 km",
-    "2.330 km",
-    "1.090 km",
-    "850 km"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Flüsse nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
-   "order": [
-    "Gelber Fluss",
-    "Main",
-    "Tiber",
-    "Isar"
-   ],
-   "values": [
-    "5.460 km",
-    "520 km",
-    "400 km",
-    "290 km"
-   ]
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3073,7 +3026,8 @@
     "368 m",
     "137 m",
     "26 m"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3089,7 +3043,8 @@
     "330 m",
     "157 m",
     "96 m"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3105,7 +3060,8 @@
     "256 m",
     "192 m",
     "162 m"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3121,7 +3077,8 @@
     "217 m",
     "169 m",
     "138 m"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3137,7 +3094,8 @@
     "184 m",
     "137 m",
     "110 m"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3153,7 +3111,8 @@
     "217 m",
     "192 m",
     "162 m"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3169,7 +3128,8 @@
     "634 m",
     "330 m",
     "169 m"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3185,7 +3145,8 @@
     "110 m",
     "96 m",
     "26 m"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3201,7 +3162,8 @@
     "468 m",
     "256 m",
     "184 m"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3217,7 +3179,8 @@
     "368 m",
     "157 m",
     "138 m"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3233,7 +3196,8 @@
     "256 m",
     "169 m",
     "110 m"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3249,7 +3213,8 @@
     "452 m",
     "138 m",
     "96 m"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3265,7 +3230,8 @@
     "468 m",
     "184 m",
     "137 m"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3281,7 +3247,8 @@
     "83 Mio.",
     "28 Mio.",
     "380.000"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3297,7 +3264,8 @@
     "150 Mio.",
     "38 Mio.",
     "5,3 Mio."
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3313,7 +3281,8 @@
     "110 Mio.",
     "49 Mio.",
     "5,6 Mio."
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3329,7 +3298,8 @@
     "260 Mio.",
     "12 Mio.",
     "9,1 Mio."
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3345,7 +3315,8 @@
     "59 Mio.",
     "18 Mio.",
     "690.000"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3361,7 +3332,8 @@
     "69 Mio.",
     "42 Mio.",
     "11 Mio."
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3377,7 +3349,8 @@
     "38 Mio.",
     "11 Mio.",
     "5,3 Mio."
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3393,7 +3366,8 @@
     "49 Mio.",
     "5,6 Mio.",
     "690.000"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3409,7 +3383,8 @@
     "18 Mio.",
     "9,1 Mio.",
     "380.000"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3425,7 +3400,8 @@
     "120 Mio.",
     "42 Mio.",
     "12 Mio."
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3441,7 +3417,8 @@
     "150 Mio.",
     "110 Mio.",
     "59 Mio."
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3457,39 +3434,8 @@
     "110 Mio.",
     "69 Mio.",
     "42 Mio."
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Länder nach ihrer Einwohnerzahl (Stand: 2020er-Jahre) in die richtige Reihenfolge, die meisten zuerst.",
-   "order": [
-    "China",
-    "Japan",
-    "Polen",
-    "Niederlande"
    ],
-   "values": [
-    "1,4 Mrd.",
-    "120 Mio.",
-    "38 Mio.",
-    "18 Mio."
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Länder nach ihrer Einwohnerzahl (Stand: 2020er-Jahre) in die richtige Reihenfolge, die meisten zuerst.",
-   "order": [
-    "Indonesien",
-    "Deutschland",
-    "Belgien",
-    "Schweiz"
-   ],
-   "values": [
-    "280 Mio.",
-    "83 Mio.",
-    "12 Mio.",
-    "9,1 Mio."
-   ]
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3505,7 +3451,8 @@
     "103.000 km²",
     "25.700 km²",
     "8.680 km²"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3521,7 +3468,8 @@
     "110.000 km²",
     "8.340 km²",
     "3.620 km²"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3537,7 +3485,8 @@
     "84.400 km²",
     "65.600 km²",
     "23.900 km²"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3553,7 +3502,8 @@
     "230.000 km²",
     "68.400 km²",
     "9.240 km²"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3569,7 +3519,8 @@
     "229.000 km²",
     "128.000 km²",
     "316 km²"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3585,7 +3536,8 @@
     "128.000 km²",
     "8.680 km²",
     "926 km²"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3601,7 +3553,8 @@
     "229.000 km²",
     "68.400 km²",
     "23.900 km²"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3617,7 +3570,8 @@
     "65.600 km²",
     "926 km²",
     "316 km²"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3633,7 +3587,8 @@
     "786.000 km²",
     "110.000 km²",
     "3.620 km²"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3649,7 +3604,8 @@
     "587.000 km²",
     "103.000 km²",
     "25.700 km²"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3665,7 +3621,8 @@
     "23.900 km²",
     "9.240 km²",
     "926 km²"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
   },
   {
    "category": "reihenfolge",
@@ -3681,7 +3638,280 @@
     "25.700 km²",
     "8.340 km²",
     "316 km²"
-   ]
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Tiere nach ihrem durchschnittlichen Gewicht in die richtige Reihenfolge, das schwerste zuerst.",
+   "order": [
+    "Pottwal",
+    "Afrikanischer Strauß",
+    "Europäischer Dachs",
+    "Haussperling"
+   ],
+   "values": [
+    "14 t",
+    "110 kg",
+    "13 kg",
+    "27 g"
+   ],
+   "source": "EltonTraits 1.0 (https://doi.org/10.6084/m9.figshare.c.3306933)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Tiere nach ihrem durchschnittlichen Gewicht in die richtige Reihenfolge, das schwerste zuerst.",
+   "order": [
+    "Afrikanischer Elefant",
+    "Walross",
+    "Großer Ameisenbär",
+    "Höckerschwan"
+   ],
+   "values": [
+    "3,9 t",
+    "820 kg",
+    "22 kg",
+    "11 kg"
+   ],
+   "source": "EltonTraits 1.0 (https://doi.org/10.6084/m9.figshare.c.3306933)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Tiere nach ihrem durchschnittlichen Gewicht in die richtige Reihenfolge, das schwerste zuerst.",
+   "order": [
+    "Giraffe",
+    "Großer Tümmler",
+    "Steinadler",
+    "Blaumeise"
+   ],
+   "values": [
+    "900 kg",
+    "180 kg",
+    "4,2 kg",
+    "13 g"
+   ],
+   "source": "EltonTraits 1.0 (https://doi.org/10.6084/m9.figshare.c.3306933)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Tiere nach ihrem durchschnittlichen Gewicht in die richtige Reihenfolge, das schwerste zuerst.",
+   "order": [
+    "Flusspferd",
+    "Elch",
+    "Tiger",
+    "Koala"
+   ],
+   "values": [
+    "1,4 t",
+    "360 kg",
+    "160 kg",
+    "10 kg"
+   ],
+   "source": "EltonTraits 1.0 (https://doi.org/10.6084/m9.figshare.c.3306933)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Tiere nach ihrem durchschnittlichen Gewicht in die richtige Reihenfolge, das schwerste zuerst.",
+   "order": [
+    "Eisbär",
+    "Wolf",
+    "Rotfuchs",
+    "Wanderratte"
+   ],
+   "values": [
+    "390 kg",
+    "32 kg",
+    "5,5 kg",
+    "340 g"
+   ],
+   "source": "EltonTraits 1.0 (https://doi.org/10.6084/m9.figshare.c.3306933)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Tiere nach ihrem durchschnittlichen Gewicht in die richtige Reihenfolge, das schwerste zuerst.",
+   "order": [
+    "Amerikanischer Bison",
+    "Wildschwein",
+    "Capybara",
+    "Igel"
+   ],
+   "values": [
+    "580 kg",
+    "96 kg",
+    "48 kg",
+    "770 g"
+   ],
+   "source": "EltonTraits 1.0 (https://doi.org/10.6084/m9.figshare.c.3306933)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Tiere nach ihrem durchschnittlichen Gewicht in die richtige Reihenfolge, das schwerste zuerst.",
+   "order": [
+    "Braunbär",
+    "Europäischer Biber",
+    "Feldhase",
+    "Ringeltaube"
+   ],
+   "values": [
+    "180 kg",
+    "19 kg",
+    "3,7 kg",
+    "490 g"
+   ],
+   "source": "EltonTraits 1.0 (https://doi.org/10.6084/m9.figshare.c.3306933)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Tiere nach ihrem durchschnittlichen Gewicht in die richtige Reihenfolge, das schwerste zuerst.",
+   "order": [
+    "Breitmaulnashorn",
+    "Löwe",
+    "Wanderfalke",
+    "Amsel"
+   ],
+   "values": [
+    "2,9 t",
+    "160 kg",
+    "760 g",
+    "100 g"
+   ],
+   "source": "EltonTraits 1.0 (https://doi.org/10.6084/m9.figshare.c.3306933)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Tiere nach ihrem durchschnittlichen Gewicht in die richtige Reihenfolge, das schwerste zuerst.",
+   "order": [
+    "Rothirsch",
+    "Weißstorch",
+    "Stockente",
+    "Hausmaus"
+   ],
+   "values": [
+    "170 kg",
+    "3,4 kg",
+    "840 g",
+    "16 g"
+   ],
+   "source": "EltonTraits 1.0 (https://doi.org/10.6084/m9.figshare.c.3306933)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Tiere nach ihrem durchschnittlichen Gewicht in die richtige Reihenfolge, das schwerste zuerst.",
+   "order": [
+    "Schwertwal",
+    "Großer Panda",
+    "Gepard",
+    "Eichhörnchen"
+   ],
+   "values": [
+    "4,3 t",
+    "110 kg",
+    "47 kg",
+    "330 g"
+   ],
+   "source": "EltonTraits 1.0 (https://doi.org/10.6084/m9.figshare.c.3306933)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Tiere nach ihrem durchschnittlichen Gewicht in die richtige Reihenfolge, das schwerste zuerst.",
+   "order": [
+    "Amerikanischer Bison",
+    "Gorilla",
+    "Kaiserpinguin",
+    "Steinadler"
+   ],
+   "values": [
+    "580 kg",
+    "130 kg",
+    "34 kg",
+    "4,2 kg"
+   ],
+   "source": "EltonTraits 1.0 (https://doi.org/10.6084/m9.figshare.c.3306933)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Tiere nach ihrem durchschnittlichen Gewicht in die richtige Reihenfolge, das schwerste zuerst.",
+   "order": [
+    "Schimpanse",
+    "Koala",
+    "Feldhase",
+    "Wanderfalke"
+   ],
+   "values": [
+    "42 kg",
+    "10 kg",
+    "3,7 kg",
+    "760 g"
+   ],
+   "source": "EltonTraits 1.0 (https://doi.org/10.6084/m9.figshare.c.3306933)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Tiere nach ihrem durchschnittlichen Gewicht in die richtige Reihenfolge, das schwerste zuerst.",
+   "order": [
+    "Giraffe",
+    "Großer Ameisenbär",
+    "Europäischer Dachs",
+    "Igel"
+   ],
+   "values": [
+    "900 kg",
+    "22 kg",
+    "13 kg",
+    "770 g"
+   ],
+   "source": "EltonTraits 1.0 (https://doi.org/10.6084/m9.figshare.c.3306933)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Tiere nach ihrem durchschnittlichen Gewicht in die richtige Reihenfolge, das schwerste zuerst.",
+   "order": [
+    "Walross",
+    "Wolf",
+    "Ringeltaube",
+    "Hausmaus"
+   ],
+   "values": [
+    "820 kg",
+    "32 kg",
+    "490 g",
+    "16 g"
+   ],
+   "source": "EltonTraits 1.0 (https://doi.org/10.6084/m9.figshare.c.3306933)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Tiere nach ihrem durchschnittlichen Gewicht in die richtige Reihenfolge, das schwerste zuerst.",
+   "order": [
+    "Pottwal",
+    "Eisbär",
+    "Löwe",
+    "Höckerschwan"
+   ],
+   "values": [
+    "14 t",
+    "390 kg",
+    "160 kg",
+    "11 kg"
+   ],
+   "source": "EltonTraits 1.0 (https://doi.org/10.6084/m9.figshare.c.3306933)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Tiere nach ihrem durchschnittlichen Gewicht in die richtige Reihenfolge, das schwerste zuerst.",
+   "order": [
+    "Afrikanischer Elefant",
+    "Gorilla",
+    "Gepard",
+    "Eichhörnchen"
+   ],
+   "values": [
+    "3,9 t",
+    "130 kg",
+    "47 kg",
+    "330 g"
+   ],
+   "source": "EltonTraits 1.0 (https://doi.org/10.6084/m9.figshare.c.3306933)"
   }
  ]
 }
