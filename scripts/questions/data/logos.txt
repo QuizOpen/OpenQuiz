@@ -1,0 +1,53 @@
+# Markenlogos der Kategorie „Bilderrätsel“, gelesen von scripts/questions/picture_more_build.py (ADR 0009).
+#
+# Code | Gruppe | Name | Datei auf Commons | Ausschnitt | Alternativtext de | Alternativtext en
+#
+# Aufgenommen wird nur ein schlichtes Zeichen ohne Markennamen, dessen Datei auf Commons gemeinfrei ist; keine Figuren
+# oder Illustrationen (Urheberrecht), keine Vereinswappen, nicht das Rote Kreuz und nicht die Olympischen Ringe.
+# Ausschnitt: links,oben,rechts,unten als Anteil der Vorlage, um den Schriftzug wegzulassen. Zeilen ohne Datei sind nur
+# falsche Antworten. Die falschen Antworten kommen aus derselben Gruppe.
+
+# Autos
+AUDI|auto|Audi|Audi-Logo 2016.svg||Vier ineinandergreifende Ringe|Four interlocking rings
+MERCEDES|auto|Mercedes-Benz|Mercedes-Benz Logo 2010.svg|0,0,0.28,1|Dreizackiger Stern in einem Ring|Three-pointed star in a ring
+MITSUBISHI|auto|Mitsubishi|Mitsubishi logo.svg||Drei rote Rauten|Three red diamonds
+RENAULT|auto|Renault|Renault 2021.svg||Verschlungene, schmale Raute|Slim intertwined rhombus
+OPEL|auto|Opel|Opel-Logo 2017.svg||Blitz in einem Ring|Lightning bolt in a ring
+TOYOTA|auto|Toyota|Toyota carlogo.svg|0,0,0.275,1|Drei ineinanderliegende Ovale|Three nested ovals
+CITROEN|auto|Citroën|Citroen 2016 logo.svg|0,0,1,0.77|Zwei Winkel übereinander|Two chevrons, one above the other
+SUBARU|auto|Subaru|Subaru logo.svg|0,0,0.25,1|Oval mit sechs Sternen|Oval with six stars
+
+# Sport
+NIKE|sport|Nike|Logo NIKE.svg||Geschwungener Haken|Curved tick
+ADIDAS|sport|Adidas|Adidas Logo.svg|0,0,1,0.64|Drei schräg ansteigende Balken|Three slanted bars rising in height
+REEBOK|sport|Reebok|Reebok delta logo.svg|0.755,0,1,1|Rotes Dreieck aus drei Teilen|Red triangle made of three parts
+PUMA|sport|Puma||||
+UNDERARMOUR|sport|Under Armour||||
+
+# Internet und Technik
+APPLE|technik|Apple|Apple logo black.svg||Angebissene Frucht|Piece of fruit with a bite missing
+MICROSOFT|technik|Microsoft|Microsoft logo.svg||Vier farbige Quadrate|Four coloured squares
+BLUETOOTH|technik|Bluetooth|Bluetooth.svg||Weiße Rune auf blauem Oval|White rune on a blue oval
+PLAYSTATION|technik|PlayStation|Playstation logo colour.svg||Aufrechtes rotes Zeichen über einem liegenden bunten|Upright red sign above a flat multicoloured one
+CHROME|technik|Google Chrome|Google Chrome icon (February 2022).svg||Blauer Kreis in einem dreifarbigen Ring|Blue circle inside a three-coloured ring
+GMAIL|technik|Gmail|Gmail icon (2020).svg||Bunter Briefumschlag|Multicoloured envelope
+DROPBOX|technik|Dropbox|Dropbox Icon.svg||Offene Schachtel aus blauen Rauten|Open box made of blue diamonds
+SLACK|technik|Slack|Slack icon 2019.svg||Bunte Raute aus Strichen und Tropfen|Colourful hash of bars and drops
+
+# Apps und Dienste
+INSTAGRAM|app|Instagram|Instagram logo 2016.svg||Kamerasymbol auf buntem Verlauf|Camera symbol on a colourful gradient
+WHATSAPP|app|WhatsApp|WhatsApp.svg||Telefonhörer in einer grünen Sprechblase|Telephone handset in a green speech bubble
+TELEGRAM|app|Telegram|Telegram logo.svg||Papierflieger in einem blauen Kreis|Paper plane in a blue circle
+SIGNAL|app|Signal|Signal-Logo-Ultramarine (2024).svg||Blaue Sprechblase in einem gestrichelten Ring|Blue speech bubble in a dashed ring
+TIKTOK|app|TikTok|Ionicons logo-tiktok.svg||Schwarze Musiknote|Black musical note
+YOUTUBE|app|YouTube|YouTube full-color icon (2017).svg||Weißes Dreieck in einem roten Rechteck|White triangle in a red rectangle
+SPOTIFY|app|Spotify|Spotify logo without text.svg||Drei Bögen in einem grünen Kreis|Three arcs in a green circle
+TWITCH|app|Twitch|Twitch Glitch Logo Purple.svg||Violette eckige Sprechblase|Purple angular speech bubble
+AIRBNB|app|Airbnb|Airbnb Logo Bélo.svg|0,0,0.32,1|Rote geschlungene Linie|Red looping line
+
+# Essen, Handel und Geld
+MCDONALDS|handel|McDonald's|McDonald's Golden Arches.svg||Zwei goldene Bögen|Two golden arches
+PEPSI|handel|Pepsi|Pepsi logo 2008.svg|0,0,0.4,1|Rot-weiß-blaue Kugel|Red, white and blue globe
+TARGET|handel|Target|Target logo.svg|0,0,1,0.77|Roter Punkt in einem roten Ring|Red dot in a red ring
+MASTERCARD|handel|Mastercard|Mastercard-logo.svg|0,0,1,0.82|Zwei sich überschneidende Kreise in Rot und Orange|Two overlapping circles in red and orange
+DEUTSCHEBANK|handel|Deutsche Bank|Deutsche Bank logo without wordmark.svg||Schrägstrich in einem blauen Quadrat|Slash in a blue square

@@ -1,0 +1,48 @@
+# Wappen der Kategorie „Bilderrätsel“, gelesen von scripts/questions/picture_more_build.py (ADR 0009).
+#
+# Code | Gruppe | Name de | Name en | Datei auf Commons | falsche Antworten (Codes) | Alternativtext de | Alternativtext en
+#
+# Gruppen: land = Bundesland, staat = Staat. Auswahl der Staaten: bekanntes Wappen, das den Staatsnamen nicht zeigt. Ohne
+# die Schweiz (Wappenschutzgesetz). Der Alternativtext darf die Lösung nicht nennen.
+
+# Deutsche Länder
+BW|land|Baden-Württemberg|Baden-Württemberg|Greater coat of arms of Baden-Württemberg.svg|BY HE TH|Schild mit drei schwarzen Löwen, gehalten von Hirsch und Greif|Shield with three black lions, held by a stag and a griffin
+BY|land|Bayern|Bavaria|Coat of arms of Bavaria.svg|BW RP SL|Gevierter Schild mit Löwen, Rauten und Zacken, gehalten von zwei Löwen|Quartered shield with lions, lozenges and points, held by two lions
+BE|land|Berlin|Berlin|DEU Berlin COA.svg|ST BB HB|Schwarzer Bär auf weißem Schild mit goldener Krone|Black bear on a white shield with a golden crown
+BB|land|Brandenburg|Brandenburg|DEU Brandenburg COA.svg|RP BE ST|Roter Adler auf weißem Schild|Red eagle on a white shield
+HB|land|Bremen|Bremen|Bremen greater coat of arms.svg|HH BE BY|Roter Schild mit silbernem Schlüssel, gehalten von zwei Löwen|Red shield with a silver key, held by two lions
+HH|land|Hamburg|Hamburg|DEU Hamburg COA.svg|HB BE BB|Weiße Burg mit drei Türmen auf rotem Schild|White castle with three towers on a red shield
+HE|land|Hessen|Hesse|Coat of arms of Hesse.svg|TH BY NI|Rot-weiß gestreifter Löwe auf blauem Schild|Lion striped red and white on a blue shield
+MV|land|Mecklenburg-Vorpommern|Mecklenburg-Western Pomerania|Coat of arms of Mecklenburg-Western Pomerania (great).svg|BB SH ST|Gevierter Schild mit zwei Stierköpfen, Greif und Adler|Quartered shield with two bulls' heads, a griffin and an eagle
+NI|land|Niedersachsen|Lower Saxony|Coat of arms of Lower Saxony.svg|NW SL BW|Weißes springendes Pferd auf rotem Schild|White leaping horse on a red shield
+NW|land|Nordrhein-Westfalen|North Rhine-Westphalia|Coat of arms of North Rhine-Westphalia.svg|NI HE RP|Geteilter Schild mit Flusslauf, Pferd und Rose|Divided shield with a river, a horse and a rose
+RP|land|Rheinland-Pfalz|Rhineland-Palatinate|Coat of arms of Rhineland-Palatinate.svg|SL BW HE|Schild mit rotem Kreuz, Rad und goldenem Löwen unter einer Krone|Shield with a red cross, a wheel and a golden lion below a crown
+SL|land|Saarland|Saarland|Wappen des Saarlands.svg|RP BY BW|Gevierter Schild mit zwei Löwen, rotem Kreuz und drei weißen Adlern|Quartered shield with two lions, a red cross and three white eagles
+SN|land|Sachsen|Saxony|Coat of arms of Saxony.svg|ST TH HB|Schwarz-gelb gestreifter Schild mit schrägem grünem Kranz|Shield striped black and yellow with a slanted green wreath
+ST|land|Sachsen-Anhalt|Saxony-Anhalt|Wappen Sachsen-Anhalt.svg|SN TH BE|Gestreifter Schild mit grünem Kranz, Adler und Bär auf einer Mauer|Striped shield with a green wreath, an eagle and a bear on a wall
+SH|land|Schleswig-Holstein|Schleswig-Holstein|DEU Schleswig-Holstein COA.svg|MV HE BB|Zwei blaue Löwen neben einem weißen Nesselblatt auf Rot|Two blue lions next to a white nettle leaf on red
+TH|land|Thüringen|Thuringia|Coat of arms of Thuringia.svg|HE SN BY|Gestreifter Löwe auf blauem Schild mit weißen Sternen|Striped lion on a blue shield with white stars
+
+# Staaten: leicht
+DEU|staat|Deutschland|Germany|Coat of arms of Germany.svg|AUT POL ALB|Schwarzer Adler auf goldenem Schild|Black eagle on a golden shield
+GBR|staat|Vereinigtes Königreich|United Kingdom|Coat of arms of the United Kingdom (2024, lesser arms).svg|CAN NLD DNK|Gevierter Schild zwischen Löwe und Einhorn|Quartered shield between a lion and a unicorn
+USA|staat|USA|United States|Greater coat of arms of the United States.svg|MEX RUS POL|Weißkopfseeadler mit gestreiftem Brustschild, Zweig und Pfeilen|Bald eagle with a striped shield, a branch and arrows
+RUS|staat|Russland|Russia|Coat of Arms of the Russian Federation.svg|ALB POL AUT|Goldener Doppeladler auf rotem Schild|Golden double-headed eagle on a red shield
+MEX|staat|Mexiko|Mexico|Coat of arms of Mexico.svg|USA ESP PRT|Adler mit einer Schlange auf einem Kaktus|Eagle with a snake on a cactus
+POL|staat|Polen|Poland|Herb Polski.svg|AUT RUS ALB|Weißer Adler mit goldener Krone auf rotem Schild|White eagle with a golden crown on a red shield
+AUT|staat|Österreich|Austria|Coat of arms of Austria.svg|DEU POL ALB|Schwarzer Adler mit Hammer, Sichel und gesprengten Ketten|Black eagle with a hammer, a sickle and broken chains
+ESP|staat|Spanien|Spain|Escudo de España (variant).svg|PRT MEX HUN|Gekrönter Schild zwischen zwei Säulen|Crowned shield between two pillars
+IRL|staat|Irland|Ireland|Coat of arms of Ireland.svg|GBR PRT HRV|Goldene Harfe auf blauem Schild|Golden harp on a blue shield
+HRV|staat|Kroatien|Croatia|Coat of arms of Croatia.svg|HUN POL ALB|Rot-weiß karierter Schild mit fünf kleinen Schilden darüber|Red and white chequered shield topped by five small shields
+
+# Staaten: mittel
+CAN|staat|Kanada|Canada|Arms of Canada.svg|GBR NLD SWE|Schild mit Löwen, Harfe, Lilien und Ahornblättern|Shield with lions, a harp, lilies and maple leaves
+NLD|staat|Niederlande|Netherlands|Royal coat of arms of the Netherlands.svg|GBR SWE NOR|Löwe mit Schwert und Pfeilbündel unter einem Wappenmantel|Lion with a sword and arrows below a heraldic mantle
+SWE|staat|Schweden|Sweden|Lesser coat of arms of Sweden.svg|DNK NOR NLD|Drei goldene Kronen auf blauem Schild|Three golden crowns on a blue shield
+DNK|staat|Dänemark|Denmark|National coat of arms of Denmark.svg|NOR SWE GBR|Drei blaue Löwen und rote Herzen auf goldenem Schild|Three blue lions and red hearts on a golden shield
+NOR|staat|Norwegen|Norway|Coat of arms of Norway.svg|DNK SWE NLD|Goldener Löwe mit Axt auf rotem Schild|Golden lion with an axe on a red shield
+PRT|staat|Portugal|Portugal|Coat of arms of Portugal.svg|ESP MEX HRV|Schild vor einer Armillarsphäre, umrahmt von Zweigen|Shield in front of an armillary sphere, framed by branches
+HUN|staat|Ungarn|Hungary|Coat of arms of Hungary.svg|HRV PRT ESP|Streifen und Doppelkreuz unter einer Krone mit schiefem Kreuz|Stripes and a double cross below a crown with a tilted cross
+ALB|staat|Albanien|Albania|Coat of arms of Albania.svg|RUS AUT POL|Schwarzer Doppeladler auf rotem Schild|Black double-headed eagle on a red shield
+CHN|staat|China|China|中華人民共和國國徽.svg|IND RUS MEX|Torbau unter fünf Sternen in einem Ährenkranz|Gate building below five stars in a wreath of grain
+IND|staat|Indien|India|Emblem of India.svg|CHN PRT MEX|Säulenkapitell mit Löwen über einer Inschrift|Capital of a column with lions above an inscription
