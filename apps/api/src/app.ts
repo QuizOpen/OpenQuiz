@@ -5,7 +5,7 @@ import { routePath } from 'hono/route';
 import { z, ZodError } from 'zod';
 import { assetLinks } from './app-links';
 import { pickLanguage } from './i18n';
-import { MAX_REPORT_COMMENT, REPORT_REASONS, STREAK, avatarOf, dayKey, formatAvatar, levelProgress, permissionsOf, streakStatus, streakWeek } from '@openquiz/core';
+import { MAX_REPORT_COMMENT, QUESTION_TYPES_PARAM, REPORT_REASONS, STREAK, avatarOf, parseQuestionTypes, dayKey, formatAvatar, levelProgress, permissionsOf, streakStatus, streakWeek } from '@openquiz/core';
 import {
   AuthError,
   DomainError,
@@ -127,7 +127,7 @@ export const SESSION_COOKIE = 'oq_session';
 
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 
-type Env = { Variables: { account: Account | null; token: string | null } };
+type Env = { Variables: { account: Account | null; token: string | null; questionTypes: string[] } };
 
 /** Serie, wie sie heute gilt, in den Feldern der Kontosicht. */
 function streak(a: Account, today: string) {
@@ -237,7 +237,10 @@ export function createApp(ctx: ApiContext) {
     c.set('token', token);
     // Das Postfach fragt die F-Droid-App im Hintergrund ab (die Weboberfläche nie): keine Aktivität des Spielers.
     const background = c.req.path === '/api/notifications';
-    c.set('account', token ? await getSessionAccount(services.db, token, now(), { background }) : null);
+    // Was die Oberfläche darstellen kann; alte Apps melden nichts und können nur Text.
+    const questionTypes = parseQuestionTypes(c.req.query(QUESTION_TYPES_PARAM));
+    c.set('questionTypes', questionTypes);
+    c.set('account', token ? await getSessionAccount(services.db, token, now(), { background, questionTypes }) : null);
     await next();
   };
   app.use('/api/*', loadSession);
@@ -604,11 +607,11 @@ export function createApp(ctx: ApiContext) {
 
     .post('/api/games/:id/category', async (c) => {
       const { categoryId } = await json(c, categorySchema);
-      return c.json(await chooseCategory(services.games, gameId(c), requireAccount(c).id, categoryId));
+      return c.json(await chooseCategory(services.games, gameId(c), requireAccount(c).id, categoryId, c.get('questionTypes')));
     })
 
     .get('/api/games/:id/question', async (c) =>
-      c.json(await startQuestion(services.games, gameId(c), requireAccount(c).id)),
+      c.json(await startQuestion(services.games, gameId(c), requireAccount(c).id, c.get('questionTypes'))),
     )
 
     .get('/api/games/:id/rounds/:round/review', async (c) => {

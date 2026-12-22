@@ -35,7 +35,7 @@ Eine solche ist `0025_obmanns_wording.sql`: Wo „Obmanns Kinder“ dieselbe Fra
 Frage diese Fassung (Liste: `scripts/questions/data/obmanns-tausch.txt`). Die eigenen Fragen aus `de-seed.json` und
 `de-quiz.json` bleiben dabei bis auf zwei unverändert.
 Ebenso spielt `0026_food_questions.sql` die Fragen aus `de-food.json` und `en-food.json` ein, und
-`0034_sport_questions.sql` die aus `de-sport.json` und `en-sport.json` und `0041_compare_questions.sql` die aus
+`0034_sport_questions.sql` die aus `de-sport.json` und `en-sport.json` und `0042_compare_questions.sql` die aus
 `de-compare.json` und `en-compare.json`.
 
 ## Zusätzliche Fragen

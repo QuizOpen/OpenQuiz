@@ -22,13 +22,15 @@ export interface Account {
   streakBridged: string[];
   /** Am Abend warnen, wenn die Serie zu reißen droht. */
   streakWarning: boolean;
+  /** Fragetypen, die seine zuletzt benutzte Oberfläche darstellen kann. */
+  questionTypes: string[];
   createdAt: Date;
   lastSeenAt: Date;
 }
 
 export const ACCOUNT_COLUMNS = `id, nickname, avatar, email::text AS email, is_guest, is_admin, elo, xp, level_seen,
   games_played, accepted_contributions, rejected_contributions, streak_days, last_played_on::text AS last_played_on, streak_shields, longest_streak, streak_bridged::text[] AS streak_bridged, streak_warning,
-  created_at, last_seen_at`;
+  question_types, created_at, last_seen_at`;
 
 export function mapAccount(row: Record<string, any>): Account {
   return {
@@ -50,6 +52,7 @@ export function mapAccount(row: Record<string, any>): Account {
     longestStreak: row.longest_streak,
     streakBridged: row.streak_bridged,
     streakWarning: row.streak_warning,
+    questionTypes: row.question_types,
     createdAt: new Date(row.created_at),
     lastSeenAt: new Date(row.last_seen_at),
   };

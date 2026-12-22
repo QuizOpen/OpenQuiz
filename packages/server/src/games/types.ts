@@ -10,6 +10,7 @@ export type GameErrorCode =
   | 'not_found'
   | 'forbidden'
   | 'invalid_state'
+  | 'update_required'
   | 'limit_reached'
   | 'blocked'
   | 'not_enough_questions'

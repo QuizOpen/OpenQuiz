@@ -60,6 +60,7 @@ erDiagram
         integer longest_streak "längste Serie"
         date_array streak_bridged "per Schutztag überbrückte Tage"
         boolean streak_warning "Serien-Warnung am Abend"
+        text_array question_types "Fragetypen der zuletzt benutzten Oberfläche"
         date streak_warned_on "optional, letzte Warnung"
         date reminded_on "optional, Tag der letzten Erinnerung"
         integer level_seen "Level der zuletzt gezeigten Medaille"
@@ -138,6 +139,7 @@ erDiagram
         text name
         text language
         integer position
+        text question_type "Fragetyp aller ihrer Fragen"
     }
     questions {
         uuid id PK

@@ -28,15 +28,17 @@ export async function createSession(
 export const LAST_SEEN_RESOLUTION_MS = 60 * 60_000;
 
 /**
- * Liefert das Konto zur Sitzung oder `null`. Vermerkt nebenbei die letzte Aktivität (gedrosselt).
+ * Liefert das Konto zur Sitzung oder `null`. Vermerkt nebenbei die letzte Aktivität (gedrosselt) und, sobald sie
+ * sich ändern, die `questionTypes`, die die anfragende Oberfläche meldet: Der nächste Partiestart fragt danach.
  * `background`: Die Anfrage kommt von einem Gerät ohne Zutun des Spielers. Dann zählt sie nur für
- * `last_seen_at` (das Konto wird noch benutzt), nicht für `last_active_at` (der Spieler war da).
+ * `last_seen_at` (das Konto wird noch benutzt), nicht für `last_active_at` (der Spieler war da), und da sie nicht
+ * aus der Oberfläche kommt, sagt sie nichts über die Fragetypen.
  */
 export async function getSessionAccount(
   db: Queryable,
   token: string,
   now: Date,
-  opts: { background?: boolean } = {},
+  opts: { background?: boolean; questionTypes?: string[] } = {},
 ): Promise<Account | null> {
   const { rows } = await db.query(
     `SELECT ${ACCOUNT_COLUMNS}, last_active_at FROM accounts
@@ -47,6 +49,11 @@ export async function getSessionAccount(
   const row = rows[0];
   if (!row) return null;
   const account = mapAccount(row);
+  const types = opts.background ? undefined : opts.questionTypes;
+  if (types && types.join() !== account.questionTypes.join()) {
+    await db.query('UPDATE accounts SET question_types = $2 WHERE id = $1', [row.id, types]);
+    account.questionTypes = types;
+  }
   const stale = (at: Date) => now.getTime() - at.getTime() >= LAST_SEEN_RESOLUTION_MS;
   const active = !opts.background && stale(new Date(row.last_active_at));
   if (!active && !stale(account.lastSeenAt)) return account;

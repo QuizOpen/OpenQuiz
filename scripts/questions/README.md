@@ -73,7 +73,7 @@ fragt das Skript bei Wikidata ab und legt sie in der Ablage ab. Mit denselben ab
 Dateien; neu abgefragt können sich Werte und damit Fragen ändern. Regeln für die falschen Antworten: bei Reihenfolge
 mindestens drei Jahre Abstand (Gemälde fünf, Amtsantritte und Beitritte eins), bei höher oder tiefer mindestens 10 %
 (Einwohner 25 %). Jedes Thema ergibt eine Frage je Richtung, weil der Fragetext eindeutig sein muss. Neue Fragen nach
-der Migration `0041_compare_questions.sql` erreichen bestehende Instanzen nur über eine weitere.
+der Migration `0042_compare_questions.sql` erreichen bestehende Instanzen nur über eine weitere.
 
 `near_dupes.py <datei> <andere dateien…>` listet inhaltliche Dubletten (gleiche richtige Antwort, ähnlicher
 Fragetext) in deutschen Dateien; so sind `opentdb-de-drop.txt` und `opentriviaqa-de-drop.txt` entstanden.
