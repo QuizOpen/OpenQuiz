@@ -355,7 +355,7 @@ def migration_sql(files: dict) -> str:
 -- Die Kategorie entsteht immer; die Fragen (data/questions/de-zoom.json und en-zoom.json) nur auf bestehenden
 -- Instanzen: Eine neue Datenbank bekommt sie über die Erstbefüllung (siehe 0010_initial_questions.sql). Doppelt ist
 -- eine Frage nur bei gleichem Text und gleichem Bild. Erzeugt mit scripts/questions/zoom_build.py.
-INSERT INTO categories (id, name, language, position, question_type) VALUES ('{CATEGORY}', 'Zoom', 'de', 15, 'zoom')
+INSERT INTO categories (id, name, language, position, question_type) VALUES ('{CATEGORY}', 'Zoom', 'de', 16, 'zoom')
 ON CONFLICT (id) DO NOTHING;
 
 WITH incoming (file, width, height, license, author, title, source_url, modified, focus_x, focus_y) AS (VALUES

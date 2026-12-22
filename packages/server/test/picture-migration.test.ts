@@ -71,7 +71,7 @@ describe('Flaggenfragen', () => {
   const twins = [['Indonesien', 'Monaco'], ['Tschad', 'Rumänien']];
 
   it('stellt nie zwei ununterscheidbare Flaggen gemeinsam zur Wahl', () => {
-    const both = de.questions.filter((q) => twins.some((pair) => pair.every((name) => [q.correct, ...q.wrong].includes(name))));
+    const both = de.questions.filter((q) => twins.some((pair) => pair.every((name) => [q.correct, ...q.wrong!].includes(name))));
     expect(both.map((q) => q.correct)).toEqual([]);
   });
 });

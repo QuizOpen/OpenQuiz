@@ -1,5 +1,6 @@
 import { GAME_CONFIG } from './config';
 import { acceptedZoomMs, pointFor, type DuelKind, type Point } from './duel';
+import { ORDERINGS } from './ordering';
 import type { PoolQuestion } from './selection';
 
 export type Slot = 0 | 1;
@@ -310,9 +311,9 @@ export interface AnswerResult {
 }
 
 /**
- * Beantwortet die gestartete Frage. `choice` ist der gespeicherte Antwort-Index (0..3) oder `null`
- * ohne Antwort; eine Schätzfrage hat keine Position, ihr Wert steht in `extra`. Die Zeit misst die Partie selbst
- * seit `startQuestion`; nach Limit plus Toleranz zählt die Antwort als falsch.
+ * Beantwortet die gestartete Frage. `choice` ist der gespeicherte Antwort-Index (0..3), bei Reihenfolge-Fragen die
+ * Nummer der Folge (0..23), oder `null` ohne Antwort; eine Schätzfrage hat keine Position, ihr Wert steht in `extra`.
+ * Die Zeit misst die Partie selbst seit `startQuestion`; nach Limit plus Toleranz zählt die Antwort als falsch.
  */
 export function answerQuestion(
   state: GameState,
@@ -324,8 +325,8 @@ export function answerQuestion(
   const { roundIndex, questionIndex, question } = openQuestion(state, slot);
   const estimating = question.duel === 'estimate';
   if (state.questionStartedAt === null) throw new GameRuleError('Die Frage wurde noch nicht gestartet', 'invalid_state');
-  const validChoice =
-    choice === null || (!estimating && Number.isInteger(choice) && choice >= 0 && choice < GAME_CONFIG.answersPerQuestion);
+  const choices = question.ordering ? ORDERINGS : GAME_CONFIG.answersPerQuestion;
+  const validChoice = choice === null || (!estimating && Number.isInteger(choice) && choice >= 0 && choice < choices);
   const validEstimate = extra.estimate === undefined || (estimating && Number.isFinite(extra.estimate));
   if (!validChoice || !validEstimate) throw new GameRuleError('Ungültige Antwort');
   const elapsedMs = Math.max(0, now - state.questionStartedAt);

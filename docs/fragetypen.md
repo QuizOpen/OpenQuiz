@@ -1,6 +1,6 @@
 # Neue Fragetypen ohne Ton
 
-Status: **beschlossen (Dezember 2026); umgesetzt sind die Arbeitspakete 1 bis 3, 5 und 7**. Zurückgestellte und verworfene Ideen: [ideen.md](ideen.md). Begriffe: [Glossar](../GLOSSARY.md).
+Status: **beschlossen (Dezember 2026); umgesetzt sind die Arbeitspakete 1 bis 3, 5, 7 und 8**. Zurückgestellte und verworfene Ideen: [ideen.md](ideen.md). Begriffe: [Glossar](../GLOSSARY.md).
 
 ## Fragetypen und Kategorien
 
@@ -28,6 +28,13 @@ Außerdem kommen in die **bestehenden** Kategorien Fragen mit vier Antworten: Re
 | Zahlen und Daten | Wikidata, CC0 | Stand der Zahl festhalten |
 
 Kein Material mit Verbot kommerzieller Nutzung, solange sich genug freies findet. Bildfragen erstellt anfangs nur das Projekt, ohne Upload durch Spieler.
+
+## Reihenfolge
+
+- Sortiert wird durch Antippen, ohne Ziehen, für Finger, Maus, Tastatur und Screenreader gleich: Jeder Eintrag bekommt die nächste Nummer, nochmal antippen nimmt sie zurück. „Fertig“ geht erst mit allen vier; wer dann die 20 Sekunden verpasst, hat nichts abgegeben.
+- Die Auflösung zeigt die richtige Folge mit den Werten, nach denen sortiert wird. Gespeichert sind die vier Einträge in dieser Folge (`question_versions.answers`) und die Werte daneben (`answer_values`); jeder Spieler sieht sie in eigener Mischung.
+- Die abgegebene Folge ist eine Zahl (`answer_log.choice`, 0 = richtig), deshalb bleiben Wertung, Trefferquote und Band wie heute. Eine Verteilung je Antwort und den Hinweis „auffällig“ gibt es nicht.
+- Die Fragen stammen aus Wikidata, die Tiergewichte aus EltonTraits 1.0, beide CC0 ([Generator](../scripts/questions/order_build.py)). Höchstens die Hälfte sortiert nach Jahreszahlen; Einwohnerzahlen tragen den Stand im Fragetext.
 
 ## Duellfragen
 
@@ -94,5 +101,5 @@ Jedes Paket läuft in eigenem Branch und eigenem Chat.
 | 5 | Wertung im Duell (Punkt erst, wenn beide geantwortet haben) | 1 | |
 | 6 | Kategorie „Schätzen“ mit Regler | 5 | Grenzwerte (nicht so wählen, dass die Lösung in der Mitte liegt), lineare oder logarithmische Skala |
 | 7 | Kategorie „Zoom“ | 2, 5 | |
-| 8 | Kategorie „Reihenfolge“ | 1 | Bedienung beim Sortieren, Zeitlimit |
+| 8 | Kategorie „Reihenfolge“ | 1 | |
 | 9 | Fragen mit vier Antworten: Reihenfolge, Schätzen, höher oder tiefer | – | |

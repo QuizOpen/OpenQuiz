@@ -131,6 +131,7 @@ const CATALOG = {
   'Es werden genau 3 falsche Antworten benötigt': 'Exactly 3 wrong answers are required',
   'Jede Antwort muss 1 bis 100 Zeichen lang sein': 'Each answer must be 1 to 100 characters long',
   'Die Antworten müssen verschieden sein': 'The answers must be different',
+  'Jeder Eintrag braucht einen Wert von 1 bis 30 Zeichen': 'Each entry needs a value of 1 to 30 characters',
   'Die richtige Antwort muss einer der vier Antworten sein': 'The correct answer must be one of the four answers',
   'Diese Frage kann nicht gemeldet werden': 'This question cannot be reported',
   'Du kannst nur Fragen melden, die du im Spiel gesehen hast': 'You can only report questions you have seen in a game',

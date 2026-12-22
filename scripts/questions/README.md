@@ -64,6 +64,10 @@ lässt weg, was es in einer anderen Datei schon gibt.
 Stadien, Sportlerinnen und Sportler). Prüfen, Dublettensuche und Schreiben teilt es sich mit `food_build.py` in
 `own_common.py`.
 
+`order_build.py <cache> <data/questions>` erzeugt `de-order.json` und `en-order.json` (**Reihenfolge-Fragen**) aus Wikidata und, für
+Tiergewichte, aus EltonTraits 1.0 (CC0, wird nach `<cache>` geladen); die Themen samt Namen, die abweichen, stehen in `order_data.py`. `<cache>` hält die Abfrageergebnisse, `--table` zeigt die
+Werte zum Gegenlesen. Aufruf mit `python3 -B`, damit kein `__pycache__` entsteht.
+
 `quiz_build.py <data/questions>` erzeugt `de-quiz.json` und `en-quiz.json` aus Tabellen im Skript (Nachbarländer werden gegen
 Nachbarlisten geprüft, Dubletten gegenüber allen anderen Dateien entfernt und angezeigt). Es braucht die übrigen Dateien im Zielordner.
 

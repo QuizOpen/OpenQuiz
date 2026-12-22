@@ -7,6 +7,7 @@ import {
   canReviewSubmission,
   decideContribution as decisionEffects,
   questionTypeHasImage,
+  questionTypeIsOrdering,
   reportWeight,
   shouldLockQuestion,
   totalReportWeight,
@@ -240,7 +241,7 @@ export async function proposeCorrection(
     if (mine.rowCount) throw new QuestionError('invalid_state', 'Du hast für diese Frage schon eine Korrektur eingereicht');
 
     const current = await loadVersion(tx, questionId, question.current_version);
-    const content = validateContent(input, current.image);
+    const content = validateContent({ ...input, values: input.values ?? current.values }, current.image, current.values !== null);
     if (sameContent(current, content)) {
       throw new QuestionError('invalid_input', 'Die Korrektur ändert nichts');
     }
@@ -632,7 +633,7 @@ export async function adminListQuestions(
   // Eine Runde hat je Frage eine Zeile pro antwortendem Spieler, deshalb zählen die Runden, nicht die Zeilen.
   const { rows } = await deps.db.query<Record<string, any>>(
     `SELECT q.id, q.category_id, q.language, q.status, q.origin, q.created_at, v.text, v.answers, v.correct_index, v.source,
-            ${IMAGE_COLUMNS},
+            v.answer_values, ${IMAGE_COLUMNS},
             (SELECT count(*)::int FROM question_reports r WHERE r.question_id = q.id) AS report_count,
             COALESCE(p.n, 0) AS plays
        FROM questions q JOIN question_versions v ON v.question_id = q.id AND v.version = q.current_version
@@ -645,7 +646,7 @@ export async function adminListQuestions(
   );
   const stats = await loadQuestionStats(deps.db, rows.map((r) => r.id));
   const pending = await deps.db.query<Record<string, any>>(
-    `SELECT c.id, c.question_id, c.author_id, a.nickname, v.text, v.answers, v.correct_index, v.source, ${IMAGE_COLUMNS}
+    `SELECT c.id, c.question_id, c.author_id, a.nickname, v.text, v.answers, v.correct_index, v.source, v.answer_values, ${IMAGE_COLUMNS}
        FROM contributions c
        JOIN accounts a ON a.id = c.author_id
        JOIN question_versions v ON v.question_id = c.question_id AND v.version = c.version
@@ -691,12 +692,13 @@ export async function adminEditQuestion(
     const question = q.rows[0];
     if (!question) throw new QuestionError('not_found', 'Frage nicht gefunden');
     const current = await loadVersion(tx, questionId, question.current_version);
-    const content = validateContent(input, current.image);
+    const content = validateContent({ ...input, values: input.values ?? current.values }, current.image, current.values !== null);
     if (input.categoryId && input.categoryId !== question.category_id) {
       const type = await categoryType(tx, input.categoryId);
       if (!type) throw new QuestionError('invalid_input', 'Unbekannte Kategorie');
-      // Sonst bekäme eine Oberfläche in dieser Kategorie ein Bild, das sie nicht zeigen kann, oder keines, wo eines hingehört.
-      if (questionTypeHasImage(type) !== Boolean(current.image)) {
+      // Sonst bekäme eine Oberfläche in dieser Kategorie ein Bild, das sie nicht zeigen kann, oder keines, wo eines
+      // hingehört; ebenso bei den Werten einer Reihenfolge-Frage.
+      if (questionTypeHasImage(type) !== Boolean(current.image) || questionTypeIsOrdering(type) !== (current.values !== null)) {
         throw new QuestionError('invalid_input', 'Die Frage passt nicht zum Fragetyp der Kategorie');
       }
       await tx.query('UPDATE questions SET category_id = $2 WHERE id = $1', [questionId, input.categoryId]);
