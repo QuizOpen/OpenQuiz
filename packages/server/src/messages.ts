@@ -117,6 +117,7 @@ const CATALOG = {
   'Der Alternativtext darf die richtige Antwort nicht nennen': 'The alternative text must not name the correct answer',
   'Ungültiger Name der Bilddatei': 'Invalid name of the image file',
   'Ungültige Bildmaße': 'Invalid image dimensions',
+  'Ungültiger Startpunkt im Bild': 'Invalid starting point in the image',
   'Unbekannte Bildlizenz "{license}"': 'Unknown image licence "{license}"',
   'Für diese Bildlizenz fehlt der Urheber': 'This image licence requires an author',
   'Die Bildquelle muss eine http(s)-Adresse sein': 'The image source must be an http(s) address',

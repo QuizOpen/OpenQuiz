@@ -35,6 +35,8 @@ export interface ImportImage {
   title?: string;
   sourceUrl?: string;
   modified?: boolean;
+  /** Nur bei Zoomfragen: Startpunkt `[x, y]` als Anteil von Breite und Höhe. */
+  focus?: [number, number];
 }
 
 export interface ImportOptions {
@@ -75,11 +77,16 @@ export function checkImage(image: ImportImage): QuestionImage {
   if (sourceUrl !== null && !/^https?:\/\/\S+$/.test(sourceUrl)) {
     throw new QuestionError('invalid_input', 'Die Bildquelle muss eine http(s)-Adresse sein');
   }
+  const focus = image.focus ?? null;
+  if (focus !== null && !(Array.isArray(focus) && focus.length === 2 && focus.every((n) => typeof n === 'number' && n >= 0 && n <= 1))) {
+    throw new QuestionError('invalid_input', 'Ungültiger Startpunkt im Bild');
+  }
   return {
     file: image.file,
     alt: image.alt,
     width: image.width,
     height: image.height,
+    focus: focus && { x: focus[0], y: focus[1] },
     credit: {
       author,
       license: image.license,
@@ -145,9 +152,9 @@ export async function importQuestions(db: Db, file: ImportFile, opts: ImportOpti
         if (image) {
           const c = image.credit;
           await tx.query(
-            `INSERT INTO images (file, width, height, license, author, title, source_url, modified)
-             VALUES ($1, $2, $3, $4, $5, $6, $7, $8) ON CONFLICT (file) DO NOTHING`,
-            [image.file, image.width, image.height, c.license, c.author, c.title, c.sourceUrl, c.modified],
+            `INSERT INTO images (file, width, height, license, author, title, source_url, modified, focus_x, focus_y)
+             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) ON CONFLICT (file) DO NOTHING`,
+            [image.file, image.width, image.height, c.license, c.author, c.title, c.sourceUrl, c.modified, image.focus?.x ?? null, image.focus?.y ?? null],
           );
         }
         await tx.query(

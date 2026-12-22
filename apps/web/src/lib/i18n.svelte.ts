@@ -1204,6 +1204,7 @@ const CATEGORIES_EN: Record<string, string> = {
   politik: 'Politics & Society',
   aktuelles: 'Current Affairs',
   bilderraetsel: 'Picture Puzzles',
+  zoom: 'Zoom',
 };
 
 const DICTS: Record<Lang, Record<Key, Msg>> = { de, en };

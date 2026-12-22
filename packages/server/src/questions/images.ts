@@ -18,6 +18,8 @@ export interface QuestionImage {
   alt: string;
   width: number;
   height: number;
+  /** Startpunkt einer Zoomfrage als Anteil von Breite und Höhe, sonst `null`. */
+  focus: { x: number; y: number } | null;
   credit: ImageCredit;
 }
 
@@ -27,14 +29,15 @@ export interface OpenQuestionImage extends Omit<QuestionImage, 'credit'> {
 }
 
 /** Wählt die Felder einzeln aus, damit kein neues Feld von allein vor der Antwort sichtbar wird. */
-export function openImage({ file, alt, width, height, credit }: QuestionImage): OpenQuestionImage {
+export function openImage({ file, alt, width, height, focus, credit }: QuestionImage): OpenQuestionImage {
   const { author, license } = credit;
-  return { file, alt, width, height, credit: imageNeedsCredit(license) ? { author, license } : null };
+  return { file, alt, width, height, focus, credit: imageNeedsCredit(license) ? { author, license } : null };
 }
 
 /** Spalten und Verknüpfung für Abfragen auf `question_versions v`; `mapImage` liest sie. */
 export const IMAGE_COLUMNS = `v.image, v.image_alt, i.width AS image_width, i.height AS image_height, i.license AS image_license,
-  i.author AS image_author, i.title AS image_title, i.source_url AS image_source_url, i.modified AS image_modified`;
+  i.author AS image_author, i.title AS image_title, i.source_url AS image_source_url, i.modified AS image_modified,
+  i.focus_x AS image_focus_x, i.focus_y AS image_focus_y`;
 export const IMAGE_JOIN = 'LEFT JOIN images i ON i.file = v.image';
 
 export function mapImage(row: Record<string, any>): QuestionImage | null {
@@ -44,6 +47,7 @@ export function mapImage(row: Record<string, any>): QuestionImage | null {
     alt: row.image_alt,
     width: row.image_width,
     height: row.image_height,
+    focus: row.image_focus_x === null ? null : { x: row.image_focus_x, y: row.image_focus_y },
     credit: {
       author: row.image_author ?? null,
       license: row.image_license,

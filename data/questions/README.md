@@ -25,7 +25,7 @@ Fragen werden als JSON importiert (`npm run import-questions -w @openquiz/api --
 
 ## Bildfragen
 
-Fragen einer Kategorie mit Fragetyp `image` haben zusätzlich `image`, alle anderen nie:
+Fragen einer Kategorie mit Fragetyp `image` oder `zoom` haben zusätzlich `image`, alle anderen nie:
 
 ```json
 {
@@ -39,12 +39,16 @@ Fragen einer Kategorie mit Fragetyp `image` haben zusätzlich `image`, alle ande
 ```
 
 `file`, `alt`, `width`, `height` und `license` sind Pflicht, `author` bei allen Lizenzen außer `PD` und `CC0 1.0`.
-`alt` darf die richtige Antwort nicht nennen. Doppelt ist eine Frage nur bei gleichem Text und gleichem Bild. Regeln für
+Zoomfragen haben außerdem `focus`: `[x, y]` als Anteil von Breite und Höhe, dort beginnt der
+Ausschnitt. `alt` darf die richtige Antwort nicht nennen. Doppelt ist eine Frage nur bei gleichem Text und gleichem Bild. Regeln für
 die Datei selbst: [../images/README.md](../images/README.md).
 
 `de-bilder.json` und `en-bilder.json` sind die Kategorie „Bilderrätsel“: je 127 Flaggen (die 100 bevölkerungsreichsten
 Staaten nach Weltbank 2024 samt Taiwan und alle in Europa) und 120 Umrisse (alle Staaten ab 100.000 km² und 15 kleinere mit markanter Form). Bestehende
 Instanzen bekommen sie mit der Migration `0044_picture_puzzles.sql`.
+
+`de-zoom.json` und `en-zoom.json` sind die Kategorie „Zoom“, je ein Foto pro Frage. Bestehende Instanzen bekommen sie mit
+der Migration `0049_zoom_category.sql`.
 
 ## Erstbefüllung
 
@@ -73,6 +77,7 @@ Jede Frage trägt ihre Quelle im Feld `source`.
 | `de-learnclash.json` / `en-learnclash.json` | 51 / 69 | [LearnClash Open Trivia](https://github.com/Pluxia-GmbH/learnclash-open-trivia): kuratierte Auswahl, Antworten gekürzt, falsche Antworten ergänzt | CC BY 4.0 |
 | `de-wikidata.json` / `en-wikidata.json` | 515 / 646 | Aus [Wikidata](https://www.wikidata.org) erzeugt (Hauptstädte, Währungen, Elemente, Romane, Gemälde, Opern, Filme, Monde, Berge, Welterbe, Literaturnobelpreis, Landeshauptstädte, Flüsse) | CC0 1.0 |
 | `de-bilder.json` / `en-bilder.json` | 247 / 247 | Eigene Bildfragen zu Flaggen ([Wikimedia Commons](https://commons.wikimedia.org/)) und Länderumrissen ([Natural Earth](https://www.naturalearthdata.com/), Grenzen in deutscher Sicht); Bilder gemeinfrei, erzeugt mit `scripts/questions/picture_build.py` | Fragen CC BY-SA 4.0, Bilder gemeinfrei |
+| `de-zoom.json` / `en-zoom.json` | 254 / 254 | Eigene Zoomfragen zu Fotos von [Wikimedia Commons](https://commons.wikimedia.org/) (Tiere, Bauwerke, Landschaften, Obst, Gemüse, Speisen, Pflanzen, Instrumente, Werkzeug, Dinge, Fahrzeuge), erzeugt mit `scripts/questions/zoom_build.py` | Fragen CC BY-SA 4.0, Fotos je Bild (PD, CC0, CC BY, CC BY-SA) |
 | `en-opentdb.json` | 2349 | [Open Trivia Database](https://opentdb.com), nur geprüfte Fragen; ohne zeitabhängige, „All of the above“- und sehr spezielle Popkultur-Fragen | CC BY-SA 4.0 |
 | `de-opentdb.json` | 1229 | Open Trivia Database, ins Deutsche übersetzt (deutsche Werktitel, metrische Einheiten) und für ein deutsches Publikum ausgewählt | CC BY-SA 4.0 |
 | `de-quizfragen.json` | 477 | [nicoruti/quizfragen](https://github.com/nicoruti/quizfragen), gesammelt aus Wer-wird-Millionär-Nachbauten (Patrick-DE/OOT_WWM, PatrikLeg/WerWirdMillionaer); Schweizer Schreibweise angepasst, falsche Lösungen der Vorlage korrigiert | **unklar** (keine Lizenzangabe) |

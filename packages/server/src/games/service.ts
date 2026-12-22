@@ -893,6 +893,7 @@ export async function startQuestion(
         text: content.text,
         answers: order.map((i) => content.answers[i]!),
         image: content.image && openImage(content.image),
+        duel: question.duel ?? null,
         secondsLimit: GAME_CONFIG.secondsPerQuestion,
         secondsLeft: Math.round(msLeft / 100) / 10,
       },

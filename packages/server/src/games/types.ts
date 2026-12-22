@@ -1,4 +1,4 @@
-import { GAME_CONFIG, type PlayerView } from '@openquiz/core';
+import { GAME_CONFIG, type DuelKind, type PlayerView } from '@openquiz/core';
 import type { ClubResult } from '../clubs/types';
 import type { MasteryAward } from '../progression/mastery';
 import type { Db } from '../db/types';
@@ -145,6 +145,8 @@ export interface QuestionForPlayer {
   answers: string[];
   /** Nur bei Bildfragen, ohne alles, was die Lösung verraten könnte. */
   image: OpenQuestionImage | null;
+  /** Bei Duellfragen die Art; eine Zoomfrage zeigt ihr Bild erst als Ausschnitt. Sonst `null`. */
+  duel: DuelKind | null;
   secondsLimit: number;
   secondsLeft: number;
 }

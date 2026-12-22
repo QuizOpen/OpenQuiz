@@ -40,7 +40,7 @@
     {
       load: () => api('GET', '/games/:id', { params: { id } }),
       startQuestion: () => api('GET', '/games/:id/question', { params: { id } }),
-      answer: (choice) => api('POST', '/games/:id/answer', { params: { id }, body: { choice } }),
+      answer: (choice, clientMs) => api('POST', '/games/:id/answer', { params: { id }, body: { choice, clientMs } }),
       chooseCategory: (categoryId) => api('POST', '/games/:id/category', { params: { id }, body: { categoryId } }),
     },
     browserClock,
@@ -428,7 +428,7 @@
     {#if question}
       <!-- Vor dem Ergebnis: Die Auflösung der letzten Frage bleibt stehen, auch wenn die Partie schon vorbei ist. -->
       {@const n = question.questionIndex + 1}
-      <div class="turnview" class:pictured={!!question.image}>
+      <div class="turnview" class:pictured={!!question.image} class:zooming={question.duel === 'zoom'}>
         <div class="path" role="img" aria-label={t('game.questionOf', { n, total: question.totalQuestions })}>
           {#each { length: question.totalQuestions }, i}
             {#if i}<span class="link" class:done={i < n}></span>{/if}
@@ -448,7 +448,14 @@
           <p class="sr-only" role="status">{!feedback && timeLeft > 0 && timeLeft <= 5 ? t('game.timeAlmostUp') : ''}</p>
           <h2 class:long={question.text.length > LONG_QUESTION} tabindex="-1" use:focusQuestion>{question.text}</h2>
           {#if question.image}
-            <div class="qimage"><QuestionImage image={question.image} credit={feedback?.imageCredit ?? question.image.credit} /></div>
+            {#key question.questionId}
+              <div class="qimage">
+                <QuestionImage
+                  image={question.image}
+                  credit={feedback?.imageCredit ?? question.image.credit}
+                  zoom={question.duel === 'zoom' ? { from: ui.zoomFrom, revealed: !!feedback, onshown: turnFlow.imageShown } : null} />
+              </div>
+            {/key}
           {/if}
           <span class="secs" role="progressbar" aria-label={t('game.timeLeft')} aria-valuetext={t('game.seconds', { n: Math.ceil(timeLeft) })} aria-valuemin="0" aria-valuemax={question.secondsLimit} aria-valuenow={Math.ceil(timeLeft)}>{Math.ceil(timeLeft)} s</span>
         </div>
@@ -461,7 +468,7 @@
               {@const right = !!feedback && i === feedback.correctIndex}
               {@const wrong = !!feedback && i === feedback.choice && !feedback.correct}
               <li>
-                <button class="answer" class:ok={right} class:bad={wrong} class:crowded={mine && theirs} aria-disabled={busy || !!feedback} onclick={() => { played = true; void turnFlow.answer(i); }}
+                <button class="answer" class:ok={right} class:bad={wrong} class:crowded={mine && theirs} aria-disabled={busy || !!feedback || (question.duel === 'zoom' && ui.zoomFrom === null)} onclick={() => { played = true; void turnFlow.answer(i); }}
                   ><span class="node" aria-hidden="true">{right ? '✓' : wrong ? '✕' : LETTERS[i]}</span><span class="text">{text}{#if right || wrong}<span class="sr-only">{` (${t(right ? 'game.answerRight' : 'game.answerWrong')})`}</span>{/if}</span>{#if mine || theirs}<span class="pins"
                       >{#if mine}{@const time = zoomTime(feedback?.duel, 'mine')}<span class="pin"><Avatar id={me.id} avatar={me.avatar} flame={me.flame} size={32} label={t('game.youChose')} />{#if time}<span class="ptime">{time}</span>{/if}</span>{/if}{#if theirs}{@const time = zoomTime(feedback?.duel, 'theirs')}<span class="pin theirs"
                           ><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={32} label={t('game.opponentChose', { name: opponentName })} />{#if time}<span class="ptime">{time}</span>{/if}</span
@@ -704,6 +711,7 @@
   .question h2.long { font-size: 1.15rem; }
   /* Das Bild bekommt, was Kopf, Frage und vier Antworten vom Schirm übrig lassen. */
   .qimage { --image-height: clamp(6rem, 100dvh - 38rem, 30vh); max-width: 100%; }
+  .zooming .qimage { --image-height: clamp(7rem, 100dvh - 38rem, 36vh); width: 100%; display: grid; justify-items: center; }
   .rimage { --image-height: 9rem; }
   .secs { position: absolute; bottom: -0.75rem; background: var(--bg); border-radius: 999px; padding: 0 0.7rem; font-size: 1.1rem; font-variant-numeric: tabular-nums; color: var(--primary); }
   .answers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
@@ -716,6 +724,7 @@
     .pictured .question { gap: 0.35rem; min-height: 0; padding-top: 0.75rem; padding-bottom: 1.1rem; }
     .pictured .answer { min-height: 2.9rem; padding-top: 0.3rem; padding-bottom: 0.3rem; }
     .pictured .qimage { --image-height: clamp(6rem, 100dvh - 32rem, 30vh); }
+    .zooming .qimage { --image-height: clamp(7rem, 100dvh - 32rem, 36vh); }
   }
   .node { flex: none; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--primary) 45%, transparent); background: var(--card); font-size: 0.85rem; color: var(--primary); }
   .ok .node { background: var(--ok); border-color: var(--ok); color: var(--card); font-weight: 800; }

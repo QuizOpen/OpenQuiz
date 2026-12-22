@@ -15,12 +15,15 @@ function game(opts: { turn: 'mine' | 'theirs' | 'choose'; answered?: number }): 
   } as unknown as GameDetail;
 }
 
-const question = (secondsLeft = 20) => ({ questionId: 'q', secondsLeft, secondsLimit: 20 }) as unknown as Question;
+const question = (secondsLeft = 20, duel: Question['duel'] = null) => ({ questionId: 'q', secondsLeft, secondsLimit: 20, duel }) as unknown as Question;
 
 let view: TurnView;
 let turn: Turn;
 let calls: string[];
 let next: { load: GameDetail; answer: GameDetail; category: GameDetail };
+/** Die Frage, die der Server liefert, und die mit den Antworten gemeldeten Zeiten. */
+let served: Question;
+let reported: (number | undefined)[];
 let now: number;
 let tick: (() => void) | null;
 
@@ -37,14 +40,16 @@ beforeEach(() => {
   view = emptyTurnView();
   calls = [];
   now = 0;
+  served = question();
+  reported = [];
   tick = null;
   next = { load: game({ turn: 'mine' }), answer: game({ turn: 'mine', answered: 1 }), category: game({ turn: 'mine' }) };
   turn = createTurn(
     view,
     {
       load: async () => (calls.push('load'), next.load),
-      startQuestion: async () => (calls.push('question'), question()),
-      answer: async (choice) => (calls.push(`answer:${choice}`), { correct: true, correctIndex: 1, timedOut: false, game: next.answer } as unknown as AnswerOutcome),
+      startQuestion: async () => (calls.push('question'), served),
+      answer: async (choice, clientMs) => (reported.push(clientMs), calls.push(`answer:${choice}`), { correct: true, correctIndex: 1, timedOut: false, game: next.answer } as unknown as AnswerOutcome),
       chooseCategory: async (id) => (calls.push(`category:${id}`), next.category),
     },
     clock,
@@ -192,5 +197,56 @@ describe('Zug auf der Spielseite', () => {
     expect(view.started).toBe(false);
     expect(view.question).toBeNull();
     expect(view.error).toBe('Bitte aktualisiere die App');
+  });
+});
+
+describe('Zoomfrage', () => {
+  const start = async (secondsLeft = 20) => {
+    served = question(secondsLeft, 'zoom');
+    await turn.load();
+    await turn.start();
+  };
+
+  it('meldet die Zeit ab dem Moment, in dem das Bild zu sehen ist', async () => {
+    await start();
+    now = 900;
+    turn.imageShown(true);
+    expect(view.zoomFrom).toBe(0);
+    now = 4400;
+    await turn.answer(2);
+    expect(reported).toEqual([3500]);
+  });
+
+  it('macht nach einem Neuladen dort weiter, wo die Uhr des Servers steht', async () => {
+    await start(14);
+    turn.imageShown(true);
+    expect(view.zoomFrom).toBe(6000);
+    now = 1000;
+    await turn.answer(0);
+    expect(reported).toEqual([7000]);
+  });
+
+  it('nimmt keine Antwort, bevor das Bild da ist, wohl aber den Zeitablauf', async () => {
+    await start();
+    await turn.answer(1);
+    expect(reported).toEqual([]);
+    await turn.answer(null);
+    expect(reported).toEqual([undefined]);
+  });
+
+  it('überlässt die Zeit dem Server, wenn das Bild sich nicht laden lässt', async () => {
+    await start();
+    turn.imageShown(false);
+    now = 3000;
+    await turn.answer(1);
+    expect(reported).toEqual([undefined]);
+  });
+
+  it('meldet bei anderen Fragen keine Zeit', async () => {
+    await turn.load();
+    await turn.start();
+    turn.imageShown(true);
+    await turn.answer(1);
+    expect(reported).toEqual([undefined]);
   });
 });

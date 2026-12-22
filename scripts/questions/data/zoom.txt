@@ -1,0 +1,374 @@
+# Motive der Kategorie „Zoom“, gelesen von scripts/questions/zoom_build.py.
+#
+# Gruppe | Name de | Name en | Vorlage | Startpunkt
+#
+# Die falschen Antworten kommen aus derselben Gruppe. Vorlage ist der Titel eines Artikels der englischen Wikipedia
+# (dann gilt dessen Titelbild) oder `File:…` für eine bestimmte Datei auf Commons; Zeilen ohne Startpunkt sind nur
+# falsche Antworten. Startpunkt: `x,y` als Anteil von Breite und Höhe, die Mitte des ersten Ausschnitts; der zeigt je
+# Richtung ein Sechstel des Bilds.
+#
+# Nicht aufgenommen werden Personen, Kunstwerke, Wappen, Flaggen, Karten und sichtbare Markenlogos (die übrigen
+# Bildfragen und das Persönlichkeitsrecht).
+
+# Säugetiere
+saeugetier|Löwe|Lion|Lion|0.38,0.55
+saeugetier|Tiger|Tiger|Tiger|0.86,0.55
+saeugetier|Leopard|Leopard|Leopard|0.42,0.7
+saeugetier|Gepard|Cheetah|Cheetah|0.33,0.48
+saeugetier|Jaguar|Jaguar|Jaguar|
+saeugetier|Luchs|Lynx|Eurasian lynx|0.81,0.62
+saeugetier|Wolf|Wolf|Wolf|0.55,0.48
+saeugetier|Fuchs|Fox|Red fox|0.2,0.68
+saeugetier|Braunbär|Brown bear|Brown bear|0.36,0.4
+saeugetier|Eisbär|Polar bear|Polar bear|
+saeugetier|Großer Panda|Giant panda|Giant panda|0.52,0.55
+saeugetier|Roter Panda|Red panda|Red panda|0.15,0.76
+saeugetier|Koala|Koala|Koala|
+saeugetier|Känguru|Kangaroo|Red kangaroo|
+saeugetier|Elefant|Elephant|African bush elephant|0.24,0.7
+saeugetier|Giraffe|Giraffe|Giraffe|
+saeugetier|Zebra|Zebra|Plains zebra|0.89,0.52
+saeugetier|Nashorn|Rhinoceros|White rhinoceros|0.22,0.48
+saeugetier|Flusspferd|Hippopotamus|Hippopotamus|0.17,0.36
+saeugetier|Kamel|Camel|Bactrian camel|
+saeugetier|Alpaka|Alpaca|Alpaca|0.6,0.36
+saeugetier|Elch|Moose|Moose|0.24,0.48
+saeugetier|Rentier|Reindeer|Reindeer|0.42,0.15
+saeugetier|Rothirsch|Red deer|Red deer|0.33,0.15
+saeugetier|Steinbock|Ibex|Alpine ibex|0.55,0.4
+saeugetier|Bison|Bison|American bison|0.65,0.28
+saeugetier|Gorilla|Gorilla|Western gorilla|0.28,0.48
+saeugetier|Schimpanse|Chimpanzee|Chimpanzee|0.5,0.52
+saeugetier|Orang-Utan|Orangutan|Bornean orangutan|0.45,0.42
+saeugetier|Katta|Ring-tailed lemur|Ring-tailed lemur|0.75,0.3
+saeugetier|Faultier|Sloth|Brown-throated sloth|0.3,0.22
+saeugetier|Waschbär|Raccoon|Raccoon|0.2,0.72
+saeugetier|Dachs|Badger|European badger|0.62,0.45
+saeugetier|Igel|Hedgehog|European hedgehog|0.62,0.35
+saeugetier|Eichhörnchen|Squirrel|Red squirrel|0.35,0.35
+saeugetier|Biber|Beaver|Eurasian beaver|
+saeugetier|Otter|Otter|Eurasian otter|
+saeugetier|Erdmännchen|Meerkat|Meerkat|0.62,0.6
+saeugetier|Capybara|Capybara|Capybara|0.66,0.62
+saeugetier|Ameisenbär|Anteater|Giant anteater|
+saeugetier|Gürteltier|Armadillo|Nine-banded armadillo|0.7,0.45
+saeugetier|Fledermaus|Bat|Grey-headed flying fox|0.5,0.55
+saeugetier|Seehund|Harbor seal|Harbor seal|0.78,0.45
+saeugetier|Walross|Walrus|Walrus|0.7,0.7
+saeugetier|Delfin|Dolphin|Common bottlenose dolphin|0.33,0.24
+saeugetier|Tapir|Tapir|Malayan tapir|0.46,0.42
+saeugetier|Okapi|Okapi|Okapi|0.72,0.75
+saeugetier|Wildschwein|Wild boar|Wild boar|0.55,0.36
+
+# Vögel
+vogel|Flamingo|Flamingo|American flamingo|0.64,0.8
+vogel|Pfau|Peacock|Indian peafowl|0.2,0.76
+vogel|Uhu|Eagle owl|Eurasian eagle-owl|
+vogel|Schneeeule|Snowy owl|Snowy owl|
+vogel|Weißkopfseeadler|Bald eagle|Bald eagle|0.62,0.72
+vogel|Papageitaucher|Puffin|Atlantic puffin|0.58,0.75
+vogel|Pinguin|Penguin|King penguin|0.5,0.28
+vogel|Tukan|Toucan|Toco toucan|0.3,0.72
+vogel|Ara|Macaw|Scarlet macaw|0.75,0.72
+vogel|Eisvogel|Kingfisher|Common kingfisher|0.68,0.65
+vogel|Rotkehlchen|Robin|European robin|0.5,0.78
+vogel|Specht|Woodpecker|Great spotted woodpecker|0.7,0.68
+vogel|Storch|Stork|White stork|0.38,0.75
+vogel|Schwan|Swan|Mute swan|0.22,0.65
+vogel|Pelikan|Pelican|Great white pelican|0.36,0.6
+vogel|Strauß|Ostrich|Common ostrich|0.22,0.5
+vogel|Kolibri|Hummingbird|Ruby-throated hummingbird|
+vogel|Wiedehopf|Hoopoe|Eurasian hoopoe|0.35,0.58
+vogel|Graureiher|Grey heron|Grey heron|0.42,0.8
+vogel|Stockente|Mallard|Mallard|0.62,0.66
+
+# Reptilien und Amphibien
+reptil|Chamäleon|Chameleon|Panther chameleon|0.13,0.72
+reptil|Grüner Leguan|Green iguana|Green iguana|0.55,0.42
+reptil|Gecko|Gecko|Gold dust day gecko|0.12,0.5
+reptil|Krokodil|Crocodile|Nile crocodile|0.6,0.45
+reptil|Meeresschildkröte|Sea turtle|Green sea turtle|0.37,0.22
+reptil|Landschildkröte|Tortoise|Hermann's tortoise|0.4,0.4
+reptil|Kobra|Cobra|Indian cobra|0.2,0.8
+reptil|Python|Python|Green tree python|0.3,0.45
+reptil|Waran|Komodo dragon|Komodo dragon|0.75,0.55
+reptil|Laubfrosch|Tree frog|European tree frog|0.82,0.72
+reptil|Erdkröte|Common toad|Common toad|0.66,0.5
+reptil|Feuersalamander|Fire salamander|Fire salamander|0.17,0.25
+reptil|Axolotl|Axolotl|Axolotl|0.55,0.3
+reptil|Pfeilgiftfrosch|Poison dart frog|Dyeing poison dart frog|0.45,0.7
+
+# Meerestiere
+meer|Seepferdchen|Seahorse|Seahorse|0.18,0.73
+meer|Clownfisch|Clownfish|Ocellaris clownfish|0.25,0.6
+meer|Feuerfisch|Lionfish|Red lionfish|0.2,0.3
+meer|Kugelfisch|Pufferfish|Tetraodontidae|
+meer|Weißer Hai|Great white shark|Great white shark|0.56,0.22
+meer|Mantarochen|Manta ray|Reef manta ray|
+meer|Krake|Octopus|Common octopus|0.76,0.7
+meer|Qualle|Jellyfish|Aurelia aurita|0.28,0.72
+meer|Seestern|Starfish|Starfish|
+meer|Seeigel|Sea urchin|Sea urchin|0.62,0.38
+meer|Hummer|Lobster|European lobster|0.22,0.55
+meer|Krabbe|Crab|Sally Lightfoot crab|0.15,0.6
+meer|Buckelwal|Humpback whale|Humpback whale|0.42,0.52
+meer|Muräne|Moray eel|Moray eel|0.58,0.48
+
+# Insekten und Spinnen
+insekt|Marienkäfer|Ladybird|Coccinella septempunctata|0.4,0.66
+insekt|Honigbiene|Honey bee|Western honey bee|0.66,0.52
+insekt|Hummel|Bumblebee|Bombus terrestris|0.55,0.22
+insekt|Wespe|Wasp|Vespula germanica|
+insekt|Libelle|Dragonfly|Dragonfly|0.37,0.26
+insekt|Tagpfauenauge|Peacock butterfly|Aglais io|0.29,0.62
+insekt|Schwalbenschwanz|Swallowtail|Papilio machaon|0.36,0.8
+insekt|Monarchfalter|Monarch butterfly|Monarch butterfly|
+insekt|Gottesanbeterin|Praying mantis|Mantis religiosa|0.3,0.6
+insekt|Heuschrecke|Grasshopper|Grasshopper|0.55,0.75
+insekt|Ameise|Ant|Ant|0.44,0.45
+insekt|Hirschkäfer|Stag beetle|Lucanus cervus|
+insekt|Vogelspinne|Tarantula|Tarantula|0.75,0.28
+insekt|Kreuzspinne|Garden spider|Araneus diadematus|0.34,0.82
+insekt|Weinbergschnecke|Roman snail|Helix pomatia|0.25,0.38
+
+# Bauwerke
+bauwerk|Eiffelturm|Eiffel Tower|Eiffel Tower|0.5,0.65
+bauwerk|Kolosseum|Colosseum|Colosseum|0.22,0.45
+bauwerk|Taj Mahal|Taj Mahal|Taj Mahal|0.2,0.48
+bauwerk|Brandenburger Tor|Brandenburg Gate|Brandenburg Gate|0.62,0.64
+bauwerk|Kölner Dom|Cologne Cathedral|Cologne Cathedral|0.33,0.32
+bauwerk|Schloss Neuschwanstein|Neuschwanstein Castle|Neuschwanstein Castle|0.26,0.28
+bauwerk|Big Ben|Big Ben|Big Ben|0.5,0.78
+bauwerk|Tower Bridge|Tower Bridge|Tower Bridge|0.18,0.4
+bauwerk|Freiheitsstatue|Statue of Liberty|Statue of Liberty|0.53,0.6
+bauwerk|Golden Gate Bridge|Golden Gate Bridge|Golden Gate Bridge|0.08,0.7
+bauwerk|Sagrada Família|Sagrada Família|Sagrada Família|0.4,0.38
+bauwerk|Opernhaus Sydney|Sydney Opera House|Sydney Opera House|0.55,0.5
+bauwerk|Machu Picchu|Machu Picchu|Machu Picchu|0.45,0.76
+bauwerk|Stonehenge|Stonehenge|Stonehenge|0.2,0.55
+bauwerk|Pyramiden von Gizeh|Pyramids of Giza|Giza pyramid complex|0.55,0.45
+bauwerk|Sphinx von Gizeh|Great Sphinx of Giza|Great Sphinx of Giza|0.35,0.7
+bauwerk|Petra|Petra|Petra|0.25,0.3
+bauwerk|Angkor Wat|Angkor Wat|Angkor Wat|0.55,0.85
+bauwerk|Chinesische Mauer|Great Wall of China|Great Wall of China|0.22,0.55
+bauwerk|Christus der Erlöser|Christ the Redeemer|Christ the Redeemer (statue)|0.14,0.22
+bauwerk|Schiefer Turm von Pisa|Leaning Tower of Pisa|Leaning Tower of Pisa|0.5,0.6
+bauwerk|Petersdom|St. Peter's Basilica|St. Peter's Basilica|0.2,0.44
+bauwerk|Notre-Dame de Paris|Notre-Dame de Paris|Notre-Dame de Paris|0.44,0.55
+bauwerk|Arc de Triomphe|Arc de Triomphe|Arc de Triomphe|0.63,0.72
+bauwerk|Akropolis|Acropolis of Athens|Parthenon|
+bauwerk|Hagia Sophia|Hagia Sophia|Hagia Sophia|0.16,0.45
+bauwerk|Basilius-Kathedrale|Saint Basil's Cathedral|Saint Basil's Cathedral|0.38,0.45
+bauwerk|Alhambra|Alhambra|Alhambra|0.35,0.52
+bauwerk|Mont-Saint-Michel|Mont-Saint-Michel|Mont-Saint-Michel|0.68,0.78
+bauwerk|Burj Khalifa|Burj Khalifa|Burj Khalifa|0.48,0.45
+bauwerk|Empire State Building|Empire State Building|Empire State Building|
+bauwerk|Kapitol in Washington|United States Capitol|United States Capitol|0.25,0.72
+bauwerk|Weißes Haus|White House|White House|
+bauwerk|Reichstagsgebäude|Reichstag building|Reichstag building|
+bauwerk|Frauenkirche Dresden|Dresden Frauenkirche|Frauenkirche, Dresden|0.45,0.45
+bauwerk|Elbphilharmonie|Elbphilharmonie|Elbphilharmonie|0.55,0.22
+bauwerk|Holstentor|Holsten Gate|Holstentor|0.5,0.48
+bauwerk|Porta Nigra|Porta Nigra|Porta Nigra|0.3,0.55
+bauwerk|Schloss Schönbrunn|Schönbrunn Palace|Schönbrunn Palace|0.36,0.78
+bauwerk|Kapellbrücke|Chapel Bridge|Kapellbrücke|0.8,0.76
+bauwerk|Chichén Itzá|Chichen Itza|El Castillo, Chichen Itza|0.55,0.55
+bauwerk|Moai auf der Osterinsel|Moai of Easter Island|Moai|
+bauwerk|Verbotene Stadt|Forbidden City|Forbidden City|0.5,0.76
+bauwerk|Potala-Palast|Potala Palace|Potala Palace|0.1,0.55
+bauwerk|Atomium|Atomium|Atomium|0.22,0.6
+bauwerk|CN Tower|CN Tower|CN Tower|
+bauwerk|Westminster Abbey|Westminster Abbey|Westminster Abbey|0.5,0.7
+bauwerk|Markusdom|St Mark's Basilica|St Mark's Basilica|0.5,0.48
+bauwerk|Rialtobrücke|Rialto Bridge|Rialto Bridge|0.32,0.45
+bauwerk|Löwentor von Mykene|Lion Gate|Lion Gate|0.5,0.38
+
+# Landschaften
+landschaft|Matterhorn|Matterhorn|Matterhorn|0.42,0.42
+landschaft|Grand Canyon|Grand Canyon|Grand Canyon|0.3,0.65
+landschaft|Uluru|Uluru|Uluru|0.3,0.66
+landschaft|Niagarafälle|Niagara Falls|Niagara Falls|0.25,0.5
+landschaft|Kilimandscharo|Kilimanjaro|Mount Kilimanjaro|0.62,0.74
+landschaft|Fuji|Mount Fuji|Mount Fuji|0.36,0.48
+landschaft|Mount Everest|Mount Everest|Mount Everest|0.2,0.72
+landschaft|Tafelberg|Table Mountain|Table Mountain|0.25,0.5
+landschaft|Cliffs of Moher|Cliffs of Moher|Cliffs of Moher|0.68,0.74
+landschaft|Giant's Causeway|Giant's Causeway|Giant's Causeway|0.35,0.75
+landschaft|Königsstuhl auf Rügen|Königsstuhl (Rügen)|Königsstuhl (Rügen)|0.45,0.55
+landschaft|Bastei|Bastei|Bastei|
+landschaft|Monument Valley|Monument Valley|Monument Valley|0.22,0.4
+landschaft|Halong-Bucht|Ha Long Bay|Hạ Long Bay|0.12,0.84
+landschaft|Plitvicer Seen|Plitvice Lakes|Plitvice Lakes National Park|0.25,0.8
+landschaft|Victoriafälle|Victoria Falls|Victoria Falls|0.26,0.3
+
+# Obst und Nüsse
+obst|Ananas|Pineapple|Pineapple|
+obst|Kiwi|Kiwi|File:Kiwi (Actinidia chinensis) 1 Luc Viatour edit.jpg|0.3,0.28
+obst|Granatapfel|Pomegranate|Pomegranate|0.22,0.26
+obst|Drachenfrucht|Dragon fruit|Pitaya|0.2,0.62
+obst|Karambole|Star fruit|Carambola|0.55,0.38
+obst|Litschi|Lychee|Lychee|0.3,0.35
+obst|Mango|Mango|Mango|0.62,0.5
+obst|Papaya|Papaya|File:Papaya - longitudinal section.jpg|0.42,0.48
+obst|Feige|Fig|Fig|
+obst|Passionsfrucht|Passion fruit|Passion fruit|
+obst|Kokosnuss|Coconut|File:Noix de coco 3.jpg|0.28,0.3
+obst|Erdbeere|Strawberry|Strawberry|0.22,0.45
+obst|Himbeere|Raspberry|Raspberry|0.35,0.55
+obst|Brombeere|Blackberry|Blackberry|0.22,0.52
+obst|Heidelbeere|Blueberry|Blueberry|
+obst|Wassermelone|Watermelon|Watermelon|0.42,0.46
+obst|Zitrone|Lemon|Lemon|0.38,0.55
+obst|Rambutan|Rambutan|Rambutan|
+obst|Walnuss|Walnut|Walnut|0.76,0.4
+obst|Erdnuss|Peanut|File:Peanuts (Arachis hypogaea) - in shell, shell cracked open, shelled, peeled.jpg|0.34,0.5
+
+# Gemüse
+gemuese|Brokkoli|Broccoli|Broccoli|
+gemuese|Romanesco|Romanesco|Romanesco broccoli|0.45,0.72
+gemuese|Artischocke|Artichoke|Artichoke|0.52,0.35
+gemuese|Rotkohl|Red cabbage|Red cabbage|0.22,0.7
+gemuese|Spargel|Asparagus|Asparagus|
+gemuese|Aubergine|Aubergine|Eggplant|0.38,0.55
+gemuese|Kürbis|Pumpkin|Pumpkin|0.3,0.42
+gemuese|Mais|Maize|Maize|
+gemuese|Knoblauch|Garlic|Garlic|
+gemuese|Ingwer|Ginger|Ginger|
+gemuese|Radieschen|Radish|Radish|0.45,0.55
+gemuese|Rosenkohl|Brussels sprouts|Brussels sprout|0.5,0.5
+gemuese|Paprika|Bell pepper|Bell pepper|0.68,0.7
+gemuese|Chili|Chili pepper|Chili pepper|0.6,0.16
+gemuese|Zwiebel|Onion|Onion|0.45,0.7
+gemuese|Rhabarber|Rhubarb|Rhubarb|0.25,0.3
+
+# Speisen
+speise|Pizza|Pizza|Pizza|0.28,0.5
+speise|Sushi|Sushi|Sushi|0.2,0.7
+speise|Brezel|Pretzel|Pretzel|0.22,0.3
+speise|Waffel|Waffle|Waffle|0.78,0.66
+speise|Croissant|Croissant|Croissant|0.66,0.6
+speise|Popcorn|Popcorn|File:Air-Popped Popcorn (45813595124).jpg|0.5,0.5
+speise|Macarons|Macarons|Macaron|0.5,0.55
+speise|Donut|Doughnut|Doughnut|0.28,0.7
+speise|Paella|Paella|Paella|0.4,0.58
+speise|Lasagne|Lasagne|Lasagne|0.55,0.66
+speise|Spaghetti|Spaghetti|Spaghetti|
+speise|Pommes frites|French fries|French fries|
+speise|Baklava|Baklava|Baklava|
+speise|Falafel|Falafel|Falafel|0.5,0.6
+speise|Pfannkuchen|Pancakes|Pancake|0.45,0.45
+speise|Lebkuchen|Gingerbread|Lebkuchen|0.45,0.7
+
+# Blumen
+blume|Sonnenblume|Sunflower|Common sunflower|
+blume|Löwenzahn|Dandelion|File:Taraxacum officinale 04.2026 (5).jpg|0.3,0.7
+blume|Lavendel|Lavender|Lavandula angustifolia|
+blume|Seerose|Water lily|Nymphaea|0.38,0.55
+blume|Lotosblume|Lotus flower|Nelumbo nucifera|0.3,0.35
+blume|Tulpe|Tulip|Tulip|0.5,0.8
+blume|Rose|Rose|Rose|0.1,0.55
+blume|Klatschmohn|Poppy|Papaver rhoeas|0.55,0.86
+blume|Gänseblümchen|Daisy|Bellis perennis|0.3,0.64
+blume|Dahlie|Dahlia|Dahlia|
+blume|Orchidee|Orchid|Phalaenopsis|
+blume|Schneeglöckchen|Snowdrop|Galanthus nivalis|
+blume|Edelweiß|Edelweiss|Leontopodium nivale|0.26,0.46
+blume|Passionsblume|Passion flower|Passiflora caerulea|0.28,0.58
+blume|Kornblume|Cornflower|Centaurea cyanus|0.56,0.62
+blume|Hortensie|Hydrangea|Hydrangea macrophylla|0.68,0.3
+blume|Fingerhut|Foxglove|Digitalis purpurea|0.55,0.4
+blume|Strelitzie|Bird of paradise flower|Strelitzia reginae|0.4,0.34
+
+# Pflanzen und Pilze
+pflanze|Fliegenpilz|Fly agaric|Amanita muscaria|0.78,0.42
+pflanze|Steinpilz|Porcini|Boletus edulis|0.5,0.42
+pflanze|Pfifferling|Chanterelle|Cantharellus cibarius|
+pflanze|Kaktus|Cactus|Echinocactus grusonii|0.3,0.55
+pflanze|Venusfliegenfalle|Venus flytrap|Venus flytrap|0.2,0.3
+pflanze|Bambus|Bamboo|Bamboo|
+pflanze|Farn|Fern|File:Stijve naaldvaren plant (Polystichum aculeatum).jpg|0.3,0.4
+pflanze|Affenbrotbaum|Baobab|Adansonia grandidieri|
+pflanze|Ginkgo|Ginkgo|Ginkgo biloba|
+pflanze|Kiefernzapfen|Pine cone|Conifer cone|0.4,0.66
+pflanze|Kaffeepflanze|Coffee plant|Coffea arabica|0.45,0.2
+pflanze|Baumwolle|Cotton|Cotton|0.68,0.48
+pflanze|Sonnentau|Sundew|Drosera rotundifolia|0.28,0.48
+pflanze|Weizen|Wheat|Wheat|0.42,0.35
+
+# Instrumente
+instrument|Geige|Violin|Violin|
+instrument|Cello|Cello|Cello|
+instrument|Gitarre|Guitar|Classical guitar|
+instrument|Harfe|Harp|Pedal harp|
+instrument|Klavier|Piano|Piano|0.48,0.82
+instrument|Akkordeon|Accordion|File:Scandalli Extreme Diva 1.jpg|0.66,0.52
+instrument|Saxophon|Saxophone|Saxophone|0.9,0.4
+instrument|Trompete|Trumpet|Trumpet|0.42,0.42
+instrument|Posaune|Trombone|Trombone|0.35,0.5
+instrument|Waldhorn|French horn|French horn|0.65,0.55
+instrument|Tuba|Tuba|Tuba|
+instrument|Querflöte|Flute|Western concert flute|0.55,0.46
+instrument|Klarinette|Clarinet|Clarinet|0.4,0.5
+instrument|Oboe|Oboe|Oboe|
+instrument|Banjo|Banjo|Banjo|
+instrument|Mandoline|Mandolin|Mandolin|0.22,0.74
+instrument|Dudelsack|Bagpipes|Great Highland bagpipe|
+instrument|Xylophon|Xylophone|Xylophone|
+instrument|Pauke|Timpani|Timpani|
+instrument|Mundharmonika|Harmonica|Harmonica|0.68,0.7
+instrument|Drehleier|Hurdy-gurdy|Hurdy-gurdy|
+instrument|Sitar|Sitar|Sitar|
+
+# Werkzeuge
+werkzeug|Hammer|Hammer|Claw hammer|0.72,0.72
+werkzeug|Säge|Saw|Hand saw|
+werkzeug|Zange|Pliers|File:Tool-pliers.jpg|0.2,0.72
+werkzeug|Schraubenschlüssel|Wrench|Wrench|0.35,0.4
+werkzeug|Schraubendreher|Screwdriver|Screwdriver|0.45,0.66
+werkzeug|Wasserwaage|Spirit level|Spirit level|
+werkzeug|Hobel|Plane|Plane (tool)|0.18,0.62
+werkzeug|Axt|Axe|Axe|0.55,0.8
+werkzeug|Messschieber|Caliper|Calipers|0.55,0.5
+werkzeug|Amboss|Anvil|Anvil|0.34,0.4
+werkzeug|Schraubstock|Vise|Vise|
+werkzeug|Lötkolben|Soldering iron|Soldering iron|
+
+# Gegenstände
+ding|Sanduhr|Hourglass|Hourglass|
+ding|Kompass|Compass|Compass|0.6,0.62
+ding|Schreibmaschine|Typewriter|File:Typemachine binnenkant.JPG|0.25,0.4
+ding|Nähmaschine|Sewing machine|Sewing machine|
+ding|Globus|Globe|Globe|0.8,0.48
+ding|Mikroskop|Microscope|Optical microscope|
+ding|Fernglas|Binoculars|Binoculars|0.72,0.42
+ding|Abakus|Abacus|Abacus|0.28,0.5
+ding|Fingerhut (Nähen)|Thimble|Thimble|
+ding|Sicherheitsnadel|Safety pin|Safety pin|0.16,0.66
+ding|Reißverschluss|Zipper|Zipper|0.55,0.48
+ding|Wäscheklammer|Clothes peg|Clothespin|0.25,0.78
+ding|Kerze|Candle|Candle|0.55,0.78
+ding|Würfel|Dice|Dice|
+ding|Dominosteine|Dominoes|Dominoes|
+ding|Schachfiguren|Chess pieces|Chess piece|0.18,0.62
+ding|Teekanne|Teapot|Teapot|
+ding|Gießkanne|Watering can|Watering can|0.22,0.55
+ding|Vorhängeschloss|Padlock|Padlock|
+ding|Glühlampe|Light bulb|Incandescent light bulb|
+ding|Zahnrad|Gear|Gear|
+ding|Stimmgabel|Tuning fork|Tuning fork|
+
+# Fahrzeuge
+fahrzeug|Dampflokomotive|Steam locomotive|Steam locomotive|0.5,0.72
+fahrzeug|Heißluftballon|Hot air balloon|Hot air balloon|0.35,0.28
+fahrzeug|Segelschiff|Sailing ship|Tall ship|0.5,0.3
+fahrzeug|Hubschrauber|Helicopter|Helicopter|0.82,0.65
+fahrzeug|Zeppelin|Airship|Airship|
+fahrzeug|Fahrrad|Bicycle|Bicycle|0.18,0.7
+fahrzeug|Hochrad|Penny-farthing|Penny-farthing|
+fahrzeug|U-Boot|Submarine|Submarine|0.36,0.36
+fahrzeug|Seilbahn|Cable car|Aerial tramway|0.38,0.42
+fahrzeug|Straßenbahn|Tram|Tram|0.35,0.55
+fahrzeug|Traktor|Tractor|Tractor|0.16,0.5
+fahrzeug|Gondel|Gondola|Gondola|0.86,0.66
+fahrzeug|Kutsche|Carriage|Carriage|
+fahrzeug|Raumfähre|Space Shuttle|Space Shuttle|0.25,0.6

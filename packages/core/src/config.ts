@@ -14,6 +14,10 @@ export const GAME_CONFIG = {
   zoomTieMs: 500,
   /** Zoomfrage: So weit darf die gemeldete Zeit des Clients unter der Messung des Servers liegen (ADR 0007). */
   zoomClockToleranceMs: 2000,
+  /** Zoomfrage: So lange weitet sich der Ausschnitt, danach steht das ganze Bild. */
+  zoomSeconds: 15,
+  /** Zoomfrage: Zu Beginn ist so viel vergrößert, also 1/6 der Breite und Höhe zu sehen. */
+  zoomStartScale: 6,
   reminderAfterHours: 24,
   /** So lange war ein Spieler nicht da und sein Zug offen, bevor er daran erinnert wird. */
   idleReminderAfterHours: 12,

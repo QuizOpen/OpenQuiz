@@ -92,6 +92,7 @@ describe('Import', () => {
     ['eine Quelle, die keine Adresse ist', { sourceUrl: 'javascript:alert(1)' }],
     ['einen Alternativtext mit der Lösung', { alt: 'Die Flagge von Frankreich.' }],
     ['keinen Alternativtext', { alt: '' }],
+    ['einen Startpunkt außerhalb des Bilds', { focus: [0.5, 1.2] }],
   ])('lehnt %s ab', async (_what, extra) => {
     const result = await importFlags(flags([picture(1, extra as Partial<ImportImage>)]));
     expect(result).toMatchObject({ imported: 0, invalid: [{ index: 0 }] });
@@ -135,8 +136,10 @@ describe('Im Spiel', () => {
       alt: 'Drei senkrechte Streifen',
       width: 640,
       height: 427,
+      focus: null,
       credit: { author: 'A. Muster', license: 'CC BY-SA 4.0' },
     });
+    expect(question.duel).toBeNull();
     expect(JSON.stringify(question)).not.toMatch(/Flag of|commons/);
 
     const outcome = await submitAnswer(deps, gameId, player, 0);
@@ -148,6 +151,24 @@ describe('Im Spiel', () => {
       sourceUrl: expect.stringContaining('commons.wikimedia.org'),
       modified: true,
     });
+  });
+
+  it('liefert eine Zoomfrage mit ihrem Startpunkt aus', async () => {
+    await deps.db.query("UPDATE categories SET question_type = 'zoom' WHERE id = $1", [PICTURES]);
+    await importFlags(flags([1, 2, 3].map((n) => picture(n, { focus: [0.25, 0.75] }))));
+    const [a, b] = [await makeAccount(deps.db), await makeAccount(deps.db)];
+    await deps.db.query('UPDATE accounts SET question_types = $3 WHERE id IN ($1, $2)', [a, b, ['text', 'zoom']]);
+    const { inviteCode } = await createFriendGame(deps, a);
+    const { gameId } = await joinFriendGame(deps, inviteCode, b);
+    await deps.db.query(`UPDATE games SET state = jsonb_set(state, '{rounds,0,categoryChoices}', $2::jsonb) WHERE id = $1`, [
+      gameId,
+      JSON.stringify([PICTURES, CATEGORY_IDS[0], CATEGORY_IDS[1]]),
+    ]);
+    await chooseCategory(deps, gameId, b, PICTURES, ['text', 'zoom']);
+    const question = await startQuestion(deps, gameId, b, ['text', 'zoom']);
+    expect(question.duel).toBe('zoom');
+    expect(question.image).toMatchObject({ focus: { x: 0.25, y: 0.75 } });
+    expect(JSON.stringify(question)).not.toMatch(/Flag of|commons/);
   });
 
   it('verschweigt bei gemeinfreien Bildern auch den Urheber bis zur Antwort', async () => {

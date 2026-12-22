@@ -63,8 +63,11 @@ you do not wait, you carry on with your next game. The clock only starts when yo
   correctly, not from an estimate.
 - A category is played only once per game. The categories are Geography, History, Science, Nature & Animals, Sports,
   Art & Culture, Music, Film & TV, Literature, Food & Drink, Technology & Computers, Politics & Society, Picture
-  Puzzles: name the country from its flag or its outline, and Current Affairs: questions about the last few weeks that an
-  AI writes from news sources and that drop out of play after six weeks (see [docs/aktuelles.md](docs/aktuelles.md)).
+  Puzzles: name the country from its flag or its outline, Zoom, and Current Affairs: questions about the last few weeks
+  that an AI writes from news sources and that drop out of play after six weeks (see [docs/aktuelles.md](docs/aktuelles.md)).
+- **Zoom** is a race: you see a small part of a photo, and over 15 seconds it widens until the whole picture shows. A
+  correct answer only counts against your opponent's: the faster one gets the point, and less than half a second apart,
+  you both do. Until your opponent has answered, the point stays open.
 - After each round you can look at the questions again and report wrong or unclear ones
   (see [the question catalogue](#the-question-catalogue-report-mistakes-contribute-questions)).
 - After 24 hours without a move there is a reminder and another one 4 hours before time runs out; after 72 hours the game
@@ -232,7 +235,9 @@ rounds whose category is chosen afterwards. Approving it also resolves the open 
 
 The questions are licensed under **CC BY-SA 4.0**, like the Open Trivia DB collection from which many of them come.
 The flags in the picture puzzles come from Wikimedia Commons and the country outlines from
-[Natural Earth](https://www.naturalearthdata.com/), all in the public domain.
+[Natural Earth](https://www.naturalearthdata.com/), all in the public domain. The zoom photos come from Wikimedia
+Commons under CC BY, CC BY-SA, CC0 or in the public domain; where the licence asks for it, the author and the licence are
+shown with the picture, and after your answer also the title and a link to the original.
 
 ## On your phone, with notifications
 

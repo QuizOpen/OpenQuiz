@@ -1,6 +1,6 @@
 # Neue Fragetypen ohne Ton
 
-Status: **beschlossen (Dezember 2026); umgesetzt sind die Arbeitspakete 1 bis 3 und 5**. Zurückgestellte und verworfene Ideen: [ideen.md](ideen.md). Begriffe: [Glossar](../GLOSSARY.md).
+Status: **beschlossen (Dezember 2026); umgesetzt sind die Arbeitspakete 1 bis 3, 5 und 7**. Zurückgestellte und verworfene Ideen: [ideen.md](ideen.md). Begriffe: [Glossar](../GLOSSARY.md).
 
 ## Fragetypen und Kategorien
 
@@ -46,11 +46,19 @@ Begründung: [ADR 0007](adr/0007-duellfragen.md).
 - Der Stand zählt nur entschiedene Punkte. Dass ein Punkt offen ist, zeigt allein die Rundenübersicht (◐).
 - Sobald beide geantwortet haben, stehen beide an der Antwort: beim Zoom die Avatare mit ihrer Zeit, beim Schätzen auf dem Regler (**mit Paket 6**). Darunter steht, wer den Punkt hat. Dasselbe gilt im Rückblick.
 
-### Für die Pakete 6 und 7
+### Ablauf einer Zoomfrage
+
+- Zu Beginn ist ein Sechstel der Breite und Höhe zu sehen. Der Ausschnitt weitet sich gleichmäßig (um einen festen Faktor je Zeit) und zeigt nach 15 s das ganze Bild; die letzten 5 s bleibt es stehen. Werte: `zoomStartScale` und `zoomSeconds` in `packages/core/src/config.ts`.
+- Wo der Ausschnitt beginnt, ist je Foto von Hand festgelegt (`images.focus_x`, `focus_y`, die Mitte des ersten Ausschnitts): an einer Stelle, die etwas andeutet, ohne alles zu verraten.
+- Das Bild wird erst mit der Frage geladen, damit niemand es vorab ansehen kann. Zoom und Zeitmessung des Clients beginnen, sobald es da ist; bis dahin lässt sich nicht antworten. Netz und Laden zählen so bis zusammen 2 s nicht mit, darüber gilt die Messung des Servers.
+- Nach einem Neuladen geht es dort weiter, wo die Uhr des Servers steht. Lässt sich das Bild nicht laden, sind die Antworten trotzdem wählbar, und es zählt die Zeit des Servers.
+- Mit der Antwort erscheint im Zeitraffer das ganze Bild.
+
+### Für Paket 6
 
 - Eine Kategorie ist über `categories.question_type` eine Duellkategorie: `zoom` oder `estimate`.
 - Der richtige Wert einer Schätzfrage steht in `question_versions.estimate_target`; ohne ihn kommt die Frage nicht ins Spiel. Grenzwerte, Skala, Import und die Pflicht zu vier Antworten sind noch offen.
-- Die Antwort schickt `estimate` (Schätzen, `choice` ist `null`) oder `choice` mit `clientMs` (Zoom). Vergleich, Punkte und Zeiten liefert die API in `duel`, in der Spielsicht als `point` je Antwort.
+- Die Antwort schickt `estimate` (Schätzen, `choice` ist `null`). Vergleich, Punkte und Zeiten liefert die API in `duel`, in der Spielsicht als `point` je Antwort.
 - Erst mit der Anzeige kommt der Fragetyp in `SUPPORTED_QUESTION_TYPES`.
 
 In Kauf genommen: Mit Entwicklerwerkzeugen lässt sich das ganze Bild sofort sehen, und Schnelligkeit benachteiligt langsame Leser, eingeschränkte Motorik und Screenreader, auch beim **Elo**.
@@ -85,6 +93,6 @@ Jedes Paket läuft in eigenem Branch und eigenem Chat.
 | 4 | Kunstwerke, Stadtpläne, Wappen | 3 | Rechtslage bei Wappen |
 | 5 | Wertung im Duell (Punkt erst, wenn beide geantwortet haben) | 1 | |
 | 6 | Kategorie „Schätzen“ mit Regler | 5 | Grenzwerte (nicht so wählen, dass die Lösung in der Mitte liegt), lineare oder logarithmische Skala |
-| 7 | Kategorie „Zoom“ | 2, 5 | Ablauf des Zooms, Vorladen des Bildes |
+| 7 | Kategorie „Zoom“ | 2, 5 | |
 | 8 | Kategorie „Reihenfolge“ | 1 | Bedienung beim Sortieren, Zeitlimit |
 | 9 | Fragen mit vier Antworten: Reihenfolge, Schätzen, höher oder tiefer | – | |

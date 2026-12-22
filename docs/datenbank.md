@@ -179,6 +179,8 @@ erDiagram
         text title "optional, erst nach der Antwort sichtbar"
         text source_url "optional, erst nach der Antwort sichtbar"
         boolean modified
+        real focus_x "optional, Startpunkt einer Zoomfrage, Anteil der Breite"
+        real focus_y "optional, ebenso der Höhe"
     }
     contributions {
         uuid id PK
