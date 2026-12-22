@@ -80,7 +80,19 @@ def quantity(prop, ids, normalized):
     return {i: sorted(v)[len(v) // 2] for i, v in found.items() if max(v) - min(v) <= 0.03 * abs(max(v))}
 
 
+def latest(prop, ids, since=2020):
+    """Jüngster Wert je Eintrag mit Stichtag (etwa Einwohner); ältere als `since` zählen nicht."""
+    rows = ask(f'SELECT ?i (YEAR(?d) AS ?y) ?v WHERE {{ VALUES ?i {{ {values(ids)} }} ?i p:{prop} ?s . ?s ps:{prop} ?v; pq:P585 ?d . '
+               f'FILTER(YEAR(?d) >= {since}) }}')
+    found = {}
+    for r in rows:
+        found.setdefault(qid(r['i']), {}).setdefault(int(r['y']), []).append(float(r['v']))
+    return {i: sorted(by[max(by)])[len(by[max(by)]) // 2] for i, by in found.items()}
+
+
 def values_of(kind, props, ids):
+    if kind == 'population':
+        return latest(props, ids)
     if kind == 'year':
         out = {}
         for prop in props.split(','):
@@ -112,12 +124,24 @@ def show(kind, v, lang):
         return str(int(v))
     if kind == 'height':
         return group(round(v), lang) + ' m'
-    if kind == 'diameter':
+    if kind in ('diameter', 'length'):
         return group(int(round(v / 1000, -1)), lang) + ' km'
+    if kind == 'population':
+        return people(v, lang)
     km2 = v / 1e6
     # Drei gültige Stellen: Wikidata rundet Flächen verschieden, mehr Genauigkeit wäre vorgetäuscht.
     digits = len(str(int(km2)))
     return group(int(round(km2, min(0, 3 - digits))), lang) + ' km²'
+
+
+def people(v, lang):
+    """Zwei gültige Stellen: Die Zahlen stammen aus verschiedenen Jahren."""
+    v = int(round(v, 2 - len(str(int(v)))))
+    for size, de, en in ((10**9, 'Mrd.', 'billion'), (10**6, 'Mio.', 'million')):
+        if v >= size:
+            n = f'{v / size:g}'
+            return f'{n.replace(".", ",")} {de}' if lang == 'de' else f'{n} {en}'
+    return group(v, lang)
 
 
 def apart(kind, gap, a, b):

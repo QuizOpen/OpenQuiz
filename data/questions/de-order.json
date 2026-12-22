@@ -261,102 +261,6 @@
   },
   {
    "category": "reihenfolge",
-   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
-   "order": [
-    "Der Pate",
-    "Kevin – Allein zu Haus",
-    "Matrix",
-    "Avatar"
-   ],
-   "values": [
-    "1972",
-    "1990",
-    "1999",
-    "2009"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
-   "order": [
-    "Vom Winde verweht",
-    "Titanic",
-    "Gladiator",
-    "Findet Nemo"
-   ],
-   "values": [
-    "1939",
-    "1997",
-    "2000",
-    "2003"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
-   "order": [
-    "Metropolis",
-    "Meine Lieder – meine Träume",
-    "The Dark Knight",
-    "Parasite"
-   ],
-   "values": [
-    "1927",
-    "1965",
-    "2008",
-    "2019"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
-   "order": [
-    "Lichter der Großstadt",
-    "Psycho",
-    "Alien",
-    "Die Eiskönigin"
-   ],
-   "values": [
-    "1931",
-    "1960",
-    "1979",
-    "2013"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
-   "order": [
-    "Casablanca",
-    "Zurück in die Zukunft",
-    "Stirb langsam",
-    "Inception"
-   ],
-   "values": [
-    "1942",
-    "1985",
-    "1988",
-    "2010"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
-   "order": [
-    "Ben Hur",
-    "Der weiße Hai",
-    "Interstellar",
-    "Oppenheimer"
-   ],
-   "values": [
-    "1959",
-    "1975",
-    "2014",
-    "2023"
-   ]
-  },
-  {
-   "category": "reihenfolge",
    "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
    "order": [
     "Frankenstein",
@@ -549,102 +453,6 @@
   },
   {
    "category": "reihenfolge",
-   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
-   "order": [
-    "Don Quijote",
-    "Schöne neue Welt",
-    "Der kleine Prinz",
-    "Sakrileg"
-   ],
-   "values": [
-    "1605",
-    "1932",
-    "1943",
-    "2003"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
-   "order": [
-    "Robinson Crusoe",
-    "Die Leiden des jungen Werthers",
-    "Jane Eyre",
-    "Krieg und Frieden"
-   ],
-   "values": [
-    "1719",
-    "1774",
-    "1847",
-    "1869"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
-   "order": [
-    "Gullivers Reisen",
-    "Stolz und Vorurteil",
-    "Die Abenteuer des Tom Sawyer",
-    "Der Fänger im Roggen"
-   ],
-   "values": [
-    "1726",
-    "1813",
-    "1876",
-    "1951"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
-   "order": [
-    "Stolz und Vorurteil",
-    "Ulysses",
-    "Der alte Mann und das Meer",
-    "Harry Potter und der Stein der Weisen"
-   ],
-   "values": [
-    "1813",
-    "1922",
-    "1952",
-    "1997"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
-   "order": [
-    "Don Quijote",
-    "Alice im Wunderland",
-    "Der große Gatsby",
-    "Der Fänger im Roggen"
-   ],
-   "values": [
-    "1605",
-    "1865",
-    "1925",
-    "1951"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
-   "order": [
-    "Oliver Twist",
-    "Krieg und Frieden",
-    "Die Schatzinsel",
-    "1984"
-   ],
-   "values": [
-    "1839",
-    "1869",
-    "1883",
-    "1949"
-   ]
-  },
-  {
-   "category": "reihenfolge",
    "text": "Bring diese Videospiele in die Reihenfolge ihres Erscheinens, das älteste zuerst.",
    "order": [
     "Pong",
@@ -821,86 +629,6 @@
   },
   {
    "category": "reihenfolge",
-   "text": "Bring diese Videospiele in die Reihenfolge ihres Erscheinens, das älteste zuerst.",
-   "order": [
-    "Pong",
-    "Pac-Man",
-    "Super Mario Bros.",
-    "Wii Sports"
-   ],
-   "values": [
-    "1972",
-    "1980",
-    "1985",
-    "2006"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Videospiele in die Reihenfolge ihres Erscheinens, das älteste zuerst.",
-   "order": [
-    "SimCity",
-    "Doom",
-    "World of Warcraft",
-    "Pokémon Go"
-   ],
-   "values": [
-    "1989",
-    "1993",
-    "2004",
-    "2016"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Videospiele in die Reihenfolge ihres Erscheinens, das älteste zuerst.",
-   "order": [
-    "The Legend of Zelda",
-    "Sonic the Hedgehog",
-    "Half-Life",
-    "The Witcher 3: Wild Hunt"
-   ],
-   "values": [
-    "1986",
-    "1991",
-    "1998",
-    "2015"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Videospiele in die Reihenfolge ihres Erscheinens, das älteste zuerst.",
-   "order": [
-    "Pac-Man",
-    "Super Mario Bros.",
-    "Doom",
-    "The Witcher 3: Wild Hunt"
-   ],
-   "values": [
-    "1980",
-    "1985",
-    "1993",
-    "2015"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Videospiele in die Reihenfolge ihres Erscheinens, das älteste zuerst.",
-   "order": [
-    "SimCity",
-    "Die Sims",
-    "World of Warcraft",
-    "Elden Ring"
-   ],
-   "values": [
-    "1989",
-    "2000",
-    "2004",
-    "2022"
-   ]
-  },
-  {
-   "category": "reihenfolge",
    "text": "Bring diese Gemälde in die Reihenfolge ihrer Entstehung, das älteste zuerst.",
    "order": [
     "Mona Lisa",
@@ -1057,70 +785,6 @@
     "1656",
     "1830",
     "1942"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Gemälde in die Reihenfolge ihrer Entstehung, das älteste zuerst.",
-   "order": [
-    "Sixtinische Madonna",
-    "Die Erschießung der Aufständischen",
-    "Der Schrei",
-    "Guernica"
-   ],
-   "values": [
-    "1512",
-    "1814",
-    "1893",
-    "1937"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Gemälde in die Reihenfolge ihrer Entstehung, das älteste zuerst.",
-   "order": [
-    "Mona Lisa",
-    "Die Nachtwache",
-    "Das Mädchen mit dem Perlenohrring",
-    "Sternennacht"
-   ],
-   "values": [
-    "1503",
-    "1642",
-    "1665",
-    "1889"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Gemälde in die Reihenfolge ihrer Entstehung, das älteste zuerst.",
-   "order": [
-    "Die Geburt der Venus",
-    "Die Freiheit führt das Volk",
-    "Les Demoiselles d’Avignon",
-    "Die Beständigkeit der Erinnerung"
-   ],
-   "values": [
-    "1485",
-    "1830",
-    "1907",
-    "1931"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Gemälde in die Reihenfolge ihrer Entstehung, das älteste zuerst.",
-   "order": [
-    "Arnolfini-Porträt",
-    "Das Mädchen mit dem Perlenohrring",
-    "Die Erschießung der Aufständischen",
-    "Impression, Sonnenaufgang"
-   ],
-   "values": [
-    "1434",
-    "1665",
-    "1814",
-    "1872"
    ]
   },
   {
@@ -1381,102 +1045,6 @@
   },
   {
    "category": "reihenfolge",
-   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
-   "order": [
-    "William Shakespeare",
-    "Wolfgang Amadeus Mozart",
-    "Karl Marx",
-    "Albert Einstein"
-   ],
-   "values": [
-    "1564",
-    "1756",
-    "1818",
-    "1879"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
-   "order": [
-    "Johann Sebastian Bach",
-    "Florence Nightingale",
-    "Vincent van Gogh",
-    "Martin Luther King"
-   ],
-   "values": [
-    "1685",
-    "1820",
-    "1853",
-    "1929"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
-   "order": [
-    "Martin Luther",
-    "Ludwig van Beethoven",
-    "Mahatma Gandhi",
-    "Neil Armstrong"
-   ],
-   "values": [
-    "1483",
-    "1770",
-    "1869",
-    "1930"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
-   "order": [
-    "Christoph Kolumbus",
-    "Napoleon Bonaparte",
-    "Pablo Picasso",
-    "Frida Kahlo"
-   ],
-   "values": [
-    "1451",
-    "1769",
-    "1881",
-    "1907"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
-   "order": [
-    "Johannes Gutenberg",
-    "Galileo Galilei",
-    "Marie Curie",
-    "Marilyn Monroe"
-   ],
-   "values": [
-    "1400",
-    "1564",
-    "1867",
-    "1926"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
-   "order": [
-    "Johann Sebastian Bach",
-    "Ludwig van Beethoven",
-    "Charles Darwin",
-    "Pablo Picasso"
-   ],
-   "values": [
-    "1685",
-    "1770",
-    "1809",
-    "1881"
-   ]
-  },
-  {
-   "category": "reihenfolge",
    "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
    "order": [
     "Schwarzer Tod",
@@ -1733,134 +1301,6 @@
   },
   {
    "category": "reihenfolge",
-   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
-   "order": [
-    "Schlacht bei Hastings",
-    "Sezessionskrieg",
-    "Erster Weltkrieg",
-    "Zweiter Weltkrieg"
-   ],
-   "values": [
-    "1066",
-    "1861",
-    "1914",
-    "1939"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
-   "order": [
-    "Schwarzer Tod",
-    "Reformation",
-    "Deutsch-Französischer Krieg",
-    "Erste bemannte Mondlandung"
-   ],
-   "values": [
-    "1346",
-    "1517",
-    "1870",
-    "1969"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
-   "order": [
-    "Amerikanischer Unabhängigkeitskrieg",
-    "Französische Revolution",
-    "Schlacht bei Waterloo",
-    "Mauerfall"
-   ],
-   "values": [
-    "1775",
-    "1789",
-    "1815",
-    "1989"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
-   "order": [
-    "Dreißigjähriger Krieg",
-    "Großer Brand von London",
-    "Koreakrieg",
-    "Terroranschläge vom 11. September"
-   ],
-   "values": [
-    "1618",
-    "1666",
-    "1950",
-    "2001"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
-   "order": [
-    "Russische Revolution",
-    "Zweiter Weltkrieg",
-    "Kubakrise",
-    "Nuklearkatastrophe von Tschernobyl"
-   ],
-   "values": [
-    "1917",
-    "1939",
-    "1962",
-    "1986"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
-   "order": [
-    "Eroberung von Konstantinopel",
-    "Französische Revolution",
-    "Untergang der Titanic",
-    "Kubakrise"
-   ],
-   "values": [
-    "1453",
-    "1789",
-    "1912",
-    "1962"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
-   "order": [
-    "Dreißigjähriger Krieg",
-    "Deutsch-Französischer Krieg",
-    "Russische Revolution",
-    "Nuklearkatastrophe von Tschernobyl"
-   ],
-   "values": [
-    "1618",
-    "1870",
-    "1917",
-    "1986"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
-   "order": [
-    "Reformation",
-    "Amerikanischer Unabhängigkeitskrieg",
-    "Untergang der Titanic",
-    "Mauerfall"
-   ],
-   "values": [
-    "1517",
-    "1775",
-    "1912",
-    "1989"
-   ]
-  },
-  {
-   "category": "reihenfolge",
    "text": "Bring diese Bauwerke in die Reihenfolge ihrer Eröffnung oder Fertigstellung, das älteste zuerst.",
    "order": [
     "Triumphbogen",
@@ -2000,86 +1440,6 @@
     "1894",
     "1937",
     "1976",
-    "2017"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Bauwerke in die Reihenfolge ihrer Eröffnung oder Fertigstellung, das älteste zuerst.",
-   "order": [
-    "Brandenburger Tor",
-    "Eiffelturm",
-    "Cristo Redentor",
-    "Burj Khalifa"
-   ],
-   "values": [
-    "1791",
-    "1889",
-    "1931",
-    "2010"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Bauwerke in die Reihenfolge ihrer Eröffnung oder Fertigstellung, das älteste zuerst.",
-   "order": [
-    "Eiffelturm",
-    "Empire State Building",
-    "Berliner Fernsehturm",
-    "Elbphilharmonie"
-   ],
-   "values": [
-    "1889",
-    "1931",
-    "1969",
-    "2017"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Bauwerke in die Reihenfolge ihrer Eröffnung oder Fertigstellung, das älteste zuerst.",
-   "order": [
-    "Brandenburger Tor",
-    "Triumphbogen",
-    "Freiheitsstatue",
-    "Cristo Redentor"
-   ],
-   "values": [
-    "1791",
-    "1836",
-    "1886",
-    "1931"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Bauwerke in die Reihenfolge ihrer Eröffnung oder Fertigstellung, das älteste zuerst.",
-   "order": [
-    "Empire State Building",
-    "Atomium",
-    "Sydney Opera House",
-    "Burj Khalifa"
-   ],
-   "values": [
-    "1931",
-    "1958",
-    "1973",
-    "2010"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Bauwerke in die Reihenfolge ihrer Eröffnung oder Fertigstellung, das älteste zuerst.",
-   "order": [
-    "Tower Bridge",
-    "Golden Gate Bridge",
-    "Berliner Fernsehturm",
-    "Elbphilharmonie"
-   ],
-   "values": [
-    "1894",
-    "1937",
-    "1969",
     "2017"
    ]
   },
@@ -2261,86 +1621,6 @@
   },
   {
    "category": "reihenfolge",
-   "text": "Bring diese Unternehmen in die Reihenfolge ihrer Gründung, das älteste zuerst.",
-   "order": [
-    "Disney",
-    "IKEA",
-    "Microsoft",
-    "Tesla"
-   ],
-   "values": [
-    "1923",
-    "1943",
-    "1975",
-    "2003"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Unternehmen in die Reihenfolge ihrer Gründung, das älteste zuerst.",
-   "order": [
-    "Coca-Cola",
-    "Volkswagen",
-    "SAP",
-    "Amazon"
-   ],
-   "values": [
-    "1886",
-    "1937",
-    "1972",
-    "1994"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Unternehmen in die Reihenfolge ihrer Gründung, das älteste zuerst.",
-   "order": [
-    "Siemens",
-    "Sony",
-    "Intel",
-    "Google"
-   ],
-   "values": [
-    "1847",
-    "1946",
-    "1968",
-    "1998"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Unternehmen in die Reihenfolge ihrer Gründung, das älteste zuerst.",
-   "order": [
-    "IBM",
-    "Disney",
-    "Samsung",
-    "Spotify"
-   ],
-   "values": [
-    "1911",
-    "1923",
-    "1938",
-    "2006"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Unternehmen in die Reihenfolge ihrer Gründung, das älteste zuerst.",
-   "order": [
-    "Toyota",
-    "Microsoft",
-    "Amazon",
-    "Spotify"
-   ],
-   "values": [
-    "1937",
-    "1975",
-    "1994",
-    "2006"
-   ]
-  },
-  {
-   "category": "reihenfolge",
    "text": "Bring diese Bundeskanzler nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
    "order": [
     "Kurt Georg Kiesinger",
@@ -2416,54 +1696,6 @@
     "1949",
     "1969",
     "1998",
-    "2025"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Bundeskanzler nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
-   "order": [
-    "Konrad Adenauer",
-    "Willy Brandt",
-    "Helmut Kohl",
-    "Gerhard Schröder"
-   ],
-   "values": [
-    "1949",
-    "1969",
-    "1982",
-    "1998"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Bundeskanzler nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
-   "order": [
-    "Ludwig Erhard",
-    "Kurt Georg Kiesinger",
-    "Helmut Schmidt",
-    "Angela Merkel"
-   ],
-   "values": [
-    "1963",
-    "1966",
-    "1974",
-    "2005"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese Bundeskanzler nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
-   "order": [
-    "Helmut Kohl",
-    "Angela Merkel",
-    "Olaf Scholz",
-    "Friedrich Merz"
-   ],
-   "values": [
-    "1982",
-    "2005",
-    "2021",
     "2025"
    ]
   },
@@ -2609,86 +1841,6 @@
     "1945",
     "1981",
     "2021"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese US-Präsidenten nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
-   "order": [
-    "Theodore Roosevelt",
-    "Franklin D. Roosevelt",
-    "Dwight D. Eisenhower",
-    "Richard Nixon"
-   ],
-   "values": [
-    "1901",
-    "1933",
-    "1953",
-    "1969"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese US-Präsidenten nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
-   "order": [
-    "George Washington",
-    "Thomas Jefferson",
-    "Woodrow Wilson",
-    "George W. Bush"
-   ],
-   "values": [
-    "1789",
-    "1801",
-    "1913",
-    "2001"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese US-Präsidenten nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
-   "order": [
-    "John F. Kennedy",
-    "Jimmy Carter",
-    "Bill Clinton",
-    "Barack Obama"
-   ],
-   "values": [
-    "1961",
-    "1977",
-    "1993",
-    "2009"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese US-Präsidenten nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
-   "order": [
-    "Dwight D. Eisenhower",
-    "Jimmy Carter",
-    "Ronald Reagan",
-    "Bill Clinton"
-   ],
-   "values": [
-    "1953",
-    "1977",
-    "1981",
-    "1993"
-   ]
-  },
-  {
-   "category": "reihenfolge",
-   "text": "Bring diese US-Präsidenten nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
-   "order": [
-    "Abraham Lincoln",
-    "Franklin D. Roosevelt",
-    "Harry S. Truman",
-    "George W. Bush"
-   ],
-   "values": [
-    "1861",
-    "1933",
-    "1945",
-    "2001"
    ]
   },
   {
@@ -3681,6 +2833,854 @@
     "49.530 km",
     "12.740 km",
     "12.100 km"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Flüsse nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Nil",
+    "Gelber Fluss",
+    "Colorado",
+    "Elbe"
+   ],
+   "values": [
+    "6.650 km",
+    "5.460 km",
+    "2.330 km",
+    "1.090 km"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Flüsse nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Amazonas",
+    "Weichsel",
+    "Seine",
+    "Weser"
+   ],
+   "values": [
+    "6.400 km",
+    "1.050 km",
+    "780 km",
+    "450 km"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Flüsse nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Niger",
+    "Rhein",
+    "Loire",
+    "Rhone"
+   ],
+   "values": [
+    "4.180 km",
+    "1.230 km",
+    "1.010 km",
+    "810 km"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Flüsse nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Mekong",
+    "Donau",
+    "Tajo",
+    "Main"
+   ],
+   "values": [
+    "4.500 km",
+    "2.850 km",
+    "1.010 km",
+    "520 km"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Flüsse nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Jangtsekiang",
+    "Wolga",
+    "Oder",
+    "Po"
+   ],
+   "values": [
+    "6.300 km",
+    "3.530 km",
+    "850 km",
+    "650 km"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Flüsse nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Kongo",
+    "Po",
+    "Tiber",
+    "Isar"
+   ],
+   "values": [
+    "4.700 km",
+    "650 km",
+    "400 km",
+    "290 km"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Flüsse nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Gelber Fluss",
+    "Mekong",
+    "Elbe",
+    "Weser"
+   ],
+   "values": [
+    "5.460 km",
+    "4.500 km",
+    "1.090 km",
+    "450 km"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Flüsse nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Amazonas",
+    "Wolga",
+    "Tajo",
+    "Main"
+   ],
+   "values": [
+    "6.400 km",
+    "3.530 km",
+    "1.010 km",
+    "520 km"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Flüsse nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Jangtsekiang",
+    "Niger",
+    "Donau",
+    "Seine"
+   ],
+   "values": [
+    "6.300 km",
+    "4.180 km",
+    "2.850 km",
+    "780 km"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Flüsse nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Kongo",
+    "Colorado",
+    "Oder",
+    "Tiber"
+   ],
+   "values": [
+    "4.700 km",
+    "2.330 km",
+    "850 km",
+    "400 km"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Flüsse nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Nil",
+    "Rhein",
+    "Loire",
+    "Rhone"
+   ],
+   "values": [
+    "6.650 km",
+    "1.230 km",
+    "1.010 km",
+    "810 km"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Flüsse nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Weichsel",
+    "Rhone",
+    "Po",
+    "Isar"
+   ],
+   "values": [
+    "1.050 km",
+    "810 km",
+    "650 km",
+    "290 km"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Flüsse nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Amazonas",
+    "Colorado",
+    "Elbe",
+    "Oder"
+   ],
+   "values": [
+    "6.400 km",
+    "2.330 km",
+    "1.090 km",
+    "850 km"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Flüsse nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Gelber Fluss",
+    "Main",
+    "Tiber",
+    "Isar"
+   ],
+   "values": [
+    "5.460 km",
+    "520 km",
+    "400 km",
+    "290 km"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke nach ihrer Höhe in die richtige Reihenfolge, das höchste zuerst.",
+   "order": [
+    "Burj Khalifa",
+    "Berliner Fernsehturm",
+    "Petersdom",
+    "Brandenburger Tor"
+   ],
+   "values": [
+    "828 m",
+    "368 m",
+    "137 m",
+    "26 m"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke nach ihrer Höhe in die richtige Reihenfolge, das höchste zuerst.",
+   "order": [
+    "Shanghai Tower",
+    "Eiffelturm",
+    "Kölner Dom",
+    "Big Ben (Uhrturm in London)"
+   ],
+   "values": [
+    "632 m",
+    "330 m",
+    "157 m",
+    "96 m"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke nach ihrer Höhe in die richtige Reihenfolge, das höchste zuerst.",
+   "order": [
+    "Tokyo Skytree",
+    "Messeturm",
+    "Gateway Arch",
+    "Ulmer Münster"
+   ],
+   "values": [
+    "634 m",
+    "256 m",
+    "192 m",
+    "162 m"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke nach ihrer Höhe in die richtige Reihenfolge, das höchste zuerst.",
+   "order": [
+    "Oriental Pearl Tower",
+    "Stuttgarter Fernsehturm",
+    "Washington Monument",
+    "Cheops-Pyramide"
+   ],
+   "values": [
+    "468 m",
+    "217 m",
+    "169 m",
+    "138 m"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke nach ihrer Höhe in die richtige Reihenfolge, das höchste zuerst.",
+   "order": [
+    "Petronas Towers",
+    "Space Needle",
+    "Petersdom",
+    "Elbphilharmonie"
+   ],
+   "values": [
+    "452 m",
+    "184 m",
+    "137 m",
+    "110 m"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke nach ihrer Höhe in die richtige Reihenfolge, das höchste zuerst.",
+   "order": [
+    "Berliner Fernsehturm",
+    "Stuttgarter Fernsehturm",
+    "Gateway Arch",
+    "Ulmer Münster"
+   ],
+   "values": [
+    "368 m",
+    "217 m",
+    "192 m",
+    "162 m"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke nach ihrer Höhe in die richtige Reihenfolge, das höchste zuerst.",
+   "order": [
+    "Burj Khalifa",
+    "Tokyo Skytree",
+    "Eiffelturm",
+    "Washington Monument"
+   ],
+   "values": [
+    "828 m",
+    "634 m",
+    "330 m",
+    "169 m"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke nach ihrer Höhe in die richtige Reihenfolge, das höchste zuerst.",
+   "order": [
+    "Kölner Dom",
+    "Elbphilharmonie",
+    "Big Ben (Uhrturm in London)",
+    "Brandenburger Tor"
+   ],
+   "values": [
+    "157 m",
+    "110 m",
+    "96 m",
+    "26 m"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke nach ihrer Höhe in die richtige Reihenfolge, das höchste zuerst.",
+   "order": [
+    "Shanghai Tower",
+    "Oriental Pearl Tower",
+    "Messeturm",
+    "Space Needle"
+   ],
+   "values": [
+    "632 m",
+    "468 m",
+    "256 m",
+    "184 m"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke nach ihrer Höhe in die richtige Reihenfolge, das höchste zuerst.",
+   "order": [
+    "Petronas Towers",
+    "Berliner Fernsehturm",
+    "Kölner Dom",
+    "Cheops-Pyramide"
+   ],
+   "values": [
+    "452 m",
+    "368 m",
+    "157 m",
+    "138 m"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke nach ihrer Höhe in die richtige Reihenfolge, das höchste zuerst.",
+   "order": [
+    "Eiffelturm",
+    "Messeturm",
+    "Washington Monument",
+    "Elbphilharmonie"
+   ],
+   "values": [
+    "330 m",
+    "256 m",
+    "169 m",
+    "110 m"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke nach ihrer Höhe in die richtige Reihenfolge, das höchste zuerst.",
+   "order": [
+    "Shanghai Tower",
+    "Petronas Towers",
+    "Cheops-Pyramide",
+    "Big Ben (Uhrturm in London)"
+   ],
+   "values": [
+    "632 m",
+    "452 m",
+    "138 m",
+    "96 m"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke nach ihrer Höhe in die richtige Reihenfolge, das höchste zuerst.",
+   "order": [
+    "Tokyo Skytree",
+    "Oriental Pearl Tower",
+    "Space Needle",
+    "Petersdom"
+   ],
+   "values": [
+    "634 m",
+    "468 m",
+    "184 m",
+    "137 m"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Einwohnerzahl (Stand: 2020er-Jahre) in die richtige Reihenfolge, die meisten zuerst.",
+   "order": [
+    "Indonesien",
+    "Deutschland",
+    "Australien",
+    "Island"
+   ],
+   "values": [
+    "280 Mio.",
+    "83 Mio.",
+    "28 Mio.",
+    "380.000"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Einwohnerzahl (Stand: 2020er-Jahre) in die richtige Reihenfolge, die meisten zuerst.",
+   "order": [
+    "Vereinigte Staaten",
+    "Russland",
+    "Polen",
+    "Neuseeland"
+   ],
+   "values": [
+    "340 Mio.",
+    "150 Mio.",
+    "38 Mio.",
+    "5,3 Mio."
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Einwohnerzahl (Stand: 2020er-Jahre) in die richtige Reihenfolge, die meisten zuerst.",
+   "order": [
+    "Brasilien",
+    "Ägypten",
+    "Spanien",
+    "Norwegen"
+   ],
+   "values": [
+    "210 Mio.",
+    "110 Mio.",
+    "49 Mio.",
+    "5,6 Mio."
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Einwohnerzahl (Stand: 2020er-Jahre) in die richtige Reihenfolge, die meisten zuerst.",
+   "order": [
+    "China",
+    "Pakistan",
+    "Belgien",
+    "Schweiz"
+   ],
+   "values": [
+    "1,4 Mrd.",
+    "260 Mio.",
+    "12 Mio.",
+    "9,1 Mio."
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Einwohnerzahl (Stand: 2020er-Jahre) in die richtige Reihenfolge, die meisten zuerst.",
+   "order": [
+    "Japan",
+    "Italien",
+    "Niederlande",
+    "Luxemburg"
+   ],
+   "values": [
+    "120 Mio.",
+    "59 Mio.",
+    "18 Mio.",
+    "690.000"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Einwohnerzahl (Stand: 2020er-Jahre) in die richtige Reihenfolge, die meisten zuerst.",
+   "order": [
+    "Vereinigte Staaten",
+    "Frankreich",
+    "Kanada",
+    "Schweden"
+   ],
+   "values": [
+    "340 Mio.",
+    "69 Mio.",
+    "42 Mio.",
+    "11 Mio."
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Einwohnerzahl (Stand: 2020er-Jahre) in die richtige Reihenfolge, die meisten zuerst.",
+   "order": [
+    "Deutschland",
+    "Polen",
+    "Schweden",
+    "Neuseeland"
+   ],
+   "values": [
+    "83 Mio.",
+    "38 Mio.",
+    "11 Mio.",
+    "5,3 Mio."
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Einwohnerzahl (Stand: 2020er-Jahre) in die richtige Reihenfolge, die meisten zuerst.",
+   "order": [
+    "Pakistan",
+    "Spanien",
+    "Norwegen",
+    "Luxemburg"
+   ],
+   "values": [
+    "260 Mio.",
+    "49 Mio.",
+    "5,6 Mio.",
+    "690.000"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Einwohnerzahl (Stand: 2020er-Jahre) in die richtige Reihenfolge, die meisten zuerst.",
+   "order": [
+    "Australien",
+    "Niederlande",
+    "Schweiz",
+    "Island"
+   ],
+   "values": [
+    "28 Mio.",
+    "18 Mio.",
+    "9,1 Mio.",
+    "380.000"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Einwohnerzahl (Stand: 2020er-Jahre) in die richtige Reihenfolge, die meisten zuerst.",
+   "order": [
+    "Brasilien",
+    "Japan",
+    "Kanada",
+    "Belgien"
+   ],
+   "values": [
+    "210 Mio.",
+    "120 Mio.",
+    "42 Mio.",
+    "12 Mio."
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Einwohnerzahl (Stand: 2020er-Jahre) in die richtige Reihenfolge, die meisten zuerst.",
+   "order": [
+    "Indonesien",
+    "Russland",
+    "Ägypten",
+    "Italien"
+   ],
+   "values": [
+    "280 Mio.",
+    "150 Mio.",
+    "110 Mio.",
+    "59 Mio."
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Einwohnerzahl (Stand: 2020er-Jahre) in die richtige Reihenfolge, die meisten zuerst.",
+   "order": [
+    "China",
+    "Ägypten",
+    "Frankreich",
+    "Kanada"
+   ],
+   "values": [
+    "1,4 Mrd.",
+    "110 Mio.",
+    "69 Mio.",
+    "42 Mio."
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Einwohnerzahl (Stand: 2020er-Jahre) in die richtige Reihenfolge, die meisten zuerst.",
+   "order": [
+    "China",
+    "Japan",
+    "Polen",
+    "Niederlande"
+   ],
+   "values": [
+    "1,4 Mrd.",
+    "120 Mio.",
+    "38 Mio.",
+    "18 Mio."
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Einwohnerzahl (Stand: 2020er-Jahre) in die richtige Reihenfolge, die meisten zuerst.",
+   "order": [
+    "Indonesien",
+    "Deutschland",
+    "Belgien",
+    "Schweiz"
+   ],
+   "values": [
+    "280 Mio.",
+    "83 Mio.",
+    "12 Mio.",
+    "9,1 Mio."
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Inseln nach ihrer Fläche in die richtige Reihenfolge, die größte zuerst.",
+   "order": [
+    "Madagaskar",
+    "Island",
+    "Sizilien",
+    "Korsika"
+   ],
+   "values": [
+    "587.000 km²",
+    "103.000 km²",
+    "25.700 km²",
+    "8.680 km²"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Inseln nach ihrer Fläche in die richtige Reihenfolge, die größte zuerst.",
+   "order": [
+    "Grönland",
+    "Kuba",
+    "Kreta",
+    "Mallorca"
+   ],
+   "values": [
+    "2.170.000 km²",
+    "110.000 km²",
+    "8.340 km²",
+    "3.620 km²"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Inseln nach ihrer Fläche in die richtige Reihenfolge, die größte zuerst.",
+   "order": [
+    "Sumatra",
+    "Irland",
+    "Sri Lanka",
+    "Sardinien"
+   ],
+   "values": [
+    "473.000 km²",
+    "84.400 km²",
+    "65.600 km²",
+    "23.900 km²"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Inseln nach ihrer Fläche in die richtige Reihenfolge, die größte zuerst.",
+   "order": [
+    "Borneo",
+    "Honshū",
+    "Tasmanien",
+    "Zypern"
+   ],
+   "values": [
+    "748.000 km²",
+    "230.000 km²",
+    "68.400 km²",
+    "9.240 km²"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Inseln nach ihrer Fläche in die richtige Reihenfolge, die größte zuerst.",
+   "order": [
+    "Neuguinea",
+    "Großbritannien",
+    "Java",
+    "Malta"
+   ],
+   "values": [
+    "786.000 km²",
+    "229.000 km²",
+    "128.000 km²",
+    "316 km²"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Inseln nach ihrer Fläche in die richtige Reihenfolge, die größte zuerst.",
+   "order": [
+    "Honshū",
+    "Java",
+    "Korsika",
+    "Rügen"
+   ],
+   "values": [
+    "230.000 km²",
+    "128.000 km²",
+    "8.680 km²",
+    "926 km²"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Inseln nach ihrer Fläche in die richtige Reihenfolge, die größte zuerst.",
+   "order": [
+    "Sumatra",
+    "Großbritannien",
+    "Tasmanien",
+    "Sardinien"
+   ],
+   "values": [
+    "473.000 km²",
+    "229.000 km²",
+    "68.400 km²",
+    "23.900 km²"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Inseln nach ihrer Fläche in die richtige Reihenfolge, die größte zuerst.",
+   "order": [
+    "Irland",
+    "Sri Lanka",
+    "Rügen",
+    "Malta"
+   ],
+   "values": [
+    "84.400 km²",
+    "65.600 km²",
+    "926 km²",
+    "316 km²"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Inseln nach ihrer Fläche in die richtige Reihenfolge, die größte zuerst.",
+   "order": [
+    "Grönland",
+    "Neuguinea",
+    "Kuba",
+    "Mallorca"
+   ],
+   "values": [
+    "2.170.000 km²",
+    "786.000 km²",
+    "110.000 km²",
+    "3.620 km²"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Inseln nach ihrer Fläche in die richtige Reihenfolge, die größte zuerst.",
+   "order": [
+    "Borneo",
+    "Madagaskar",
+    "Island",
+    "Sizilien"
+   ],
+   "values": [
+    "748.000 km²",
+    "587.000 km²",
+    "103.000 km²",
+    "25.700 km²"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Inseln nach ihrer Fläche in die richtige Reihenfolge, die größte zuerst.",
+   "order": [
+    "Tasmanien",
+    "Sardinien",
+    "Zypern",
+    "Rügen"
+   ],
+   "values": [
+    "68.400 km²",
+    "23.900 km²",
+    "9.240 km²",
+    "926 km²"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Inseln nach ihrer Fläche in die richtige Reihenfolge, die größte zuerst.",
+   "order": [
+    "Sri Lanka",
+    "Sizilien",
+    "Kreta",
+    "Malta"
+   ],
+   "values": [
+    "65.600 km²",
+    "25.700 km²",
+    "8.340 km²",
+    "316 km²"
    ]
   }
  ]
