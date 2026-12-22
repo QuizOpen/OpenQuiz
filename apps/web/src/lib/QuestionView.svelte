@@ -16,11 +16,20 @@
     <div class="muted" class:changed={other?.image && other.image.alt !== content.image.alt}>{t('review.imageAlt', { alt: content.image.alt })}</div>
   {/if}
   <div class:changed={other && other.text !== content.text}>{content.text}</div>
-  <ol type="A">
-    {#each content.answers as a, i (i)}
-      <li class:correct={i === content.correctIndex} class:changed={other && other.answers[i] !== a}>{a}{#if i === content.correctIndex} ✓{/if}</li>
-    {/each}
-  </ol>
+  {#if content.values}
+    <!-- Reihenfolge-Frage: Die Einträge stehen in der richtigen Folge. -->
+    <ol>
+      {#each content.answers as a, i (i)}
+        <li class:changed={other && (other.answers[i] !== a || other.values?.[i] !== content.values[i])}>{a}: {content.values[i]}</li>
+      {/each}
+    </ol>
+  {:else}
+    <ol type="A">
+      {#each content.answers as a, i (i)}
+        <li class:correct={i === content.correctIndex} class:changed={other && other.answers[i] !== a}>{a}{#if i === content.correctIndex} ✓{/if}</li>
+      {/each}
+    </ol>
+  {/if}
   {#if content.source}
     <div class="muted">
       {t('review.source', { source: '' })}{#each sourceParts as part, i (i)}{#if /^https?:\/\//.test(part)}<a href={part} target="_blank" rel="noopener noreferrer">{part}</a>{:else}{part}{/if}{/each}

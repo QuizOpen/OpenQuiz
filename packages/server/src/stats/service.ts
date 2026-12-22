@@ -48,7 +48,7 @@ function statsCte(where: string, minParam: string): string {
   return `
   WITH target AS (
     SELECT q.id AS question_id, q.current_version AS version, q.category_id, q.language, q.status,
-           v.text, v.answers, v.correct_index, ${IMAGE_COLUMNS}
+           v.text, v.answers, v.correct_index, v.answer_values, ${IMAGE_COLUMNS}
       FROM questions q JOIN question_versions v ON v.question_id = q.id AND v.version = q.current_version
       ${IMAGE_JOIN}
      WHERE ${where}
@@ -82,11 +82,12 @@ function statsCte(where: string, minParam: string): string {
   stats_rows AS (
     SELECT t.*,
            COALESCE(agg.n, 0) AS n, COALESCE(agg.c, 0) AS c, COALESCE(agg.timeouts, 0) AS timeouts, agg.avg_ms,
-           COALESCE(agg.choices, ARRAY[0, 0, 0, 0]) AS choices,
+           -- Bei Reihenfolge-Fragen ist choice die Nummer einer Folge, keine Antwort: Es gibt keine Verteilung.
+           CASE WHEN t.answer_values IS NULL THEN COALESCE(agg.choices, ARRAY[0, 0, 0, 0]) ELSE ARRAY[0, 0, 0, 0] END AS choices,
            CASE WHEN disc.ne >= ${minParam} THEN disc.d END AS d,
            COALESCE(total.n, 0) AS total_n, COALESCE(total.c, 0) AS total_c,
            COALESCE(agg.n, 0) >= ${minParam} AS enough,
-           COALESCE(agg.n, 0) >= ${minParam}
+           t.answer_values IS NULL AND COALESCE(agg.n, 0) >= ${minParam}
              AND (SELECT max(x) FROM unnest(agg.choices) WITH ORDINALITY u(x, i) WHERE i - 1 <> t.correct_index)
                  > agg.choices[t.correct_index + 1] AS suspicious
       FROM target t
@@ -174,6 +175,7 @@ export async function adminQuestionStats(
       image: mapImage(r),
       answers: r.answers,
       correctIndex: r.correct_index,
+      values: r.answer_values ?? null,
       stats: mapStats(r),
     })),
   };

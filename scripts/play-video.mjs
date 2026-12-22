@@ -130,7 +130,8 @@ async function answerCurrent() {
 await open(`/game/${seed.games.choose}`);
 await record('choose', async () => {
   await wait(1800);
-  await tap(page.locator('button.cat').first());
+  // Nicht „Reihenfolge“: Dort gibt es keine Antwort zum Antippen, die das Video zeigen könnte.
+  await tap(page.locator('button.cat').filter({ hasNotText: /Reihenfolge|Ordering/ }).first());
   await wait(1900);
 });
 // Zwischen den Szenen: bis die erste Frage steht.

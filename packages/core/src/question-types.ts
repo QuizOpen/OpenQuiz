@@ -21,12 +21,20 @@ export function duelKindOf(type: string): DuelKind | undefined {
   return type === ESTIMATE_QUESTION_TYPE ? 'estimate' : undefined;
 }
 
+/** Vier Einträge sortieren (Kategorie „Reihenfolge“). */
+export const ORDER_QUESTION_TYPE = 'order';
+
 /** Was diese Fassung der Oberfläche darstellen kann. Wer einen neuen Fragetyp anzeigen lernt, trägt ihn hier ein. */
-export const SUPPORTED_QUESTION_TYPES: readonly string[] = [TEXT_QUESTION_TYPE, IMAGE_QUESTION_TYPE];
+export const SUPPORTED_QUESTION_TYPES: readonly string[] = [TEXT_QUESTION_TYPE, IMAGE_QUESTION_TYPE, ORDER_QUESTION_TYPE];
 
 /** Hat jede Frage dieses Fragetyps ein Bild? Die anderen haben nie eines. */
 export function questionTypeHasImage(type: string): boolean {
   return type === IMAGE_QUESTION_TYPE;
+}
+
+/** Sortiert man die Einträge, statt einen zu wählen? Solche Fragen haben je Eintrag einen Wert, die anderen nie. */
+export function questionTypeIsOrdering(type: string): boolean {
+  return type === ORDER_QUESTION_TYPE;
 }
 
 /**

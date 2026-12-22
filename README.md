@@ -39,7 +39,8 @@ email address if you want to keep your progress or continue on a second device.
 ## How a game works
 
 A game has **6 rounds** of **3 questions** each. Every question has **four answers** and a **20 second** limit; if time
-runs out, it counts as wrong. Whoever answers more of the 18 questions correctly wins.
+runs out, it counts as wrong. In the Ordering category you tap four entries into the right order instead, and only a
+completely correct order counts. Whoever answers more of the 18 questions correctly wins.
 
 Games are **asynchronous**: you and your opponent do not need to be online at the same time. Once you have played a round
 you do not wait, you carry on with your next game. The clock only starts when you tap “Start turn”.
@@ -63,8 +64,9 @@ you do not wait, you carry on with your next game. The clock only starts when yo
   correctly, not from an estimate.
 - A category is played only once per game. The categories are Geography, History, Science, Nature & Animals, Sports,
   Art & Culture, Music, Film & TV, Literature, Food & Drink, Technology & Computers, Politics & Society, Picture
-  Puzzles: name the country from its flag or its outline, and Current Affairs: questions about the last few weeks that an
-  AI writes from news sources and that drop out of play after six weeks (see [docs/aktuelles.md](docs/aktuelles.md)).
+  Puzzles: name the country from its flag or its outline, Ordering: sort four films, mountains or events, and Current
+  Affairs: questions about the last few weeks that an AI writes from news sources and that drop out of play after six
+  weeks (see [docs/aktuelles.md](docs/aktuelles.md)).
 - After each round you can look at the questions again and report wrong or unclear ones
   (see [the question catalogue](#the-question-catalogue-report-mistakes-contribute-questions)).
 - After 24 hours without a move there is a reminder and another one 4 hours before time runs out; after 72 hours the game

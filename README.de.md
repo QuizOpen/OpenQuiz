@@ -39,7 +39,8 @@ verknüpfst du erst, wenn du deinen Fortschritt sichern oder auf einem zweiten G
 ## So läuft eine Partie
 
 Eine Partie hat **6 Runden** mit je **3 Fragen**. Jede Frage hat **vier Antwortmöglichkeiten** und **20 Sekunden**
-Zeit; läuft sie ab, zählt die Frage als falsch. Am Ende gewinnt, wer mehr der 18 Fragen richtig beantwortet hat.
+Zeit; läuft sie ab, zählt die Frage als falsch. In der Kategorie Reihenfolge tippst du stattdessen vier Einträge in
+der richtigen Folge an; es zählt nur, wenn alles stimmt. Am Ende gewinnt, wer mehr der 18 Fragen richtig beantwortet hat.
 
 Die Partie ist **asynchron**: Du und dein Gegner müsst nicht gleichzeitig online sein. Wer eine Runde gespielt hat,
 wartet nicht, sondern macht mit der nächsten Partie weiter. Die Zeit läuft erst, wenn du auf „Zug starten“ tippst.
@@ -63,9 +64,9 @@ wartet nicht, sondern macht mit der nächsten Partie weiter. Die Zeit läuft ers
   aller Spieler, nicht aus einer Schätzung.
 - Eine Kategorie wird in derselben Partie nur einmal gespielt. Zur Auswahl stehen Geografie, Geschichte,
   Wissenschaft, Natur & Tiere, Sport, Kunst & Kultur, Musik, Film & TV, Literatur, Essen & Trinken,
-  Technik & Computer, Politik & Gesellschaft, Bilderrätsel: das Land zu einer Flagge oder einem Umriss, sowie
-  Aktuelles: Fragen zu den letzten Wochen, die eine KI aus Nachrichtenquellen schreibt und die nach sechs Wochen aus dem
-  Spiel fallen (siehe [docs/aktuelles.md](docs/aktuelles.md)).
+  Technik & Computer, Politik & Gesellschaft, Bilderrätsel: das Land zu einer Flagge oder einem Umriss, Reihenfolge:
+  vier Filme, Berge oder Ereignisse sortieren, sowie Aktuelles: Fragen zu den letzten Wochen, die eine KI aus
+  Nachrichtenquellen schreibt und die nach sechs Wochen aus dem Spiel fallen (siehe [docs/aktuelles.md](docs/aktuelles.md)).
 - Nach jeder Runde kannst du dir die Fragen noch einmal in Ruhe ansehen und falsche oder unklare Fragen melden
   (siehe [Fragenkatalog](#der-fragenkatalog-fehler-melden-fragen-beisteuern)).
 - Nach 24 Stunden ohne Zug gibt es eine Erinnerung und 4 Stunden vor Ablauf eine letzte; nach 72 Stunden gilt die

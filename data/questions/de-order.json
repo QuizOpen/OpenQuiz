@@ -1,0 +1,3687 @@
+{
+ "language": "de",
+ "source": "Wikidata (https://www.wikidata.org)",
+ "license": "CC0 1.0",
+ "questions": [
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "Metropolis",
+    "Psycho",
+    "Matrix",
+    "The Dark Knight"
+   ],
+   "values": [
+    "1927",
+    "1960",
+    "1999",
+    "2008"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "Lichter der Großstadt",
+    "Casablanca",
+    "Zurück in die Zukunft",
+    "Inception"
+   ],
+   "values": [
+    "1931",
+    "1942",
+    "1985",
+    "2010"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "Meine Lieder – meine Träume",
+    "Der Pate",
+    "Kevin – Allein zu Haus",
+    "Findet Nemo"
+   ],
+   "values": [
+    "1965",
+    "1972",
+    "1990",
+    "2003"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "Vom Winde verweht",
+    "Dr. Seltsam",
+    "Der weiße Hai",
+    "Titanic"
+   ],
+   "values": [
+    "1939",
+    "1964",
+    "1975",
+    "1997"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "King Kong und die weiße Frau",
+    "Krieg der Sterne",
+    "Pulp Fiction",
+    "Die Eiskönigin"
+   ],
+   "values": [
+    "1933",
+    "1977",
+    "1994",
+    "2013"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "Alien",
+    "E.T. – Der Außerirdische",
+    "Parasite",
+    "Oppenheimer"
+   ],
+   "values": [
+    "1979",
+    "1982",
+    "2019",
+    "2023"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "Die sieben Samurai",
+    "Gladiator",
+    "Avatar",
+    "Interstellar"
+   ],
+   "values": [
+    "1954",
+    "2000",
+    "2009",
+    "2014"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "Ben Hur",
+    "Krieg der Sterne",
+    "Stirb langsam",
+    "Matrix"
+   ],
+   "values": [
+    "1959",
+    "1977",
+    "1988",
+    "1999"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "Die sieben Samurai",
+    "Zurück in die Zukunft",
+    "Titanic",
+    "Inception"
+   ],
+   "values": [
+    "1954",
+    "1985",
+    "1997",
+    "2010"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "Ben Hur",
+    "Pulp Fiction",
+    "The Dark Knight",
+    "Die Eiskönigin"
+   ],
+   "values": [
+    "1959",
+    "1994",
+    "2008",
+    "2013"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "Lichter der Großstadt",
+    "Der Pate",
+    "Kevin – Allein zu Haus",
+    "Gladiator"
+   ],
+   "values": [
+    "1931",
+    "1972",
+    "1990",
+    "2000"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "Metropolis",
+    "Meine Lieder – meine Träume",
+    "Der weiße Hai",
+    "E.T. – Der Außerirdische"
+   ],
+   "values": [
+    "1927",
+    "1965",
+    "1975",
+    "1982"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "Vom Winde verweht",
+    "Dr. Seltsam",
+    "Alien",
+    "Oppenheimer"
+   ],
+   "values": [
+    "1939",
+    "1964",
+    "1979",
+    "2023"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "Casablanca",
+    "Findet Nemo",
+    "Avatar",
+    "Parasite"
+   ],
+   "values": [
+    "1942",
+    "2003",
+    "2009",
+    "2019"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "King Kong und die weiße Frau",
+    "Psycho",
+    "Stirb langsam",
+    "Interstellar"
+   ],
+   "values": [
+    "1933",
+    "1960",
+    "1988",
+    "2014"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "King Kong und die weiße Frau",
+    "Dr. Seltsam",
+    "E.T. – Der Außerirdische",
+    "Pulp Fiction"
+   ],
+   "values": [
+    "1933",
+    "1964",
+    "1982",
+    "1994"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "Der Pate",
+    "Kevin – Allein zu Haus",
+    "Matrix",
+    "Avatar"
+   ],
+   "values": [
+    "1972",
+    "1990",
+    "1999",
+    "2009"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "Vom Winde verweht",
+    "Titanic",
+    "Gladiator",
+    "Findet Nemo"
+   ],
+   "values": [
+    "1939",
+    "1997",
+    "2000",
+    "2003"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "Metropolis",
+    "Meine Lieder – meine Träume",
+    "The Dark Knight",
+    "Parasite"
+   ],
+   "values": [
+    "1927",
+    "1965",
+    "2008",
+    "2019"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "Lichter der Großstadt",
+    "Psycho",
+    "Alien",
+    "Die Eiskönigin"
+   ],
+   "values": [
+    "1931",
+    "1960",
+    "1979",
+    "2013"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "Casablanca",
+    "Zurück in die Zukunft",
+    "Stirb langsam",
+    "Inception"
+   ],
+   "values": [
+    "1942",
+    "1985",
+    "1988",
+    "2010"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "Ben Hur",
+    "Der weiße Hai",
+    "Interstellar",
+    "Oppenheimer"
+   ],
+   "values": [
+    "1959",
+    "1975",
+    "2014",
+    "2023"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
+   "order": [
+    "Frankenstein",
+    "Die Abenteuer des Tom Sawyer",
+    "Hundert Jahre Einsamkeit",
+    "Harry Potter und der Stein der Weisen"
+   ],
+   "values": [
+    "1818",
+    "1876",
+    "1967",
+    "1997"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
+   "order": [
+    "Robinson Crusoe",
+    "Krieg und Frieden",
+    "Der Fänger im Roggen",
+    "Der Name der Rose"
+   ],
+   "values": [
+    "1719",
+    "1869",
+    "1951",
+    "1980"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
+   "order": [
+    "Dracula",
+    "Der Zauberberg",
+    "Der kleine Prinz",
+    "Die Blechtrommel"
+   ],
+   "values": [
+    "1897",
+    "1924",
+    "1943",
+    "1959"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
+   "order": [
+    "Die Leiden des jungen Werthers",
+    "Stolz und Vorurteil",
+    "Oliver Twist",
+    "Moby-Dick"
+   ],
+   "values": [
+    "1774",
+    "1813",
+    "1839",
+    "1851"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
+   "order": [
+    "Jane Eyre",
+    "Der große Gatsby",
+    "1984",
+    "Sakrileg"
+   ],
+   "values": [
+    "1847",
+    "1925",
+    "1949",
+    "2003"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
+   "order": [
+    "Don Quijote",
+    "Gullivers Reisen",
+    "Madame Bovary",
+    "Alice im Wunderland"
+   ],
+   "values": [
+    "1605",
+    "1726",
+    "1857",
+    "1865"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
+   "order": [
+    "Die Schatzinsel",
+    "Buddenbrooks",
+    "Schöne neue Welt",
+    "Der alte Mann und das Meer"
+   ],
+   "values": [
+    "1883",
+    "1901",
+    "1932",
+    "1952"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
+   "order": [
+    "Buddenbrooks",
+    "Ulysses",
+    "Der Hobbit",
+    "Hundert Jahre Einsamkeit"
+   ],
+   "values": [
+    "1901",
+    "1922",
+    "1937",
+    "1967"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
+   "order": [
+    "Oliver Twist",
+    "Der große Gatsby",
+    "Der alte Mann und das Meer",
+    "Der Name der Rose"
+   ],
+   "values": [
+    "1839",
+    "1925",
+    "1952",
+    "1980"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
+   "order": [
+    "Frankenstein",
+    "Madame Bovary",
+    "Dracula",
+    "Ulysses"
+   ],
+   "values": [
+    "1818",
+    "1857",
+    "1897",
+    "1922"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
+   "order": [
+    "Moby-Dick",
+    "Die Schatzinsel",
+    "Der Zauberberg",
+    "Die Blechtrommel"
+   ],
+   "values": [
+    "1851",
+    "1883",
+    "1924",
+    "1959"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
+   "order": [
+    "Alice im Wunderland",
+    "Der Hobbit",
+    "1984",
+    "Harry Potter und der Stein der Weisen"
+   ],
+   "values": [
+    "1865",
+    "1937",
+    "1949",
+    "1997"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
+   "order": [
+    "Don Quijote",
+    "Schöne neue Welt",
+    "Der kleine Prinz",
+    "Sakrileg"
+   ],
+   "values": [
+    "1605",
+    "1932",
+    "1943",
+    "2003"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
+   "order": [
+    "Robinson Crusoe",
+    "Die Leiden des jungen Werthers",
+    "Jane Eyre",
+    "Krieg und Frieden"
+   ],
+   "values": [
+    "1719",
+    "1774",
+    "1847",
+    "1869"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
+   "order": [
+    "Gullivers Reisen",
+    "Stolz und Vorurteil",
+    "Die Abenteuer des Tom Sawyer",
+    "Der Fänger im Roggen"
+   ],
+   "values": [
+    "1726",
+    "1813",
+    "1876",
+    "1951"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
+   "order": [
+    "Stolz und Vorurteil",
+    "Ulysses",
+    "Der alte Mann und das Meer",
+    "Harry Potter und der Stein der Weisen"
+   ],
+   "values": [
+    "1813",
+    "1922",
+    "1952",
+    "1997"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
+   "order": [
+    "Don Quijote",
+    "Alice im Wunderland",
+    "Der große Gatsby",
+    "Der Fänger im Roggen"
+   ],
+   "values": [
+    "1605",
+    "1865",
+    "1925",
+    "1951"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
+   "order": [
+    "Oliver Twist",
+    "Krieg und Frieden",
+    "Die Schatzinsel",
+    "1984"
+   ],
+   "values": [
+    "1839",
+    "1869",
+    "1883",
+    "1949"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Videospiele in die Reihenfolge ihres Erscheinens, das älteste zuerst.",
+   "order": [
+    "Pong",
+    "The Legend of Zelda",
+    "Pokémon Go",
+    "Elden Ring"
+   ],
+   "values": [
+    "1972",
+    "1986",
+    "2016",
+    "2022"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Videospiele in die Reihenfolge ihres Erscheinens, das älteste zuerst.",
+   "order": [
+    "Super Mario Bros.",
+    "SimCity",
+    "Doom",
+    "The Witcher 3: Wild Hunt"
+   ],
+   "values": [
+    "1985",
+    "1989",
+    "1993",
+    "2015"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Videospiele in die Reihenfolge ihres Erscheinens, das älteste zuerst.",
+   "order": [
+    "Pac-Man",
+    "Tomb Raider",
+    "Die Sims",
+    "Fortnite"
+   ],
+   "values": [
+    "1980",
+    "1996",
+    "2000",
+    "2017"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Videospiele in die Reihenfolge ihres Erscheinens, das älteste zuerst.",
+   "order": [
+    "Sonic the Hedgehog",
+    "Half-Life",
+    "Wii Sports",
+    "Minecraft"
+   ],
+   "values": [
+    "1991",
+    "1998",
+    "2006",
+    "2011"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Videospiele in die Reihenfolge ihres Erscheinens, das älteste zuerst.",
+   "order": [
+    "Pong",
+    "Space Invaders",
+    "Super Mario Bros.",
+    "World of Warcraft"
+   ],
+   "values": [
+    "1972",
+    "1978",
+    "1985",
+    "2004"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Videospiele in die Reihenfolge ihres Erscheinens, das älteste zuerst.",
+   "order": [
+    "Die Sims",
+    "Wii Sports",
+    "Minecraft",
+    "Pokémon Go"
+   ],
+   "values": [
+    "2000",
+    "2006",
+    "2011",
+    "2016"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Videospiele in die Reihenfolge ihres Erscheinens, das älteste zuerst.",
+   "order": [
+    "The Legend of Zelda",
+    "Tomb Raider",
+    "World of Warcraft",
+    "Elden Ring"
+   ],
+   "values": [
+    "1986",
+    "1996",
+    "2004",
+    "2022"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Videospiele in die Reihenfolge ihres Erscheinens, das älteste zuerst.",
+   "order": [
+    "Space Invaders",
+    "SimCity",
+    "Doom",
+    "The Witcher 3: Wild Hunt"
+   ],
+   "values": [
+    "1978",
+    "1989",
+    "1993",
+    "2015"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Videospiele in die Reihenfolge ihres Erscheinens, das älteste zuerst.",
+   "order": [
+    "Pac-Man",
+    "Sonic the Hedgehog",
+    "Half-Life",
+    "Fortnite"
+   ],
+   "values": [
+    "1980",
+    "1991",
+    "1998",
+    "2017"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Videospiele in die Reihenfolge ihres Erscheinens, das älteste zuerst.",
+   "order": [
+    "The Legend of Zelda",
+    "Sonic the Hedgehog",
+    "Tomb Raider",
+    "Die Sims"
+   ],
+   "values": [
+    "1986",
+    "1991",
+    "1996",
+    "2000"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Videospiele in die Reihenfolge ihres Erscheinens, das älteste zuerst.",
+   "order": [
+    "Space Invaders",
+    "Minecraft",
+    "Fortnite",
+    "Elden Ring"
+   ],
+   "values": [
+    "1978",
+    "2011",
+    "2017",
+    "2022"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Videospiele in die Reihenfolge ihres Erscheinens, das älteste zuerst.",
+   "order": [
+    "Pong",
+    "Pac-Man",
+    "Super Mario Bros.",
+    "Wii Sports"
+   ],
+   "values": [
+    "1972",
+    "1980",
+    "1985",
+    "2006"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Videospiele in die Reihenfolge ihres Erscheinens, das älteste zuerst.",
+   "order": [
+    "SimCity",
+    "Doom",
+    "World of Warcraft",
+    "Pokémon Go"
+   ],
+   "values": [
+    "1989",
+    "1993",
+    "2004",
+    "2016"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Videospiele in die Reihenfolge ihres Erscheinens, das älteste zuerst.",
+   "order": [
+    "The Legend of Zelda",
+    "Sonic the Hedgehog",
+    "Half-Life",
+    "The Witcher 3: Wild Hunt"
+   ],
+   "values": [
+    "1986",
+    "1991",
+    "1998",
+    "2015"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Videospiele in die Reihenfolge ihres Erscheinens, das älteste zuerst.",
+   "order": [
+    "Pac-Man",
+    "Super Mario Bros.",
+    "Doom",
+    "The Witcher 3: Wild Hunt"
+   ],
+   "values": [
+    "1980",
+    "1985",
+    "1993",
+    "2015"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Videospiele in die Reihenfolge ihres Erscheinens, das älteste zuerst.",
+   "order": [
+    "SimCity",
+    "Die Sims",
+    "World of Warcraft",
+    "Elden Ring"
+   ],
+   "values": [
+    "1989",
+    "2000",
+    "2004",
+    "2022"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Gemälde in die Reihenfolge ihrer Entstehung, das älteste zuerst.",
+   "order": [
+    "Mona Lisa",
+    "Das Mädchen mit dem Perlenohrring",
+    "Die Freiheit führt das Volk",
+    "Nighthawks"
+   ],
+   "values": [
+    "1503",
+    "1665",
+    "1830",
+    "1942"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Gemälde in die Reihenfolge ihrer Entstehung, das älteste zuerst.",
+   "order": [
+    "Arnolfini-Porträt",
+    "Die Geburt der Venus",
+    "Die Nachtwache",
+    "Die Beständigkeit der Erinnerung"
+   ],
+   "values": [
+    "1434",
+    "1485",
+    "1642",
+    "1931"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Gemälde in die Reihenfolge ihrer Entstehung, das älteste zuerst.",
+   "order": [
+    "Las Meninas",
+    "Die Erschießung der Aufständischen",
+    "Sternennacht",
+    "Les Demoiselles d’Avignon"
+   ],
+   "values": [
+    "1656",
+    "1814",
+    "1889",
+    "1907"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Gemälde in die Reihenfolge ihrer Entstehung, das älteste zuerst.",
+   "order": [
+    "Wanderer über dem Nebelmeer",
+    "Impression, Sonnenaufgang",
+    "Der Schrei",
+    "Guernica"
+   ],
+   "values": [
+    "1817",
+    "1872",
+    "1893",
+    "1937"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Gemälde in die Reihenfolge ihrer Entstehung, das älteste zuerst.",
+   "order": [
+    "Sixtinische Madonna",
+    "Impression, Sonnenaufgang",
+    "Sternennacht",
+    "Die Beständigkeit der Erinnerung"
+   ],
+   "values": [
+    "1512",
+    "1872",
+    "1889",
+    "1931"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Gemälde in die Reihenfolge ihrer Entstehung, das älteste zuerst.",
+   "order": [
+    "Las Meninas",
+    "Die Freiheit führt das Volk",
+    "Der Schrei",
+    "Nighthawks"
+   ],
+   "values": [
+    "1656",
+    "1830",
+    "1893",
+    "1942"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Gemälde in die Reihenfolge ihrer Entstehung, das älteste zuerst.",
+   "order": [
+    "Sixtinische Madonna",
+    "Das Mädchen mit dem Perlenohrring",
+    "Die Erschießung der Aufständischen",
+    "Les Demoiselles d’Avignon"
+   ],
+   "values": [
+    "1512",
+    "1665",
+    "1814",
+    "1907"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Gemälde in die Reihenfolge ihrer Entstehung, das älteste zuerst.",
+   "order": [
+    "Arnolfini-Porträt",
+    "Die Geburt der Venus",
+    "Mona Lisa",
+    "Wanderer über dem Nebelmeer"
+   ],
+   "values": [
+    "1434",
+    "1485",
+    "1503",
+    "1817"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Gemälde in die Reihenfolge ihrer Entstehung, das älteste zuerst.",
+   "order": [
+    "Die Nachtwache",
+    "Wanderer über dem Nebelmeer",
+    "Impression, Sonnenaufgang",
+    "Guernica"
+   ],
+   "values": [
+    "1642",
+    "1817",
+    "1872",
+    "1937"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Gemälde in die Reihenfolge ihrer Entstehung, das älteste zuerst.",
+   "order": [
+    "Arnolfini-Porträt",
+    "Las Meninas",
+    "Die Freiheit führt das Volk",
+    "Nighthawks"
+   ],
+   "values": [
+    "1434",
+    "1656",
+    "1830",
+    "1942"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Gemälde in die Reihenfolge ihrer Entstehung, das älteste zuerst.",
+   "order": [
+    "Sixtinische Madonna",
+    "Die Erschießung der Aufständischen",
+    "Der Schrei",
+    "Guernica"
+   ],
+   "values": [
+    "1512",
+    "1814",
+    "1893",
+    "1937"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Gemälde in die Reihenfolge ihrer Entstehung, das älteste zuerst.",
+   "order": [
+    "Mona Lisa",
+    "Die Nachtwache",
+    "Das Mädchen mit dem Perlenohrring",
+    "Sternennacht"
+   ],
+   "values": [
+    "1503",
+    "1642",
+    "1665",
+    "1889"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Gemälde in die Reihenfolge ihrer Entstehung, das älteste zuerst.",
+   "order": [
+    "Die Geburt der Venus",
+    "Die Freiheit führt das Volk",
+    "Les Demoiselles d’Avignon",
+    "Die Beständigkeit der Erinnerung"
+   ],
+   "values": [
+    "1485",
+    "1830",
+    "1907",
+    "1931"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Gemälde in die Reihenfolge ihrer Entstehung, das älteste zuerst.",
+   "order": [
+    "Arnolfini-Porträt",
+    "Das Mädchen mit dem Perlenohrring",
+    "Die Erschießung der Aufständischen",
+    "Impression, Sonnenaufgang"
+   ],
+   "values": [
+    "1434",
+    "1665",
+    "1814",
+    "1872"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Florence Nightingale",
+    "Sigmund Freud",
+    "Pablo Picasso",
+    "Marilyn Monroe"
+   ],
+   "values": [
+    "1820",
+    "1856",
+    "1881",
+    "1926"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Marco Polo",
+    "Martin Luther",
+    "Marie Curie",
+    "Nelson Mandela"
+   ],
+   "values": [
+    "1254",
+    "1483",
+    "1867",
+    "1918"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Gaius Iulius Caesar",
+    "Johannes Gutenberg",
+    "Charles Darwin",
+    "Martin Luther King"
+   ],
+   "values": [
+    "100 v. Chr.",
+    "1400",
+    "1809",
+    "1929"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Galileo Galilei",
+    "Johann Sebastian Bach",
+    "Wolfgang Amadeus Mozart",
+    "Karl Marx"
+   ],
+   "values": [
+    "1564",
+    "1685",
+    "1756",
+    "1818"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Isaac Newton",
+    "Vincent van Gogh",
+    "Albert Einstein",
+    "Frida Kahlo"
+   ],
+   "values": [
+    "1643",
+    "1853",
+    "1879",
+    "1907"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Leonardo da Vinci",
+    "William Shakespeare",
+    "Ludwig van Beethoven",
+    "Mahatma Gandhi"
+   ],
+   "values": [
+    "1452",
+    "1564",
+    "1770",
+    "1869"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Karl der Große",
+    "Christoph Kolumbus",
+    "Napoleon Bonaparte",
+    "Neil Armstrong"
+   ],
+   "values": [
+    "742",
+    "1451",
+    "1769",
+    "1930"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Christoph Kolumbus",
+    "Wolfgang Amadeus Mozart",
+    "Albert Einstein",
+    "Martin Luther King"
+   ],
+   "values": [
+    "1451",
+    "1756",
+    "1879",
+    "1929"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Marco Polo",
+    "Napoleon Bonaparte",
+    "Charles Darwin",
+    "Sigmund Freud"
+   ],
+   "values": [
+    "1254",
+    "1769",
+    "1809",
+    "1856"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Isaac Newton",
+    "Karl Marx",
+    "Marie Curie",
+    "Frida Kahlo"
+   ],
+   "values": [
+    "1643",
+    "1818",
+    "1867",
+    "1907"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Gaius Iulius Caesar",
+    "Martin Luther",
+    "Mahatma Gandhi",
+    "Nelson Mandela"
+   ],
+   "values": [
+    "100 v. Chr.",
+    "1483",
+    "1869",
+    "1918"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Karl der Große",
+    "Galileo Galilei",
+    "Florence Nightingale",
+    "Vincent van Gogh"
+   ],
+   "values": [
+    "742",
+    "1564",
+    "1820",
+    "1853"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Leonardo da Vinci",
+    "William Shakespeare",
+    "Ludwig van Beethoven",
+    "Pablo Picasso"
+   ],
+   "values": [
+    "1452",
+    "1564",
+    "1770",
+    "1881"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Johannes Gutenberg",
+    "Johann Sebastian Bach",
+    "Sigmund Freud",
+    "Marilyn Monroe"
+   ],
+   "values": [
+    "1400",
+    "1685",
+    "1856",
+    "1926"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Karl der Große",
+    "Isaac Newton",
+    "Charles Darwin",
+    "Neil Armstrong"
+   ],
+   "values": [
+    "742",
+    "1643",
+    "1809",
+    "1930"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Gaius Iulius Caesar",
+    "Marco Polo",
+    "Leonardo da Vinci",
+    "Nelson Mandela"
+   ],
+   "values": [
+    "100 v. Chr.",
+    "1254",
+    "1452",
+    "1918"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "William Shakespeare",
+    "Wolfgang Amadeus Mozart",
+    "Karl Marx",
+    "Albert Einstein"
+   ],
+   "values": [
+    "1564",
+    "1756",
+    "1818",
+    "1879"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Johann Sebastian Bach",
+    "Florence Nightingale",
+    "Vincent van Gogh",
+    "Martin Luther King"
+   ],
+   "values": [
+    "1685",
+    "1820",
+    "1853",
+    "1929"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Martin Luther",
+    "Ludwig van Beethoven",
+    "Mahatma Gandhi",
+    "Neil Armstrong"
+   ],
+   "values": [
+    "1483",
+    "1770",
+    "1869",
+    "1930"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Christoph Kolumbus",
+    "Napoleon Bonaparte",
+    "Pablo Picasso",
+    "Frida Kahlo"
+   ],
+   "values": [
+    "1451",
+    "1769",
+    "1881",
+    "1907"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Johannes Gutenberg",
+    "Galileo Galilei",
+    "Marie Curie",
+    "Marilyn Monroe"
+   ],
+   "values": [
+    "1400",
+    "1564",
+    "1867",
+    "1926"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Johann Sebastian Bach",
+    "Ludwig van Beethoven",
+    "Charles Darwin",
+    "Pablo Picasso"
+   ],
+   "values": [
+    "1685",
+    "1770",
+    "1809",
+    "1881"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Schwarzer Tod",
+    "Eroberung von Konstantinopel",
+    "Untergang der Titanic",
+    "Zweiter Weltkrieg"
+   ],
+   "values": [
+    "1346",
+    "1453",
+    "1912",
+    "1939"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Schlacht bei Hastings",
+    "Großer Brand von London",
+    "Amerikanischer Unabhängigkeitskrieg",
+    "Koreakrieg"
+   ],
+   "values": [
+    "1066",
+    "1666",
+    "1775",
+    "1950"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Französische Revolution",
+    "Erster Weltkrieg",
+    "Mauerfall",
+    "Terroranschläge vom 11. September"
+   ],
+   "values": [
+    "1789",
+    "1914",
+    "1989",
+    "2001"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Reformation",
+    "Deutsch-Französischer Krieg",
+    "Kubakrise",
+    "Nuklearkatastrophe von Tschernobyl"
+   ],
+   "values": [
+    "1517",
+    "1870",
+    "1962",
+    "1986"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Dreißigjähriger Krieg",
+    "Sezessionskrieg",
+    "Russische Revolution",
+    "Erste bemannte Mondlandung"
+   ],
+   "values": [
+    "1618",
+    "1861",
+    "1917",
+    "1969"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Französische Revolution",
+    "Schlacht bei Waterloo",
+    "Untergang der Titanic",
+    "Erste bemannte Mondlandung"
+   ],
+   "values": [
+    "1789",
+    "1815",
+    "1912",
+    "1969"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Dreißigjähriger Krieg",
+    "Großer Brand von London",
+    "Amerikanischer Unabhängigkeitskrieg",
+    "Mauerfall"
+   ],
+   "values": [
+    "1618",
+    "1666",
+    "1775",
+    "1989"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Reformation",
+    "Schlacht bei Waterloo",
+    "Zweiter Weltkrieg",
+    "Koreakrieg"
+   ],
+   "values": [
+    "1517",
+    "1815",
+    "1939",
+    "1950"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Schlacht bei Hastings",
+    "Eroberung von Konstantinopel",
+    "Russische Revolution",
+    "Nuklearkatastrophe von Tschernobyl"
+   ],
+   "values": [
+    "1066",
+    "1453",
+    "1917",
+    "1986"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Deutsch-Französischer Krieg",
+    "Erster Weltkrieg",
+    "Kubakrise",
+    "Terroranschläge vom 11. September"
+   ],
+   "values": [
+    "1870",
+    "1914",
+    "1962",
+    "2001"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Schwarzer Tod",
+    "Großer Brand von London",
+    "Sezessionskrieg",
+    "Untergang der Titanic"
+   ],
+   "values": [
+    "1346",
+    "1666",
+    "1861",
+    "1912"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Eroberung von Konstantinopel",
+    "Französische Revolution",
+    "Schlacht bei Waterloo",
+    "Kubakrise"
+   ],
+   "values": [
+    "1453",
+    "1789",
+    "1815",
+    "1962"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Sezessionskrieg",
+    "Koreakrieg",
+    "Mauerfall",
+    "Terroranschläge vom 11. September"
+   ],
+   "values": [
+    "1861",
+    "1950",
+    "1989",
+    "2001"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Schwarzer Tod",
+    "Deutsch-Französischer Krieg",
+    "Erster Weltkrieg",
+    "Zweiter Weltkrieg"
+   ],
+   "values": [
+    "1346",
+    "1870",
+    "1914",
+    "1939"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Dreißigjähriger Krieg",
+    "Russische Revolution",
+    "Erste bemannte Mondlandung",
+    "Nuklearkatastrophe von Tschernobyl"
+   ],
+   "values": [
+    "1618",
+    "1917",
+    "1969",
+    "1986"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Schlacht bei Hastings",
+    "Eroberung von Konstantinopel",
+    "Reformation",
+    "Amerikanischer Unabhängigkeitskrieg"
+   ],
+   "values": [
+    "1066",
+    "1453",
+    "1517",
+    "1775"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Schlacht bei Hastings",
+    "Sezessionskrieg",
+    "Erster Weltkrieg",
+    "Zweiter Weltkrieg"
+   ],
+   "values": [
+    "1066",
+    "1861",
+    "1914",
+    "1939"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Schwarzer Tod",
+    "Reformation",
+    "Deutsch-Französischer Krieg",
+    "Erste bemannte Mondlandung"
+   ],
+   "values": [
+    "1346",
+    "1517",
+    "1870",
+    "1969"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Amerikanischer Unabhängigkeitskrieg",
+    "Französische Revolution",
+    "Schlacht bei Waterloo",
+    "Mauerfall"
+   ],
+   "values": [
+    "1775",
+    "1789",
+    "1815",
+    "1989"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Dreißigjähriger Krieg",
+    "Großer Brand von London",
+    "Koreakrieg",
+    "Terroranschläge vom 11. September"
+   ],
+   "values": [
+    "1618",
+    "1666",
+    "1950",
+    "2001"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Russische Revolution",
+    "Zweiter Weltkrieg",
+    "Kubakrise",
+    "Nuklearkatastrophe von Tschernobyl"
+   ],
+   "values": [
+    "1917",
+    "1939",
+    "1962",
+    "1986"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Eroberung von Konstantinopel",
+    "Französische Revolution",
+    "Untergang der Titanic",
+    "Kubakrise"
+   ],
+   "values": [
+    "1453",
+    "1789",
+    "1912",
+    "1962"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Dreißigjähriger Krieg",
+    "Deutsch-Französischer Krieg",
+    "Russische Revolution",
+    "Nuklearkatastrophe von Tschernobyl"
+   ],
+   "values": [
+    "1618",
+    "1870",
+    "1917",
+    "1986"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Reformation",
+    "Amerikanischer Unabhängigkeitskrieg",
+    "Untergang der Titanic",
+    "Mauerfall"
+   ],
+   "values": [
+    "1517",
+    "1775",
+    "1912",
+    "1989"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke in die Reihenfolge ihrer Eröffnung oder Fertigstellung, das älteste zuerst.",
+   "order": [
+    "Triumphbogen",
+    "Eiffelturm",
+    "CN Tower",
+    "Elbphilharmonie"
+   ],
+   "values": [
+    "1836",
+    "1889",
+    "1976",
+    "2017"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke in die Reihenfolge ihrer Eröffnung oder Fertigstellung, das älteste zuerst.",
+   "order": [
+    "Brandenburger Tor",
+    "Freiheitsstatue",
+    "Berliner Fernsehturm",
+    "Burj Khalifa"
+   ],
+   "values": [
+    "1791",
+    "1886",
+    "1969",
+    "2010"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke in die Reihenfolge ihrer Eröffnung oder Fertigstellung, das älteste zuerst.",
+   "order": [
+    "Tower Bridge",
+    "Empire State Building",
+    "Atomium",
+    "Sydney Opera House"
+   ],
+   "values": [
+    "1894",
+    "1931",
+    "1958",
+    "1973"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke in die Reihenfolge ihrer Eröffnung oder Fertigstellung, das älteste zuerst.",
+   "order": [
+    "Tower Bridge",
+    "Golden Gate Bridge",
+    "Berliner Fernsehturm",
+    "Burj Khalifa"
+   ],
+   "values": [
+    "1894",
+    "1937",
+    "1969",
+    "2010"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke in die Reihenfolge ihrer Eröffnung oder Fertigstellung, das älteste zuerst.",
+   "order": [
+    "Brandenburger Tor",
+    "Freiheitsstatue",
+    "Cristo Redentor",
+    "Elbphilharmonie"
+   ],
+   "values": [
+    "1791",
+    "1886",
+    "1931",
+    "2017"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke in die Reihenfolge ihrer Eröffnung oder Fertigstellung, das älteste zuerst.",
+   "order": [
+    "Triumphbogen",
+    "Eiffelturm",
+    "Golden Gate Bridge",
+    "Sydney Opera House"
+   ],
+   "values": [
+    "1836",
+    "1889",
+    "1937",
+    "1973"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke in die Reihenfolge ihrer Eröffnung oder Fertigstellung, das älteste zuerst.",
+   "order": [
+    "Triumphbogen",
+    "Empire State Building",
+    "Atomium",
+    "CN Tower"
+   ],
+   "values": [
+    "1836",
+    "1931",
+    "1958",
+    "1976"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke in die Reihenfolge ihrer Eröffnung oder Fertigstellung, das älteste zuerst.",
+   "order": [
+    "Freiheitsstatue",
+    "Cristo Redentor",
+    "Atomium",
+    "Sydney Opera House"
+   ],
+   "values": [
+    "1886",
+    "1931",
+    "1958",
+    "1973"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke in die Reihenfolge ihrer Eröffnung oder Fertigstellung, das älteste zuerst.",
+   "order": [
+    "Tower Bridge",
+    "Golden Gate Bridge",
+    "CN Tower",
+    "Elbphilharmonie"
+   ],
+   "values": [
+    "1894",
+    "1937",
+    "1976",
+    "2017"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke in die Reihenfolge ihrer Eröffnung oder Fertigstellung, das älteste zuerst.",
+   "order": [
+    "Brandenburger Tor",
+    "Eiffelturm",
+    "Cristo Redentor",
+    "Burj Khalifa"
+   ],
+   "values": [
+    "1791",
+    "1889",
+    "1931",
+    "2010"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke in die Reihenfolge ihrer Eröffnung oder Fertigstellung, das älteste zuerst.",
+   "order": [
+    "Eiffelturm",
+    "Empire State Building",
+    "Berliner Fernsehturm",
+    "Elbphilharmonie"
+   ],
+   "values": [
+    "1889",
+    "1931",
+    "1969",
+    "2017"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke in die Reihenfolge ihrer Eröffnung oder Fertigstellung, das älteste zuerst.",
+   "order": [
+    "Brandenburger Tor",
+    "Triumphbogen",
+    "Freiheitsstatue",
+    "Cristo Redentor"
+   ],
+   "values": [
+    "1791",
+    "1836",
+    "1886",
+    "1931"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke in die Reihenfolge ihrer Eröffnung oder Fertigstellung, das älteste zuerst.",
+   "order": [
+    "Empire State Building",
+    "Atomium",
+    "Sydney Opera House",
+    "Burj Khalifa"
+   ],
+   "values": [
+    "1931",
+    "1958",
+    "1973",
+    "2010"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke in die Reihenfolge ihrer Eröffnung oder Fertigstellung, das älteste zuerst.",
+   "order": [
+    "Tower Bridge",
+    "Golden Gate Bridge",
+    "Berliner Fernsehturm",
+    "Elbphilharmonie"
+   ],
+   "values": [
+    "1894",
+    "1937",
+    "1969",
+    "2017"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Unternehmen in die Reihenfolge ihrer Gründung, das älteste zuerst.",
+   "order": [
+    "Coca-Cola",
+    "Ford",
+    "Sony",
+    "Amazon"
+   ],
+   "values": [
+    "1886",
+    "1903",
+    "1946",
+    "1994"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Unternehmen in die Reihenfolge ihrer Gründung, das älteste zuerst.",
+   "order": [
+    "Siemens",
+    "IBM",
+    "IKEA",
+    "SAP"
+   ],
+   "values": [
+    "1847",
+    "1911",
+    "1943",
+    "1972"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Unternehmen in die Reihenfolge ihrer Gründung, das älteste zuerst.",
+   "order": [
+    "Nintendo",
+    "Disney",
+    "Samsung",
+    "Google"
+   ],
+   "values": [
+    "1889",
+    "1923",
+    "1938",
+    "1998"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Unternehmen in die Reihenfolge ihrer Gründung, das älteste zuerst.",
+   "order": [
+    "Toyota",
+    "Intel",
+    "Amazon",
+    "Facebook"
+   ],
+   "values": [
+    "1937",
+    "1968",
+    "1994",
+    "2004"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Unternehmen in die Reihenfolge ihrer Gründung, das älteste zuerst.",
+   "order": [
+    "Nintendo",
+    "Volkswagen",
+    "Microsoft",
+    "Tesla"
+   ],
+   "values": [
+    "1889",
+    "1937",
+    "1975",
+    "2003"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Unternehmen in die Reihenfolge ihrer Gründung, das älteste zuerst.",
+   "order": [
+    "Coca-Cola",
+    "IKEA",
+    "Apple",
+    "Spotify"
+   ],
+   "values": [
+    "1886",
+    "1943",
+    "1976",
+    "2006"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Unternehmen in die Reihenfolge ihrer Gründung, das älteste zuerst.",
+   "order": [
+    "IBM",
+    "Disney",
+    "Microsoft",
+    "Tesla"
+   ],
+   "values": [
+    "1911",
+    "1923",
+    "1975",
+    "2003"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Unternehmen in die Reihenfolge ihrer Gründung, das älteste zuerst.",
+   "order": [
+    "Siemens",
+    "Samsung",
+    "SAP",
+    "Facebook"
+   ],
+   "values": [
+    "1847",
+    "1938",
+    "1972",
+    "2004"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Unternehmen in die Reihenfolge ihrer Gründung, das älteste zuerst.",
+   "order": [
+    "Ford",
+    "Toyota",
+    "Intel",
+    "Google"
+   ],
+   "values": [
+    "1903",
+    "1937",
+    "1968",
+    "1998"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Unternehmen in die Reihenfolge ihrer Gründung, das älteste zuerst.",
+   "order": [
+    "Nintendo",
+    "Volkswagen",
+    "Apple",
+    "Spotify"
+   ],
+   "values": [
+    "1889",
+    "1937",
+    "1976",
+    "2006"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Unternehmen in die Reihenfolge ihrer Gründung, das älteste zuerst.",
+   "order": [
+    "Ford",
+    "Sony",
+    "Apple",
+    "Facebook"
+   ],
+   "values": [
+    "1903",
+    "1946",
+    "1976",
+    "2004"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Unternehmen in die Reihenfolge ihrer Gründung, das älteste zuerst.",
+   "order": [
+    "Disney",
+    "IKEA",
+    "Microsoft",
+    "Tesla"
+   ],
+   "values": [
+    "1923",
+    "1943",
+    "1975",
+    "2003"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Unternehmen in die Reihenfolge ihrer Gründung, das älteste zuerst.",
+   "order": [
+    "Coca-Cola",
+    "Volkswagen",
+    "SAP",
+    "Amazon"
+   ],
+   "values": [
+    "1886",
+    "1937",
+    "1972",
+    "1994"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Unternehmen in die Reihenfolge ihrer Gründung, das älteste zuerst.",
+   "order": [
+    "Siemens",
+    "Sony",
+    "Intel",
+    "Google"
+   ],
+   "values": [
+    "1847",
+    "1946",
+    "1968",
+    "1998"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Unternehmen in die Reihenfolge ihrer Gründung, das älteste zuerst.",
+   "order": [
+    "IBM",
+    "Disney",
+    "Samsung",
+    "Spotify"
+   ],
+   "values": [
+    "1911",
+    "1923",
+    "1938",
+    "2006"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Unternehmen in die Reihenfolge ihrer Gründung, das älteste zuerst.",
+   "order": [
+    "Toyota",
+    "Microsoft",
+    "Amazon",
+    "Spotify"
+   ],
+   "values": [
+    "1937",
+    "1975",
+    "1994",
+    "2006"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bundeskanzler nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "Kurt Georg Kiesinger",
+    "Helmut Schmidt",
+    "Olaf Scholz",
+    "Friedrich Merz"
+   ],
+   "values": [
+    "1966",
+    "1974",
+    "2021",
+    "2025"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bundeskanzler nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "Konrad Adenauer",
+    "Ludwig Erhard",
+    "Helmut Kohl",
+    "Angela Merkel"
+   ],
+   "values": [
+    "1949",
+    "1963",
+    "1982",
+    "2005"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bundeskanzler nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "Ludwig Erhard",
+    "Willy Brandt",
+    "Gerhard Schröder",
+    "Angela Merkel"
+   ],
+   "values": [
+    "1963",
+    "1969",
+    "1998",
+    "2005"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bundeskanzler nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "Kurt Georg Kiesinger",
+    "Helmut Schmidt",
+    "Helmut Kohl",
+    "Olaf Scholz"
+   ],
+   "values": [
+    "1966",
+    "1974",
+    "1982",
+    "2021"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bundeskanzler nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "Konrad Adenauer",
+    "Willy Brandt",
+    "Gerhard Schröder",
+    "Friedrich Merz"
+   ],
+   "values": [
+    "1949",
+    "1969",
+    "1998",
+    "2025"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bundeskanzler nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "Konrad Adenauer",
+    "Willy Brandt",
+    "Helmut Kohl",
+    "Gerhard Schröder"
+   ],
+   "values": [
+    "1949",
+    "1969",
+    "1982",
+    "1998"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bundeskanzler nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "Ludwig Erhard",
+    "Kurt Georg Kiesinger",
+    "Helmut Schmidt",
+    "Angela Merkel"
+   ],
+   "values": [
+    "1963",
+    "1966",
+    "1974",
+    "2005"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bundeskanzler nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "Helmut Kohl",
+    "Angela Merkel",
+    "Olaf Scholz",
+    "Friedrich Merz"
+   ],
+   "values": [
+    "1982",
+    "2005",
+    "2021",
+    "2025"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese US-Präsidenten nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "Thomas Jefferson",
+    "John F. Kennedy",
+    "Bill Clinton",
+    "Barack Obama"
+   ],
+   "values": [
+    "1801",
+    "1961",
+    "1993",
+    "2009"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese US-Präsidenten nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "George Washington",
+    "Franklin D. Roosevelt",
+    "Jimmy Carter",
+    "Joe Biden"
+   ],
+   "values": [
+    "1789",
+    "1933",
+    "1977",
+    "2021"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese US-Präsidenten nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "Dwight D. Eisenhower",
+    "Richard Nixon",
+    "Ronald Reagan",
+    "George W. Bush"
+   ],
+   "values": [
+    "1953",
+    "1969",
+    "1981",
+    "2001"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese US-Präsidenten nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "Abraham Lincoln",
+    "Theodore Roosevelt",
+    "Woodrow Wilson",
+    "Harry S. Truman"
+   ],
+   "values": [
+    "1861",
+    "1901",
+    "1913",
+    "1945"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese US-Präsidenten nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "John F. Kennedy",
+    "Richard Nixon",
+    "Ronald Reagan",
+    "Bill Clinton"
+   ],
+   "values": [
+    "1961",
+    "1969",
+    "1981",
+    "1993"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese US-Präsidenten nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "Abraham Lincoln",
+    "Woodrow Wilson",
+    "Jimmy Carter",
+    "George W. Bush"
+   ],
+   "values": [
+    "1861",
+    "1913",
+    "1977",
+    "2001"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese US-Präsidenten nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "Theodore Roosevelt",
+    "Harry S. Truman",
+    "Dwight D. Eisenhower",
+    "Joe Biden"
+   ],
+   "values": [
+    "1901",
+    "1945",
+    "1953",
+    "2021"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese US-Präsidenten nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "George Washington",
+    "Thomas Jefferson",
+    "Franklin D. Roosevelt",
+    "Barack Obama"
+   ],
+   "values": [
+    "1789",
+    "1801",
+    "1933",
+    "2009"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese US-Präsidenten nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "Abraham Lincoln",
+    "Harry S. Truman",
+    "Ronald Reagan",
+    "Joe Biden"
+   ],
+   "values": [
+    "1861",
+    "1945",
+    "1981",
+    "2021"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese US-Präsidenten nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "Theodore Roosevelt",
+    "Franklin D. Roosevelt",
+    "Dwight D. Eisenhower",
+    "Richard Nixon"
+   ],
+   "values": [
+    "1901",
+    "1933",
+    "1953",
+    "1969"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese US-Präsidenten nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "George Washington",
+    "Thomas Jefferson",
+    "Woodrow Wilson",
+    "George W. Bush"
+   ],
+   "values": [
+    "1789",
+    "1801",
+    "1913",
+    "2001"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese US-Präsidenten nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "John F. Kennedy",
+    "Jimmy Carter",
+    "Bill Clinton",
+    "Barack Obama"
+   ],
+   "values": [
+    "1961",
+    "1977",
+    "1993",
+    "2009"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese US-Präsidenten nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "Dwight D. Eisenhower",
+    "Jimmy Carter",
+    "Ronald Reagan",
+    "Bill Clinton"
+   ],
+   "values": [
+    "1953",
+    "1977",
+    "1981",
+    "1993"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese US-Präsidenten nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "Abraham Lincoln",
+    "Franklin D. Roosevelt",
+    "Harry S. Truman",
+    "George W. Bush"
+   ],
+   "values": [
+    "1861",
+    "1933",
+    "1945",
+    "2001"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Berge nach ihrer Höhe in die richtige Reihenfolge, den höchsten zuerst.",
+   "order": [
+    "Denali",
+    "Elbrus",
+    "Matterhorn",
+    "Feldberg (Schwarzwald)"
+   ],
+   "values": [
+    "6.190 m",
+    "5.642 m",
+    "4.478 m",
+    "1.494 m"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Berge nach ihrer Höhe in die richtige Reihenfolge, den höchsten zuerst.",
+   "order": [
+    "Mount Everest",
+    "Großglockner",
+    "Ätna",
+    "Vesuv"
+   ],
+   "values": [
+    "8.849 m",
+    "3.798 m",
+    "3.403 m",
+    "1.281 m"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Berge nach ihrer Höhe in die richtige Reihenfolge, den höchsten zuerst.",
+   "order": [
+    "Aconcagua",
+    "Kilimandscharo",
+    "Mont Blanc",
+    "Fuji"
+   ],
+   "values": [
+    "6.962 m",
+    "5.895 m",
+    "4.806 m",
+    "3.777 m"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Berge nach ihrer Höhe in die richtige Reihenfolge, den höchsten zuerst.",
+   "order": [
+    "K2",
+    "Teide",
+    "Olymp",
+    "Brocken"
+   ],
+   "values": [
+    "8.611 m",
+    "3.715 m",
+    "2.918 m",
+    "1.141 m"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Berge nach ihrer Höhe in die richtige Reihenfolge, den höchsten zuerst.",
+   "order": [
+    "Aconcagua",
+    "Mount Cook",
+    "Zugspitze",
+    "Mount Kosciuszko"
+   ],
+   "values": [
+    "6.962 m",
+    "3.724 m",
+    "2.962 m",
+    "2.228 m"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Berge nach ihrer Höhe in die richtige Reihenfolge, den höchsten zuerst.",
+   "order": [
+    "Denali",
+    "Mont Blanc",
+    "Fuji",
+    "Olymp"
+   ],
+   "values": [
+    "6.190 m",
+    "4.806 m",
+    "3.777 m",
+    "2.918 m"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Berge nach ihrer Höhe in die richtige Reihenfolge, den höchsten zuerst.",
+   "order": [
+    "Mount Everest",
+    "Ätna",
+    "Feldberg (Schwarzwald)",
+    "Brocken"
+   ],
+   "values": [
+    "8.849 m",
+    "3.403 m",
+    "1.494 m",
+    "1.141 m"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Berge nach ihrer Höhe in die richtige Reihenfolge, den höchsten zuerst.",
+   "order": [
+    "Elbrus",
+    "Großglockner",
+    "Zugspitze",
+    "Vesuv"
+   ],
+   "values": [
+    "5.642 m",
+    "3.798 m",
+    "2.962 m",
+    "1.281 m"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Berge nach ihrer Höhe in die richtige Reihenfolge, den höchsten zuerst.",
+   "order": [
+    "K2",
+    "Kilimandscharo",
+    "Mount Cook",
+    "Mount Kosciuszko"
+   ],
+   "values": [
+    "8.611 m",
+    "5.895 m",
+    "3.724 m",
+    "2.228 m"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Berge nach ihrer Höhe in die richtige Reihenfolge, den höchsten zuerst.",
+   "order": [
+    "K2",
+    "Matterhorn",
+    "Teide",
+    "Mount Kosciuszko"
+   ],
+   "values": [
+    "8.611 m",
+    "4.478 m",
+    "3.715 m",
+    "2.228 m"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Berge nach ihrer Höhe in die richtige Reihenfolge, den höchsten zuerst.",
+   "order": [
+    "Elbrus",
+    "Mount Cook",
+    "Olymp",
+    "Vesuv"
+   ],
+   "values": [
+    "5.642 m",
+    "3.724 m",
+    "2.918 m",
+    "1.281 m"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Berge nach ihrer Höhe in die richtige Reihenfolge, den höchsten zuerst.",
+   "order": [
+    "Mount Everest",
+    "Kilimandscharo",
+    "Mont Blanc",
+    "Teide"
+   ],
+   "values": [
+    "8.849 m",
+    "5.895 m",
+    "4.806 m",
+    "3.715 m"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Berge nach ihrer Höhe in die richtige Reihenfolge, den höchsten zuerst.",
+   "order": [
+    "Denali",
+    "Fuji",
+    "Zugspitze",
+    "Feldberg (Schwarzwald)"
+   ],
+   "values": [
+    "6.190 m",
+    "3.777 m",
+    "2.962 m",
+    "1.494 m"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Berge nach ihrer Höhe in die richtige Reihenfolge, den höchsten zuerst.",
+   "order": [
+    "Aconcagua",
+    "Matterhorn",
+    "Großglockner",
+    "Ätna"
+   ],
+   "values": [
+    "6.962 m",
+    "4.478 m",
+    "3.798 m",
+    "3.403 m"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Berge nach ihrer Höhe in die richtige Reihenfolge, den höchsten zuerst.",
+   "order": [
+    "Mont Blanc",
+    "Matterhorn",
+    "Vesuv",
+    "Brocken"
+   ],
+   "values": [
+    "4.806 m",
+    "4.478 m",
+    "1.281 m",
+    "1.141 m"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Berge nach ihrer Höhe in die richtige Reihenfolge, den höchsten zuerst.",
+   "order": [
+    "Denali",
+    "Elbrus",
+    "Ätna",
+    "Olymp"
+   ],
+   "values": [
+    "6.190 m",
+    "5.642 m",
+    "3.403 m",
+    "2.918 m"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Berge nach ihrer Höhe in die richtige Reihenfolge, den höchsten zuerst.",
+   "order": [
+    "Aconcagua",
+    "Großglockner",
+    "Mount Kosciuszko",
+    "Brocken"
+   ],
+   "values": [
+    "6.962 m",
+    "3.798 m",
+    "2.228 m",
+    "1.141 m"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Berge nach ihrer Höhe in die richtige Reihenfolge, den höchsten zuerst.",
+   "order": [
+    "K2",
+    "Kilimandscharo",
+    "Fuji",
+    "Zugspitze"
+   ],
+   "values": [
+    "8.611 m",
+    "5.895 m",
+    "3.777 m",
+    "2.962 m"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
+   "order": [
+    "Russland",
+    "Kasachstan",
+    "Mexiko",
+    "Österreich"
+   ],
+   "values": [
+    "17.100.000 km²",
+    "2.720.000 km²",
+    "1.960.000 km²",
+    "83.900 km²"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
+   "order": [
+    "Kanada",
+    "Indien",
+    "Spanien",
+    "Luxemburg"
+   ],
+   "values": [
+    "9.980.000 km²",
+    "3.290.000 km²",
+    "506.000 km²",
+    "2.590 km²"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
+   "order": [
+    "Argentinien",
+    "Japan",
+    "Vereinigtes Königreich",
+    "Schweiz"
+   ],
+   "values": [
+    "2.780.000 km²",
+    "378.000 km²",
+    "242.000 km²",
+    "41.300 km²"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
+   "order": [
+    "Ägypten",
+    "Polen",
+    "Portugal",
+    "Belgien"
+   ],
+   "values": [
+    "1.010.000 km²",
+    "313.000 km²",
+    "92.200 km²",
+    "30.700 km²"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
+   "order": [
+    "Australien",
+    "Türkei",
+    "Italien",
+    "Griechenland"
+   ],
+   "values": [
+    "7.690.000 km²",
+    "784.000 km²",
+    "302.000 km²",
+    "132.000 km²"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
+   "order": [
+    "Algerien",
+    "Ukraine",
+    "Deutschland",
+    "Niederlande"
+   ],
+   "values": [
+    "2.380.000 km²",
+    "604.000 km²",
+    "358.000 km²",
+    "37.400 km²"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
+   "order": [
+    "Brasilien",
+    "Schweden",
+    "Vereinigtes Königreich",
+    "Belgien"
+   ],
+   "values": [
+    "8.510.000 km²",
+    "447.000 km²",
+    "242.000 km²",
+    "30.700 km²"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
+   "order": [
+    "Russland",
+    "Algerien",
+    "Deutschland",
+    "Österreich"
+   ],
+   "values": [
+    "17.100.000 km²",
+    "2.380.000 km²",
+    "358.000 km²",
+    "83.900 km²"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
+   "order": [
+    "Indien",
+    "Türkei",
+    "Japan",
+    "Polen"
+   ],
+   "values": [
+    "3.290.000 km²",
+    "784.000 km²",
+    "378.000 km²",
+    "313.000 km²"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
+   "order": [
+    "Australien",
+    "Ägypten",
+    "Ukraine",
+    "Schweiz"
+   ],
+   "values": [
+    "7.690.000 km²",
+    "1.010.000 km²",
+    "604.000 km²",
+    "41.300 km²"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
+   "order": [
+    "Brasilien",
+    "Mexiko",
+    "Spanien",
+    "Niederlande"
+   ],
+   "values": [
+    "8.510.000 km²",
+    "1.960.000 km²",
+    "506.000 km²",
+    "37.400 km²"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
+   "order": [
+    "Argentinien",
+    "Schweden",
+    "Italien",
+    "Luxemburg"
+   ],
+   "values": [
+    "2.780.000 km²",
+    "447.000 km²",
+    "302.000 km²",
+    "2.590 km²"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
+   "order": [
+    "Kanada",
+    "Kasachstan",
+    "Griechenland",
+    "Portugal"
+   ],
+   "values": [
+    "9.980.000 km²",
+    "2.720.000 km²",
+    "132.000 km²",
+    "92.200 km²"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
+   "order": [
+    "Russland",
+    "Spanien",
+    "Schweiz",
+    "Belgien"
+   ],
+   "values": [
+    "17.100.000 km²",
+    "506.000 km²",
+    "41.300 km²",
+    "30.700 km²"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
+   "order": [
+    "Brasilien",
+    "Türkei",
+    "Ukraine",
+    "Griechenland"
+   ],
+   "values": [
+    "8.510.000 km²",
+    "784.000 km²",
+    "604.000 km²",
+    "132.000 km²"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
+   "order": [
+    "Ägypten",
+    "Japan",
+    "Polen",
+    "Portugal"
+   ],
+   "values": [
+    "1.010.000 km²",
+    "378.000 km²",
+    "313.000 km²",
+    "92.200 km²"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
+   "order": [
+    "Kanada",
+    "Indien",
+    "Mexiko",
+    "Luxemburg"
+   ],
+   "values": [
+    "9.980.000 km²",
+    "3.290.000 km²",
+    "1.960.000 km²",
+    "2.590 km²"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
+   "order": [
+    "Argentinien",
+    "Schweden",
+    "Deutschland",
+    "Österreich"
+   ],
+   "values": [
+    "2.780.000 km²",
+    "447.000 km²",
+    "358.000 km²",
+    "83.900 km²"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
+   "order": [
+    "Algerien",
+    "Italien",
+    "Vereinigtes Königreich",
+    "Niederlande"
+   ],
+   "values": [
+    "2.380.000 km²",
+    "302.000 km²",
+    "242.000 km²",
+    "37.400 km²"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
+   "order": [
+    "Kanada",
+    "Australien",
+    "Kasachstan",
+    "Spanien"
+   ],
+   "values": [
+    "9.980.000 km²",
+    "7.690.000 km²",
+    "2.720.000 km²",
+    "506.000 km²"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Elemente nach ihrer Ordnungszahl in die richtige Reihenfolge, die kleinste zuerst.",
+   "order": [
+    "Lithium",
+    "Chlor",
+    "Zink",
+    "Quecksilber"
+   ],
+   "values": [
+    "3",
+    "17",
+    "30",
+    "80"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Elemente nach ihrer Ordnungszahl in die richtige Reihenfolge, die kleinste zuerst.",
+   "order": [
+    "Wasserstoff",
+    "Neon",
+    "Silber",
+    "Zinn"
+   ],
+   "values": [
+    "1",
+    "10",
+    "47",
+    "50"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Elemente nach ihrer Ordnungszahl in die richtige Reihenfolge, die kleinste zuerst.",
+   "order": [
+    "Magnesium",
+    "Schwefel",
+    "Calcium",
+    "Gold"
+   ],
+   "values": [
+    "12",
+    "16",
+    "20",
+    "79"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Elemente nach ihrer Ordnungszahl in die richtige Reihenfolge, die kleinste zuerst.",
+   "order": [
+    "Helium",
+    "Eisen",
+    "Platin",
+    "Uran"
+   ],
+   "values": [
+    "2",
+    "26",
+    "78",
+    "92"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Elemente nach ihrer Ordnungszahl in die richtige Reihenfolge, die kleinste zuerst.",
+   "order": [
+    "Stickstoff",
+    "Natrium",
+    "Kupfer",
+    "Iod"
+   ],
+   "values": [
+    "7",
+    "11",
+    "29",
+    "53"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Elemente nach ihrer Ordnungszahl in die richtige Reihenfolge, die kleinste zuerst.",
+   "order": [
+    "Sauerstoff",
+    "Silicium",
+    "Eisen",
+    "Blei"
+   ],
+   "values": [
+    "8",
+    "14",
+    "26",
+    "82"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Elemente nach ihrer Ordnungszahl in die richtige Reihenfolge, die kleinste zuerst.",
+   "order": [
+    "Lithium",
+    "Kohlenstoff",
+    "Aluminium",
+    "Uran"
+   ],
+   "values": [
+    "3",
+    "6",
+    "13",
+    "92"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Elemente nach ihrer Ordnungszahl in die richtige Reihenfolge, die kleinste zuerst.",
+   "order": [
+    "Stickstoff",
+    "Natrium",
+    "Silicium",
+    "Gold"
+   ],
+   "values": [
+    "7",
+    "11",
+    "14",
+    "79"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Elemente nach ihrer Ordnungszahl in die richtige Reihenfolge, die kleinste zuerst.",
+   "order": [
+    "Sauerstoff",
+    "Magnesium",
+    "Calcium",
+    "Kupfer"
+   ],
+   "values": [
+    "8",
+    "12",
+    "20",
+    "29"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Elemente nach ihrer Ordnungszahl in die richtige Reihenfolge, die kleinste zuerst.",
+   "order": [
+    "Schwefel",
+    "Zink",
+    "Zinn",
+    "Platin"
+   ],
+   "values": [
+    "16",
+    "30",
+    "50",
+    "78"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Elemente nach ihrer Ordnungszahl in die richtige Reihenfolge, die kleinste zuerst.",
+   "order": [
+    "Wasserstoff",
+    "Neon",
+    "Chlor",
+    "Blei"
+   ],
+   "values": [
+    "1",
+    "10",
+    "17",
+    "82"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Elemente nach ihrer Ordnungszahl in die richtige Reihenfolge, die kleinste zuerst.",
+   "order": [
+    "Helium",
+    "Kohlenstoff",
+    "Aluminium",
+    "Silber"
+   ],
+   "values": [
+    "2",
+    "6",
+    "13",
+    "47"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Elemente nach ihrer Ordnungszahl in die richtige Reihenfolge, die kleinste zuerst.",
+   "order": [
+    "Silicium",
+    "Chlor",
+    "Iod",
+    "Quecksilber"
+   ],
+   "values": [
+    "14",
+    "17",
+    "53",
+    "80"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Elemente nach ihrer Ordnungszahl in die richtige Reihenfolge, die kleinste zuerst.",
+   "order": [
+    "Helium",
+    "Kohlenstoff",
+    "Magnesium",
+    "Uran"
+   ],
+   "values": [
+    "2",
+    "6",
+    "12",
+    "92"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Elemente nach ihrer Ordnungszahl in die richtige Reihenfolge, die kleinste zuerst.",
+   "order": [
+    "Natrium",
+    "Eisen",
+    "Iod",
+    "Quecksilber"
+   ],
+   "values": [
+    "11",
+    "26",
+    "53",
+    "80"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Elemente nach ihrer Ordnungszahl in die richtige Reihenfolge, die kleinste zuerst.",
+   "order": [
+    "Lithium",
+    "Calcium",
+    "Zinn",
+    "Blei"
+   ],
+   "values": [
+    "3",
+    "20",
+    "50",
+    "82"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Planeten nach ihrem Durchmesser in die richtige Reihenfolge, den größten zuerst.",
+   "order": [
+    "Jupiter",
+    "Uranus",
+    "Erde",
+    "Venus"
+   ],
+   "values": [
+    "142.980 km",
+    "51.120 km",
+    "12.740 km",
+    "12.100 km"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Planeten nach ihrem Durchmesser in die richtige Reihenfolge, den größten zuerst.",
+   "order": [
+    "Jupiter",
+    "Saturn",
+    "Neptun",
+    "Merkur"
+   ],
+   "values": [
+    "142.980 km",
+    "120.540 km",
+    "49.530 km",
+    "4.880 km"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Planeten nach ihrem Durchmesser in die richtige Reihenfolge, den größten zuerst.",
+   "order": [
+    "Saturn",
+    "Uranus",
+    "Neptun",
+    "Erde"
+   ],
+   "values": [
+    "120.540 km",
+    "51.120 km",
+    "49.530 km",
+    "12.740 km"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Planeten nach ihrem Durchmesser in die richtige Reihenfolge, den größten zuerst.",
+   "order": [
+    "Uranus",
+    "Neptun",
+    "Venus",
+    "Merkur"
+   ],
+   "values": [
+    "51.120 km",
+    "49.530 km",
+    "12.100 km",
+    "4.880 km"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Planeten nach ihrem Durchmesser in die richtige Reihenfolge, den größten zuerst.",
+   "order": [
+    "Jupiter",
+    "Saturn",
+    "Venus",
+    "Merkur"
+   ],
+   "values": [
+    "142.980 km",
+    "120.540 km",
+    "12.100 km",
+    "4.880 km"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Planeten nach ihrem Durchmesser in die richtige Reihenfolge, den größten zuerst.",
+   "order": [
+    "Saturn",
+    "Erde",
+    "Venus",
+    "Merkur"
+   ],
+   "values": [
+    "120.540 km",
+    "12.740 km",
+    "12.100 km",
+    "4.880 km"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Planeten nach ihrem Durchmesser in die richtige Reihenfolge, den größten zuerst.",
+   "order": [
+    "Jupiter",
+    "Uranus",
+    "Neptun",
+    "Erde"
+   ],
+   "values": [
+    "142.980 km",
+    "51.120 km",
+    "49.530 km",
+    "12.740 km"
+   ]
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Planeten nach ihrem Durchmesser in die richtige Reihenfolge, den größten zuerst.",
+   "order": [
+    "Jupiter",
+    "Neptun",
+    "Erde",
+    "Venus"
+   ],
+   "values": [
+    "142.980 km",
+    "49.530 km",
+    "12.740 km",
+    "12.100 km"
+   ]
+  }
+ ]
+}

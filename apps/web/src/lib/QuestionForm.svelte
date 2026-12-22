@@ -25,6 +25,9 @@
   /** Nur bei einer Bildfrage; das Formular wird dafür neu erzeugt. */
   const image = start.initial.image ?? null;
   let imageAlt = $state(image?.alt ?? '');
+  /** Nur bei einer Reihenfolge-Frage: Die Einträge stehen in der richtigen Folge und haben je einen Wert. */
+  const ordering = !!start.initial.values;
+  let values = $state<string[]>([...(start.initial.values ?? [])]);
 
   function submit(e: Event) {
     e.preventDefault();
@@ -35,6 +38,7 @@
       correctIndex,
       source: source.trim() || null,
       ...(image ? { imageAlt } : {}),
+      ...(ordering ? { values } : {}),
     });
   }
 </script>
@@ -60,11 +64,17 @@
     <input id="qf-text" bind:value={text} maxlength="300" required placeholder={t('qf.questionPlaceholder')} />
   </div>
   <fieldset>
-    <legend>{t('qf.answers')}</legend>
+    <legend>{t(ordering ? 'qf.entries' : 'qf.answers')}</legend>
     {#each answers as _, i (i)}
       <div class="row ans">
-        <input type="radio" name="correct" aria-label={t('qf.answerCorrect', { n: i + 1 })} checked={correctIndex === i} onchange={() => (correctIndex = i)} />
-        <input bind:value={answers[i]} maxlength="100" required aria-label={t('qf.answer', { n: i + 1 })} />
+        {#if ordering}
+          <span aria-hidden="true">{i + 1}.</span>
+          <input bind:value={answers[i]} maxlength="100" required aria-label={t('qf.entry', { n: i + 1 })} />
+          <input class="value" bind:value={values[i]} maxlength="30" required aria-label={t('qf.value', { n: i + 1 })} />
+        {:else}
+          <input type="radio" name="correct" aria-label={t('qf.answerCorrect', { n: i + 1 })} checked={correctIndex === i} onchange={() => (correctIndex = i)} />
+          <input bind:value={answers[i]} maxlength="100" required aria-label={t('qf.answer', { n: i + 1 })} />
+        {/if}
       </div>
     {/each}
   </fieldset>
@@ -81,4 +91,5 @@
   legend { font-weight: 600; padding: 0 0.4rem; }
   .ans { margin-bottom: 0.5rem; }
   .ans input[type='radio'] { width: 1.25rem; height: 1.25rem; flex: none; }
+  .ans .value { flex: 0 0 5rem; min-width: 0; }
 </style>
