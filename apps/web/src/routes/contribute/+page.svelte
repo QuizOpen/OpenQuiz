@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { api, type ApiOutput, type Category, type QuestionContent } from '#lib/api.ts';
+  import { TEXT_QUESTION_TYPE } from '@openquiz/core';
+  import { api, type ApiOutput, type Category, type QuestionContent, type QuestionDraft } from '#lib/api.ts';
   import { NEWS_CATEGORY_ID } from '#lib/categoryIcons.ts';
   import QuestionForm from '#lib/QuestionForm.svelte';
   import { session } from '#lib/session.svelte.ts';
@@ -37,7 +38,7 @@
     ready = true;
   });
 
-  async function submit(v: QuestionContent & { categoryId: string }) {
+  async function submit(v: QuestionDraft & { categoryId: string }) {
     busy = true;
     error = message = '';
     try {
@@ -93,7 +94,7 @@
       {/if}
       {#key formKey}
         <QuestionForm
-          categories={correction ? categories : categories.filter((c) => c.id !== NEWS_CATEGORY_ID)}
+          categories={correction ? categories : categories.filter((c) => c.id !== NEWS_CATEGORY_ID && c.questionType === TEXT_QUESTION_TYPE)}
           fixedCategory={!!correction}
           initial={correction ? { ...correction.content, categoryId: correction.categoryId } : {}}
           submitLabel={correction ? t('contrib.submitCorrection') : t('contrib.submitQuestion')}

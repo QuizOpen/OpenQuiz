@@ -1,11 +1,16 @@
+import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { validateContent, type ImportFile } from '../src/questions';
+import { IMAGE_FILE_PATTERN, MAX_IMAGE_BYTES } from '@openquiz/core';
+import { checkImage, inspectWebp, validateContent, type ImportFile } from '../src/questions';
 
 // Prüft alle mitgelieferten Fragendateien ohne Datenbank: so bleibt der Test auch bei Tausenden Fragen schnell.
 const DIR = new URL('../../../data/questions/', import.meta.url);
 const CATEGORIES = new Set(['geografie', 'geschichte', 'wissenschaft', 'natur', 'sport', 'kunst', 'musik', 'film', 'literatur', 'essen', 'technik', 'politik']);
 const files = readdirSync(DIR).filter((f) => f.endsWith('.json'));
+const load = (name: string) => JSON.parse(readFileSync(new URL(name, DIR), 'utf8')) as ImportFile;
+const IMAGES_DIR = new URL('../../../data/images/', import.meta.url);
+const imageFiles = readdirSync(IMAGES_DIR).filter((f) => f !== 'README.md');
 
 describe('Mitgelieferte Fragendateien', () => {
   it.each(files)('%s ist gültig und vollständig lizenziert', (name) => {
@@ -19,7 +24,10 @@ describe('Mitgelieferte Fragendateien', () => {
       try {
         if (!CATEGORIES.has(q.category)) throw new Error(`Unbekannte Kategorie ${q.category}`);
         if (q.wrong.length !== 3) throw new Error('Nicht genau 3 falsche Antworten');
-        validateContent({ text: q.text, answers: [q.correct, ...q.wrong], correctIndex: 0, source: q.source });
+        validateContent(
+          { text: q.text, answers: [q.correct, ...q.wrong], correctIndex: 0, source: q.source },
+          q.image ? checkImage(q.image) : null,
+        );
       } catch (err) {
         problems.push(`#${i} ${q.text}: ${(err as Error).message}`);
       }
@@ -33,11 +41,39 @@ describe('Mitgelieferte Fragendateien', () => {
     for (const name of files) {
       const file = JSON.parse(readFileSync(new URL(name, DIR), 'utf8')) as ImportFile;
       for (const q of file.questions) {
-        const key = `${file.language}|${q.text.normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase()}`;
+        const key = `${file.language}|${q.text.normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase()}|${q.image?.file ?? ''}`;
         if (seen.has(key)) dupes.push(`${name}: ${q.text} (auch in ${seen.get(key)})`);
         else seen.set(key, name);
       }
     }
     expect(dupes).toEqual([]);
+  });
+});
+
+describe('Mitgelieferte Bilder', () => {
+  const used = files.flatMap((name) => load(name).questions.flatMap((q) => (q.image ? [q.image] : [])));
+
+  it('passen zu den Regeln in data/images/README.md', () => {
+    const problems: string[] = [];
+    for (const name of imageFiles) {
+      const bytes = readFileSync(new URL(name, IMAGES_DIR));
+      const info = inspectWebp(bytes);
+      if (!IMAGE_FILE_PATTERN.test(name) || !name.startsWith(createHash('sha256').update(bytes).digest('hex').slice(0, 32))) {
+        problems.push(`${name}: Name folgt nicht aus dem Inhalt`);
+      }
+      if (bytes.length > MAX_IMAGE_BYTES) problems.push(`${name}: größer als ${MAX_IMAGE_BYTES} Byte`);
+      if (!info) problems.push(`${name}: keine lesbare WebP-Datei`);
+      if (info?.hasMetadata) problems.push(`${name}: enthält EXIF- oder XMP-Angaben`);
+      const entries = used.filter((image) => image.file === name);
+      if (!entries.length) problems.push(`${name}: gehört zu keiner Frage`);
+      if (info && entries.some((image) => image.width !== info.width || image.height !== info.height)) {
+        problems.push(`${name}: in den Fragen stehen andere Maße als ${info.width}×${info.height}`);
+      }
+    }
+    expect(problems).toEqual([]);
+  });
+
+  it('sind alle vorhanden', () => {
+    expect(used.map((image) => image.file).filter((file) => !imageFiles.includes(file))).toEqual([]);
   });
 });

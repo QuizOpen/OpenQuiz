@@ -5,6 +5,7 @@ import type { Db } from '../db/types';
 import { DomainError } from '../errors';
 import type { Message, MessageParams } from '../messages';
 import type { HeadToHead } from '../progression/player-stats';
+import type { OpenQuestionImage } from '../questions/images';
 
 export type GameErrorCode =
   | 'not_found'
@@ -142,6 +143,8 @@ export interface QuestionForPlayer {
   categoryId: string;
   text: string;
   answers: string[];
+  /** Nur bei Bildfragen, ohne alles, was die Lösung verraten könnte. */
+  image: OpenQuestionImage | null;
   secondsLimit: number;
   secondsLeft: number;
 }

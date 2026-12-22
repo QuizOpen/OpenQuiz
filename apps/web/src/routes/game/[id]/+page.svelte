@@ -20,6 +20,7 @@
   import { REPORT_REASON_KEYS, categoryName, reportReason as reasonLabel, t } from '#lib/i18n.svelte.ts';
   import { browserClock, createTurn, emptyTurnView } from '#lib/turn.ts';
   import NextGame from '#lib/NextGame.svelte';
+  import QuestionImage from '#lib/QuestionImage.svelte';
   import { awaitsOthers, waitPollDelay } from '#lib/poll.ts';
 
   const id = $derived(page.params.id ?? '');
@@ -161,7 +162,7 @@
       JSON.stringify({
         questionId: q.questionId,
         categoryId: q.categoryId,
-        content: { text: q.text, answers: q.answers, correctIndex: q.correctIndex, source: null },
+        content: { text: q.text, answers: q.answers, correctIndex: q.correctIndex, source: null, image: q.image },
       }),
     );
     void goto('/contribute');
@@ -412,7 +413,7 @@
     {#if question}
       <!-- Vor dem Ergebnis: Die Auflösung der letzten Frage bleibt stehen, auch wenn die Partie schon vorbei ist. -->
       {@const n = question.questionIndex + 1}
-      <div class="turnview">
+      <div class="turnview" class:pictured={!!question.image}>
         <div class="path" role="img" aria-label={t('game.questionOf', { n, total: question.totalQuestions })}>
           {#each { length: question.totalQuestions }, i}
             {#if i}<span class="link" class:done={i < n}></span>{/if}
@@ -431,6 +432,9 @@
           <!-- Steht leer bereit, damit die Warnung angesagt wird, sobald sie erscheint. -->
           <p class="sr-only" role="status">{!feedback && timeLeft > 0 && timeLeft <= 5 ? t('game.timeAlmostUp') : ''}</p>
           <h2 class:long={question.text.length > LONG_QUESTION} tabindex="-1" use:focusQuestion>{question.text}</h2>
+          {#if question.image}
+            <div class="qimage"><QuestionImage image={question.image} credit={feedback?.imageCredit ?? question.image.credit} /></div>
+          {/if}
           <span class="secs" role="progressbar" aria-label={t('game.timeLeft')} aria-valuetext={t('game.seconds', { n: Math.ceil(timeLeft) })} aria-valuemin="0" aria-valuemax={question.secondsLimit} aria-valuenow={Math.ceil(timeLeft)}>{Math.ceil(timeLeft)} s</span>
         </div>
 
@@ -587,6 +591,7 @@
                 {#each reviews[i] ?? [] as q, qi (q.questionId)}
                   <div class="rq">
                     <p class="qtext"><span class="muted">{qi + 1}.</span> {q.text}</p>
+                    {#if q.image}<div class="rimage"><QuestionImage image={q.image} credit={q.image.credit} /></div>{/if}
                     <ul class="ans">
                       {#each q.answers as text, n (n)}
                         <li class:ok={n === q.correctIndex} class:bad={n === q.myChoice && !q.correct} class:theirs={q.opponentAnswer?.choice === n}>
@@ -678,11 +683,21 @@
   .qcat { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--primary); }
   .question h2 { margin: 0; max-width: 100%; font-size: 1.35rem; font-weight: 500; line-height: 1.3; overflow-wrap: break-word; hyphens: auto; }
   .question h2.long { font-size: 1.15rem; }
+  /* Das Bild bekommt, was Kopf, Frage und vier Antworten vom Schirm übrig lassen. */
+  .qimage { --image-height: clamp(6rem, 100dvh - 38rem, 30vh); max-width: 100%; }
+  .rimage { --image-height: 9rem; }
   .secs { position: absolute; bottom: -0.75rem; background: var(--bg); border-radius: 999px; padding: 0 0.7rem; font-size: 1.1rem; font-variant-numeric: tabular-nums; color: var(--primary); }
   .answers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
   .answers li { display: grid; }
   .answer { position: relative; display: flex; align-items: center; gap: 0.9rem; min-height: 3.6rem; padding: 0.55rem 3.25rem 0.55rem 0.8rem; font-weight: 500; }
   .answer:active:not([aria-disabled='true']) { transform: scale(0.98); }
+  /* Niedrige Handys: Bildfragen rücken zusammen, damit alle vier Antworten ohne Scrollen erreichbar sind. */
+  @media (max-height: 700px) {
+    .pictured, .pictured .answers { gap: 0.4rem; }
+    .pictured .question { gap: 0.35rem; min-height: 0; padding-top: 0.75rem; padding-bottom: 1.1rem; }
+    .pictured .answer { min-height: 2.9rem; padding-top: 0.3rem; padding-bottom: 0.3rem; }
+    .pictured .qimage { --image-height: clamp(6rem, 100dvh - 32rem, 30vh); }
+  }
   .node { flex: none; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--primary) 45%, transparent); background: var(--card); font-size: 0.85rem; color: var(--primary); }
   .ok .node { background: var(--ok); border-color: var(--ok); color: var(--card); font-weight: 800; }
   .bad .node { border-color: var(--bad); color: var(--bad); }

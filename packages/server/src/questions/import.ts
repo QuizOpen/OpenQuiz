@@ -1,6 +1,8 @@
 import { createHash } from 'node:crypto';
+import { IMAGE_FILE_PATTERN, imageLicenseUrl, imageNeedsCredit, isImageLicense, questionTypeHasImage } from '@openquiz/core';
 import type { Db } from '../db/types';
 import { validateContent } from './content';
+import type { QuestionImage } from './images';
 import { QuestionError } from './types';
 
 export interface ImportFile {
@@ -17,6 +19,22 @@ export interface ImportQuestion {
   correct: string;
   wrong: string[];
   source?: string;
+  /** Nur bei Bildfragen, siehe data/images/README.md. */
+  image?: ImportImage;
+}
+
+export interface ImportImage {
+  /** Dateiname in data/images. */
+  file: string;
+  /** Alternativtext in der Sprache der Datei, ohne die Lösung zu nennen. */
+  alt: string;
+  width: number;
+  height: number;
+  license: string;
+  author?: string;
+  title?: string;
+  sourceUrl?: string;
+  modified?: boolean;
 }
 
 export interface ImportOptions {
@@ -42,7 +60,44 @@ function shuffled(answers: string[], seed: string): { answers: string[]; correct
   return { answers: keyed.map((e) => e.a), correctIndex: keyed.findIndex((e) => e.i === 0) };
 }
 
-/** Importiert Fragen aus einer Datei. Bereits vorhandene Fragen (gleicher Text, gleiche Sprache) werden übersprungen. */
+/** Prüft die Angaben zu einem Bild und bringt sie in die Form, in der die API sie ausliefert. */
+export function checkImage(image: ImportImage): QuestionImage {
+  if (!IMAGE_FILE_PATTERN.test(image.file)) throw new QuestionError('invalid_input', 'Ungültiger Name der Bilddatei');
+  if (![image.width, image.height].every((n) => Number.isInteger(n) && n > 0)) {
+    throw new QuestionError('invalid_input', 'Ungültige Bildmaße');
+  }
+  if (!isImageLicense(image.license)) {
+    throw new QuestionError('invalid_input', 'Unbekannte Bildlizenz "{license}"', { license: String(image.license) });
+  }
+  const author = image.author?.trim() || null;
+  if (!author && imageNeedsCredit(image.license)) throw new QuestionError('invalid_input', 'Für diese Bildlizenz fehlt der Urheber');
+  const sourceUrl = image.sourceUrl ?? null;
+  if (sourceUrl !== null && !/^https?:\/\/\S+$/.test(sourceUrl)) {
+    throw new QuestionError('invalid_input', 'Die Bildquelle muss eine http(s)-Adresse sein');
+  }
+  return {
+    file: image.file,
+    alt: image.alt,
+    width: image.width,
+    height: image.height,
+    credit: {
+      author,
+      license: image.license,
+      licenseUrl: imageLicenseUrl(image.license),
+      title: image.title?.trim() || null,
+      sourceUrl,
+      modified: image.modified ?? false,
+    },
+  };
+}
+
+/** Bildfragen haben oft denselben Text („Welches Land hat diese Flagge?“): Erst mit dem Bild ist eine Frage doppelt. */
+const duplicateKey = (text: string, image: string | null | undefined) => `${text.toLowerCase()}|${image ?? ''}`;
+
+/**
+ * Importiert Fragen aus einer Datei. Bereits vorhandene Fragen (gleicher Text und gleiches Bild, gleiche Sprache)
+ * werden übersprungen.
+ */
 export async function importQuestions(db: Db, file: ImportFile, opts: ImportOptions = {}): Promise<ImportResult> {
   const now = (opts.now ?? (() => new Date()))();
   const language = file.language ?? 'de';
@@ -51,39 +106,54 @@ export async function importQuestions(db: Db, file: ImportFile, opts: ImportOpti
   const licenseNote = [file.source, file.license].filter(Boolean).join(', ') || null;
   const result: ImportResult = { imported: 0, duplicates: 0, invalid: [] };
 
-  const known = await db.query<{ text: string }>(
-    `SELECT v.text FROM questions q JOIN question_versions v ON v.question_id = q.id AND v.version = q.current_version
+  const known = await db.query<{ text: string; image: string | null }>(
+    `SELECT v.text, v.image FROM questions q JOIN question_versions v ON v.question_id = q.id AND v.version = q.current_version
       WHERE q.language = $1`,
     [language],
   );
-  const seen = new Set(known.rows.map((r) => r.text.toLowerCase()));
-  const categories = new Set((await db.query<{ id: string }>('SELECT id FROM categories')).rows.map((r) => r.id));
+  const seen = new Set(known.rows.map((r) => duplicateKey(r.text, r.image)));
+  const categories = new Map(
+    (await db.query<{ id: string; question_type: string }>('SELECT id, question_type FROM categories')).rows.map((r) => [r.id, r.question_type]),
+  );
 
   for (const [index, q] of file.questions.entries()) {
     try {
-      if (!categories.has(q.category)) throw new QuestionError('invalid_input', 'Unbekannte Kategorie "{category}"', { category: q.category });
+      const type = categories.get(q.category);
+      if (!type) throw new QuestionError('invalid_input', 'Unbekannte Kategorie "{category}"', { category: q.category });
+      if (questionTypeHasImage(type) !== Boolean(q.image)) {
+        throw new QuestionError('invalid_input', 'Die Frage passt nicht zum Fragetyp der Kategorie');
+      }
       if (!Array.isArray(q.wrong) || q.wrong.length !== 3) throw new QuestionError('invalid_input', 'Es werden genau 3 falsche Antworten benötigt');
       const mixed = shuffled([q.correct, ...q.wrong], q.text);
-      const content = validateContent({
-        text: q.text,
-        answers: mixed.answers,
-        correctIndex: mixed.correctIndex,
-        source: q.source ?? file.source,
-      });
-      if (seen.has(content.text.toLowerCase())) {
+      const content = validateContent(
+        { text: q.text, answers: mixed.answers, correctIndex: mixed.correctIndex, source: q.source ?? file.source },
+        q.image ? checkImage(q.image) : null,
+      );
+      const key = duplicateKey(content.text, content.image?.file);
+      if (seen.has(key)) {
         result.duplicates++;
         continue;
       }
-      seen.add(content.text.toLowerCase());
+      seen.add(key);
       await db.transaction(async (tx) => {
         const { rows } = await tx.query<{ id: string }>(
           `INSERT INTO questions (category_id, language, status, origin, created_at, expires_at) VALUES ($1, $2, $3, $4, $5, $6) RETURNING id`,
           [q.category, language, status, origin, now, opts.expiresAt ?? null],
         );
+        const { image } = content;
+        // Ein Bild dient mehreren Fragen (etwa de und en); seine Angaben bleiben, wie sie zuerst angelegt wurden.
+        if (image) {
+          const c = image.credit;
+          await tx.query(
+            `INSERT INTO images (file, width, height, license, author, title, source_url, modified)
+             VALUES ($1, $2, $3, $4, $5, $6, $7, $8) ON CONFLICT (file) DO NOTHING`,
+            [image.file, image.width, image.height, c.license, c.author, c.title, c.sourceUrl, c.modified],
+          );
+        }
         await tx.query(
-          `INSERT INTO question_versions (question_id, version, text, answers, correct_index, source, license_note, created_at)
-           VALUES ($1, 1, $2, $3, $4, $5, $6, $7)`,
-          [rows[0]!.id, content.text, content.answers, content.correctIndex, content.source, licenseNote, now],
+          `INSERT INTO question_versions (question_id, version, text, answers, correct_index, source, license_note, created_at, image, image_alt)
+           VALUES ($1, 1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+          [rows[0]!.id, content.text, content.answers, content.correctIndex, content.source, licenseNote, now, image?.file ?? null, image?.alt ?? null],
         );
       });
       result.imported++;

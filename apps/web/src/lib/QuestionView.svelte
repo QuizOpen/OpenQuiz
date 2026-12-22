@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { QuestionContent } from './api';
   import { t } from './i18n.svelte';
+  import QuestionImage from './QuestionImage.svelte';
 
   /** Eine Fassung einer Frage; mit `other` ist markiert, was sich gegenüber dieser Fassung ändert. */
   let { content, other }: { content: QuestionContent; other?: QuestionContent | null } = $props();
@@ -10,6 +11,10 @@
 </script>
 
 <div class="stack">
+  {#if content.image}
+    <QuestionImage image={content.image} credit={content.image.credit} />
+    <div class="muted" class:changed={other?.image && other.image.alt !== content.image.alt}>{t('review.imageAlt', { alt: content.image.alt })}</div>
+  {/if}
   <div class:changed={other && other.text !== content.text}>{content.text}</div>
   <ol type="A">
     {#each content.answers as a, i (i)}

@@ -201,6 +201,7 @@ const de = {
   'qf.answer': 'Antwort {n}',
   'qf.source': 'Quelle (optional)',
   'qf.sourcePlaceholder': 'z. B. Link oder Buch',
+  'qf.imageAlt': 'Alternativtext zum Bild (ohne die Lösung zu nennen)',
 
   // Meldegründe
   'report.wrong_answer': 'Antwort ist falsch',
@@ -278,6 +279,10 @@ const de = {
   'game.reportComment': 'Was stimmt nicht? (optional)',
   'game.reportSend': 'Meldung senden',
   'game.correct.suggest': 'Korrigieren',
+  'image.credit': 'Bild:',
+  'image.publicDomain': 'gemeinfrei',
+  'image.source': 'Quelle',
+  'image.modified': 'bearbeitet',
   'game.forfeit': 'Aufgeben',
 
   // Beitragen
@@ -370,6 +375,7 @@ const de = {
 
   // Review
   'review.source': 'Quelle: {source}',
+  'review.imageAlt': 'Alternativtext: {alt}',
   'review.contributions': 'Beiträge ({n})',
   'review.by': '{kind} von {name}',
   'review.before': 'Bisher',
@@ -778,6 +784,7 @@ const en: Record<Key, Msg> = {
   'qf.answer': 'Answer {n}',
   'qf.source': 'Source (optional)',
   'qf.sourcePlaceholder': 'e.g. link or book',
+  'qf.imageAlt': 'Alternative text for the image (without naming the answer)',
 
   'report.wrong_answer': 'Answer is wrong',
   'report.outdated': 'Outdated',
@@ -853,6 +860,10 @@ const en: Record<Key, Msg> = {
   'game.reportComment': 'What is wrong? (optional)',
   'game.reportSend': 'Send report',
   'game.correct.suggest': 'Correct',
+  'image.credit': 'Image:',
+  'image.publicDomain': 'public domain',
+  'image.source': 'Source',
+  'image.modified': 'modified',
   'game.forfeit': 'Forfeit',
 
   'contrib.status.pending': 'In review',
@@ -941,6 +952,7 @@ const en: Record<Key, Msg> = {
   'ps.recordLabel': (p) => `${p.won} ${plural(p.won, 'win', 'wins')}, ${p.lost} ${plural(p.lost, 'loss', 'losses')}, ${p.drawn} ${plural(p.drawn, 'draw', 'draws')}`,
 
   'review.source': 'Source: {source}',
+  'review.imageAlt': 'Alternative text: {alt}',
   'review.contributions': 'Contributions ({n})',
   'review.by': '{kind} by {name}',
   'review.before': 'Current',

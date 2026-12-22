@@ -6,8 +6,16 @@
 /** Nur Text mit vier Antworten. Den kann jede Oberfläche, auch eine, die nichts meldet. */
 export const TEXT_QUESTION_TYPE = 'text';
 
+/** Ein Bild mit vier Antworten (**Bildfrage**). */
+export const IMAGE_QUESTION_TYPE = 'image';
+
 /** Was diese Fassung der Oberfläche darstellen kann. Wer einen neuen Fragetyp anzeigen lernt, trägt ihn hier ein. */
-export const SUPPORTED_QUESTION_TYPES: readonly string[] = [TEXT_QUESTION_TYPE];
+export const SUPPORTED_QUESTION_TYPES: readonly string[] = [TEXT_QUESTION_TYPE, IMAGE_QUESTION_TYPE];
+
+/** Hat jede Frage dieses Fragetyps ein Bild? Die anderen haben nie eines. */
+export function questionTypeHasImage(type: string): boolean {
+  return type === IMAGE_QUESTION_TYPE;
+}
 
 /**
  * Query-Parameter, mit dem die Oberfläche bei jeder Anfrage ihre Fragetypen meldet. Kein eigener Header: Den lehnte

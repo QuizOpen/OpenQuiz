@@ -1,6 +1,6 @@
 # Neue Fragetypen ohne Ton
 
-Status: **beschlossen (Dezember 2026); umgesetzt ist Arbeitspaket 1**. Zurückgestellte und verworfene Ideen: [ideen.md](ideen.md). Begriffe: [Glossar](../GLOSSARY.md).
+Status: **beschlossen (Dezember 2026); umgesetzt sind die Arbeitspakete 1 und 2**. Zurückgestellte und verworfene Ideen: [ideen.md](ideen.md). Begriffe: [Glossar](../GLOSSARY.md).
 
 ## Fragetypen und Kategorien
 
@@ -55,6 +55,8 @@ Die Android-App bringt ihre Oberfläche selbst mit, und der Server kennt ihre Ve
 ## Gilt für alle Bildfragen
 
 - Bilder liefert der eigene Server unter neutralen Namen aus. Ein Link auf Commons verriete die Lösung im Dateinamen und gäbe die IP-Adresse der Spieler weiter.
+- Die Dateien liegen im Repository ([data/images](../data/images/README.md), [ADR 0008](adr/0008-bilder-im-repository.md)).
+- Der **Bildnachweis** steht klein unter dem Bild: während der Frage Urheber und Lizenz, wo die Lizenz es verlangt, nach der Antwort und im Rückblick auch Titel, Links und „bearbeitet“. Gemeinfreie Bilder zeigen ihn erst dann, weil der Urheber oft die Lösung ist.
 - Ein Alternativtext darf die Lösung nicht nennen; für Screenreader bleiben manche Bildfragen unlösbar.
 - Bilder sind sprachunabhängig: Einmal beschafft, dienen sie deutschen und englischen Fragen.
 
@@ -65,7 +67,7 @@ Jedes Paket läuft in eigenem Branch und eigenem Chat.
 | Nr. | Paket | Braucht | Noch zu klären |
 | --- | --- | --- | --- |
 | 1 | Fragetyp-Fähigkeiten der Clients und Update-Hinweis; **zuerst veröffentlichen** | – | |
-| 2 | Bild-Grundlage: speichern, ausliefern, Lizenzangabe, Meldung und Korrektur | 1 | Speicherort der Bilder, Darstellung der Lizenz |
+| 2 | Bild-Grundlage: speichern, ausliefern, Lizenzangabe, Meldung und Korrektur | 1 | |
 | 3 | Kategorie „Bilderrätsel“ mit Flaggen und Umrissen | 2 | |
 | 4 | Kunstwerke, Stadtpläne, Wappen | 3 | Rechtslage bei Wappen |
 | 5 | Wertung im Duell (Punkt erst, wenn beide geantwortet haben) | 1 | Zwischenstand und Ergebnisanzeige |

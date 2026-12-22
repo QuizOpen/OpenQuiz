@@ -2,9 +2,11 @@ import {
   DEFAULT_REPORT_CONFIG,
   MAX_REPORT_COMMENT,
   REPORT_REASONS,
+  TEXT_QUESTION_TYPE,
   adminStatusChange,
   canReviewSubmission,
   decideContribution as decisionEffects,
+  questionTypeHasImage,
   reportWeight,
   shouldLockQuestion,
   totalReportWeight,
@@ -18,7 +20,8 @@ import { DEFAULT_GAMES_CONFIG } from '../games/types';
 import { NEWS_CATEGORY_ID } from './news';
 import type { Message } from '../messages';
 import { liftLock, lockIfCategoryStaysPlayable } from './locking';
-import { categoryExists, insertVersion, loadVersion, mapContent, sameContent, validateContent } from './content';
+import { categoryType, insertVersion, loadVersion, mapContent, sameContent, validateContent } from './content';
+import { IMAGE_COLUMNS, IMAGE_JOIN } from './images';
 import { awardXp } from '../progression/xp';
 import { loadQuestionStats } from '../stats/service';
 import { getRoleInfo, loadThresholds, nowOf, requirePermission, roleSql } from './roles';
@@ -39,8 +42,10 @@ import {
 } from './types';
 
 /** Alle Kategorien in Anzeige-Reihenfolge. */
-export async function listCategories(deps: Pick<QuestionDeps, 'db'>): Promise<{ id: string; name: string }[]> {
-  const { rows } = await deps.db.query<{ id: string; name: string }>('SELECT id, name FROM categories ORDER BY position, name');
+export async function listCategories(deps: Pick<QuestionDeps, 'db'>): Promise<{ id: string; name: string; questionType: string }[]> {
+  const { rows } = await deps.db.query<{ id: string; name: string; questionType: string }>(
+    'SELECT id, name, question_type AS "questionType" FROM categories ORDER BY position, name',
+  );
   return rows;
 }
 
@@ -189,9 +194,11 @@ export async function submitQuestion(
   const content = validateContent(input);
   const now = nowOf(deps);
   return deps.db.transaction(async (tx) => {
-    if (!(await categoryExists(tx, categoryId))) throw new QuestionError('invalid_input', 'Unbekannte Kategorie');
-    // Aktuelle Fragen kommen nur aus den Wochenausgaben; ein Spieler kann ihre Quelle nicht prüfen.
-    if (categoryId === NEWS_CATEGORY_ID) throw new QuestionError('forbidden', 'In dieser Kategorie kannst du keine Fragen einreichen');
+    const type = await categoryType(tx, categoryId);
+    if (!type) throw new QuestionError('invalid_input', 'Unbekannte Kategorie');
+    // Aktuelle Fragen kommen nur aus den Wochenausgaben; ein Spieler kann ihre Quelle nicht prüfen. Und Fragen
+    // anderer Fragetypen, etwa mit Bild, legt nur das Projekt an.
+    if (categoryId === NEWS_CATEGORY_ID || type !== TEXT_QUESTION_TYPE) throw new QuestionError('forbidden', 'In dieser Kategorie kannst du keine Fragen einreichen');
     await assertPendingLimit(deps, tx, authorId);
     const q = await tx.query<{ id: string }>(
       `INSERT INTO questions (category_id, language, status, origin, created_by, created_at)
@@ -217,7 +224,6 @@ export async function proposeCorrection(
   input: QuestionInput,
 ): Promise<{ contributionId: string }> {
   await requirePermission(deps, authorId, 'propose_correction');
-  const content = validateContent(input);
   const now = nowOf(deps);
   return deps.db.transaction(async (tx) => {
     const q = await tx.query<{ status: QuestionStatus; current_version: number; category_id: string }>(
@@ -234,6 +240,7 @@ export async function proposeCorrection(
     if (mine.rowCount) throw new QuestionError('invalid_state', 'Du hast für diese Frage schon eine Korrektur eingereicht');
 
     const current = await loadVersion(tx, questionId, question.current_version);
+    const content = validateContent(input, current.image);
     if (sameContent(current, content)) {
       throw new QuestionError('invalid_input', 'Die Korrektur ändert nichts');
     }
@@ -625,9 +632,11 @@ export async function adminListQuestions(
   // Eine Runde hat je Frage eine Zeile pro antwortendem Spieler, deshalb zählen die Runden, nicht die Zeilen.
   const { rows } = await deps.db.query<Record<string, any>>(
     `SELECT q.id, q.category_id, q.language, q.status, q.origin, q.created_at, v.text, v.answers, v.correct_index, v.source,
+            ${IMAGE_COLUMNS},
             (SELECT count(*)::int FROM question_reports r WHERE r.question_id = q.id) AS report_count,
             COALESCE(p.n, 0) AS plays
        FROM questions q JOIN question_versions v ON v.question_id = q.id AND v.version = q.current_version
+       ${IMAGE_JOIN}
        LEFT JOIN (SELECT question_id, count(DISTINCT (game_id, round_index))::int AS n
                     FROM answer_log GROUP BY question_id) p ON p.question_id = q.id
        ${clause}
@@ -636,10 +645,11 @@ export async function adminListQuestions(
   );
   const stats = await loadQuestionStats(deps.db, rows.map((r) => r.id));
   const pending = await deps.db.query<Record<string, any>>(
-    `SELECT c.id, c.question_id, c.author_id, a.nickname, v.text, v.answers, v.correct_index, v.source
+    `SELECT c.id, c.question_id, c.author_id, a.nickname, v.text, v.answers, v.correct_index, v.source, ${IMAGE_COLUMNS}
        FROM contributions c
        JOIN accounts a ON a.id = c.author_id
        JOIN question_versions v ON v.question_id = c.question_id AND v.version = c.version
+       ${IMAGE_JOIN}
       WHERE c.status = 'pending' AND c.kind = 'correction' AND c.question_id = ANY($1::uuid[])
       ORDER BY c.created_at, c.id`,
     [rows.map((r) => r.id)],
@@ -672,7 +682,6 @@ export async function adminEditQuestion(
   input: QuestionInput & { categoryId?: string },
 ): Promise<void> {
   await requirePermission(deps, adminId, 'manage_questions');
-  const content = validateContent(input);
   const now = nowOf(deps);
   await deps.db.transaction(async (tx) => {
     const q = await tx.query<{ category_id: string; current_version: number }>(
@@ -681,12 +690,19 @@ export async function adminEditQuestion(
     );
     const question = q.rows[0];
     if (!question) throw new QuestionError('not_found', 'Frage nicht gefunden');
+    const current = await loadVersion(tx, questionId, question.current_version);
+    const content = validateContent(input, current.image);
     if (input.categoryId && input.categoryId !== question.category_id) {
-      if (!(await categoryExists(tx, input.categoryId))) throw new QuestionError('invalid_input', 'Unbekannte Kategorie');
+      const type = await categoryType(tx, input.categoryId);
+      if (!type) throw new QuestionError('invalid_input', 'Unbekannte Kategorie');
+      // Sonst bekäme eine Oberfläche in dieser Kategorie ein Bild, das sie nicht zeigen kann, oder keines, wo eines hingehört.
+      if (questionTypeHasImage(type) !== Boolean(current.image)) {
+        throw new QuestionError('invalid_input', 'Die Frage passt nicht zum Fragetyp der Kategorie');
+      }
       await tx.query('UPDATE questions SET category_id = $2 WHERE id = $1', [questionId, input.categoryId]);
     }
     // Neue Version nur, wenn sich der Inhalt wirklich ändert.
-    if (sameContent(await loadVersion(tx, questionId, question.current_version), content)) return;
+    if (sameContent(current, content)) return;
     const next = await tx.query<{ v: number }>('SELECT max(version) + 1 AS v FROM question_versions WHERE question_id = $1', [questionId]);
     const version = Number(next.rows[0]!.v);
     await insertVersion(tx, questionId, version, content, adminId, now);
