@@ -5,12 +5,32 @@ Rundenbasiertes Wissensduell zwischen zwei Spielern, dessen Fragen die Spieler s
 ## Spiel
 
 **Partie**:
-Ein Duell zweier **Spieler** über mehrere **Runden**; gewonnen hat, wer am Ende mehr Fragen richtig beantwortet hat.
+Ein Duell zweier **Spieler** über mehrere **Runden**; gewonnen hat, wer am Ende mehr **Punkte** hat.
 _Avoid_: Spiel, Match, Duell (als Datenbegriff)
 
 **Runde**:
 Ein Abschnitt der **Partie** mit einer **Kategorie** und drei Fragen, die beide **Spieler** nacheinander beantworten.
 _Avoid_: Level, Satz
+
+**Fragetyp**:
+Die Art, wie eine Frage gestellt und beantwortet wird, etwa nur Text oder Text mit Bild. Ein neuer Fragetyp ist keine neue Art von **Partie**.
+_Avoid_: Spielmodus, Modus, Fragenformat
+
+**Punkt**:
+Was in einer **Partie** über den Sieg entscheidet: einer je richtig beantworteter Frage, bei **Duellfragen** höchstens einer je Frage.
+_Avoid_: Score
+
+**Duellfrage**:
+Eine Frage, deren **Punkt** vom Vergleich beider **Spieler** abhängt und deshalb erst feststeht, wenn beide geantwortet haben. Bei Gleichstand bekommen ihn beide.
+_Avoid_: Vergleichsfrage, Battle-Frage
+
+**Schätzfrage**:
+Eine **Duellfrage**, bei der beide **Spieler** auf einem Regler eine Zahl wählen; den **Punkt** bekommt, wer näher am richtigen Wert liegt.
+_Avoid_: Schätzspiel, Schätzmodus
+
+**Zoomfrage**:
+Eine **Duellfrage** zu einem Bild, dessen Ausschnitt sich weitet; den **Punkt** bekommt, wer schneller richtig antwortet.
+_Avoid_: Zoom-Modus, Bilderraten
 
 **Zug**:
 Die Handlung, die gerade ein **Spieler** schuldet: eine **Kategorie** wählen oder die Fragen der **Runde** beantworten.
@@ -128,7 +148,7 @@ _Avoid_: Belohnung, Abzeichen
 Die bildschirmfüllende Anzeige eines neu erreichten Levels, je Level und Konto einmal. Die Stufen der **Meisterschaft** heißen nicht Medaillen.
 
 **Meisterschaft**:
-Bronze, Silber oder Gold eines **Spielers** in einer **Kategorie**, nach der Zahl seiner richtigen Antworten dort; falsche Antworten nehmen nichts davon weg. Jede Stufe bringt einmal XP.
+Bronze, Silber oder Gold eines **Spielers** in einer **Kategorie**, nach der Zahl seiner richtigen Antworten und gewonnenen **Schätzfragen** dort; falsche Antworten nehmen nichts davon weg. Jede Stufe bringt einmal XP.
 _Avoid_: Level, Rang
 
 ## Fragen pflegen
@@ -188,7 +208,7 @@ _Avoid_: Sperrfrist, Karenz
 ## Auswertung
 
 **Trefferquote**:
-Der Anteil richtiger an allen gegebenen Antworten, für eine **Fassung**, eine Frage, eine **Kategorie** oder einen **Spieler**; ein Zeitablauf zählt als falsche Antwort. Antworten in abgebrochenen **Partien** zählen für den **Spieler** nicht.
+Der Anteil richtiger an allen gegebenen Antworten, für eine **Fassung**, eine Frage, eine **Kategorie** oder einen **Spieler**; ein Zeitablauf zählt als falsche Antwort. **Schätzfragen** haben keine. Antworten in abgebrochenen **Partien** zählen für den **Spieler** nicht.
 Wie schwer eine Frage ist, zeigt allein ihre Trefferquote; eine angegebene Schwierigkeit gibt es nicht.
 _Avoid_: Erfolgsquote, Lösungsquote, Korrektquote, Schwierigkeitsgrad
 
