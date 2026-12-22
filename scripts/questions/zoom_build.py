@@ -43,7 +43,7 @@ START_SCALE = 6
 
 # Gruppe -> (Frage de, Frage en, Alternativtext de, Alternativtext en)
 ANIMAL = ('Welches Tier ist das?', 'Which animal is this?', 'Foto eines Tiers', 'Photo of an animal')
-PLANT = ('Welche Pflanze oder welcher Pilz ist das?', 'Which plant or fungus is this?',
+PLANT = ('Was wächst hier?', 'Which plant or fungus is this?',
          'Foto einer Pflanze oder eines Pilzes', 'Photo of a plant or fungus')
 GROUPS = {
     'saeugetier': ANIMAL,
@@ -53,7 +53,7 @@ GROUPS = {
     'insekt': ANIMAL,
     'bauwerk': ('Welches Bauwerk ist das?', 'Which landmark is this?', 'Foto eines Bauwerks', 'Photo of a landmark'),
     'landschaft': ('Welcher Ort ist das?', 'Which place is this?', 'Foto einer Landschaft', 'Photo of a landscape'),
-    'obst': ('Welche Frucht oder Nuss ist das?', 'Which fruit or nut is this?',
+    'obst': ('Welche Frucht ist das?', 'Which fruit or nut is this?',
              'Foto von Obst oder Nüssen', 'Photo of fruit or nuts'),
     'gemuese': ('Welches Gemüse ist das?', 'Which vegetable is this?', 'Foto eines Gemüses', 'Photo of a vegetable'),
     'speise': ('Welche Speise ist das?', 'Which food is this?', 'Foto einer Speise', 'Photo of a dish'),
