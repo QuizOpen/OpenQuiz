@@ -35,7 +35,8 @@ Eine solche ist `0025_obmanns_wording.sql`: Wo „Obmanns Kinder“ dieselbe Fra
 Frage diese Fassung (Liste: `scripts/questions/data/obmanns-tausch.txt`). Die eigenen Fragen aus `de-seed.json` und
 `de-quiz.json` bleiben dabei bis auf zwei unverändert.
 Ebenso spielt `0026_food_questions.sql` die Fragen aus `de-food.json` und `en-food.json` ein, und
-`0034_sport_questions.sql` die aus `de-sport.json` und `en-sport.json`.
+`0034_sport_questions.sql` die aus `de-sport.json` und `en-sport.json` und `0041_compare_questions.sql` die aus
+`de-compare.json` und `en-compare.json`.
 
 ## Zusätzliche Fragen
 
@@ -47,6 +48,7 @@ Jede Frage trägt ihre Quelle im Feld `source`.
 | `de-quiz.json` / `en-quiz.json` | 436 / 394 | Eigene Fragen nach festen Mustern (Nachbarländer und Landgrenzen, fehlende Hauptstädte, Elementsymbole und -namen, Regie, „In welchem Film nicht?“, Interpreten, Erscheinungsjahre, Autoren, „Welches Buch nicht?“, Erfinder, Herkunft von Speisen und Instrumenten, Rekorde und Flüsse, Tierfakten, Amtssprachen, Serienhauptrollen), gegen vorhandene Fragen auf Dubletten geprüft; erzeugt mit `scripts/questions/quiz_build.py` | CC BY-SA 4.0 |
 | `de-food.json` / `en-food.json` | 128 / 112 | Eigene Fragen zu Essen und Trinken (Cocktails und Zutaten, Biermarken und Bierwissen, Käse, Wein, Kaffee, Küchenbegriffe, Saucen, regionale Namen in Deutschland, Österreich und der Schweiz – diese nur deutsch), erzeugt mit `scripts/questions/food_build.py` | CC BY-SA 4.0 |
 | `de-sport.json` / `en-sport.json` | 319 / 230 | Eigene Sportfragen (Mannschaftsgrößen, Zählweise, Spielzeiten, Maße und Gewichte, Begriffe, Ursprung, Trophäen, Stadien, Rennstrecken, Vereinsspitznamen – diese überwiegend nur deutsch –, Sportlerinnen und Sportler), ohne Austragungsorte Olympischer Spiele und ohne Sieger und Gastgeber der Fußball-WM der Männer; erzeugt mit `scripts/questions/sport_build.py` | CC BY-SA 4.0 |
+| `de-compare.json` / `en-compare.json` | 384 / 383 | Fragen zum Vergleichen und Schätzen (Was erschien zuerst? Wie hoch ist …? Welches Land hat die meisten Einwohner?), Themen ausgewählt, Jahre und Zahlen aus [Wikidata](https://www.wikidata.org) (Stand 22.12.2026); erzeugt mit `scripts/questions/compare_build.py` | CC0 1.0 |
 | `de-learnclash.json` / `en-learnclash.json` | 51 / 69 | [LearnClash Open Trivia](https://github.com/Pluxia-GmbH/learnclash-open-trivia): kuratierte Auswahl, Antworten gekürzt, falsche Antworten ergänzt | CC BY 4.0 |
 | `de-wikidata.json` / `en-wikidata.json` | 515 / 646 | Aus [Wikidata](https://www.wikidata.org) erzeugt (Hauptstädte, Währungen, Elemente, Romane, Gemälde, Opern, Filme, Monde, Berge, Welterbe, Literaturnobelpreis, Landeshauptstädte, Flüsse) | CC0 1.0 |
 | `en-opentdb.json` | 2349 | [Open Trivia Database](https://opentdb.com), nur geprüfte Fragen; ohne zeitabhängige, „All of the above“- und sehr spezielle Popkultur-Fragen | CC BY-SA 4.0 |

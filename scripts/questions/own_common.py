@@ -1,4 +1,4 @@
-"""Gemeinsames für die Skripte mit eigenen Fragen (food_build.py, sport_build.py): prüfen, Dubletten finden, schreiben."""
+"""Gemeinsames für die Skripte mit eigenen Fragen (food_build.py, sport_build.py, compare_build.py): prüfen, Dubletten finden, schreiben."""
 import json
 import os
 import re
@@ -31,8 +31,10 @@ def quoted(s):
 
 def load_existing(out, lang, own):
     pool, df = {}, {}
+    # compare_build.py kam zuletzt dazu: Seine Fragen weichen den früheren, nicht umgekehrt
+    later = set() if own == f'{lang}-compare.json' else {f'{lang}-compare.json'}
     for f in sorted(os.listdir(out)):
-        if f.startswith(lang + '-') and f.endswith('.json') and f != own:
+        if f.startswith(lang + '-') and f.endswith('.json') and f != own and f not in later:
             for q in json.load(open(os.path.join(out, f), encoding='utf-8'))['questions']:
                 pool.setdefault(q['correct'].lower(), []).append(q['text'])
                 for w in toks(q['text']):
@@ -52,8 +54,10 @@ def duplicate_of(text, right, pool, df):
     return next((t for ts in pool.values() for t in ts if norm(t) == norm(text)), None)
 
 
-def write(out, questions, name, category, sources, covered=frozenset(), distinct=frozenset()):
+def write(out, questions, name, category, sources, covered=frozenset(), distinct=frozenset(), license='CC BY-SA 4.0'):
     """Schreibt <sprache>-<name>.json. questions: (de, en) je (frage, richtig, [3 falsch]) oder None.
+
+    Ein drittes Element je Frage ersetzt category.
 
     covered: Fragen, die der Wortvergleich nicht als Dublette erkennt, die es aber schon gibt.
     distinct: Fragen, die er fälschlich für eine Dublette hält. Gleicher Wortlaut fällt trotzdem weg.
@@ -73,8 +77,8 @@ def write(out, questions, name, category, sources, covered=frozenset(), distinct
             if dup and (q[0] not in distinct or norm(dup) == norm(q[0])):
                 print(f'  [{lang}] entfernt: {q[0]}  (schon vorhanden: {dup})')
                 continue
-            qs.append({'category': category, 'text': q[0], 'correct': q[1], 'wrong': list(q[2])})
+            qs.append({'category': item[2] if len(item) > 2 else category, 'text': q[0], 'correct': q[1], 'wrong': list(q[2])})
         with open(os.path.join(out, f'{lang}-{name}.json'), 'w', encoding='utf-8') as f:
-            json.dump({'language': lang, 'source': src, 'license': 'CC BY-SA 4.0', 'questions': qs}, f, ensure_ascii=False, indent=1)
+            json.dump({'language': lang, 'source': src, 'license': license, 'questions': qs}, f, ensure_ascii=False, indent=1)
             f.write('\n')
         print(lang, len(qs))
