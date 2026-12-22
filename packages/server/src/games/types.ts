@@ -145,6 +145,8 @@ export interface QuestionForPlayer {
   answers: string[];
   /** Nur bei Bildfragen, ohne alles, was die Lösung verraten könnte. */
   image: OpenQuestionImage | null;
+  /** Reihenfolge-Frage: Die `answers` sind zu sortieren, statt eine zu wählen. */
+  ordering: boolean;
   secondsLimit: number;
   secondsLeft: number;
 }

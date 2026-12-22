@@ -213,7 +213,7 @@
           </div>
           {#if q.content.image}<div class="thumb"><QuestionImage image={q.content.image} credit={q.content.image.credit} /></div>{/if}
           <strong>{q.content.text}</strong>
-          <div class="muted">{q.content.answers.map((a, i) => (i === q.content.correctIndex ? `✓ ${a}` : a)).join(' · ')}</div>
+          <div class="muted">{q.content.answers.map((a, i) => (q.content.values ? `${i + 1}. ${a} (${q.content.values[i]})` : i === q.content.correctIndex ? `✓ ${a}` : a)).join(' · ')}</div>
           <StatsLine stats={q.stats} />
           {#each q.corrections as c (c.id)}
             <div class="correction stack">

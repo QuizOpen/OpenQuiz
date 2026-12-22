@@ -202,7 +202,7 @@
       <span class="muted small">{categoryName(r.categoryId, categories.find((c) => c.id === r.categoryId)?.name ?? r.categoryId)} · {r.language.toUpperCase()} · {t(`admin.status.${r.status as 'approved'}`)}</span>
       {#if r.image}<div class="thumb"><QuestionImage image={r.image} credit={r.image.credit} /></div>{/if}
       <strong>{r.text}</strong>
-      <StatsLine stats={r.stats} answers={r.answers} correctIndex={r.correctIndex} />
+      <StatsLine stats={r.stats} answers={r.values ? undefined : r.answers} correctIndex={r.correctIndex} />
     </div>
   {:else}
     <p class="muted">{t('stats.none')}</p>

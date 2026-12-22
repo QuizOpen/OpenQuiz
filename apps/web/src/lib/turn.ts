@@ -8,14 +8,19 @@
  */
 import type { AnswerOutcome, GameDetail, Question } from './api';
 
+/** Eine angezeigte Position, bei Reihenfolge-Fragen alle vier in der gewählten Folge. */
+export type Choice = number | number[];
+
 export interface Feedback {
-  /** Angezeigte Position der eigenen Wahl; `null` ohne Antwort. */
-  choice: number | null;
+  /** Die eigene Wahl; `null` ohne Antwort. */
+  choice: Choice | null;
   correct: boolean;
   correctIndex: number;
   timedOut: boolean;
   /** Wahl des Gegners in eigener Reihenfolge, sobald er die Frage gespielt hat (siehe `AnswerOutcome`). */
-  opponent: { choice: number | null } | null;
+  opponent: { choice: Choice | null } | null;
+  /** Bei Reihenfolge-Fragen die richtige Folge und die Werte, erst mit der Auflösung bekannt. */
+  solution: AnswerOutcome['solution'];
   /** Vollständige Angaben zum Bild einer Bildfrage, erst mit der Auflösung bekannt. */
   imageCredit: AnswerOutcome['imageCredit'];
   /** Der Vergleich einer Duellfrage. */
@@ -40,7 +45,7 @@ export interface TurnApi {
   load(): Promise<GameDetail>;
   /** Liefert die offene Frage und startet damit die Uhr auf dem Server. */
   startQuestion(): Promise<Question>;
-  answer(choice: number | null): Promise<AnswerOutcome>;
+  answer(choice: Choice | null): Promise<AnswerOutcome>;
   chooseCategory(categoryId: string): Promise<GameDetail>;
 }
 
@@ -53,10 +58,11 @@ export interface TurnClock {
 
 /**
  * `opponentMs`: Zeigt die Auflösung auch die Wahl des Gegners, bleibt sie so viel länger stehen.
+ * `orderingMs`: Die Auflösung einer Reihenfolge-Frage nennt vier Werte, das liest sich nicht so schnell.
  * `feedbackLastMs`: Auflösung der letzten Frage eines Zugs. Danach wechselt die Seite zum Gegner oder
  * zum Ergebnis; ohne eigene, längere Pause verschwindet die richtige Antwort sofort.
  */
-export const TURN_TIMING = { introMs: 1900, introReducedMs: 600, feedbackMs: 1500, feedbackLastMs: 2500, opponentMs: 800, tickMs: 100 } as const;
+export const TURN_TIMING = { introMs: 1900, introReducedMs: 600, feedbackMs: 1500, feedbackLastMs: 2500, opponentMs: 800, orderingMs: 2500, tickMs: 100 } as const;
 
 export function emptyTurnView(): TurnView {
   return { detail: null, question: null, feedback: null, intro: null, timeLeft: 0, started: false, busy: false, error: '' };
@@ -83,7 +89,7 @@ export interface Turn {
   start(): Promise<void>;
   chooseCategory(categoryId: string): Promise<void>;
   /** Antwort auf die angezeigte Frage; `null`, wenn die Zeit abgelaufen ist. */
-  answer(choice: number | null): Promise<void>;
+  answer(choice: Choice | null): Promise<void>;
   /** Übernimmt eine Partie aus einer anderen Aktion (z. B. Aufgabe). */
   show(detail: GameDetail): void;
   dispose(): void;
@@ -158,13 +164,13 @@ export function createTurn(view: TurnView, api: TurnApi, clock: TurnClock, opts:
     }
   }
 
-  async function answer(choice: number | null) {
+  async function answer(choice: Choice | null) {
     if (!view.question || view.busy || view.feedback) return;
     view.busy = true;
     stop();
     try {
       const out = await api.answer(choice);
-      view.feedback = { choice, correct: out.correct, correctIndex: out.correctIndex, timedOut: out.timedOut, opponent: out.opponentAnswer, imageCredit: out.imageCredit, duel: out.duel };
+      view.feedback = { choice, correct: out.correct, correctIndex: out.correctIndex, timedOut: out.timedOut, opponent: out.opponentAnswer, imageCredit: out.imageCredit, duel: out.duel, solution: out.solution };
       view.detail = out.game;
     } catch (e) {
       fail(e);
@@ -174,7 +180,7 @@ export function createTurn(view: TurnView, api: TurnApi, clock: TurnClock, opts:
     }
     // Endet mit dieser Antwort der Zug (Gegner dran oder Partie vorbei), bleibt die Auflösung länger stehen.
     const pause = myAnswerTurn() ? TURN_TIMING.feedbackMs : TURN_TIMING.feedbackLastMs;
-    await clock.sleep(pause + (view.feedback?.opponent ? TURN_TIMING.opponentMs : 0));
+    await clock.sleep(pause + (view.feedback?.opponent ? TURN_TIMING.opponentMs : 0) + (view.feedback?.solution ? TURN_TIMING.orderingMs : 0));
     view.feedback = null;
     view.question = null;
     view.busy = false;

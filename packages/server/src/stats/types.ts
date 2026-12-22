@@ -78,6 +78,8 @@ export interface QuestionStatsRow {
   image: QuestionImage | null;
   answers: string[];
   correctIndex: number;
+  /** Nur bei Reihenfolge-Fragen, siehe `QuestionContent.values`. */
+  values: string[] | null;
   stats: QuestionStats;
 }
 
