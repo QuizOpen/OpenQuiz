@@ -12,6 +12,8 @@
   import { NEWS_CATEGORY_ID, SPARKLES_ICON } from '#lib/categoryIcons.ts';
   import { fireConfetti } from '#lib/confetti.ts';
   import DuelStage from '#lib/DuelStage.svelte';
+  import EstimateResult from '#lib/EstimateResult.svelte';
+  import EstimateSlider from '#lib/EstimateSlider.svelte';
   import InviteShare from '#lib/InviteShare.svelte';
   import NotifyPrompt from '#lib/NotifyPrompt.svelte';
   import { notifications, watchTurns } from '#lib/notifications.svelte.ts';
@@ -40,7 +42,7 @@
     {
       load: () => api('GET', '/games/:id', { params: { id } }),
       startQuestion: () => api('GET', '/games/:id/question', { params: { id } }),
-      answer: (choice) => api('POST', '/games/:id/answer', { params: { id }, body: { choice } }),
+      answer: (choice, estimate) => api('POST', '/games/:id/answer', { params: { id }, body: { choice, estimate } }),
       chooseCategory: (categoryId) => api('POST', '/games/:id/category', { params: { id }, body: { categoryId } }),
     },
     browserClock,
@@ -163,7 +165,14 @@
       JSON.stringify({
         questionId: q.questionId,
         categoryId: q.categoryId,
-        content: { text: q.text, answers: q.answers, correctIndex: q.correctIndex, source: null, image: q.image },
+        content: {
+          text: q.text,
+          answers: q.estimate ? [] : q.answers,
+          correctIndex: q.correctIndex,
+          source: null,
+          image: q.image,
+          estimate: q.estimate && { ...q.estimate, target: q.duel!.target! },
+        },
       }),
     );
     void goto('/contribute');
@@ -454,28 +463,39 @@
         </div>
 
         <div class="stack" aria-live="polite">
-          <ol class="answers">
-            {#each question.answers as text, i (i)}
-              {@const mine = !!feedback && feedback.choice === i}
-              {@const theirs = !!feedback?.opponent && feedback.opponent.choice === i}
-              {@const right = !!feedback && i === feedback.correctIndex}
-              {@const wrong = !!feedback && i === feedback.choice && !feedback.correct}
-              <li>
-                <button class="answer" class:ok={right} class:bad={wrong} class:crowded={mine && theirs} aria-disabled={busy || !!feedback} onclick={() => { played = true; void turnFlow.answer(i); }}
-                  ><span class="node" aria-hidden="true">{right ? '✓' : wrong ? '✕' : LETTERS[i]}</span><span class="text">{text}{#if right || wrong}<span class="sr-only">{` (${t(right ? 'game.answerRight' : 'game.answerWrong')})`}</span>{/if}</span>{#if mine || theirs}<span class="pins"
-                      >{#if mine}{@const time = zoomTime(feedback?.duel, 'mine')}<span class="pin"><Avatar id={me.id} avatar={me.avatar} flame={me.flame} size={32} label={t('game.youChose')} />{#if time}<span class="ptime">{time}</span>{/if}</span>{/if}{#if theirs}{@const time = zoomTime(feedback?.duel, 'theirs')}<span class="pin theirs"
-                          ><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={32} label={t('game.opponentChose', { name: opponentName })} />{#if time}<span class="ptime">{time}</span>{/if}</span
-                        >{/if}</span
-                    >{/if}</button>
-              </li>
-            {/each}
-          </ol>
+          {#if question.estimate && feedback}
+            {#if feedback.duel}<EstimateResult scale={question.estimate} duel={feedback.duel} {me} {opponent} />{/if}
+          {:else if question.estimate}
+            <EstimateSlider scale={question.estimate} value={ui.guess} {busy} onchange={(v) => (ui.guess = v)} onsubmit={() => { played = true; void turnFlow.answer(null); }} />
+          {:else}
+            <ol class="answers">
+              {#each question.answers as text, i (i)}
+                {@const mine = !!feedback && feedback.choice === i}
+                {@const theirs = !!feedback?.opponent && feedback.opponent.choice === i}
+                {@const right = !!feedback && i === feedback.correctIndex}
+                {@const wrong = !!feedback && i === feedback.choice && !feedback.correct}
+                <li>
+                  <button class="answer" class:ok={right} class:bad={wrong} class:crowded={mine && theirs} aria-disabled={busy || !!feedback} onclick={() => { played = true; void turnFlow.answer(i); }}
+                    ><span class="node" aria-hidden="true">{right ? '✓' : wrong ? '✕' : LETTERS[i]}</span><span class="text">{text}{#if right || wrong}<span class="sr-only">{` (${t(right ? 'game.answerRight' : 'game.answerWrong')})`}</span>{/if}</span>{#if mine || theirs}<span class="pins"
+                        >{#if mine}{@const time = zoomTime(feedback?.duel, 'mine')}<span class="pin"><Avatar id={me.id} avatar={me.avatar} flame={me.flame} size={32} label={t('game.youChose')} />{#if time}<span class="ptime">{time}</span>{/if}</span>{/if}{#if theirs}{@const time = zoomTime(feedback?.duel, 'theirs')}<span class="pin theirs"
+                            ><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={32} label={t('game.opponentChose', { name: opponentName })} />{#if time}<span class="ptime">{time}</span>{/if}</span
+                          >{/if}</span
+                      >{/if}</button>
+                </li>
+              {/each}
+            </ol>
+          {/if}
           {#if feedback}
-            <p class={feedback.correct ? 'pill-ok' : 'pill-bad'}>
-              {feedback.correct ? t('game.correct') : feedback.timedOut ? t('game.timeUp') : t('game.wrong')}
-            </p>
+            <!-- Eine Schätzfrage ist weder richtig noch falsch: Werte und Abstände stehen am Regler. -->
+            {#if !question.estimate}
+              <p class={feedback.correct ? 'pill-ok' : 'pill-bad'}>
+                {feedback.correct ? t('game.correct') : feedback.timedOut ? t('game.timeUp') : t('game.wrong')}
+              </p>
+            {:else if feedback.timedOut}
+              <p class="pill-bad">{t('game.timeUp')}</p>
+            {/if}
             {#if pointLine(feedback.duel)}<p class="muted duel-point">{pointLine(feedback.duel)}</p>{/if}
-            {#if feedback.opponent && feedback.opponent.choice === null}
+            {#if !question.estimate && feedback.opponent && feedback.opponent.choice === null}
               <p class="muted opp-timeout"><span class="pin-inline"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={24} /></span>{t('game.opponentTimedOut', { name: opponentName })}</p>
             {/if}
           {/if}
@@ -608,19 +628,23 @@
                   <div class="rq">
                     <p class="qtext"><span class="muted">{qi + 1}.</span> {q.text}</p>
                     {#if q.image}<div class="rimage"><QuestionImage image={q.image} credit={q.image.credit} /></div>{/if}
-                    <ul class="ans">
-                      {#each q.answers as text, n (n)}
-                        {@const myTime = n === q.myChoice ? zoomTime(q.duel, 'mine') : null}
-                        {@const theirTime = q.opponentAnswer?.choice === n ? zoomTime(q.duel, 'theirs') : null}
-                        <li class:ok={n === q.correctIndex} class:bad={n === q.myChoice && !q.correct} class:theirs={q.opponentAnswer?.choice === n} class:timed={!!theirTime}>
-                          {text}{#if n === q.correctIndex}&nbsp;✓{/if}{#if n === q.myChoice}&nbsp;<span class="muted own">{t('game.yourChoice')}{#if myTime}&nbsp;{myTime}{/if}</span>{/if}
-                          {#if q.opponentAnswer?.choice === n}<span class="rpin"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={22} label={t('game.opponentChose', { name: opponentName })} />{#if theirTime}<span class="ptime">{theirTime}</span>{/if}</span>{/if}
-                        </li>
-                      {/each}
-                    </ul>
+                    {#if q.estimate && q.duel}
+                      <EstimateResult scale={q.estimate} duel={q.duel} {me} {opponent} />
+                    {:else}
+                      <ul class="ans">
+                        {#each q.answers as text, n (n)}
+                          {@const myTime = n === q.myChoice ? zoomTime(q.duel, 'mine') : null}
+                          {@const theirTime = q.opponentAnswer?.choice === n ? zoomTime(q.duel, 'theirs') : null}
+                          <li class:ok={n === q.correctIndex} class:bad={n === q.myChoice && !q.correct} class:theirs={q.opponentAnswer?.choice === n} class:timed={!!theirTime}>
+                            {text}{#if n === q.correctIndex}&nbsp;✓{/if}{#if n === q.myChoice}&nbsp;<span class="muted own">{t('game.yourChoice')}{#if myTime}&nbsp;{myTime}{/if}</span>{/if}
+                            {#if q.opponentAnswer?.choice === n}<span class="rpin"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={22} label={t('game.opponentChose', { name: opponentName })} />{#if theirTime}<span class="ptime">{theirTime}</span>{/if}</span>{/if}
+                          </li>
+                        {/each}
+                      </ul>
+                    {/if}
                     {#if pointLine(q.duel)}<p class="muted small duel-point">{pointLine(q.duel)}</p>{/if}
-                    {#if q.myChoice === null}<p class="muted small">{t('game.timeUp')}</p>{/if}
-                    {#if q.opponentAnswer && q.opponentAnswer.choice === null}
+                    {#if !q.estimate && q.myChoice === null}<p class="muted small">{t('game.timeUp')}</p>{/if}
+                    {#if !q.estimate && q.opponentAnswer && q.opponentAnswer.choice === null}
                       <p class="muted small opp-timeout"><span class="pin-inline"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={20} /></span>{t('game.opponentTimedOut', { name: opponentName })}</p>
                     {/if}
                     {#if reportState[q.questionId]}

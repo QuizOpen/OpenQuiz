@@ -1,0 +1,3367 @@
+{
+ "language": "de",
+ "source": "OpenQuiz-Projekt (Schätzen)",
+ "license": "CC BY-SA 4.0",
+ "questions": [
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Knochen hat das Skelett eines erwachsenen Menschen?",
+   "estimate": {
+    "target": 206,
+    "min": 130,
+    "max": 430,
+    "step": 2,
+    "unit": "Knochen"
+   },
+   "source": "https://en.wikipedia.org/wiki/Human_skeleton"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Aus wie vielen Knochen besteht das Skelett eines Neugeborenen ungefähr?",
+   "estimate": {
+    "target": 270,
+    "min": 230,
+    "max": 530,
+    "step": 2,
+    "unit": "Knochen"
+   },
+   "source": "https://en.wikipedia.org/wiki/Human_skeleton"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Zähne hat ein vollständiges Gebiss eines Erwachsenen samt Weisheitszähnen?",
+   "estimate": {
+    "target": 32,
+    "min": 8,
+    "max": 48,
+    "step": 1,
+    "unit": "Zähne"
+   },
+   "source": "https://en.wikipedia.org/wiki/Human_tooth"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Milchzähne hat ein Kind, wenn alle da sind?",
+   "estimate": {
+    "target": 20,
+    "min": 0,
+    "max": 23,
+    "step": 1,
+    "unit": "Zähne"
+   },
+   "source": "https://en.wikipedia.org/wiki/Deciduous_teeth"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Aus wie vielen Wirbeln besteht die Wirbelsäule des Menschen in der Regel?",
+   "estimate": {
+    "target": 33,
+    "min": 0,
+    "max": 38,
+    "step": 1,
+    "unit": "Wirbel"
+   },
+   "source": "https://en.wikipedia.org/wiki/Vertebral_column"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Knochen hat eine menschliche Hand samt Handwurzel?",
+   "estimate": {
+    "target": 27,
+    "min": 16,
+    "max": 56,
+    "step": 1,
+    "unit": "Knochen"
+   },
+   "source": "https://en.wikipedia.org/wiki/Hand"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Knochen hat ein menschlicher Fuß?",
+   "estimate": {
+    "target": 26,
+    "min": 12,
+    "max": 52,
+    "step": 1,
+    "unit": "Knochen"
+   },
+   "source": "https://en.wikipedia.org/wiki/Foot"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Aus wie vielen Knochen besteht der Schädel eines Erwachsenen, ohne Gehörknöchelchen?",
+   "estimate": {
+    "target": 22,
+    "min": 2,
+    "max": 42,
+    "step": 1,
+    "unit": "Knochen"
+   },
+   "source": "https://en.wikipedia.org/wiki/Skull"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Milliarden Nervenzellen hat das menschliche Gehirn ungefähr?",
+   "estimate": {
+    "target": 86,
+    "min": 10,
+    "max": 110,
+    "step": 1,
+    "unit": "Milliarden"
+   },
+   "source": "https://en.wikipedia.org/wiki/Human_brain"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Milliarden Basenpaare umfasst ein einfacher Satz des menschlichen Erbguts?",
+   "estimate": {
+    "target": 3.1,
+    "min": 1.2,
+    "max": 6.2,
+    "step": 0.1,
+    "unit": "Milliarden"
+   },
+   "source": "https://en.wikipedia.org/wiki/Human_genome"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Welches Alter erreichte Jeanne Calment, der älteste verlässlich belegte Mensch?",
+   "estimate": {
+    "target": 122,
+    "min": 60,
+    "max": 260,
+    "step": 1,
+    "unit": "Jahre"
+   },
+   "source": "https://en.wikipedia.org/wiki/Jeanne_Calment"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie groß war Robert Wadlow, der größte verlässlich gemessene Mensch?",
+   "estimate": {
+    "target": 272,
+    "min": 160,
+    "max": 360,
+    "step": 1,
+    "unit": "cm"
+   },
+   "source": "https://en.wikipedia.org/wiki/Robert_Wadlow"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie groß war Chandra Bahadur Dangi, der kleinste gemessene erwachsene Mensch?",
+   "estimate": {
+    "target": 54.6,
+    "min": 0,
+    "max": 74,
+    "step": 0.2,
+    "unit": "cm"
+   },
+   "source": "https://en.wikipedia.org/wiki/Chandra_Bahadur_Dangi"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Tage dauert eine Schwangerschaft beim Menschen, vom ersten Tag der letzten Regel an gerechnet?",
+   "estimate": {
+    "target": 280,
+    "min": 210,
+    "max": 410,
+    "step": 1,
+    "unit": "Tage"
+   },
+   "source": "https://en.wikipedia.org/wiki/Pregnancy"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Chromosomen hat eine gewöhnliche Körperzelle des Menschen?",
+   "estimate": {
+    "target": 46,
+    "min": 18,
+    "max": 98,
+    "step": 1,
+    "unit": "Chromosomen"
+   },
+   "source": "https://en.wikipedia.org/wiki/Chromosome"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Chromosomen hat eine Körperzelle des Hundes?",
+   "estimate": {
+    "target": 78,
+    "min": 60,
+    "max": 160,
+    "step": 1,
+    "unit": "Chromosomen"
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_organisms_by_chromosome_count"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Chromosomen hat eine Körperzelle der Hauskatze?",
+   "estimate": {
+    "target": 38,
+    "min": 18,
+    "max": 78,
+    "step": 1,
+    "unit": "Chromosomen"
+   },
+   "source": "https://en.wikipedia.org/wiki/Cat"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Chromosomen hat eine Körperzelle des Pferds?",
+   "estimate": {
+    "target": 64,
+    "min": 0,
+    "max": 72,
+    "step": 1,
+    "unit": "Chromosomen"
+   },
+   "source": "https://en.wikipedia.org/wiki/Horse"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Chromosomen hat eine Körperzelle des Schimpansen?",
+   "estimate": {
+    "target": 48,
+    "min": 24,
+    "max": 104,
+    "step": 1,
+    "unit": "Chromosomen"
+   },
+   "source": "https://en.wikipedia.org/wiki/Chimpanzee"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Chromosomen hat eine Körperzelle des Rinds?",
+   "estimate": {
+    "target": 60,
+    "min": 0,
+    "max": 74,
+    "step": 1,
+    "unit": "Chromosomen"
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_organisms_by_chromosome_count"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Zähne hat ein ausgewachsener Hund?",
+   "estimate": {
+    "target": 42,
+    "min": 8,
+    "max": 68,
+    "step": 1,
+    "unit": "Zähne"
+   },
+   "source": "https://en.wikipedia.org/wiki/Canidae"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Zähne hat eine ausgewachsene Katze?",
+   "estimate": {
+    "target": 30,
+    "min": 0,
+    "max": 42,
+    "step": 1,
+    "unit": "Zähne"
+   },
+   "source": "https://en.wikipedia.org/wiki/Felidae"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Zähne hat ein ausgewachsenes Hausschwein?",
+   "estimate": {
+    "target": 44,
+    "min": 14,
+    "max": 74,
+    "step": 1,
+    "unit": "Zähne"
+   },
+   "source": "https://en.wikipedia.org/wiki/Pig"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Tage trägt eine Hündin ungefähr?",
+   "estimate": {
+    "target": 63,
+    "min": 45,
+    "max": 145,
+    "step": 1,
+    "unit": "Tage"
+   },
+   "source": "https://en.wikipedia.org/wiki/Dog"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Tage trägt eine Pferdestute ungefähr?",
+   "estimate": {
+    "target": 340,
+    "min": 260,
+    "max": 760,
+    "step": 5,
+    "unit": "Tage"
+   },
+   "source": "https://en.wikipedia.org/wiki/Horse"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Tage trägt eine Sau ungefähr?",
+   "estimate": {
+    "target": 114,
+    "min": 0,
+    "max": 200,
+    "step": 1,
+    "unit": "Tage"
+   },
+   "source": "https://en.wikipedia.org/wiki/Pig"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Monate trägt eine Kuh des Afrikanischen Elefanten ungefähr?",
+   "estimate": {
+    "target": 22,
+    "min": 13,
+    "max": 43,
+    "step": 1,
+    "unit": "Monate"
+   },
+   "source": "https://en.wikipedia.org/wiki/African_bush_elephant"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Tage wird ein Hühnerei bebrütet, bis das Küken schlüpft?",
+   "estimate": {
+    "target": 21,
+    "min": 11,
+    "max": 41,
+    "step": 1,
+    "unit": "Tage"
+   },
+   "source": "https://en.wikipedia.org/wiki/Chicken"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Nervenzellen hat der Fadenwurm Caenorhabditis elegans?",
+   "estimate": {
+    "target": 302,
+    "min": 0,
+    "max": 420,
+    "step": 2,
+    "unit": "Nervenzellen"
+   },
+   "source": "https://en.wikipedia.org/wiki/Caenorhabditis_elegans"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Beine hatte der Tausendfüßer mit den meisten je gezählten Beinen?",
+   "estimate": {
+    "target": 1306,
+    "min": 0,
+    "max": 1500,
+    "step": 10,
+    "unit": "Beine"
+   },
+   "source": "https://en.wikipedia.org/wiki/Eumillipes"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Säugetierarten sind ungefähr bekannt (Stand 2025)?",
+   "estimate": {
+    "target": 6500,
+    "min": 2000,
+    "max": 12000,
+    "step": 50,
+    "unit": "Arten"
+   },
+   "source": "https://en.wikipedia.org/wiki/Mammal"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Vogelarten gibt es ungefähr (Stand 2025)?",
+   "estimate": {
+    "target": 11000,
+    "min": 0,
+    "max": 17500,
+    "step": 100,
+    "unit": "Arten"
+   },
+   "source": "https://en.wikipedia.org/wiki/Bird"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Reptilienarten sind ungefähr bekannt (Stand 2025)?",
+   "estimate": {
+    "target": 12000,
+    "min": 5000,
+    "max": 25000,
+    "step": 100,
+    "unit": "Arten"
+   },
+   "source": "https://en.wikipedia.org/wiki/Reptile"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Fledertierarten gibt es ungefähr (Stand 2025)?",
+   "estimate": {
+    "target": 1500,
+    "min": 600,
+    "max": 2600,
+    "step": 10,
+    "unit": "Arten"
+   },
+   "source": "https://en.wikipedia.org/wiki/Bat"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Haiarten sind ungefähr bekannt (Stand 2025)?",
+   "estimate": {
+    "target": 500,
+    "min": 0,
+    "max": 680,
+    "step": 5,
+    "unit": "Arten"
+   },
+   "source": "https://en.wikipedia.org/wiki/Shark"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Arten von Walen, Delfinen und Tümmlern gibt es ungefähr (Stand 2025)?",
+   "estimate": {
+    "target": 90,
+    "min": 15,
+    "max": 165,
+    "step": 1,
+    "unit": "Arten"
+   },
+   "source": "https://en.wikipedia.org/wiki/Cetacea"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Papageienarten gibt es ungefähr (Stand 2025)?",
+   "estimate": {
+    "target": 410,
+    "min": 0,
+    "max": 500,
+    "step": 5,
+    "unit": "Arten"
+   },
+   "source": "https://en.wikipedia.org/wiki/Parrot"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Ameisenarten sind ungefähr beschrieben (Stand 2025)?",
+   "estimate": {
+    "target": 14000,
+    "min": 0,
+    "max": 16600,
+    "step": 200,
+    "unit": "Arten"
+   },
+   "source": "https://en.wikipedia.org/wiki/Ant"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Spinnenarten sind ungefähr beschrieben (Stand 2025)?",
+   "estimate": {
+    "target": 53000,
+    "min": 10000,
+    "max": 90000,
+    "step": 500,
+    "unit": "Arten"
+   },
+   "source": "https://en.wikipedia.org/wiki/Spider"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Käferarten sind ungefähr beschrieben (Stand 2025)?",
+   "estimate": {
+    "target": 400000,
+    "min": 160000,
+    "max": 760000,
+    "step": 5000,
+    "unit": "Arten"
+   },
+   "source": "https://en.wikipedia.org/wiki/Beetle"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Tagfalterarten gibt es ungefähr (Stand 2025)?",
+   "estimate": {
+    "target": 18500,
+    "min": 4000,
+    "max": 34000,
+    "step": 200,
+    "unit": "Arten"
+   },
+   "source": "https://en.wikipedia.org/wiki/Butterfly"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Kubikmeter Holz hat der Stamm des Mammutbaums General Sherman ungefähr?",
+   "estimate": {
+    "target": 1487,
+    "min": 0,
+    "max": 1700,
+    "step": 10,
+    "unit": "m³"
+   },
+   "source": "https://en.wikipedia.org/wiki/General_Sherman_(tree)"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie hoch ist Hyperion, ein Küstenmammutbaum und höchster bekannter Baum der Erde?",
+   "estimate": {
+    "target": 116,
+    "min": 40,
+    "max": 190,
+    "step": 1,
+    "unit": "m"
+   },
+   "source": "https://en.wikipedia.org/wiki/Hyperion_(tree)"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Welche Fläche bedeckt der riesige Hallimasch-Pilz in Oregon ungefähr?",
+   "estimate": {
+    "target": 900,
+    "min": 0,
+    "max": 1500,
+    "step": 10,
+    "unit": "Hektar"
+   },
+   "source": "https://en.wikipedia.org/wiki/Armillaria_ostoyae"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viel Kilogramm wiegt die Kugel der Männer beim Kugelstoßen?",
+   "estimate": {
+    "target": 7.26,
+    "min": 1,
+    "max": 13,
+    "step": 0.1,
+    "unit": "kg"
+   },
+   "source": "https://en.wikipedia.org/wiki/Shot_put"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie schwer ist der Speer der Männer beim Speerwurf mindestens?",
+   "estimate": {
+    "target": 800,
+    "min": 150,
+    "max": 1350,
+    "step": 10,
+    "unit": "g"
+   },
+   "source": "https://en.wikipedia.org/wiki/Javelin_throw"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie schwer ist der Speer der Frauen beim Speerwurf mindestens?",
+   "estimate": {
+    "target": 600,
+    "min": 0,
+    "max": 820,
+    "step": 5,
+    "unit": "g"
+   },
+   "source": "https://en.wikipedia.org/wiki/Javelin_throw"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie schwer darf ein Fußball laut Spielregeln höchstens sein?",
+   "estimate": {
+    "target": 450,
+    "min": 0,
+    "max": 560,
+    "step": 5,
+    "unit": "g"
+   },
+   "source": "https://en.wikipedia.org/wiki/Ball_(association_football)"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie schwer darf ein Tennisball höchstens sein?",
+   "estimate": {
+    "target": 59.4,
+    "min": 6,
+    "max": 86,
+    "step": 0.5,
+    "unit": "g"
+   },
+   "source": "https://en.wikipedia.org/wiki/Tennis_ball"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie schwer darf ein Golfball höchstens sein?",
+   "estimate": {
+    "target": 45.93,
+    "min": 20,
+    "max": 80,
+    "step": 0.5,
+    "unit": "g"
+   },
+   "source": "https://en.wikipedia.org/wiki/Golf_ball"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie schwer ist ein Tischtennisball?",
+   "estimate": {
+    "target": 2.7,
+    "min": 1.8,
+    "max": 6.8,
+    "step": 0.1,
+    "unit": "g"
+   },
+   "source": "https://en.wikipedia.org/wiki/Table_tennis"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie schwer ist eine 1-Euro-Münze?",
+   "estimate": {
+    "target": 7.5,
+    "min": 2.5,
+    "max": 14.5,
+    "step": 0.1,
+    "unit": "g"
+   },
+   "source": "https://en.wikipedia.org/wiki/1_euro_coin"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie schwer ist eine 2-Euro-Münze?",
+   "estimate": {
+    "target": 8.5,
+    "min": 4,
+    "max": 16,
+    "step": 0.1,
+    "unit": "g"
+   },
+   "source": "https://en.wikipedia.org/wiki/2_euro_coin"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie schwer ist eine 1-Cent-Münze des Euro?",
+   "estimate": {
+    "target": 2.3,
+    "min": 0.2,
+    "max": 4.2,
+    "step": 0.05,
+    "unit": "g"
+   },
+   "source": "https://en.wikipedia.org/wiki/1_cent_euro_coin"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie schwer ist die Freiheitsglocke in Philadelphia ungefähr?",
+   "estimate": {
+    "target": 943,
+    "min": 0,
+    "max": 1150,
+    "step": 10,
+    "unit": "kg"
+   },
+   "source": "https://en.wikipedia.org/wiki/Liberty_Bell"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie schwer ist „Big Ben“, die große Glocke im Londoner Uhrturm?",
+   "estimate": {
+    "target": 13.8,
+    "min": 0,
+    "max": 21,
+    "step": 0.2,
+    "unit": "t"
+   },
+   "source": "https://en.wikipedia.org/wiki/Big_Ben"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Tonnen Eisen stecken ungefähr in der Konstruktion des Eiffelturms?",
+   "estimate": {
+    "target": 7300,
+    "min": 1500,
+    "max": 13500,
+    "step": 100,
+    "unit": "t"
+   },
+   "source": "https://en.wikipedia.org/wiki/Eiffel_Tower"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Tonnen darf ein Airbus A380 beim Start höchstens wiegen?",
+   "estimate": {
+    "target": 575,
+    "min": 400,
+    "max": 1300,
+    "step": 5,
+    "unit": "t"
+   },
+   "source": "https://en.wikipedia.org/wiki/Airbus_A380"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Tonnen darf eine Boeing 747-8 beim Start höchstens wiegen?",
+   "estimate": {
+    "target": 448,
+    "min": 0,
+    "max": 660,
+    "step": 5,
+    "unit": "t"
+   },
+   "source": "https://en.wikipedia.org/wiki/Boeing_747-8"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Tonnen durfte das Frachtflugzeug Antonov An-225 beim Start höchstens wiegen?",
+   "estimate": {
+    "target": 640,
+    "min": 0,
+    "max": 780,
+    "step": 5,
+    "unit": "t"
+   },
+   "source": "https://en.wikipedia.org/wiki/Antonov_An-225_Mriya"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie schwer war der Satellit Sputnik 1 ungefähr?",
+   "estimate": {
+    "target": 84,
+    "min": 0,
+    "max": 150,
+    "step": 1,
+    "unit": "kg"
+   },
+   "source": "https://en.wikipedia.org/wiki/Sputnik_1"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Kilogramm Mondgestein brachten die Apollo-Flüge zur Erde?",
+   "estimate": {
+    "target": 381,
+    "min": 320,
+    "max": 920,
+    "step": 5,
+    "unit": "kg"
+   },
+   "source": "https://en.wikipedia.org/wiki/Moon_rock"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viel Karat hatte der Rohdiamant Cullinan?",
+   "estimate": {
+    "target": 3106,
+    "min": 0,
+    "max": 4800,
+    "step": 20,
+    "unit": "Karat"
+   },
+   "source": "https://en.wikipedia.org/wiki/Cullinan_Diamond"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viel Karat hat der blaue Hope-Diamant?",
+   "estimate": {
+    "target": 45.52,
+    "min": 20,
+    "max": 100,
+    "step": 0.5,
+    "unit": "Karat"
+   },
+   "source": "https://en.wikipedia.org/wiki/Hope_Diamond"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viel Karat hat der Diamant Koh-i-Noor in den britischen Kronjuwelen ungefähr?",
+   "estimate": {
+    "target": 106,
+    "min": 0,
+    "max": 125,
+    "step": 1,
+    "unit": "Karat"
+   },
+   "source": "https://en.wikipedia.org/wiki/Koh-i-Noor"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viel reines Gold enthielt der Nugget „Welcome Stranger“ ungefähr?",
+   "estimate": {
+    "target": 72,
+    "min": 15,
+    "max": 135,
+    "step": 1,
+    "unit": "kg"
+   },
+   "source": "https://en.wikipedia.org/wiki/Welcome_Stranger"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie schwer ist der Hoba-Meteorit in Namibia ungefähr?",
+   "estimate": {
+    "target": 60,
+    "min": 30,
+    "max": 130,
+    "step": 1,
+    "unit": "t"
+   },
+   "source": "https://en.wikipedia.org/wiki/Hoba_meteorite"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie schwer war die sowjetische „Zar-Bombe“ ungefähr?",
+   "estimate": {
+    "target": 27,
+    "min": 16,
+    "max": 56,
+    "step": 0.5,
+    "unit": "t"
+   },
+   "source": "https://en.wikipedia.org/wiki/Tsar_Bomba"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Tonnen Wasser verdrängte die Titanic ungefähr?",
+   "estimate": {
+    "target": 52000,
+    "min": 0,
+    "max": 66000,
+    "step": 500,
+    "unit": "t"
+   },
+   "source": "https://en.wikipedia.org/wiki/Titanic"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie schwer ist der Stanley Cup, die Trophäe im Eishockey?",
+   "estimate": {
+    "target": 15.5,
+    "min": 1,
+    "max": 26,
+    "step": 0.1,
+    "unit": "kg"
+   },
+   "source": "https://en.wikipedia.org/wiki/Stanley_Cup"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie schwer ist der FIFA-WM-Pokal?",
+   "estimate": {
+    "target": 6.175,
+    "min": 1,
+    "max": 11,
+    "step": 0.1,
+    "unit": "kg"
+   },
+   "source": "https://en.wikipedia.org/wiki/FIFA_World_Cup_Trophy"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie schwer ist eine Oscar-Statuette ungefähr?",
+   "estimate": {
+    "target": 3.86,
+    "min": 1.8,
+    "max": 7.8,
+    "step": 0.05,
+    "unit": "kg"
+   },
+   "source": "https://en.wikipedia.org/wiki/Academy_Awards"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie schwer war der schwerste verzeichnete Afrikanische Elefant ungefähr?",
+   "estimate": {
+    "target": 10400,
+    "min": 500,
+    "max": 16500,
+    "step": 100,
+    "unit": "kg"
+   },
+   "source": "https://en.wikipedia.org/wiki/African_bush_elephant"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Was kostete das erste iPhone mit 4 GB beim US-Verkaufsstart 2007?",
+   "estimate": {
+    "target": 499,
+    "min": 0,
+    "max": 740,
+    "step": 5,
+    "unit": "US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/IPhone_(1st_generation)"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Was kostete das günstigste erste iPad beim US-Verkaufsstart 2010?",
+   "estimate": {
+    "target": 499,
+    "min": 100,
+    "max": 900,
+    "step": 5,
+    "unit": "US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/IPad_(1st_generation)"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Was kostete der erste iPod beim Verkaufsstart 2001?",
+   "estimate": {
+    "target": 399,
+    "min": 220,
+    "max": 820,
+    "step": 5,
+    "unit": "US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/IPod_Classic"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Was kostete die günstigste erste Apple Watch beim US-Verkaufsstart 2015?",
+   "estimate": {
+    "target": 349,
+    "min": 240,
+    "max": 840,
+    "step": 5,
+    "unit": "US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Apple_Watch"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Was kostete die Brille Apple Vision Pro beim US-Verkaufsstart 2024 ungefähr?",
+   "estimate": {
+    "target": 3500,
+    "min": 2800,
+    "max": 7800,
+    "step": 50,
+    "unit": "US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Apple_Vision_Pro"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Was kostete der erste Macintosh beim US-Verkaufsstart 1984?",
+   "estimate": {
+    "target": 2495,
+    "min": 600,
+    "max": 4600,
+    "step": 20,
+    "unit": "US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Macintosh_128K"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Für wie viel wurde der Computer Apple I 1976 ungefähr verkauft?",
+   "estimate": {
+    "target": 667,
+    "min": 350,
+    "max": 1350,
+    "step": 5,
+    "unit": "US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Apple_I"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Was kostete der Computer Apple Lisa beim Verkaufsstart 1983?",
+   "estimate": {
+    "target": 9995,
+    "min": 0,
+    "max": 12500,
+    "step": 100,
+    "unit": "US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Apple_Lisa"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Was kostete der Heimcomputer Commodore 64 beim US-Verkaufsstart 1982?",
+   "estimate": {
+    "target": 595,
+    "min": 0,
+    "max": 860,
+    "step": 5,
+    "unit": "US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Commodore_64"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Was kostete der erste IBM PC in der Grundausstattung 1981?",
+   "estimate": {
+    "target": 1565,
+    "min": 500,
+    "max": 3000,
+    "step": 20,
+    "unit": "US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/IBM_Personal_Computer"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Was kostete die erste PlayStation beim US-Verkaufsstart 1995?",
+   "estimate": {
+    "target": 299,
+    "min": 0,
+    "max": 350,
+    "step": 5,
+    "unit": "US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/PlayStation_(console)"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Was kostete die PlayStation 4 beim US-Verkaufsstart 2013?",
+   "estimate": {
+    "target": 399,
+    "min": 0,
+    "max": 600,
+    "step": 5,
+    "unit": "US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/PlayStation_4"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Was kostete die PlayStation 5 mit Laufwerk beim US-Verkaufsstart 2020?",
+   "estimate": {
+    "target": 499,
+    "min": 100,
+    "max": 900,
+    "step": 5,
+    "unit": "US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/PlayStation_5"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Was kostete die erste Xbox beim US-Verkaufsstart 2001?",
+   "estimate": {
+    "target": 299,
+    "min": 0,
+    "max": 440,
+    "step": 5,
+    "unit": "US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Xbox_(console)"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Was kostete die Nintendo Wii beim US-Verkaufsstart 2006 ungefähr?",
+   "estimate": {
+    "target": 250,
+    "min": 0,
+    "max": 360,
+    "step": 2,
+    "unit": "US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Wii"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Was kostete die Nintendo Switch beim US-Verkaufsstart 2017 ungefähr?",
+   "estimate": {
+    "target": 300,
+    "min": 120,
+    "max": 620,
+    "step": 5,
+    "unit": "US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Nintendo_Switch"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Was kostete der erste Game Boy beim US-Verkaufsstart 1989 ungefähr?",
+   "estimate": {
+    "target": 90,
+    "min": 50,
+    "max": 200,
+    "step": 1,
+    "unit": "US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Game_Boy"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Was kostete die Sega Dreamcast beim US-Verkaufsstart 1999?",
+   "estimate": {
+    "target": 199,
+    "min": 10,
+    "max": 230,
+    "step": 2,
+    "unit": "US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Dreamcast"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Was kostete Nintendos Virtual Boy beim US-Verkaufsstart 1995 ungefähr?",
+   "estimate": {
+    "target": 180,
+    "min": 40,
+    "max": 340,
+    "step": 2,
+    "unit": "US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Virtual_Boy"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Was kostete das günstigste Steam Deck beim Verkaufsstart 2022?",
+   "estimate": {
+    "target": 399,
+    "min": 240,
+    "max": 840,
+    "step": 5,
+    "unit": "US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Steam_Deck"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Was kostete der erste Kindle beim Verkaufsstart 2007?",
+   "estimate": {
+    "target": 399,
+    "min": 60,
+    "max": 660,
+    "step": 5,
+    "unit": "US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Amazon_Kindle"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Zu welchem Preis kam der Raspberry Pi Modell B 2012 auf den Markt?",
+   "estimate": {
+    "target": 35,
+    "min": 0,
+    "max": 40,
+    "step": 1,
+    "unit": "US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Raspberry_Pi"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Reichsmark sollte der VW Käfer in den 1930er-Jahren kosten?",
+   "estimate": {
+    "target": 990,
+    "min": 650,
+    "max": 2150,
+    "step": 10,
+    "unit": "RM"
+   },
+   "source": "https://en.wikipedia.org/wiki/Volkswagen"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viel zahlte Google 2006 für YouTube?",
+   "estimate": {
+    "target": 1.65,
+    "min": 0,
+    "max": 2.6,
+    "step": 0.05,
+    "unit": "Mrd. US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/YouTube"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Welchen Kaufpreis nannte Facebook 2014 ungefähr für WhatsApp?",
+   "estimate": {
+    "target": 19,
+    "min": 13,
+    "max": 43,
+    "step": 0.5,
+    "unit": "Mrd. US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/WhatsApp"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viel zahlte Microsoft 2011 für Skype?",
+   "estimate": {
+    "target": 8.5,
+    "min": 4,
+    "max": 19,
+    "step": 0.1,
+    "unit": "Mrd. US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Skype"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viel zahlte Microsoft 2016 für LinkedIn?",
+   "estimate": {
+    "target": 26.2,
+    "min": 10,
+    "max": 50,
+    "step": 0.2,
+    "unit": "Mrd. US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/LinkedIn"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Welchen Kaufpreis nannte Microsoft 2022 für Activision Blizzard?",
+   "estimate": {
+    "target": 69,
+    "min": 20,
+    "max": 120,
+    "step": 1,
+    "unit": "Mrd. US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Acquisition_of_Activision_Blizzard_by_Microsoft"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viel zahlte Microsoft 2014 für das Studio hinter „Minecraft“?",
+   "estimate": {
+    "target": 2.5,
+    "min": 1.6,
+    "max": 5.6,
+    "step": 0.05,
+    "unit": "Mrd. US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Mojang_Studios"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viel zahlte Elon Musk 2022 für Twitter?",
+   "estimate": {
+    "target": 44,
+    "min": 8,
+    "max": 78,
+    "step": 0.5,
+    "unit": "Mrd. US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Acquisition_of_Twitter_by_Elon_Musk"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viel war Disneys Übernahme von Pixar 2006 wert?",
+   "estimate": {
+    "target": 7.4,
+    "min": 3,
+    "max": 15,
+    "step": 0.1,
+    "unit": "Mrd. US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Pixar"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viel zahlte Disney 2009 ungefähr für Marvel?",
+   "estimate": {
+    "target": 4,
+    "min": 2.2,
+    "max": 8.2,
+    "step": 0.05,
+    "unit": "Mrd. US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Marvel_Entertainment"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viel zahlte Disney 2019 ungefähr für große Teile von 21st Century Fox?",
+   "estimate": {
+    "target": 71,
+    "min": 0,
+    "max": 84,
+    "step": 1,
+    "unit": "Mrd. US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Acquisition_of_21st_Century_Fox_by_Disney"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viel zahlte Amazon 2017 für die Supermarktkette Whole Foods?",
+   "estimate": {
+    "target": 13.7,
+    "min": 3,
+    "max": 23,
+    "step": 0.1,
+    "unit": "Mrd. US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Whole_Foods_Market"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viel zahlte Google 2012 für Motorola Mobility?",
+   "estimate": {
+    "target": 12.5,
+    "min": 1,
+    "max": 21,
+    "step": 0.1,
+    "unit": "Mrd. US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Motorola_Mobility"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viel zahlte Salesforce 2021 für den Dienst Slack?",
+   "estimate": {
+    "target": 27.7,
+    "min": 0,
+    "max": 36,
+    "step": 0.5,
+    "unit": "Mrd. US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Slack_(software)"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viel kostete das Apollo-Programm laut der Abrechnung von 1973?",
+   "estimate": {
+    "target": 25.4,
+    "min": 0,
+    "max": 36,
+    "step": 0.5,
+    "unit": "Mrd. US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Apollo_program"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viel kostete die Entwicklung des James-Webb-Weltraumteleskops ungefähr?",
+   "estimate": {
+    "target": 10,
+    "min": 3.5,
+    "max": 19.5,
+    "step": 0.1,
+    "unit": "Mrd. US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viel kostete der Bau des Burj Khalifa in Dubai ungefähr?",
+   "estimate": {
+    "target": 1.5,
+    "min": 1,
+    "max": 4,
+    "step": 0.05,
+    "unit": "Mrd. US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Burj_Khalifa"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viel kostete der Bau der Elbphilharmonie in Hamburg ungefähr?",
+   "estimate": {
+    "target": 866,
+    "min": 0,
+    "max": 1100,
+    "step": 10,
+    "unit": "Mio. €"
+   },
+   "source": "https://en.wikipedia.org/wiki/Elbphilharmonie"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viel kostete der Bau des Empire State Building 1931 ungefähr?",
+   "estimate": {
+    "target": 41,
+    "min": 0,
+    "max": 66,
+    "step": 0.5,
+    "unit": "Mio. US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Empire_State_Building"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viel kostete der Bau der Golden Gate Bridge in den 1930er-Jahren ungefähr?",
+   "estimate": {
+    "target": 35,
+    "min": 18,
+    "max": 78,
+    "step": 0.5,
+    "unit": "Mio. US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viel zahlten die USA 1803 beim Kauf Louisianas an Frankreich?",
+   "estimate": {
+    "target": 15,
+    "min": 0,
+    "max": 22,
+    "step": 0.1,
+    "unit": "Mio. US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Louisiana_Purchase"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viel zahlten die USA 1867 für Alaska an Russland?",
+   "estimate": {
+    "target": 7.2,
+    "min": 3,
+    "max": 15,
+    "step": 0.1,
+    "unit": "Mio. US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Alaska_Purchase"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Für wie viel wurde das Gemälde „Salvator Mundi“ 2017 versteigert?",
+   "estimate": {
+    "target": 450,
+    "min": 0,
+    "max": 620,
+    "step": 5,
+    "unit": "Mio. US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Salvator_Mundi_(Leonardo)"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Für wie viel wurde Andy Warhols „Shot Sage Blue Marilyn“ 2022 versteigert?",
+   "estimate": {
+    "target": 195,
+    "min": 80,
+    "max": 380,
+    "step": 2,
+    "unit": "Mio. US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Shot_Marilyns"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Für wie viel wurde Picassos „Les femmes d’Alger (Version O)“ 2015 versteigert?",
+   "estimate": {
+    "target": 179,
+    "min": 110,
+    "max": 410,
+    "step": 2,
+    "unit": "Mio. US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Les_Femmes_d'Alger"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Für wie viel wurde eine Fassung von Munchs „Der Schrei“ 2012 versteigert?",
+   "estimate": {
+    "target": 120,
+    "min": 40,
+    "max": 240,
+    "step": 1,
+    "unit": "Mio. US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/The_Scream"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viel zahlte Bill Gates 1994 für Leonardos Codex Leicester?",
+   "estimate": {
+    "target": 31,
+    "min": 10,
+    "max": 60,
+    "step": 0.5,
+    "unit": "Mio. US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Codex_Leicester"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie hoch war die Ablöse, als Neymar 2017 vom FC Barcelona zu Paris Saint-Germain wechselte?",
+   "estimate": {
+    "target": 222,
+    "min": 90,
+    "max": 390,
+    "step": 2,
+    "unit": "Mio. €"
+   },
+   "source": "https://en.wikipedia.org/wiki/Neymar"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie hoch war die vereinbarte Ablöse für Kylian Mbappés Wechsel von Monaco zu Paris Saint-Germain?",
+   "estimate": {
+    "target": 180,
+    "min": 140,
+    "max": 440,
+    "step": 2,
+    "unit": "Mio. €"
+   },
+   "source": "https://en.wikipedia.org/wiki/Kylian_Mbapp%C3%A9"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie hoch war die Ablöse, als Cristiano Ronaldo 2009 zu Real Madrid wechselte?",
+   "estimate": {
+    "target": 94,
+    "min": 45,
+    "max": 195,
+    "step": 1,
+    "unit": "Mio. €"
+   },
+   "source": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Mit wie viel Spielgeld beginnt jeder in der US-Ausgabe von Monopoly?",
+   "estimate": {
+    "target": 1500,
+    "min": 0,
+    "max": 1820,
+    "step": 20,
+    "unit": "US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Monopoly_(game)"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Bitcoin kosteten 2010 zwei Pizzas beim ersten bekannten Kauf mit Bitcoin?",
+   "estimate": {
+    "target": 10000,
+    "min": 0,
+    "max": 11500,
+    "step": 100,
+    "unit": "BTC"
+   },
+   "source": "https://en.wikipedia.org/wiki/Bitcoin"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Millionen Bitcoin kann es höchstens geben?",
+   "estimate": {
+    "target": 21,
+    "min": 7,
+    "max": 42,
+    "step": 1,
+    "unit": "Millionen"
+   },
+   "source": "https://en.wikipedia.org/wiki/Bitcoin"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Millionen Schwedische Kronen ist ein Nobelpreis wert (Stand 2026)?",
+   "estimate": {
+    "target": 12,
+    "min": 9.5,
+    "max": 27.5,
+    "step": 0.5,
+    "unit": "Mio. SEK"
+   },
+   "source": "https://en.wikipedia.org/wiki/Nobel_Prize"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie vielen D-Mark entsprach ein Euro bei der Umstellung?",
+   "estimate": {
+    "target": 1.96,
+    "min": 0.3,
+    "max": 3.3,
+    "step": 0.05,
+    "unit": "DM"
+   },
+   "source": "https://en.wikipedia.org/wiki/Deutsche_Mark"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Was kostete das Deutschlandticket bei seiner Einführung 2023 im Monat?",
+   "estimate": {
+    "target": 49,
+    "min": 0,
+    "max": 74,
+    "step": 1,
+    "unit": "€"
+   },
+   "source": "https://en.wikipedia.org/wiki/Deutschlandticket"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Millionen PlayStation 2 wurden ungefähr verkauft?",
+   "estimate": {
+    "target": 160,
+    "min": 90,
+    "max": 340,
+    "step": 2,
+    "unit": "Millionen"
+   },
+   "source": "https://en.wikipedia.org/wiki/PlayStation_2"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Millionen Nintendo DS wurden ungefähr verkauft?",
+   "estimate": {
+    "target": 154,
+    "min": 0,
+    "max": 210,
+    "step": 2,
+    "unit": "Millionen"
+   },
+   "source": "https://en.wikipedia.org/wiki/Nintendo_DS"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Millionen Game Boy und Game Boy Color wurden ungefähr verkauft?",
+   "estimate": {
+    "target": 119,
+    "min": 20,
+    "max": 220,
+    "step": 1,
+    "unit": "Millionen"
+   },
+   "source": "https://en.wikipedia.org/wiki/Game_Boy"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Millionen VW Käfer wurden ungefähr gebaut?",
+   "estimate": {
+    "target": 21.5,
+    "min": 0,
+    "max": 34,
+    "step": 0.5,
+    "unit": "Millionen"
+   },
+   "source": "https://en.wikipedia.org/wiki/Volkswagen_Beetle"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Millionen Ford Modell T wurden ungefähr gebaut?",
+   "estimate": {
+    "target": 15,
+    "min": 3,
+    "max": 28,
+    "step": 0.5,
+    "unit": "Millionen"
+   },
+   "source": "https://en.wikipedia.org/wiki/Ford_Model_T"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Millionen Stück wurden vom Handy Nokia 1100 ungefähr verkauft?",
+   "estimate": {
+    "target": 250,
+    "min": 100,
+    "max": 500,
+    "step": 2,
+    "unit": "Millionen"
+   },
+   "source": "https://en.wikipedia.org/wiki/Nokia_1100"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Zeichen umfasst der ursprüngliche ASCII-Code?",
+   "estimate": {
+    "target": 128,
+    "min": 30,
+    "max": 230,
+    "step": 1,
+    "unit": "Zeichen"
+   },
+   "source": "https://en.wikipedia.org/wiki/ASCII"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Kilobyte passten auf eine 3,5-Zoll-HD-Diskette?",
+   "estimate": {
+    "target": 1440,
+    "min": 700,
+    "max": 3200,
+    "step": 20,
+    "unit": "KB"
+   },
+   "source": "https://en.wikipedia.org/wiki/Floppy_disk"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Minuten Musik fasste die Audio-CD nach dem ursprünglichen Standard ungefähr?",
+   "estimate": {
+    "target": 74,
+    "min": 0,
+    "max": 94,
+    "step": 1,
+    "unit": "Minuten"
+   },
+   "source": "https://en.wikipedia.org/wiki/Compact_disc"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Welchen Durchmesser hat eine CD?",
+   "estimate": {
+    "target": 120,
+    "min": 90,
+    "max": 290,
+    "step": 1,
+    "unit": "mm"
+   },
+   "source": "https://en.wikipedia.org/wiki/Compact_disc"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie schnell flog die Concorde im Reiseflug ungefähr?",
+   "estimate": {
+    "target": 2154,
+    "min": 500,
+    "max": 4000,
+    "step": 20,
+    "unit": "km/h"
+   },
+   "source": "https://en.wikipedia.org/wiki/Concorde"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Welche Höchstgeschwindigkeit erreichte ein französischer TGV bei seiner Rekordfahrt 2007?",
+   "estimate": {
+    "target": 575,
+    "min": 320,
+    "max": 1220,
+    "step": 5,
+    "unit": "km/h"
+   },
+   "source": "https://en.wikipedia.org/wiki/TGV_world_speed_record"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Welchen Geschwindigkeitsrekord an Land stellte das Fahrzeug ThrustSSC 1997 auf?",
+   "estimate": {
+    "target": 1228,
+    "min": 0,
+    "max": 1750,
+    "step": 10,
+    "unit": "km/h"
+   },
+   "source": "https://en.wikipedia.org/wiki/ThrustSSC"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie schnell fuhr die japanische Magnetschwebebahn L0 bei ihrem Rekord 2015?",
+   "estimate": {
+    "target": 603,
+    "min": 40,
+    "max": 940,
+    "step": 5,
+    "unit": "km/h"
+   },
+   "source": "https://en.wikipedia.org/wiki/L0_Series"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Sekunden dauerte der erste Motorflug der Brüder Wright ungefähr?",
+   "estimate": {
+    "target": 12,
+    "min": 3,
+    "max": 23,
+    "step": 1,
+    "unit": "Sekunden"
+   },
+   "source": "https://en.wikipedia.org/wiki/Wright_Flyer"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie weit reichte der erste Motorflug der Brüder Wright ungefähr?",
+   "estimate": {
+    "target": 37,
+    "min": 24,
+    "max": 84,
+    "step": 1,
+    "unit": "m"
+   },
+   "source": "https://en.wikipedia.org/wiki/Wright_Flyer"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Stunden stand die Mondfähre von Apollo 11 auf dem Mond?",
+   "estimate": {
+    "target": 21.6,
+    "min": 15,
+    "max": 50,
+    "step": 0.5,
+    "unit": "Stunden"
+   },
+   "source": "https://en.wikipedia.org/wiki/Apollo_11"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Minuten dauerte Juri Gagarins Flug ins All?",
+   "estimate": {
+    "target": 108,
+    "min": 10,
+    "max": 190,
+    "step": 1,
+    "unit": "Minuten"
+   },
+   "source": "https://en.wikipedia.org/wiki/Vostok_1"
+  },
+  {
+   "category": "schaetzen",
+   "text": "In welcher Höhe über dem Äquator kreisen geostationäre Satelliten ungefähr?",
+   "estimate": {
+    "target": 35800,
+    "min": 24000,
+    "max": 84000,
+    "step": 500,
+    "unit": "km"
+   },
+   "source": "https://en.wikipedia.org/wiki/Geostationary_orbit"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Auf wie viele Hertz ist der Kammerton a heute üblicherweise gestimmt?",
+   "estimate": {
+    "target": 440,
+    "min": 0,
+    "max": 700,
+    "step": 5,
+    "unit": "Hz"
+   },
+   "source": "https://en.wikipedia.org/wiki/A440_(pitch_standard)"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie schnell breitet sich Schall in trockener Luft bei 20 °C ungefähr aus?",
+   "estimate": {
+    "target": 343,
+    "min": 20,
+    "max": 620,
+    "step": 2,
+    "unit": "m/s"
+   },
+   "source": "https://en.wikipedia.org/wiki/Speed_of_sound"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Bis zu welcher Frequenz können junge Menschen ungefähr höchstens hören?",
+   "estimate": {
+    "target": 20000,
+    "min": 9000,
+    "max": 39000,
+    "step": 200,
+    "unit": "Hz"
+   },
+   "source": "https://en.wikipedia.org/wiki/Hearing_range"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Welchen Durchmesser hat der Hauptspiegel des Extremely Large Telescope ungefähr?",
+   "estimate": {
+    "target": 39,
+    "min": 0,
+    "max": 46,
+    "step": 0.5,
+    "unit": "m"
+   },
+   "source": "https://en.wikipedia.org/wiki/Extremely_Large_Telescope"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Welchen Durchmesser hat der Hauptspiegel des Weltraumteleskops Hubble?",
+   "estimate": {
+    "target": 2.4,
+    "min": 0,
+    "max": 3.2,
+    "step": 0.1,
+    "unit": "m"
+   },
+   "source": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Welchen Umfang hat der Ringtunnel des Teilchenbeschleunigers LHC ungefähr?",
+   "estimate": {
+    "target": 27,
+    "min": 0,
+    "max": 36,
+    "step": 0.5,
+    "unit": "km"
+   },
+   "source": "https://en.wikipedia.org/wiki/Large_Hadron_Collider"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie lang ist der Gotthard-Basistunnel ungefähr?",
+   "estimate": {
+    "target": 57,
+    "min": 0,
+    "max": 86,
+    "step": 1,
+    "unit": "km"
+   },
+   "source": "https://en.wikipedia.org/wiki/Gotthard_Base_Tunnel"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele chemische Elemente umfasst das Periodensystem (Stand 2025)?",
+   "estimate": {
+    "target": 118,
+    "min": 0,
+    "max": 170,
+    "step": 1,
+    "unit": "Elemente"
+   },
+   "source": "https://en.wikipedia.org/wiki/Periodic_table"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Welche Ordnungszahl hat Gold?",
+   "estimate": {
+    "target": 79,
+    "min": 60,
+    "max": 160,
+    "step": 1,
+    "unit": null
+   },
+   "source": "https://en.wikipedia.org/wiki/Gold"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Welche Ordnungszahl hat Eisen?",
+   "estimate": {
+    "target": 26,
+    "min": 6,
+    "max": 46,
+    "step": 1,
+    "unit": null
+   },
+   "source": "https://en.wikipedia.org/wiki/Iron"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Welche Ordnungszahl hat Uran?",
+   "estimate": {
+    "target": 92,
+    "min": 0,
+    "max": 115,
+    "step": 1,
+    "unit": null
+   },
+   "source": "https://en.wikipedia.org/wiki/Uranium"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Welche Ordnungszahl hat Silber?",
+   "estimate": {
+    "target": 47,
+    "min": 0,
+    "max": 78,
+    "step": 1,
+    "unit": null
+   },
+   "source": "https://en.wikipedia.org/wiki/Silver"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Bei wie viel Grad Celsius wird Gold flüssig?",
+   "estimate": {
+    "target": 1064,
+    "min": 0,
+    "max": 1450,
+    "step": 10,
+    "unit": "°C"
+   },
+   "source": "https://en.wikipedia.org/wiki/Gold"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Bei wie viel Grad Celsius wird Eisen flüssig?",
+   "estimate": {
+    "target": 1538,
+    "min": 0,
+    "max": 2000,
+    "step": 20,
+    "unit": "°C"
+   },
+   "source": "https://en.wikipedia.org/wiki/Iron"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Bei wie viel Grad Celsius wird Wolfram flüssig?",
+   "estimate": {
+    "target": 3422,
+    "min": 200,
+    "max": 5200,
+    "step": 20,
+    "unit": "°C"
+   },
+   "source": "https://en.wikipedia.org/wiki/Tungsten"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Bei wie viel Grad Celsius wird Aluminium flüssig?",
+   "estimate": {
+    "target": 660,
+    "min": 0,
+    "max": 840,
+    "step": 5,
+    "unit": "°C"
+   },
+   "source": "https://en.wikipedia.org/wiki/Aluminium"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Bei wie viel Grad Celsius wird Blei flüssig?",
+   "estimate": {
+    "target": 327,
+    "min": 0,
+    "max": 420,
+    "step": 5,
+    "unit": "°C"
+   },
+   "source": "https://en.wikipedia.org/wiki/Lead"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Bei wie viel Grad Celsius wird Zinn flüssig?",
+   "estimate": {
+    "target": 232,
+    "min": 0,
+    "max": 350,
+    "step": 2,
+    "unit": "°C"
+   },
+   "source": "https://en.wikipedia.org/wiki/Tin"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Bei wie viel Grad Celsius wird Titan flüssig?",
+   "estimate": {
+    "target": 1668,
+    "min": 500,
+    "max": 3000,
+    "step": 20,
+    "unit": "°C"
+   },
+   "source": "https://en.wikipedia.org/wiki/Titanium"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Bei welcher Temperatur siedet Stickstoff ungefähr?",
+   "estimate": {
+    "target": -196,
+    "min": -215,
+    "max": -95,
+    "step": 1,
+    "unit": "°C"
+   },
+   "source": "https://en.wikipedia.org/wiki/Nitrogen"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Gramm wiegt ein Kubikzentimeter Gold ungefähr?",
+   "estimate": {
+    "target": 19.3,
+    "min": 0,
+    "max": 27,
+    "step": 0.5,
+    "unit": "g/cm³"
+   },
+   "source": "https://en.wikipedia.org/wiki/Gold"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie groß ist die Halbwertszeit von Kohlenstoff-14 ungefähr?",
+   "estimate": {
+    "target": 5700,
+    "min": 3500,
+    "max": 13500,
+    "step": 50,
+    "unit": "Jahre"
+   },
+   "source": "https://en.wikipedia.org/wiki/Carbon-14"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie alt ist das Universum nach heutigem Stand ungefähr?",
+   "estimate": {
+    "target": 13.8,
+    "min": 8,
+    "max": 28,
+    "step": 0.1,
+    "unit": "Milliarden Jahre"
+   },
+   "source": "https://en.wikipedia.org/wiki/Age_of_the_universe"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Milliarden Jahre ist die Erde ungefähr alt?",
+   "estimate": {
+    "target": 4.54,
+    "min": 2.4,
+    "max": 9.4,
+    "step": 0.05,
+    "unit": "Milliarden Jahre"
+   },
+   "source": "https://en.wikipedia.org/wiki/Age_of_Earth"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Sekunden braucht das Licht von der Sonne zur Erde ungefähr?",
+   "estimate": {
+    "target": 499,
+    "min": 380,
+    "max": 1180,
+    "step": 5,
+    "unit": "Sekunden"
+   },
+   "source": "https://en.wikipedia.org/wiki/Astronomical_unit"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie weit ist der Mond im Mittel von der Erde entfernt?",
+   "estimate": {
+    "target": 384000,
+    "min": 60000,
+    "max": 660000,
+    "step": 5000,
+    "unit": "km"
+   },
+   "source": "https://en.wikipedia.org/wiki/Lunar_distance"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Erdentage braucht der Mars für einen Umlauf um die Sonne?",
+   "estimate": {
+    "target": 687,
+    "min": 50,
+    "max": 1050,
+    "step": 5,
+    "unit": "Tage"
+   },
+   "source": "https://en.wikipedia.org/wiki/Mars"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Erdentage braucht die Venus für einen Umlauf um die Sonne?",
+   "estimate": {
+    "target": 225,
+    "min": 90,
+    "max": 440,
+    "step": 2,
+    "unit": "Tage"
+   },
+   "source": "https://en.wikipedia.org/wiki/Venus"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Erdentage braucht der Merkur für einen Umlauf um die Sonne?",
+   "estimate": {
+    "target": 88,
+    "min": 0,
+    "max": 115,
+    "step": 1,
+    "unit": "Tage"
+   },
+   "source": "https://en.wikipedia.org/wiki/Mercury_(planet)"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Erdjahre braucht der Jupiter für einen Umlauf um die Sonne?",
+   "estimate": {
+    "target": 11.86,
+    "min": 3,
+    "max": 23,
+    "step": 0.1,
+    "unit": "Jahre"
+   },
+   "source": "https://en.wikipedia.org/wiki/Jupiter"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Alle wie viele Jahre kehrt der Halleysche Komet ungefähr wieder?",
+   "estimate": {
+    "target": 76,
+    "min": 15,
+    "max": 135,
+    "step": 1,
+    "unit": "Jahre"
+   },
+   "source": "https://en.wikipedia.org/wiki/Halley's_Comet"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Tasten hat ein gewöhnliches modernes Klavier?",
+   "estimate": {
+    "target": 88,
+    "min": 45,
+    "max": 185,
+    "step": 1,
+    "unit": "Tasten"
+   },
+   "source": "https://en.wikipedia.org/wiki/Piano"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Saiten hat eine Konzertharfe üblicherweise?",
+   "estimate": {
+    "target": 47,
+    "min": 32,
+    "max": 112,
+    "step": 1,
+    "unit": "Saiten"
+   },
+   "source": "https://en.wikipedia.org/wiki/Pedal_harp"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Sinfonien hat Joseph Haydn in der üblichen Zählung geschrieben?",
+   "estimate": {
+    "target": 104,
+    "min": 0,
+    "max": 145,
+    "step": 1,
+    "unit": "Sinfonien"
+   },
+   "source": "https://en.wikipedia.org/wiki/Joseph_Haydn"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Sekunden dauert Queens „Bohemian Rhapsody“ ungefähr?",
+   "estimate": {
+    "target": 355,
+    "min": 220,
+    "max": 820,
+    "step": 5,
+    "unit": "Sekunden"
+   },
+   "source": "https://en.wikipedia.org/wiki/Bohemian_Rhapsody"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Wochen stand Michael Jacksons Album „Thriller“ an der Spitze der US-Charts?",
+   "estimate": {
+    "target": 37,
+    "min": 4,
+    "max": 64,
+    "step": 1,
+    "unit": "Wochen"
+   },
+   "source": "https://en.wikipedia.org/wiki/Thriller_(album)"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Minuten dauert der Film „Titanic“ von 1997?",
+   "estimate": {
+    "target": 195,
+    "min": 60,
+    "max": 360,
+    "step": 2,
+    "unit": "Minuten"
+   },
+   "source": "https://en.wikipedia.org/wiki/Titanic_(1997_film)"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Minuten dauert die Kinofassung von „Der Herr der Ringe: Die Rückkehr des Königs“?",
+   "estimate": {
+    "target": 201,
+    "min": 170,
+    "max": 470,
+    "step": 2,
+    "unit": "Minuten"
+   },
+   "source": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Minuten dauert der Film „Schindlers Liste“?",
+   "estimate": {
+    "target": 195,
+    "min": 70,
+    "max": 370,
+    "step": 2,
+    "unit": "Minuten"
+   },
+   "source": "https://en.wikipedia.org/wiki/Schindler's_List"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Minuten dauert der Film „Der Pate“?",
+   "estimate": {
+    "target": 175,
+    "min": 80,
+    "max": 380,
+    "step": 2,
+    "unit": "Minuten"
+   },
+   "source": "https://en.wikipedia.org/wiki/The_Godfather"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Minuten dauert der Film „Oppenheimer“ ungefähr?",
+   "estimate": {
+    "target": 180,
+    "min": 100,
+    "max": 400,
+    "step": 2,
+    "unit": "Minuten"
+   },
+   "source": "https://en.wikipedia.org/wiki/Oppenheimer_(film)"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Minuten dauert Hitchcocks „Psycho“?",
+   "estimate": {
+    "target": 109,
+    "min": 20,
+    "max": 200,
+    "step": 1,
+    "unit": "Minuten"
+   },
+   "source": "https://en.wikipedia.org/wiki/Psycho_(1960_film)"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie hoch war das Budget des ersten „Avatar“-Films ungefähr?",
+   "estimate": {
+    "target": 237,
+    "min": 100,
+    "max": 450,
+    "step": 2,
+    "unit": "Mio. US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Avatar_(2009_film)"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie hoch war das Budget des Films „Titanic“ ungefähr?",
+   "estimate": {
+    "target": 200,
+    "min": 20,
+    "max": 320,
+    "step": 2,
+    "unit": "Mio. US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Titanic_(1997_film)"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie hoch war das Budget des ersten „Star Wars“-Films von 1977 ungefähr?",
+   "estimate": {
+    "target": 11,
+    "min": 0,
+    "max": 12.5,
+    "step": 0.5,
+    "unit": "Mio. US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Star_Wars_(film)"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie hoch war das Budget von „Jurassic Park“ (1993) ungefähr?",
+   "estimate": {
+    "target": 63,
+    "min": 25,
+    "max": 125,
+    "step": 1,
+    "unit": "Mio. US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Jurassic_Park_(film)"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie hoch war das Budget des ersten „Matrix“-Films ungefähr?",
+   "estimate": {
+    "target": 63,
+    "min": 10,
+    "max": 110,
+    "step": 1,
+    "unit": "Mio. US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/The_Matrix"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie hoch war das Budget von Spielbergs „Der weiße Hai“ ungefähr?",
+   "estimate": {
+    "target": 9,
+    "min": 5.5,
+    "max": 19.5,
+    "step": 0.5,
+    "unit": "Mio. US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Jaws_(film)"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie hoch war das Budget von „Pulp Fiction“ ungefähr?",
+   "estimate": {
+    "target": 8,
+    "min": 5,
+    "max": 19,
+    "step": 0.5,
+    "unit": "Mio. US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Pulp_Fiction"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie hoch war das Budget des Zeichentrickfilms „Der König der Löwen“ (1994) ungefähr?",
+   "estimate": {
+    "target": 45,
+    "min": 20,
+    "max": 90,
+    "step": 1,
+    "unit": "Mio. US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/The_Lion_King"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie hoch war das Budget des ersten „Toy Story“-Films ungefähr?",
+   "estimate": {
+    "target": 30,
+    "min": 10,
+    "max": 60,
+    "step": 1,
+    "unit": "Mio. US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Toy_Story"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie hoch war das Budget von „E.T.“ ungefähr?",
+   "estimate": {
+    "target": 10.5,
+    "min": 5.5,
+    "max": 21.5,
+    "step": 0.5,
+    "unit": "Mio. US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie hoch war das Budget von „Zurück in die Zukunft“ ungefähr?",
+   "estimate": {
+    "target": 19,
+    "min": 15,
+    "max": 45,
+    "step": 0.5,
+    "unit": "Mio. US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Back_to_the_Future"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie hoch war das Budget des ersten „Terminator“-Films ungefähr?",
+   "estimate": {
+    "target": 6.4,
+    "min": 0,
+    "max": 9.6,
+    "step": 0.1,
+    "unit": "Mio. US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/The_Terminator"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viel spielte „Avengers: Endgame“ weltweit ungefähr an den Kinokassen ein?",
+   "estimate": {
+    "target": 2.8,
+    "min": 0,
+    "max": 3.3,
+    "step": 0.1,
+    "unit": "Mrd. US-$"
+   },
+   "source": "https://en.wikipedia.org/wiki/Avengers:_Endgame"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele reguläre Oscars gewann Walt Disney, Ehrenpreise nicht mitgezählt?",
+   "estimate": {
+    "target": 22,
+    "min": 0,
+    "max": 25,
+    "step": 1,
+    "unit": "Oscars"
+   },
+   "source": "https://en.wikipedia.org/wiki/Walt_Disney"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Oscars gewann der Film „Ben Hur“ von 1959?",
+   "estimate": {
+    "target": 11,
+    "min": 0,
+    "max": 18,
+    "step": 1,
+    "unit": "Oscars"
+   },
+   "source": "https://en.wikipedia.org/wiki/Ben-Hur_(1959_film)"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Sonette umfasst Shakespeares Sammlung von 1609?",
+   "estimate": {
+    "target": 154,
+    "min": 50,
+    "max": 300,
+    "step": 2,
+    "unit": "Sonette"
+   },
+   "source": "https://en.wikipedia.org/wiki/Shakespeare's_sonnets"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie hoch war die erste gebundene Auflage von „Harry Potter und der Stein der Weisen“?",
+   "estimate": {
+    "target": 500,
+    "min": 100,
+    "max": 900,
+    "step": 5,
+    "unit": "Exemplare"
+   },
+   "source": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Philosopher's_Stone"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Bücher umfasst die protestantische Bibel?",
+   "estimate": {
+    "target": 66,
+    "min": 0,
+    "max": 78,
+    "step": 1,
+    "unit": "Bücher"
+   },
+   "source": "https://en.wikipedia.org/wiki/Protestant_Bible"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Märchen enthält die Ausgabe letzter Hand der Brüder Grimm, ohne die Kinderlegenden?",
+   "estimate": {
+    "target": 200,
+    "min": 60,
+    "max": 360,
+    "step": 2,
+    "unit": "Märchen"
+   },
+   "source": "https://en.wikipedia.org/wiki/Grimms'_Fairy_Tales"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Gesänge hat das „Inferno“ in Dantes „Göttlicher Komödie“?",
+   "estimate": {
+    "target": 34,
+    "min": 14,
+    "max": 64,
+    "step": 1,
+    "unit": "Gesänge"
+   },
+   "source": "https://en.wikipedia.org/wiki/Inferno_(Dante)"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Folgen hat die Serie „Friends“?",
+   "estimate": {
+    "target": 236,
+    "min": 70,
+    "max": 420,
+    "step": 2,
+    "unit": "Folgen"
+   },
+   "source": "https://en.wikipedia.org/wiki/Friends"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Folgen hat die Serie „Seinfeld“?",
+   "estimate": {
+    "target": 180,
+    "min": 0,
+    "max": 250,
+    "step": 2,
+    "unit": "Folgen"
+   },
+   "source": "https://en.wikipedia.org/wiki/Seinfeld"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Folgen hat die Serie „Breaking Bad“?",
+   "estimate": {
+    "target": 62,
+    "min": 45,
+    "max": 145,
+    "step": 1,
+    "unit": "Folgen"
+   },
+   "source": "https://en.wikipedia.org/wiki/Breaking_Bad"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Folgen hat die Serie „Game of Thrones“?",
+   "estimate": {
+    "target": 73,
+    "min": 45,
+    "max": 165,
+    "step": 1,
+    "unit": "Folgen"
+   },
+   "source": "https://en.wikipedia.org/wiki/Game_of_Thrones"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Meter ist ein Marathonlauf lang, auf 100 Meter gerundet?",
+   "estimate": {
+    "target": 42200,
+    "min": 28000,
+    "max": 88000,
+    "step": 500,
+    "unit": "m"
+   },
+   "source": "https://en.wikipedia.org/wiki/Marathon"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie breit ist ein Fußballtor?",
+   "estimate": {
+    "target": 7.32,
+    "min": 4,
+    "max": 16,
+    "step": 0.1,
+    "unit": "m"
+   },
+   "source": "https://en.wikipedia.org/wiki/Goal_(sports)"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Meter hoch ist ein Fußballtor?",
+   "estimate": {
+    "target": 2.44,
+    "min": 0,
+    "max": 3.7,
+    "step": 0.02,
+    "unit": "m"
+   },
+   "source": "https://en.wikipedia.org/wiki/Goal_(sports)"
+  },
+  {
+   "category": "schaetzen",
+   "text": "In welcher Höhe hängt ein Basketballkorb?",
+   "estimate": {
+    "target": 305,
+    "min": 20,
+    "max": 520,
+    "step": 5,
+    "unit": "cm"
+   },
+   "source": "https://en.wikipedia.org/wiki/Basketball_court"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie hoch ist ein Tennisnetz in der Mitte?",
+   "estimate": {
+    "target": 91,
+    "min": 0,
+    "max": 120,
+    "step": 1,
+    "unit": "cm"
+   },
+   "source": "https://en.wikipedia.org/wiki/Tennis_court"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Meter misst ein Tennisplatz in der Länge?",
+   "estimate": {
+    "target": 23.8,
+    "min": 0,
+    "max": 36,
+    "step": 0.2,
+    "unit": "m"
+   },
+   "source": "https://en.wikipedia.org/wiki/Tennis_court"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie hoch ist eine Tischtennisplatte?",
+   "estimate": {
+    "target": 76,
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "cm"
+   },
+   "source": "https://en.wikipedia.org/wiki/Table_tennis"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie hoch hängt die Netzoberkante beim Volleyball der Männer?",
+   "estimate": {
+    "target": 243,
+    "min": 0,
+    "max": 320,
+    "step": 2,
+    "unit": "cm"
+   },
+   "source": "https://en.wikipedia.org/wiki/Volleyball"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie hoch liegt der Weltrekord der Männer im Hochsprung (Stand 2025)?",
+   "estimate": {
+    "target": 245,
+    "min": 20,
+    "max": 420,
+    "step": 2,
+    "unit": "cm"
+   },
+   "source": "https://en.wikipedia.org/wiki/High_jump"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie weit reicht der Weltrekord der Männer im Weitsprung (Stand 2025)?",
+   "estimate": {
+    "target": 895,
+    "min": 350,
+    "max": 1750,
+    "step": 10,
+    "unit": "cm"
+   },
+   "source": "https://en.wikipedia.org/wiki/Long_jump"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie lautet der Weltrekord der Männer über 100 Meter (Stand 2025)?",
+   "estimate": {
+    "target": 9.58,
+    "min": 8.2,
+    "max": 10.2,
+    "step": 0.02,
+    "unit": "Sekunden"
+   },
+   "source": "https://en.wikipedia.org/wiki/100_metres"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Punkte bringt das höchste übliche Break beim Snooker?",
+   "estimate": {
+    "target": 147,
+    "min": 0,
+    "max": 170,
+    "step": 1,
+    "unit": "Punkte"
+   },
+   "source": "https://en.wikipedia.org/wiki/Maximum_break"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Punkte kann man beim Darts höchstens mit drei Pfeilen werfen?",
+   "estimate": {
+    "target": 180,
+    "min": 0,
+    "max": 300,
+    "step": 2,
+    "unit": "Punkte"
+   },
+   "source": "https://en.wikipedia.org/wiki/Glossary_of_darts"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Punkte hat ein perfektes Spiel beim Bowling?",
+   "estimate": {
+    "target": 300,
+    "min": 0,
+    "max": 400,
+    "step": 2,
+    "unit": "Punkte"
+   },
+   "source": "https://en.wikipedia.org/wiki/Perfect_game_(bowling)"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Aus wie vielen Lederfeldern bestand der klassische schwarz-weiße Fußball Telstar?",
+   "estimate": {
+    "target": 32,
+    "min": 0,
+    "max": 42,
+    "step": 1,
+    "unit": "Felder"
+   },
+   "source": "https://en.wikipedia.org/wiki/Adidas_Telstar"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Runden werden beim Autorennen Indianapolis 500 gefahren?",
+   "estimate": {
+    "target": 200,
+    "min": 100,
+    "max": 400,
+    "step": 2,
+    "unit": "Runden"
+   },
+   "source": "https://en.wikipedia.org/wiki/Indianapolis_500"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Runden fährt die Formel 1 üblicherweise beim Großen Preis von Monaco?",
+   "estimate": {
+    "target": 78,
+    "min": 0,
+    "max": 96,
+    "step": 1,
+    "unit": "Runden"
+   },
+   "source": "https://en.wikipedia.org/wiki/Monaco_Grand_Prix"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Kilometer lang war die erste Tour de France 1903?",
+   "estimate": {
+    "target": 2428,
+    "min": 0,
+    "max": 2900,
+    "step": 20,
+    "unit": "km"
+   },
+   "source": "https://en.wikipedia.org/wiki/1903_Tour_de_France"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Zuschauer sahen offiziell ungefähr das entscheidende WM-Spiel 1950 im Maracanã?",
+   "estimate": {
+    "target": 173850,
+    "min": 90000,
+    "max": 390000,
+    "step": 2000,
+    "unit": "Zuschauer"
+   },
+   "source": "https://en.wikipedia.org/wiki/Maracan%C3%A3_Stadium"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele olympische Goldmedaillen gewann der Schwimmer Michael Phelps?",
+   "estimate": {
+    "target": 23,
+    "min": 0,
+    "max": 26,
+    "step": 1,
+    "unit": "Goldmedaillen"
+   },
+   "source": "https://en.wikipedia.org/wiki/Michael_Phelps"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Formel-1-Rennen gewann Michael Schumacher?",
+   "estimate": {
+    "target": 91,
+    "min": 0,
+    "max": 130,
+    "step": 1,
+    "unit": "Siege"
+   },
+   "source": "https://en.wikipedia.org/wiki/Michael_Schumacher"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Tore erzielte Miroslav Klose bei Fußball-Weltmeisterschaften?",
+   "estimate": {
+    "target": 16,
+    "min": 0,
+    "max": 26,
+    "step": 1,
+    "unit": "Tore"
+   },
+   "source": "https://en.wikipedia.org/wiki/Miroslav_Klose"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Bundesligatore erzielte Gerd Müller?",
+   "estimate": {
+    "target": 365,
+    "min": 260,
+    "max": 860,
+    "step": 5,
+    "unit": "Tore"
+   },
+   "source": "https://en.wikipedia.org/wiki/Gerd_M%C3%BCller"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Einzeltitel bei Grand-Slam-Turnieren holte Steffi Graf?",
+   "estimate": {
+    "target": 22,
+    "min": 15,
+    "max": 50,
+    "step": 1,
+    "unit": "Titel"
+   },
+   "source": "https://en.wikipedia.org/wiki/Steffi_Graf"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Einzeltitel gewann Roger Federer auf der ATP-Tour?",
+   "estimate": {
+    "target": 103,
+    "min": 75,
+    "max": 235,
+    "step": 1,
+    "unit": "Titel"
+   },
+   "source": "https://en.wikipedia.org/wiki/Roger_Federer"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie oft gewann Rafael Nadal die French Open im Einzel?",
+   "estimate": {
+    "target": 14,
+    "min": 0,
+    "max": 20,
+    "step": 1,
+    "unit": "Titel"
+   },
+   "source": "https://en.wikipedia.org/wiki/Rafael_Nadal"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Scorerpunkte sammelte Wayne Gretzky in der regulären NHL-Saison insgesamt?",
+   "estimate": {
+    "target": 2857,
+    "min": 1800,
+    "max": 6200,
+    "step": 50,
+    "unit": "Scorerpunkte"
+   },
+   "source": "https://en.wikipedia.org/wiki/Wayne_Gretzky"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Siege holte der Baseball-Pitcher Cy Young in seiner Karriere?",
+   "estimate": {
+    "target": 511,
+    "min": 180,
+    "max": 980,
+    "step": 5,
+    "unit": "Siege"
+   },
+   "source": "https://en.wikipedia.org/wiki/Cy_Young"
+  },
+  {
+   "category": "schaetzen",
+   "text": "In welchem Jahr wurde die Magna Carta besiegelt?",
+   "estimate": {
+    "target": 1215,
+    "min": 1060,
+    "max": 1360,
+    "step": 2,
+    "unit": null
+   },
+   "source": "https://en.wikipedia.org/wiki/Magna_Carta"
+  },
+  {
+   "category": "schaetzen",
+   "text": "In welchem Jahr wurde Gutenbergs Bibeldruck ungefähr fertig?",
+   "estimate": {
+    "target": 1455,
+    "min": 1330,
+    "max": 1630,
+    "step": 2,
+    "unit": null
+   },
+   "source": "https://en.wikipedia.org/wiki/Gutenberg_Bible"
+  },
+  {
+   "category": "schaetzen",
+   "text": "In welchem Jahr fand das erste Münchner Oktoberfest statt?",
+   "estimate": {
+    "target": 1810,
+    "min": 1785,
+    "max": 1885,
+    "step": 1,
+    "unit": null
+   },
+   "source": "https://en.wikipedia.org/wiki/Oktoberfest"
+  },
+  {
+   "category": "schaetzen",
+   "text": "In welchem Jahr wurde die Nietenjeans patentiert?",
+   "estimate": {
+    "target": 1873,
+    "min": 1815,
+    "max": 1915,
+    "step": 1,
+    "unit": null
+   },
+   "source": "https://en.wikipedia.org/wiki/Levi_Strauss_&_Co."
+  },
+  {
+   "category": "schaetzen",
+   "text": "In welchem Jahr erhielt Alexander Graham Bell sein Telefonpatent?",
+   "estimate": {
+    "target": 1876,
+    "min": 1850,
+    "max": 1950,
+    "step": 1,
+    "unit": null
+   },
+   "source": "https://en.wikipedia.org/wiki/Invention_of_the_telephone"
+  },
+  {
+   "category": "schaetzen",
+   "text": "In welchem Jahr wurde Coca-Cola erfunden?",
+   "estimate": {
+    "target": 1886,
+    "min": 1850,
+    "max": 1950,
+    "step": 1,
+    "unit": null
+   },
+   "source": "https://en.wikipedia.org/wiki/Coca-Cola"
+  },
+  {
+   "category": "schaetzen",
+   "text": "In welchem Jahr wurde die Firma Nintendo gegründet?",
+   "estimate": {
+    "target": 1889,
+    "min": 1840,
+    "max": 1940,
+    "step": 1,
+    "unit": null
+   },
+   "source": "https://en.wikipedia.org/wiki/Nintendo"
+  },
+  {
+   "category": "schaetzen",
+   "text": "In welchem Jahr entdeckte Wilhelm Conrad Röntgen die nach ihm benannten Strahlen?",
+   "estimate": {
+    "target": 1895,
+    "min": 1805,
+    "max": 1905,
+    "step": 1,
+    "unit": null
+   },
+   "source": "https://en.wikipedia.org/wiki/X-ray"
+  },
+  {
+   "category": "schaetzen",
+   "text": "In welchem Jahr wurden die ersten Nobelpreise verliehen?",
+   "estimate": {
+    "target": 1901,
+    "min": 1885,
+    "max": 1985,
+    "step": 1,
+    "unit": null
+   },
+   "source": "https://en.wikipedia.org/wiki/Nobel_Prize"
+  },
+  {
+   "category": "schaetzen",
+   "text": "In welchem Jahr fanden die ersten Olympischen Winterspiele statt?",
+   "estimate": {
+    "target": 1924,
+    "min": 1890,
+    "max": 1990,
+    "step": 1,
+    "unit": null
+   },
+   "source": "https://en.wikipedia.org/wiki/1924_Winter_Olympics"
+  },
+  {
+   "category": "schaetzen",
+   "text": "In welchem Jahr entdeckte Alexander Fleming das Penicillin?",
+   "estimate": {
+    "target": 1928,
+    "min": 1875,
+    "max": 1975,
+    "step": 1,
+    "unit": null
+   },
+   "source": "https://en.wikipedia.org/wiki/Penicillin"
+  },
+  {
+   "category": "schaetzen",
+   "text": "In welchem Jahr fand die erste Fußball-Weltmeisterschaft statt?",
+   "estimate": {
+    "target": 1930,
+    "min": 1885,
+    "max": 1985,
+    "step": 1,
+    "unit": null
+   },
+   "source": "https://en.wikipedia.org/wiki/1930_FIFA_World_Cup"
+  },
+  {
+   "category": "schaetzen",
+   "text": "In welchem Jahr wurde das Unternehmen Lego gegründet?",
+   "estimate": {
+    "target": 1932,
+    "min": 1915,
+    "max": 2015,
+    "step": 1,
+    "unit": null
+   },
+   "source": "https://en.wikipedia.org/wiki/The_Lego_Group"
+  },
+  {
+   "category": "schaetzen",
+   "text": "In welchem Jahr wurde IKEA gegründet?",
+   "estimate": {
+    "target": 1943,
+    "min": 1855,
+    "max": 1955,
+    "step": 1,
+    "unit": null
+   },
+   "source": "https://en.wikipedia.org/wiki/IKEA"
+  },
+  {
+   "category": "schaetzen",
+   "text": "In welchem Jahr fand der erste Eurovision Song Contest statt?",
+   "estimate": {
+    "target": 1956,
+    "min": 1914,
+    "max": 1974,
+    "step": 1,
+    "unit": null
+   },
+   "source": "https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1956"
+  },
+  {
+   "category": "schaetzen",
+   "text": "In welchem Jahr kam die erste Barbie-Puppe auf den Markt?",
+   "estimate": {
+    "target": 1959,
+    "min": 1914,
+    "max": 1974,
+    "step": 1,
+    "unit": null
+   },
+   "source": "https://en.wikipedia.org/wiki/Barbie"
+  },
+  {
+   "category": "schaetzen",
+   "text": "In welchem Jahr begann die erste Saison der Fußball-Bundesliga?",
+   "estimate": {
+    "target": 1963,
+    "min": 1926,
+    "max": 1986,
+    "step": 1,
+    "unit": null
+   },
+   "source": "https://en.wikipedia.org/wiki/Bundesliga"
+  },
+  {
+   "category": "schaetzen",
+   "text": "In welchem Jahr gelang die erste Herztransplantation von Mensch zu Mensch?",
+   "estimate": {
+    "target": 1967,
+    "min": 1922,
+    "max": 1982,
+    "step": 1,
+    "unit": null
+   },
+   "source": "https://en.wikipedia.org/wiki/Christiaan_Barnard"
+  },
+  {
+   "category": "schaetzen",
+   "text": "In welchem Jahr lief der erste „Tatort“ im Fernsehen?",
+   "estimate": {
+    "target": 1970,
+    "min": 1956,
+    "max": 2016,
+    "step": 1,
+    "unit": null
+   },
+   "source": "https://en.wikipedia.org/wiki/Tatort"
+  },
+  {
+   "category": "schaetzen",
+   "text": "In welchem Jahr wurde die erste E-Mail zwischen zwei Rechnern eines Netzes verschickt?",
+   "estimate": {
+    "target": 1971,
+    "min": 1918,
+    "max": 1978,
+    "step": 1,
+    "unit": null
+   },
+   "source": "https://en.wikipedia.org/wiki/Email"
+  },
+  {
+   "category": "schaetzen",
+   "text": "In welchem Jahr erschien das Videospiel „Pong“?",
+   "estimate": {
+    "target": 1972,
+    "min": 1942,
+    "max": 2002,
+    "step": 1,
+    "unit": null
+   },
+   "source": "https://en.wikipedia.org/wiki/Pong"
+  },
+  {
+   "category": "schaetzen",
+   "text": "In welchem Jahr erfand Ernő Rubik seinen Zauberwürfel?",
+   "estimate": {
+    "target": 1974,
+    "min": 1962,
+    "max": 2022,
+    "step": 1,
+    "unit": null
+   },
+   "source": "https://en.wikipedia.org/wiki/Rubik's_Cube"
+  },
+  {
+   "category": "schaetzen",
+   "text": "In welchem Jahr wurde das Spiel „Tetris“ entwickelt?",
+   "estimate": {
+    "target": 1984,
+    "min": 1948,
+    "max": 1998,
+    "step": 1,
+    "unit": null
+   },
+   "source": "https://en.wikipedia.org/wiki/Tetris"
+  },
+  {
+   "category": "schaetzen",
+   "text": "In welchem Jahr wurde das World Wide Web öffentlich zugänglich?",
+   "estimate": {
+    "target": 1991,
+    "min": 1970,
+    "max": 2000,
+    "step": 1,
+    "unit": null
+   },
+   "source": "https://en.wikipedia.org/wiki/World_Wide_Web"
+  },
+  {
+   "category": "schaetzen",
+   "text": "In welchem Jahr wurde die erste SMS verschickt?",
+   "estimate": {
+    "target": 1992,
+    "min": 1967,
+    "max": 1997,
+    "step": 1,
+    "unit": null
+   },
+   "source": "https://en.wikipedia.org/wiki/SMS"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Aus welchem Jahr stammt das Unternehmen Google?",
+   "estimate": {
+    "target": 1998,
+    "min": 1993,
+    "max": 2023,
+    "step": 1,
+    "unit": null
+   },
+   "source": "https://en.wikipedia.org/wiki/Google"
+  },
+  {
+   "category": "schaetzen",
+   "text": "In welchem Jahr ging die Wikipedia online?",
+   "estimate": {
+    "target": 2001,
+    "min": 1992,
+    "max": 2022,
+    "step": 1,
+    "unit": null
+   },
+   "source": "https://en.wikipedia.org/wiki/Wikipedia"
+  },
+  {
+   "category": "schaetzen",
+   "text": "In welchem Jahr kamen Euro-Münzen und -Scheine in Umlauf?",
+   "estimate": {
+    "target": 2002,
+    "min": 1994,
+    "max": 2024,
+    "step": 1,
+    "unit": null
+   },
+   "source": "https://en.wikipedia.org/wiki/Euro"
+  },
+  {
+   "category": "schaetzen",
+   "text": "In welchem Jahr wurde YouTube gegründet?",
+   "estimate": {
+    "target": 2005,
+    "min": 1992,
+    "max": 2022,
+    "step": 1,
+    "unit": null
+   },
+   "source": "https://en.wikipedia.org/wiki/YouTube"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Meter über dem Meer liegt der Gipfel des Mount Everest?",
+   "estimate": {
+    "target": 8849,
+    "min": 7500,
+    "max": 17500,
+    "step": 50,
+    "unit": "m"
+   },
+   "source": "https://en.wikipedia.org/wiki/Mount_Everest"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Meter über dem Meer liegt der Gipfel der Zugspitze?",
+   "estimate": {
+    "target": 2962,
+    "min": 800,
+    "max": 5200,
+    "step": 20,
+    "unit": "m"
+   },
+   "source": "https://en.wikipedia.org/wiki/Zugspitze"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie tief ist die tiefste bekannte Stelle im Meer ungefähr?",
+   "estimate": {
+    "target": 10900,
+    "min": 0,
+    "max": 13500,
+    "step": 100,
+    "unit": "m"
+   },
+   "source": "https://en.wikipedia.org/wiki/Challenger_Deep"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Kilometer lang ist der Rhein ungefähr?",
+   "estimate": {
+    "target": 1230,
+    "min": 900,
+    "max": 2900,
+    "step": 10,
+    "unit": "km"
+   },
+   "source": "https://en.wikipedia.org/wiki/Rhine"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Meter tief ist der Baikalsee an seiner tiefsten Stelle?",
+   "estimate": {
+    "target": 1642,
+    "min": 1300,
+    "max": 3800,
+    "step": 20,
+    "unit": "m"
+   },
+   "source": "https://en.wikipedia.org/wiki/Lake_Baikal"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie viele Meter stürzt das Wasser am Salto Ángel insgesamt in die Tiefe?",
+   "estimate": {
+    "target": 979,
+    "min": 50,
+    "max": 1550,
+    "step": 10,
+    "unit": "m"
+   },
+   "source": "https://en.wikipedia.org/wiki/Angel_Falls"
+  },
+  {
+   "category": "schaetzen",
+   "text": "Wie lang sind alle Abschnitte der Chinesischen Mauer zusammen laut der Vermessung von 2012 ungefähr?",
+   "estimate": {
+    "target": 21200,
+    "min": 12000,
+    "max": 47000,
+    "step": 200,
+    "unit": "km"
+   },
+   "source": "https://en.wikipedia.org/wiki/Great_Wall_of_China"
+  }
+ ]
+}

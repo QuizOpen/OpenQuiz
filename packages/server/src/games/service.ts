@@ -1,5 +1,6 @@
 import { randomBytes } from 'node:crypto';
 import { IMAGE_COLUMNS, IMAGE_JOIN, mapImage, openImage, type ImageCredit, type QuestionImage } from '../questions/images';
+import { ESTIMATE_COLUMNS, mapEstimate } from '../questions/content';
 import {
   answerOrder,
   answerPoint,
@@ -16,6 +17,7 @@ import {
   dayKey,
   duelKindOf,
   ESTIMATE_QUESTION_TYPE,
+  estimateScale,
   forfeit as coreForfeit,
   localHour,
   markLastCallSent,
@@ -33,6 +35,7 @@ import {
   toPlayerView,
   type AnswerExtra,
   type DuelKind,
+  type EstimateScale,
   type GameState,
   type Point,
   type PlayerStanding,
@@ -772,8 +775,8 @@ async function loadPoolForCategory(
        JOIN categories c ON c.id = q.category_id
        LEFT JOIN answer_tallies t ON t.question_id = q.id AND t.version = q.current_version
       WHERE q.status = 'approved' AND q.language = $1 AND q.category_id = $2
-        -- Ohne richtigen Wert ließe sich eine Schätzfrage nicht werten.
-        AND (c.question_type <> $6 OR v.estimate_target IS NOT NULL)`,
+        -- Ohne richtigen Wert und Regler ließe sich eine Schätzfrage weder zeigen noch werten.
+        AND (c.question_type <> $6 OR v.estimate_min IS NOT NULL)`,
     [language, categoryId, players[0], players[1], now, ESTIMATE_QUESTION_TYPE],
   );
   return {
@@ -798,15 +801,17 @@ async function loadPoolForCategory(
 async function loadPlayedVersion(
   tx: Queryable,
   question: PoolQuestion,
-): Promise<{ text: string; answers: string[]; image: QuestionImage | null }> {
+): Promise<{ text: string; answers: string[]; image: QuestionImage | null; estimate: EstimateScale | null }> {
   const { rows } = await tx.query<Record<string, any>>(
-    `SELECT v.text, v.answers, ${IMAGE_COLUMNS} FROM question_versions v ${IMAGE_JOIN}
+    `SELECT v.text, v.answers, ${ESTIMATE_COLUMNS}, ${IMAGE_COLUMNS} FROM question_versions v ${IMAGE_JOIN}
       WHERE v.question_id = $1
         AND v.version = COALESCE($2::int, (SELECT current_version FROM questions WHERE id = $1))`,
     [question.id, question.version ?? null],
   );
   if (!rows[0]) throw new GameError('not_found', 'Frage nicht gefunden');
-  return { text: rows[0].text, answers: rows[0].answers, image: mapImage(rows[0]) };
+  const estimate = mapEstimate(rows[0]);
+  // Den richtigen Wert lässt nur `duelOutcome` durch, nach der Antwort.
+  return { text: rows[0].text, answers: rows[0].answers, image: mapImage(rows[0]), estimate: estimate && estimateScale(estimate) };
 }
 
 export async function chooseCategory(
@@ -891,8 +896,10 @@ export async function startQuestion(
         totalQuestions: GAME_CONFIG.questionsPerRound,
         categoryId,
         text: content.text,
-        answers: order.map((i) => content.answers[i]!),
+        // Eine Schätzfrage hat statt der Antworten einen Regler.
+        answers: content.estimate ? [] : order.map((i) => content.answers[i]!),
         image: content.image && openImage(content.image),
+        estimate: content.estimate,
         secondsLimit: GAME_CONFIG.secondsPerQuestion,
         secondsLeft: Math.round(msLeft / 100) / 10,
       },
@@ -1205,6 +1212,8 @@ export interface ReviewedQuestion {
   answers: string[];
   /** Nur bei Bildfragen, mit allen Angaben: Die Runde ist beantwortet. */
   image: QuestionImage | null;
+  /** Nur bei Schätzfragen; Wahl und richtiger Wert stehen in `duel`. */
+  estimate: EstimateScale | null;
   correctIndex: number;
   myChoice: number | null;
   correct: boolean;
@@ -1239,6 +1248,7 @@ export async function getRoundReview(deps: GameDeps, gameId: string, accountId: 
         text: content.text,
         answers: content.answers,
         image: content.image,
+        estimate: content.estimate,
         correctIndex: q.correctIndex,
         myChoice: a.choice,
         correct: a.correct,

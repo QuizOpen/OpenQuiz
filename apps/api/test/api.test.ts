@@ -339,13 +339,20 @@ describe('Fragetypen der Oberfläche', () => {
 
 describe('Duellfragen über die API', () => {
   const TYPES = '?questionTypes=text,estimate,zoom';
+  let bobToken: string;
 
   /** Alle Kategorien auf einen Fragetyp gestellt, Partie begonnen, erste Frage des Eingeladenen offen. */
   async function openDuelQuestion(type: 'estimate' | 'zoom') {
     await env.deps.db.query('UPDATE categories SET question_type = $1', [type]);
-    await env.deps.db.query('UPDATE question_versions SET estimate_target = 2962');
+    if (type === 'estimate') {
+      await env.deps.db.query(
+        `UPDATE question_versions SET answers = '{}', correct_index = 0,
+           estimate_target = 2962, estimate_min = 2000, estimate_max = 4000, estimate_step = 10, estimate_unit = 'm'`,
+      );
+    }
     const alice = await newGuest('Alice');
     const bob = await newGuest('Bob');
+    bobToken = bob.token;
     await call('GET', `/api/me${TYPES}`, { token: alice.token });
     const { gameId, inviteCode } = (await call('POST', `/api/games${TYPES}`, { token: alice.token })).body;
     await call('POST', `/api/invites/${inviteCode}/join${TYPES}`, { token: bob.token });
@@ -355,6 +362,16 @@ describe('Duellfragen über die API', () => {
     await call('GET', `/api/games/${gameId}/question${TYPES}`, { token: bob.token });
     return (body: unknown) => call('POST', `/api/games/${gameId}/answer${TYPES}`, { token: bob.token, body });
   }
+
+  it('zeigt zur Schätzfrage den Regler, aber nicht die Lösung', async () => {
+    await openDuelQuestion('estimate');
+    const gameId = (await env.deps.db.query<{ id: string }>('SELECT id FROM games')).rows[0]!.id;
+    const token = bobToken;
+    const res = await call('GET', `/api/games/${gameId}/question${TYPES}`, { token });
+    expect(res.body.answers).toEqual([]);
+    expect(res.body.estimate).toEqual({ min: 2000, max: 4000, step: 10, unit: 'm' });
+    expect(JSON.stringify(res.body)).not.toContain('2962');
+  });
 
   it('nimmt den Wert einer Schätzfrage an', async () => {
     const answer = await openDuelQuestion('estimate');

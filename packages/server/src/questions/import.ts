@@ -1,7 +1,15 @@
 import { createHash } from 'node:crypto';
-import { IMAGE_FILE_PATTERN, imageLicenseUrl, imageNeedsCredit, isImageLicense, questionTypeHasImage } from '@openquiz/core';
+import {
+  ESTIMATE_QUESTION_TYPE,
+  IMAGE_FILE_PATTERN,
+  imageLicenseUrl,
+  imageNeedsCredit,
+  isImageLicense,
+  questionTypeHasImage,
+  type Estimate,
+} from '@openquiz/core';
 import type { Db } from '../db/types';
-import { validateContent } from './content';
+import { estimateValues, validateContent } from './content';
 import type { QuestionImage } from './images';
 import { QuestionError } from './types';
 
@@ -15,9 +23,11 @@ export interface ImportFile {
 export interface ImportQuestion {
   category: string;
   text: string;
-  /** Die richtige Antwort; die Reihenfolge der vier Antworten wird beim Import gemischt. */
-  correct: string;
-  wrong: string[];
+  /** Die richtige Antwort; die Reihenfolge der vier Antworten wird beim Import gemischt. Fehlt bei Schätzfragen. */
+  correct?: string;
+  wrong?: string[];
+  /** Nur bei Schätzfragen, statt `correct` und `wrong`: richtiger Wert und Regler. */
+  estimate?: Estimate;
   source?: string;
   /** Nur bei Bildfragen, siehe data/images/README.md. */
   image?: ImportImage;
@@ -123,10 +133,15 @@ export async function importQuestions(db: Db, file: ImportFile, opts: ImportOpti
       if (questionTypeHasImage(type) !== Boolean(q.image)) {
         throw new QuestionError('invalid_input', 'Die Frage passt nicht zum Fragetyp der Kategorie');
       }
-      if (!Array.isArray(q.wrong) || q.wrong.length !== 3) throw new QuestionError('invalid_input', 'Es werden genau 3 falsche Antworten benötigt');
-      const mixed = shuffled([q.correct, ...q.wrong], q.text);
+      if ((type === ESTIMATE_QUESTION_TYPE) !== Boolean(q.estimate)) {
+        throw new QuestionError('invalid_input', 'Die Frage passt nicht zum Fragetyp der Kategorie');
+      }
+      if (!q.estimate && (!Array.isArray(q.wrong) || q.wrong.length !== 3)) {
+        throw new QuestionError('invalid_input', 'Es werden genau 3 falsche Antworten benötigt');
+      }
+      const mixed = q.estimate ? { answers: [], correctIndex: 0 } : shuffled([q.correct!, ...q.wrong!], q.text);
       const content = validateContent(
-        { text: q.text, answers: mixed.answers, correctIndex: mixed.correctIndex, source: q.source ?? file.source },
+        { text: q.text, answers: mixed.answers, correctIndex: mixed.correctIndex, source: q.source ?? file.source, estimate: q.estimate },
         q.image ? checkImage(q.image) : null,
       );
       const key = duplicateKey(content.text, content.image?.file);
@@ -151,9 +166,14 @@ export async function importQuestions(db: Db, file: ImportFile, opts: ImportOpti
           );
         }
         await tx.query(
-          `INSERT INTO question_versions (question_id, version, text, answers, correct_index, source, license_note, created_at, image, image_alt)
-           VALUES ($1, 1, $2, $3, $4, $5, $6, $7, $8, $9)`,
-          [rows[0]!.id, content.text, content.answers, content.correctIndex, content.source, licenseNote, now, image?.file ?? null, image?.alt ?? null],
+          `INSERT INTO question_versions (question_id, version, text, answers, correct_index, source, license_note, created_at, image, image_alt,
+                                          estimate_target, estimate_min, estimate_max, estimate_step, estimate_unit)
+           VALUES ($1, 1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)`,
+          [
+            rows[0]!.id, content.text, content.answers, content.correctIndex, content.source, licenseNote, now,
+            image?.file ?? null, image?.alt ?? null,
+            ...estimateValues(content.estimate),
+          ],
         );
       });
       result.imported++;

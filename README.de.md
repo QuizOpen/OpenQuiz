@@ -63,7 +63,8 @@ wartet nicht, sondern macht mit der nächsten Partie weiter. Die Zeit läuft ers
   aller Spieler, nicht aus einer Schätzung.
 - Eine Kategorie wird in derselben Partie nur einmal gespielt. Zur Auswahl stehen Geografie, Geschichte,
   Wissenschaft, Natur & Tiere, Sport, Kunst & Kultur, Musik, Film & TV, Literatur, Essen & Trinken,
-  Technik & Computer, Politik & Gesellschaft, Bilderrätsel: das Land zu einer Flagge oder einem Umriss, sowie
+  Technik & Computer, Politik & Gesellschaft, Bilderrätsel: das Land zu einer Flagge oder einem Umriss, Schätzen: Wie
+  viele Knochen hat ein Mensch, was kostete das erste iPhone?, sowie
   Aktuelles: Fragen zu den letzten Wochen, die eine KI aus Nachrichtenquellen schreibt und die nach sechs Wochen aus dem
   Spiel fallen (siehe [docs/aktuelles.md](docs/aktuelles.md)).
 - Nach jeder Runde kannst du dir die Fragen noch einmal in Ruhe ansehen und falsche oder unklare Fragen melden

@@ -7,7 +7,7 @@ const question: Question = {
   questionId: 'q1',
   categoryId: 'musik',
   language: 'de',
-  content: { text: 'Wer sang „Purple Rain“?', answers: ['Kravitz', 'Bowie', 'Michael', 'Prince'], correctIndex: 3, source: 'Eigene', image: null },
+  content: { text: 'Wer sang „Purple Rain“?', answers: ['Kravitz', 'Bowie', 'Michael', 'Prince'], correctIndex: 3, source: 'Eigene', image: null, estimate: null },
   locked: false,
   reports: [{ reason: 'outdated', count: 1 }],
   reportCount: 1,

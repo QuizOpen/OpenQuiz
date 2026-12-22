@@ -80,6 +80,19 @@ Flaggen ändern sich auf Commons, die Bilder bekommen dann neue Namen. Eine neue
 bestehende brauchen eine neue Migration (das dritte Argument von `build` schreibt die SQL-Datei für den ersten Stand,
 `0044_picture_puzzles.sql`; eine eingespielte Migration wird nie geändert).
 
+`estimate_build.py` erzeugt die Kategorie „Schätzen“ (`de-schaetzen.json`, `en-schaetzen.json`) aus der Tabelle
+`data/schaetzen.txt`. Die Grenzen des Reglers berechnet es aus Spannweite und Fragetext, sodass die Lösung zwischen
+10 und 90 % liegt und ein erneuter Lauf nichts verschiebt:
+
+```bash
+python3 -I scripts/questions/estimate_build.py verify $DL/schaetzen   # zeigt, wo jeder Wert in seinem Artikel steht
+python3 -I scripts/questions/estimate_build.py build data
+```
+
+`verify` findet nur Zahlen, die so im Quelltext stehen; wo es „FEHLT“ meldet oder die Fundstelle nicht passt, wird der
+Artikel von Hand geprüft. Das dritte Argument von `build` hat die Migration `0051_estimate_questions.sql` geschrieben;
+eine eingespielte Migration wird nie geändert, spätere Änderungen brauchen eine neue.
+
 `near_dupes.py <datei> <andere dateien…>` listet inhaltliche Dubletten (gleiche richtige Antwort, ähnlicher
 Fragetext) in deutschen Dateien; so sind `opentdb-de-drop.txt` und `opentriviaqa-de-drop.txt` entstanden.
 

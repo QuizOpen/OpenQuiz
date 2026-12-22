@@ -44,7 +44,7 @@ beforeEach(() => {
     {
       load: async () => (calls.push('load'), next.load),
       startQuestion: async () => (calls.push('question'), question()),
-      answer: async (choice) => (calls.push(`answer:${choice}`), { correct: true, correctIndex: 1, timedOut: false, game: next.answer } as unknown as AnswerOutcome),
+      answer: async (choice, estimate) => (calls.push(estimate === undefined ? `answer:${choice}` : `answer:${choice}:${estimate}`), { correct: true, correctIndex: 1, timedOut: false, game: next.answer } as unknown as AnswerOutcome),
       chooseCategory: async (id) => (calls.push(`category:${id}`), next.category),
     },
     clock,
@@ -192,5 +192,46 @@ describe('Zug auf der Spielseite', () => {
     expect(view.started).toBe(false);
     expect(view.question).toBeNull();
     expect(view.error).toBe('Bitte aktualisiere die App');
+  });
+});
+
+describe('Schätzfrage', () => {
+  const slider = { ...question(), estimate: { min: 0, max: 100, step: 1, unit: null } } as unknown as Question;
+
+  async function startEstimate() {
+    const answered: (number | undefined)[] = [];
+    turn = createTurn(
+      view,
+      {
+        load: async () => next.load,
+        startQuestion: async () => slider,
+        answer: async (_choice, estimate) => (answered.push(estimate), { correct: false, correctIndex: 0, timedOut: estimate === undefined, game: next.answer } as unknown as AnswerOutcome),
+        chooseCategory: async () => next.category,
+      },
+      clock,
+      { errorText: (e) => String(e) },
+    );
+    await turn.load();
+    await turn.start();
+    return answered;
+  }
+
+  const timeOut = async () => {
+    now = 21_000;
+    tick!();
+    await Promise.resolve();
+  };
+
+  it('gibt beim Zeitablauf den bewegten Regler ab', async () => {
+    const answered = await startEstimate();
+    view.guess = 42;
+    await timeOut();
+    expect(answered).toEqual([42]);
+  });
+
+  it('gibt ohne Bewegung nichts ab', async () => {
+    const answered = await startEstimate();
+    await timeOut();
+    expect(answered).toEqual([undefined]);
   });
 });

@@ -18,8 +18,8 @@ WHO YOU PLAY AGAINST
 • Random opponents who speak your language and play at your level
 • Clubs: a ranking of your own for family, office or friends
 
-13 CATEGORIES PLUS CURRENT EVENTS
-Geography, history, science, nature & animals, sports, art & culture, music, film & TV, literature, food & drink, technology & computers, politics & society, and picture puzzles with flags and country outlines. Plus "Current Affairs": questions about events of the past weeks, created with AI and labelled as such.
+14 CATEGORIES PLUS CURRENT EVENTS
+Geography, history, science, nature & animals, sports, art & culture, music, film & TV, literature, food & drink, technology & computers, politics & society, picture puzzles with flags and country outlines, and estimation questions where the closer guess wins. Plus "Current Affairs": questions about events of the past weeks, created with AI and labelled as such.
 
 A REASON TO COME BACK
 • XP, levels and daily streaks

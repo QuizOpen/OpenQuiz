@@ -25,16 +25,26 @@
   /** Nur bei einer Bildfrage; das Formular wird dafür neu erzeugt. */
   const image = start.initial.image ?? null;
   let imageAlt = $state(image?.alt ?? '');
+  /** Nur bei einer Schätzfrage; sie hat statt der vier Antworten einen Regler. */
+  const initialEstimate = start.initial.estimate ?? null;
+  let estimate = $state(initialEstimate && { ...initialEstimate, unit: initialEstimate.unit ?? '' });
+  const ESTIMATE_FIELDS = [
+    ['target', 'qf.estimateTarget'],
+    ['min', 'qf.estimateMin'],
+    ['max', 'qf.estimateMax'],
+    ['step', 'qf.estimateStep'],
+  ] as const;
 
   function submit(e: Event) {
     e.preventDefault();
     onsubmit({
       categoryId,
       text,
-      answers: answers as QuestionContent['answers'],
-      correctIndex,
+      answers: estimate ? [] : answers,
+      correctIndex: estimate ? 0 : correctIndex,
       source: source.trim() || null,
       ...(image ? { imageAlt } : {}),
+      ...(estimate ? { estimate: { ...estimate, unit: estimate.unit.trim() || null } } : {}),
     });
   }
 </script>
@@ -59,15 +69,32 @@
     <label for="qf-text">{t('qf.question')}</label>
     <input id="qf-text" bind:value={text} maxlength="300" required placeholder={t('qf.questionPlaceholder')} />
   </div>
-  <fieldset>
-    <legend>{t('qf.answers')}</legend>
-    {#each answers as _, i (i)}
-      <div class="row ans">
-        <input type="radio" name="correct" aria-label={t('qf.answerCorrect', { n: i + 1 })} checked={correctIndex === i} onchange={() => (correctIndex = i)} />
-        <input bind:value={answers[i]} maxlength="100" required aria-label={t('qf.answer', { n: i + 1 })} />
+  {#if estimate}
+    <fieldset class="stack">
+      <legend>{t('qf.estimate')}</legend>
+      {#each ESTIMATE_FIELDS as [field, label] (field)}
+        <div>
+          <label for={`qf-${field}`}>{t(label)}</label>
+          <input id={`qf-${field}`} type="number" step="any" bind:value={estimate[field]} required />
+        </div>
+      {/each}
+      <div>
+        <label for="qf-unit">{t('qf.estimateUnit')}</label>
+        <input id="qf-unit" bind:value={estimate.unit} maxlength="30" />
       </div>
-    {/each}
-  </fieldset>
+      <p class="muted">{t('qf.estimateHint')}</p>
+    </fieldset>
+  {:else}
+    <fieldset>
+      <legend>{t('qf.answers')}</legend>
+      {#each answers as _, i (i)}
+        <div class="row ans">
+          <input type="radio" name="correct" aria-label={t('qf.answerCorrect', { n: i + 1 })} checked={correctIndex === i} onchange={() => (correctIndex = i)} />
+          <input bind:value={answers[i]} maxlength="100" required aria-label={t('qf.answer', { n: i + 1 })} />
+        </div>
+      {/each}
+    </fieldset>
+  {/if}
   <div>
     <label for="qf-src">{t('qf.source')}</label>
     <input id="qf-src" bind:value={source} maxlength="300" placeholder={t('qf.sourcePlaceholder')} />

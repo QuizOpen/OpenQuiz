@@ -22,8 +22,9 @@ export function claudePrompt(
       language: q.language,
       question: q.content.text,
       ...(q.content.image ? { image: imageUrl(q.content.image.file), imageAlt: q.content.image.alt } : {}),
-      answers: Object.fromEntries(q.content.answers.map((a, i) => [LETTERS[i], a])),
-      markedCorrect: LETTERS[q.content.correctIndex],
+      ...(q.content.estimate
+        ? { estimate: q.content.estimate }
+        : { answers: Object.fromEntries(q.content.answers.map((a, i) => [LETTERS[i], a])), markedCorrect: LETTERS[q.content.correctIndex] }),
       source: q.content.source,
       locked: q.locked,
       reports: Object.fromEntries(q.reports.map((r) => [r.reason, r.count])),

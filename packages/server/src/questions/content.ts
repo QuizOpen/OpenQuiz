@@ -1,19 +1,41 @@
+import { MAX_ESTIMATE_UNIT, isValidEstimate, type Estimate } from '@openquiz/core';
 import type { Queryable } from '../db/types';
 import { IMAGE_COLUMNS, IMAGE_JOIN, mapImage, validateAlt, type QuestionImage } from './images';
 import { QuestionError, type QuestionContent, type QuestionInput } from './types';
 
 const clean = (s: string) => s.normalize('NFC').trim().replace(/\s+/g, ' ');
 
-/** Prüft und bereinigt den Inhalt einer Frage; `image` ist das Bild, zu dem er gehört. */
-export function validateContent(input: QuestionInput, image: QuestionImage | null = null): QuestionContent {
-  const text = clean(String(input.text ?? ''));
-  if (text.length < 10 || text.length > 300) {
-    throw new QuestionError('invalid_input', 'Die Frage muss 10 bis 300 Zeichen lang sein');
+/** Spalten für Abfragen auf `question_versions v`; `mapEstimate` liest sie. */
+export const ESTIMATE_COLUMNS = 'v.estimate_target, v.estimate_min, v.estimate_max, v.estimate_step, v.estimate_unit';
+
+export function mapEstimate(row: Record<string, any>): Estimate | null {
+  if (row.estimate_min === null || row.estimate_min === undefined) return null;
+  return {
+    target: row.estimate_target,
+    min: row.estimate_min,
+    max: row.estimate_max,
+    step: row.estimate_step,
+    unit: row.estimate_unit ?? null,
+  };
+}
+
+/** Prüft und bereinigt richtigen Wert und Regler einer Schätzfrage. */
+function validateEstimate(input: Estimate): Estimate {
+  const estimate = {
+    target: Number(input.target),
+    min: Number(input.min),
+    max: Number(input.max),
+    step: Number(input.step),
+    unit: clean(String(input.unit ?? '')) || null,
+  };
+  if (!isValidEstimate(estimate) || (estimate.unit?.length ?? 0) > MAX_ESTIMATE_UNIT) {
+    throw new QuestionError('invalid_input', 'Der richtige Wert muss zwischen den Grenzen liegen, und der Regler braucht 10 bis 1000 ganze Schritte');
   }
-  if (!text.endsWith('?') && !/[.:…]$/.test(text) && !/_{2,}$/.test(text)) {
-    // Weiche Regel: Fragen enden meist mit „?" – wir verlangen nur ein Satzzeichen.
-    throw new QuestionError('invalid_input', 'Die Frage sollte mit einem Fragezeichen enden');
-  }
+  return estimate;
+}
+
+/** Die vier Antworten und welche davon stimmt. */
+function validateAnswers(input: QuestionInput): { answers: string[]; correctIndex: number } {
   if (!Array.isArray(input.answers) || input.answers.length !== 4) {
     throw new QuestionError('invalid_input', 'Es werden genau 4 Antworten benötigt');
   }
@@ -27,13 +49,32 @@ export function validateContent(input: QuestionInput, image: QuestionImage | nul
   if (!Number.isInteger(input.correctIndex) || input.correctIndex < 0 || input.correctIndex > 3) {
     throw new QuestionError('invalid_input', 'Die richtige Antwort muss einer der vier Antworten sein');
   }
+  return { answers, correctIndex: input.correctIndex };
+}
+
+/**
+ * Prüft und bereinigt den Inhalt einer Frage; `image` ist das Bild, zu dem er gehört. Mit `input.estimate` ist es
+ * eine Schätzfrage, ohne eine Frage mit vier Antworten; ob das zur Kategorie passt, prüft der Aufrufer.
+ */
+export function validateContent(input: QuestionInput, image: QuestionImage | null = null): QuestionContent {
+  const text = clean(String(input.text ?? ''));
+  if (text.length < 10 || text.length > 300) {
+    throw new QuestionError('invalid_input', 'Die Frage muss 10 bis 300 Zeichen lang sein');
+  }
+  if (!text.endsWith('?') && !/[.:…]$/.test(text) && !/_{2,}$/.test(text)) {
+    // Weiche Regel: Fragen enden meist mit „?" – wir verlangen nur ein Satzzeichen.
+    throw new QuestionError('invalid_input', 'Die Frage sollte mit einem Fragezeichen enden');
+  }
+  const estimate = input.estimate ? validateEstimate(input.estimate) : null;
+  const { answers, correctIndex } = estimate ? { answers: [] as string[], correctIndex: 0 } : validateAnswers(input);
   const source = input.source ? clean(String(input.source)).slice(0, 300) : null;
   return {
     text,
-    answers: answers as QuestionContent['answers'],
-    correctIndex: input.correctIndex,
+    answers,
+    correctIndex,
     source: source || null,
-    image: image && { ...image, alt: validateAlt(input.imageAlt ?? image.alt, answers[input.correctIndex]!) },
+    image: image && { ...image, alt: validateAlt(input.imageAlt ?? image.alt, answers[correctIndex]!) },
+    estimate,
   };
 }
 
@@ -44,7 +85,13 @@ export function mapContent(row: Record<string, any>): QuestionContent {
     correctIndex: row.correct_index,
     source: row.source ?? null,
     image: mapImage(row),
+    estimate: mapEstimate(row),
   };
+}
+
+/** Werte für die Schätz-Spalten in der Reihenfolge Ziel, Minimum, Maximum, Schritt, Einheit. */
+export function estimateValues(estimate: Estimate | null): (number | string | null)[] {
+  return [estimate?.target ?? null, estimate?.min ?? null, estimate?.max ?? null, estimate?.step ?? null, estimate?.unit ?? null];
 }
 
 export async function insertVersion(
@@ -56,18 +103,20 @@ export async function insertVersion(
   now: Date,
 ): Promise<void> {
   await tx.query(
-    `INSERT INTO question_versions (question_id, version, text, answers, correct_index, source, authored_by, created_at, image, image_alt)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
+    `INSERT INTO question_versions (question_id, version, text, answers, correct_index, source, authored_by, created_at, image, image_alt,
+                                    estimate_target, estimate_min, estimate_max, estimate_step, estimate_unit)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)`,
     [
       questionId, version, content.text, content.answers, content.correctIndex, content.source, authorId, now,
       content.image?.file ?? null, content.image?.alt ?? null,
+      ...estimateValues(content.estimate),
     ],
   );
 }
 
 export async function loadVersion(tx: Queryable, questionId: string, version: number): Promise<QuestionContent> {
   const { rows } = await tx.query(
-    `SELECT v.text, v.answers, v.correct_index, v.source, ${IMAGE_COLUMNS} FROM question_versions v ${IMAGE_JOIN}
+    `SELECT v.text, v.answers, v.correct_index, v.source, ${ESTIMATE_COLUMNS}, ${IMAGE_COLUMNS} FROM question_versions v ${IMAGE_JOIN}
       WHERE v.question_id = $1 AND v.version = $2`,
     [questionId, version],
   );
@@ -88,6 +137,8 @@ export function sameContent(a: QuestionContent, b: QuestionContent): boolean {
     (a.source ?? null) === (b.source ?? null) &&
     a.image?.file === b.image?.file &&
     a.image?.alt === b.image?.alt &&
+    estimateValues(a.estimate).every((value, i) => value === estimateValues(b.estimate)[i]) &&
+    a.answers.length === b.answers.length &&
     a.answers.every((answer, i) => answer === b.answers[i])
   );
 }

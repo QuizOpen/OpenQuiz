@@ -39,7 +39,10 @@ email address if you want to keep your progress or continue on a second device.
 ## How a game works
 
 A game has **6 rounds** of **3 questions** each. Every question has **four answers** and a **20 second** limit; if time
-runs out, it counts as wrong. Whoever answers more of the 18 questions correctly wins.
+runs out, it counts as wrong. Each correct answer is a point, and whoever has more points after the 18 questions wins.
+
+In the **Estimation** category there are no four answers: both players set a number on a slider, and whoever is closer
+gets the point – both do if they are equally close. The point is settled once the second player has answered.
 
 Games are **asynchronous**: you and your opponent do not need to be online at the same time. Once you have played a round
 you do not wait, you carry on with your next game. The clock only starts when you tap “Start turn”.
@@ -63,7 +66,8 @@ you do not wait, you carry on with your next game. The clock only starts when yo
   correctly, not from an estimate.
 - A category is played only once per game. The categories are Geography, History, Science, Nature & Animals, Sports,
   Art & Culture, Music, Film & TV, Literature, Food & Drink, Technology & Computers, Politics & Society, Picture
-  Puzzles: name the country from its flag or its outline, and Current Affairs: questions about the last few weeks that an
+  Puzzles: name the country from its flag or its outline, Estimation: how many bones does a human have, what did the
+  first iPhone cost?, and Current Affairs: questions about the last few weeks that an
   AI writes from news sources and that drop out of play after six weeks (see [docs/aktuelles.md](docs/aktuelles.md)).
 - After each round you can look at the questions again and report wrong or unclear ones
   (see [the question catalogue](#the-question-catalogue-report-mistakes-contribute-questions)).
