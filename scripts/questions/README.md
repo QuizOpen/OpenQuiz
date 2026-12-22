@@ -67,6 +67,19 @@ Stadien, Sportlerinnen und Sportler). Prüfen, Dublettensuche und Schreiben teil
 `quiz_build.py <data/questions>` erzeugt `de-quiz.json` und `en-quiz.json` aus Tabellen im Skript (Nachbarländer werden gegen
 Nachbarlisten geprüft, Dubletten gegenüber allen anderen Dateien entfernt und angezeigt). Es braucht die übrigen Dateien im Zielordner.
 
+`picture_build.py` erzeugt die Kategorie „Bilderrätsel“: `de-bilder.json`, `en-bilder.json` und die Bilder in
+`data/images`. Länder, ähnliche Flaggen und Alternativtexte stehen in `data/bilderraetsel.txt`. Es braucht Pillow und
+läuft in zwei Schritten; die Vorlagen liegen in einem eigenen Ordner:
+
+```bash
+python3 -I scripts/questions/picture_build.py fetch $DL/bilder
+python3 -I scripts/questions/picture_build.py build $DL/bilder data
+```
+
+Flaggen ändern sich auf Commons, die Bilder bekommen dann neue Namen. Eine neue Instanz lädt die neuen Dateien,
+bestehende brauchen eine neue Migration (das dritte Argument von `build` schreibt die SQL-Datei für den ersten Stand,
+`0044_picture_puzzles.sql`; eine eingespielte Migration wird nie geändert).
+
 `near_dupes.py <datei> <andere dateien…>` listet inhaltliche Dubletten (gleiche richtige Antwort, ähnlicher
 Fragetext) in deutschen Dateien; so sind `opentdb-de-drop.txt` und `opentriviaqa-de-drop.txt` entstanden.
 

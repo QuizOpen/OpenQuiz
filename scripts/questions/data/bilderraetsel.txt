@@ -1,0 +1,193 @@
+# Länder der Kategorie „Bilderrätsel“, gelesen von scripts/questions/picture_build.py.
+#
+# Code (ADM0_A3 von Natural Earth) | Arten | Name de | Name en | Flaggendatei auf Commons ohne „.svg“ | ähnliche Flaggen | Alternativtext de | Alternativtext en
+#
+# Arten: F = Flaggenfrage, U = Umrissfrage, - = nur als falsche Antwort.
+# F: die 100 bevölkerungsreichsten Staaten (Weltbank 2024, dazu Taiwan) und alle in Europa. U: alle Staaten ab 100.000 km² und 15 kleinere mit markanter Form.
+# Ähnliche Flaggen: die drei falschen Antworten der Flaggenfrage. Zwei ununterscheidbare Flaggen (Indonesien und Monaco,
+# Tschad und Rumänien) stehen nie zusammen zur Wahl.
+
+# Europa
+ALB|F|Albanien|Albania|Flag of Albania|MNE SRB MAR|Rote Flagge mit einem schwarzen Doppeladler|Red flag with a black double-headed eagle
+AND|F|Andorra|Andorra|Flag of Andorra|MDA ROU BEL|Senkrechte Streifen in Blau, Gelb und Rot mit einem Wappen in der Mitte|Vertical stripes of blue, yellow and red with a coat of arms in the middle
+AUT|FU|Österreich|Austria|Flag of Austria|LVA PER LBN|Waagerechte Streifen in Rot, Weiß und Rot|Horizontal stripes of red, white and red
+BEL|FU|Belgien|Belgium|Flag of Belgium|DEU TCD MDA|Senkrechte Streifen in Schwarz, Gelb und Rot|Vertical stripes of black, yellow and red
+BGR|FU|Bulgarien|Bulgaria|Flag of Bulgaria|HUN ITA TJK|Waagerechte Streifen in Weiß, Grün und Rot|Horizontal stripes of white, green and red
+BIH|F|Bosnien und Herzegowina|Bosnia and Herzegovina|Flag of Bosnia and Herzegovina|KOS UKR SWE|Blaue Flagge mit gelbem Dreieck und einer schrägen Reihe weißer Sterne|Blue flag with a yellow triangle and a diagonal row of white stars
+BLR|FU|Belarus|Belarus|Flag of Belarus|OMN MDG BFA|Rot über Grün mit einem rot-weißen Zierband am Mast|Red above green with a red and white ornamental band at the hoist
+CHE|FU|Schweiz|Switzerland|Flag of Switzerland|DNK GEO TON|Quadratische rote Flagge mit weißem Kreuz|Square red flag with a white cross
+CYP|FU|Zypern|Cyprus|Flag of Cyprus|KOS BIH VAT|Weiße Flagge mit einer orangefarbenen Form über zwei grünen Zweigen|White flag with an orange shape above two green branches
+CZE|FU|Tschechien|Czechia|Flag of the Czech Republic|PHL POL CHL|Weiß über Rot mit einem blauen Dreieck am Mast|White above red with a blue triangle at the hoist
+DEU|FU|Deutschland|Germany|Flag of Germany|BEL LTU ARM|Waagerechte Streifen in Schwarz, Rot und Gold|Horizontal stripes of black, red and gold
+DNK|FU|Dänemark|Denmark|Flag of Denmark|NOR CHE ISL|Rote Flagge mit weißem, zum Mast versetztem Kreuz|Red flag with a white cross set towards the hoist
+ESP|FU|Spanien|Spain|Flag of Spain|AND PRT MKD|Rot, ein doppelt so breiter gelber Streifen mit Wappen, Rot|Red, a double-width yellow stripe with a coat of arms, red
+EST|F|Estland|Estonia|Flag of Estonia|BWA LTU BGR|Waagerechte Streifen in Blau, Schwarz und Weiß|Horizontal stripes of blue, black and white
+FIN|FU|Finnland|Finland|Flag of Finland|SWE ISL GRC|Weiße Flagge mit blauem, zum Mast versetztem Kreuz|White flag with a blue cross set towards the hoist
+FRA|FU|Frankreich|France|Flag of France|NLD ITA RUS|Senkrechte Streifen in Blau, Weiß und Rot|Vertical stripes of blue, white and red
+GBR|FU|Vereinigtes Königreich|United Kingdom|Flag of the United Kingdom|AUS NZL ISL|Rote und weiße, gerade und schräge Kreuze übereinander auf Blau|Red and white upright and diagonal crosses layered on blue
+GRC|FU|Griechenland|Greece|Flag of Greece|URY FIN ISR|Neun blaue und weiße Streifen mit einem weißen Kreuz in der oberen Ecke|Nine blue and white stripes with a white cross in the upper corner
+HRV|FU|Kroatien|Croatia|Flag of Croatia|SVK SVN PRY|Rot, Weiß und Blau mit einem rot-weiß karierten Wappen|Red, white and blue with a red and white chequered coat of arms
+HUN|FU|Ungarn|Hungary|Flag of Hungary|BGR ITA TJK|Waagerechte Streifen in Rot, Weiß und Grün|Horizontal stripes of red, white and green
+IRL|FU|Irland|Ireland|Flag of Ireland|CIV ITA IND|Senkrechte Streifen in Grün, Weiß und Orange|Vertical stripes of green, white and orange
+ISL|FU|Island|Iceland|Flag of Iceland|NOR FIN DNK|Blaue Flagge mit rotem, weiß gerändertem Kreuz|Blue flag with a red cross edged in white
+ITA|FU|Italien|Italy|Flag of Italy|MEX IRL HUN|Senkrechte Streifen in Grün, Weiß und Rot|Vertical stripes of green, white and red
+KOS|F|Kosovo|Kosovo|Flag of Kosovo|BIH CYP SWE|Blaue Flagge mit einer goldenen Form unter sechs weißen Sternen|Blue flag with a golden shape below six white stars
+LIE|F|Liechtenstein|Liechtenstein|Flag of Liechtenstein|HTI UKR AND|Blau über Rot mit einer goldenen Krone|Blue above red with a golden crown
+LTU|F|Litauen|Lithuania|Flag of Lithuania|BOL MMR EST|Waagerechte Streifen in Gelb, Grün und Rot|Horizontal stripes of yellow, green and red
+LUX|F|Luxemburg|Luxembourg|Flag of Luxembourg|NLD FRA PRY|Waagerechte Streifen in Rot, Weiß und Hellblau|Horizontal stripes of red, white and light blue
+LVA|F|Lettland|Latvia|Flag of Latvia|AUT PER QAT|Dunkelrote Flagge mit einem schmalen weißen Streifen in der Mitte|Dark red flag with a narrow white stripe in the middle
+MCO|F|Monaco|Monaco|Flag of Monaco|POL SGP AUT|Rot über Weiß|Red above white
+MDA|F|Moldau|Moldova|Flag of Moldova|ROU AND ECU|Senkrechte Streifen in Blau, Gelb und Rot mit einem Adlerwappen|Vertical stripes of blue, yellow and red with an eagle coat of arms
+MKD|F|Nordmazedonien|North Macedonia|Flag of North Macedonia|KGZ CHN ALB|Rote Flagge mit gelber Sonne, deren acht Strahlen bis zum Rand reichen|Red flag with a yellow sun whose eight rays reach the edges
+MLT|F|Malta|Malta|Flag of Malta|POL CHE SGP|Senkrecht geteilt in Weiß und Rot mit einem grauen Kreuz in der oberen Ecke|Divided vertically into white and red with a grey cross in the upper corner
+MNE|F|Montenegro|Montenegro|Flag of Montenegro|ALB SRB ESP|Rote Flagge mit goldenem Rand und goldenem Doppeladler|Red flag with a golden border and a golden double-headed eagle
+NLD|FU|Niederlande|Netherlands|Flag of the Netherlands|LUX FRA RUS|Waagerechte Streifen in Rot, Weiß und Blau|Horizontal stripes of red, white and blue
+NOR|FU|Norwegen|Norway|Flag of Norway|ISL DNK SWE|Rote Flagge mit blauem, weiß gerändertem Kreuz|Red flag with a blue cross edged in white
+POL|FU|Polen|Poland|Flag of Poland|MCO SGP AUT|Weiß über Rot|White above red
+PRT|FU|Portugal|Portugal|Flag of Portugal|ESP MDV BFA|Grün und Rot senkrecht geteilt mit einem Wappen auf der Trennlinie|Green and red divided vertically with a coat of arms on the dividing line
+ROU|FU|Rumänien|Romania|Flag of Romania|MDA AND BEL|Senkrechte Streifen in Blau, Gelb und Rot|Vertical stripes of blue, yellow and red
+RUS|FU|Russland|Russia|Flag of Russia|SVN SVK NLD|Waagerechte Streifen in Weiß, Blau und Rot|Horizontal stripes of white, blue and red
+SMR|F|San Marino|San Marino|Flag of San Marino|VAT ARG LIE|Weiß über Hellblau mit einem Wappen in der Mitte|White above light blue with a coat of arms in the middle
+SRB|F|Serbien|Serbia|Flag of Serbia|SVK SVN RUS|Rot, Blau und Weiß mit einem Wappen nahe am Mast|Red, blue and white with a coat of arms near the hoist
+SVK|F|Slowakei|Slovakia|Flag of Slovakia|SVN SRB RUS|Weiß, Blau und Rot mit einem Wappenschild, darauf ein Doppelkreuz|White, blue and red with a shield bearing a double cross
+SVN|F|Slowenien|Slovenia|Flag of Slovenia|SVK RUS SRB|Weiß, Blau und Rot mit einem Wappenschild, darauf drei Berggipfel|White, blue and red with a shield showing three mountain peaks
+SWE|FU|Schweden|Sweden|Flag of Sweden|FIN UKR DNK|Blaue Flagge mit gelbem, zum Mast versetztem Kreuz|Blue flag with a yellow cross set towards the hoist
+UKR|FU|Ukraine|Ukraine|Flag of Ukraine|SWE BIH KAZ|Blau über Gelb|Blue above yellow
+VAT|F|Vatikanstadt|Vatican City|Flag of Vatican City|SMR CYP MLT|Quadratisch, Gelb und Weiß senkrecht geteilt, mit zwei gekreuzten Schlüsseln|Square, divided vertically into yellow and white, with two crossed keys
+
+# Asien
+AFG|FU|Afghanistan|Afghanistan|Flag of Afghanistan (2013–2021)|KEN MWI ARE|Senkrechte Streifen in Schwarz, Rot und Grün mit einem weißen Wappen|Vertical stripes of black, red and green with a white emblem
+ARE|F|Vereinigte Arabische Emirate|United Arab Emirates|Flag of the United Arab Emirates|OMN JOR PSE|Roter senkrechter Balken am Mast, daneben Grün, Weiß und Schwarz|Red vertical bar at the hoist, next to green, white and black
+AZE|F|Aserbaidschan|Azerbaijan|Flag of Azerbaijan|UZB TKM TUR|Blau, Rot und Grün mit weißer Mondsichel und achtzackigem Stern|Blue, red and green with a white crescent and an eight-pointed star
+BGD|FU|Bangladesch|Bangladesh|Flag of Bangladesh|JPN PLW MRT|Grüne Flagge mit roter Scheibe|Green flag with a red disc
+CHN|FU|China|China|Flag of the People's Republic of China|VNM KGZ MKD|Rote Flagge mit einem großen und vier kleinen gelben Sternen|Red flag with one large and four small yellow stars
+IDN|FU|Indonesien|Indonesia|Flag of Indonesia|POL SGP AUT|Rot über Weiß|Red above white
+IND|FU|Indien|India|Flag of India|NER IRL CIV|Safran, Weiß und Grün mit einem blauen Rad in der Mitte|Saffron, white and green with a blue wheel in the middle
+IRN|FU|Iran|Iran|Flag of Iran|TJK IRQ HUN|Grün, Weiß und Rot mit rotem Zeichen in der Mitte und Schriftbändern an den Streifenrändern|Green, white and red with a red emblem in the middle and bands of script along the stripes
+IRQ|FU|Irak|Iraq|Flag of Iraq|SYR YEM EGY|Rot, Weiß und Schwarz mit grüner arabischer Schrift|Red, white and black with green Arabic script
+ISR|F|Israel|Israel|Flag of Israel|GRC HND FIN|Weiße Flagge mit zwei blauen Streifen und einem sechszackigen Stern|White flag with two blue stripes and a six-pointed star
+JOR|FU|Jordanien|Jordan|Flag of Jordan|PSE SDN ARE|Schwarz, Weiß und Grün mit rotem Dreieck am Mast und weißem Stern|Black, white and green with a red triangle at the hoist and a white star
+JPN|FU|Japan|Japan|Flag of Japan|BGD PLW LAO|Weiße Flagge mit roter Scheibe|White flag with a red disc
+KAZ|FU|Kasachstan|Kazakhstan|Flag of Kazakhstan|KGZ PLW UZB|Türkisblau mit goldener Sonne über einem Adler und einem Zierband am Mast|Turquoise with a golden sun above an eagle and an ornamental band at the hoist
+KGZ|U|Kirgisistan|Kyrgyzstan
+KHM|FU|Kambodscha|Cambodia|Flag of Cambodia|THA LAO PRK|Blau, ein breiter roter Streifen mit weißem Tempel, Blau|Blue, a broad red stripe with a white temple, blue
+KOR|FU|Südkorea|South Korea|Flag of South Korea|JPN PRK TWN|Weiße Flagge mit rot-blauem Kreis und vier schwarzen Strichzeichen|White flag with a red and blue circle and four black bar symbols
+LAO|U|Laos|Laos
+LKA|FU|Sri Lanka|Sri Lanka|Flag of Sri Lanka|BTN MNE KHM|Ein Löwe mit Schwert auf Dunkelrot, daneben ein grüner und ein orangefarbener Streifen|A lion holding a sword on dark red, beside a green and an orange stripe
+MMR|FU|Myanmar|Myanmar|Flag of Myanmar|LTU BOL GHA|Gelb, Grün und Rot mit einem großen weißen Stern|Yellow, green and red with a large white star
+MNG|U|Mongolei|Mongolia
+MYS|FU|Malaysia|Malaysia|Flag of Malaysia|USA LBR SGP|Rot-weiße Streifen mit blauem Obereck, darin Mondsichel und Stern|Red and white stripes with a blue canton holding a crescent and a star
+NPL|FU|Nepal|Nepal|Flag of Nepal|LKA BTN MDV|Zwei übereinanderliegende Wimpel in Karminrot mit blauem Rand, darin Mond und Sonne|Two stacked crimson pennants with a blue border showing a moon and a sun
+OMN|U|Oman|Oman
+PAK|FU|Pakistan|Pakistan|Flag of Pakistan|MRT DZA TKM|Dunkelgrün mit weißem Streifen am Mast, Mondsichel und Stern|Dark green with a white stripe at the hoist, a crescent and a star
+PHL|FU|Philippinen|Philippines|Flag of the Philippines|CZE CHL CUB|Blau über Rot mit weißem Dreieck am Mast, darin Sonne und Sterne|Blue above red with a white triangle at the hoist holding a sun and stars
+PRK|FU|Nordkorea|North Korea|Flag of North Korea|CUB THA CRI|Blau, ein breiter roter Streifen mit Stern in weißer Scheibe, Blau|Blue, a broad red stripe with a star in a white disc, blue
+SAU|FU|Saudi-Arabien|Saudi Arabia|Flag of Saudi Arabia|PAK MRT IRQ|Grüne Flagge mit weißer arabischer Schrift über einem Schwert|Green flag with white Arabic script above a sword
+SYR|FU|Syrien|Syria|Flag of Syria|IRQ SDN EGY|Grün, Weiß und Schwarz mit drei roten Sternen|Green, white and black with three red stars
+THA|FU|Thailand|Thailand|Flag of Thailand|CRI LAO PRK|Waagerechte Streifen in Rot, Weiß, breitem Blau, Weiß und Rot|Horizontal stripes of red, white, broad blue, white and red
+TJK|FU|Tadschikistan|Tajikistan|Flag of Tajikistan|IRN HUN BGR|Rot, Weiß und Grün mit goldener Krone und Sternen|Red, white and green with a golden crown and stars
+TKM|U|Turkmenistan|Turkmenistan
+TUR|FU|Türkei|Turkey|Flag of Turkey|TUN DZA AZE|Rote Flagge mit weißer Mondsichel und Stern|Red flag with a white crescent and star
+TWN|F|Taiwan|Taiwan|Flag of the Republic of China|WSM CHL LBR|Rote Flagge mit blauem Obereck, darin eine weiße Sonne|Red flag with a blue canton holding a white sun
+UZB|FU|Usbekistan|Uzbekistan|Flag of Uzbekistan|TKM AZE SLE|Blau, Weiß und Grün mit roten Trennlinien, Mondsichel und Sternen|Blue, white and green with red dividing lines, a crescent and stars
+VNM|FU|Vietnam|Vietnam|Flag of Vietnam|CHN MAR SOM|Rote Flagge mit einem gelben Stern|Red flag with a yellow star
+YEM|FU|Jemen|Yemen|Flag of Yemen|EGY SYR SDN|Waagerechte Streifen in Rot, Weiß und Schwarz|Horizontal stripes of red, white and black
+
+# Afrika
+AGO|FU|Angola|Angola|Flag of Angola|MOZ PNG ZWE|Rot über Schwarz mit einem halben Zahnrad, einer Machete und einem Stern|Red above black with a half gear wheel, a machete and a star
+BDI|F|Burundi|Burundi|Flag of Burundi|JAM DOM GEO|Weißes Schrägkreuz auf Rot und Grün mit drei Sternen in einer weißen Scheibe|White diagonal cross on red and green with three stars in a white disc
+BEN|FU|Benin|Benin|Flag of Benin|BFA GNB MDG|Grüner senkrechter Streifen am Mast, daneben Gelb über Rot|Green vertical stripe at the hoist, next to it yellow above red
+BFA|FU|Burkina Faso|Burkina Faso|Flag of Burkina Faso|BEN GHA VNM|Rot über Grün mit einem gelben Stern|Red above green with a yellow star
+BWA|U|Botswana|Botswana
+CAF|U|Zentralafrikanische Republik|Central African Republic
+CIV|FU|Elfenbeinküste|Ivory Coast|Flag of Côte d'Ivoire|IRL ITA NER|Senkrechte Streifen in Orange, Weiß und Grün|Vertical stripes of orange, white and green
+CMR|FU|Kamerun|Cameroon|Flag of Cameroon|SEN MLI GIN|Senkrechte Streifen in Grün, Rot und Gelb mit gelbem Stern in der Mitte|Vertical stripes of green, red and yellow with a yellow star in the middle
+COD|FU|Demokratische Republik Kongo|Democratic Republic of the Congo|Flag of the Democratic Republic of the Congo|TZA NAM COG|Himmelblau mit rotem, gelb gerändertem Schrägstreifen und gelbem Stern|Sky blue with a red diagonal stripe edged in yellow and a yellow star
+COG|U|Republik Kongo|Republic of the Congo
+DZA|FU|Algerien|Algeria|Flag of Algeria|PAK TUN TUR|Grün und Weiß senkrecht geteilt mit roter Mondsichel und Stern|Green and white divided vertically with a red crescent and star
+EGY|FU|Ägypten|Egypt|Flag of Egypt|SYR YEM IRQ|Rot, Weiß und Schwarz mit einem goldenen Adler|Red, white and black with a golden eagle
+ERI|U|Eritrea|Eritrea
+ETH|FU|Äthiopien|Ethiopia|Flag of Ethiopia|GHA SEN BOL|Grün, Gelb und Rot mit einem gelben Stern auf blauer Scheibe|Green, yellow and red with a yellow star on a blue disc
+GAB|U|Gabun|Gabon
+GHA|FU|Ghana|Ghana|Flag of Ghana|ETH SEN BOL|Rot, Gelb und Grün mit einem schwarzen Stern|Red, yellow and green with a black star
+GIN|FU|Guinea|Guinea|Flag of Guinea|MLI CMR CIV|Senkrechte Streifen in Rot, Gelb und Grün|Vertical stripes of red, yellow and green
+KEN|FU|Kenia|Kenya|Flag of Kenya|MWI SDS AFG|Schwarz, Rot und Grün mit weißen Rändern, davor ein Schild und zwei Speere|Black, red and green with white edges behind a shield and two spears
+LBY|U|Libyen|Libya
+MAR|FU|Marokko|Morocco|Flag of Morocco|VNM TUN CHN|Rote Flagge mit grünem, fünfzackigem Sternumriss|Red flag with a green five-pointed star outline
+MDG|FU|Madagaskar|Madagascar|Flag of Madagascar|BLR OMN BEN|Weißer senkrechter Streifen am Mast, daneben Rot über Grün|White vertical stripe at the hoist, next to it red above green
+MLI|FU|Mali|Mali|Flag of Mali|GIN SEN CMR|Senkrechte Streifen in Grün, Gelb und Rot|Vertical stripes of green, yellow and red
+MOZ|FU|Mosambik|Mozambique|Flag of Mozambique|ZWE AGO TLS|Grün, Schwarz und Gelb mit rotem Dreieck, darin Stern, Buch, Hacke und Gewehr|Green, black and yellow with a red triangle holding a star, a book, a hoe and a rifle
+MRT|U|Mauretanien|Mauritania
+MWI|FU|Malawi|Malawi|Flag of Malawi|KEN AFG SDS|Schwarz, Rot und Grün mit einer roten aufgehenden Sonne|Black, red and green with a red rising sun
+NAM|U|Namibia|Namibia
+NER|FU|Niger|Niger|Flag of Niger|IND CIV IRL|Orange, Weiß und Grün mit einer orangefarbenen Scheibe|Orange, white and green with an orange disc
+NGA|FU|Nigeria|Nigeria|Flag of Nigeria|SLE IRL CIV|Senkrechte Streifen in Grün, Weiß und Grün|Vertical stripes of green, white and green
+RWA|F|Ruanda|Rwanda|Flag of Rwanda|GAB TZA UKR|Himmelblau über schmalen Streifen in Gelb und Grün, mit goldener Sonne|Sky blue above narrow yellow and green stripes, with a golden sun
+SDN|FU|Sudan|Sudan|Flag of Sudan|JOR PSE SYR|Rot, Weiß und Schwarz mit grünem Dreieck am Mast|Red, white and black with a green triangle at the hoist
+SDS|FU|Südsudan|South Sudan|Flag of South Sudan|KEN SDN ZWE|Schwarz, Rot und Grün mit blauem Dreieck am Mast und gelbem Stern|Black, red and green with a blue triangle at the hoist and a yellow star
+SEN|FU|Senegal|Senegal|Flag of Senegal|MLI CMR GHA|Senkrechte Streifen in Grün, Gelb und Rot mit grünem Stern in der Mitte|Vertical stripes of green, yellow and red with a green star in the middle
+SOM|FU|Somalia|Somalia|Flag of Somalia|FSM NRU ISR|Hellblaue Flagge mit einem weißen Stern|Light blue flag with a white star
+TCD|FU|Tschad|Chad|Flag of Chad|MDA AND BEL|Senkrechte Streifen in Blau, Gelb und Rot|Vertical stripes of blue, yellow and red
+TUN|FU|Tunesien|Tunisia|Flag of Tunisia|TUR MAR DZA|Rote Flagge mit weißer Scheibe, darin rote Mondsichel und Stern|Red flag with a white disc holding a red crescent and star
+TZA|FU|Tansania|Tanzania|Flag of Tanzania|KEN COD NAM|Grün und Blau, getrennt durch ein schwarzes, gelb gerändertes Schrägband|Green and blue separated by a black diagonal band edged in yellow
+UGA|FU|Uganda|Uganda|Flag of Uganda|ZWE KEN MWI|Schwarz, gelb und rot gestreift mit einem Vogel in weißer Scheibe|Black, yellow and red stripes with a bird in a white disc
+ZAF|FU|Südafrika|South Africa|Flag of South Africa|SDS NAM VUT|Sechs Farben mit einem liegenden, gegabelten grünen Band|Six colours with a green band that forks like a Y lying on its side
+ZMB|FU|Sambia|Zambia|Flag of Zambia|ERI KEN ZWE|Grün mit Adler und drei senkrechten Streifen unten am fliegenden Ende|Green with an eagle and three vertical stripes at the lower fly end
+ZWE|FU|Simbabwe|Zimbabwe|Flag of Zimbabwe|MOZ SDS UGA|Sieben Querstreifen mit weißem Dreieck am Mast, darin ein Vogel auf rotem Stern|Seven horizontal stripes with a white triangle holding a bird on a red star
+
+# Amerika
+ARG|FU|Argentinien|Argentina|Flag of Argentina|URY NIC SLV|Hellblau, Weiß und Hellblau mit einer Sonne in der Mitte|Light blue, white and light blue with a sun in the middle
+BOL|FU|Bolivien|Bolivia|Flag of Bolivia|GHA LTU ETH|Waagerechte Streifen in Rot, Gelb und Grün|Horizontal stripes of red, yellow and green
+BRA|FU|Brasilien|Brazil|Flag of Brazil|PRT BOL SUR|Grün mit gelber Raute und blauer Himmelskugel|Green with a yellow diamond and a blue celestial globe
+CAN|FU|Kanada|Canada|Flag of Canada|PER LBN AUT|Rot, Weiß und Rot mit einem roten Blatt in der Mitte|Red, white and red with a red leaf in the middle
+CHL|FU|Chile|Chile|Flag of Chile|CZE PHL CUB|Weiß über Rot mit blauem Obereck und weißem Stern|White above red with a blue canton and a white star
+COL|FU|Kolumbien|Colombia|Flag of Colombia|ECU VEN ROU|Gelb in der oberen Hälfte, darunter Blau und Rot|Yellow in the upper half, then blue and red
+CUB|FU|Kuba|Cuba|Flag of Cuba|CHL CZE PHL|Blaue und weiße Streifen mit rotem Dreieck am Mast und weißem Stern|Blue and white stripes with a red triangle at the hoist and a white star
+DOM|F|Dominikanische Republik|Dominican Republic|Flag of the Dominican Republic|HTI CUB PAN|Blaue und rote Rechtecke, getrennt durch ein weißes Kreuz mit Wappen|Blue and red rectangles separated by a white cross with a coat of arms
+ECU|FU|Ecuador|Ecuador|Flag of Ecuador|COL VEN AND|Breites Gelb, Blau und Rot mit einem Wappen in der Mitte|Broad yellow, blue and red with a coat of arms in the middle
+GTM|FU|Guatemala|Guatemala|Flag of Guatemala|NIC SLV ARG|Senkrechte Streifen in Hellblau, Weiß und Hellblau mit einem Wappen mit Vogel|Vertical stripes of light blue, white and light blue with an emblem featuring a bird
+GUY|U|Guyana|Guyana
+HND|FU|Honduras|Honduras|Flag of Honduras|SLV NIC ISR|Blaue, weiße und blaue Streifen mit fünf Sternen in der Mitte|Blue, white and blue stripes with five stars in the middle
+HTI|F|Haiti|Haiti|Flag of Haiti|LIE DOM CRI|Blau über Rot mit einem Wappen auf weißem Feld|Blue above red with a coat of arms on a white panel
+MEX|FU|Mexiko|Mexico|Flag of Mexico|ITA IRN HUN|Senkrechte Streifen in Grün, Weiß und Rot mit einem Adler in der Mitte|Vertical stripes of green, white and red with an eagle in the middle
+NIC|U|Nicaragua|Nicaragua
+PAN|U|Panama|Panama
+PER|FU|Peru|Peru|Flag of Peru|CAN AUT LBN|Senkrechte Streifen in Rot, Weiß und Rot|Vertical stripes of red, white and red
+PRY|U|Paraguay|Paraguay
+SUR|U|Suriname|Suriname
+URY|U|Uruguay|Uruguay
+USA|FU|USA|United States|Flag of the United States|LBR MYS CHL|Rot-weiße Streifen mit blauem Obereck voller weißer Sterne|Red and white stripes with a blue canton full of white stars
+VEN|FU|Venezuela|Venezuela|Flag of Venezuela|COL ECU ARM|Gelb, Blau und Rot mit einem Bogen weißer Sterne|Yellow, blue and red with an arc of white stars
+
+# Ozeanien
+AUS|FU|Australien|Australia|Flag of Australia|NZL FJI TUV|Blau mit einer kleinen Flagge im Obereck und weißen Sternen|Blue with a small flag in the canton and white stars
+NZL|U|Neuseeland|New Zealand
+PNG|FU|Papua-Neuguinea|Papua New Guinea|Flag of Papua New Guinea|TLS AGO VUT|Schräg geteilt in Rot und Schwarz mit Vogel und Sternen|Divided diagonally into red and black with a bird and stars
+
+# Nur als falsche Antworten
+ARM|-|Armenien|Armenia
+BTN|-|Bhutan|Bhutan
+CRI|-|Costa Rica|Costa Rica
+FJI|-|Fidschi|Fiji
+FSM|-|Mikronesien|Micronesia
+GEO|-|Georgien|Georgia
+GMB|-|Gambia|The Gambia
+GNB|-|Guinea-Bissau|Guinea-Bissau
+JAM|-|Jamaika|Jamaica
+LBN|-|Libanon|Lebanon
+LBR|-|Liberia|Liberia
+MDV|-|Malediven|Maldives
+MUS|-|Mauritius|Mauritius
+NRU|-|Nauru|Nauru
+PLW|-|Palau|Palau
+PSE|-|Palästina|Palestine
+QAT|-|Katar|Qatar
+SGP|-|Singapur|Singapore
+SLE|-|Sierra Leone|Sierra Leone
+SLV|-|El Salvador|El Salvador
+SYC|-|Seychellen|Seychelles
+TLS|-|Osttimor|East Timor
+TON|-|Tonga|Tonga
+TUV|-|Tuvalu|Tuvalu
+VUT|-|Vanuatu|Vanuatu
+WSM|-|Samoa|Samoa

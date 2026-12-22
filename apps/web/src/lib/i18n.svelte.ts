@@ -1178,7 +1178,7 @@ const en: Record<Key, Msg> = {
   'club.linkInvalidText': 'Ask the club for the current link.',
 };
 
-/** Englische Namen der fest eingebauten Kategorien (siehe Migration 0004). */
+/** Englische Namen der fest eingebauten Kategorien (siehe Migration 0004 und die späteren mit neuen Kategorien). */
 const CATEGORIES_EN: Record<string, string> = {
   geografie: 'Geography',
   geschichte: 'History',
@@ -1193,6 +1193,7 @@ const CATEGORIES_EN: Record<string, string> = {
   technik: 'Technology & Computers',
   politik: 'Politics & Society',
   aktuelles: 'Current Affairs',
+  bilderraetsel: 'Picture Puzzles',
 };
 
 const DICTS: Record<Lang, Record<Key, Msg>> = { de, en };

@@ -42,6 +42,10 @@ Fragen einer Kategorie mit Fragetyp `image` haben zusätzlich `image`, alle ande
 `alt` darf die richtige Antwort nicht nennen. Doppelt ist eine Frage nur bei gleichem Text und gleichem Bild. Regeln für
 die Datei selbst: [../images/README.md](../images/README.md).
 
+`de-bilder.json` und `en-bilder.json` sind die Kategorie „Bilderrätsel“: je 127 Flaggen (die 100 bevölkerungsreichsten
+Staaten nach Weltbank 2024 samt Taiwan und alle in Europa) und 120 Umrisse (alle Staaten ab 100.000 km² und 15 kleinere mit markanter Form). Bestehende
+Instanzen bekommen sie mit der Migration `0044_picture_puzzles.sql`.
+
 ## Erstbefüllung
 
 Startet die App mit einer leeren Datenbank, importiert sie alle Dateien in diesem Ordner, freigegeben (siehe
@@ -68,6 +72,7 @@ Jede Frage trägt ihre Quelle im Feld `source`.
 | `de-sport.json` / `en-sport.json` | 319 / 230 | Eigene Sportfragen (Mannschaftsgrößen, Zählweise, Spielzeiten, Maße und Gewichte, Begriffe, Ursprung, Trophäen, Stadien, Rennstrecken, Vereinsspitznamen – diese überwiegend nur deutsch –, Sportlerinnen und Sportler), ohne Austragungsorte Olympischer Spiele und ohne Sieger und Gastgeber der Fußball-WM der Männer; erzeugt mit `scripts/questions/sport_build.py` | CC BY-SA 4.0 |
 | `de-learnclash.json` / `en-learnclash.json` | 51 / 69 | [LearnClash Open Trivia](https://github.com/Pluxia-GmbH/learnclash-open-trivia): kuratierte Auswahl, Antworten gekürzt, falsche Antworten ergänzt | CC BY 4.0 |
 | `de-wikidata.json` / `en-wikidata.json` | 515 / 646 | Aus [Wikidata](https://www.wikidata.org) erzeugt (Hauptstädte, Währungen, Elemente, Romane, Gemälde, Opern, Filme, Monde, Berge, Welterbe, Literaturnobelpreis, Landeshauptstädte, Flüsse) | CC0 1.0 |
+| `de-bilder.json` / `en-bilder.json` | 247 / 247 | Eigene Bildfragen zu Flaggen ([Wikimedia Commons](https://commons.wikimedia.org/)) und Länderumrissen ([Natural Earth](https://www.naturalearthdata.com/), Grenzen in deutscher Sicht); Bilder gemeinfrei, erzeugt mit `scripts/questions/picture_build.py` | Fragen CC BY-SA 4.0, Bilder gemeinfrei |
 | `en-opentdb.json` | 2349 | [Open Trivia Database](https://opentdb.com), nur geprüfte Fragen; ohne zeitabhängige, „All of the above“- und sehr spezielle Popkultur-Fragen | CC BY-SA 4.0 |
 | `de-opentdb.json` | 1229 | Open Trivia Database, ins Deutsche übersetzt (deutsche Werktitel, metrische Einheiten) und für ein deutsches Publikum ausgewählt | CC BY-SA 4.0 |
 | `de-quizfragen.json` | 477 | [nicoruti/quizfragen](https://github.com/nicoruti/quizfragen), gesammelt aus Wer-wird-Millionär-Nachbauten (Patrick-DE/OOT_WWM, PatrikLeg/WerWirdMillionaer); Schweizer Schreibweise angepasst, falsche Lösungen der Vorlage korrigiert | **unklar** (keine Lizenzangabe) |
