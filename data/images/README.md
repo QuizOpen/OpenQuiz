@@ -26,6 +26,11 @@ Während der Frage stehen Urheber und Lizenz am Bild, wo die Lizenz es verlangt,
 Titel, Quelle und Lizenzlink kommen erst nach der Antwort. Verrät schon der Name des Urhebers die Lösung und verlangt
 die Lizenz seine Nennung, eignet sich das Bild nicht.
 
+Wappen und Markenlogos haben zusätzlich rechtliche Grenzen, die nichts mit der Bildlizenz zu tun haben: was
+aufgenommen werden darf und warum sie nicht in Store-Grafiken gehören, steht in
+[ADR 0009](../../docs/adr/0009-wappen-und-markenlogos.md). Stadtpläne aus OpenStreetMap tragen `© OpenStreetMap` als
+Urheber und die Lizenz `ODbL 1.0`, damit beides schon während der Frage am Bild steht.
+
 ## Bestehende Instanzen
 
 Wie Textfragen: Eine neue Datenbank lädt die JSON-Dateien selbst, bestehende bekommen neue Fragen über eine Migration

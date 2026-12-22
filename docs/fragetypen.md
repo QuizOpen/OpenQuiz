@@ -1,6 +1,6 @@
 # Neue Fragetypen ohne Ton
 
-Status: **beschlossen (Dezember 2026); umgesetzt sind die Arbeitspakete 1 bis 3, 5 und 8**. Zurückgestellte und verworfene Ideen: [ideen.md](ideen.md). Begriffe: [Glossar](../GLOSSARY.md).
+Status: **beschlossen (Dezember 2026); umgesetzt sind die Arbeitspakete 1 bis 5 und 8**. Zurückgestellte und verworfene Ideen: [ideen.md](ideen.md). Begriffe: [Glossar](../GLOSSARY.md).
 
 ## Fragetypen und Kategorien
 
@@ -8,7 +8,7 @@ Vier neue **Kategorien**, damit in jeder **Runde** nur eine Regel gilt. Mit dann
 
 | Kategorie | Inhalt | Wertung |
 | --- | --- | --- |
-| Bilderrätsel | Flagge, Umriss, Wappen, Kunstwerk, Stadtplan; Bild und vier Antworten | wie heute |
+| Bilderrätsel | Flagge, Umriss, Wappen, Markenlogo, Kunstwerk, Stadtplan; Bild und vier Antworten | wie heute |
 | Zoom | **Zoomfrage**: Ausschnitt, der sich bis zum ganzen Bild weiten darf | **Duellfrage**: unter den richtigen Antworten gewinnt die schnellere |
 | Schätzen | **Schätzfrage**: Regler zwischen zwei Grenzwerten | **Duellfrage**: wer näher dran ist |
 | Reihenfolge | Vier Einträge sortieren | richtig nur, wenn alles stimmt |
@@ -21,7 +21,8 @@ Außerdem kommen in die **bestehenden** Kategorien Fragen mit vier Antworten: Re
 | --- | --- | --- |
 | Flagge | Wikimedia Commons, meist gemeinfrei | Höchstens rund 200 Fragen; ähnliche Flaggen als falsche Antworten wählen |
 | Umriss | [Natural Earth](https://www.naturalearthdata.com/), gemeinfrei | Kleinstaaten sind als Umriss kaum erkennbar |
-| Wappen | Commons, Lizenz je Datei | Hoheitszeichen sind auch bei freier Bildlizenz rechtlich geschützt; **vor der Umsetzung klären** |
+| Wappen | Commons, Lizenz je Datei | Hoheitszeichen sind auch bei freier Bildlizenz rechtlich geschützt; nur Bund, Länder und Staaten ohne die Schweiz ([ADR 0009](adr/0009-wappen-und-markenlogos.md)) |
+| Markenlogo | Commons, gemeinfreie Dateien | Nur schlichte Zeichen ohne Markennamen; Marken bleiben geschützt ([ADR 0009](adr/0009-wappen-und-markenlogos.md)) |
 | Kunstwerk | Wikidata und Commons, gemeinfreie Gemälde | Bekannte Werke sind leicht, unbekannte reines Raten; Trennschärfe beobachten |
 | Stadtplan | OpenStreetMap-Daten (ODbL) | Selbst ohne Beschriftung rendern, keine Kacheln von tile.openstreetmap.org herunterladen; „© OpenStreetMap“ am Bild |
 | Zoom | Commons-Fotos, meist CC BY oder BY-SA | Urheber je Bild nennen |
@@ -89,8 +90,8 @@ Jedes Paket läuft in eigenem Branch und eigenem Chat.
 | 1 | Fragetyp-Fähigkeiten der Clients und Update-Hinweis; **zuerst veröffentlichen** | – | |
 | 2 | Bild-Grundlage: speichern, ausliefern, Lizenzangabe, Meldung und Korrektur | 1 | |
 | 3 | Kategorie „Bilderrätsel“ mit Flaggen und Umrissen | 2 | |
-| 4 | Kunstwerke, Stadtpläne, Wappen | 3 | Rechtslage bei Wappen |
-| 5 | Wertung im Duell (Punkt erst, wenn beide geantwortet haben) | 1 | |
+| 4 | Kunstwerke, Stadtpläne, Wappen, Markenlogos | 3 | |
+| 5 | Wertung im Duell (Punkt erst, wenn beide geantwortet haben) | 1 | Zwischenstand und Ergebnisanzeige |
 | 6 | Kategorie „Schätzen“ mit Regler | 5 | Grenzwerte (nicht so wählen, dass die Lösung in der Mitte liegt), lineare oder logarithmische Skala |
 | 7 | Kategorie „Zoom“ | 2, 5 | Ablauf des Zooms, Vorladen des Bildes |
 | 8 | Kategorie „Reihenfolge“ | 1 | |

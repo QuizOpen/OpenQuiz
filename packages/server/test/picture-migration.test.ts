@@ -5,13 +5,22 @@ import type { Db } from '../src/db/types';
 import { importQuestions, type ImportFile } from '../src/questions';
 import { MIGRATIONS_DIR, createTestEnv } from './helpers';
 
-// Migration 0044 legt die Kategorie „Bilderrätsel“ an und spielt data/questions/*-bilder.json auf bestehenden Instanzen ein.
-const sql = readFileSync(join(MIGRATIONS_DIR, '0044_picture_puzzles.sql'), 'utf8');
-const [de, en] = (['de', 'en'] as const).map(
-  (l) => JSON.parse(readFileSync(new URL(`../../../data/questions/${l}-bilder.json`, import.meta.url), 'utf8')) as ImportFile,
-) as [ImportFile, ImportFile];
-const TOTAL = de.questions.length + en.questions.length;
-const IMAGES = new Set(de.questions.map((q) => q.image!.file)).size;
+// Die Migrationen des Bilderrätsels spielen die Dateien aus data/questions auf bestehenden Instanzen ein: 0044 legt die
+// Kategorie an und bringt Flaggen und Umrisse, 0048 Wappen, Logos, Kunstwerke und Stadtpläne.
+const migration = (name: string) => readFileSync(join(MIGRATIONS_DIR, name), 'utf8');
+const category = migration('0044_picture_puzzles.sql');
+const load = (name: string) =>
+  JSON.parse(readFileSync(new URL(`../../../data/questions/${name}.json`, import.meta.url), 'utf8')) as ImportFile;
+
+const MIGRATIONS = [
+  { title: 'Migration 0044 (Flaggen und Umrisse)', file: '0044_picture_puzzles.sql', topics: ['bilder'] },
+  {
+    title: 'Migration 0048 (Wappen, Logos, Kunstwerke, Stadtpläne)',
+    file: '0048_more_picture_puzzles.sql',
+    topics: ['wappen', 'logos', 'gemaelde', 'stadtplaene'],
+  },
+];
+const de = load('de-bilder');
 
 let db: Db;
 
@@ -34,8 +43,19 @@ const stored = async () =>
       ORDER BY q.language, v.image, v.text`,
   )).rows;
 
-describe('Migration 0044 (Bilderrätsel)', () => {
-  it('legt in einer neuen Datenbank nur die Kategorie an, die Fragen kommen über die Erstbefüllung', async () => {
+describe.each(MIGRATIONS)('$title', ({ file, topics }) => {
+  const sql = migration(file);
+  const files = (['de', 'en'] as const).flatMap((language) => topics.map((topic) => load(`${language}-${topic}`)));
+  const total = files.reduce((sum, f) => sum + f.questions.length, 0);
+  const images = new Set(files.flatMap((f) => f.questions.map((q) => q.image!.file))).size;
+
+  /** Die Kategorie stammt aus 0044; vor der Erstbefüllung legt diese Migration nichts sonst an. */
+  const prepare = async () => {
+    if (sql !== category) await db.exec(category);
+  };
+
+  it('legt in einer neuen Datenbank keine Fragen an, die kommen über die Erstbefüllung', async () => {
+    await prepare();
     await db.exec(sql);
     const { rows } = await db.query<{ question_type: string }>("SELECT question_type FROM categories WHERE id = 'bilderraetsel'");
     expect(rows).toEqual([{ question_type: 'image' }]);
@@ -44,25 +64,27 @@ describe('Migration 0044 (Bilderrätsel)', () => {
   });
 
   it('legt auf einer bestehenden Instanz alles so an wie der Import, auch bei wiederholtem Lauf', async () => {
-    await db.exec(sql);
-    for (const file of [de, en]) await importQuestions(db, file, { status: 'approved' });
+    await db.exec(category);
+    for (const f of files) await importQuestions(db, f, { status: 'approved' });
     const imported = await stored();
+    expect(imported).toHaveLength(total);
 
     db = await emptyDb();
+    await prepare();
     await finishInitialImport();
     await db.exec(sql);
     await db.exec(sql);
-    expect(await count('questions')).toBe(TOTAL);
-    expect(await count('images')).toBe(IMAGES);
+    expect(await count('questions')).toBe(total);
+    expect(await count('images')).toBe(images);
     expect(await stored()).toEqual(imported);
   });
 
   it('doppelt nichts, was schon von Hand importiert wurde', async () => {
-    await db.exec(sql);
+    await prepare();
     await finishInitialImport();
-    await importQuestions(db, de, { status: 'approved' });
+    for (const f of files.filter((f) => f.language === 'de')) await importQuestions(db, f, { status: 'approved' });
     await db.exec(sql);
-    expect(await count('questions')).toBe(TOTAL);
+    expect(await count('questions')).toBe(total);
   });
 });
 

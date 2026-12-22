@@ -46,6 +46,10 @@ die Datei selbst: [../images/README.md](../images/README.md).
 Staaten nach Weltbank 2024 samt Taiwan und alle in Europa) und 120 Umrisse (alle Staaten ab 100.000 km² und 15 kleinere mit markanter Form). Bestehende
 Instanzen bekommen sie mit der Migration `0044_picture_puzzles.sql`.
 
+Zur selben Kategorie gehören `{de,en}-wappen.json` (36), `-logos.json` (103), `-gemaelde.json` (83 Kunstwerke) und
+`-stadtplaene.json` (46), erzeugt mit `scripts/questions/picture_more_build.py`; Migration
+`0048_more_picture_puzzles.sql`.
+
 ## Reihenfolge-Fragen
 
 Fragen einer Kategorie mit Fragetyp `order` haben statt `correct` und `wrong` die vier Einträge in der richtigen Folge
@@ -88,6 +92,7 @@ Jede Frage trägt ihre Quelle im Feld `source`.
 | `de-order.json` / `en-order.json` | 322 / 322 | Reihenfolge-Fragen aus [Wikidata](https://www.wikidata.org), Tiergewichte aus [EltonTraits 1.0](https://doi.org/10.6084/m9.figshare.c.3306933) (je zur Hälfte nach Jahreszahlen – Filme, Bücher, Spiele, Gemälde, Personen, Ereignisse, Bauwerke, Firmen, Kanzler, Präsidenten – und nach Größen – Höhen von Bergen und Bauwerken, Flächen von Ländern und Inseln, Einwohnerzahlen, Flusslängen, Filmlängen, Tiergewichte, Ordnungszahlen, Planeten, Lage von Städten), erzeugt mit `scripts/questions/order_build.py` | CC0 1.0 |
 | `de-learnclash.json` / `en-learnclash.json` | 51 / 69 | [LearnClash Open Trivia](https://github.com/Pluxia-GmbH/learnclash-open-trivia): kuratierte Auswahl, Antworten gekürzt, falsche Antworten ergänzt | CC BY 4.0 |
 | `de-wikidata.json` / `en-wikidata.json` | 515 / 646 | Aus [Wikidata](https://www.wikidata.org) erzeugt (Hauptstädte, Währungen, Elemente, Romane, Gemälde, Opern, Filme, Monde, Berge, Welterbe, Literaturnobelpreis, Landeshauptstädte, Flüsse) | CC0 1.0 |
+| `de-wappen.json`, `-logos.json`, `-gemaelde.json`, `-stadtplaene.json` (ebenso `en-`) | 268 / 268 | Eigene Bildfragen zu Wappen, Markenlogos und Kunstwerken ([Wikimedia Commons](https://commons.wikimedia.org/), [Wikidata](https://www.wikidata.org)) und Stadtplänen ([© OpenStreetMap](https://www.openstreetmap.org/copyright)) | Fragen CC BY-SA 4.0; Bilder gemeinfrei, einige Wappen CC BY-SA, Stadtpläne ODbL 1.0 |
 | `de-bilder.json` / `en-bilder.json` | 247 / 247 | Eigene Bildfragen zu Flaggen ([Wikimedia Commons](https://commons.wikimedia.org/)) und Länderumrissen ([Natural Earth](https://www.naturalearthdata.com/), Grenzen in deutscher Sicht); Bilder gemeinfrei, erzeugt mit `scripts/questions/picture_build.py` | Fragen CC BY-SA 4.0, Bilder gemeinfrei |
 | `en-opentdb.json` | 2349 | [Open Trivia Database](https://opentdb.com), nur geprüfte Fragen; ohne zeitabhängige, „All of the above“- und sehr spezielle Popkultur-Fragen | CC BY-SA 4.0 |
 | `de-opentdb.json` | 1229 | Open Trivia Database, ins Deutsche übersetzt (deutsche Werktitel, metrische Einheiten) und für ein deutsches Publikum ausgewählt | CC BY-SA 4.0 |
