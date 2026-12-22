@@ -32,6 +32,9 @@ export async function loadBalancing(db: Queryable): Promise<{ config: BalancingC
   return { config: { ...DEFAULT_BALANCING_CONFIG, ...rows[0]?.value }, minAnswers: stats.minAnswers };
 }
 
+/** Antworten, für die „richtig“ etwas heißt (SQL über `answer_log l`): Schätzfragen haben keine Trefferquote. */
+const WITH_RATE = `l.duel IS DISTINCT FROM 'estimate'`;
+
 const rate = (correct: number, answers: number): number | null => (answers > 0 ? correct / answers : null);
 
 /**
@@ -53,6 +56,7 @@ function statsCte(where: string, minParam: string): string {
   cur AS (
     SELECT l.question_id, l.elo, l.correct, l.choice, l.elapsed_ms, l.game_id, l.slot
       FROM answer_log l JOIN target t ON t.question_id = l.question_id AND t.version = l.version
+     WHERE ${WITH_RATE}
   ),
   agg AS (
     SELECT question_id,
@@ -73,7 +77,7 @@ function statsCte(where: string, minParam: string): string {
   ),
   total AS (
     SELECT l.question_id, count(*)::int AS n, (count(*) FILTER (WHERE l.correct))::int AS c
-      FROM answer_log l JOIN target t ON t.question_id = l.question_id GROUP BY l.question_id
+      FROM answer_log l JOIN target t ON t.question_id = l.question_id WHERE ${WITH_RATE} GROUP BY l.question_id
   ),
   stats_rows AS (
     SELECT t.*,
@@ -192,7 +196,7 @@ export async function adminStatsOverview(
   // Antworten im Zeitraum aus Partien der gewählten Sprache. Die Kategorien teilen sich alle Sprachen,
   // `categories.language` sagt deshalb nichts darüber, in welcher Sprache gespielt wurde.
   const window = `answer_log l JOIN games g ON g.id = l.game_id
-                  WHERE l.answered_at >= $1 AND ($2::text IS NULL OR g.language = $2)`;
+                  WHERE l.answered_at >= $1 AND ($2::text IS NULL OR g.language = $2) AND ${WITH_RATE}`;
 
   const [players, modes, categories, top] = await Promise.all([
     deps.db.query<Record<string, any>>(
@@ -233,7 +237,7 @@ export async function adminStatsOverview(
          FROM answer_log l
          JOIN games g ON g.id = l.game_id
          JOIN accounts a ON a.id = l.account_id
-        WHERE l.answered_at >= $1 AND ($2::text IS NULL OR g.language = $2)
+        WHERE l.answered_at >= $1 AND ($2::text IS NULL OR g.language = $2) AND ${WITH_RATE}
         GROUP BY a.id ORDER BY count(*) DESC, a.id LIMIT 50`,
       [since, language],
     ),

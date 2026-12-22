@@ -26,7 +26,7 @@ describe('Statistik eines Spielers', () => {
     const { inviteCode } = await createFriendGame(deps, a);
     await joinFriendGame(deps, inviteCode, b); // laufende Partie zählt nicht
     expect(await getPlayerStats(deps.db, a, '2026-01-01')).toEqual({
-      played: 0, won: 0, lost: 0, drawn: 0, answers: 0, correct: 0, accuracy: null, categories: [],
+      played: 0, won: 0, lost: 0, drawn: 0, answers: 0, correct: 0, accuracy: null, categories: [], mastery: [],
       mostChosen: null, leastChosen: null, mostWonAgainst: [], mostLostAgainst: [],
     });
   });

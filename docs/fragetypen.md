@@ -1,6 +1,6 @@
 # Neue Fragetypen ohne Ton
 
-Status: **beschlossen (Dezember 2026); umgesetzt sind die Arbeitspakete 1 bis 3**. Zurückgestellte und verworfene Ideen: [ideen.md](ideen.md). Begriffe: [Glossar](../GLOSSARY.md).
+Status: **beschlossen (Dezember 2026); umgesetzt sind die Arbeitspakete 1 bis 3 und 5**. Zurückgestellte und verworfene Ideen: [ideen.md](ideen.md). Begriffe: [Glossar](../GLOSSARY.md).
 
 ## Fragetypen und Kategorien
 
@@ -38,7 +38,20 @@ Begründung: [ADR 0007](adr/0007-duellfragen.md).
 - Der erste **Spieler** sieht den Punkt als „offen“, bis der zweite geantwortet hat. Beim Zoom erfährt er sofort, ob seine Antwort richtig war.
 - Zoomfragen zählen wie bisher für **Trefferquote**, **Band**, **Trennschärfe** und **Meisterschaft**.
 - Schätzfragen zählen nicht für Trefferquote, Band und Trennschärfe: Im Schnitt gewinnt jeder etwa die Hälfte, egal wie schwer die Frage ist. Ein gewonnener Punkt zählt für die Meisterschaft.
-- Die Zeit beim Zoom misst der Client. Der Server nimmt sie nur an, wenn sie nicht über seiner eigenen Messung liegt und höchstens 2 s darunter.
+- Die Zeit beim Zoom misst der Client. Der Server nimmt sie nur an, wenn sie nicht über seiner eigenen Messung liegt und höchstens 2 s darunter; sonst zählt seine eigene.
+- Verfällt die Partie oder gibt jemand auf, während erst einer geantwortet hat, bekommt dieser den offenen Punkt (beim Zoom nur bei richtiger Antwort). In abgebrochenen Partien zählt nichts.
+
+### Zwischenstand und Ergebnis
+
+- Der Stand zählt nur entschiedene Punkte. Dass ein Punkt offen ist, zeigt allein die Rundenübersicht (◐).
+- Sobald beide geantwortet haben, stehen beide an der Antwort: beim Zoom die Avatare mit ihrer Zeit, beim Schätzen auf dem Regler (**mit Paket 6**). Darunter steht, wer den Punkt hat. Dasselbe gilt im Rückblick.
+
+### Für die Pakete 6 und 7
+
+- Eine Kategorie ist über `categories.question_type` eine Duellkategorie: `zoom` oder `estimate`.
+- Der richtige Wert einer Schätzfrage steht in `question_versions.estimate_target`; ohne ihn kommt die Frage nicht ins Spiel. Grenzwerte, Skala, Import und die Pflicht zu vier Antworten sind noch offen.
+- Die Antwort schickt `estimate` (Schätzen, `choice` ist `null`) oder `choice` mit `clientMs` (Zoom). Vergleich, Punkte und Zeiten liefert die API in `duel`, in der Spielsicht als `point` je Antwort.
+- Erst mit der Anzeige kommt der Fragetyp in `SUPPORTED_QUESTION_TYPES`.
 
 In Kauf genommen: Mit Entwicklerwerkzeugen lässt sich das ganze Bild sofort sehen, und Schnelligkeit benachteiligt langsame Leser, eingeschränkte Motorik und Screenreader, auch beim **Elo**.
 
@@ -70,7 +83,7 @@ Jedes Paket läuft in eigenem Branch und eigenem Chat.
 | 2 | Bild-Grundlage: speichern, ausliefern, Lizenzangabe, Meldung und Korrektur | 1 | |
 | 3 | Kategorie „Bilderrätsel“ mit Flaggen und Umrissen | 2 | |
 | 4 | Kunstwerke, Stadtpläne, Wappen | 3 | Rechtslage bei Wappen |
-| 5 | Wertung im Duell (Punkt erst, wenn beide geantwortet haben) | 1 | Zwischenstand und Ergebnisanzeige |
+| 5 | Wertung im Duell (Punkt erst, wenn beide geantwortet haben) | 1 | |
 | 6 | Kategorie „Schätzen“ mit Regler | 5 | Grenzwerte (nicht so wählen, dass die Lösung in der Mitte liegt), lineare oder logarithmische Skala |
 | 7 | Kategorie „Zoom“ | 2, 5 | Ablauf des Zooms, Vorladen des Bildes |
 | 8 | Kategorie „Reihenfolge“ | 1 | Bedienung beim Sortieren, Zeitlimit |

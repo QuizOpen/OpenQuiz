@@ -2,6 +2,7 @@ import { randomBytes } from 'node:crypto';
 import { IMAGE_COLUMNS, IMAGE_JOIN, mapImage, openImage, type ImageCredit, type QuestionImage } from '../questions/images';
 import {
   answerOrder,
+  answerPoint,
   bandOf,
   GAME_CONFIG,
   GameRuleError,
@@ -13,6 +14,8 @@ import {
   createGame,
   currentActor,
   dayKey,
+  duelKindOf,
+  ESTIMATE_QUESTION_TYPE,
   forfeit as coreForfeit,
   localHour,
   markLastCallSent,
@@ -28,7 +31,10 @@ import {
   TEXT_QUESTION_TYPE,
   startQuestion as coreStartQuestion,
   toPlayerView,
+  type AnswerExtra,
+  type DuelKind,
   type GameState,
+  type Point,
   type PlayerStanding,
   type PoolQuestion,
   type Slot,
@@ -749,23 +755,39 @@ async function loadPoolForCategory(
     id: string;
     category_id: string;
     correct_index: number;
+    question_type: string;
+    estimate_target: number | null;
     version: number;
     answers: number | null;
     correct: number | null;
     seen: boolean;
     expired: boolean;
   }>(
-    `SELECT q.id, q.category_id, v.correct_index, v.version, t.answers, t.correct, (q.expires_at <= $5) AS expired,
+    `SELECT q.id, q.category_id, v.correct_index, c.question_type, v.estimate_target, v.version, t.answers, t.correct,
+            (q.expires_at <= $5) AS expired,
             EXISTS (SELECT 1 FROM seen_questions s
                      WHERE s.question_id = q.id AND s.account_id IN ($3::uuid, $4::uuid)) AS seen
        FROM questions q
        JOIN question_versions v ON v.question_id = q.id AND v.version = q.current_version
+       JOIN categories c ON c.id = q.category_id
        LEFT JOIN answer_tallies t ON t.question_id = q.id AND t.version = q.current_version
-      WHERE q.status = 'approved' AND q.language = $1 AND q.category_id = $2`,
-    [language, categoryId, players[0], players[1], now],
+      WHERE q.status = 'approved' AND q.language = $1 AND q.category_id = $2
+        -- Ohne richtigen Wert ließe sich eine Schätzfrage nicht werten.
+        AND (c.question_type <> $6 OR v.estimate_target IS NOT NULL)`,
+    [language, categoryId, players[0], players[1], now, ESTIMATE_QUESTION_TYPE],
   );
   return {
-    pool: rows.map((r) => ({ id: r.id, categoryId: r.category_id, correctIndex: r.correct_index, version: r.version })),
+    pool: rows.map((r) => {
+      const duel = duelKindOf(r.question_type);
+      return {
+        id: r.id,
+        categoryId: r.category_id,
+        correctIndex: r.correct_index,
+        version: r.version,
+        ...(duel ? { duel } : {}),
+        ...(duel === 'estimate' ? { target: r.estimate_target! } : {}),
+      };
+    }),
     expired: new Set(rows.filter((r) => r.expired).map((r) => r.id)),
     tallies: new Map(rows.map((r) => [r.id, { answers: r.answers ?? 0, correct: r.correct ?? 0 }])),
     seen: new Set(rows.filter((r) => r.seen).map((r) => r.id)),
@@ -889,9 +911,42 @@ export interface AnswerOutcome {
    * Erst nach der eigenen Antwort bekannt, damit sie nichts verrät.
    */
   opponentAnswer: { choice: number | null } | null;
+  /** Der Vergleich einer Duellfrage, sonst `null`. */
+  duel: DuelOutcome | null;
   /** Titel, Quelle und Lizenz des Bilds einer Bildfrage, erst jetzt. */
   imageCredit: ImageCredit | null;
   game: GameDetail;
+}
+
+/** Was ein Spieler zu einer Duellfrage beigetragen hat. */
+export interface DuelSide {
+  /** `null`, solange der Punkt offen ist. */
+  point: Point;
+  elapsedMs: number;
+  /** Nur bei Schätzfragen: der gewählte Wert, `null` ohne Antwort. */
+  estimate: number | null;
+}
+
+export interface DuelOutcome {
+  kind: DuelKind;
+  /** Der richtige Wert einer Schätzfrage, sonst `null`. */
+  target: number | null;
+  mine: DuelSide;
+  /** `null`, solange der Gegner die Frage nicht gespielt hat. */
+  theirs: DuelSide | null;
+}
+
+/** Der Vergleich aus Sicht eines Spielers; er muss die Frage selbst beantwortet haben. */
+function duelOutcome(state: GameState, roundIndex: number, questionIndex: number, slot: Slot): DuelOutcome | null {
+  const round = state.rounds[roundIndex]!;
+  const { duel, target } = round.questions[questionIndex]!;
+  if (!duel) return null;
+  const side = (s: Slot): DuelSide | null => {
+    const answer = round.answers[s][questionIndex];
+    if (!answer) return null;
+    return { point: answerPoint(state, roundIndex, questionIndex, s), elapsedMs: answer.elapsedMs, estimate: answer.estimate ?? null };
+  };
+  return { kind: duel, target: target ?? null, mine: side(slot)!, theirs: side(other(slot)) };
 }
 
 /** Beantwortet die gestartete Frage; `choice` ist die angezeigte Position oder `null` ohne Antwort. */
@@ -900,19 +955,26 @@ export async function submitAnswer(
   gameId: string,
   accountId: string,
   choice: number | null,
+  extra: AnswerExtra = {},
 ): Promise<AnswerOutcome> {
   const result = await move(deps, gameId, accountId, async ({ tx, game, slot, state, now }) => {
     const { roundIndex, questionIndex, question } = openQuestion(state, slot);
     const order = answerDisplayOrder(game.id, slot, roundIndex, questionIndex);
     // Gewertet wird der gespeicherte Index; eine unbekannte Position lehnt core als ungültig ab.
     const stored = choice === null ? null : (order[choice] ?? -1);
-    const res = coreAnswerQuestion(state, slot, stored, now.getTime());
+    const res = coreAnswerQuestion(state, slot, stored, now.getTime(), extra);
     const theirs = res.state.rounds[roundIndex]!.answers[other(slot)][questionIndex];
     const opponentAnswer = theirs ? { choice: theirs.choice === null ? null : order.indexOf(theirs.choice) } : null;
     const imageCredit = (await loadPlayedVersion(tx, question)).image?.credit ?? null;
     return {
       state: res.state,
-      value: { ...res.result, correctIndex: order.indexOf(res.result.correctIndex), opponentAnswer, imageCredit },
+      value: {
+        ...res.result,
+        correctIndex: order.indexOf(res.result.correctIndex),
+        opponentAnswer,
+        duel: duelOutcome(res.state, roundIndex, questionIndex, slot),
+        imageCredit,
+      },
       // Nur eine selbst gewählte Antwort zählt für die Serie, ein Zeitablauf nicht.
       after: res.result.timedOut ? undefined : () => recordStreakDay(tx, accountId, now, cfg(deps).timeZone),
     };
@@ -1148,6 +1210,8 @@ export interface ReviewedQuestion {
   correct: boolean;
   /** Wahl des Gegners in derselben (gespeicherten) Reihenfolge wie `answers`; `null`, solange er die Frage nicht gespielt hat. */
   opponentAnswer: { choice: number | null } | null;
+  /** Der Vergleich einer Duellfrage, sonst `null`. */
+  duel: DuelOutcome | null;
 }
 
 /**
@@ -1179,6 +1243,7 @@ export async function getRoundReview(deps: GameDeps, gameId: string, accountId: 
         myChoice: a.choice,
         correct: a.correct,
         opponentAnswer: theirs ? { choice: theirs.choice } : null,
+        duel: duelOutcome(state, roundIndex, i, slot),
       });
     }
     return result;

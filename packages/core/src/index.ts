@@ -1,4 +1,5 @@
 export * from './config';
+export * from './duel';
 export * from './elo';
 export * from './game';
 export * from './random';
