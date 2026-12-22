@@ -316,6 +316,7 @@ export function createApp(ctx: ApiContext) {
     answers: z.array(z.string().max(200)).length(4),
     correctIndex: z.number().int().min(0).max(3),
     source: z.string().max(300).nullish().transform((v) => v ?? null),
+    imageAlt: z.string().max(400).nullish(),
   });
 
   const uuid = (c: Context, name: string) => idSchema.parse(c.req.param(name));

@@ -20,6 +20,18 @@ _Avoid_: Spielmodus, Modus, Fragenformat
 Was in einer **Partie** über den Sieg entscheidet: einer je richtig beantworteter Frage, bei **Duellfragen** höchstens einer je Frage.
 _Avoid_: Score
 
+**Bildfrage**:
+Eine Frage mit Bild. Das Bild liefert OpenQuiz selbst unter einem Namen aus, der nichts verrät; Bildfragen legt nur das Projekt an.
+_Avoid_: Fotofrage, Medienfrage
+
+**Bildnachweis**:
+Urheber, Lizenz, Titel und Quelle eines Bilds. Während der Frage steht davon nur, was die Lizenz verlangt; der Rest folgt mit der Antwort.
+_Avoid_: Credit, Attribution, Copyright-Zeile
+
+**Alternativtext**:
+Die Beschreibung des Bilds einer **Bildfrage** für Screenreader. Er nennt die Lösung nicht.
+_Avoid_: Alt-Text, Bildunterschrift
+
 **Duellfrage**:
 Eine Frage, deren **Punkt** vom Vergleich beider **Spieler** abhängt und deshalb erst feststeht, wenn beide geantwortet haben. Bei Gleichstand bekommen ihn beide.
 _Avoid_: Vergleichsfrage, Battle-Frage

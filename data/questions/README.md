@@ -23,6 +23,25 @@ Fragen werden als JSON importiert (`npm run import-questions -w @openquiz/api --
 - `en-seed.json` enthält 120 englische Startfragen (10 je Kategorie) unter CC BY-SA 4.0: überwiegend Übersetzungen
   der deutschen Fragen; Deutschland-spezifische Fragen sind durch international bekannte ersetzt.
 
+## Bildfragen
+
+Fragen einer Kategorie mit Fragetyp `image` haben zusätzlich `image`, alle anderen nie:
+
+```json
+{
+  "category": "<Bilderkategorie>", "text": "Welches Land hat diese Flagge?", "correct": "…", "wrong": ["…", "…", "…"],
+  "image": {
+    "file": "<32 Hex-Zeichen>.webp", "alt": "Flagge mit drei senkrechten Streifen", "width": 640, "height": 427,
+    "license": "CC BY-SA 4.0", "author": "Name", "title": "Titel der Vorlage",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:…", "modified": true
+  }
+}
+```
+
+`file`, `alt`, `width`, `height` und `license` sind Pflicht, `author` bei allen Lizenzen außer `PD` und `CC0 1.0`.
+`alt` darf die richtige Antwort nicht nennen. Doppelt ist eine Frage nur bei gleichem Text und gleichem Bild. Regeln für
+die Datei selbst: [../images/README.md](../images/README.md).
+
 ## Erstbefüllung
 
 Startet die App mit einer leeren Datenbank, importiert sie alle Dateien in diesem Ordner, freigegeben (siehe

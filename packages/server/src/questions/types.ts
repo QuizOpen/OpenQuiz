@@ -3,6 +3,7 @@ import type { Db } from '../db/types';
 import { DomainError } from '../errors';
 import type { Message, MessageParams } from '../messages';
 import type { QuestionStats } from '../stats/types';
+import type { QuestionImage } from './images';
 
 export type QuestionErrorCode =
   | 'forbidden'
@@ -33,12 +34,16 @@ export interface QuestionContent {
   answers: [string, string, string, string];
   correctIndex: number;
   source: string | null;
+  /** Nur bei Bildfragen. Ein Beitrag kann den Alternativtext ändern, das Bild nicht. */
+  image: QuestionImage | null;
 }
 
 export interface QuestionInput extends Partial<Pick<QuestionContent, 'source'>> {
   text: string;
   answers: string[];
   correctIndex: number;
+  /** Neuer Alternativtext einer Bildfrage; ohne Angabe bleibt der bisherige. */
+  imageAlt?: string | null;
 }
 
 export { QUESTION_STATUSES, type QuestionStatus } from '@openquiz/core';

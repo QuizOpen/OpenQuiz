@@ -1,4 +1,5 @@
 import { randomBytes } from 'node:crypto';
+import { IMAGE_COLUMNS, IMAGE_JOIN, mapImage, openImage, type ImageCredit, type QuestionImage } from '../questions/images';
 import {
   answerOrder,
   bandOf,
@@ -772,15 +773,18 @@ async function loadPoolForCategory(
 }
 
 /** Text und Antworten in der Fassung, die in dieser Partie gilt (ältere Partien: die aktuelle). */
-async function loadPlayedVersion(tx: Queryable, question: PoolQuestion): Promise<{ text: string; answers: string[] }> {
-  const { rows } = await tx.query<{ text: string; answers: string[] }>(
-    `SELECT v.text, v.answers FROM question_versions v
+async function loadPlayedVersion(
+  tx: Queryable,
+  question: PoolQuestion,
+): Promise<{ text: string; answers: string[]; image: QuestionImage | null }> {
+  const { rows } = await tx.query<Record<string, any>>(
+    `SELECT v.text, v.answers, ${IMAGE_COLUMNS} FROM question_versions v ${IMAGE_JOIN}
       WHERE v.question_id = $1
         AND v.version = COALESCE($2::int, (SELECT current_version FROM questions WHERE id = $1))`,
     [question.id, question.version ?? null],
   );
   if (!rows[0]) throw new GameError('not_found', 'Frage nicht gefunden');
-  return rows[0];
+  return { text: rows[0].text, answers: rows[0].answers, image: mapImage(rows[0]) };
 }
 
 export async function chooseCategory(
@@ -866,6 +870,7 @@ export async function startQuestion(
         categoryId,
         text: content.text,
         answers: order.map((i) => content.answers[i]!),
+        image: content.image && openImage(content.image),
         secondsLimit: GAME_CONFIG.secondsPerQuestion,
         secondsLeft: Math.round(msLeft / 100) / 10,
       },
@@ -884,6 +889,8 @@ export interface AnswerOutcome {
    * Erst nach der eigenen Antwort bekannt, damit sie nichts verrät.
    */
   opponentAnswer: { choice: number | null } | null;
+  /** Titel, Quelle und Lizenz des Bilds einer Bildfrage, erst jetzt. */
+  imageCredit: ImageCredit | null;
   game: GameDetail;
 }
 
@@ -895,16 +902,17 @@ export async function submitAnswer(
   choice: number | null,
 ): Promise<AnswerOutcome> {
   const result = await move(deps, gameId, accountId, async ({ tx, game, slot, state, now }) => {
-    const { roundIndex, questionIndex } = openQuestion(state, slot);
+    const { roundIndex, questionIndex, question } = openQuestion(state, slot);
     const order = answerDisplayOrder(game.id, slot, roundIndex, questionIndex);
     // Gewertet wird der gespeicherte Index; eine unbekannte Position lehnt core als ungültig ab.
     const stored = choice === null ? null : (order[choice] ?? -1);
     const res = coreAnswerQuestion(state, slot, stored, now.getTime());
     const theirs = res.state.rounds[roundIndex]!.answers[other(slot)][questionIndex];
     const opponentAnswer = theirs ? { choice: theirs.choice === null ? null : order.indexOf(theirs.choice) } : null;
+    const imageCredit = (await loadPlayedVersion(tx, question)).image?.credit ?? null;
     return {
       state: res.state,
-      value: { ...res.result, correctIndex: order.indexOf(res.result.correctIndex), opponentAnswer },
+      value: { ...res.result, correctIndex: order.indexOf(res.result.correctIndex), opponentAnswer, imageCredit },
       // Nur eine selbst gewählte Antwort zählt für die Serie, ein Zeitablauf nicht.
       after: res.result.timedOut ? undefined : () => recordStreakDay(tx, accountId, now, cfg(deps).timeZone),
     };
@@ -1133,6 +1141,8 @@ export interface ReviewedQuestion {
   categoryId: string;
   text: string;
   answers: string[];
+  /** Nur bei Bildfragen, mit allen Angaben: Die Runde ist beantwortet. */
+  image: QuestionImage | null;
   correctIndex: number;
   myChoice: number | null;
   correct: boolean;
@@ -1164,6 +1174,7 @@ export async function getRoundReview(deps: GameDeps, gameId: string, accountId: 
         categoryId: round.categoryId!,
         text: content.text,
         answers: content.answers,
+        image: content.image,
         correctIndex: q.correctIndex,
         myChoice: a.choice,
         correct: a.correct,

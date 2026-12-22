@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
-  import { api, type ApiOutput } from '#lib/api.ts';
+  import { api, imageUrl, type ApiOutput } from '#lib/api.ts';
   import { session } from '#lib/session.svelte.ts';
   import StatsLine from '#lib/StatsLine.svelte';
   import QuestionView from '#lib/QuestionView.svelte';
@@ -64,7 +64,7 @@
   }
 
   async function copyForClaude(key: string, questions: Reported[]) {
-    if (await copyText(claudePrompt(t('review.claudePrompt'), questions))) {
+    if (await copyText(claudePrompt(t('review.claudePrompt'), questions, (file) => new URL(imageUrl(file), location.href).href))) {
       copied = key;
       error = '';
       clearTimeout(copiedTimer);

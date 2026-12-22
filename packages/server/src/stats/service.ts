@@ -1,6 +1,7 @@
 import { DEFAULT_BALANCING_CONFIG, type BalancingConfig } from '@openquiz/core';
 import type { Queryable } from '../db/types';
 import { nowOf, requirePermission } from '../questions/roles';
+import { IMAGE_COLUMNS, IMAGE_JOIN, mapImage } from '../questions/images';
 import {
   DEFAULT_STATS_CONFIG,
   type QuestionStats,
@@ -44,8 +45,9 @@ function statsCte(where: string, minParam: string): string {
   return `
   WITH target AS (
     SELECT q.id AS question_id, q.current_version AS version, q.category_id, q.language, q.status,
-           v.text, v.answers, v.correct_index
+           v.text, v.answers, v.correct_index, ${IMAGE_COLUMNS}
       FROM questions q JOIN question_versions v ON v.question_id = q.id AND v.version = q.current_version
+      ${IMAGE_JOIN}
      WHERE ${where}
   ),
   cur AS (
@@ -165,6 +167,7 @@ export async function adminQuestionStats(
       language: r.language,
       status: r.status,
       text: r.text,
+      image: mapImage(r),
       answers: r.answers,
       correctIndex: r.correct_index,
       stats: mapStats(r),

@@ -16,6 +16,7 @@ erDiagram
     accounts   ||--o{ question_reports  : "meldet"
     categories ||--o{ questions         : "enthält"
     questions  ||--o{ question_versions : "hat Fassungen"
+    images     |o--o{ question_versions : "zeigt"
     questions  ||--o{ contributions     : "betrifft"
     questions  ||--o{ question_reports  : "betrifft"
     games      ||--o{ answer_log        : "protokolliert"
@@ -125,6 +126,7 @@ erDiagram
     accounts          |o--o{ questions         : "legt an"
     questions         ||--o{ question_versions : "hat Fassungen"
     accounts          |o--o{ question_versions : "verfasst"
+    images            |o--o{ question_versions : "zeigt"
     question_versions ||--o{ contributions     : "wird vorgeschlagen"
     questions         ||--o{ contributions     : "betrifft"
     accounts          ||--o{ contributions     : "reicht ein"
@@ -164,6 +166,18 @@ erDiagram
         text license_note "optional"
         uuid authored_by FK "optional"
         timestamptz created_at
+        text image FK "optional, nur bei Bildfragen"
+        text image_alt "optional, genau dann mit image"
+    }
+    images {
+        text file PK "Name in data/images, folgt aus dem Inhalt"
+        integer width
+        integer height
+        text license
+        text author "optional"
+        text title "optional, erst nach der Antwort sichtbar"
+        text source_url "optional, erst nach der Antwort sichtbar"
+        boolean modified
     }
     contributions {
         uuid id PK

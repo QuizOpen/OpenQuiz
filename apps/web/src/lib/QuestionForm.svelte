@@ -1,7 +1,8 @@
 <script lang="ts">
   import { untrack } from 'svelte';
-  import type { Category, QuestionContent } from './api';
+  import type { Category, QuestionContent, QuestionDraft } from './api';
   import { categoryName, t } from './i18n.svelte';
+  import QuestionImage from './QuestionImage.svelte';
 
   interface Props {
     categories?: Category[];
@@ -10,7 +11,7 @@
     initial?: Partial<QuestionContent> & { categoryId?: string };
     submitLabel: string;
     busy?: boolean;
-    onsubmit: (value: QuestionContent & { categoryId: string }) => void;
+    onsubmit: (value: QuestionDraft & { categoryId: string }) => void;
   }
   let { categories = [], fixedCategory = false, initial = {}, submitLabel, busy = false, onsubmit }: Props = $props();
 
@@ -21,6 +22,9 @@
   let answers = $state<string[]>([...(start.initial.answers ?? ['', '', '', ''])]);
   let correctIndex = $state(start.initial.correctIndex ?? 0);
   let source = $state(start.initial.source ?? '');
+  /** Nur bei einer Bildfrage; das Formular wird dafür neu erzeugt. */
+  const image = start.initial.image ?? null;
+  let imageAlt = $state(image?.alt ?? '');
 
   function submit(e: Event) {
     e.preventDefault();
@@ -30,6 +34,7 @@
       answers: answers as QuestionContent['answers'],
       correctIndex,
       source: source.trim() || null,
+      ...(image ? { imageAlt } : {}),
     });
   }
 </script>
@@ -41,6 +46,13 @@
       <select id="qf-cat" bind:value={categoryId} required>
         {#each categories as c (c.id)}<option value={c.id}>{categoryName(c.id, c.name)}</option>{/each}
       </select>
+    </div>
+  {/if}
+  {#if image}
+    <QuestionImage {image} credit={image.credit} />
+    <div>
+      <label for="qf-alt">{t('qf.imageAlt')}</label>
+      <input id="qf-alt" bind:value={imageAlt} maxlength="300" required />
     </div>
   {/if}
   <div>

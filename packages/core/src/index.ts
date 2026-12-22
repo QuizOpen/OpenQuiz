@@ -13,3 +13,4 @@ export * from './balancing';
 export * from './avatar';
 export * from './clubs';
 export * from './question-types';
+export * from './images';

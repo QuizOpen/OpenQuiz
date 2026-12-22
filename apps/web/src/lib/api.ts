@@ -22,6 +22,11 @@ export function serverUrl(): string {
   return String(configured).replace(/\/$/, '');
 }
 
+/** Bild einer Bildfrage; der Server liefert es unter neutralem Namen aus. */
+export function imageUrl(file: string): string {
+  return `${serverUrl()}/images/${file}`;
+}
+
 /** Link, über den ein anderer Spieler einer Einladung folgt. */
 export function inviteUrl(code: string): string {
   return `${serverUrl() || location.origin}/join/${code}`;
@@ -166,3 +171,8 @@ export type Category = ApiOutput<'GET', '/categories'>['categories'][number];
 export type Leaderboard = ApiOutput<'GET', '/leaderboards/:kind'>;
 export type PlayerStats = ApiOutput<'GET', '/me/stats'>;
 export type QuestionContent = ApiOutput<'GET', '/admin/questions'>['questions'][number]['content'];
+/** Angaben zu einem Bild, so weit sie schon gezeigt werden dürfen. */
+export type ImageCreditView = Pick<NonNullable<QuestionContent['image']>['credit'], 'author' | 'license'> &
+  Partial<NonNullable<QuestionContent['image']>['credit']>;
+/** Was das Formular abschickt; das Bild selbst lässt sich nicht ändern, nur sein Alternativtext. */
+export type QuestionDraft = Pick<QuestionContent, 'text' | 'answers' | 'correctIndex' | 'source'> & { imageAlt?: string };

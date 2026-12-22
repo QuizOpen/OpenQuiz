@@ -7,7 +7,7 @@ const question: Question = {
   questionId: 'q1',
   categoryId: 'musik',
   language: 'de',
-  content: { text: 'Wer sang „Purple Rain“?', answers: ['Kravitz', 'Bowie', 'Michael', 'Prince'], correctIndex: 3, source: 'Eigene' },
+  content: { text: 'Wer sang „Purple Rain“?', answers: ['Kravitz', 'Bowie', 'Michael', 'Prince'], correctIndex: 3, source: 'Eigene', image: null },
   locked: false,
   reports: [{ reason: 'outdated', count: 1 }],
   reportCount: 1,
@@ -47,5 +47,19 @@ describe('claudePrompt', () => {
 
   it('gibt nichts über die Melder weiter', () => {
     expect(claudePrompt('x', [question])).not.toContain('Anna');
+  });
+});
+
+describe('claudePrompt bei Bildfragen', () => {
+  it('nennt Bild und Alternativtext, weil der Text allein nichts sagt', () => {
+    const image = {
+      file: `${'ab'.repeat(16)}.webp`,
+      alt: 'Drei senkrechte Streifen',
+      width: 4,
+      height: 3,
+      credit: { author: null, license: 'PD', licenseUrl: null, title: null, sourceUrl: null, modified: false },
+    };
+    const [entry] = data(claudePrompt('Prüfe das.', [{ ...question, content: { ...question.content, image } }]));
+    expect(entry).toMatchObject({ image: `/images/${image.file}`, imageAlt: image.alt });
   });
 });

@@ -22,6 +22,9 @@
    docker compose run --rm --no-deps app sh -c 'cd apps/api && node --import tsx src/cli/make-admin.ts name@example.org'
    ```
 
+Die Bilder der Bildfragen liegen im Image (`data/images`) und werden unter `/images/` ausgeliefert, ohne Einstellung und
+ohne eigene Sicherung; der Reverse-Proxy reicht diesen Pfad wie alle anderen an die App durch.
+
 Wie viele Spieler eine Instanz trägt und was mehr ermöglicht: [performance.md](performance.md).
 
 ## Suchmaschinen und Linkvorschau

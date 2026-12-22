@@ -8,7 +8,12 @@ const LETTERS = ['A', 'B', 'C', 'D'];
  * Text zum Einfügen in Claude: der Prüfauftrag und die gemeldeten Fragen als JSON.
  * Die Felder sind einzeln aufgezählt, damit nichts über die Melder mitgeht (der Text verlässt OpenQuiz).
  */
-export function claudePrompt(instruction: string, questions: readonly Reported[]): string {
+export function claudePrompt(
+  instruction: string,
+  questions: readonly Reported[],
+  /** Vollständige Adresse eines Bilds; der Text wird außerhalb von OpenQuiz gelesen. */
+  imageUrl: (file: string) => string = (file) => `/images/${file}`,
+): string {
   const data = questions.map((q) => {
     const stats = q.stats?.current;
     return {
@@ -16,6 +21,7 @@ export function claudePrompt(instruction: string, questions: readonly Reported[]
       category: q.categoryId,
       language: q.language,
       question: q.content.text,
+      ...(q.content.image ? { image: imageUrl(q.content.image.file), imageAlt: q.content.image.alt } : {}),
       answers: Object.fromEntries(q.content.answers.map((a, i) => [LETTERS[i], a])),
       markedCorrect: LETTERS[q.content.correctIndex],
       source: q.content.source,
