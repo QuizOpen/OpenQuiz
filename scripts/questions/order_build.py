@@ -114,7 +114,27 @@ def elton(names):
     return {i: mass[n] for i, n in names.items() if n in mass}
 
 
+# Ausgangspunkt der Entfernungen: Berlin (Breite, Länge).
+BERLIN = (52.52, 13.405)
+
+
+def places(kind, ids):
+    """Breite, Länge oder Entfernung von Berlin in km, je nach Thema."""
+    rows = ask(f'SELECT ?i ?p WHERE {{ VALUES ?i {{ {values(ids)} }} ?i wdt:P625 ?p }}')
+    out = {}
+    for r in rows:
+        lon, lat = map(float, r['p'][r['p'].index('(') + 1:-1].split())
+        if kind == 'distance':
+            (a, b), (c, d) = map(lambda p: map(math.radians, p), (BERLIN, (lat, lon)))
+            out[qid(r['i'])] = 12742 * math.asin(math.sqrt(math.sin((c - a) / 2) ** 2 + math.cos(a) * math.cos(c) * math.sin((d - b) / 2) ** 2))
+        else:
+            out[qid(r['i'])] = lat if kind == 'north' else lon
+    return out
+
+
 def values_of(kind, props, ids):
+    if kind in ('north', 'west', 'distance'):
+        return places(kind, ids)
     if kind == 'mass':
         rows = ask(f'SELECT ?i ?n WHERE {{ VALUES ?i {{ {values(ids)} }} ?i wdt:P225 ?n }}')
         return elton({qid(r['i']): ELTON_NAMES.get(r['n'], r['n']) for r in rows})
@@ -157,6 +177,17 @@ def show(kind, v, lang):
         return people(v, lang)
     if kind == 'mass':
         return weight(v, lang)
+    if kind == 'runtime':
+        # Wikidata rechnet in Sekunden um.
+        return f'{round(v / 60)} {"Min." if lang == "de" else "min"}'
+    if kind in ('north', 'west'):
+        n = f'{abs(v):.1f}'
+        if lang == 'de':
+            n = n.replace('.', ',')
+        side = ('N' if v >= 0 else 'S') if kind == 'north' else ('W' if v < 0 else 'O' if lang == 'de' else 'E')
+        return f'{n}° {side}'
+    if kind == 'distance':
+        return group(int(round(v, -1)), lang) + ' km'
     km2 = v / 1e6
     # Drei gültige Stellen: Wikidata rundet Flächen verschieden, mehr Genauigkeit wäre vorgetäuscht.
     digits = len(str(int(km2)))
@@ -185,7 +216,7 @@ def weight(grams, lang):
 
 def apart(kind, gap, a, b):
     """Liegen zwei Werte weit genug auseinander, dass man sie ordnen kann?"""
-    if kind in ('year', 'number'):
+    if kind in ('year', 'number', 'north', 'west'):
         return abs(a - b) >= gap
     return abs(a - b) >= gap * min(a, b)
 
@@ -211,8 +242,8 @@ def pick(topic, kind, gap, count, pool):
         seen.add(key)
         for x in four:
             used[x] += 1
-        # Jahre und Ordnungszahlen aufsteigend, Größen absteigend.
-        out.append(sorted(four, key=pool.get, reverse=kind not in ('year', 'number')))
+        # Jahre, Ordnungszahlen, Entfernungen und „von Westen“ aufsteigend; Größen und „von Norden“ absteigend.
+        out.append(sorted(four, key=pool.get, reverse=kind not in ('year', 'number', 'west', 'distance')))
     if len(out) < count:
         print(f'{topic}: nur {len(out)} von {count} Fragen', file=sys.stderr)
     return out
