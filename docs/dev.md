@@ -115,6 +115,7 @@ Neue Meldungen erscheinen, ohne dass sich am Code etwas ändert. Wird der Workfl
 
 Reicht `npm audit fix` nicht, weil ein Paket eine alte Version verlangt, erzwingt `overrides` in der Wurzel-`package.json` die behobene Version. Danach `npm update <paket>`; `npm install` allein lässt die alte Version im Lockfile stehen. Bestehende Overrides:
 
+- `plist` ^5.0.1: Die Capacitor-CLI (auch 9.x) sowie `native-run` und `simple-plist` verlangen plist 3, die Lücke ist erst in 5.0.1 behoben. plist ab 5 ist reines ESM; die `require()`-Aufrufe der drei Pakete brauchen deshalb Node ≥ 20.19, so viel verlangt schon Vite für das Web-Bundle. plist liest außerdem `<data>` als `Uint8Array` statt `Buffer`. Daran scheitert bei `native-run` höchstens das Koppeln mit iOS-Geräten, eine iOS-App gibt es nicht; vor einer müsste man das prüfen. Entfällt, sobald die drei Pakete plist ≥ 5.0.1 verlangen.
 - `tar` ^8.1.5: Die Capacitor-CLI (auch 9.x) verlangt tar 7, dessen Lücken erst in 8.1 behoben sind. Sie ruft nur `extract({ file, cwd })` für ihre mitgelieferten Vorlagen auf, und das ergibt mit tar 8 dieselben Dateien wie mit tar 7, mit denselben Rechten. tar 8 verlangt laut `engines` Node ≥ 22. Mit Node 18 und 20 entpackt es die Vorlagen trotzdem gleich, wichtig etwa für den F-Droid-Build mit dem Node aus Debian. Entfällt, sobald die Capacitor-CLI tar ≥ 8.1.5 verlangt.
 
 ## Weboberfläche und API
