@@ -63,8 +63,9 @@ wartet nicht, sondern macht mit der nächsten Partie weiter. Die Zeit läuft ers
   aller Spieler, nicht aus einer Schätzung.
 - Eine Kategorie wird in derselben Partie nur einmal gespielt. Zur Auswahl stehen Geografie, Geschichte,
   Wissenschaft, Natur & Tiere, Sport, Kunst & Kultur, Musik, Film & TV, Literatur, Essen & Trinken,
-  Technik & Computer, Politik & Gesellschaft sowie Aktuelles: Fragen zu den letzten Wochen, die eine KI aus
-  Nachrichtenquellen schreibt und die nach sechs Wochen aus dem Spiel fallen (siehe [docs/aktuelles.md](docs/aktuelles.md)).
+  Technik & Computer, Politik & Gesellschaft, Bilderrätsel: das Land zu einer Flagge oder einem Umriss, sowie
+  Aktuelles: Fragen zu den letzten Wochen, die eine KI aus Nachrichtenquellen schreibt und die nach sechs Wochen aus dem
+  Spiel fallen (siehe [docs/aktuelles.md](docs/aktuelles.md)).
 - Nach jeder Runde kannst du dir die Fragen noch einmal in Ruhe ansehen und falsche oder unklare Fragen melden
   (siehe [Fragenkatalog](#der-fragenkatalog-fehler-melden-fragen-beisteuern)).
 - Nach 24 Stunden ohne Zug gibt es eine Erinnerung und 4 Stunden vor Ablauf eine letzte; nach 72 Stunden gilt die
@@ -234,6 +235,8 @@ zur Frage erledigt.
 </table>
 
 Die Fragen stehen unter **CC BY-SA 4.0**, genau wie der Open-Trivia-DB-Bestand, aus dem ein großer Teil stammt.
+Die Flaggen der Bilderrätsel stammen von Wikimedia Commons, die Länderumrisse von
+[Natural Earth](https://www.naturalearthdata.com/); alle sind gemeinfrei.
 
 ## Auf dem Handy und mit Benachrichtigungen
 

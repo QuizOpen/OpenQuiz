@@ -6,7 +6,7 @@ import { checkImage, inspectWebp, validateContent, type ImportFile } from '../sr
 
 // Prüft alle mitgelieferten Fragendateien ohne Datenbank: so bleibt der Test auch bei Tausenden Fragen schnell.
 const DIR = new URL('../../../data/questions/', import.meta.url);
-const CATEGORIES = new Set(['geografie', 'geschichte', 'wissenschaft', 'natur', 'sport', 'kunst', 'musik', 'film', 'literatur', 'essen', 'technik', 'politik']);
+const CATEGORIES = new Set(['geografie', 'geschichte', 'wissenschaft', 'natur', 'sport', 'kunst', 'musik', 'film', 'literatur', 'essen', 'technik', 'politik', 'bilderraetsel']);
 const files = readdirSync(DIR).filter((f) => f.endsWith('.json'));
 const load = (name: string) => JSON.parse(readFileSync(new URL(name, DIR), 'utf8')) as ImportFile;
 const IMAGES_DIR = new URL('../../../data/images/', import.meta.url);
