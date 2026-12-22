@@ -24,6 +24,8 @@ SUZUKI|auto|Suzuki|Suzuki logo 2025 (vertical).svg|0,0,1,0.71|Rotes eckiges S|Re
 LEXUS|auto|Lexus|Lexus.svg|0,0,0.27,1|L in einem Oval|L in an oval
 CHEVROLET|auto|Chevrolet|Chevrolet-logo.png|0,0,1,0.72|Goldenes flaches Kreuz|Flat golden cross
 SMART|auto|Smart|Smart logo.svg||Grauer Bogen mit gelbem Pfeil|Grey arc with a yellow arrow
+YAMAHA|auto|Yamaha|Yamaha logo.svg|0,0,0.23,1|Drei gekreuzte Stimmgabeln in einem Ring|Three crossed tuning forks in a ring
+INFINITI|auto|Infiniti|Infiniti logo.svg|0,0,1,0.6|Oval mit einer Straße zum Horizont|Oval with a road towards the horizon
 
 # Sport
 NIKE|sport|Nike|Logo NIKE.svg||Geschwungener Haken|Curved tick
@@ -31,6 +33,8 @@ ADIDAS|sport|Adidas|Adidas Logo.svg|0,0,1,0.64|Drei schräg ansteigende Balken|T
 REEBOK|sport|Reebok|Reebok delta logo.svg|0.755,0,1,1|Rotes Dreieck aus drei Teilen|Red triangle made of three parts
 PUMA|sport|Puma||||
 UNDERARMOUR|sport|Under Armour|Under armour logo.svg|0,0,1,0.82|Zwei ineinandergreifende Bögen|Two interlocking arches
+ASICS|sport|Asics|Asics Logo.svg|0,0,0.327,1|Geschwungene blaue Schleife|Curved blue loop
+UMBRO|sport|Umbro|Umbro logo.svg|0,0,1,0.76|Zwei Rauten ineinander|Two nested diamonds
 
 # Internet und Technik
 APPLE|technik|Apple|Apple logo black.svg||Angebissene Frucht|Piece of fruit with a bite missing
@@ -52,6 +56,21 @@ STEAM|technik|Steam|Steam icon logo.svg||Weißer Hebel mit zwei Kreisen auf blau
 APPSTORE|technik|App Store|App Store (iOS).svg||A aus Stäben auf blauem Quadrat|A made of sticks on a blue square
 ATARI|technik|Atari|Atari Official 2012 Logo.svg|0,0,1,0.66|Drei Streifen, die sich nach unten spreizen|Three stripes spreading towards the bottom
 ADOBE|technik|Adobe|Adobe Corporate logo.svg|0,0,0.34,1|Rotes A aus zwei Keilen|Red A made of two wedges
+CHATGPT|technik|ChatGPT|ChatGPT logo.svg||Verschlungener Knoten in Weiß auf Grün|Interwoven white knot on green
+WORD|technik|Microsoft Word|Microsoft Office Word (2019–2025).svg||Weißes W vor blauen Flächen|White W in front of blue panels
+EXCEL|technik|Microsoft Excel|Microsoft Office Excel (2019–2025).svg||Weißes X vor grünen Flächen|White X in front of green panels
+POWERPOINT|technik|Microsoft PowerPoint|Microsoft Office PowerPoint (2019–2025).svg||Weißes P vor einem orangen Kreis|White P in front of an orange circle
+OUTLOOK|technik|Microsoft Outlook|Microsoft Office Outlook (2018–2024).svg||Weißes O vor einem blauen Umschlag|White O in front of a blue envelope
+TEAMS|technik|Microsoft Teams|Microsoft Office Teams (2019–2025).svg||Weißes T vor zwei Personensymbolen|White T in front of two person symbols
+IEXPLORER|technik|Internet Explorer|Internet Explorer 10+11 logo.svg||Hellblaues e mit einer Umlaufbahn|Light blue e with an orbit
+OPERA|technik|Opera|Opera 2015 icon.svg||Großes rotes O|Large red O
+PHOTOSHOP|technik|Adobe Photoshop|Adobe Photoshop CC icon.svg||Blaues Ps auf dunklem Quadrat|Blue Ps on a dark square
+ACROBAT|technik|Adobe Acrobat|Adobe Acrobat DC logo 2020.svg||Weiße Schleife auf rotem Quadrat|White looping figure on a red square
+GEMINI|technik|Google Gemini|Google Gemini icon 2025.svg||Vierzackiger bunter Stern|Multicoloured four-pointed star
+ROBLOX|technik|Roblox|Roblox player icon black.svg||Gekipptes schwarzes Quadrat mit Loch|Tilted black square with a hole
+ROCKSTAR|technik|Rockstar Games|Rockstar Games Logo.svg||R mit Stern auf gelbem Grund|R with a star on yellow
+FACETIME|technik|FaceTime|FaceTime iOS.svg||Weiße Videokamera auf grünem Quadrat|White video camera on a green square
+ICLOUD|technik|iCloud|ICloud logo.svg||Hellblaue Wolke|Light blue cloud
 
 # Apps und Dienste
 INSTAGRAM|app|Instagram|Instagram logo 2016.svg||Kamerasymbol auf buntem Verlauf|Camera symbol on a colourful gradient
@@ -73,6 +92,11 @@ APPLEMUSIC|app|Apple Music|Apple Music icon.svg||Weiße Doppelnote auf rotem Qua
 WIKIPEDIA|app|Wikipedia|Wikipedia's W.svg||Schwarzes W mit Serifen|Black W with serifs
 THREADS|app|Threads|Threads (app) logo.svg||Schwarze Schlaufe ähnlich einem At-Zeichen|Black loop resembling an at sign
 YOUTUBEMUSIC|app|YouTube Music|Youtube Music icon.svg||Abspieldreieck in einem Ring auf rotem Kreis|Play triangle in a ring on a red circle
+PODCASTS|app|Apple Podcasts|Podcasts (iOS).svg||Weiße Figur mit Funkwellen auf Violett|White figure with radio waves on purple
+TINDER|app|Tinder|Logo-Tinder.svg|0.095,0,0.2,0.33|Rosarote Flamme|Pink flame
+PROSIEBEN|app|ProSieben|ProSieben Logo 2015.svg||Rotes Quadrat mit weißem Bogen und Balken|Red square with a white arc and bar
+SOUNDCLOUD|app|SoundCloud|Soundcloud logo.svg|0,0,0.27,1|Orange Wolke aus Balken|Orange cloud made of bars
+DEEZER|app|Deezer|Deezer logo 2019.svg|0,0,0.215,1|Gestapelte bunte Balken wie ein Equalizer|Stacked coloured bars like an equaliser
 
 # Essen, Handel und Geld
 MCDONALDS|handel|McDonald's|McDonald's Golden Arches.svg||Zwei goldene Bögen|Two golden arches
@@ -90,3 +114,9 @@ DOMINOS|handel|Domino's|Domino's pizza logo.svg||Roter und blauer Spielstein mit
 EDEKA|handel|Edeka|Logo Edeka.svg|0,0,1,0.75|Blaues E auf gelbem Grund|Blue E on yellow
 BITCOIN|handel|Bitcoin|Bitcoin.svg||Weißes B mit zwei Strichen in einem orangen Kreis|White B with two strokes in an orange circle
 GUCCI|handel|Gucci|Gucci logo.svg|0,0.38,1,1|Zwei ineinandergreifende Ringe in Buchstabenform|Two interlocking letter-shaped rings
+ALDI|handel|Aldi|Aldi Süd 2017 logo.svg|0.12,0.1,0.88,0.56|Blaue geschwungene Streifen auf dunklem Grund|Curved blue stripes on a dark background
+KAUFLAND|handel|Kaufland|Kaufland Logo.svg|0.2,0.075,0.8,0.74|Rot-weißes K aus Quadraten und Dreiecken|Red and white K made of squares and triangles
+VODAFONE|handel|Vodafone|Vodafone logo 2017.svg|0,0,0.265,1|Rotes Anführungszeichen in einem Kreis|Red quotation mark in a circle
+WALMART|handel|Walmart|Walmart Spark (2007).svg||Sechs gelbe Strahlen im Kreis|Six yellow rays in a circle
+ETHEREUM|handel|Ethereum|Ethereum-icon-purple.svg||Violetter Kristall aus Dreiecken|Purple crystal made of triangles
+MAESTRO|handel|Maestro|Maestro 2016.svg|0,0,1,0.82|Zwei sich überschneidende Kreise in Rot und Blau|Two overlapping circles in red and blue
