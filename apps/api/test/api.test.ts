@@ -302,6 +302,41 @@ describe('Sprache', () => {
   });
 });
 
+describe('Fragetypen der Oberfläche', () => {
+  const types = async (id: string) =>
+    (await env.deps.db.query<{ question_types: string[] }>('SELECT question_types FROM accounts WHERE id = $1', [id])).rows[0]!.question_types;
+
+  it('nimmt sie aus jeder Anfrage; ohne Angabe gilt nur Text, der Postfach-Abruf ändert nichts', async () => {
+    const guest = await newGuest();
+    await call('GET', '/api/me?questionTypes=text,image', { token: guest.token });
+    expect(await types(guest.id)).toEqual(['image', 'text']);
+    await call('GET', '/api/notifications', { token: guest.token });
+    expect(await types(guest.id)).toEqual(['image', 'text']);
+    await call('GET', '/api/me', { token: guest.token });
+    expect(await types(guest.id)).toEqual(['text']);
+  });
+
+  it('startet für eine alte App keine Uhr und bittet sie in ihrer Sprache um ein Update', async () => {
+    const inviter = await newGuest('Ada');
+    const joiner = await newGuest('Bob');
+    const invite = await call('POST', '/api/games', { token: inviter.token });
+    const joined = await call('POST', `/api/invites/${invite.body.inviteCode}/join`, { token: joiner.token });
+    const gameId = joined.body.gameId as string;
+    const game = await call('GET', `/api/games/${gameId}`, { token: joiner.token });
+    const categoryId = game.body.view.rounds[0].categoryChoices[0] as string;
+    await env.deps.db.query("UPDATE categories SET question_type = 'image' WHERE id = $1", [categoryId]);
+
+    const body = { categoryId };
+    const refused = await call('POST', `/api/games/${gameId}/category`, { token: joiner.token, body });
+    expect(refused).toMatchObject({ status: 409, body: { error: { code: 'update_required' } } });
+    expect((await call('POST', `/api/games/${gameId}/category?questionTypes=text,image`, { token: joiner.token, body })).status).toBe(200);
+    const question = await call('GET', `/api/games/${gameId}/question`, { token: joiner.token, headers: { 'accept-language': 'en' } });
+    expect(question.status).toBe(409);
+    expect(question.body.error.message).toBe('Please update the app to play this category. In a browser, reloading the page is enough.');
+    expect((await call('GET', `/api/games/${gameId}/question?questionTypes=text,image`, { token: joiner.token })).status).toBe(200);
+  });
+});
+
 describe('Freundespartie über die API', () => {
   it('spielt Einladung, Beitritt und mehrere Züge', async () => {
     const alice = await newGuest('Alice');

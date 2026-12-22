@@ -64,8 +64,9 @@
       <li>der Zeitpunkt deiner letzten Aktivität und die Tage, an denen du zuletzt erinnert wurdest,</li>
       <li>
         eine Sitzungskennung (als Hash) mit der Browser-Kennung (User-Agent) des Geräts, damit dich der Server bei den nächsten Aufrufen
-        wiedererkennt.
+        wiedererkennt,
       </li>
+      <li>welche Arten von Fragen die zuletzt benutzte App oder Seite darstellen kann, damit du nur solche bekommst.</li>
     </ul>
     <p>
       <strong>Sichtbarkeit:</strong> Spitzname, Avatar und Spielstatistik (zum Beispiel Level, Elo, Siege) sind für Mitspieler und in den
@@ -264,7 +265,8 @@
         reported and seen questions,
       </li>
       <li>the time of your last activity and the days you were last reminded,</li>
-      <li>a session identifier (as a hash) with the browser identifier (user agent) of the device, so the server recognises you on your next visit.</li>
+      <li>a session identifier (as a hash) with the browser identifier (user agent) of the device, so the server recognises you on your next visit,</li>
+      <li>which kinds of questions the app or page you used last can display, so you only get those.</li>
     </ul>
     <p>
       <strong>Visibility:</strong> Nickname, avatar and game statistics (such as level, Elo, wins) are visible to other players and in the

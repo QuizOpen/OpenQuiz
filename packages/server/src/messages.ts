@@ -87,6 +87,8 @@ const CATALOG = {
   // Spielregeln (aus @openquiz/core, siehe GameRuleMessage)
   'Ein Spieler kann nicht gegen sich selbst spielen': 'A player cannot play against themselves',
   'Falsche Zahl an Kategorie-Angeboten': 'Wrong number of category offers',
+  'Bitte aktualisiere die App, um diese Kategorie zu spielen. Im Browser genügt es, die Seite neu zu laden.':
+    'Please update the app to play this category. In a browser, reloading the page is enough.',
   'Jede Runde braucht verschiedene Kategorien in richtiger Zahl': 'Each round needs the right number of different categories',
   'Spieler gehört nicht zu dieser Partie': 'Player is not part of this game',
   'Die Partie ist bereits beendet': 'The game is already over',

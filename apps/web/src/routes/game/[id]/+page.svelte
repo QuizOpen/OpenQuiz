@@ -31,6 +31,8 @@
   const LONG_QUESTION = 90;
   const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
   const fail = (e: unknown) => (ui.error = e instanceof Error ? e.message : t('common.error'));
+  /** Die Meldung steht unter dem Rundenverlauf und läge auf dem Handy sonst unbemerkt unter dem Bildschirmrand. */
+  const reveal = (node: HTMLElement) => node.scrollIntoView({ block: 'nearest' });
   const turnFlow = createTurn(
     ui,
     {
@@ -631,7 +633,7 @@
       {/if}
       {#if detail.status === 'active'}<button class="danger" onclick={forfeit}>{t('game.forfeit')}</button>{/if}
     </div>
-    {#if error}<p class="error">{error}</p>{/if}
+    {#if error}<p class="error" role="alert" use:reveal>{error}</p>{/if}
   </div>
 {/if}
 

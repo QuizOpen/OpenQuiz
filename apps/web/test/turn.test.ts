@@ -172,4 +172,25 @@ describe('Zug auf der Spielseite', () => {
     expect(intros).toEqual(['geo']);
     expect(view.intro).toBeNull();
   });
+
+  it('kehrt zum Start-Knopf zurück, wenn diese Fassung den Fragetyp nicht kann', async () => {
+    turn = createTurn(
+      view,
+      {
+        load: async () => next.load,
+        startQuestion: async () => {
+          throw Object.assign(new Error('Bitte aktualisiere die App'), { code: 'update_required' });
+        },
+        answer: async () => ({}) as AnswerOutcome,
+        chooseCategory: async () => next.category,
+      },
+      clock,
+      { errorText: (e) => (e as Error).message },
+    );
+    await turn.load();
+    await turn.start();
+    expect(view.started).toBe(false);
+    expect(view.question).toBeNull();
+    expect(view.error).toBe('Bitte aktualisiere die App');
+  });
 });

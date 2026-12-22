@@ -138,6 +138,8 @@ export function createTurn(view: TurnView, api: TurnApi, clock: TurnClock, opts:
       view.question = await api.startQuestion();
       countdown(view.question.secondsLeft);
     } catch (e) {
+      // Diese Fassung kann den Fragetyp nicht: zurück zum Start-Knopf statt endlos „Frage wird geladen“.
+      if ((e as { code?: string }).code === 'update_required') view.started = false;
       fail(e);
     }
   }
@@ -179,11 +181,14 @@ export function createTurn(view: TurnView, api: TurnApi, clock: TurnClock, opts:
     load,
     answer,
     async start() {
+      // Ein neuer Versuch räumt die alte Meldung weg, damit die nächste wieder auffällt.
+      view.error = '';
       view.started = true;
       await sync();
     },
     async chooseCategory(categoryId) {
       view.busy = true;
+      view.error = '';
       try {
         view.detail = await api.chooseCategory(categoryId);
         view.started = true;

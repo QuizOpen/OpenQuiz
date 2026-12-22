@@ -24,6 +24,7 @@ import {
   settleGame,
   STREAK,
   streakStatus,
+  TEXT_QUESTION_TYPE,
   startQuestion as coreStartQuestion,
   toPlayerView,
   type GameState,
@@ -444,6 +445,27 @@ async function playableCategories(deps: GameDeps, tx: Queryable, language: strin
   return ids;
 }
 
+/** Kategorien, deren Fragetyp die zuletzt benutzte Oberfläche eines der beiden Spieler nicht darstellen kann. */
+async function categoriesBeyond(tx: Queryable, players: [string, string]): Promise<Set<string>> {
+  const { rows } = await tx.query<{ id: string }>(
+    `SELECT DISTINCT c.id FROM categories c JOIN accounts a ON a.id IN ($1, $2)
+      WHERE NOT (c.question_type = ANY(a.question_types))`,
+    players,
+  );
+  return new Set(rows.map((r) => r.id));
+}
+
+/** Weist eine Oberfläche ab, die den Fragetyp der Kategorie nicht darstellen kann. */
+async function assertCanShow(tx: Queryable, categoryId: string, questionTypes: readonly string[]): Promise<void> {
+  const { rows } = await tx.query<{ question_type: string }>('SELECT question_type FROM categories WHERE id = $1', [categoryId]);
+  if (rows[0] && !questionTypes.includes(rows[0].question_type)) {
+    throw new GameError(
+      'update_required',
+      'Bitte aktualisiere die App, um diese Kategorie zu spielen. Im Browser genügt es, die Seite neu zu laden.',
+    );
+  }
+}
+
 /** Startet die Partie, sobald beide Spieler feststehen; `player0` wählt die erste Kategorie. Die Zeile muss gesperrt sein. */
 export async function startGame(
   deps: GameDeps,
@@ -453,7 +475,9 @@ export async function startGame(
   player1: string,
   now: Date,
 ): Promise<GameState> {
-  const categories = await playableCategories(deps, tx, game.language);
+  // Die Angebote gelten für die ganze Partie; neue Fragetypen nur, wenn beide sie darstellen können.
+  const beyond = await categoriesBeyond(tx, [player0, player1]);
+  const categories = (await playableCategories(deps, tx, game.language)).filter((id) => !beyond.has(id));
   if (categories.length < GAME_CONFIG.categoryChoices) {
     throw new GameError('not_enough_questions', 'Es sind noch nicht genug Fragen für eine Partie vorhanden');
   }
@@ -759,10 +783,19 @@ async function loadPlayedVersion(tx: Queryable, question: PoolQuestion): Promise
   return rows[0];
 }
 
-export async function chooseCategory(deps: GameDeps, gameId: string, accountId: string, categoryId: string): Promise<GameDetail> {
+export async function chooseCategory(
+  deps: GameDeps,
+  gameId: string,
+  accountId: string,
+  categoryId: string,
+  /** Was die anfragende Oberfläche darstellen kann. */
+  questionTypes: readonly string[] = [TEXT_QUESTION_TYPE],
+): Promise<GameDetail> {
   await move(deps, gameId, accountId, async ({ tx, game, slot, state, now }) => {
     // Zuerst die Regeln, damit ein unberechtigter Zug keine Fragen auswählt.
     checkCategoryChoice(state, slot, categoryId);
+    // Sonst legte er sich auf eine Runde fest, die sein Gerät nicht spielen kann; die anderen Angebote bleiben wählbar.
+    await assertCanShow(tx, categoryId, questionTypes);
     const players: [string | null, string | null] = [game.player0_id, game.player1_id];
     const { pool, expired, tallies, seen } = await loadPoolForCategory(tx, game.language, categoryId, players, now);
     const balancing = await loadBalancing(tx);
@@ -805,12 +838,21 @@ export function answerDisplayOrder(gameId: string, slot: 0 | 1, roundIndex: numb
 
 /**
  * Zeigt dem Spieler seine offene Frage (ohne richtige Antwort) und startet damit seine Zeit.
- * Ein erneuter Aufruf liefert dieselbe Frage mit der verbleibenden Zeit.
+ * Ein erneuter Aufruf liefert dieselbe Frage mit der verbleibenden Zeit. Kann die Oberfläche den Fragetyp nicht
+ * darstellen (`questionTypes`), läuft keine Zeit; der Verfall der Partie gilt wie sonst.
  */
-export async function startQuestion(deps: GameDeps, gameId: string, accountId: string): Promise<QuestionForPlayer> {
+export async function startQuestion(
+  deps: GameDeps,
+  gameId: string,
+  accountId: string,
+  questionTypes: readonly string[] = [TEXT_QUESTION_TYPE],
+): Promise<QuestionForPlayer> {
   return move(deps, gameId, accountId, async ({ tx, game, slot, state, now }) => {
     const next = coreStartQuestion(state, slot, now.getTime());
     const { roundIndex, questionIndex, question } = openQuestion(next, slot);
+    const categoryId = next.rounds[roundIndex]!.categoryId!;
+    // Der Fehler verwirft den Zug samt gestarteter Uhr.
+    await assertCanShow(tx, categoryId, questionTypes);
     const content = await loadPlayedVersion(tx, question);
     const order = answerDisplayOrder(game.id, slot, roundIndex, questionIndex);
     const msLeft = questionTimeLeft(next, now.getTime()) ?? 0;
@@ -821,7 +863,7 @@ export async function startQuestion(deps: GameDeps, gameId: string, accountId: s
         roundIndex,
         questionIndex,
         totalQuestions: GAME_CONFIG.questionsPerRound,
-        categoryId: next.rounds[roundIndex]!.categoryId!,
+        categoryId,
         text: content.text,
         answers: order.map((i) => content.answers[i]!),
         secondsLimit: GAME_CONFIG.secondsPerQuestion,

@@ -1,6 +1,7 @@
 /** Dünner Client für die OpenQuiz-API. Funktioniert im Browser (Cookie) und in der App (Bearer-Token). */
 
 import type { Hono } from 'hono';
+import { QUESTION_TYPES_PARAM, SUPPORTED_QUESTION_TYPES } from '@openquiz/core';
 import type { AppType } from '@openquiz/api';
 import { i18n, t } from './i18n.svelte';
 
@@ -127,9 +128,12 @@ export async function api<M extends Method, R extends Route<M>>(
   const token = APP_MODE ? storage()?.getItem(TOKEN_KEY) : null;
   if (token) headers.authorization = `Bearer ${token}`;
 
+  // Jede Anfrage sagt, welche Fragetypen diese Oberfläche kann; danach richten sich Angebote und Fragen.
+  const query = { ...opts?.query, [QUESTION_TYPES_PARAM]: SUPPORTED_QUESTION_TYPES.join(',') };
+
   let res: Response;
   try {
-    res = await fetch(`${serverUrl()}/api${buildPath(route, opts)}`, {
+    res = await fetch(`${serverUrl()}/api${buildPath(route, { ...opts, query })}`, {
       method,
       headers,
       credentials: APP_MODE ? 'omit' : 'include',
