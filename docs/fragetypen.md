@@ -1,0 +1,74 @@
+# Neue Fragetypen ohne Ton
+
+Status: **beschlossen (Dezember 2026), noch nicht umgesetzt**. Zurückgestellte und verworfene Ideen: [ideen.md](ideen.md). Begriffe: [Glossar](../GLOSSARY.md).
+
+## Fragetypen und Kategorien
+
+Vier neue **Kategorien**, damit in jeder **Runde** nur eine Regel gilt. Mit dann 17 Kategorien wird jede spielbare weiterhin mindestens einmal je **Partie** angeboten.
+
+| Kategorie | Inhalt | Wertung |
+| --- | --- | --- |
+| Bilderrätsel | Flagge, Umriss, Wappen, Kunstwerk, Stadtplan; Bild und vier Antworten | wie heute |
+| Zoom | **Zoomfrage**: Ausschnitt, der sich bis zum ganzen Bild weiten darf | **Duellfrage**: unter den richtigen Antworten gewinnt die schnellere |
+| Schätzen | **Schätzfrage**: Regler zwischen zwei Grenzwerten | **Duellfrage**: wer näher dran ist |
+| Reihenfolge | Vier Einträge sortieren | richtig nur, wenn alles stimmt |
+
+Außerdem kommen in die **bestehenden** Kategorien Fragen mit vier Antworten: Reihenfolge („Welcher dieser Filme erschien zuerst?“), Schätzen („Wie hoch ist die Zugspitze?“ mit vier Werten) und höher oder tiefer („Welches Land hat die meisten Einwohner?“). Zahlen wie Einwohner veralten; solche Fragen brauchen eine Jahresangabe im Text.
+
+## Quellen
+
+| Fragetyp | Quelle und Lizenz | Worauf achten |
+| --- | --- | --- |
+| Flagge | Wikimedia Commons, meist gemeinfrei | Höchstens rund 200 Fragen; ähnliche Flaggen als falsche Antworten wählen |
+| Umriss | [Natural Earth](https://www.naturalearthdata.com/), gemeinfrei | Kleinstaaten sind als Umriss kaum erkennbar |
+| Wappen | Commons, Lizenz je Datei | Hoheitszeichen sind auch bei freier Bildlizenz rechtlich geschützt; **vor der Umsetzung klären** |
+| Kunstwerk | Wikidata und Commons, gemeinfreie Gemälde | Bekannte Werke sind leicht, unbekannte reines Raten; Trennschärfe beobachten |
+| Stadtplan | OpenStreetMap-Daten (ODbL) | Selbst ohne Beschriftung rendern, keine Kacheln von tile.openstreetmap.org herunterladen; „© OpenStreetMap“ am Bild |
+| Zoom | Commons-Fotos, meist CC BY oder BY-SA | Urheber je Bild nennen |
+| Zahlen und Daten | Wikidata, CC0 | Stand der Zahl festhalten |
+
+Kein Material mit Verbot kommerzieller Nutzung, solange sich genug freies findet. Bildfragen erstellt anfangs nur das Projekt, ohne Upload durch Spieler.
+
+## Duellfragen
+
+Begründung: [ADR 0007](adr/0007-duellfragen.md).
+
+- Je Duellfrage gibt es höchstens einen **Punkt**. Gleichstand (gleicher Abstand, oder weniger als 0,5 s Unterschied) gibt beiden einen.
+- Beim Zoom zählen nur richtige Antworten. Beim Schätzen gewinnt eine abgegebene Antwort gegen einen Zeitablauf.
+- Der erste **Spieler** sieht den Punkt als „offen“, bis der zweite geantwortet hat. Beim Zoom erfährt er sofort, ob seine Antwort richtig war.
+- Zoomfragen zählen wie bisher für **Trefferquote**, **Band**, **Trennschärfe** und **Meisterschaft**.
+- Schätzfragen zählen nicht für Trefferquote, Band und Trennschärfe: Im Schnitt gewinnt jeder etwa die Hälfte, egal wie schwer die Frage ist. Ein gewonnener Punkt zählt für die Meisterschaft.
+- Die Zeit beim Zoom misst der Client. Der Server nimmt sie nur an, wenn sie nicht über seiner eigenen Messung liegt und höchstens 2 s darunter.
+
+In Kauf genommen: Mit Entwicklerwerkzeugen lässt sich das ganze Bild sofort sehen, und Schnelligkeit benachteiligt langsame Leser, eingeschränkte Motorik und Screenreader, auch beim **Elo**.
+
+## Alte Apps
+
+Die Android-App bringt ihre Oberfläche selbst mit, und der Server kennt ihre Version nicht. Eine alte App könnte eine neue Frage nicht darstellen, und der Spieler verlöre sie durch Zeitablauf.
+
+- Die Oberfläche meldet bei jeder Anfrage, welche **Fragetypen** sie kann. Fehlt die Angabe, gilt nur Text mit vier Antworten.
+- Neue Kategorien werden nur angeboten, wenn beide Spieler sie darstellen können.
+- Trifft doch eine alte App auf eine neue Frage (Gerätewechsel), startet der Server die Uhr nicht und antwortet mit „Bitte aktualisiere die App“. Alte Apps zeigen Fehlermeldungen des Servers bereits an.
+- Kein Zwangsupdate.
+
+## Gilt für alle Bildfragen
+
+- Bilder liefert der eigene Server unter neutralen Namen aus. Ein Link auf Commons verriete die Lösung im Dateinamen und gäbe die IP-Adresse der Spieler weiter.
+- Ein Alternativtext darf die Lösung nicht nennen; für Screenreader bleiben manche Bildfragen unlösbar.
+- Bilder sind sprachunabhängig: Einmal beschafft, dienen sie deutschen und englischen Fragen.
+
+## Arbeitspakete
+
+Jedes Paket läuft in eigenem Branch und eigenem Chat.
+
+| Nr. | Paket | Braucht | Noch zu klären |
+| --- | --- | --- | --- |
+| 1 | Fragetyp-Fähigkeiten der Clients und Update-Hinweis; **zuerst veröffentlichen** | – | |
+| 2 | Bild-Grundlage: speichern, ausliefern, Lizenzangabe, Meldung und Korrektur | 1 | Speicherort der Bilder, Darstellung der Lizenz |
+| 3 | Kategorie „Bilderrätsel“ mit Flaggen und Umrissen | 2 | |
+| 4 | Kunstwerke, Stadtpläne, Wappen | 3 | Rechtslage bei Wappen |
+| 5 | Wertung im Duell (Punkt erst, wenn beide geantwortet haben) | 1 | Zwischenstand und Ergebnisanzeige |
+| 6 | Kategorie „Schätzen“ mit Regler | 5 | Grenzwerte (nicht so wählen, dass die Lösung in der Mitte liegt), lineare oder logarithmische Skala |
+| 7 | Kategorie „Zoom“ | 2, 5 | Ablauf des Zooms, Vorladen des Bildes |
+| 8 | Kategorie „Reihenfolge“ | 1 | Bedienung beim Sortieren, Zeitlimit |
+| 9 | Fragen mit vier Antworten: Reihenfolge, Schätzen, höher oder tiefer | – | |
