@@ -26,7 +26,7 @@
 
 <div class="result">
   <div class="track-area" aria-hidden="true">
-    <div class="track">
+    <div class="track" class:below={duel.theirs != null && duel.theirs.estimate !== null}>
       <span class="target" style:left={left(target)}></span>
       {#if duel.mine.estimate !== null}
         <span class="pin mine" style:left={left(duel.mine.estimate)}><Avatar id={me.id} avatar={me.avatar} flame={me.flame} size={28} /></span>
@@ -35,7 +35,6 @@
         <span class="pin theirs" style:left={left(duel.theirs.estimate)}><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={28} /></span>
       {/if}
     </div>
-    <div class="limits muted"><span>{format(scale.min)}</span><span>{format(scale.max)}</span></div>
   </div>
   <ul>
     <li class="right"><span>{t('estimate.correct')}</span><strong>{format(target)}</strong></li>
@@ -56,14 +55,14 @@
 
 <style>
   .result { display: grid; gap: 0.5rem; font-variant-numeric: tabular-nums; }
-  /* Oben Platz für den eigenen Avatar, unten für den des Gegners, damit sich beide nie verdecken. */
+  /* Oben Platz für den eigenen Avatar, unten (nur mit Tipp des Gegners) für seinen, damit sich beide nie verdecken. */
   .track-area { padding: 2.1rem 1rem 0; }
-  .track { position: relative; height: 4px; border-radius: 2px; background: var(--border); margin-bottom: 2.1rem; }
+  .track { position: relative; height: 4px; border-radius: 2px; background: var(--border); margin-bottom: 0.6rem; }
+  .track.below { margin-bottom: 2.1rem; }
   .target { position: absolute; top: -0.6rem; width: 4px; height: calc(1.2rem + 4px); margin-left: -2px; border-radius: 2px; background: var(--ok); }
   .pin { position: absolute; margin-left: -14px; line-height: 0; }
   .pin.mine { bottom: 0.75rem; }
   .pin.theirs { top: 0.75rem; }
-  .limits { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.8rem; }
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25rem; }
   li { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.25rem 0.75rem; padding: 0.35rem 0.6rem; border: 1px solid var(--border); border-radius: 10px; background: var(--card); }
   li.right { background: var(--ok-bg); border-color: var(--ok); }
