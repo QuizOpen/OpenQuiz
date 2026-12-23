@@ -1,6 +1,6 @@
 # Neue Fragetypen ohne Ton
 
-Status: **beschlossen (Dezember 2026); umgesetzt sind die Arbeitspakete 1 bis 8**. Zurückgestellte und verworfene Ideen: [ideen.md](ideen.md). Begriffe: [Glossar](../GLOSSARY.md).
+Status: **beschlossen (Dezember 2026); umgesetzt sind die Arbeitspakete 1 bis 9**. Zurückgestellte und verworfene Ideen: [ideen.md](ideen.md). Begriffe: [Glossar](../GLOSSARY.md).
 
 ## Fragetypen und Kategorien
 
