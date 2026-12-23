@@ -288,9 +288,15 @@ def painting_image(path: Path):
 
 # --- Fragen ---
 
+def overlaps(a: str, b: str) -> bool:
+    """Steckt ein Name als ganze Wörter im anderen („Adobe“ in „Adobe Photoshop“), sind beide Antworten vertretbar."""
+    x, y = (f' {" ".join(re.findall(r"[^\W_]+", name.casefold()))} ' for name in (a, b))
+    return x in y or y in x
+
+
 def others(pool: list, correct: str, seed: str) -> list:
     """Drei falsche Antworten aus `pool`, für jede Frage andere, aber bei jedem Lauf dieselben."""
-    candidates = sorted({name for name in pool if name != correct})
+    candidates = sorted({name for name in pool if not overlaps(name, correct)})
     if len(candidates) < 3:
         raise SystemExit(f'Zu wenige falsche Antworten zu {correct}')
     return stable(candidates, seed)[:3]

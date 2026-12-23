@@ -17093,7 +17093,7 @@
    "wrong": [
     "Senior Marshal",
     "Senior Field Marshal",
-    "Marshal"
+    "Colonel General"
    ],
    "source": "OpenTriviaQA, Kategorie history"
   },
@@ -21416,7 +21416,7 @@
    "wrong": [
     "Recent life",
     "Middle life",
-    "Age of ancient life"
+    "Visible life"
    ],
    "source": "OpenTriviaQA, Kategorie history"
   },
@@ -48254,7 +48254,7 @@
    "text": "What is Shawn Michaels real name?",
    "correct": "Michael Shawn Hickenbottom",
    "wrong": [
-    "Michael Shawn",
+    "Michael Shawn Higgins",
     "Michael Shawn Hicks",
     "Michael Shawn Hills"
    ],
@@ -48509,7 +48509,7 @@
    "wrong": [
     "Mike the Rabbit",
     "Michael the Lion",
-    "Tiger"
+    "Tony the Tiger"
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -49847,11 +49847,11 @@
   {
    "category": "sport",
    "text": "Which of the following is a line in Lou Gehrigs famous farewell speach?",
-   "correct": "But today I consider myself the luckiest man on the face of the Earth.",
+   "correct": "Today I consider myself the luckiest man on the face of the Earth.",
    "wrong": [
-    "Today I am the luckiest man on Earth.",
-    "I consider myself the luckiest man in the whole world.",
-    "Today I consider myself the luckiest man on the face of the Earth."
+    "Winning isn’t everything, it’s the only thing.",
+    "I am the greatest, I said that even before I knew I was.",
+    "It ain’t over till it’s over."
    ],
    "source": "OpenTriviaQA, Kategorie sports"
   },
@@ -81881,7 +81881,7 @@
    "text": "What is the capital of Monaco?",
    "correct": "Monaco",
    "wrong": [
-    "Monaco-Ville",
+    "Fontvieille",
     "Monte Carlo",
     "Saint Michel"
    ],
@@ -97468,8 +97468,8 @@
    "text": "What does a caterpillar turn into?",
    "correct": "butterfly or moth",
    "wrong": [
-    "butterfly",
-    "moth",
+    "beetle",
+    "dragonfly",
     "larva"
    ],
    "source": "OpenTriviaQA, Kategorie science-technology"
@@ -98877,7 +98877,7 @@
    "correct": "Barred Spiral",
    "wrong": [
     "Elliptical",
-    "Spiral",
+    "Lenticular",
     "Irregular"
    ],
    "source": "OpenTriviaQA, Kategorie science-technology"
