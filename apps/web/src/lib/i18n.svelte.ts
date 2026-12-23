@@ -1260,6 +1260,7 @@ const CATEGORIES_EN: Record<string, string> = {
   bilderraetsel: 'Picture Puzzles',
   schaetzen: 'Estimation',
   reihenfolge: 'Ordering',
+  zoom: 'Zoom',
 };
 
 const DICTS: Record<Lang, Record<Key, Msg>> = { de, en };

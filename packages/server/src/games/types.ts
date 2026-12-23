@@ -1,4 +1,4 @@
-import { GAME_CONFIG, type EstimateScale, type PlayerView } from '@openquiz/core';
+import { GAME_CONFIG, type DuelKind, type EstimateScale, type PlayerView } from '@openquiz/core';
 import type { ClubResult } from '../clubs/types';
 import type { MasteryAward } from '../progression/mastery';
 import type { Db } from '../db/types';
@@ -149,6 +149,8 @@ export interface QuestionForPlayer {
   estimate: EstimateScale | null;
   /** Reihenfolge-Frage: Die `answers` sind zu sortieren, statt eine zu wählen. */
   ordering: boolean;
+  /** Bei Duellfragen die Art; eine Zoomfrage zeigt ihr Bild erst als Ausschnitt. Sonst `null`. */
+  duel: DuelKind | null;
   secondsLimit: number;
   secondsLeft: number;
 }

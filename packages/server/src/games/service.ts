@@ -913,6 +913,7 @@ export async function startQuestion(
         image: content.image && openImage(content.image),
         estimate: content.estimate,
         ordering: question.ordering ?? false,
+        duel: question.duel ?? null,
         secondsLimit: GAME_CONFIG.secondsPerQuestion,
         secondsLeft: Math.round(msLeft / 100) / 10,
       },

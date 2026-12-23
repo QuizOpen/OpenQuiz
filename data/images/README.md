@@ -26,6 +26,9 @@ Während der Frage stehen Urheber und Lizenz am Bild, wo die Lizenz es verlangt,
 Titel, Quelle und Lizenzlink kommen erst nach der Antwort. Verrät schon der Name des Urhebers die Lösung und verlangt
 die Lizenz seine Nennung, eignet sich das Bild nicht.
 
+Fotos für Zoomfragen haben zusätzlich einen Startpunkt (`focus`): die Stelle, an der der Ausschnitt beginnt. Sie sind
+bis 1440 px groß, weil zu Beginn nur ein Sechstel davon zu sehen ist.
+
 Wappen und Markenlogos haben zusätzlich rechtliche Grenzen, die nichts mit der Bildlizenz zu tun haben: was
 aufgenommen werden darf und warum sie nicht in Store-Grafiken gehören, steht in
 [ADR 0009](../../docs/adr/0009-wappen-und-markenlogos.md). Stadtpläne aus OpenStreetMap tragen `© OpenStreetMap` als

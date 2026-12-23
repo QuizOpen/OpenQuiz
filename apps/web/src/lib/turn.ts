@@ -1,6 +1,7 @@
 /**
  * Ablauf eines Zugs auf der Spielseite: Kategorie wählen, Zug starten, Kategorie einblenden,
- * Frage holen, Countdown, Antwort, Rückmeldung, nächste Frage.
+ * Frage holen, Countdown, Antwort, Rückmeldung, nächste Frage. Bei einer Zoomfrage misst der Ablauf außerdem die
+ * Antwortzeit, die zählt: ab dem Moment, in dem das Bild zu sehen ist (ADR 0007).
  *
  * Die eine Regel, die hier wacht: Die Frage (und damit die Uhr auf dem Server) wird nur nach einer
  * Handlung des Spielers geholt, nie durch Nachladen, Polling oder Sichtbarkeitswechsel.
@@ -35,6 +36,8 @@ export interface TurnView {
   /** Kategorie, die vor der ersten Frage einer Runde eingeblendet wird. */
   intro: string | null;
   timeLeft: number;
+  /** Zoomfrage: ab dieser Millisekunde weitet sich der Ausschnitt; `null`, solange das Bild noch lädt. */
+  zoomFrom: number | null;
   /** Stand des Reglers einer Schätzfrage, `null`, solange der Spieler ihn nicht bewegt hat. */
   guess: number | null;
   /** Der Spieler hat seinen Zug selbst gestartet (oder ist in dieser Sitzung mitten im Zug). */
@@ -47,7 +50,8 @@ export interface TurnApi {
   load(): Promise<GameDetail>;
   /** Liefert die offene Frage und startet damit die Uhr auf dem Server. */
   startQuestion(): Promise<Question>;
-  answer(choice: Choice | null, estimate?: number): Promise<AnswerOutcome>;
+  /** `estimate`: der Tipp einer Schätzfrage. `clientMs`: die gemessene Antwortzeit einer Zoomfrage. */
+  answer(choice: Choice | null, estimate?: number, clientMs?: number): Promise<AnswerOutcome>;
   chooseCategory(categoryId: string): Promise<GameDetail>;
 }
 
@@ -68,7 +72,7 @@ export interface TurnClock {
 export const TURN_TIMING = { introMs: 1900, introReducedMs: 600, feedbackMs: 1500, feedbackLastMs: 2500, opponentMs: 800, estimateMs: 2000, orderingMs: 2500, tickMs: 100 } as const;
 
 export function emptyTurnView(): TurnView {
-  return { detail: null, question: null, feedback: null, intro: null, timeLeft: 0, guess: null, started: false, busy: false, error: '' };
+  return { detail: null, question: null, feedback: null, intro: null, timeLeft: 0, zoomFrom: null, guess: null, started: false, busy: false, error: '' };
 }
 
 export const browserClock: TurnClock = {
@@ -96,6 +100,8 @@ export interface Turn {
    * gilt der Stand des Reglers (`view.guess`), auch wenn die Zeit abläuft, bevor der Spieler ihn abgibt.
    */
   answer(choice: Choice | null): Promise<void>;
+  /** Das Bild der Zoomfrage ist zu sehen; mit `loaded: false` ließ es sich nicht laden. */
+  imageShown(loaded: boolean): void;
   /** Übernimmt eine Partie aus einer anderen Aktion (z. B. Aufgabe). */
   show(detail: GameDetail): void;
   dispose(): void;
@@ -103,6 +109,8 @@ export interface Turn {
 
 export function createTurn(view: TurnView, api: TurnApi, clock: TurnClock, opts: TurnOptions): Turn {
   let stopCountdown: (() => void) | null = null;
+  /** Seit wann das Bild der Zoomfrage zu sehen ist; `null` ohne eigene Zeitmessung. */
+  let shownAt: number | null = null;
 
   const fail = (e: unknown) => (view.error = opts.errorText(e));
 
@@ -152,6 +160,8 @@ export function createTurn(view: TurnView, api: TurnApi, clock: TurnClock, opts:
         view.intro = null;
       }
       const question = await api.startQuestion();
+      view.zoomFrom = null;
+      shownAt = null;
       view.guess = null;
       view.question = question;
       countdown(view.question.secondsLeft);
@@ -174,11 +184,14 @@ export function createTurn(view: TurnView, api: TurnApi, clock: TurnClock, opts:
 
   async function answer(choice: Choice | null) {
     if (!view.question || view.busy || view.feedback) return;
+    // Vor dem Bild gibt es nichts zu erkennen; nur der Zeitablauf geht durch.
+    if (choice !== null && view.question.duel === 'zoom' && view.zoomFrom === null) return;
+    const clientMs = shownAt === null ? undefined : Math.round(view.zoomFrom! + clock.now() - shownAt);
     view.busy = true;
     stop();
     try {
       const guess = view.question.estimate ? view.guess : null;
-      const out = await api.answer(choice, guess ?? undefined);
+      const out = await api.answer(choice, guess ?? undefined, clientMs);
       view.feedback = { choice, correct: out.correct, correctIndex: out.correctIndex, timedOut: out.timedOut, opponent: out.opponentAnswer, imageCredit: out.imageCredit, duel: out.duel, solution: out.solution };
       view.detail = out.game;
     } catch (e) {
@@ -203,6 +216,13 @@ export function createTurn(view: TurnView, api: TurnApi, clock: TurnClock, opts:
   return {
     load,
     answer,
+    imageShown(loaded) {
+      const q = view.question;
+      if (!q || q.duel !== 'zoom' || view.zoomFrom !== null) return;
+      // Nach einem Neuladen geht es dort weiter, wo die Uhr des Servers steht. Ohne Bild zählt nur dessen Messung.
+      view.zoomFrom = loaded ? Math.round((q.secondsLimit - q.secondsLeft) * 1000) : q.secondsLimit * 1000;
+      shownAt = loaded ? clock.now() : null;
+    },
     async start() {
       // Ein neuer Versuch räumt die alte Meldung weg, damit die nächste wieder auffällt.
       view.error = '';

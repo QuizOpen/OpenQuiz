@@ -65,6 +65,7 @@ describe('claudePrompt bei Bildfragen', () => {
       alt: 'Drei senkrechte Streifen',
       width: 4,
       height: 3,
+      focus: null,
       credit: { author: null, license: 'PD', licenseUrl: null, title: null, sourceUrl: null, modified: false },
     };
     const [entry] = data(claudePrompt('Prüfe das.', [{ ...question, content: { ...question.content, image } }]));

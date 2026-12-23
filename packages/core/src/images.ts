@@ -2,6 +2,7 @@
  * Bilder von Bildfragen (docs/fragetypen.md): wie die Dateien heißen, welche Lizenzen sie haben dürfen und was davon
  * die Oberfläche zeigen muss.
  */
+import { GAME_CONFIG } from './config';
 
 /** Dateiname eines Bilds: die ersten 32 Zeichen der SHA-256-Summe seines Inhalts. Er verrät nichts über das Motiv. */
 export const IMAGE_FILE_PATTERN = /^[0-9a-f]{32}\.webp$/;
@@ -26,6 +27,15 @@ export function imageLicenseUrl(license: string): string | null {
   const [, kind, version, port] = LICENSE.exec(license) ?? [];
   if (!kind) return null;
   return `https://creativecommons.org/licenses/${kind.toLowerCase()}/${version}/${port ? `${port}/` : ''}`;
+}
+
+/**
+ * Fixpunkt der Vergrößerung je Achse (`transform-origin`), damit der erste Ausschnitt einer Zoomfrage um `focus`
+ * liegt. Am Rand rückt er so weit nach innen, dass der Ausschnitt ganz im Bild bleibt.
+ */
+export function zoomOrigin(focus: number): number {
+  const share = 1 / GAME_CONFIG.zoomStartScale;
+  return Math.min(1, Math.max(0, (focus - share / 2) / (1 - share)));
 }
 
 /**
