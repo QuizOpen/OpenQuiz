@@ -37,7 +37,7 @@ Eine Frage mit vier **Einträgen**, die der **Spieler** nacheinander antippend s
 _Avoid_: Sortierfrage, Ranking-Frage
 
 **Duellfrage**:
-Eine Frage, deren **Punkt** vom Vergleich beider **Spieler** abhängt und deshalb erst feststeht, wenn beide geantwortet haben. Bei Gleichstand bekommen ihn beide.
+Eine Frage, deren **Punkt** vom Vergleich beider **Spieler** abhängt und deshalb erst feststeht, wenn beide geantwortet haben. Bei Gleichstand bekommen ihn beide; endet die **Partie** vorher, bekommt ihn, wer geantwortet hat (beim Zoom nur richtig).
 _Avoid_: Vergleichsfrage, Battle-Frage
 
 **Schätzfrage**:
@@ -47,6 +47,10 @@ _Avoid_: Schätzspiel, Schätzmodus
 **Zoomfrage**:
 Eine **Duellfrage** zu einem Bild, dessen Ausschnitt sich weitet; den **Punkt** bekommt, wer schneller richtig antwortet.
 _Avoid_: Zoom-Modus, Bilderraten
+
+**Auflösung**:
+Was ein **Spieler** über eine beantwortete Frage erfährt: die richtige Lösung, die Antworten beider und wer den **Punkt** hat, gleich nach der Antwort und später im Rückblick.
+_Avoid_: Feedback, Ergebnis (meint den Ausgang der **Partie**)
 
 **Zug**:
 Die Handlung, die gerade ein **Spieler** schuldet: eine **Kategorie** wählen oder die Fragen der **Runde** beantworten.
