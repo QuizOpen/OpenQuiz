@@ -87,7 +87,9 @@ bestehende brauchen eine neue Migration (das dritte Argument von `build` schreib
 `picture_more_build.py` ergänzt das Bilderrätsel um Wappen, Markenlogos, Kunstwerke und Stadtpläne
 (`{de,en}-{wappen,logos,gemaelde,stadtplaene}.json`). Was aufgenommen wird, steht in `data/{wappen,logos,gemaelde,stadtplaene}.txt`
 ([ADR 0009](../../docs/adr/0009-wappen-und-markenlogos.md)); die Stadtpläne zeichnet `city_map.py` aus Daten der
-Overpass-API. Es braucht Pillow und Shapely:
+Overpass-API. Ob ein Kunstwerk nach seinem Titel oder nach dem Urheber fragt, steht in `data/gemaelde.txt`; `build`
+bricht ab, wenn nicht 60 % nach dem Titel fragen, `fetch`, wenn ein Titel nicht so
+auf Wikidata oder als Artikel in der Wikipedia geführt wird. Es braucht Pillow und Shapely:
 
 ```bash
 alias pm='uv run --no-project --with pillow==12.1.1 --with shapely==2.1.2 python -I scripts/questions/picture_more_build.py'
@@ -96,7 +98,8 @@ pm build $DL/mehr-bilder data
 ```
 
 Kunstwerke, deren Urheber noch keine 70 Jahre tot sind, lehnt `fetch` ab. Das dritte Argument von `build` schrieb
-`0048_more_picture_puzzles.sql`; wie bei den Flaggen braucht jede spätere Änderung eine neue Migration.
+`0048_more_picture_puzzles.sql`; wie bei den Flaggen braucht jede spätere Änderung eine neue Migration (die Umstellung auf
+Titelfragen: `0054_painting_titles.sql`).
 
 `estimate_build.py` erzeugt die Kategorie „Schätzen“ (`de-schaetzen.json`, `en-schaetzen.json`) aus der Tabelle
 `data/schaetzen.txt`. Die Grenzen des Reglers berechnet es aus Spannweite und Fragetext, sodass die Lösung zwischen

@@ -16,6 +16,7 @@ import datetime
 import hashlib
 import io
 import json
+import re
 import sys
 import time
 import urllib.parse
@@ -34,6 +35,8 @@ WIKIDATA_API = 'https://www.wikidata.org/w/api.php'
 WIDTH, CROP_WIDTH = 960, 1920
 # Gemeinfrei in der EU ist ein Werk ab dem 71. Jahr nach dem Tod des Urhebers.
 PROTECTION_YEARS = 70
+# So viele Kunstwerkfragen fragen nach dem Titel, die übrigen nach dem Urheber.
+TITLE_SHARE = 0.6
 # Wo das Bild auf Wikidata keine gemeinfreie Aufnahme ist, eine andere Datei desselben Werks auf Commons.
 REPLACEMENTS = {
     'Q1189907': 'Claude Monet - Water Lilies - 1906, Ryerson.jpg',
@@ -49,6 +52,7 @@ TEXTS = {
         'staat': 'Welcher Staat hat dieses Wappen?',
         'logo': 'Zu welcher Marke gehört dieses Logo?',
         'kunstwerk': 'Von wem stammt dieses Kunstwerk?',
+        'titel': 'Wie heißt dieses Kunstwerk?',
         'stadt': 'Welche Stadt zeigt dieser Stadtplan?',
         'stadt_alt': 'Stadtplan ohne Beschriftung mit Straßen, Gewässern und Grünflächen',
     },
@@ -57,6 +61,7 @@ TEXTS = {
         'staat': 'Which country has this coat of arms?',
         'logo': 'Which brand does this logo belong to?',
         'kunstwerk': 'Who created this work of art?',
+        'titel': 'What is the title of this work of art?',
         'stadt': 'Which city does this street map show?',
         'stadt_alt': 'Unlabelled street map with roads, water and green spaces',
     },
@@ -82,13 +87,18 @@ class Logo(NamedTuple):
 
 
 class Painting(NamedTuple):
-    """Ohne Kennung (`-`) ist der Urheber nur eine falsche Antwort."""
+    """Ohne Kennung (`-`) ist der Urheber nur eine falsche Antwort.
+
+    Mit `title` fragt das Werk nach seinem Titel, `wrong_titles` sind dann die falschen Antworten.
+    """
 
     qid: str
     group: str
     painter: dict
     original: str
     alt: dict
+    title: dict | None = None
+    wrong_titles: dict | None = None
 
 
 class City(NamedTuple):
@@ -115,9 +125,16 @@ def logos() -> list:
             for c, g, n, f, crop, alt_de, alt_en in rows('logos')]
 
 
+def painting(q, g, painter_de, painter_en, original, alt_de, alt_en, *titles) -> Painting:
+    asked = ()
+    if titles:
+        title_de, title_en, wrong_de, wrong_en = titles
+        asked = ({'de': title_de, 'en': title_en}, {'de': wrong_de.split(';'), 'en': wrong_en.split(';')})
+    return Painting(q, g, {'de': painter_de, 'en': painter_en}, original, {'de': alt_de, 'en': alt_en}, *asked)
+
+
 def paintings() -> list:
-    return [Painting(q, g, {'de': painter_de, 'en': painter_en}, original, {'de': alt_de, 'en': alt_en})
-            for q, g, painter_de, painter_en, original, alt_de, alt_en in rows('gemaelde')]
+    return [painting(*row) for row in rows('gemaelde')]
 
 
 def cities() -> list:
@@ -130,7 +147,8 @@ def cities() -> list:
 def entities(ids: list) -> dict:
     result = {}
     for start in range(0, len(ids), 40):
-        query = {'action': 'wbgetentities', 'format': 'json', 'props': 'claims', 'ids': '|'.join(ids[start:start + 40])}
+        query = {'action': 'wbgetentities', 'format': 'json', 'props': 'claims|labels|aliases|sitelinks',
+                 'languages': 'de|en|mul', 'sitefilter': 'dewiki|enwiki', 'ids': '|'.join(ids[start:start + 40])}
         result.update(json.loads(get(f'{WIKIDATA_API}?{urllib.parse.urlencode(query)}'))['entities'])
         time.sleep(1)
     return result
@@ -142,8 +160,38 @@ def values(entity: dict, prop: str) -> list:
     return [c['mainsnak']['datavalue']['value'] for c in claims if 'datavalue' in c['mainsnak']]
 
 
+def title_key(title: str) -> str:
+    """Vergleichsform eines Titels: ohne Artikel am Anfang, Klammerzusatz, Groß- und Kleinschreibung."""
+    title = re.sub(r' \([^)]*\)$', '', title.replace('’', "'")).casefold()
+    return ' '.join(re.sub(r'^(der|die|das|ein|eine|the|a|an) ', '', title).split())
+
+
+def work_names(entity: dict, language: str) -> set:
+    """Unter welchen Namen Wikidata und Wikipedia das Werk führen."""
+    labels, aliases = entity.get('labels', {}), entity.get('aliases', {})
+    names = [labels[l]['value'] for l in (language, 'mul') if l in labels]
+    names += [alias['value'] for l in (language, 'mul') for alias in aliases.get(l, [])]
+    article = entity.get('sitelinks', {}).get(f'{language}wiki')
+    return {title_key(name) for name in names + ([article['title']] if article else [])}
+
+
+def check_titles(item: Painting, entity: dict) -> None:
+    """Der richtige Titel steht so in der Quelle, und keine falsche Antwort ist ein anderer Name desselben Werks.
+
+    Die Tabelle übernimmt die Titel nicht ungeprüft: Einzelne Einträge auf Wikidata sind falsch oder verunstaltet.
+    """
+    for language in TEXTS:
+        names = work_names(entity, language)
+        if title_key(item.title[language]) not in names:
+            raise SystemExit(f'Titel steht nicht in der Quelle: {item.qid} „{item.title[language]}“ ({language})')
+        for wrong in item.wrong_titles[language]:
+            if title_key(wrong) in names:
+                raise SystemExit(f'Falsche Antwort ist ein Name des Werks: {item.qid} „{wrong}“ ({language})')
+
+
 def painting_files(table: list) -> dict:
-    """Bilddatei je Gemälde aus Wikidata; bricht ab, wenn ein Urheber noch keine 70 Jahre tot ist."""
+    """Bilddatei je Gemälde aus Wikidata; bricht ab, wenn ein Urheber noch keine 70 Jahre tot ist oder ein Titel
+    nicht zur Quelle passt."""
     works = entities([p.qid for p in table])
     painters = sorted({v['id'] for p in table for v in values(works[p.qid], 'P170')})
     people = entities(painters)
@@ -151,6 +199,8 @@ def painting_files(table: list) -> dict:
     files = {}
     for painting in table:
         work = works[painting.qid]
+        if painting.title:
+            check_titles(painting, work)
         for creator in values(work, 'P170'):
             died = [int(v['time'][1:5]) for v in values(people[creator['id']], 'P570') if v['time'].startswith('+')]
             born = [int(v['time'][1:5]) for v in values(people[creator['id']], 'P569') if v['time'].startswith('+')]
@@ -246,6 +296,15 @@ def others(pool: list, correct: str, seed: str) -> list:
     return stable(candidates, seed)[:3]
 
 
+def painting_question(item: Painting, gallery: list) -> tuple:
+    """Art, richtige und falsche Antworten je Sprache: nach dem Titel gefragt oder nach dem Urheber."""
+    if item.title:
+        return 'titel', item.title, item.wrong_titles
+    group = [p.painter for p in gallery if p.group == item.group]
+    wrong = {l: others([painter[l] for painter in group], item.painter[l], item.qid) for l in TEXTS}
+    return 'kunstwerk', item.painter, wrong
+
+
 class Entry(NamedTuple):
     topic: str
     kind: str
@@ -302,19 +361,21 @@ def build(source: Path, data_dir: Path, migration: Path | None) -> None:
             card(source / kind / f'{logo.code}.img', (360, 260), logo.crop), credit)
 
     gallery = paintings()
+    asked = [p for p in gallery if p.qid != '-']
+    titled, wanted = sum(1 for p in asked if p.title), round(TITLE_SHARE * len(asked))
+    if titled != wanted:
+        raise SystemExit(f'{titled} von {len(asked)} Kunstwerken fragen nach dem Titel, es sollen {wanted} sein')
     info = meta('gemaelde')
-    for painting in gallery:
-        if painting.qid == '-':
+    for work in gallery:
+        if work.qid == '-':
             continue
-        credit = commons_credit(info[painting.qid])
+        credit = commons_credit(info[work.qid])
         if credit['license'] not in ('PD', 'CC0 1.0'):
-            raise SystemExit(f'Kunstwerk nicht gemeinfrei: {painting.original or painting.qid}')
+            raise SystemExit(f'Kunstwerk nicht gemeinfrei: {work.original or work.qid}')
         # Urheber und Originaltitel erscheinen erst mit der Antwort.
-        credit.update(author=painting.painter['en'], **({'title': painting.original} if painting.original else {}))
-        group = [p.painter for p in gallery if p.group == painting.group]
-        wrong = {l: others([painter[l] for painter in group], painting.painter[l], painting.qid) for l in TEXTS}
-        add('gemaelde', 'kunstwerk', painting.painter, wrong, painting.alt,
-            painting_image(source / 'gemaelde' / f'{painting.qid}.img'), credit, lossy_above=0)
+        credit.update(author=work.painter['en'], **({'title': work.original} if work.original else {}))
+        add('gemaelde', *painting_question(work, gallery), work.alt,
+            painting_image(source / 'gemaelde' / f'{work.qid}.img'), credit, lossy_above=0)
 
     towns = cities()
     for city in towns:
