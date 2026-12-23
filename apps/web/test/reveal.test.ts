@@ -63,27 +63,27 @@ function review(c: Case) {
 }
 
 /** Lagen, die es schon während der Partie gibt: Live und Rückblick sagen dasselbe. */
-const RUNNING: [string, Case, { verdict: string | null; point: string | null; opponent: string | null }][] = [
-  ['Textfrage, Gegner noch dran', { kind: 'choice', me: 'right', them: 'open' }, { verdict: 'game.correct', point: null, opponent: null }],
-  ['Textfrage, seine Zeit lief ab', { kind: 'choice', me: 'wrong', them: 'timeout' }, { verdict: 'game.wrong', point: null, opponent: 'game.opponentTimedOut' }],
-  ['Textfrage, meine Zeit lief ab', { kind: 'choice', me: 'timeout', them: 'right' }, { verdict: 'game.timeUp', point: null, opponent: null }],
-  ['Reihenfolge, er lag richtig', { kind: 'ordering', me: 'right', them: 'right' }, { verdict: 'game.correct', point: null, opponent: 'order.opponentRight' }],
-  ['Reihenfolge, er lag falsch', { kind: 'ordering', me: 'wrong', them: 'wrong' }, { verdict: 'game.wrong', point: null, opponent: 'order.opponentWrong' }],
-  ['Reihenfolge, seine Zeit lief ab', { kind: 'ordering', me: 'right', them: 'timeout' }, { verdict: 'game.correct', point: null, opponent: 'game.opponentTimedOut' }],
-  ['Reihenfolge, Gegner noch dran', { kind: 'ordering', me: 'timeout', them: 'open' }, { verdict: 'game.timeUp', point: null, opponent: null }],
-  ['Zoom, ich war schneller', { kind: 'zoom', me: 'right', them: 'right', points: [true, false] }, { verdict: 'game.correct', point: 'game.pointMe', opponent: null }],
-  ['Zoom, er war schneller', { kind: 'zoom', me: 'right', them: 'right', points: [false, true] }, { verdict: 'game.correct', point: 'game.pointOpponent', opponent: null }],
-  ['Zoom, gleich schnell', { kind: 'zoom', me: 'right', them: 'right', points: [true, true] }, { verdict: 'game.correct', point: 'game.pointBoth', opponent: null }],
-  ['Zoom, beide falsch', { kind: 'zoom', me: 'wrong', them: 'wrong', points: [false, false] }, { verdict: 'game.wrong', point: 'game.pointNone', opponent: null }],
-  ['Zoom, seine Zeit lief ab', { kind: 'zoom', me: 'right', them: 'timeout', points: [true, false] }, { verdict: 'game.correct', point: 'game.pointMe', opponent: 'game.opponentTimedOut' }],
-  ['Zoom richtig, Punkt offen', { kind: 'zoom', me: 'right', them: 'open', points: [null, null] }, { verdict: 'game.correct', point: 'zoom.pending', opponent: null }],
+const RUNNING: [string, Case, { verdict: string | null; pointLine: string | null; opponentLine: string | null }][] = [
+  ['Textfrage, Gegner noch dran', { kind: 'choice', me: 'right', them: 'open' }, { verdict: 'game.correct', pointLine: null, opponentLine: null }],
+  ['Textfrage, seine Zeit lief ab', { kind: 'choice', me: 'wrong', them: 'timeout' }, { verdict: 'game.wrong', pointLine: null, opponentLine: 'game.opponentTimedOut' }],
+  ['Textfrage, meine Zeit lief ab', { kind: 'choice', me: 'timeout', them: 'right' }, { verdict: 'game.timeUp', pointLine: null, opponentLine: null }],
+  ['Reihenfolge, er lag richtig', { kind: 'ordering', me: 'right', them: 'right' }, { verdict: 'game.correct', pointLine: null, opponentLine: 'order.opponentRight' }],
+  ['Reihenfolge, er lag falsch', { kind: 'ordering', me: 'wrong', them: 'wrong' }, { verdict: 'game.wrong', pointLine: null, opponentLine: 'order.opponentWrong' }],
+  ['Reihenfolge, seine Zeit lief ab', { kind: 'ordering', me: 'right', them: 'timeout' }, { verdict: 'game.correct', pointLine: null, opponentLine: 'game.opponentTimedOut' }],
+  ['Reihenfolge, Gegner noch dran', { kind: 'ordering', me: 'timeout', them: 'open' }, { verdict: 'game.timeUp', pointLine: null, opponentLine: null }],
+  ['Zoom, ich war schneller', { kind: 'zoom', me: 'right', them: 'right', points: [true, false] }, { verdict: 'game.correct', pointLine: 'game.pointMe', opponentLine: null }],
+  ['Zoom, er war schneller', { kind: 'zoom', me: 'right', them: 'right', points: [false, true] }, { verdict: 'game.correct', pointLine: 'game.pointOpponent', opponentLine: null }],
+  ['Zoom, gleich schnell', { kind: 'zoom', me: 'right', them: 'right', points: [true, true] }, { verdict: 'game.correct', pointLine: 'game.pointBoth', opponentLine: null }],
+  ['Zoom, beide falsch', { kind: 'zoom', me: 'wrong', them: 'wrong', points: [false, false] }, { verdict: 'game.wrong', pointLine: 'game.pointNone', opponentLine: null }],
+  ['Zoom, seine Zeit lief ab', { kind: 'zoom', me: 'right', them: 'timeout', points: [true, false] }, { verdict: 'game.correct', pointLine: 'game.pointMe', opponentLine: 'game.opponentTimedOut' }],
+  ['Zoom richtig, Punkt offen', { kind: 'zoom', me: 'right', them: 'open', points: [null, null] }, { verdict: 'game.correct', pointLine: 'zoom.pending', opponentLine: null }],
   // Er kann den Punkt noch holen, darum nicht „Kein Punkt“.
-  ['Zoom falsch, Gegner noch dran', { kind: 'zoom', me: 'wrong', them: 'open', points: [false, null] }, { verdict: 'game.wrong', point: null, opponent: null }],
-  ['Schätzen, näher dran', { kind: 'estimate', me: 'wrong', them: 'wrong', points: [true, false] }, { verdict: null, point: 'game.pointMe', opponent: null }],
-  ['Schätzen ohne Tipp', { kind: 'estimate', me: 'timeout', them: 'wrong', points: [false, true] }, { verdict: 'game.timeUp', point: 'game.pointOpponent', opponent: null }],
+  ['Zoom falsch, Gegner noch dran', { kind: 'zoom', me: 'wrong', them: 'open', points: [false, null] }, { verdict: 'game.wrong', pointLine: null, opponentLine: null }],
+  ['Schätzen, näher dran', { kind: 'estimate', me: 'wrong', them: 'wrong', points: [true, false] }, { verdict: null, pointLine: 'game.pointMe', opponentLine: null }],
+  ['Schätzen ohne Tipp', { kind: 'estimate', me: 'timeout', them: 'wrong', points: [false, true] }, { verdict: 'game.timeUp', pointLine: 'game.pointOpponent', opponentLine: null }],
   // Dass er nicht getippt hat, steht schon am Regler.
-  ['Schätzen, er ohne Tipp', { kind: 'estimate', me: 'right', them: 'timeout', points: [true, false] }, { verdict: null, point: 'game.pointMe', opponent: null }],
-  ['Schätzen, Punkt offen', { kind: 'estimate', me: 'wrong', them: 'open', points: [null, null] }, { verdict: null, point: 'estimate.pending', opponent: null }],
+  ['Schätzen, er ohne Tipp', { kind: 'estimate', me: 'right', them: 'timeout', points: [true, false] }, { verdict: null, pointLine: 'game.pointMe', opponentLine: null }],
+  ['Schätzen, Punkt offen', { kind: 'estimate', me: 'wrong', them: 'open', points: [null, null] }, { verdict: null, pointLine: 'estimate.pending', opponentLine: null }],
 ];
 
 describe('Auflösung während der Partie', () => {
@@ -101,29 +101,36 @@ describe('Auflösung nach Aufgabe oder Verfall', () => {
     ['ohne Tipp', { kind: 'estimate', me: 'timeout', them: 'open', points: [false, null] }, 'game.pointNone'],
     ['Textfrage', { kind: 'choice', me: 'right', them: 'open' }, null],
   ] as const)('%s', (_name, c, point) => {
-    expect(revealReview(review(c as Case), true).point).toBe(point);
+    expect(revealReview(review(c as Case), true).pointLine).toBe(point);
   });
 });
 
 describe('Zoomfrage in einem Satz', () => {
   it.each([
-    ['Ergebnis und Punkt', { me: 'right', them: 'right', points: [true, false] }, ['game.correct', 'game.pointMe']],
+    ['Urteil und Punkt', { me: 'right', them: 'right', points: [true, false] }, ['game.correct', 'game.pointMe']],
     ['richtig, aber zu langsam', { me: 'right', them: 'right', points: [false, true] }, ['zoom.slower']],
     ['falsch, der Gegner hat den Punkt', { me: 'wrong', them: 'right', points: [false, true] }, ['game.wrong', 'game.pointOpponent']],
     ['falsch, Gegner noch dran', { me: 'wrong', them: 'open', points: [false, null] }, ['game.wrong']],
     ['Zeit abgelaufen, Gegner noch dran', { me: 'timeout', them: 'open', points: [false, null] }, ['game.timeUp']],
     ['Punkt offen', { me: 'right', them: 'open', points: [null, null] }, ['game.correct', 'zoom.pending']],
   ] as const)('%s', (_name, c, sentence) => {
-    expect(revealOutcome(live({ kind: 'zoom', ...c } as Case)).inOne).toEqual(sentence);
+    expect(revealOutcome(live({ kind: 'zoom', ...c } as Case)).oneSentence).toEqual(sentence);
   });
 
   it('gibt es nur bei Zoomfragen', () => {
-    expect(revealOutcome(live({ kind: 'choice', me: 'right', them: 'open' })).inOne).toBeNull();
-    expect(revealOutcome(live({ kind: 'estimate', me: 'right', them: 'open', points: [null, null] })).inOne).toBeNull();
+    expect(revealOutcome(live({ kind: 'choice', me: 'right', them: 'open' })).oneSentence).toBeNull();
+    expect(revealOutcome(live({ kind: 'estimate', me: 'right', them: 'open', points: [null, null] })).oneSentence).toBeNull();
   });
 });
 
 describe('Zeichen und Zeiten', () => {
+  it.each(['choice', 'ordering', 'zoom', 'estimate'] as const)('sagt bei %s, ob die eigene Zeit ablief', (kind) => {
+    const c = (me: Answer): Case => ({ kind, me, them: 'right', points: [false, true] });
+    expect(revealOutcome(live(c('timeout'))).timedOut).toBe(true);
+    expect(revealReview(review(c('timeout')), false).timedOut).toBe(true);
+    expect(revealReview(review(c('wrong')), false).timedOut).toBe(false);
+  });
+
   it('Zeiten stehen nur bei Zoomfragen', () => {
     const zoom: Case = { kind: 'zoom', me: 'right', them: 'right', points: [true, false] };
     expect(revealOutcome(live(zoom)).times).toEqual({ mine: 4200, theirs: 6000 });

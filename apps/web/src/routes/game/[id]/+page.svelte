@@ -21,7 +21,7 @@
   import { MAX_REPORT_COMMENT } from '@openquiz/core';
   import { REPORT_REASON_KEYS, categoryName, i18n, reportReason as reasonLabel, t } from '#lib/i18n.svelte.ts';
   import { browserClock, createTurn, emptyTurnView } from '#lib/turn.ts';
-  import { markOf, revealOutcome, revealReview, seconds } from '#lib/reveal.ts';
+  import { markOf, revealOutcome, revealReview, seconds, type Reveal } from '#lib/reveal.ts';
   import NextGame from '#lib/NextGame.svelte';
   import QuestionImage from '#lib/QuestionImage.svelte';
   import OrderPick from '#lib/OrderPick.svelte';
@@ -80,6 +80,7 @@
         await load();
         unchangedPolls = pollKey() === before ? unchangedPolls + 1 : 0;
       }
+      if (document.visibilityState === 'visible') refreshReview();
       schedulePoll();
     }, waitPollDelay(unchangedPolls));
   }
@@ -88,8 +89,8 @@
   type ReviewQ = ApiOutput<'GET', '/games/:id/rounds/:round/review'>['questions'][number];
   /** `over`: ob die Partie beim Laden zu Ende war; gehört zu den Fragen, sonst widerspräche ein alter Stand dem neuen. */
   let reviews = $state<Record<number, { questions: ReviewQ[]; over: boolean }>>({});
-  /** Stand beim Laden je Rückblick: Spielt der Gegner weiter oder endet die Partie, wird neu geladen. */
-  let reviewedAt: Record<number, string> = {};
+  /** Für welchen Stand der Partie je Rückblick geladen wurde (Antworten des Gegners und Status). */
+  let loadedFor: Record<number, string> = {};
   let openRound = $state<number | null>(null);
   let reportReason = $state<Record<string, string>>({});
   let reportComment = $state<Record<string, string>>({});
@@ -103,6 +104,7 @@
   const myTurn = $derived(!!turn && turn.slot === mySlot);
   const catName = (cid: string | null) => categoryName(cid, (cid && detail?.categories[cid]) || '');
   const inviteLink = $derived(detail?.inviteCode ? inviteUrl(detail.inviteCode) : '');
+  const over = $derived(detail?.status === 'finished' || detail?.status === 'forfeited');
 
   async function forfeit() {
     if (!confirm(t('game.confirmForfeit'))) return;
@@ -137,29 +139,36 @@
     openRound = openRound === i ? null : i;
   }
 
-  async function loadReview(i: number, at: string) {
-    reviewedAt[i] = at;
-    const over = detail?.status === 'finished' || detail?.status === 'forfeited';
+  async function loadReview(i: number, stateKey: string) {
+    loadedFor[i] = stateKey;
+    const ended = over;
     try {
       const res = await api('GET', '/games/:id/rounds/:round/review', { params: { id, round: i } });
       // Eine überholte Antwort darf keine neuere überschreiben.
-      if (reviewedAt[i] === at) reviews = { ...reviews, [i]: { questions: res.questions, over } };
+      if (loadedFor[i] === stateKey) reviews = { ...reviews, [i]: { questions: res.questions, over: ended } };
     } catch (e) {
-      if (reviewedAt[i] !== at) return;
-      delete reviewedAt[i];
-      // Was schon dasteht, bleibt stehen; der nächste Abruf der Partie versucht es wieder.
+      if (loadedFor[i] !== stateKey) return;
+      delete loadedFor[i];
+      // Was schon dasteht, bleibt stehen; der Takt von `schedulePoll` versucht es wieder, auch nach dem Ende der Partie.
       if (reviews[i]) return;
       fail(e);
       openRound = null;
     }
   }
 
-  // Lädt den aufgeklappten Rückblick, auch erneut, wenn er beim Nachladen der Partie veraltet ist.
-  $effect(() => {
+  /** Lädt den aufgeklappten Rückblick, wenn er fehlt oder veraltet ist. */
+  function refreshReview() {
     const i = openRound;
     if (i === null || !detail) return;
-    const at = `${view?.rounds[i]?.opponentAnswers?.length ?? 0} ${detail.status}`;
-    if (reviewedAt[i] !== at) untrack(() => void loadReview(i, at));
+    const stateKey = `${view?.rounds[i]?.opponentAnswers?.length ?? 0} ${detail.status}`;
+    if (loadedFor[i] !== stateKey) void loadReview(i, stateKey);
+  }
+
+  $effect(() => {
+    // Neu prüfen, wenn auf- oder zugeklappt wird oder sich die Partie ändert.
+    void openRound;
+    void detail;
+    untrack(refreshReview);
   });
 
   async function report(q: ReviewQ) {
@@ -233,7 +242,7 @@
   const shown = $derived(feedback ? revealOutcome(feedback) : null);
   /** Ergebnis und Punkt einer Zoomfrage, am Bild an der Stelle der Restzeit. */
   const zoomVerdict = $derived(
-    shown?.inOne ? { text: shown.inOne.map((key) => t(key, { name: opponentName })).join(' · '), mark: shown.mark } : null,
+    shown?.oneSentence ? { text: shown.oneSentence.map((key) => t(key, { name: opponentName })).join(' · '), mark: shown.mark } : null,
   );
 
   /*
@@ -291,7 +300,7 @@
     turnFlow.dispose();
     Object.assign(ui, emptyTurnView());
     reviews = {};
-    reviewedAt = {};
+    loadedFor = {};
     openRound = null;
     reportReason = {};
     reportComment = {};
@@ -315,7 +324,7 @@
   });
 
   const result = $derived.by(() => {
-    if (!view || !(detail?.status === 'finished' || detail?.status === 'forfeited')) return null;
+    if (!view || !over) return null;
     if (view.winner === 'draw') return { text: t('game.draw'), cls: '' };
     return view.winner === mySlot ? { text: t('game.won'), cls: 'pill-ok' } : { text: t('game.lost'), cls: 'pill-bad' };
   });
@@ -367,6 +376,12 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={SPARKLES_ICON} /></svg>
       {t('game.aiBadge')}
     </span>
+  {/if}
+{/snippet}
+
+{#snippet reviewOpponent(line: Reveal['opponentLine'])}
+  {#if line}
+    <p class="muted small opp-timeout"><span class="pin-inline"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={20} /></span>{t(line, { name: opponentName })}</p>
   {/if}
 {/snippet}
 
@@ -523,10 +538,10 @@
               <p class="sr-only">{zoomVerdict.text}</p>
             {:else}
               {#if shown.verdict}<p class={feedback.correct ? 'pill-ok' : 'pill-bad'}>{t(shown.verdict)}</p>{/if}
-              {#if shown.point}<p class="muted duel-point">{t(shown.point, { name: opponentName })}</p>{/if}
+              {#if shown.pointLine}<p class="muted duel-point">{t(shown.pointLine, { name: opponentName })}</p>{/if}
             {/if}
-            {#if shown.opponent}
-              <p class="muted opp-timeout"><span class="pin-inline"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={24} /></span>{t(shown.opponent, { name: opponentName })}</p>
+            {#if shown.opponentLine}
+              <p class="muted opp-timeout"><span class="pin-inline"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={24} /></span>{t(shown.opponentLine, { name: opponentName })}</p>
             {/if}
           {/if}
         </div>
@@ -663,6 +678,8 @@
                       <EstimateResult scale={q.estimate} duel={q.duel} {me} {opponent} />
                     {:else if q.ordering}
                       <OrderSolution entries={solvedEntries(q.answers, q.ordering.values, [0, 1, 2, 3], q.ordering.mine)} />
+                      <!-- Hat der Gegner sortiert, steht seine Zeile direkt an der Folge. -->
+                      {#if q.ordering.theirs}{@render reviewOpponent(r.opponentLine)}{/if}
                     {:else}
                       <ul class="ans">
                         {#each q.answers as text, n (n)}
@@ -675,11 +692,9 @@
                         {/each}
                       </ul>
                     {/if}
-                    {#if r.point}<p class="muted small duel-point">{t(r.point, { name: opponentName })}</p>{/if}
-                    {#if !q.estimate && r.verdict === 'game.timeUp'}<p class="muted small">{t(r.verdict)}</p>{/if}
-                    {#if r.opponent}
-                      <p class="muted small opp-timeout"><span class="pin-inline"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={20} /></span>{t(r.opponent, { name: opponentName })}</p>
-                    {/if}
+                    {#if r.pointLine}<p class="muted small duel-point">{t(r.pointLine, { name: opponentName })}</p>{/if}
+                    {#if !q.estimate && r.timedOut}<p class="muted small">{t('game.timeUp')}</p>{/if}
+                    {#if !q.ordering?.theirs}{@render reviewOpponent(r.opponentLine)}{/if}
                     {#if reportState[q.questionId]}
                       <p class="pill-ok small">{t('game.thanksReport')}{reportState[q.questionId] === 'locked' ? t('game.underReview') : ''}</p>
                     {:else if reporting === q.questionId}

@@ -18,17 +18,19 @@ export interface Reveal {
   mark: Mark;
   /** `null` bei einer Schätzfrage mit Tipp: Sie ist weder richtig noch falsch. */
   verdict: Key | null;
+  /** Ob die eigene Zeit ohne Antwort ablief. */
+  timedOut: boolean;
   /** Wer den Punkt einer Duellfrage hat, oder solange er offen ist eine Frage danach. Braucht den Namen des Gegners. */
-  point: Key | null;
+  pointLine: Key | null;
   /** Was der Gegner gemacht hat, soweit es nicht an den Antworten oder am Regler steht. Braucht seinen Namen. */
-  opponent: Key | null;
+  opponentLine: Key | null;
   /** Antwortzeiten in Millisekunden, nur bei Zoomfragen. */
   times: { mine: number | null; theirs: number | null };
   /**
-   * Nur bei Zoomfragen: Ergebnis und Punkt in einem Satz. Die laufende Frage zeigt ihn am Bild, weil unter den vier
+   * Nur bei Zoomfragen: Urteil und Punkt in einem Satz. Die laufende Frage zeigt ihn am Bild, weil unter den vier
    * Antworten auf dem Handy kein Platz mehr ist.
    */
-  inOne: Key[] | null;
+  oneSentence: Key[] | null;
 }
 
 /** Ein älterer selbst betriebener Server liefert noch keine Punkte; dort zählt, ob die Antwort richtig war. */
@@ -68,22 +70,23 @@ interface Answered {
 function reveal({ correct, timedOut, duel, opponent, over }: Answered): Reveal {
   const estimate = duel?.kind === 'estimate';
   const verdict: Key | null = timedOut ? 'game.timeUp' : estimate ? null : correct ? 'game.correct' : 'game.wrong';
-  const point = duel ? pointKey(duel, over) : null;
-  let opponentKey: Key | null = null;
+  const pointLine = duel ? pointKey(duel, over) : null;
+  let opponentLine: Key | null = null;
   // Ohne Tipp beim Schätzen steht „kein Tipp“ schon am Regler.
   if (opponent && !estimate) {
-    if (opponent.timedOut) opponentKey = 'game.opponentTimedOut';
-    else if (opponent.right !== null) opponentKey = opponent.right ? 'order.opponentRight' : 'order.opponentWrong';
+    if (opponent.timedOut) opponentLine = 'game.opponentTimedOut';
+    else if (opponent.right !== null) opponentLine = opponent.right ? 'order.opponentRight' : 'order.opponentWrong';
   }
   const zoom = duel?.kind === 'zoom' ? duel : null;
-  const slower = correct && point === 'game.pointOpponent';
+  const slower = correct && pointLine === 'game.pointOpponent';
   return {
     mark: markOf({ correct, point: duel?.mine.point }),
     verdict,
-    point,
-    opponent: opponentKey,
+    timedOut,
+    pointLine,
+    opponentLine,
     times: { mine: zoom?.mine.elapsedMs ?? null, theirs: zoom?.theirs?.elapsedMs ?? null },
-    inOne: zoom ? (slower ? ['zoom.slower'] : [verdict, point].filter((key) => key !== null)) : null,
+    oneSentence: zoom ? (slower ? ['zoom.slower'] : [verdict, pointLine].filter((key) => key !== null)) : null,
   };
 }
 
