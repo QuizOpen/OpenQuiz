@@ -1,0 +1,60 @@
+# Stadtpläne der Kategorie „Bilderrätsel“, gelesen von scripts/questions/picture_more_build.py und city_map.py.
+#
+# Code | Gruppe | Name de | Name en | Breite (Grad) | Länge (Grad) | Breite des Ausschnitts (km)
+#
+# Die falschen Antworten kommen aus derselben Gruppe. Gewählt sind Städte mit markantem Grundriss: Flüsse, Küste,
+# Ringstraßen, Raster oder Sternform.
+
+# Deutschland
+berlin|deutschland|Berlin|Berlin|52.5165|13.3900|6
+hamburg|deutschland|Hamburg|Hamburg|53.5530|9.9950|5
+muenchen|deutschland|München|Munich|48.1390|11.5730|4
+koeln|deutschland|Köln|Cologne|50.9390|6.9580|4
+frankfurt|deutschland|Frankfurt am Main|Frankfurt|50.1090|8.6820|4
+dresden|deutschland|Dresden|Dresden|51.0530|13.7400|4
+karlsruhe|deutschland|Karlsruhe|Karlsruhe|49.0134|8.4044|4
+mannheim|deutschland|Mannheim|Mannheim|49.4890|8.4680|3.5
+bremen|deutschland|Bremen|Bremen|53.0759|8.8072|4
+
+# Europa
+paris|europa|Paris|Paris|48.8640|2.3300|8
+london|europa|London|London|51.5070|-0.1050|7
+rom|europa|Rom|Rome|41.8990|12.4770|4.5
+amsterdam|europa|Amsterdam|Amsterdam|52.3720|4.8950|4
+venedig|europa|Venedig|Venice|45.4360|12.3350|5
+barcelona|europa|Barcelona|Barcelona|41.3900|2.1680|6
+wien|europa|Wien|Vienna|48.2090|16.3720|4
+prag|europa|Prag|Prague|50.0870|14.4150|4
+budapest|europa|Budapest|Budapest|47.4980|19.0500|5
+istanbul|europa|Istanbul|Istanbul|41.0200|28.9800|8
+moskau|europa|Moskau|Moscow|55.7520|37.6180|7
+petersburg|europa|Sankt Petersburg|Saint Petersburg|59.9400|30.3150|6
+stockholm|europa|Stockholm|Stockholm|59.3240|18.0700|5
+kopenhagen|europa|Kopenhagen|Copenhagen|55.6780|12.5850|5
+lissabon|europa|Lissabon|Lisbon|38.7120|-9.1400|4
+madrid|europa|Madrid|Madrid|40.4170|-3.6990|4
+florenz|europa|Florenz|Florence|43.7720|11.2550|3.5
+bruegge|europa|Brügge|Bruges|51.2090|3.2260|3.5
+zuerich|europa|Zürich|Zurich|47.3710|8.5420|4
+
+# Amerika
+newyork|amerika|New York|New York|40.7560|-73.9800|7
+washington|amerika|Washington, D.C.|Washington, D.C.|38.8950|-77.0200|7
+sanfrancisco|amerika|San Francisco|San Francisco|37.7930|-122.4150|7
+chicago|amerika|Chicago|Chicago|41.8850|-87.6300|5
+toronto|amerika|Toronto|Toronto|43.6470|-79.3830|5
+buenosaires|amerika|Buenos Aires|Buenos Aires|-34.6050|-58.3850|5
+rio|amerika|Rio de Janeiro|Rio de Janeiro|-22.9500|-43.1800|9
+brasilia|amerika|Brasília|Brasília|-15.8000|-47.8850|13
+havanna|amerika|Havanna|Havana|23.1370|-82.3550|5
+
+# Übrige Welt
+tokio|welt|Tokio|Tokyo|35.6820|139.7550|5
+kyoto|welt|Kyoto|Kyoto|35.0100|135.7600|5
+peking|welt|Peking|Beijing|39.9180|116.3970|7
+hongkong|welt|Hongkong|Hong Kong|22.2900|114.1650|7
+singapur|welt|Singapur|Singapore|1.2900|103.8550|5
+sydney|welt|Sydney|Sydney|-33.8600|151.2100|5
+dubai|welt|Dubai|Dubai|25.1150|55.1380|11
+kairo|welt|Kairo|Cairo|30.0500|31.2300|6
+kapstadt|welt|Kapstadt|Cape Town|-33.9150|18.4200|6

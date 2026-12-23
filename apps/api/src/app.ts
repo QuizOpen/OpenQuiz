@@ -156,8 +156,10 @@ function level(a: Account) {
  */
 const idSchema = z.string().uuid();
 const categorySchema = z.object({ categoryId: z.string().max(60) });
+/** Eine angezeigte Position, bei Reihenfolge-Fragen alle vier in der gewählten Folge. */
+const position = z.number().int().min(0).max(3);
 const answerSchema = z.object({
-  choice: z.number().int().min(0).max(3).nullable(),
+  choice: z.union([position, z.array(position).length(4)]).nullable(),
   /** Gewählter Wert einer Schätzfrage. */
   estimate: z.number().finite().optional(),
   /** Vom Client gemessene Antwortzeit einer Zoomfrage in ms; die Spielregeln prüfen sie. */
@@ -333,6 +335,7 @@ export function createApp(ctx: ApiContext) {
         unit: z.string().max(100).nullish().transform((v) => v ?? null),
       })
       .nullish(),
+    values: z.array(z.string().max(60)).length(4).nullish(),
   });
 
   const uuid = (c: Context, name: string) => idSchema.parse(c.req.param(name));

@@ -6,7 +6,7 @@ import { checkImage, inspectWebp, validateContent, type ImportFile } from '../sr
 
 // Prüft alle mitgelieferten Fragendateien ohne Datenbank: so bleibt der Test auch bei Tausenden Fragen schnell.
 const DIR = new URL('../../../data/questions/', import.meta.url);
-const CATEGORIES = new Set(['geografie', 'geschichte', 'wissenschaft', 'natur', 'sport', 'kunst', 'musik', 'film', 'literatur', 'essen', 'technik', 'politik', 'bilderraetsel', 'schaetzen']);
+const CATEGORIES = new Set(['geografie', 'geschichte', 'wissenschaft', 'natur', 'sport', 'kunst', 'musik', 'film', 'literatur', 'essen', 'technik', 'politik', 'bilderraetsel', 'schaetzen', 'reihenfolge']);
 const files = readdirSync(DIR).filter((f) => f.endsWith('.json'));
 const load = (name: string) => JSON.parse(readFileSync(new URL(name, DIR), 'utf8')) as ImportFile;
 const IMAGES_DIR = new URL('../../../data/images/', import.meta.url);
@@ -23,11 +23,14 @@ describe('Mitgelieferte Fragendateien', () => {
     for (const [i, q] of file.questions.entries()) {
       try {
         if (!CATEGORIES.has(q.category)) throw new Error(`Unbekannte Kategorie ${q.category}`);
+        const ordering = q.category === 'reihenfolge';
         if ((q.category === 'schaetzen') !== Boolean(q.estimate)) throw new Error('Regler und Kategorie passen nicht zusammen');
-        if (!q.estimate && q.wrong?.length !== 3) throw new Error('Nicht genau 3 falsche Antworten');
+        if (!ordering && !q.estimate && q.wrong?.length !== 3) throw new Error('Nicht genau 3 falsche Antworten');
+        const answers = q.estimate ? [] : (q.order ?? [q.correct!, ...q.wrong!]);
         validateContent(
-          { text: q.text, answers: q.estimate ? [] : [q.correct!, ...q.wrong!], correctIndex: 0, source: q.source, estimate: q.estimate },
+          { text: q.text, answers, correctIndex: 0, values: q.values, source: q.source, estimate: q.estimate },
           q.image ? checkImage(q.image) : null,
+          ordering,
         );
       } catch (err) {
         problems.push(`#${i} ${q.text}: ${(err as Error).message}`);
@@ -42,7 +45,7 @@ describe('Mitgelieferte Fragendateien', () => {
     for (const name of files) {
       const file = JSON.parse(readFileSync(new URL(name, DIR), 'utf8')) as ImportFile;
       for (const q of file.questions) {
-        const key = `${file.language}|${q.text.normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase()}|${q.image?.file ?? ''}`;
+        const key = `${file.language}|${q.text.normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase()}|${q.image?.file ?? ''}|${q.order ? [...q.order].sort().join('|').toLowerCase() : ''}`;
         if (seen.has(key)) dupes.push(`${name}: ${q.text} (auch in ${seen.get(key)})`);
         else seen.set(key, name);
       }

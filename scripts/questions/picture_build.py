@@ -97,15 +97,15 @@ def plain(value: str) -> str:
     return ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', value)).split())
 
 
-def describe(names: list) -> dict:
+def describe(names: list, suffix: str = '.svg', width: int = THUMB_WIDTH) -> dict:
     """Lizenz, Urheber und Vorschau-Adresse je Commons-Datei; Weiterleitungen werden aufgelöst."""
     result = {}
     for start in range(0, len(names), 40):
         batch = names[start:start + 40]
-        titles = [f'File:{name}.svg' for name in batch]
+        titles = [f'File:{name}{suffix}' for name in batch]
         query = {
             'action': 'query', 'format': 'json', 'formatversion': '2', 'redirects': '1', 'prop': 'imageinfo',
-            'iiprop': 'url|extmetadata', 'iiurlwidth': str(THUMB_WIDTH), 'titles': '|'.join(titles),
+            'iiprop': 'url|extmetadata', 'iiurlwidth': str(width), 'titles': '|'.join(titles),
         }
         data = json.loads(get(f'{COMMONS_API}?{urllib.parse.urlencode(query)}'))['query']
         renamed = {r['from']: r['to'] for key in ('normalized', 'redirects') for r in data.get(key, [])}
@@ -354,14 +354,18 @@ def sql(value) -> str:
     return "'" + value.replace("'", "''") + "'"
 
 
-def migration_sql(files: dict) -> str:
+def insert_sql(files: dict) -> str:
+    """Bilder und Fragen für bestehende Instanzen. Die Spalte `title` erscheint nur, wenn ein Bild einen Titel hat."""
+    titled = any(q['image'].get('title') for content in files.values() for q in content['questions'])
+    columns = f"file, width, height, license, author, {'title, ' if titled else ''}source_url, modified"
     images, rows = {}, []
     for language, content in files.items():
         note = f"{content['source']}, {content['license']}"
         for q in content['questions']:
             image = q['image']
             images[image['file']] = (image['file'], image['width'], image['height'], image['license'], image.get('author'),
-                                     image.get('sourceUrl'), image.get('modified', False))
+                                     *([image.get('title')] if titled else []), image.get('sourceUrl'),
+                                     image.get('modified', False))
             # Dieselbe stabile Mischung wie beim Import (packages/server/src/questions/import.ts).
             answers = stable([q['correct'], *q['wrong']], q['text'])
             array = 'ARRAY[' + ', '.join(sql(a) for a in answers) + ']::text[]'
@@ -369,18 +373,11 @@ def migration_sql(files: dict) -> str:
                         f"{sql(content['source'])}, {sql(note)}, {sql(image['file'])}, {sql(image['alt'])})")
     image_rows = ',\n'.join('  (' + ', '.join(sql(v) for v in values) + ')' for values in images.values())
     question_rows = ',\n'.join(rows)
-    return f"""-- Kategorie „Bilderrätsel“ (docs/fragetypen.md) mit Flaggen und Umrissen.
--- Die Kategorie entsteht immer; die Fragen (data/questions/de-bilder.json und en-bilder.json) nur auf bestehenden
--- Instanzen: Eine neue Datenbank bekommt sie über die Erstbefüllung (siehe 0010_initial_questions.sql). Doppelt ist
--- eine Frage nur bei gleichem Text und gleichem Bild. Erzeugt mit scripts/questions/picture_build.py.
-INSERT INTO categories (id, name, language, position, question_type) VALUES ('{CATEGORY}', 'Bilderrätsel', 'de', 14, 'image')
-ON CONFLICT (id) DO NOTHING;
-
-WITH incoming (file, width, height, license, author, source_url, modified) AS (VALUES
+    return f"""WITH incoming ({columns}) AS (VALUES
 {image_rows}
 )
-INSERT INTO images (file, width, height, license, author, source_url, modified)
-SELECT file, width, height, license, author, source_url, modified FROM incoming
+INSERT INTO images ({columns})
+SELECT {columns} FROM incoming
  WHERE EXISTS (SELECT 1 FROM initial_question_import WHERE finished_at IS NOT NULL)
 ON CONFLICT (file) DO NOTHING;
 
@@ -401,6 +398,17 @@ WITH incoming (category_id, language, text, answers, correct_index, source, lice
 INSERT INTO question_versions (question_id, version, text, answers, correct_index, source, license_note, image, image_alt)
 SELECT id, 1, text, answers, correct_index, source, license_note, image, image_alt FROM todo;
 """
+
+
+def migration_sql(files: dict) -> str:
+    return f"""-- Kategorie „Bilderrätsel“ (docs/fragetypen.md) mit Flaggen und Umrissen.
+-- Die Kategorie entsteht immer; die Fragen (data/questions/de-bilder.json und en-bilder.json) nur auf bestehenden
+-- Instanzen: Eine neue Datenbank bekommt sie über die Erstbefüllung (siehe 0010_initial_questions.sql). Doppelt ist
+-- eine Frage nur bei gleichem Text und gleichem Bild. Erzeugt mit scripts/questions/picture_build.py.
+INSERT INTO categories (id, name, language, position, question_type) VALUES ('{CATEGORY}', 'Bilderrätsel', 'de', 14, 'image')
+ON CONFLICT (id) DO NOTHING;
+
+{insert_sql(files)}"""
 
 
 if __name__ == '__main__':

@@ -22,9 +22,15 @@ export function claudePrompt(
       language: q.language,
       question: q.content.text,
       ...(q.content.image ? { image: imageUrl(q.content.image.file), imageAlt: q.content.image.alt } : {}),
+      // Bei Reihenfolge-Fragen ist die Folge selbst die Lösung, bei Schätzfragen der richtige Wert.
       ...(q.content.estimate
         ? { estimate: q.content.estimate }
-        : { answers: Object.fromEntries(q.content.answers.map((a, i) => [LETTERS[i], a])), markedCorrect: LETTERS[q.content.correctIndex] }),
+        : q.content.values
+          ? { entriesInCorrectOrder: q.content.answers.map((entry, i) => ({ entry, value: q.content.values![i] })) }
+          : {
+              answers: Object.fromEntries(q.content.answers.map((a, i) => [LETTERS[i], a])),
+              markedCorrect: LETTERS[q.content.correctIndex],
+            }),
       source: q.content.source,
       locked: q.locked,
       reports: Object.fromEntries(q.reports.map((r) => [r.reason, r.count])),
@@ -35,7 +41,7 @@ export function claudePrompt(
             played: {
               answers: stats.answers,
               timeouts: stats.timeouts,
-              chosen: Object.fromEntries(q.content.answers.map((_, i) => [LETTERS[i], stats.choices[i] ?? 0])),
+              ...(q.content.values ? { correct: stats.correct } : { chosen: Object.fromEntries(q.content.answers.map((_, i) => [LETTERS[i], stats.choices[i] ?? 0])) }),
             },
           }
         : {}),

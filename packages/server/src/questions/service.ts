@@ -8,6 +8,7 @@ import {
   decideContribution as decisionEffects,
   questionTypeHasImage,
   ESTIMATE_QUESTION_TYPE,
+  questionTypeIsOrdering,
   reportWeight,
   shouldLockQuestion,
   totalReportWeight,
@@ -218,12 +219,12 @@ export async function submitQuestion(
   });
 }
 
-/** Prüft eine neue Fassung einer Frage: Bild und Art (vier Antworten oder Regler) bleiben, wie sie sind. */
+/** Prüft eine neue Fassung einer Frage: Bild und Art (vier Antworten, Regler oder Reihenfolge) bleiben, wie sie sind. */
 function validateEdit(input: QuestionInput, current: QuestionContent): QuestionContent {
   if (Boolean(input.estimate) !== Boolean(current.estimate)) {
     throw new QuestionError('invalid_input', 'Die Frage passt nicht zum Fragetyp der Kategorie');
   }
-  return validateContent(input, current.image);
+  return validateContent({ ...input, values: input.values ?? current.values }, current.image, current.values !== null);
 }
 
 /** Schlägt eine Korrektur für eine bestehende Frage vor. Aktuelle Fragen laufen über `submitCorrection`. */
@@ -642,7 +643,7 @@ export async function adminListQuestions(
   // Eine Runde hat je Frage eine Zeile pro antwortendem Spieler, deshalb zählen die Runden, nicht die Zeilen.
   const { rows } = await deps.db.query<Record<string, any>>(
     `SELECT q.id, q.category_id, q.language, q.status, q.origin, q.created_at, v.text, v.answers, v.correct_index, v.source,
-            ${ESTIMATE_COLUMNS}, ${IMAGE_COLUMNS},
+            v.answer_values, ${ESTIMATE_COLUMNS}, ${IMAGE_COLUMNS},
             (SELECT count(*)::int FROM question_reports r WHERE r.question_id = q.id) AS report_count,
             COALESCE(p.n, 0) AS plays
        FROM questions q JOIN question_versions v ON v.question_id = q.id AND v.version = q.current_version
@@ -655,7 +656,7 @@ export async function adminListQuestions(
   );
   const stats = await loadQuestionStats(deps.db, rows.map((r) => r.id));
   const pending = await deps.db.query<Record<string, any>>(
-    `SELECT c.id, c.question_id, c.author_id, a.nickname, v.text, v.answers, v.correct_index, v.source, ${ESTIMATE_COLUMNS}, ${IMAGE_COLUMNS}
+    `SELECT c.id, c.question_id, c.author_id, a.nickname, v.text, v.answers, v.correct_index, v.source, v.answer_values, ${ESTIMATE_COLUMNS}, ${IMAGE_COLUMNS}
        FROM contributions c
        JOIN accounts a ON a.id = c.author_id
        JOIN question_versions v ON v.question_id = c.question_id AND v.version = c.version
@@ -705,8 +706,13 @@ export async function adminEditQuestion(
     if (input.categoryId && input.categoryId !== question.category_id) {
       const type = await categoryType(tx, input.categoryId);
       if (!type) throw new QuestionError('invalid_input', 'Unbekannte Kategorie');
-      // Sonst bekäme eine Oberfläche in dieser Kategorie ein Bild, das sie nicht zeigen kann, oder keines, wo eines hingehört.
-      if (questionTypeHasImage(type) !== Boolean(current.image) || (type === ESTIMATE_QUESTION_TYPE) !== Boolean(current.estimate)) {
+      // Sonst bekäme eine Oberfläche in dieser Kategorie ein Bild, das sie nicht zeigen kann, oder keines, wo eines
+      // hingehört; ebenso bei Regler und Werten.
+      if (
+        questionTypeHasImage(type) !== Boolean(current.image) ||
+        (type === ESTIMATE_QUESTION_TYPE) !== Boolean(current.estimate) ||
+        questionTypeIsOrdering(type) !== (current.values !== null)
+      ) {
         throw new QuestionError('invalid_input', 'Die Frage passt nicht zum Fragetyp der Kategorie');
       }
       await tx.query('UPDATE questions SET category_id = $2 WHERE id = $1', [questionId, input.categoryId]);

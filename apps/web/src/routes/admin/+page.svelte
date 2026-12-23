@@ -218,7 +218,7 @@
             {#if q.content.estimate}
               {@const e = q.content.estimate}✓ {formatEstimate(e.target, e, i18n.lang)} ({formatEstimate(e.min, e, i18n.lang)} – {formatEstimate(e.max, e, i18n.lang)})
             {:else}
-              {q.content.answers.map((a, i) => (i === q.content.correctIndex ? `✓ ${a}` : a)).join(' · ')}
+              {q.content.answers.map((a, i) => (q.content.values ? `${i + 1}. ${a} (${q.content.values[i]})` : i === q.content.correctIndex ? `✓ ${a}` : a)).join(' · ')}
             {/if}
           </div>
           <StatsLine stats={q.stats} />

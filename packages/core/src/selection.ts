@@ -16,6 +16,8 @@ export interface PoolQuestion {
   duel?: DuelKind;
   /** Nur bei Schätzfragen: der richtige Wert. `correctIndex` hat dort keine Bedeutung. */
   target?: number;
+  /** Reihenfolge-Frage: Die Antwort ist eine Folge (siehe ordering.ts), `correctIndex` deshalb 0. */
+  ordering?: boolean;
 }
 
 /**

@@ -147,6 +147,8 @@ export interface QuestionForPlayer {
   image: OpenQuestionImage | null;
   /** Nur bei Schätzfragen: der Regler, ohne den richtigen Wert. `answers` ist dann leer. */
   estimate: EstimateScale | null;
+  /** Reihenfolge-Frage: Die `answers` sind zu sortieren, statt eine zu wählen. */
+  ordering: boolean;
   secondsLimit: number;
   secondsLeft: number;
 }

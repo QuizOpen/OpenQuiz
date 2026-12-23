@@ -23,10 +23,13 @@ import {
   markLastCallSent,
   markReminderSent,
   openQuestion,
+  orderingFromRank,
+  orderingRank,
   other,
   pickCategoryChoices,
   pickQuestions,
   questionTimeLeft,
+  questionTypeIsOrdering,
   settleGame,
   STREAK,
   streakStatus,
@@ -465,8 +468,8 @@ async function categoriesBeyond(tx: Queryable, players: [string, string]): Promi
   return new Set(rows.map((r) => r.id));
 }
 
-/** Weist eine Oberfläche ab, die den Fragetyp der Kategorie nicht darstellen kann. */
-async function assertCanShow(tx: Queryable, categoryId: string, questionTypes: readonly string[]): Promise<void> {
+/** Weist eine Oberfläche ab, die den Fragetyp der Kategorie nicht darstellen kann; sonst ist er das Ergebnis. */
+async function assertCanShow(tx: Queryable, categoryId: string, questionTypes: readonly string[]): Promise<string> {
   const { rows } = await tx.query<{ question_type: string }>('SELECT question_type FROM categories WHERE id = $1', [categoryId]);
   if (rows[0] && !questionTypes.includes(rows[0].question_type)) {
     throw new GameError(
@@ -474,6 +477,7 @@ async function assertCanShow(tx: Queryable, categoryId: string, questionTypes: r
       'Bitte aktualisiere die App, um diese Kategorie zu spielen. Im Browser genügt es, die Seite neu zu laden.',
     );
   }
+  return rows[0]?.question_type ?? TEXT_QUESTION_TYPE;
 }
 
 /** Startet die Partie, sobald beide Spieler feststehen; `player0` wählt die erste Kategorie. Die Zeile muss gesperrt sein. */
@@ -753,6 +757,7 @@ async function loadPoolForCategory(
   categoryId: string,
   players: [string | null, string | null],
   now: Date,
+  ordering: boolean,
 ): Promise<{ pool: PoolQuestion[]; expired: Set<string>; tallies: Map<string, Tally>; seen: Set<string> }> {
   const { rows } = await tx.query<{
     id: string;
@@ -789,6 +794,7 @@ async function loadPoolForCategory(
         version: r.version,
         ...(duel ? { duel } : {}),
         ...(duel === 'estimate' ? { target: r.estimate_target! } : {}),
+        ...(ordering && { ordering }),
       };
     }),
     expired: new Set(rows.filter((r) => r.expired).map((r) => r.id)),
@@ -801,17 +807,23 @@ async function loadPoolForCategory(
 async function loadPlayedVersion(
   tx: Queryable,
   question: PoolQuestion,
-): Promise<{ text: string; answers: string[]; image: QuestionImage | null; estimate: EstimateScale | null }> {
+): Promise<{ text: string; answers: string[]; image: QuestionImage | null; estimate: EstimateScale | null; values: string[] | null }> {
   const { rows } = await tx.query<Record<string, any>>(
-    `SELECT v.text, v.answers, ${ESTIMATE_COLUMNS}, ${IMAGE_COLUMNS} FROM question_versions v ${IMAGE_JOIN}
+    `SELECT v.text, v.answers, v.answer_values, ${ESTIMATE_COLUMNS}, ${IMAGE_COLUMNS} FROM question_versions v ${IMAGE_JOIN}
       WHERE v.question_id = $1
         AND v.version = COALESCE($2::int, (SELECT current_version FROM questions WHERE id = $1))`,
     [question.id, question.version ?? null],
   );
   if (!rows[0]) throw new GameError('not_found', 'Frage nicht gefunden');
   const estimate = mapEstimate(rows[0]);
-  // Den richtigen Wert lässt nur `duelOutcome` durch, nach der Antwort.
-  return { text: rows[0].text, answers: rows[0].answers, image: mapImage(rows[0]), estimate: estimate && estimateScale(estimate) };
+  return {
+    text: rows[0].text,
+    answers: rows[0].answers,
+    image: mapImage(rows[0]),
+    // Den richtigen Wert lässt nur `duelOutcome` durch, nach der Antwort.
+    estimate: estimate && estimateScale(estimate),
+    values: rows[0].answer_values ?? null,
+  };
 }
 
 export async function chooseCategory(
@@ -826,9 +838,9 @@ export async function chooseCategory(
     // Zuerst die Regeln, damit ein unberechtigter Zug keine Fragen auswählt.
     checkCategoryChoice(state, slot, categoryId);
     // Sonst legte er sich auf eine Runde fest, die sein Gerät nicht spielen kann; die anderen Angebote bleiben wählbar.
-    await assertCanShow(tx, categoryId, questionTypes);
+    const type = await assertCanShow(tx, categoryId, questionTypes);
     const players: [string | null, string | null] = [game.player0_id, game.player1_id];
-    const { pool, expired, tallies, seen } = await loadPoolForCategory(tx, game.language, categoryId, players, now);
+    const { pool, expired, tallies, seen } = await loadPoolForCategory(tx, game.language, categoryId, players, now, questionTypeIsOrdering(type));
     const balancing = await loadBalancing(tx);
     const used = new Set(state.rounds.flatMap((r) => r.questions.map((q) => q.id)));
     const pick = (from: readonly PoolQuestion[]) =>
@@ -900,6 +912,7 @@ export async function startQuestion(
         answers: content.estimate ? [] : order.map((i) => content.answers[i]!),
         image: content.image && openImage(content.image),
         estimate: content.estimate,
+        ordering: question.ordering ?? false,
         secondsLimit: GAME_CONFIG.secondsPerQuestion,
         secondsLeft: Math.round(msLeft / 100) / 10,
       },
@@ -910,14 +923,19 @@ export async function startQuestion(
 export interface AnswerOutcome {
   correct: boolean;
   timedOut: boolean;
-  /** Position der richtigen Antwort in der Anzeige-Reihenfolge des Spielers. */
+  /** Position der richtigen Antwort in der Anzeige-Reihenfolge des Spielers; -1 bei Reihenfolge-Fragen. */
   correctIndex: number;
   /**
-   * Was der Gegner bei derselben Frage gewählt hat, umgerechnet auf die eigene Anzeige-Reihenfolge
-   * (`choice: null` = seine Zeit lief ab). `null`, solange er die Frage noch nicht gespielt hat.
-   * Erst nach der eigenen Antwort bekannt, damit sie nichts verrät.
+   * Nur bei Reihenfolge-Fragen: die angezeigten Positionen in der richtigen Folge und je angezeigter Position der
+   * Wert, nach dem sortiert wird.
    */
-  opponentAnswer: { choice: number | null } | null;
+  solution: { order: number[]; values: string[] } | null;
+  /**
+   * Was der Gegner bei derselben Frage gewählt hat, umgerechnet auf die eigene Anzeige-Reihenfolge
+   * (`choice: null` = seine Zeit lief ab), bei Reihenfolge-Fragen seine Folge angezeigter Positionen. `null`,
+   * solange er die Frage noch nicht gespielt hat. Erst nach der eigenen Antwort bekannt, damit sie nichts verrät.
+   */
+  opponentAnswer: { choice: number | number[] | null } | null;
   /** Der Vergleich einer Duellfrage, sonst `null`. */
   duel: DuelOutcome | null;
   /** Titel, Quelle und Lizenz des Bilds einer Bildfrage, erst jetzt. */
@@ -956,28 +974,40 @@ function duelOutcome(state: GameState, roundIndex: number, questionIndex: number
   return { kind: duel, target: target ?? null, mine: side(slot)!, theirs: side(other(slot)) };
 }
 
-/** Beantwortet die gestartete Frage; `choice` ist die angezeigte Position oder `null` ohne Antwort. */
+/**
+ * Beantwortet die gestartete Frage; `choice` ist die angezeigte Position, bei Reihenfolge-Fragen die vier
+ * angezeigten Positionen in der gewählten Folge, oder `null` ohne Antwort.
+ */
 export async function submitAnswer(
   deps: GameDeps,
   gameId: string,
   accountId: string,
-  choice: number | null,
+  choice: number | number[] | null,
   extra: AnswerExtra = {},
 ): Promise<AnswerOutcome> {
   const result = await move(deps, gameId, accountId, async ({ tx, game, slot, state, now }) => {
     const { roundIndex, questionIndex, question } = openQuestion(state, slot);
     const order = answerDisplayOrder(game.id, slot, roundIndex, questionIndex);
-    // Gewertet wird der gespeicherte Index; eine unbekannte Position lehnt core als ungültig ab.
-    const stored = choice === null ? null : (order[choice] ?? -1);
+    const ordering = question.ordering ?? false;
+    // Gewertet wird der gespeicherte Index oder die Nummer der Folge; Unpassendes wird zu -1, das core ablehnt.
+    let stored: number | null = null;
+    if (Array.isArray(choice)) stored = ordering ? orderingRank(choice.map((i) => order[i] ?? -1)) : -1;
+    else if (choice !== null) stored = ordering ? -1 : (order[choice] ?? -1);
     const res = coreAnswerQuestion(state, slot, stored, now.getTime(), extra);
     const theirs = res.state.rounds[roundIndex]!.answers[other(slot)][questionIndex];
-    const opponentAnswer = theirs ? { choice: theirs.choice === null ? null : order.indexOf(theirs.choice) } : null;
-    const imageCredit = (await loadPlayedVersion(tx, question)).image?.credit ?? null;
+    const shown = (stored: number) =>
+      ordering ? orderingFromRank(stored).map((i) => order.indexOf(i)) : order.indexOf(stored);
+    const opponentAnswer = theirs ? { choice: theirs.choice === null ? null : shown(theirs.choice) } : null;
+    const content = await loadPlayedVersion(tx, question);
+    const imageCredit = content.image?.credit ?? null;
+    // Die Einträge sind in der richtigen Folge gespeichert: Gespeicherter Index 0 ist der erste.
+    const solution = ordering ? { order: order.map((_, i) => order.indexOf(i)), values: order.map((i) => content.values![i]!) } : null;
     return {
       state: res.state,
       value: {
         ...res.result,
-        correctIndex: order.indexOf(res.result.correctIndex),
+        correctIndex: ordering ? -1 : order.indexOf(res.result.correctIndex),
+        solution,
         opponentAnswer,
         duel: duelOutcome(res.state, roundIndex, questionIndex, slot),
         imageCredit,
@@ -1221,6 +1251,11 @@ export interface ReviewedQuestion {
   opponentAnswer: { choice: number | null } | null;
   /** Der Vergleich einer Duellfrage, sonst `null`. */
   duel: DuelOutcome | null;
+  /**
+   * Nur bei Reihenfolge-Fragen: `answers` steht in der richtigen Folge, `values` dazu; `mine` und `theirs` sind die
+   * gewählten Folgen (Indizes in `answers`), `null` ohne Antwort.
+   */
+  ordering: { values: string[]; mine: number[] | null; theirs: number[] | null } | null;
 }
 
 /**
@@ -1254,6 +1289,11 @@ export async function getRoundReview(deps: GameDeps, gameId: string, accountId: 
         correct: a.correct,
         opponentAnswer: theirs ? { choice: theirs.choice } : null,
         duel: duelOutcome(state, roundIndex, i, slot),
+        ordering: content.values && {
+          values: content.values,
+          mine: a.choice === null ? null : orderingFromRank(a.choice),
+          theirs: !theirs || theirs.choice === null ? null : orderingFromRank(theirs.choice),
+        },
       });
     }
     return result;

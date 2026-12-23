@@ -54,9 +54,10 @@ function validateAnswers(input: QuestionInput): { answers: string[]; correctInde
 
 /**
  * Prüft und bereinigt den Inhalt einer Frage; `image` ist das Bild, zu dem er gehört. Mit `input.estimate` ist es
- * eine Schätzfrage, ohne eine Frage mit vier Antworten; ob das zur Kategorie passt, prüft der Aufrufer.
+ * eine Schätzfrage ohne Antworten. Bei einer Reihenfolge-Frage (`ordering`) stehen die Antworten in der richtigen
+ * Folge und haben je einen Wert. Ob das zur Kategorie passt, prüft der Aufrufer.
  */
-export function validateContent(input: QuestionInput, image: QuestionImage | null = null): QuestionContent {
+export function validateContent(input: QuestionInput, image: QuestionImage | null = null, ordering = false): QuestionContent {
   const text = clean(String(input.text ?? ''));
   if (text.length < 10 || text.length > 300) {
     throw new QuestionError('invalid_input', 'Die Frage muss 10 bis 300 Zeichen lang sein');
@@ -67,14 +68,22 @@ export function validateContent(input: QuestionInput, image: QuestionImage | nul
   }
   const estimate = input.estimate ? validateEstimate(input.estimate) : null;
   const { answers, correctIndex } = estimate ? { answers: [] as string[], correctIndex: 0 } : validateAnswers(input);
+  let values: string[] | null = null;
+  if (ordering) {
+    values = Array.isArray(input.values) ? input.values.map((v) => clean(String(v ?? ''))) : [];
+    if (values.length !== 4 || values.some((v) => v.length < 1 || v.length > 30)) {
+      throw new QuestionError('invalid_input', 'Jeder Eintrag braucht einen Wert von 1 bis 30 Zeichen');
+    }
+  }
   const source = input.source ? clean(String(input.source)).slice(0, 300) : null;
   return {
     text,
     answers,
-    correctIndex,
+    correctIndex: ordering ? 0 : correctIndex,
     source: source || null,
     image: image && { ...image, alt: validateAlt(input.imageAlt ?? image.alt, answers[correctIndex]!) },
     estimate,
+    values,
   };
 }
 
@@ -86,6 +95,7 @@ export function mapContent(row: Record<string, any>): QuestionContent {
     source: row.source ?? null,
     image: mapImage(row),
     estimate: mapEstimate(row),
+    values: row.answer_values ?? null,
   };
 }
 
@@ -104,19 +114,19 @@ export async function insertVersion(
 ): Promise<void> {
   await tx.query(
     `INSERT INTO question_versions (question_id, version, text, answers, correct_index, source, authored_by, created_at, image, image_alt,
-                                    estimate_target, estimate_min, estimate_max, estimate_step, estimate_unit)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)`,
+                                    estimate_target, estimate_min, estimate_max, estimate_step, estimate_unit, answer_values)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)`,
     [
       questionId, version, content.text, content.answers, content.correctIndex, content.source, authorId, now,
       content.image?.file ?? null, content.image?.alt ?? null,
-      ...estimateValues(content.estimate),
+      ...estimateValues(content.estimate), content.values,
     ],
   );
 }
 
 export async function loadVersion(tx: Queryable, questionId: string, version: number): Promise<QuestionContent> {
   const { rows } = await tx.query(
-    `SELECT v.text, v.answers, v.correct_index, v.source, ${ESTIMATE_COLUMNS}, ${IMAGE_COLUMNS} FROM question_versions v ${IMAGE_JOIN}
+    `SELECT v.text, v.answers, v.correct_index, v.source, v.answer_values, ${ESTIMATE_COLUMNS}, ${IMAGE_COLUMNS} FROM question_versions v ${IMAGE_JOIN}
       WHERE v.question_id = $1 AND v.version = $2`,
     [questionId, version],
   );
@@ -139,6 +149,7 @@ export function sameContent(a: QuestionContent, b: QuestionContent): boolean {
     a.image?.alt === b.image?.alt &&
     estimateValues(a.estimate).every((value, i) => value === estimateValues(b.estimate)[i]) &&
     a.answers.length === b.answers.length &&
-    a.answers.every((answer, i) => answer === b.answers[i])
+    a.answers.every((answer, i) => answer === b.answers[i]) &&
+    a.values?.join('\n') === b.values?.join('\n')
   );
 }

@@ -64,6 +64,10 @@ lässt weg, was es in einer anderen Datei schon gibt.
 Stadien, Sportlerinnen und Sportler). Prüfen, Dublettensuche und Schreiben teilt es sich mit `food_build.py` in
 `own_common.py`.
 
+`order_build.py <cache> <data/questions>` erzeugt `de-order.json` und `en-order.json` (**Reihenfolge-Fragen**) aus Wikidata und, für
+Tiergewichte, aus EltonTraits 1.0 (CC0, wird nach `<cache>` geladen); die Themen samt Namen, die abweichen, stehen in `order_data.py`. `<cache>` hält die Abfrageergebnisse, `--table` zeigt die
+Werte zum Gegenlesen. Aufruf mit `python3 -B`, damit kein `__pycache__` entsteht.
+
 `quiz_build.py <data/questions>` erzeugt `de-quiz.json` und `en-quiz.json` aus Tabellen im Skript (Nachbarländer werden gegen
 Nachbarlisten geprüft, Dubletten gegenüber allen anderen Dateien entfernt und angezeigt). Es braucht die übrigen Dateien im Zielordner.
 
@@ -79,6 +83,20 @@ python3 -I scripts/questions/picture_build.py build $DL/bilder data
 Flaggen ändern sich auf Commons, die Bilder bekommen dann neue Namen. Eine neue Instanz lädt die neuen Dateien,
 bestehende brauchen eine neue Migration (das dritte Argument von `build` schreibt die SQL-Datei für den ersten Stand,
 `0044_picture_puzzles.sql`; eine eingespielte Migration wird nie geändert).
+
+`picture_more_build.py` ergänzt das Bilderrätsel um Wappen, Markenlogos, Kunstwerke und Stadtpläne
+(`{de,en}-{wappen,logos,gemaelde,stadtplaene}.json`). Was aufgenommen wird, steht in `data/{wappen,logos,gemaelde,stadtplaene}.txt`
+([ADR 0009](../../docs/adr/0009-wappen-und-markenlogos.md)); die Stadtpläne zeichnet `city_map.py` aus Daten der
+Overpass-API. Es braucht Pillow und Shapely:
+
+```bash
+alias pm='uv run --no-project --with pillow==12.1.1 --with shapely==2.1.2 python -I scripts/questions/picture_more_build.py'
+pm fetch $DL/mehr-bilder
+pm build $DL/mehr-bilder data
+```
+
+Kunstwerke, deren Urheber noch keine 70 Jahre tot sind, lehnt `fetch` ab. Das dritte Argument von `build` schrieb
+`0048_more_picture_puzzles.sql`; wie bei den Flaggen braucht jede spätere Änderung eine neue Migration.
 
 `estimate_build.py` erzeugt die Kategorie „Schätzen“ (`de-schaetzen.json`, `en-schaetzen.json`) aus der Tabelle
 `data/schaetzen.txt`. Die Grenzen des Reglers berechnet es aus Spannweite und Fragetext, sodass die Lösung zwischen

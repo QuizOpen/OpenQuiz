@@ -39,7 +39,8 @@ verknüpfst du erst, wenn du deinen Fortschritt sichern oder auf einem zweiten G
 ## So läuft eine Partie
 
 Eine Partie hat **6 Runden** mit je **3 Fragen**. Jede Frage hat **vier Antwortmöglichkeiten** und **20 Sekunden**
-Zeit; läuft sie ab, zählt die Frage als falsch. Am Ende gewinnt, wer mehr der 18 Fragen richtig beantwortet hat.
+Zeit; läuft sie ab, zählt die Frage als falsch. In der Kategorie Reihenfolge tippst du stattdessen vier Einträge in
+der richtigen Folge an; es zählt nur, wenn alles stimmt. Am Ende gewinnt, wer mehr der 18 Fragen richtig beantwortet hat.
 
 Die Partie ist **asynchron**: Du und dein Gegner müsst nicht gleichzeitig online sein. Wer eine Runde gespielt hat,
 wartet nicht, sondern macht mit der nächsten Partie weiter. Die Zeit läuft erst, wenn du auf „Zug starten“ tippst.
@@ -63,10 +64,11 @@ wartet nicht, sondern macht mit der nächsten Partie weiter. Die Zeit läuft ers
   aller Spieler, nicht aus einer Schätzung.
 - Eine Kategorie wird in derselben Partie nur einmal gespielt. Zur Auswahl stehen Geografie, Geschichte,
   Wissenschaft, Natur & Tiere, Sport, Kunst & Kultur, Musik, Film & TV, Literatur, Essen & Trinken,
-  Technik & Computer, Politik & Gesellschaft, Bilderrätsel: das Land zu einer Flagge oder einem Umriss, Schätzen: Wie
-  viele Knochen hat ein Mensch, was kostete das erste iPhone?, sowie
-  Aktuelles: Fragen zu den letzten Wochen, die eine KI aus Nachrichtenquellen schreibt und die nach sechs Wochen aus dem
-  Spiel fallen (siehe [docs/aktuelles.md](docs/aktuelles.md)).
+  Technik & Computer, Politik & Gesellschaft, Bilderrätsel (Flaggen, Länderumrisse, Wappen, Markenlogos, Kunstwerke
+  und Stadtpläne ohne Beschriftung), Reihenfolge: vier Filme, Berge oder Ereignisse sortieren, Schätzen: Wie viele
+  Knochen hat ein Mensch, was kostete das erste iPhone?, sowie Aktuelles: Fragen zu den letzten Wochen, die eine KI aus
+  Nachrichtenquellen schreibt und die nach sechs Wochen aus dem Spiel fallen (siehe
+  [docs/aktuelles.md](docs/aktuelles.md)).
 - Nach jeder Runde kannst du dir die Fragen noch einmal in Ruhe ansehen und falsche oder unklare Fragen melden
   (siehe [Fragenkatalog](#der-fragenkatalog-fehler-melden-fragen-beisteuern)).
 - Nach 24 Stunden ohne Zug gibt es eine Erinnerung und 4 Stunden vor Ablauf eine letzte; nach 72 Stunden gilt die
@@ -236,8 +238,12 @@ zur Frage erledigt.
 </table>
 
 Die Fragen stehen unter **CC BY-SA 4.0**, genau wie der Open-Trivia-DB-Bestand, aus dem ein großer Teil stammt.
-Die Flaggen der Bilderrätsel stammen von Wikimedia Commons, die Länderumrisse von
-[Natural Earth](https://www.naturalearthdata.com/); alle sind gemeinfrei.
+Die Bilder der Bilderrätsel stammen von Wikimedia Commons (Flaggen, Wappen, Logos, Kunstwerke; die Kunstwerke
+ausgewählt über Wikidata) und von [Natural Earth](https://www.naturalearthdata.com/) (Länderumrisse). Sie sind
+gemeinfrei, bis auf einige Wappen unter CC BY-SA, die Urheber und Lizenz am Bild nennen. Die Stadtpläne sind aus Daten
+von [© OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL) selbst gezeichnet. Logos sind Marken ihrer
+Inhaber und Wappen Hoheitszeichen; die Lizenzen dieses Projekts geben an den Zeichen selbst keine Rechte
+([ADR 0009](docs/adr/0009-wappen-und-markenlogos.md)).
 
 ## Auf dem Handy und mit Benachrichtigungen
 

@@ -160,8 +160,8 @@ erDiagram
         uuid question_id PK, FK
         integer version PK
         text text
-        text[] answers "genau 4, bei Schätzfragen leer"
-        smallint correct_index "0 bis 3"
+        text[] answers "genau 4; bei Reihenfolge-Fragen in der richtigen Folge, bei Schätzfragen leer"
+        smallint correct_index "0 bis 3; bei Reihenfolge-Fragen 0"
         text source "optional"
         text license_note "optional"
         uuid authored_by FK "optional"
@@ -173,6 +173,7 @@ erDiagram
         float estimate_max "optional, rechte Grenze"
         float estimate_step "optional, Schrittweite"
         text estimate_unit "optional, Einheit"
+        text[] answer_values "optional, genau 4: nur bei Reihenfolge-Fragen"
     }
     images {
         text file PK "Name in data/images, folgt aus dem Inhalt"
@@ -282,7 +283,7 @@ erDiagram
         uuid account_id FK "optional, NULL nach Löschung"
         game_mode mode
         integer elo "optional, beim Antworten"
-        smallint choice "optional, NULL = Zeitablauf"
+        smallint choice "optional, NULL = Zeitablauf; bei Reihenfolge-Fragen Rang der Folge (0 = richtig, bis 23)"
         boolean correct
         integer elapsed_ms
         timestamptz answered_at

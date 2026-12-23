@@ -209,6 +209,17 @@ const de = {
   'qf.source': 'Quelle (optional)',
   'qf.sourcePlaceholder': 'z. B. Link oder Buch',
   'qf.imageAlt': 'Alternativtext zum Bild (ohne die Lösung zu nennen)',
+  'qf.entries': 'Einträge in der richtigen Reihenfolge, je mit dem Wert, nach dem sortiert wird',
+  'qf.entry': 'Eintrag {n}',
+  'qf.value': 'Wert zu Eintrag {n}',
+  'order.hint': 'Tippe die Einträge in der richtigen Reihenfolge an.',
+  'order.done': 'Fertig',
+  'order.place': 'Platz {n}',
+  'order.yourPlace': 'du: {n}.',
+  'order.placedRight': 'richtig auf Platz {n}',
+  'order.placedWrong': 'von dir auf Platz {n} gesetzt',
+  'order.opponentRight': '{name} lag richtig',
+  'order.opponentWrong': '{name} lag falsch',
 
   // Meldegründe
   'report.wrong_answer': 'Antwort ist falsch',
@@ -813,6 +824,17 @@ const en: Record<Key, Msg> = {
   'qf.source': 'Source (optional)',
   'qf.sourcePlaceholder': 'e.g. link or book',
   'qf.imageAlt': 'Alternative text for the image (without naming the answer)',
+  'qf.entries': 'Entries in the correct order, each with the value they are sorted by',
+  'qf.entry': 'Entry {n}',
+  'qf.value': 'Value of entry {n}',
+  'order.hint': 'Tap the entries in the correct order.',
+  'order.done': 'Done',
+  'order.place': 'place {n}',
+  'order.yourPlace': 'you: {n}',
+  'order.placedRight': 'correctly in place {n}',
+  'order.placedWrong': 'you put it in place {n}',
+  'order.opponentRight': '{name} got it right',
+  'order.opponentWrong': '{name} got it wrong',
 
   'report.wrong_answer': 'Answer is wrong',
   'report.outdated': 'Outdated',
@@ -1237,6 +1259,7 @@ const CATEGORIES_EN: Record<string, string> = {
   aktuelles: 'Current Affairs',
   bilderraetsel: 'Picture Puzzles',
   schaetzen: 'Estimation',
+  reihenfolge: 'Ordering',
 };
 
 const DICTS: Record<Lang, Record<Key, Msg>> = { de, en };

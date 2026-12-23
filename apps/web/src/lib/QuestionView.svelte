@@ -27,6 +27,13 @@
         </div>
       {/each}
     </dl>
+  {:else if content.values}
+    <!-- Reihenfolge-Frage: Die Einträge stehen in der richtigen Folge. -->
+    <ol>
+      {#each content.answers as a, i (i)}
+        <li class:changed={other && (other.answers[i] !== a || other.values?.[i] !== content.values[i])}>{a}: {content.values[i]}</li>
+      {/each}
+    </ol>
   {:else}
     <ol type="A">
       {#each content.answers as a, i (i)}

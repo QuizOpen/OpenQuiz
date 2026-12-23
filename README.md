@@ -41,8 +41,9 @@ email address if you want to keep your progress or continue on a second device.
 A game has **6 rounds** of **3 questions** each. Every question has **four answers** and a **20 second** limit; if time
 runs out, it counts as wrong. Each correct answer is a point, and whoever has more points after the 18 questions wins.
 
-In the **Estimation** category there are no four answers: both players set a number on a slider, and whoever is closer
-gets the point – both do if they are equally close. The point is settled once the second player has answered.
+Two categories work differently. In **Ordering** you tap four entries into the right order, and only a completely correct
+order counts. In **Estimation** both players set a number on a slider, and whoever is closer gets the point – both do if
+they are equally close. That point is settled once the second player has answered.
 
 Games are **asynchronous**: you and your opponent do not need to be online at the same time. Once you have played a round
 you do not wait, you carry on with your next game. The clock only starts when you tap “Start turn”.
@@ -66,9 +67,10 @@ you do not wait, you carry on with your next game. The clock only starts when yo
   correctly, not from an estimate.
 - A category is played only once per game. The categories are Geography, History, Science, Nature & Animals, Sports,
   Art & Culture, Music, Film & TV, Literature, Food & Drink, Technology & Computers, Politics & Society, Picture
-  Puzzles: name the country from its flag or its outline, Estimation: how many bones does a human have, what did the
-  first iPhone cost?, and Current Affairs: questions about the last few weeks that an
-  AI writes from news sources and that drop out of play after six weeks (see [docs/aktuelles.md](docs/aktuelles.md)).
+  Puzzles (flags, country outlines, coats of arms, brand logos, works of art and unlabelled street maps), Ordering:
+  sort four films, mountains or events, Estimation: how many bones does a human have, what did the first iPhone cost?,
+  and Current Affairs: questions about the last few weeks that an AI writes from news sources and that drop out of play
+  after six weeks (see [docs/aktuelles.md](docs/aktuelles.md)).
 - After each round you can look at the questions again and report wrong or unclear ones
   (see [the question catalogue](#the-question-catalogue-report-mistakes-contribute-questions)).
 - After 24 hours without a move there is a reminder and another one 4 hours before time runs out; after 72 hours the game
@@ -235,8 +237,12 @@ rounds whose category is chosen afterwards. Approving it also resolves the open 
 </table>
 
 The questions are licensed under **CC BY-SA 4.0**, like the Open Trivia DB collection from which many of them come.
-The flags in the picture puzzles come from Wikimedia Commons and the country outlines from
-[Natural Earth](https://www.naturalearthdata.com/), all in the public domain.
+The images of the picture puzzles come from Wikimedia Commons (flags, coats of arms, logos, works of art; the latter
+picked through Wikidata) and from [Natural Earth](https://www.naturalearthdata.com/) (country outlines). They are in the
+public domain, except for a few coats of arms under CC BY-SA, which name author and licence below the image. The street
+maps are drawn by this project from [© OpenStreetMap](https://www.openstreetmap.org/copyright) data (ODbL). Logos are
+trademarks of their owners and coats of arms are state emblems; the licences of this project grant no rights in the
+signs themselves ([ADR 0009](docs/adr/0009-wappen-und-markenlogos.md), in German).
 
 ## On your phone, with notifications
 

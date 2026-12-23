@@ -163,7 +163,8 @@
             {/each}
           {/if}
           <QuestionView content={q.content} />
-          <StatsLine stats={q.stats} answers={q.content.answers} correctIndex={q.content.correctIndex} />
+          <!-- Reihenfolge-Fragen haben keine Verteilung je Antwort. -->
+          <StatsLine stats={q.stats} answers={q.content.values ? undefined : q.content.answers} correctIndex={q.content.correctIndex} />
           <p class="muted">
             {#if q.locked}{t('review.lockedHint')}
             {:else}{t('review.openHint')}{/if}

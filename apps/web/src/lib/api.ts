@@ -178,4 +178,5 @@ export type ImageCreditView = Pick<NonNullable<QuestionContent['image']>['credit
 export type QuestionDraft = Pick<QuestionContent, 'text' | 'answers' | 'correctIndex' | 'source'> & {
   imageAlt?: string;
   estimate?: QuestionContent['estimate'];
+  values?: string[];
 };

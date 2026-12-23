@@ -64,7 +64,7 @@ describe('Migration 0019 (Quizfragen)', () => {
         [sample.text],
       );
       expect(v.rows[0]!.answers[v.rows[0]!.correct_index]).toBe(sample.correct);
-      expect([...v.rows[0]!.answers].sort()).toEqual([sample.correct, ...sample.wrong!].sort());
+      expect([...v.rows[0]!.answers].sort()).toEqual([sample.correct!, ...sample.wrong!].sort());
       expect(v.rows[0]!.license_note).toContain('CC BY-SA 4.0');
     });
 

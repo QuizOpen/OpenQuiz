@@ -6,6 +6,7 @@ import {
   imageNeedsCredit,
   isImageLicense,
   questionTypeHasImage,
+  questionTypeIsOrdering,
   type Estimate,
 } from '@openquiz/core';
 import type { Db } from '../db/types';
@@ -28,6 +29,10 @@ export interface ImportQuestion {
   wrong?: string[];
   /** Nur bei Schätzfragen, statt `correct` und `wrong`: richtiger Wert und Regler. */
   estimate?: Estimate;
+  /** Nur bei Reihenfolge-Fragen statt `correct` und `wrong`: die vier Einträge in der richtigen Folge … */
+  order?: string[];
+  /** … und je Eintrag der Wert, nach dem sortiert wird. */
+  values?: string[];
   source?: string;
   /** Nur bei Bildfragen, siehe data/images/README.md. */
   image?: ImportImage;
@@ -101,12 +106,16 @@ export function checkImage(image: ImportImage): QuestionImage {
   };
 }
 
-/** Bildfragen haben oft denselben Text („Welches Land hat diese Flagge?“): Erst mit dem Bild ist eine Frage doppelt. */
-const duplicateKey = (text: string, image: string | null | undefined) => `${text.toLowerCase()}|${image ?? ''}`;
+/**
+ * Bild- und Reihenfolge-Fragen haben oft denselben Text („Welches Land hat diese Flagge?“): Erst mit dem Bild oder
+ * denselben Einträgen ist eine Frage doppelt.
+ */
+const duplicateKey = (text: string, image: string | null | undefined, entries: readonly string[] | null) =>
+  `${text.toLowerCase()}|${image ?? ''}|${entries ? [...entries].sort().join('|').toLowerCase() : ''}`;
 
 /**
- * Importiert Fragen aus einer Datei. Bereits vorhandene Fragen (gleicher Text und gleiches Bild, gleiche Sprache)
- * werden übersprungen.
+ * Importiert Fragen aus einer Datei. Bereits vorhandene Fragen (gleicher Text, gleiches Bild und bei
+ * Reihenfolge-Fragen gleiche Einträge, gleiche Sprache) werden übersprungen.
  */
 export async function importQuestions(db: Db, file: ImportFile, opts: ImportOptions = {}): Promise<ImportResult> {
   const now = (opts.now ?? (() => new Date()))();
@@ -116,12 +125,12 @@ export async function importQuestions(db: Db, file: ImportFile, opts: ImportOpti
   const licenseNote = [file.source, file.license].filter(Boolean).join(', ') || null;
   const result: ImportResult = { imported: 0, duplicates: 0, invalid: [] };
 
-  const known = await db.query<{ text: string; image: string | null }>(
-    `SELECT v.text, v.image FROM questions q JOIN question_versions v ON v.question_id = q.id AND v.version = q.current_version
+  const known = await db.query<{ text: string; image: string | null; entries: string[] | null }>(
+    `SELECT v.text, v.image, CASE WHEN v.answer_values IS NOT NULL THEN v.answers END AS entries FROM questions q JOIN question_versions v ON v.question_id = q.id AND v.version = q.current_version
       WHERE q.language = $1`,
     [language],
   );
-  const seen = new Set(known.rows.map((r) => duplicateKey(r.text, r.image)));
+  const seen = new Set(known.rows.map((r) => duplicateKey(r.text, r.image, r.entries)));
   const categories = new Map(
     (await db.query<{ id: string; question_type: string }>('SELECT id, question_type FROM categories')).rows.map((r) => [r.id, r.question_type]),
   );
@@ -133,18 +142,26 @@ export async function importQuestions(db: Db, file: ImportFile, opts: ImportOpti
       if (questionTypeHasImage(type) !== Boolean(q.image)) {
         throw new QuestionError('invalid_input', 'Die Frage passt nicht zum Fragetyp der Kategorie');
       }
-      if ((type === ESTIMATE_QUESTION_TYPE) !== Boolean(q.estimate)) {
+      const ordering = questionTypeIsOrdering(type);
+      if (ordering !== Boolean(q.order) || (type === ESTIMATE_QUESTION_TYPE) !== Boolean(q.estimate)) {
         throw new QuestionError('invalid_input', 'Die Frage passt nicht zum Fragetyp der Kategorie');
       }
-      if (!q.estimate && (!Array.isArray(q.wrong) || q.wrong.length !== 3)) {
-        throw new QuestionError('invalid_input', 'Es werden genau 3 falsche Antworten benötigt');
+      let mixed: { answers: string[]; correctIndex: number };
+      if (ordering) {
+        // Die Folge ist die Lösung; gemischt wird erst bei der Anzeige, für jeden Spieler anders.
+        mixed = { answers: q.order!, correctIndex: 0 };
+      } else if (q.estimate) {
+        mixed = { answers: [], correctIndex: 0 };
+      } else {
+        if (!Array.isArray(q.wrong) || q.wrong.length !== 3) throw new QuestionError('invalid_input', 'Es werden genau 3 falsche Antworten benötigt');
+        mixed = shuffled([q.correct!, ...q.wrong], q.text);
       }
-      const mixed = q.estimate ? { answers: [], correctIndex: 0 } : shuffled([q.correct!, ...q.wrong!], q.text);
       const content = validateContent(
-        { text: q.text, answers: mixed.answers, correctIndex: mixed.correctIndex, source: q.source ?? file.source, estimate: q.estimate },
+        { text: q.text, ...mixed, values: q.values, source: q.source ?? file.source, estimate: q.estimate },
         q.image ? checkImage(q.image) : null,
+        ordering,
       );
-      const key = duplicateKey(content.text, content.image?.file);
+      const key = duplicateKey(content.text, content.image?.file, content.values && content.answers);
       if (seen.has(key)) {
         result.duplicates++;
         continue;
@@ -167,12 +184,12 @@ export async function importQuestions(db: Db, file: ImportFile, opts: ImportOpti
         }
         await tx.query(
           `INSERT INTO question_versions (question_id, version, text, answers, correct_index, source, license_note, created_at, image, image_alt,
-                                          estimate_target, estimate_min, estimate_max, estimate_step, estimate_unit)
-           VALUES ($1, 1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)`,
+                                          estimate_target, estimate_min, estimate_max, estimate_step, estimate_unit, answer_values)
+           VALUES ($1, 1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)`,
           [
             rows[0]!.id, content.text, content.answers, content.correctIndex, content.source, licenseNote, now,
             image?.file ?? null, image?.alt ?? null,
-            ...estimateValues(content.estimate),
+            ...estimateValues(content.estimate), content.values,
           ],
         );
       });

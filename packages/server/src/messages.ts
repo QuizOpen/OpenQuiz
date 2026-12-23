@@ -132,6 +132,7 @@ const CATALOG = {
   'Die Antworten müssen verschieden sein': 'The answers must be different',
   'Der richtige Wert muss zwischen den Grenzen liegen, und der Regler braucht 10 bis 1000 ganze Schritte':
     'The correct value must lie between the limits, and the slider needs 10 to 1000 whole steps',
+  'Jeder Eintrag braucht einen Wert von 1 bis 30 Zeichen': 'Each entry needs a value of 1 to 30 characters',
   'Die richtige Antwort muss einer der vier Antworten sein': 'The correct answer must be one of the four answers',
   'Diese Frage kann nicht gemeldet werden': 'This question cannot be reported',
   'Du kannst nur Fragen melden, die du im Spiel gesehen hast': 'You can only report questions you have seen in a game',

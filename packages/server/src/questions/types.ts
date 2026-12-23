@@ -40,6 +40,11 @@ export interface QuestionContent {
   image: QuestionImage | null;
   /** Nur bei **Schätzfragen**: richtiger Wert und Regler. */
   estimate: Estimate | null;
+  /**
+   * Nur bei Reihenfolge-Fragen: der Wert je Eintrag (Jahr, Höhe …). `answers` steht dann in der richtigen Folge,
+   * `correctIndex` ist 0.
+   */
+  values: string[] | null;
 }
 
 export interface QuestionInput extends Partial<Pick<QuestionContent, 'source'>> {
@@ -50,6 +55,8 @@ export interface QuestionInput extends Partial<Pick<QuestionContent, 'source'>> 
   imageAlt?: string | null;
   /** Richtiger Wert und Regler einer Schätzfrage; `answers` bleibt dann leer. */
   estimate?: Estimate | null;
+  /** Werte einer Reihenfolge-Frage; ohne Angabe bleiben bei einer Korrektur die bisherigen. */
+  values?: string[] | null;
 }
 
 export { QUESTION_STATUSES, type QuestionStatus } from '@openquiz/core';

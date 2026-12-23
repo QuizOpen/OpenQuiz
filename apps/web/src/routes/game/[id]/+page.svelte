@@ -24,6 +24,9 @@
   import { markOf, pointWinner, seconds } from '#lib/duel.ts';
   import NextGame from '#lib/NextGame.svelte';
   import QuestionImage from '#lib/QuestionImage.svelte';
+  import OrderPick from '#lib/OrderPick.svelte';
+  import OrderSolution from '#lib/OrderSolution.svelte';
+  import { sameOrder, solvedEntries } from '#lib/order.ts';
   import { awaitsOthers, waitPollDelay } from '#lib/poll.ts';
 
   const id = $derived(page.params.id ?? '');
@@ -172,6 +175,7 @@
           source: null,
           image: q.image,
           estimate: q.estimate && { ...q.estimate, target: q.duel!.target! },
+          values: q.ordering?.values ?? null,
         },
       }),
     );
@@ -467,6 +471,15 @@
             {#if feedback.duel}<EstimateResult scale={question.estimate} duel={feedback.duel} {me} {opponent} />{/if}
           {:else if question.estimate}
             <EstimateSlider scale={question.estimate} value={ui.guess} {busy} onchange={(v) => (ui.guess = v)} onsubmit={() => { played = true; void turnFlow.answer(null); }} />
+          {:else if question.ordering}
+            {#if feedback?.solution}
+              {@const mine = Array.isArray(feedback.choice) ? feedback.choice : null}
+              <OrderSolution entries={solvedEntries(question.answers, feedback.solution.values, feedback.solution.order, mine)} />
+            {:else}
+              {#key question.questionId}
+                <OrderPick answers={question.answers} {busy} onsubmit={(order) => { played = true; void turnFlow.answer(order); }} />
+              {/key}
+            {/if}
           {:else}
             <ol class="answers">
               {#each question.answers as text, i (i)}
@@ -497,6 +510,8 @@
             {#if pointLine(feedback.duel)}<p class="muted duel-point">{pointLine(feedback.duel)}</p>{/if}
             {#if !question.estimate && feedback.opponent && feedback.opponent.choice === null}
               <p class="muted opp-timeout"><span class="pin-inline"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={24} /></span>{t('game.opponentTimedOut', { name: opponentName })}</p>
+            {:else if feedback.solution && Array.isArray(feedback.opponent?.choice)}
+              <p class="muted opp-timeout"><span class="pin-inline"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={24} /></span>{t(sameOrder(feedback.opponent.choice, feedback.solution.order) ? 'order.opponentRight' : 'order.opponentWrong', { name: opponentName })}</p>
             {/if}
           {/if}
         </div>
@@ -630,6 +645,11 @@
                     {#if q.image}<div class="rimage"><QuestionImage image={q.image} credit={q.image.credit} /></div>{/if}
                     {#if q.estimate && q.duel}
                       <EstimateResult scale={q.estimate} duel={q.duel} {me} {opponent} />
+                    {:else if q.ordering}
+                      <OrderSolution entries={solvedEntries(q.answers, q.ordering.values, [0, 1, 2, 3], q.ordering.mine)} />
+                      {#if q.ordering.theirs}
+                        <p class="muted small opp-timeout"><span class="pin-inline"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={20} /></span>{t(q.opponentAnswer?.choice === 0 ? 'order.opponentRight' : 'order.opponentWrong', { name: opponentName })}</p>
+                      {/if}
                     {:else}
                       <ul class="ans">
                         {#each q.answers as text, n (n)}
