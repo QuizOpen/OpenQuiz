@@ -64,9 +64,10 @@ wartet nicht, sondern macht mit der nächsten Partie weiter. Die Zeit läuft ers
   aller Spieler, nicht aus einer Schätzung.
 - Eine Kategorie wird in derselben Partie nur einmal gespielt. Zur Auswahl stehen Geografie, Geschichte,
   Wissenschaft, Natur & Tiere, Sport, Kunst & Kultur, Musik, Film & TV, Literatur, Essen & Trinken,
-  Technik & Computer, Politik & Gesellschaft, Bilderrätsel: das Land zu einer Flagge oder einem Umriss, Zoom, Reihenfolge:
-  vier Filme, Berge oder Ereignisse sortieren, sowie Aktuelles: Fragen zu den letzten Wochen, die eine KI aus Nachrichtenquellen schreibt und die nach sechs Wochen aus dem
-  Spiel fallen (siehe [docs/aktuelles.md](docs/aktuelles.md)).
+  Technik & Computer, Politik & Gesellschaft, Bilderrätsel (Flaggen, Länderumrisse, Wappen, Markenlogos, Kunstwerke
+  und Stadtpläne ohne Beschriftung), Zoom, Reihenfolge: vier Filme, Berge oder Ereignisse sortieren, sowie Aktuelles: Fragen
+  zu den letzten Wochen, die eine KI aus Nachrichtenquellen schreibt und die nach sechs Wochen aus dem Spiel fallen
+  (siehe [docs/aktuelles.md](docs/aktuelles.md)).
 - **Zoom** ist ein Wettrennen: Du siehst einen kleinen Ausschnitt eines Fotos, der sich in 15 Sekunden weitet, bis das
   ganze Bild zu sehen ist. Eine richtige Antwort zählt erst im Vergleich: Den Punkt bekommt, wer schneller war, und
   liegen weniger als eine halbe Sekunde dazwischen, bekommen ihn beide. Bis dein Gegner geantwortet hat, ist der Punkt
@@ -240,8 +241,13 @@ zur Frage erledigt.
 </table>
 
 Die Fragen stehen unter **CC BY-SA 4.0**, genau wie der Open-Trivia-DB-Bestand, aus dem ein großer Teil stammt.
-Die Flaggen der Bilderrätsel stammen von Wikimedia Commons, die Länderumrisse von
-[Natural Earth](https://www.naturalearthdata.com/); alle sind gemeinfrei. Die Zoom-Fotos stammen von Wikimedia Commons
+Die Bilder der Bilderrätsel stammen von Wikimedia Commons (Flaggen, Wappen, Logos, Kunstwerke; die Kunstwerke
+ausgewählt über Wikidata) und von [Natural Earth](https://www.naturalearthdata.com/) (Länderumrisse). Sie sind
+gemeinfrei, bis auf einige Wappen unter CC BY-SA, die Urheber und Lizenz am Bild nennen. Die Stadtpläne sind aus Daten
+von [© OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL) selbst gezeichnet. Logos sind Marken ihrer
+Inhaber und Wappen Hoheitszeichen; die Lizenzen dieses Projekts geben an den Zeichen selbst keine Rechte
+([ADR 0009](docs/adr/0009-wappen-und-markenlogos.md)).
+Die Zoom-Fotos stammen von Wikimedia Commons
 und stehen unter CC BY, CC BY-SA, CC0 oder sind gemeinfrei; wo die Lizenz es verlangt, stehen Urheber und Lizenz beim
 Bild, nach deiner Antwort auch Titel und Link zur Vorlage.
 

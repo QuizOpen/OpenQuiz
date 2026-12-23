@@ -84,6 +84,20 @@ Flaggen ändern sich auf Commons, die Bilder bekommen dann neue Namen. Eine neue
 bestehende brauchen eine neue Migration (das dritte Argument von `build` schreibt die SQL-Datei für den ersten Stand,
 `0044_picture_puzzles.sql`; eine eingespielte Migration wird nie geändert).
 
+`picture_more_build.py` ergänzt das Bilderrätsel um Wappen, Markenlogos, Kunstwerke und Stadtpläne
+(`{de,en}-{wappen,logos,gemaelde,stadtplaene}.json`). Was aufgenommen wird, steht in `data/{wappen,logos,gemaelde,stadtplaene}.txt`
+([ADR 0009](../../docs/adr/0009-wappen-und-markenlogos.md)); die Stadtpläne zeichnet `city_map.py` aus Daten der
+Overpass-API. Es braucht Pillow und Shapely:
+
+```bash
+alias pm='uv run --no-project --with pillow==12.1.1 --with shapely==2.1.2 python -I scripts/questions/picture_more_build.py'
+pm fetch $DL/mehr-bilder
+pm build $DL/mehr-bilder data
+```
+
+Kunstwerke, deren Urheber noch keine 70 Jahre tot sind, lehnt `fetch` ab. Das dritte Argument von `build` schrieb
+`0048_more_picture_puzzles.sql`; wie bei den Flaggen braucht jede spätere Änderung eine neue Migration.
+
 `zoom_build.py` erzeugt die Kategorie „Zoom“: `de-zoom.json`, `en-zoom.json` und die Fotos in `data/images`. Die Motive
 stehen in `data/zoom.txt`, je Zeile Gruppe, deutscher und englischer Name, Fundstelle (Titel in der englischen Wikipedia,
 dessen Titelbild genommen wird, oder `File:…` auf Commons) und Startpunkt. Die falschen Antworten sind drei andere Motive
@@ -97,7 +111,7 @@ python3 -I scripts/questions/zoom_build.py build $DL/zoom data
 ```
 
 Titelbilder wechseln, ein neuer Lauf kann also andere Fotos bringen: Startpunkte danach prüfen. Das dritte Argument von
-`build` schreibt die SQL-Datei für den ersten Stand, `0049_zoom_category.sql`; eine eingespielte Migration wird nie
+`build` schreibt die SQL-Datei für den ersten Stand, `0050_zoom_category.sql`; eine eingespielte Migration wird nie
 geändert.
 
 `near_dupes.py <datei> <andere dateien…>` listet inhaltliche Dubletten (gleiche richtige Antwort, ähnlicher

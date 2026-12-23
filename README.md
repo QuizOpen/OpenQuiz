@@ -64,9 +64,9 @@ you do not wait, you carry on with your next game. The clock only starts when yo
   correctly, not from an estimate.
 - A category is played only once per game. The categories are Geography, History, Science, Nature & Animals, Sports,
   Art & Culture, Music, Film & TV, Literature, Food & Drink, Technology & Computers, Politics & Society, Picture
-  Puzzles: name the country from its flag or its outline, Zoom, Ordering: sort four films, mountains or events, and Current
-  Affairs: questions about the last few weeks that an AI writes from news sources and that drop out of play after six
-  weeks (see [docs/aktuelles.md](docs/aktuelles.md)).
+  Puzzles (flags, country outlines, coats of arms, brand logos, works of art and unlabelled street maps), Zoom, Ordering:
+  sort four films, mountains or events, and Current Affairs: questions about the last few weeks that an AI writes from
+  news sources and that drop out of play after six weeks (see [docs/aktuelles.md](docs/aktuelles.md)).
 - **Zoom** is a race: you see a small part of a photo, and over 15 seconds it widens until the whole picture shows. A
   correct answer only counts against your opponent's: the faster one gets the point, and less than half a second apart,
   you both do. Until your opponent has answered, the point stays open.
@@ -236,8 +236,13 @@ rounds whose category is chosen afterwards. Approving it also resolves the open 
 </table>
 
 The questions are licensed under **CC BY-SA 4.0**, like the Open Trivia DB collection from which many of them come.
-The flags in the picture puzzles come from Wikimedia Commons and the country outlines from
-[Natural Earth](https://www.naturalearthdata.com/), all in the public domain. The zoom photos come from Wikimedia
+The images of the picture puzzles come from Wikimedia Commons (flags, coats of arms, logos, works of art; the latter
+picked through Wikidata) and from [Natural Earth](https://www.naturalearthdata.com/) (country outlines). They are in the
+public domain, except for a few coats of arms under CC BY-SA, which name author and licence below the image. The street
+maps are drawn by this project from [© OpenStreetMap](https://www.openstreetmap.org/copyright) data (ODbL). Logos are
+trademarks of their owners and coats of arms are state emblems; the licences of this project grant no rights in the
+signs themselves ([ADR 0009](docs/adr/0009-wappen-und-markenlogos.md), in German).
+The zoom photos come from Wikimedia
 Commons under CC BY, CC BY-SA, CC0 or in the public domain; where the licence asks for it, the author and the licence are
 shown with the picture, and after your answer also the title and a link to the original.
 
