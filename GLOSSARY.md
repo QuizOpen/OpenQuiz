@@ -37,7 +37,7 @@ Eine Frage mit vier **Einträgen**, die der **Spieler** nacheinander antippend s
 _Avoid_: Sortierfrage, Ranking-Frage
 
 **Duellfrage**:
-Eine Frage, deren **Punkt** vom Vergleich beider **Spieler** abhängt und deshalb erst feststeht, wenn beide geantwortet haben. Bei Gleichstand bekommen ihn beide.
+Eine Frage, deren **Punkt** vom Vergleich beider **Spieler** abhängt und deshalb erst feststeht, wenn beide geantwortet haben. Bei Gleichstand bekommen ihn beide; endet die **Partie** vorher, bekommt ihn, wer geantwortet hat (beim Zoom nur richtig).
 _Avoid_: Vergleichsfrage, Battle-Frage
 
 **Schätzfrage**:
