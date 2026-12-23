@@ -86,7 +86,8 @@
 
   /** Fragen abgeschlossener Runden, ohne Zeitdruck meldbar/korrigierbar. */
   type ReviewQ = ApiOutput<'GET', '/games/:id/rounds/:round/review'>['questions'][number];
-  let reviews = $state<Record<number, ReviewQ[]>>({});
+  /** `over`: ob die Partie beim Laden zu Ende war; gehört zu den Fragen, sonst widerspräche ein alter Stand dem neuen. */
+  let reviews = $state<Record<number, { questions: ReviewQ[]; over: boolean }>>({});
   /** Stand beim Laden je Rückblick: Spielt der Gegner weiter oder endet die Partie, wird neu geladen. */
   let reviewedAt: Record<number, string> = {};
   let openRound = $state<number | null>(null);
@@ -102,7 +103,6 @@
   const myTurn = $derived(!!turn && turn.slot === mySlot);
   const catName = (cid: string | null) => categoryName(cid, (cid && detail?.categories[cid]) || '');
   const inviteLink = $derived(detail?.inviteCode ? inviteUrl(detail.inviteCode) : '');
-  const over = $derived(detail?.status === 'finished' || detail?.status === 'forfeited');
 
   async function forfeit() {
     if (!confirm(t('game.confirmForfeit'))) return;
@@ -139,12 +139,16 @@
 
   async function loadReview(i: number, at: string) {
     reviewedAt[i] = at;
+    const over = detail?.status === 'finished' || detail?.status === 'forfeited';
     try {
       const res = await api('GET', '/games/:id/rounds/:round/review', { params: { id, round: i } });
       // Eine überholte Antwort darf keine neuere überschreiben.
-      if (reviewedAt[i] === at) reviews = { ...reviews, [i]: res.questions };
+      if (reviewedAt[i] === at) reviews = { ...reviews, [i]: { questions: res.questions, over } };
     } catch (e) {
+      if (reviewedAt[i] !== at) return;
       delete reviewedAt[i];
+      // Was schon dasteht, bleibt stehen; der nächste Abruf der Partie versucht es wieder.
+      if (reviews[i]) return;
       fail(e);
       openRound = null;
     }
@@ -650,8 +654,8 @@
             </button>
             {#if openRound === i}
               <div class="review">
-                {#each reviews[i] ?? [] as q, qi (q.questionId)}
-                  {@const r = revealReview(q, over)}
+                {#each reviews[i]?.questions ?? [] as q, qi (q.questionId)}
+                  {@const r = revealReview(q, reviews[i]!.over)}
                   <div class="rq">
                     <p class="qtext"><span class="muted">{qi + 1}.</span> {q.text}</p>
                     {#if q.image}<div class="rimage"><QuestionImage image={q.image} credit={q.image.credit} /></div>{/if}
