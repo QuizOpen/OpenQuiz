@@ -113,14 +113,17 @@ eine eingespielte Migration wird nie geändert, spätere Änderungen brauchen ei
 
 `zoom_build.py` erzeugt die Kategorie „Zoom“: `de-zoom.json`, `en-zoom.json` und die Fotos in `data/images`. Die Motive
 stehen in `data/zoom.txt`, je Zeile Gruppe, deutscher und englischer Name, Fundstelle (Titel in der englischen Wikipedia,
-dessen Titelbild genommen wird, oder `File:…` auf Commons) und Startpunkt. Die falschen Antworten sind drei andere Motive
-derselben Gruppe. Ein Motiv ohne Startpunkt wird selbst nicht gefragt. Es braucht Pillow:
+dessen Titelbild genommen wird, oder `File:…` auf Commons) und Startpunkt. Ein Motiv ohne Startpunkt wird selbst nicht
+gefragt. Die falschen Antworten sehen der Lösung ähnlich: Welche Motive sich verwechseln lassen, steht in
+`data/zoom_similar.txt`. Wer dort etwas ändert, zieht sie mit `answers` neu, ohne die Fotos anzufassen. Die übrigen
+Befehle brauchen Pillow:
 
 ```bash
 python3 -I scripts/questions/zoom_build.py fetch $DL/zoom          # lädt Vorlagen und Urheberangaben, nennt Verworfenes
 python3 -I scripts/questions/zoom_build.py sheet $DL/zoom $OUT     # Übersichtsblätter mit Raster, um Startpunkte zu setzen
 python3 -I scripts/questions/zoom_build.py sheet $DL/zoom $OUT start   # dieselben Blätter mit dem Startausschnitt
 python3 -I scripts/questions/zoom_build.py build $DL/zoom data
+python3 -I scripts/questions/zoom_build.py answers data            # nur die falschen Antworten neu
 ```
 
 Titelbilder wechseln, ein neuer Lauf kann also andere Fotos bringen: Startpunkte danach prüfen. Das dritte Argument von

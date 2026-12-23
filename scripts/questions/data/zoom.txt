@@ -2,9 +2,9 @@
 #
 # Gruppe | Name de | Name en | Vorlage | Startpunkt
 #
-# Die falschen Antworten kommen aus derselben Gruppe. Vorlage ist der Titel eines Artikels der englischen Wikipedia
+# Die falschen Antworten sind ähnliche Motive aus zoom_similar.txt. Vorlage ist der Titel eines Artikels der englischen Wikipedia
 # (dann gilt dessen Titelbild) oder `File:…` für eine bestimmte Datei auf Commons; Zeilen ohne Startpunkt sind nur
-# falsche Antworten. Startpunkt: `x,y` als Anteil von Breite und Höhe, die Mitte des ersten Ausschnitts; der zeigt je
+# falsche Antworten. Ein Motiv mit mehreren Fotos hat eine Zeile je Foto. Startpunkt: `x,y` als Anteil von Breite und Höhe, die Mitte des ersten Ausschnitts; der zeigt je
 # Richtung ein Sechstel des Bilds.
 #
 # Nicht aufgenommen werden Personen, Kunstwerke, Wappen, Flaggen, Karten und sichtbare Markenlogos (die übrigen
@@ -52,7 +52,7 @@ saeugetier|Erdmännchen|Meerkat|Meerkat|0.62,0.6
 saeugetier|Capybara|Capybara|Capybara|0.66,0.62
 saeugetier|Ameisenbär|Anteater|File:Animais serra da canastra tamanduá IMG 4625.jpg|0.25,0.45
 saeugetier|Gürteltier|Armadillo|Nine-banded armadillo|0.7,0.45
-saeugetier|Fledermaus|Bat|Grey-headed flying fox|0.5,0.55
+saeugetier|Flughund|Flying fox|Grey-headed flying fox|0.5,0.55
 saeugetier|Seehund|Harbor seal|Harbor seal|0.78,0.45
 saeugetier|Walross|Walrus|Walrus|0.7,0.7
 saeugetier|Delfin|Dolphin|Common bottlenose dolphin|0.33,0.24
@@ -328,7 +328,8 @@ speise|Käsekuchen|Cheesecake|Cheesecake|0.72,0.38
 speise|Muffin|Muffin|Muffin|0.62,0.7
 speise|Zimtschnecke|Cinnamon roll|Cinnamon roll|0.5,0.45
 speise|Baguette|Baguette|Baguette|0.48,0.45
-speise|Honigwabe|Honeycomb|File:Bienenwabe mit Eiern und Brut 5.jpg|0.5,0.45
+# Steht bei den Speisen, ist aber keine: Das Foto zeigt eine Brutwabe ohne Honig.
+ding|Bienenwabe|Honeycomb|File:Bienenwabe mit Eiern und Brut 5.jpg|0.5,0.45
 speise|Schokolade|Chocolate|Chocolate|0.35,0.55
 speise|Speiseeis|Ice cream|File:IceCreamSandwich.jpg|0.62,0.56
 speise|Frühlingsrolle|Spring roll|Spring roll|0.52,0.45
@@ -505,7 +506,7 @@ werkzeug|Zollstock|Folding rule|File:Cinta métrica adaptada (braille).jpg|0.46,
 werkzeug|Maßband|Tape measure|File:Measuring-tape.jpg|0.35,0.68
 werkzeug|Schraubzwinge|Clamp|File:Lijmklem.jpg|0.7,0.6
 werkzeug|Spitzhacke|Pickaxe|Pickaxe|0.4,0.76
-werkzeug|Heugabel|Pitchfork|File:Ataman museum Lob 50.JPG|0.42,0.42
+werkzeug|Mistgabel|Pitchfork|File:Ataman museum Lob 50.JPG|0.42,0.42
 
 # Gegenstände
 ding|Sanduhr|Hourglass|File:Sand Clock.jpg|0.5,0.48
@@ -539,7 +540,8 @@ ding|Wecker|Alarm clock|Alarm clock|0.3,0.14
 ding|Schallplatte|Vinyl record|File:12in-LP-Vinyl-Record-Macro-Grooves.jpg|0.5,0.45
 ding|Wählscheibentelefon|Rotary phone|Rotary dial|0.24,0.34
 ding|Füllfederhalter|Fountain pen|Fountain pen|0.48,0.55
-ding|Bleistift|Pencil|File:Colored-Pencils.jpg|0.4,0.65
+ding|Bleistift|Pencil|Pencil|
+ding|Buntstifte|Colored pencils|File:Colored-Pencils.jpg|0.4,0.65
 ding|Buntstifte|Colored pencils|Colored pencil|0.5,0.48
 ding|Pinsel|Paintbrush|File:Decorators' paintbrushes.jpg|0.25,0.55
 ding|Büroklammer|Paper clip|Paper clip|0.3,0.62
@@ -577,14 +579,14 @@ ding|Schraubenfeder|Coil spring|File:Bogenfedern und Bogenfedersysteme.jpg|0.2,0
 ding|Kette|Chain|File:Rantzow disc golf basket on the Hälsans hus disc golf course in Luleå, Sweden in 2008. Hole 4? Photo 4.jpg|0.2,0.4
 ding|Hufeisen|Horseshoe|File:Variety of horseshoes, including aluminum racing plates and shoes used on cattle in lower right.jpg|0.25,0.33
 ding|Glocke|Bell|File:Bell of King Seongdeok.National Museum of Gyeongju.Korea.2018.P1410597.jpg|0.5,0.35
-ding|Fingerabdruck|Fingerprint|File:Fingerprint detail on male finger in Třebíč, Třebíč District.jpg|0.4,0.55
+ding|Fingerkuppe|Fingertip|File:Fingerprint detail on male finger in Třebíč, Třebíč District.jpg|0.4,0.55
 
 # Fahrzeuge
 fahrzeug|Dampflokomotive|Steam locomotive|Steam locomotive|0.5,0.72
 fahrzeug|Heißluftballon|Hot air balloon|Hot air balloon|0.35,0.28
 fahrzeug|Segelschiff|Sailing ship|Tall ship|0.5,0.3
 fahrzeug|Hubschrauber|Helicopter|Helicopter|0.82,0.65
-fahrzeug|Zeppelin|Airship|File:A-N400.jpg|0.3,0.45
+fahrzeug|Luftschiff|Airship|File:A-N400.jpg|0.3,0.45
 fahrzeug|Fahrrad|Bicycle|Bicycle|0.18,0.7
 fahrzeug|Hochrad|Penny-farthing|File:American Star, 51 inch, HB Smith Machine Company, Smithfield, NJ, 1885.JPG|0.72,0.5
 fahrzeug|U-Boot|Submarine|Submarine|0.36,0.36
