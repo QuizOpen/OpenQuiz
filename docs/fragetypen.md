@@ -61,6 +61,7 @@ Begründung: [ADR 0007](adr/0007-duellfragen.md).
 - Das Bild wird erst mit der Frage geladen, damit niemand es vorab ansehen kann. Zoom und Zeitmessung des Clients beginnen, sobald es da ist; bis dahin lässt sich nicht antworten. Netz und Laden zählen so bis zusammen 2 s nicht mit, darüber gilt die Messung des Servers.
 - Nach einem Neuladen geht es dort weiter, wo die Uhr des Servers steht. Lässt sich das Bild nicht laden, sind die Antworten trotzdem wählbar, und es zählt die Zeit des Servers.
 - Mit der Antwort erscheint im Zeitraffer das ganze Bild.
+- Die falschen Antworten sehen der Lösung ähnlich (Farbe, Struktur, Form; [zoom_similar.txt](../scripts/questions/data/zoom_similar.txt)), sonst verriete schon der erste Ausschnitt sie. Das ganze Bild muss sie trotzdem eindeutig ausschließen.
 
 ### Schätzfragen
 

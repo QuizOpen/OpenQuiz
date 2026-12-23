@@ -4,12 +4,14 @@
     python3 -I scripts/questions/zoom_build.py fetch <Ordner>
     python3 -I scripts/questions/zoom_build.py sheet <Ordner> <Zielordner> [full|start]
     python3 -I scripts/questions/zoom_build.py build <Ordner> data [Migration.sql]
+    python3 -I scripts/questions/zoom_build.py answers data [Migration.sql]
 
 `fetch` lädt in einen eigenen Ordner je Motiv ein Foto von Wikimedia Commons samt Lizenz und Urheber (photos.json);
 Vorhandenes wird nicht erneut geladen, was nicht passt, wird genannt. `sheet` legt Übersichtsblätter an: `full` zeigt
 die fertigen Bilder mit Raster zum Festlegen der Startpunkte, `start` den Ausschnitt, mit dem die Frage beginnt.
 `build` schreibt für alle Motive mit Startpunkt data/images und data/questions/{de,en}-zoom.json und auf Wunsch die
-SQL-Datei, die die Fragen auf bestehenden Instanzen einspielt. Braucht Pillow.
+SQL-Datei, die die Fragen auf bestehenden Instanzen einspielt. `answers` zieht in den vorhandenen Dateien nur die
+falschen Antworten neu (nach data/zoom_similar.txt), ohne die Fotos anzufassen. Die übrigen Befehle brauchen Pillow.
 """
 import hashlib
 import io
@@ -25,6 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from picture_build import COMMONS_API, get, plain, sql, stable  # noqa: E402
 
 TABLE = Path(__file__).resolve().parent / 'data' / 'zoom.txt'
+SIMILAR = TABLE.with_name('zoom_similar.txt')
 CATEGORY = 'zoom'
 WIKIPEDIA_API = 'https://en.wikipedia.org/w/api.php'
 # Commons rechnet nur feste Vorschaugrößen; 1920 reicht zum Verkleinern auf die Zielgröße.
@@ -65,6 +68,9 @@ GROUPS = {
     'ding': ('Was ist das?', 'What is this?', 'Foto eines Gegenstands', 'Photo of an object'),
     'fahrzeug': ('Welches Fahrzeug ist das?', 'Which vehicle is this?', 'Foto eines Fahrzeugs', 'Photo of a vehicle'),
 }
+# Fragt die Frage nur allgemein („Welches Tier“, „Was ist das?“), passen auch Motive aus diesen Gruppen als Antwort.
+ANIMALS = {'saeugetier', 'reptil', 'meer', 'insekt'}
+FITTING = {**{group: ANIMALS for group in ANIMALS}, 'ding': {'ding', 'werkzeug', 'instrument', 'fahrzeug'}}
 LANGUAGES = {
     'de': {'source': 'OpenQuiz-Projekt (Zoom)', 'index': 0},
     'en': {'source': 'OpenQuiz project (zoom)', 'index': 1},
@@ -81,6 +87,11 @@ class Subject(NamedTuple):
     def key(self) -> str:
         return f'{self.group}/{self.name["en"]}'
 
+    @property
+    def photo_key(self) -> str:
+        """Je Foto eindeutig: Ein Motiv kann mit mehreren Fotos in der Tabelle stehen."""
+        return f'{self.key}|{self.source}'
+
 
 def subjects() -> list:
     result = []
@@ -95,6 +106,38 @@ def subjects() -> list:
             raise SystemExit(f'Ungültiger Startpunkt bei {de}: {focus}')
         result.append(Subject(group, {'de': de, 'en': en}, source, point))
     return result
+
+
+# --- Falsche Antworten ---
+
+def lookalikes(table: list) -> dict:
+    """Je Motiv die Motive, die mit ihm in einer Zeile von zoom_similar.txt stehen."""
+    names = {}
+    for subject in table:
+        names.setdefault(subject.name['de'], {})[subject.key] = subject
+        names[f'{subject.group}/{subject.name["de"]}'] = {subject.key: subject}
+    result = {subject.key: {} for subject in table}
+    for line in SIMILAR.read_text(encoding='utf-8').splitlines():
+        if not line or line.startswith('#'):
+            continue
+        members = []
+        for name in (part.strip() for part in line.split(',')):
+            found = names.get(name, {})
+            if len(found) != 1:
+                raise SystemExit(f'{"Mehrdeutiger" if found else "Unbekannter"} Name in {SIMILAR.name}: {name}')
+            members.extend(found.values())
+        for member in members:
+            result[member.key].update({other.key: other for other in members if other.key != member.key})
+    return result
+
+
+def wrong_answers(subject: Subject, similar: dict) -> list:
+    """Drei ähnliche Motive, die auch zur Frage passen; bei gleicher Tabelle immer dieselben."""
+    groups = FITTING.get(subject.group, {subject.group})
+    fitting = {key: other for key, other in similar[subject.key].items() if other.group in groups}
+    if len(fitting) < 3:
+        raise SystemExit(f'Weniger als drei ähnliche Motive in {SIMILAR.name}: {subject.name["de"]}')
+    return [fitting[key] for key in stable(list(fitting), subject.key)[:3]]
 
 
 # --- Laden ---
@@ -137,23 +180,23 @@ def fetch(target: Path) -> None:
     (target / 'raw').mkdir(parents=True, exist_ok=True)
     store = target / 'photos.json'
     photos = json.loads(store.read_text(encoding='utf-8')) if store.exists() else {}
-    missing = [s for s in subjects() if photos.get(s.key, {}).get('from') != s.source]
+    missing = [s for s in subjects() if s.photo_key not in photos]
 
     articles = [s.source for s in missing if not s.source.startswith('File:')]
     lead = resolve(articles, WIKIPEDIA_API, {'prop': 'pageimages', 'piprop': 'name', 'pilimit': '25'})
     files = {}
     for subject in missing:
         if subject.source.startswith('File:'):
-            files[subject.key] = subject.source
+            files[subject.photo_key] = subject.source
         elif lead.get(subject.source, {}).get('pageimage'):
-            files[subject.key] = 'File:' + lead[subject.source]['pageimage'].replace('_', ' ')
+            files[subject.photo_key] = 'File:' + lead[subject.source]['pageimage'].replace('_', ' ')
         else:
             print(f'Kein Titelbild: {subject.key}')
 
     info = resolve(sorted(set(files.values())), COMMONS_API,
                    {'prop': 'imageinfo', 'iiprop': 'url|size|mime|extmetadata', 'iiurlwidth': str(THUMB_WIDTH)})
     for subject in missing:
-        name = files.get(subject.key)
+        name = files.get(subject.photo_key)
         if not name:
             continue
         found = info[name].get('imageinfo')
@@ -182,12 +225,12 @@ def fetch(target: Path) -> None:
         if not raw.exists():
             raw.write_bytes(get(found.get('thumburl') or found['url']))
             time.sleep(1)
-        photos[subject.key] = {
-            'from': subject.source, 'raw': raw.name, 'license': short, 'author': author,
+        photos[subject.photo_key] = {
+            'raw': raw.name, 'license': short, 'author': author,
             'title': name.removeprefix('File:').rsplit('.', 1)[0], 'sourceUrl': found['descriptionurl'],
         }
         store.write_text(json.dumps(photos, ensure_ascii=False, indent=1), encoding='utf-8')
-    print(f'{sum(s.key in photos for s in subjects())} von {len(subjects())} Motiven haben ein Foto')
+    print(f'{sum(s.photo_key in photos for s in subjects())} von {len(subjects())} Motiven haben ein Foto')
 
 
 # --- Bilder ---
@@ -245,7 +288,7 @@ def start_crop(image, focus: tuple):
 def sheet(source: Path, target: Path, mode: str) -> None:
     from PIL import Image, ImageDraw
     photos = json.loads((source / 'photos.json').read_text(encoding='utf-8'))
-    wanted = [(n, s) for n, s in enumerate(subjects()) if s.key in photos and (mode == 'full' or s.focus)]
+    wanted = [(n, s) for n, s in enumerate(subjects()) if s.photo_key in photos and (mode == 'full' or s.focus)]
     cell, label, columns, rows = (480, 360), 22, 3, 4
     target.mkdir(parents=True, exist_ok=True)
     (target / 'cache').mkdir(exist_ok=True)
@@ -253,7 +296,7 @@ def sheet(source: Path, target: Path, mode: str) -> None:
         canvas = Image.new('RGB', (columns * cell[0], rows * (cell[1] + label)), 'white')
         draw = ImageDraw.Draw(canvas)
         for i, (number, subject) in enumerate(wanted[page:page + columns * rows]):
-            raw = photos[subject.key]['raw']
+            raw = photos[subject.photo_key]['raw']
             cached = target / 'cache' / f'{raw}.png'
             if not cached.exists():
                 picture(source / 'raw' / raw).save(cached)
@@ -264,7 +307,7 @@ def sheet(source: Path, target: Path, mode: str) -> None:
             image.thumbnail(cell, Image.LANCZOS)
             x, y = (i % columns) * cell[0], (i // columns) * (cell[1] + label)
             canvas.paste(image, (x, y + label))
-            draw.text((x + 4, y + 6), f'#{number} {subject.name["de"]} [{subject.group}] {photos[subject.key]["license"]}', fill='black')
+            draw.text((x + 4, y + 6), f'#{number} {subject.name["de"]} [{subject.group}] {photos[subject.photo_key]["license"]}', fill='black')
             if mode == 'full':
                 for tenth in range(1, 10):
                     gx, gy = x + image.width * tenth / 10, y + label + image.height * tenth / 10
@@ -281,13 +324,14 @@ def sheet(source: Path, target: Path, mode: str) -> None:
 
 def build(source: Path, data_dir: Path, migration: Path | None) -> None:
     table = subjects()
+    similar = lookalikes(table)
     photos = json.loads((source / 'photos.json').read_text(encoding='utf-8'))
     written, questions = {}, []
     for subject in table:
         if not subject.focus:
             continue
-        photo = photos.get(subject.key)
-        if not photo or photo['from'] != subject.source:
+        photo = photos.get(subject.photo_key)
+        if not photo:
             raise SystemExit(f'Foto fehlt, erst `fetch`: {subject.key}')
         image = picture(source / 'raw' / photo['raw'])
         name, data, image = encode(image)
@@ -297,10 +341,7 @@ def build(source: Path, data_dir: Path, migration: Path | None) -> None:
         if photo['author']:
             info['author'] = photo['author']
         info.update(title=photo['title'].strip(), sourceUrl=photo['sourceUrl'], modified=True)
-        others = [s for s in table if s.group == subject.group and s.key != subject.key]
-        by_name = {s.name['en']: s for s in others}
-        wrong = [by_name[n] for n in stable(list(by_name), subject.key)[:3]]
-        questions.append((subject, wrong, info))
+        questions.append((subject, wrong_answers(subject, similar), info))
 
     images_dir = data_dir / 'images'
     # Alte Bilder dieser Kategorie entfernen, die keine Frage mehr verwendet.
@@ -322,15 +363,39 @@ def build(source: Path, data_dir: Path, migration: Path | None) -> None:
             'image': {'file': image['file'], 'alt': GROUPS[subject.group][2 + index], **image},
         } for subject, wrong, image in questions]
         files[language] = {'language': language, 'source': texts['source'], 'license': 'CC BY-SA 4.0', 'questions': entries}
-        lines = ',\n'.join('    ' + json.dumps(q, ensure_ascii=False) for q in entries)
-        head = ''.join(f'  {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)},\n'
-                       for k, v in files[language].items() if k != 'questions')
-        (data_dir / 'questions' / f'{language}-zoom.json').write_text(f'{{\n{head}  "questions": [\n{lines}\n  ]\n}}\n', encoding='utf-8')
+    write_questions(files, data_dir)
 
     if migration:
         migration.write_text(migration_sql(files), encoding='utf-8')
     total = sum(len(data) for data in written.values())
     print(f'{len(written)} Bilder ({total / 1e6:.1f} MB), {len(questions)} Fragen je Sprache')
+
+
+def write_questions(files: dict, data_dir: Path) -> None:
+    for language, content in files.items():
+        lines = ',\n'.join('    ' + json.dumps(q, ensure_ascii=False) for q in content['questions'])
+        head = ''.join(f'  {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)},\n'
+                       for k, v in content.items() if k != 'questions')
+        (data_dir / 'questions' / f'{language}-zoom.json').write_text(
+            f'{{\n{head}  "questions": [\n{lines}\n  ]\n}}\n', encoding='utf-8')
+
+
+def answers(data_dir: Path, migration: Path | None) -> None:
+    table = subjects()
+    similar = lookalikes(table)
+    files = {}
+    for language, texts in LANGUAGES.items():
+        index = texts['index']
+        by_question = {(GROUPS[s.group][index], s.name[language]): s for s in table if s.focus}
+        content = json.loads((data_dir / 'questions' / f'{language}-zoom.json').read_text(encoding='utf-8'))
+        for question in content['questions']:
+            subject = by_question[question['text'], question['correct']]
+            question['wrong'] = [w.name[language] for w in wrong_answers(subject, similar)]
+        files[language] = content
+    write_questions(files, data_dir)
+    if migration:
+        migration.write_text(migration_sql(files), encoding='utf-8')
+    print(', '.join(f'{len(c["questions"])} Fragen ({language})' for language, c in files.items()))
 
 
 # --- Migration ---
@@ -393,5 +458,7 @@ if __name__ == '__main__':
         sheet(Path(args[0]), Path(args[1]), args[2] if len(args) > 2 else 'full')
     elif command == 'build':
         build(Path(args[0]), Path(args[1]), Path(args[2]) if len(args) > 2 else None)
+    elif command == 'answers':
+        answers(Path(args[0]), Path(args[1]) if len(args) > 1 else None)
     else:
         raise SystemExit(__doc__)
