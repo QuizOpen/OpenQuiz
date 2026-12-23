@@ -7,6 +7,7 @@ import {
   canReviewSubmission,
   decideContribution as decisionEffects,
   questionTypeHasImage,
+  ESTIMATE_QUESTION_TYPE,
   questionTypeIsOrdering,
   reportWeight,
   shouldLockQuestion,
@@ -21,7 +22,7 @@ import { DEFAULT_GAMES_CONFIG } from '../games/types';
 import { NEWS_CATEGORY_ID } from './news';
 import type { Message } from '../messages';
 import { liftLock, lockIfCategoryStaysPlayable } from './locking';
-import { categoryType, insertVersion, loadVersion, mapContent, sameContent, validateContent } from './content';
+import { ESTIMATE_COLUMNS, categoryType, insertVersion, loadVersion, mapContent, sameContent, validateContent } from './content';
 import { IMAGE_COLUMNS, IMAGE_JOIN } from './images';
 import { awardXp } from '../progression/xp';
 import { loadQuestionStats } from '../stats/service';
@@ -35,6 +36,7 @@ import {
   type OwnContributionItem,
   type ReportedQuestionItem,
   type MyContribution,
+  type QuestionContent,
   type QuestionDeps,
   type QuestionInput,
   type QuestionStatus,
@@ -192,7 +194,7 @@ export async function submitQuestion(
 ): Promise<{ contributionId: string; questionId: string }> {
   if (language !== 'de' && language !== 'en') throw new QuestionError('invalid_input', 'Unbekannte Sprache');
   await requirePermission(deps, authorId, 'submit_question');
-  const content = validateContent(input);
+  const content = validateContent({ ...input, estimate: null });
   const now = nowOf(deps);
   return deps.db.transaction(async (tx) => {
     const type = await categoryType(tx, categoryId);
@@ -215,6 +217,14 @@ export async function submitQuestion(
     );
     return { contributionId: c.rows[0]!.id, questionId };
   });
+}
+
+/** Prüft eine neue Fassung einer Frage: Bild und Art (vier Antworten, Regler oder Reihenfolge) bleiben, wie sie sind. */
+function validateEdit(input: QuestionInput, current: QuestionContent): QuestionContent {
+  if (Boolean(input.estimate) !== Boolean(current.estimate)) {
+    throw new QuestionError('invalid_input', 'Die Frage passt nicht zum Fragetyp der Kategorie');
+  }
+  return validateContent({ ...input, values: input.values ?? current.values }, current.image, current.values !== null);
 }
 
 /** Schlägt eine Korrektur für eine bestehende Frage vor. Aktuelle Fragen laufen über `submitCorrection`. */
@@ -241,7 +251,7 @@ export async function proposeCorrection(
     if (mine.rowCount) throw new QuestionError('invalid_state', 'Du hast für diese Frage schon eine Korrektur eingereicht');
 
     const current = await loadVersion(tx, questionId, question.current_version);
-    const content = validateContent({ ...input, values: input.values ?? current.values }, current.image, current.values !== null);
+    const content = validateEdit(input, current);
     if (sameContent(current, content)) {
       throw new QuestionError('invalid_input', 'Die Korrektur ändert nichts');
     }
@@ -276,7 +286,7 @@ export async function submitCorrection(
   if (category.rows[0]?.category_id !== NEWS_CATEGORY_ID) return { ...(await proposeCorrection(deps, authorId, questionId, input)), locked: false };
 
   await requirePermission(deps, authorId, 'propose_correction');
-  const content = validateContent(input);
+  const content = validateContent({ ...input, estimate: null });
   const now = nowOf(deps);
   const locked = await deps.db.transaction(async (tx) => {
     const q = await tx.query<{ status: QuestionStatus; current_version: number; language: string }>(
@@ -633,7 +643,7 @@ export async function adminListQuestions(
   // Eine Runde hat je Frage eine Zeile pro antwortendem Spieler, deshalb zählen die Runden, nicht die Zeilen.
   const { rows } = await deps.db.query<Record<string, any>>(
     `SELECT q.id, q.category_id, q.language, q.status, q.origin, q.created_at, v.text, v.answers, v.correct_index, v.source,
-            v.answer_values, ${IMAGE_COLUMNS},
+            v.answer_values, ${ESTIMATE_COLUMNS}, ${IMAGE_COLUMNS},
             (SELECT count(*)::int FROM question_reports r WHERE r.question_id = q.id) AS report_count,
             COALESCE(p.n, 0) AS plays
        FROM questions q JOIN question_versions v ON v.question_id = q.id AND v.version = q.current_version
@@ -646,7 +656,7 @@ export async function adminListQuestions(
   );
   const stats = await loadQuestionStats(deps.db, rows.map((r) => r.id));
   const pending = await deps.db.query<Record<string, any>>(
-    `SELECT c.id, c.question_id, c.author_id, a.nickname, v.text, v.answers, v.correct_index, v.source, v.answer_values, ${IMAGE_COLUMNS}
+    `SELECT c.id, c.question_id, c.author_id, a.nickname, v.text, v.answers, v.correct_index, v.source, v.answer_values, ${ESTIMATE_COLUMNS}, ${IMAGE_COLUMNS}
        FROM contributions c
        JOIN accounts a ON a.id = c.author_id
        JOIN question_versions v ON v.question_id = c.question_id AND v.version = c.version
@@ -692,13 +702,17 @@ export async function adminEditQuestion(
     const question = q.rows[0];
     if (!question) throw new QuestionError('not_found', 'Frage nicht gefunden');
     const current = await loadVersion(tx, questionId, question.current_version);
-    const content = validateContent({ ...input, values: input.values ?? current.values }, current.image, current.values !== null);
+    const content = validateEdit(input, current);
     if (input.categoryId && input.categoryId !== question.category_id) {
       const type = await categoryType(tx, input.categoryId);
       if (!type) throw new QuestionError('invalid_input', 'Unbekannte Kategorie');
       // Sonst bekäme eine Oberfläche in dieser Kategorie ein Bild, das sie nicht zeigen kann, oder keines, wo eines
-      // hingehört; ebenso bei den Werten einer Reihenfolge-Frage.
-      if (questionTypeHasImage(type) !== Boolean(current.image) || questionTypeIsOrdering(type) !== (current.values !== null)) {
+      // hingehört; ebenso bei Regler und Werten.
+      if (
+        questionTypeHasImage(type) !== Boolean(current.image) ||
+        (type === ESTIMATE_QUESTION_TYPE) !== Boolean(current.estimate) ||
+        questionTypeIsOrdering(type) !== (current.values !== null)
+      ) {
         throw new QuestionError('invalid_input', 'Die Frage passt nicht zum Fragetyp der Kategorie');
       }
       await tx.query('UPDATE questions SET category_id = $2 WHERE id = $1', [questionId, input.categoryId]);

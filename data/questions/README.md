@@ -64,6 +64,23 @@ und je Eintrag den Wert, nach dem sortiert wird; die Auflösung zeigt ihn. `sour
 Ein Eintrag hat höchstens 100 Zeichen (auf dem Handy passen rund 30), ein Wert höchstens 30. Doppelt ist eine Frage nur
 bei gleichem Text und gleichen Einträgen.
 
+## Schätzfragen
+
+Fragen einer Kategorie mit Fragetyp `estimate` haben statt `correct` und `wrong` das Feld `estimate`, alle anderen nie:
+
+```json
+{
+  "category": "schaetzen", "text": "Wie viele Knochen hat …?", "source": "https://en.wikipedia.org/wiki/…",
+  "estimate": { "target": 206, "min": 80, "max": 380, "step": 2, "unit": "Knochen" }
+}
+```
+
+`target` ist der richtige Wert, `min` und `max` sind die Grenzen des Reglers, `unit` ist `null` bei Jahreszahlen und
+reinen Zahlen. Der Regler braucht 10 bis 1000 ganze Schritte. Die Lösung soll nicht regelmäßig in der Mitte liegen.
+
+`de-schaetzen.json` und `en-schaetzen.json` sind die Kategorie „Schätzen“, mit denselben Werten in beiden Sprachen.
+Bestehende Instanzen bekommen sie mit der Migration `0051_estimate_questions.sql`.
+
 ## Erstbefüllung
 
 Startet die App mit einer leeren Datenbank, importiert sie alle Dateien in diesem Ordner, freigegeben (siehe
@@ -94,6 +111,7 @@ Jede Frage trägt ihre Quelle im Feld `source`.
 | `de-wikidata.json` / `en-wikidata.json` | 515 / 646 | Aus [Wikidata](https://www.wikidata.org) erzeugt (Hauptstädte, Währungen, Elemente, Romane, Gemälde, Opern, Filme, Monde, Berge, Welterbe, Literaturnobelpreis, Landeshauptstädte, Flüsse) | CC0 1.0 |
 | `de-wappen.json`, `-logos.json`, `-gemaelde.json`, `-stadtplaene.json` (ebenso `en-`) | 268 / 268 | Eigene Bildfragen zu Wappen, Markenlogos und Kunstwerken ([Wikimedia Commons](https://commons.wikimedia.org/), [Wikidata](https://www.wikidata.org)) und Stadtplänen ([© OpenStreetMap](https://www.openstreetmap.org/copyright)) | Fragen CC BY-SA 4.0; Bilder gemeinfrei, einige Wappen CC BY-SA, Stadtpläne ODbL 1.0 |
 | `de-bilder.json` / `en-bilder.json` | 247 / 247 | Eigene Bildfragen zu Flaggen ([Wikimedia Commons](https://commons.wikimedia.org/)) und Länderumrissen ([Natural Earth](https://www.naturalearthdata.com/), Grenzen in deutscher Sicht); Bilder gemeinfrei, erzeugt mit `scripts/questions/picture_build.py` | Fragen CC BY-SA 4.0, Bilder gemeinfrei |
+| `de-schaetzen.json` / `en-schaetzen.json` | 280 / 280 | Eigene Schätzfragen (Körper, Tiere, Gewichte, Preise und Kosten, Technik, Sport, Kultur, Jahreszahlen), Werte mit der englischen [Wikipedia](https://en.wikipedia.org/) abgeglichen, Artikel je Frage in `source`; erzeugt mit `scripts/questions/estimate_build.py` | CC BY-SA 4.0 |
 | `en-opentdb.json` | 2349 | [Open Trivia Database](https://opentdb.com), nur geprüfte Fragen; ohne zeitabhängige, „All of the above“- und sehr spezielle Popkultur-Fragen | CC BY-SA 4.0 |
 | `de-opentdb.json` | 1229 | Open Trivia Database, ins Deutsche übersetzt (deutsche Werktitel, metrische Einheiten) und für ein deutsches Publikum ausgewählt | CC BY-SA 4.0 |
 | `de-quizfragen.json` | 477 | [nicoruti/quizfragen](https://github.com/nicoruti/quizfragen), gesammelt aus Wer-wird-Millionär-Nachbauten (Patrick-DE/OOT_WWM, PatrikLeg/WerWirdMillionaer); Schweizer Schreibweise angepasst, falsche Lösungen der Vorlage korrigiert | **unklar** (keine Lizenzangabe) |

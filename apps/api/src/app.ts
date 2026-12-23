@@ -321,10 +321,20 @@ export function createApp(ctx: ApiContext) {
 
   const questionInput = z.object({
     text: z.string().max(400),
-    answers: z.array(z.string().max(200)).length(4),
+    // Vier, bei Schätzfragen keine; welches von beiden gilt, prüft der Service.
+    answers: z.array(z.string().max(200)).max(4),
     correctIndex: z.number().int().min(0).max(3),
     source: z.string().max(300).nullish().transform((v) => v ?? null),
     imageAlt: z.string().max(400).nullish(),
+    estimate: z
+      .object({
+        target: z.number().finite(),
+        min: z.number().finite(),
+        max: z.number().finite(),
+        step: z.number().finite(),
+        unit: z.string().max(100).nullish().transform((v) => v ?? null),
+      })
+      .nullish(),
     values: z.array(z.string().max(60)).length(4).nullish(),
   });
 

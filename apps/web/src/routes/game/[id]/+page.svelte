@@ -12,6 +12,8 @@
   import { NEWS_CATEGORY_ID, SPARKLES_ICON } from '#lib/categoryIcons.ts';
   import { fireConfetti } from '#lib/confetti.ts';
   import DuelStage from '#lib/DuelStage.svelte';
+  import EstimateResult from '#lib/EstimateResult.svelte';
+  import EstimateSlider from '#lib/EstimateSlider.svelte';
   import InviteShare from '#lib/InviteShare.svelte';
   import NotifyPrompt from '#lib/NotifyPrompt.svelte';
   import { notifications, watchTurns } from '#lib/notifications.svelte.ts';
@@ -43,7 +45,7 @@
     {
       load: () => api('GET', '/games/:id', { params: { id } }),
       startQuestion: () => api('GET', '/games/:id/question', { params: { id } }),
-      answer: (choice) => api('POST', '/games/:id/answer', { params: { id }, body: { choice } }),
+      answer: (choice, estimate) => api('POST', '/games/:id/answer', { params: { id }, body: { choice, estimate } }),
       chooseCategory: (categoryId) => api('POST', '/games/:id/category', { params: { id }, body: { categoryId } }),
     },
     browserClock,
@@ -166,7 +168,15 @@
       JSON.stringify({
         questionId: q.questionId,
         categoryId: q.categoryId,
-        content: { text: q.text, answers: q.answers, correctIndex: q.correctIndex, source: null, image: q.image, values: q.ordering?.values ?? null },
+        content: {
+          text: q.text,
+          answers: q.estimate ? [] : q.answers,
+          correctIndex: q.correctIndex,
+          source: null,
+          image: q.image,
+          estimate: q.estimate && { ...q.estimate, target: q.duel!.target! },
+          values: q.ordering?.values ?? null,
+        },
       }),
     );
     void goto('/contribute');
@@ -457,7 +467,11 @@
         </div>
 
         <div class="stack" aria-live="polite">
-          {#if question.ordering}
+          {#if question.estimate && feedback}
+            {#if feedback.duel}<EstimateResult scale={question.estimate} duel={feedback.duel} {me} {opponent} />{/if}
+          {:else if question.estimate}
+            <EstimateSlider scale={question.estimate} value={ui.guess} {busy} onchange={(v) => (ui.guess = v)} onsubmit={() => { played = true; void turnFlow.answer(null); }} />
+          {:else if question.ordering}
             {#if feedback?.solution}
               {@const mine = Array.isArray(feedback.choice) ? feedback.choice : null}
               <OrderSolution entries={solvedEntries(question.answers, feedback.solution.values, feedback.solution.order, mine)} />
@@ -485,11 +499,16 @@
             </ol>
           {/if}
           {#if feedback}
-            <p class={feedback.correct ? 'pill-ok' : 'pill-bad'}>
-              {feedback.correct ? t('game.correct') : feedback.timedOut ? t('game.timeUp') : t('game.wrong')}
-            </p>
+            <!-- Eine Schätzfrage ist weder richtig noch falsch: Werte und Abstände stehen am Regler. -->
+            {#if !question.estimate}
+              <p class={feedback.correct ? 'pill-ok' : 'pill-bad'}>
+                {feedback.correct ? t('game.correct') : feedback.timedOut ? t('game.timeUp') : t('game.wrong')}
+              </p>
+            {:else if feedback.timedOut}
+              <p class="pill-bad">{t('game.timeUp')}</p>
+            {/if}
             {#if pointLine(feedback.duel)}<p class="muted duel-point">{pointLine(feedback.duel)}</p>{/if}
-            {#if feedback.opponent && feedback.opponent.choice === null}
+            {#if !question.estimate && feedback.opponent && feedback.opponent.choice === null}
               <p class="muted opp-timeout"><span class="pin-inline"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={24} /></span>{t('game.opponentTimedOut', { name: opponentName })}</p>
             {:else if feedback.solution && Array.isArray(feedback.opponent?.choice)}
               <p class="muted opp-timeout"><span class="pin-inline"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={24} /></span>{t(sameOrder(feedback.opponent.choice, feedback.solution.order) ? 'order.opponentRight' : 'order.opponentWrong', { name: opponentName })}</p>
@@ -624,7 +643,9 @@
                   <div class="rq">
                     <p class="qtext"><span class="muted">{qi + 1}.</span> {q.text}</p>
                     {#if q.image}<div class="rimage"><QuestionImage image={q.image} credit={q.image.credit} /></div>{/if}
-                    {#if q.ordering}
+                    {#if q.estimate && q.duel}
+                      <EstimateResult scale={q.estimate} duel={q.duel} {me} {opponent} />
+                    {:else if q.ordering}
                       <OrderSolution entries={solvedEntries(q.answers, q.ordering.values, [0, 1, 2, 3], q.ordering.mine)} />
                       {#if q.ordering.theirs}
                         <p class="muted small opp-timeout"><span class="pin-inline"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={20} /></span>{t(q.opponentAnswer?.choice === 0 ? 'order.opponentRight' : 'order.opponentWrong', { name: opponentName })}</p>
@@ -640,10 +661,10 @@
                           </li>
                         {/each}
                       </ul>
-                      {#if pointLine(q.duel)}<p class="muted small duel-point">{pointLine(q.duel)}</p>{/if}
                     {/if}
-                    {#if q.myChoice === null}<p class="muted small">{t('game.timeUp')}</p>{/if}
-                    {#if q.opponentAnswer && q.opponentAnswer.choice === null}
+                    {#if pointLine(q.duel)}<p class="muted small duel-point">{pointLine(q.duel)}</p>{/if}
+                    {#if !q.estimate && q.myChoice === null}<p class="muted small">{t('game.timeUp')}</p>{/if}
+                    {#if !q.estimate && q.opponentAnswer && q.opponentAnswer.choice === null}
                       <p class="muted small opp-timeout"><span class="pin-inline"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={20} /></span>{t('game.opponentTimedOut', { name: opponentName })}</p>
                     {/if}
                     {#if reportState[q.questionId]}

@@ -35,6 +35,8 @@ export interface TurnView {
   /** Kategorie, die vor der ersten Frage einer Runde eingeblendet wird. */
   intro: string | null;
   timeLeft: number;
+  /** Stand des Reglers einer Schätzfrage, `null`, solange der Spieler ihn nicht bewegt hat. */
+  guess: number | null;
   /** Der Spieler hat seinen Zug selbst gestartet (oder ist in dieser Sitzung mitten im Zug). */
   started: boolean;
   busy: boolean;
@@ -45,7 +47,7 @@ export interface TurnApi {
   load(): Promise<GameDetail>;
   /** Liefert die offene Frage und startet damit die Uhr auf dem Server. */
   startQuestion(): Promise<Question>;
-  answer(choice: Choice | null): Promise<AnswerOutcome>;
+  answer(choice: Choice | null, estimate?: number): Promise<AnswerOutcome>;
   chooseCategory(categoryId: string): Promise<GameDetail>;
 }
 
@@ -58,14 +60,15 @@ export interface TurnClock {
 
 /**
  * `opponentMs`: Zeigt die Auflösung auch die Wahl des Gegners, bleibt sie so viel länger stehen.
+ * `estimateMs`: ebenso bei Schätzfragen; dort sind bis zu drei Zahlen zu lesen.
  * `orderingMs`: Die Auflösung einer Reihenfolge-Frage nennt vier Werte, das liest sich nicht so schnell.
  * `feedbackLastMs`: Auflösung der letzten Frage eines Zugs. Danach wechselt die Seite zum Gegner oder
  * zum Ergebnis; ohne eigene, längere Pause verschwindet die richtige Antwort sofort.
  */
-export const TURN_TIMING = { introMs: 1900, introReducedMs: 600, feedbackMs: 1500, feedbackLastMs: 2500, opponentMs: 800, orderingMs: 2500, tickMs: 100 } as const;
+export const TURN_TIMING = { introMs: 1900, introReducedMs: 600, feedbackMs: 1500, feedbackLastMs: 2500, opponentMs: 800, estimateMs: 2000, orderingMs: 2500, tickMs: 100 } as const;
 
 export function emptyTurnView(): TurnView {
-  return { detail: null, question: null, feedback: null, intro: null, timeLeft: 0, started: false, busy: false, error: '' };
+  return { detail: null, question: null, feedback: null, intro: null, timeLeft: 0, guess: null, started: false, busy: false, error: '' };
 }
 
 export const browserClock: TurnClock = {
@@ -88,7 +91,10 @@ export interface Turn {
   /** Der Spieler beginnt seinen Antwort-Zug. */
   start(): Promise<void>;
   chooseCategory(categoryId: string): Promise<void>;
-  /** Antwort auf die angezeigte Frage; `null`, wenn die Zeit abgelaufen ist. */
+  /**
+   * Antwort auf die angezeigte Frage; `null`, wenn die Zeit abgelaufen ist. Bei einer Schätzfrage immer `null`: Dort
+   * gilt der Stand des Reglers (`view.guess`), auch wenn die Zeit abläuft, bevor der Spieler ihn abgibt.
+   */
   answer(choice: Choice | null): Promise<void>;
   /** Übernimmt eine Partie aus einer anderen Aktion (z. B. Aufgabe). */
   show(detail: GameDetail): void;
@@ -145,7 +151,9 @@ export function createTurn(view: TurnView, api: TurnApi, clock: TurnClock, opts:
         await clock.sleep(opts.reducedMotion?.() ? TURN_TIMING.introReducedMs : TURN_TIMING.introMs);
         view.intro = null;
       }
-      view.question = await api.startQuestion();
+      const question = await api.startQuestion();
+      view.guess = null;
+      view.question = question;
       countdown(view.question.secondsLeft);
     } catch (e) {
       // Diese Fassung kann den Fragetyp nicht: zurück zum Start-Knopf statt endlos „Frage wird geladen“.
@@ -169,7 +177,8 @@ export function createTurn(view: TurnView, api: TurnApi, clock: TurnClock, opts:
     view.busy = true;
     stop();
     try {
-      const out = await api.answer(choice);
+      const guess = view.question.estimate ? view.guess : null;
+      const out = await api.answer(choice, guess ?? undefined);
       view.feedback = { choice, correct: out.correct, correctIndex: out.correctIndex, timedOut: out.timedOut, opponent: out.opponentAnswer, imageCredit: out.imageCredit, duel: out.duel, solution: out.solution };
       view.detail = out.game;
     } catch (e) {
@@ -180,7 +189,11 @@ export function createTurn(view: TurnView, api: TurnApi, clock: TurnClock, opts:
     }
     // Endet mit dieser Antwort der Zug (Gegner dran oder Partie vorbei), bleibt die Auflösung länger stehen.
     const pause = myAnswerTurn() ? TURN_TIMING.feedbackMs : TURN_TIMING.feedbackLastMs;
-    await clock.sleep(pause + (view.feedback?.opponent ? TURN_TIMING.opponentMs : 0) + (view.feedback?.solution ? TURN_TIMING.orderingMs : 0));
+    const reading =
+      view.feedback?.duel?.kind === 'estimate'
+        ? TURN_TIMING.estimateMs
+        : (view.feedback?.opponent ? TURN_TIMING.opponentMs : 0) + (view.feedback?.solution ? TURN_TIMING.orderingMs : 0);
+    await clock.sleep(pause + reading);
     view.feedback = null;
     view.question = null;
     view.busy = false;

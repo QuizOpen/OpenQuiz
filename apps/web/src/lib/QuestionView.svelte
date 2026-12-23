@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { QuestionContent } from './api';
-  import { t } from './i18n.svelte';
+  import { formatEstimate } from './estimate';
+  import { i18n, t } from './i18n.svelte';
   import QuestionImage from './QuestionImage.svelte';
 
   /** Eine Fassung einer Frage; mit `other` ist markiert, was sich gegenüber dieser Fassung ändert. */
@@ -16,7 +17,17 @@
     <div class="muted" class:changed={other?.image && other.image.alt !== content.image.alt}>{t('review.imageAlt', { alt: content.image.alt })}</div>
   {/if}
   <div class:changed={other && other.text !== content.text}>{content.text}</div>
-  {#if content.values}
+  {#if content.estimate}
+    {@const e = content.estimate}
+    <dl>
+      {#each [['target', 'qf.estimateTarget'], ['min', 'qf.estimateMin'], ['max', 'qf.estimateMax'], ['step', 'qf.estimateStep']] as const as [field, label] (field)}
+        <div class:changed={other?.estimate && (other.estimate[field] !== e[field] || other.estimate.unit !== e.unit)} class:correct={field === 'target'}>
+          <dt>{t(label)}:</dt>
+          <dd>{formatEstimate(e[field], e, i18n.lang)}</dd>
+        </div>
+      {/each}
+    </dl>
+  {:else if content.values}
     <!-- Reihenfolge-Frage: Die Einträge stehen in der richtigen Folge. -->
     <ol>
       {#each content.answers as a, i (i)}
@@ -39,6 +50,10 @@
 
 <style>
   ol { margin: 0; padding-left: 1.4rem; }
+  dl, dd { margin: 0; }
+  /* Eine lange Adresse schöbe sonst die Karte auf. */
+  a { overflow-wrap: anywhere; }
+  dl div { display: flex; gap: 0.4rem; }
   .correct { font-weight: 700; }
   .changed { background: var(--ok-bg); border-radius: 4px; }
 </style>

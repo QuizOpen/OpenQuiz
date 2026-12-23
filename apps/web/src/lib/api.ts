@@ -175,4 +175,8 @@ export type QuestionContent = ApiOutput<'GET', '/admin/questions'>['questions'][
 export type ImageCreditView = Pick<NonNullable<QuestionContent['image']>['credit'], 'author' | 'license'> &
   Partial<NonNullable<QuestionContent['image']>['credit']>;
 /** Was das Formular abschickt; das Bild selbst lässt sich nicht ändern, nur sein Alternativtext. */
-export type QuestionDraft = Pick<QuestionContent, 'text' | 'answers' | 'correctIndex' | 'source'> & { imageAlt?: string; values?: string[] };
+export type QuestionDraft = Pick<QuestionContent, 'text' | 'answers' | 'correctIndex' | 'source'> & {
+  imageAlt?: string;
+  estimate?: QuestionContent['estimate'];
+  values?: string[];
+};

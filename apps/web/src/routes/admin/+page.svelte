@@ -8,7 +8,8 @@
   import QuestionView from '#lib/QuestionView.svelte';
   import { reviewTasks } from '#lib/review-tasks.svelte.ts';
   import { session } from '#lib/session.svelte.ts';
-  import { categoryName, languageName, LANGS, t } from '#lib/i18n.svelte.ts';
+  import { categoryName, i18n, languageName, LANGS, t } from '#lib/i18n.svelte.ts';
+  import { formatEstimate } from '#lib/estimate.ts';
 
   type AQ = ApiOutput<'GET', '/admin/questions'>['questions'][number];
   type AA = ApiOutput<'GET', '/admin/accounts'>['accounts'][number];
@@ -213,7 +214,13 @@
           </div>
           {#if q.content.image}<div class="thumb"><QuestionImage image={q.content.image} credit={q.content.image.credit} /></div>{/if}
           <strong>{q.content.text}</strong>
-          <div class="muted">{q.content.answers.map((a, i) => (q.content.values ? `${i + 1}. ${a} (${q.content.values[i]})` : i === q.content.correctIndex ? `✓ ${a}` : a)).join(' · ')}</div>
+          <div class="muted">
+            {#if q.content.estimate}
+              {@const e = q.content.estimate}✓ {formatEstimate(e.target, e, i18n.lang)} ({formatEstimate(e.min, e, i18n.lang)} – {formatEstimate(e.max, e, i18n.lang)})
+            {:else}
+              {q.content.answers.map((a, i) => (q.content.values ? `${i + 1}. ${a} (${q.content.values[i]})` : i === q.content.correctIndex ? `✓ ${a}` : a)).join(' · ')}
+            {/if}
+          </div>
           <StatsLine stats={q.stats} />
           {#each q.corrections as c (c.id)}
             <div class="correction stack">

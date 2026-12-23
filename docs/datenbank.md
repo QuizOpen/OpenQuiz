@@ -160,7 +160,7 @@ erDiagram
         uuid question_id PK, FK
         integer version PK
         text text
-        text[] answers "genau 4; bei Reihenfolge-Fragen in der richtigen Folge"
+        text[] answers "genau 4; bei Reihenfolge-Fragen in der richtigen Folge, bei Schätzfragen leer"
         smallint correct_index "0 bis 3; bei Reihenfolge-Fragen 0"
         text source "optional"
         text license_note "optional"
@@ -169,6 +169,10 @@ erDiagram
         text image FK "optional, nur bei Bildfragen"
         text image_alt "optional, genau dann mit image"
         float estimate_target "optional, richtiger Wert einer Schätzfrage"
+        float estimate_min "optional, linke Grenze des Reglers"
+        float estimate_max "optional, rechte Grenze"
+        float estimate_step "optional, Schrittweite"
+        text estimate_unit "optional, Einheit"
         text[] answer_values "optional, genau 4: nur bei Reihenfolge-Fragen"
     }
     images {

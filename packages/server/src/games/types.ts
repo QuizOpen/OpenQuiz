@@ -1,4 +1,4 @@
-import { GAME_CONFIG, type PlayerView } from '@openquiz/core';
+import { GAME_CONFIG, type EstimateScale, type PlayerView } from '@openquiz/core';
 import type { ClubResult } from '../clubs/types';
 import type { MasteryAward } from '../progression/mastery';
 import type { Db } from '../db/types';
@@ -145,6 +145,8 @@ export interface QuestionForPlayer {
   answers: string[];
   /** Nur bei Bildfragen, ohne alles, was die Lösung verraten könnte. */
   image: OpenQuestionImage | null;
+  /** Nur bei Schätzfragen: der Regler, ohne den richtigen Wert. `answers` ist dann leer. */
+  estimate: EstimateScale | null;
   /** Reihenfolge-Frage: Die `answers` sind zu sortieren, statt eine zu wählen. */
   ordering: boolean;
   secondsLimit: number;
