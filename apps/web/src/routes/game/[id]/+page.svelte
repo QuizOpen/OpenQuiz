@@ -683,17 +683,23 @@
                     {:else}
                       <ul class="ans">
                         {#each q.answers as text, n (n)}
-                          {@const myTime = n === q.myChoice ? r.times.mine : null}
-                          {@const theirTime = q.opponentAnswer?.choice === n ? r.times.theirs : null}
-                          <li class:ok={n === q.correctIndex} class:bad={n === q.myChoice && !q.correct} class:theirs={q.opponentAnswer?.choice === n} class:timed={theirTime !== null}>
-                            {text}{#if n === q.correctIndex}&nbsp;✓{/if}{#if n === q.myChoice}&nbsp;<span class="muted own">{t('game.yourChoice')}{#if myTime !== null}&nbsp;{seconds(myTime, i18n.lang)}{/if}</span>{/if}
-                            {#if q.opponentAnswer?.choice === n}<span class="rpin"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={22} label={t('game.opponentChose', { name: opponentName })} />{#if theirTime !== null}<span class="ptime">{seconds(theirTime, i18n.lang)}</span>{/if}</span>{/if}
+                          {@const mine = n === q.myChoice}
+                          {@const theirs = q.opponentAnswer?.choice === n}
+                          {@const myTime = mine ? r.times.mine : null}
+                          {@const theirTime = theirs ? r.times.theirs : null}
+                          <li class:ok={n === q.correctIndex} class:bad={mine && !q.correct}>
+                            <span class="rtext">{text}{#if n === q.correctIndex}&nbsp;✓{/if}</span>
+                            {#if mine || theirs}<span class="rpins"
+                                >{#if mine}<span class="rpin"><Avatar id={me.id} avatar={me.avatar} flame={me.flame} size={22} label={t('game.youChose')} />{#if myTime !== null}<span class="ptime">{seconds(myTime, i18n.lang)}</span>{/if}</span>{/if}{#if theirs}<span class="rpin"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={22} label={t('game.opponentChose', { name: opponentName })} />{#if theirTime !== null}<span class="ptime">{seconds(theirTime, i18n.lang)}</span>{/if}</span>{/if}</span
+                              >{/if}
                           </li>
                         {/each}
                       </ul>
                     {/if}
                     {#if r.pointLine}<p class="muted small duel-point">{t(r.pointLine, { name: opponentName })}</p>{/if}
-                    {#if !q.estimate && r.timedOut}<p class="muted small">{t('game.timeUp')}</p>{/if}
+                    {#if !q.estimate && r.timedOut}
+                      <p class="muted small opp-timeout"><span class="pin-inline"><Avatar id={me.id} avatar={me.avatar} flame={me.flame} size={20} /></span>{t('game.timeUp')}</p>
+                    {/if}
                     {#if !q.ordering?.theirs}{@render reviewOpponent(r.opponentLine)}{/if}
                     {#if reportState[q.questionId]}
                       <p class="pill-ok small">{t('game.thanksReport')}{reportState[q.questionId] === 'locked' ? t('game.underReview') : ''}</p>
@@ -821,12 +827,10 @@
   /* Zoomfrage: die Antwortzeit unter dem Avatar. */
   .pin, .rpin { display: grid; justify-items: center; }
   .ptime { font-size: 0.7rem; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--muted); }
-  /* Avatar und Zeit des Gegners sind höher als eine einzeilige Antwort. */
-  .ans li.timed { min-height: 2.6rem; padding-right: 2.6rem; }
-  .own { white-space: nowrap; }
   .duel-point { margin: 0; }
-  .ans li.theirs { position: relative; padding-right: 1.9rem; }
-  .rpin { position: absolute; right: 0.2rem; top: 50%; transform: translateY(-50%); line-height: 0; }
+  /* Passt die Antwort nicht in einer Zeile neben die Avatare, rutschen diese darunter, statt ein Wort zu zerteilen. */
+  .rtext { flex: 1 1 auto; min-width: 0; }
+  .rpins { display: flex; gap: 0.15rem; margin-left: auto; line-height: 0; }
   .waiting { display: flex; align-items: center; gap: 1.4rem; }
   .waiting h2 { margin: 0; }
   .thinker { position: relative; line-height: 0; flex: none; }
@@ -894,7 +898,7 @@
   .small { margin: 0; font-size: 0.85rem; }
   .ans { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.25rem; }
   /* Lange Wörter brechen um, sonst schieben sie den Rückblick aus der Karte. */
-  .ans li { padding: 0.25rem 0.45rem; border-radius: 6px; border: 1px solid var(--border); font-size: 0.85rem; overflow-wrap: break-word; hyphens: auto; }
+  .ans li { display: flex; flex-wrap: wrap; align-items: center; align-content: flex-start; column-gap: 0.25rem; padding: 0.25rem 0.45rem; border-radius: 6px; border: 1px solid var(--border); font-size: 0.85rem; overflow-wrap: break-word; hyphens: auto; }
   .ans li.ok { background: var(--ok-bg); border-color: var(--ok); }
   .ans li.bad { background: var(--bad-bg); border-color: var(--bad); }
   .actions { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
