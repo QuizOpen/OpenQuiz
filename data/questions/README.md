@@ -49,7 +49,8 @@ Instanzen bekommen sie mit der Migration `0044_picture_puzzles.sql`.
 
 Zur selben Kategorie gehören `{de,en}-wappen.json` (36), `-logos.json` (103), `-gemaelde.json` (83 Kunstwerke) und
 `-stadtplaene.json` (46), erzeugt mit `scripts/questions/picture_more_build.py`; Migration
-`0048_more_picture_puzzles.sql`.
+`0048_more_picture_puzzles.sql`. Von den Kunstwerken fragen 60 % nach dem Titel und die übrigen nach dem Urheber;
+bestehende Instanzen stellt `0054_painting_titles.sql` um.
 
 `de-zoom.json` und `en-zoom.json` sind die Kategorie „Zoom“, je ein Foto pro Frage. Bestehende Instanzen bekommen sie mit
 der Migration `0053_zoom_category.sql`.

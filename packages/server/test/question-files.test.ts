@@ -55,6 +55,16 @@ describe('Mitgelieferte Fragendateien', () => {
   });
 });
 
+describe('Kunstwerke im Bilderrätsel', () => {
+  it.each([
+    ['de', 'Wie heißt dieses Kunstwerk?'],
+    ['en', 'What is the title of this work of art?'],
+  ])('%s: 60 % der Fragen fragen nach dem Titel', (language, titleQuestion) => {
+    const { questions } = load(`${language}-gemaelde.json`);
+    expect(questions.filter((q) => q.text === titleQuestion)).toHaveLength(Math.round(0.6 * questions.length));
+  });
+});
+
 describe('Mitgelieferte Bilder', () => {
   const used = files.flatMap((name) => load(name).questions.flatMap((q) => (q.image ? [q.image] : [])));
 

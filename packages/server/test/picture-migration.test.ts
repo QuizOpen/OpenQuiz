@@ -6,17 +6,18 @@ import { importQuestions, type ImportFile } from '../src/questions';
 import { MIGRATIONS_DIR, createTestEnv } from './helpers';
 
 // Die Migrationen des Bilderrätsels spielen die Dateien aus data/questions auf bestehenden Instanzen ein: 0044 legt die
-// Kategorie an und bringt Flaggen und Umrisse, 0048 Wappen, Logos, Kunstwerke und Stadtpläne.
+// Kategorie an und bringt Flaggen und Umrisse, 0048 Wappen, Logos, Kunstwerke und Stadtpläne; 0054 stellt danach einen
+// Teil der Kunstwerkfragen auf den Titel um.
 const migration = (name: string) => readFileSync(join(MIGRATIONS_DIR, name), 'utf8');
 const category = migration('0044_picture_puzzles.sql');
 const load = (name: string) =>
   JSON.parse(readFileSync(new URL(`../../../data/questions/${name}.json`, import.meta.url), 'utf8')) as ImportFile;
 
 const MIGRATIONS = [
-  { title: 'Migration 0044 (Flaggen und Umrisse)', file: '0044_picture_puzzles.sql', topics: ['bilder'] },
+  { title: 'Migration 0044 (Flaggen und Umrisse)', files: ['0044_picture_puzzles.sql'], topics: ['bilder'] },
   {
-    title: 'Migration 0048 (Wappen, Logos, Kunstwerke, Stadtpläne)',
-    file: '0048_more_picture_puzzles.sql',
+    title: 'Migrationen 0048 und 0054 (Wappen, Logos, Kunstwerke, Stadtpläne)',
+    files: ['0048_more_picture_puzzles.sql', '0054_painting_titles.sql'],
     topics: ['wappen', 'logos', 'gemaelde', 'stadtplaene'],
   },
 ];
@@ -39,24 +40,32 @@ const stored = async () =>
   (await db.query(
     `SELECT q.language, q.category_id, q.status::text, v.text, v.answers, v.correct_index, v.source, v.license_note, v.image,
             v.image_alt, i.width, i.height, i.license, i.author, i.title, i.source_url, i.modified
-       FROM questions q JOIN question_versions v ON v.question_id = q.id JOIN images i ON i.file = v.image
+       FROM questions q JOIN question_versions v ON v.question_id = q.id AND v.version = q.current_version
+       JOIN images i ON i.file = v.image
       ORDER BY q.language, v.image, v.text`,
   )).rows;
 
-describe.each(MIGRATIONS)('$title', ({ file, topics }) => {
-  const sql = migration(file);
+describe.each(MIGRATIONS)('$title', ({ files: names, topics }) => {
+  const sqls = names.map(migration);
+  /** Jede Migration zweimal, bevor die nächste folgt. */
+  const migrate = async () => {
+    for (const sql of sqls) {
+      await db.exec(sql);
+      await db.exec(sql);
+    }
+  };
   const files = (['de', 'en'] as const).flatMap((language) => topics.map((topic) => load(`${language}-${topic}`)));
   const total = files.reduce((sum, f) => sum + f.questions.length, 0);
   const images = new Set(files.flatMap((f) => f.questions.map((q) => q.image!.file))).size;
 
   /** Die Kategorie stammt aus 0044; vor der Erstbefüllung legt diese Migration nichts sonst an. */
   const prepare = async () => {
-    if (sql !== category) await db.exec(category);
+    if (sqls[0] !== category) await db.exec(category);
   };
 
   it('legt in einer neuen Datenbank keine Fragen an, die kommen über die Erstbefüllung', async () => {
     await prepare();
-    await db.exec(sql);
+    await migrate();
     const { rows } = await db.query<{ question_type: string }>("SELECT question_type FROM categories WHERE id = 'bilderraetsel'");
     expect(rows).toEqual([{ question_type: 'image' }]);
     expect(await count('questions')).toBe(0);
@@ -72,8 +81,7 @@ describe.each(MIGRATIONS)('$title', ({ file, topics }) => {
     db = await emptyDb();
     await prepare();
     await finishInitialImport();
-    await db.exec(sql);
-    await db.exec(sql);
+    await migrate();
     expect(await count('questions')).toBe(total);
     expect(await count('images')).toBe(images);
     expect(await stored()).toEqual(imported);
@@ -83,8 +91,9 @@ describe.each(MIGRATIONS)('$title', ({ file, topics }) => {
     await prepare();
     await finishInitialImport();
     for (const f of files.filter((f) => f.language === 'de')) await importQuestions(db, f, { status: 'approved' });
-    await db.exec(sql);
-    expect(await count('questions')).toBe(total);
+    await migrate();
+    const { rows } = await db.query<{ n: number }>("SELECT count(*)::int AS n FROM questions WHERE status <> 'removed'");
+    expect(rows[0]!.n).toBe(total);
   });
 });
 
