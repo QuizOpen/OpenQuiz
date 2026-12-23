@@ -48,6 +48,10 @@ _Avoid_: Schätzspiel, Schätzmodus
 Eine **Duellfrage** zu einem Bild, dessen Ausschnitt sich weitet; den **Punkt** bekommt, wer schneller richtig antwortet.
 _Avoid_: Zoom-Modus, Bilderraten
 
+**Auflösung**:
+Was ein **Spieler** über eine beantwortete Frage erfährt: die richtige Lösung, die Antworten beider und wer den **Punkt** hat, gleich nach der Antwort und später im Rückblick.
+_Avoid_: Feedback, Ergebnis (meint den Ausgang der **Partie**)
+
 **Zug**:
 Die Handlung, die gerade ein **Spieler** schuldet: eine **Kategorie** wählen oder die Fragen der **Runde** beantworten.
 _Avoid_: Turn, Spielzug (für die ganze Runde)
