@@ -32,7 +32,7 @@ Kein Material mit Verbot kommerzieller Nutzung, solange sich genug freies findet
 
 ## Reihenfolge
 
-- Sortiert wird durch Antippen, ohne Ziehen, für Finger, Maus, Tastatur und Screenreader gleich: Jeder Eintrag bekommt die nächste Nummer, nochmal antippen nimmt sie zurück. „Fertig“ geht erst mit allen vier; wer dann die 20 Sekunden verpasst, hat nichts abgegeben.
+- Sortiert wird durch Antippen, ohne Ziehen, für Finger, Maus, Tastatur und Screenreader gleich: Jeder Eintrag bekommt die nächste Nummer, nochmal antippen nimmt sie zurück. Der vierte Eintrag schickt die Antwort sofort ab und hält die Uhr an; „Fertig“ erscheint nur, wenn das Senden gescheitert ist. Wer die 20 Sekunden vor dem vierten Eintrag verpasst, hat nichts abgegeben.
 - Die Auflösung zeigt die richtige Folge mit den Werten, nach denen sortiert wird. Gespeichert sind die vier Einträge in dieser Folge (`question_versions.answers`) und die Werte daneben (`answer_values`); jeder Spieler sieht sie in eigener Mischung.
 - Die abgegebene Folge ist eine Zahl (`answer_log.choice`, 0 = richtig), deshalb bleiben Wertung, Trefferquote und Band wie heute. Eine Verteilung je Antwort und den Hinweis „auffällig“ gibt es nicht.
 - Die Fragen stammen aus Wikidata, die Tiergewichte aus EltonTraits 1.0, beide CC0 ([Generator](../scripts/questions/order_build.py)). Höchstens die Hälfte sortiert nach Jahreszahlen; Einwohnerzahlen tragen den Stand im Fragetext.
