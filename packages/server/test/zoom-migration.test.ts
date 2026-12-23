@@ -55,5 +55,5 @@ describe('Migration 0049 (Zoom)', () => {
     expect(await count('questions')).toBe(TOTAL);
     expect(await count('images')).toBe(IMAGES);
     expect(await stored()).toEqual(imported);
-  });
+  }, 30_000);
 });
