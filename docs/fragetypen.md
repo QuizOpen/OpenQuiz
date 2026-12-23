@@ -51,8 +51,8 @@ Begründung: [ADR 0007](adr/0007-duellfragen.md).
 
 ### Zwischenstand und Ergebnis
 
-- Der Stand zählt nur entschiedene Punkte. Dass ein Punkt offen ist, zeigt allein die Rundenübersicht (◐).
-- Sobald beide geantwortet haben, stehen beide an der Antwort: beim Zoom die Avatare mit ihrer Zeit, beim Schätzen auf dem Regler. Darunter steht, wer den Punkt hat. Dasselbe gilt im Rückblick.
+- Der Stand zählt nur entschiedene Punkte. Dass ein Punkt offen ist, zeigen Auflösung und Rückblick mit einer Frage („Schnell genug gewesen?“ beim Zoom, „Nah genug dran?“ beim Schätzen), die Rundenübersicht mit ◐.
+- Sobald beide geantwortet haben, stehen beide an der Antwort: beim Zoom die Avatare mit ihrer Zeit, beim Schätzen auf dem Regler. Darunter steht, wer den Punkt hat. Dasselbe gilt im Rückblick. Nur bei der laufenden Zoomfrage stehen Ergebnis und Punkt als ein Satz am Bild, an der Stelle der Restzeit: Unter den vier Antworten läge er auf dem Handy außerhalb des Schirms.
 
 ### Ablauf einer Zoomfrage
 

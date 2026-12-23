@@ -226,6 +226,19 @@ describe('Zoomfrage', () => {
     expect(reported).toEqual([7000]);
   });
 
+  it('lässt die Auflösung länger stehen, damit ganzes Bild und Punkt zu sehen sind', async () => {
+    const pauses: number[] = [];
+    const watching: TurnClock = { ...clock, sleep: async (ms) => void pauses.push(ms) };
+    const outcome = { correct: true, correctIndex: 1, timedOut: false, opponentAnswer: null, duel: { kind: 'zoom', mine: { point: null }, theirs: null }, game: next.answer } as unknown as AnswerOutcome;
+    turn = createTurn(view, { load: async () => next.load, startQuestion: async () => question(20, 'zoom'), answer: async () => outcome, chooseCategory: async () => next.category }, watching, { errorText: String });
+    await turn.load();
+    await turn.start();
+    turn.imageShown(true);
+    pauses.length = 0;
+    await turn.answer(1);
+    expect(pauses[0]).toBe(TURN_TIMING.feedbackMs + TURN_TIMING.zoomMs);
+  });
+
   it('nimmt keine Antwort, bevor das Bild da ist, wohl aber den Zeitablauf', async () => {
     await start();
     await turn.answer(1);
