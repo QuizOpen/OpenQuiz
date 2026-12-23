@@ -224,11 +224,26 @@
     return answer ? seconds(answer.elapsedMs, i18n.lang) : null;
   };
   const POINT_TEXT = { me: 'game.pointMe', opponent: 'game.pointOpponent', both: 'game.pointBoth', none: 'game.pointNone' } as const;
-  /** Wer den Punkt einer Duellfrage hat; `null`, solange er offen ist. */
+  /** Wer den Punkt einer Duellfrage hat, oder solange er offen ist eine Frage danach; sonst `null`. */
   const pointLine = (duel: ReviewQ['duel'] | undefined) => {
     const winner = pointWinner(duel);
-    return winner && t(POINT_TEXT[winner], { name: opponentName });
+    if (winner) return t(POINT_TEXT[winner], { name: opponentName });
+    return duel?.mine.point === null ? t(duel.kind === 'estimate' ? 'estimate.pending' : 'zoom.pending') : null;
   };
+
+  /**
+   * Ergebnis und Punkt einer Zoomfrage in einem Satz. Er steht am Bild, weil unter den vier Antworten auf dem Handy
+   * kein Platz mehr ist.
+   */
+  const zoomVerdict = $derived.by(() => {
+    if (question?.duel !== 'zoom' || !feedback) return null;
+    const verdict = t(feedback.correct ? 'game.correct' : feedback.timedOut ? 'game.timeUp' : 'game.wrong');
+    const slower = feedback.correct && pointWinner(feedback.duel) === 'opponent';
+    return {
+      text: slower ? t('zoom.slower') : [verdict, pointLine(feedback.duel)].filter(Boolean).join(' · '),
+      mark: markOf({ correct: feedback.correct, point: feedback.duel?.mine.point }),
+    };
+  });
 
   /*
    * Fokus im Spiel: Knöpfe verschwinden, während der Zug weiterläuft. Jede neue Frage bekommt den Fokus, damit
@@ -466,11 +481,17 @@
                 <QuestionImage
                   image={question.image}
                   credit={feedback?.imageCredit ?? question.image.credit}
-                  zoom={question.duel === 'zoom' ? { from: ui.zoomFrom, revealed: !!feedback, onshown: turnFlow.imageShown } : null} />
+                  zoom={question.duel === 'zoom' ? { from: ui.zoomFrom, revealed: !!feedback, onshown: turnFlow.imageShown } : null}
+                  reserveCredit />
               </div>
             {/key}
           {/if}
-          <span class="secs" role="progressbar" aria-label={t('game.timeLeft')} aria-valuetext={t('game.seconds', { n: Math.ceil(timeLeft) })} aria-valuemin="0" aria-valuemax={question.secondsLimit} aria-valuenow={Math.ceil(timeLeft)}>{Math.ceil(timeLeft)} s</span>
+          {#if zoomVerdict}
+            <!-- Angesagt wird der Satz in der Auflösung darunter, dort steht der Bereich schon bereit. -->
+            <span class="secs verdict {zoomVerdict.mark}" aria-hidden="true">{zoomVerdict.text}</span>
+          {:else}
+            <span class="secs" role="progressbar" aria-label={t('game.timeLeft')} aria-valuetext={t('game.seconds', { n: Math.ceil(timeLeft) })} aria-valuemin="0" aria-valuemax={question.secondsLimit} aria-valuenow={Math.ceil(timeLeft)}>{Math.ceil(timeLeft)} s</span>
+          {/if}
         </div>
 
         <div class="stack" aria-live="polite">
@@ -507,15 +528,19 @@
             {#if question.duel === 'zoom' && !feedback}<p class="muted zoom-hint">{t('zoom.hint')}</p>{/if}
           {/if}
           {#if feedback}
-            <!-- Eine Schätzfrage ist weder richtig noch falsch: Werte und Abstände stehen am Regler. -->
-            {#if !question.estimate}
-              <p class={feedback.correct ? 'pill-ok' : 'pill-bad'}>
-                {feedback.correct ? t('game.correct') : feedback.timedOut ? t('game.timeUp') : t('game.wrong')}
-              </p>
-            {:else if feedback.timedOut}
-              <p class="pill-bad">{t('game.timeUp')}</p>
+            {#if zoomVerdict}
+              <p class="sr-only">{zoomVerdict.text}</p>
+            {:else}
+              <!-- Eine Schätzfrage ist weder richtig noch falsch: Werte und Abstände stehen am Regler. -->
+              {#if !question.estimate}
+                <p class={feedback.correct ? 'pill-ok' : 'pill-bad'}>
+                  {feedback.correct ? t('game.correct') : feedback.timedOut ? t('game.timeUp') : t('game.wrong')}
+                </p>
+              {:else if feedback.timedOut}
+                <p class="pill-bad">{t('game.timeUp')}</p>
+              {/if}
+              {#if pointLine(feedback.duel)}<p class="muted duel-point">{pointLine(feedback.duel)}</p>{/if}
             {/if}
-            {#if pointLine(feedback.duel)}<p class="muted duel-point">{pointLine(feedback.duel)}</p>{/if}
             {#if !question.estimate && feedback.opponent && feedback.opponent.choice === null}
               <p class="muted opp-timeout"><span class="pin-inline"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={24} /></span>{t('game.opponentTimedOut', { name: opponentName })}</p>
             {:else if feedback.solution && Array.isArray(feedback.opponent?.choice)}
@@ -755,11 +780,20 @@
   .question h2 { margin: 0; max-width: 100%; font-size: 1.35rem; font-weight: 500; line-height: 1.3; overflow-wrap: break-word; hyphens: auto; }
   .question h2.long { font-size: 1.15rem; }
   /* Das Bild bekommt, was Kopf, Frage und vier Antworten vom Schirm übrig lassen. */
-  .qimage { --image-height: clamp(6rem, 100dvh - 38rem, 30vh); max-width: 100%; }
-  .zooming .qimage { --image-height: clamp(7rem, 100dvh - 39.5rem, 36vh); width: 100%; display: grid; justify-items: center; }
+  .qimage { --image-height: clamp(6rem, 100dvh - 39.5rem, 30vh); max-width: 100%; }
+  .zooming .qimage { --image-height: clamp(7rem, 100dvh - 40rem, 36vh); width: 100%; display: grid; justify-items: center; }
+  .pictured .question { padding-bottom: 1.1rem; }
   .rimage { --image-height: 9rem; }
   .zoom-hint { margin: 0; text-align: center; font-size: 0.85rem; }
   .secs { position: absolute; bottom: -0.75rem; background: var(--bg); border-radius: 999px; padding: 0 0.7rem; font-size: 1.1rem; font-variant-numeric: tabular-nums; color: var(--primary); }
+  /*
+   * Statt der Restzeit: Ergebnis und Punkt der Zoomfrage, die Farbe folgt dem Punkt. Einzeilig, sonst verdeckt der
+   * Satz den Bildnachweis; ein langer Name steht am Ende und wird gekürzt.
+   */
+  .verdict { max-width: calc(100% - 1rem); margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-block: 0.1rem; border: 1.5px solid currentColor; font-size: 0.95rem; font-weight: 700; line-height: 1.35; }
+  .verdict.point { color: var(--ok); }
+  .verdict.miss { color: var(--bad); }
+  .verdict.pending { color: var(--text); }
   .answers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
   .answers li { display: grid; }
   .answer { position: relative; display: flex; align-items: center; gap: 0.9rem; min-height: 3.6rem; padding: 0.55rem 3.25rem 0.55rem 0.8rem; font-weight: 500; }
@@ -770,7 +804,7 @@
     .pictured .question { gap: 0.35rem; min-height: 0; padding-top: 0.75rem; padding-bottom: 1.1rem; }
     .pictured .answer { min-height: 2.9rem; padding-top: 0.3rem; padding-bottom: 0.3rem; }
     .pictured .qimage { --image-height: clamp(6rem, 100dvh - 32rem, 30vh); }
-    .zooming .qimage { --image-height: clamp(7rem, 100dvh - 32rem, 36vh); }
+    .zooming .qimage { --image-height: clamp(6.5rem, 100dvh - 33.5rem, 36vh); }
   }
   .node { flex: none; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--primary) 45%, transparent); background: var(--card); font-size: 0.85rem; color: var(--primary); }
   .ok .node { background: var(--ok); border-color: var(--ok); color: var(--card); font-weight: 800; }
@@ -792,7 +826,8 @@
   /* Zoomfrage: die Antwortzeit unter dem Avatar. */
   .pin, .rpin { display: grid; justify-items: center; }
   .ptime { font-size: 0.7rem; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--muted); }
-  .ans li.timed { padding-right: 2.6rem; }
+  /* Avatar und Zeit des Gegners sind höher als eine einzeilige Antwort. */
+  .ans li.timed { min-height: 2.6rem; padding-right: 2.6rem; }
   .own { white-space: nowrap; }
   .duel-point { margin: 0; }
   .ans li.theirs { position: relative; padding-right: 1.9rem; }
@@ -847,7 +882,13 @@
   /* ●, ✕ und ○ sind verschieden breit; jedes Zeichen bekommt dieselbe Zelle. */
   .marks > span { width: 1.1rem; text-align: center; }
   .cname { display: flex; align-items: center; gap: 0.45rem; min-width: 0; }
-  .ctext { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ctext { min-width: 0; overflow-wrap: break-word; hyphens: auto; }
+  /* Schmale Handys: engere Spalten, damit die Kategorienamen ungetrennt bleiben. */
+  @media (max-width: 380px) {
+    .round, button.round { gap: 0.4rem; grid-template-columns: 1.25rem minmax(0, 1fr) 3.2rem 3.2rem; }
+    .cname { gap: 0.3rem; }
+    .marks > span { width: 1rem; }
+  }
   button.round { font: inherit; font-weight: 400; width: 100%; text-align: left; background: transparent; color: var(--text); border: 0; border-radius: 8px; padding: 0.25rem 0.5rem; cursor: pointer; }
   button.round:hover, button.round.open { background: var(--bg); }
   .chev { display: inline-block; margin-left: 0.25rem; color: var(--muted); transition: transform 0.15s ease; }
@@ -856,8 +897,9 @@
   .rq { display: grid; gap: 0.35rem; padding: 0.25rem 0; font-size: 0.9rem; }
   .qtext { margin: 0; font-weight: 600; }
   .small { margin: 0; font-size: 0.85rem; }
-  .ans { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; }
-  .ans li { padding: 0.25rem 0.45rem; border-radius: 6px; border: 1px solid var(--border); font-size: 0.85rem; }
+  .ans { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.25rem; }
+  /* Lange Wörter brechen um, sonst schieben sie den Rückblick aus der Karte. */
+  .ans li { padding: 0.25rem 0.45rem; border-radius: 6px; border: 1px solid var(--border); font-size: 0.85rem; overflow-wrap: break-word; hyphens: auto; }
   .ans li.ok { background: var(--ok-bg); border-color: var(--ok); }
   .ans li.bad { background: var(--bad-bg); border-color: var(--bad); }
   .actions { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }

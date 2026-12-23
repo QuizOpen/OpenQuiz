@@ -65,11 +65,12 @@ export interface TurnClock {
 /**
  * `opponentMs`: Zeigt die Auflösung auch die Wahl des Gegners, bleibt sie so viel länger stehen.
  * `estimateMs`: ebenso bei Schätzfragen; dort sind bis zu drei Zahlen zu lesen.
+ * `zoomMs`: Bei Zoomfragen erscheint erst im Zeitraffer das ganze Bild, und es ist zu lesen, wer den Punkt hat.
  * `orderingMs`: Die Auflösung einer Reihenfolge-Frage nennt vier Werte, das liest sich nicht so schnell.
  * `feedbackLastMs`: Auflösung der letzten Frage eines Zugs. Danach wechselt die Seite zum Gegner oder
  * zum Ergebnis; ohne eigene, längere Pause verschwindet die richtige Antwort sofort.
  */
-export const TURN_TIMING = { introMs: 1900, introReducedMs: 600, feedbackMs: 1500, feedbackLastMs: 2500, opponentMs: 800, estimateMs: 2000, orderingMs: 2500, tickMs: 100 } as const;
+export const TURN_TIMING = { introMs: 1900, introReducedMs: 600, feedbackMs: 1500, feedbackLastMs: 2500, opponentMs: 800, estimateMs: 2000, zoomMs: 2000, orderingMs: 2500, tickMs: 100 } as const;
 
 export function emptyTurnView(): TurnView {
   return { detail: null, question: null, feedback: null, intro: null, timeLeft: 0, zoomFrom: null, guess: null, started: false, busy: false, error: '' };
@@ -205,7 +206,9 @@ export function createTurn(view: TurnView, api: TurnApi, clock: TurnClock, opts:
     const reading =
       view.feedback?.duel?.kind === 'estimate'
         ? TURN_TIMING.estimateMs
-        : (view.feedback?.opponent ? TURN_TIMING.opponentMs : 0) + (view.feedback?.solution ? TURN_TIMING.orderingMs : 0);
+        : (view.feedback?.opponent ? TURN_TIMING.opponentMs : 0) +
+          (view.feedback?.solution ? TURN_TIMING.orderingMs : 0) +
+          (view.feedback?.duel?.kind === 'zoom' ? TURN_TIMING.zoomMs : 0);
     await clock.sleep(pause + reading);
     view.feedback = null;
     view.question = null;

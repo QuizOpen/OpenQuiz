@@ -12,8 +12,10 @@
      * das Bild geladen ist); mit `revealed` erscheint rasch das ganze Bild.
      */
     zoom?: { from: number | null; revealed: boolean; onshown: (loaded: boolean) => void } | null;
+    /** Hält Platz für zwei Zeilen Nachweis frei, damit die Antworten beim Auflösen nicht nach unten rutschen. */
+    reserveCredit?: boolean;
   }
-  let { image, credit, zoom = null }: Props = $props();
+  let { image, credit, zoom = null, reserveCredit = false }: Props = $props();
 
   const license = $derived(credit?.license === 'PD' ? t('image.publicDomain') : (credit?.license ?? ''));
   const focus = $derived(image.focus ?? { x: 0.5, y: 0.5 });
@@ -59,14 +61,16 @@
     <!-- Die Maße halten den Platz frei, solange das Bild lädt. -->
     <img src={imageUrl(image.file)} alt={image.alt} width={image.width} height={image.height} />
   {/if}
-  {#if credit}
-    <figcaption class="muted">
-      {t('image.credit')}
-      {#if credit.title}„{credit.title}“ ·{/if}
-      {#if credit.author}{credit.author} ·{/if}
-      {#if credit.licenseUrl}<a href={credit.licenseUrl} target="_blank" rel="noopener noreferrer">{license}</a>{:else}{license}{/if}
-      {#if credit.sourceUrl}· <a href={credit.sourceUrl} target="_blank" rel="noopener noreferrer">{t('image.source')}</a>{/if}
-      {#if credit.modified}· {t('image.modified')}{/if}
+  {#if credit || reserveCredit}
+    <figcaption class="muted" class:reserved={reserveCredit} class:blank={!credit}>
+      {#if credit}
+        {t('image.credit')}
+        {#if credit.title}„{credit.title}“ ·{/if}
+        {#if credit.author}{credit.author} ·{/if}
+        {#if credit.licenseUrl}<a href={credit.licenseUrl} target="_blank" rel="noopener noreferrer">{license}</a>{:else}{license}{/if}
+        {#if credit.sourceUrl}· <a href={credit.sourceUrl} target="_blank" rel="noopener noreferrer">{t('image.source')}</a>{/if}
+        {#if credit.modified}· {t('image.modified')}{/if}
+      {/if}
     </figcaption>
   {/if}
 </figure>
@@ -79,4 +83,10 @@
   .frame { width: min(100%, calc(var(--image-height, 30vh) * var(--ratio))); overflow: hidden; border-radius: 8px; isolation: isolate; }
   .frame img { display: block; width: 100%; height: 100%; max-height: none; border-radius: 0; }
   figcaption { font-size: 0.7rem; line-height: 1.4; text-align: center; overflow-wrap: anywhere; }
+  figcaption.reserved { min-height: 2.8em; }
+  /* Niedrige Handys: Dort zählt jede Zeile mehr als eine ruhige Auflösung. */
+  @media (max-height: 700px) {
+    figcaption.reserved { min-height: 0; }
+    figcaption.blank { display: none; }
+  }
 </style>
