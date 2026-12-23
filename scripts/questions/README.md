@@ -127,6 +127,14 @@ Titelbilder wechseln, ein neuer Lauf kann also andere Fotos bringen: Startpunkte
 `build` schreibt die SQL-Datei für den ersten Stand, `0053_zoom_category.sql`; eine eingespielte Migration wird nie
 geändert.
 
+`compare_build.py <ablage> <data/questions>` erzeugt `de-compare.json` und `en-compare.json`: Reihenfolge, Schätzen und
+höher oder tiefer. Die Themen stehen in `compare_data.py` (Einträge als Titel der englischen Wikipedia), Jahre und Zahlen
+fragt das Skript bei Wikidata ab und legt sie in der Ablage ab. Mit denselben abgelegten Daten entstehen dieselben
+Dateien; neu abgefragt können sich Werte und damit Fragen ändern. Regeln für die falschen Antworten: bei Reihenfolge
+mindestens drei Jahre Abstand (Gemälde fünf, Amtsantritte und Beitritte eins), bei höher oder tiefer mindestens 10 %
+(Einwohner 25 %). Jedes Thema ergibt eine Frage je Richtung, weil der Fragetext eindeutig sein muss. Neue Fragen nach
+der Migration `0042_compare_questions.sql` erreichen bestehende Instanzen nur über eine weitere.
+
 `near_dupes.py <datei> <andere dateien…>` listet inhaltliche Dubletten (gleiche richtige Antwort, ähnlicher
 Fragetext) in deutschen Dateien; so sind `opentdb-de-drop.txt` und `opentriviaqa-de-drop.txt` entstanden.
 

@@ -1,0 +1,3847 @@
+{
+ "language": "de",
+ "source": "Wikidata (https://www.wikidata.org)",
+ "license": "CC0 1.0",
+ "questions": [
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme von Steven Spielberg erschien zuerst?",
+   "correct": "Indiana Jones und der Tempel des Todes",
+   "wrong": [
+    "Indiana Jones und das Königreich des Kristallschädels",
+    "Indiana Jones und der letzte Kreuzzug",
+    "Catch Me If You Can"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme von Christopher Nolan erschien zuerst?",
+   "correct": "Memento",
+   "wrong": [
+    "Interstellar",
+    "The Odyssey",
+    "Prestige – Die Meister der Magie"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme von Quentin Tarantino erschien zuerst?",
+   "correct": "Kill Bill – Volume 1",
+   "wrong": [
+    "Death Proof – Todsicher",
+    "Once Upon a Time in Hollywood",
+    "The Hateful Eight"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme von Alfred Hitchcock erschien zuerst?",
+   "correct": "Das Fenster zum Hof",
+   "wrong": [
+    "Der unsichtbare Dritte",
+    "Die Vögel",
+    "Psycho"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme von Stanley Kubrick erschien zuerst?",
+   "correct": "Lolita",
+   "wrong": [
+    "Uhrwerk Orange",
+    "Barry Lyndon",
+    "Full Metal Jacket"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme von Martin Scorsese erschien zuerst?",
+   "correct": "Taxi Driver",
+   "wrong": [
+    "Casino",
+    "GoodFellas – Drei Jahrzehnte in der Mafia",
+    "Aviator"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme von James Cameron erschien zuerst?",
+   "correct": "Abyss",
+   "wrong": [
+    "True Lies – Wahre Lügen",
+    "Avatar: The Way of Water",
+    "Titanic"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme von Ridley Scott erschien zuerst?",
+   "correct": "Königreich der Himmel",
+   "wrong": [
+    "Prometheus – Dunkle Zeichen",
+    "Robin Hood",
+    "Der Marsianer – Rettet Mark Watney"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme von Tim Burton erschien zuerst?",
+   "correct": "Batmans Rückkehr",
+   "wrong": [
+    "Sweeney Todd – Der teuflische Barbier aus der Fleet Street",
+    "Alice im Wunderland",
+    "Charlie und die Schokoladenfabrik"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme von Peter Jackson erschien zuerst?",
+   "correct": "Heavenly Creatures",
+   "wrong": [
+    "Der Hobbit: Die Schlacht der Fünf Heere",
+    "Der Hobbit: Smaugs Einöde",
+    "Der Hobbit: Eine unerwartete Reise"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme von David Fincher erschien zuerst?",
+   "correct": "Zodiac – Die Spur des Killers",
+   "wrong": [
+    "Gone Girl – Das perfekte Opfer",
+    "The Social Network",
+    "Verblendung"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme von Francis Ford Coppola erschien zuerst?",
+   "correct": "Der Dialog",
+   "wrong": [
+    "Peggy Sue hat geheiratet",
+    "Megalopolis",
+    "Jack"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme von Clint Eastwood erschien zuerst?",
+   "correct": "Million Dollar Baby",
+   "wrong": [
+    "Gran Torino",
+    "Der fremde Sohn",
+    "Sully"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme von Wes Anderson erschien zuerst?",
+   "correct": "Rushmore",
+   "wrong": [
+    "Moonrise Kingdom",
+    "Die Tiefseetaucher",
+    "Der fantastische Mr. Fox"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme von Woody Allen erschien zuerst?",
+   "correct": "The Purple Rose of Cairo",
+   "wrong": [
+    "Vicky Cristina Barcelona",
+    "Verbrechen und andere Kleinigkeiten",
+    "Blue Jasmine"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme von Billy Wilder erschien zuerst?",
+   "correct": "Sabrina",
+   "wrong": [
+    "Zeugin der Anklage",
+    "Manche mögen’s heiß",
+    "Eins, zwei, drei"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme von Robert Zemeckis erschien zuerst?",
+   "correct": "Zurück in die Zukunft II",
+   "wrong": [
+    "Cast Away – Verschollen",
+    "Contact",
+    "Der Polarexpress"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme von Roman Polanski erschien zuerst?",
+   "correct": "Das Messer im Wasser",
+   "wrong": [
+    "Tess",
+    "Der Gott des Gemetzels",
+    "Die neun Pforten"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme von David Lynch erschien zuerst?",
+   "correct": "Der Wüstenplanet",
+   "wrong": [
+    "Lost Highway",
+    "Inland Empire",
+    "Twin Peaks – Der Film"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme von Guy Ritchie erschien zuerst?",
+   "correct": "Rock N Rolla",
+   "wrong": [
+    "The Gentlemen",
+    "Aladdin",
+    "Codename U.N.C.L.E."
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme von Roland Emmerich erschien zuerst?",
+   "correct": "2012",
+   "wrong": [
+    "Moonfall",
+    "Independence Day: Wiederkehr",
+    "White House Down"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme von Wolfgang Petersen erschien zuerst?",
+   "correct": "In the Line of Fire – Die zweite Chance",
+   "wrong": [
+    "Air Force One",
+    "Der Sturm",
+    "Troja"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme von Pedro Almodóvar erschien zuerst?",
+   "correct": "Sprich mit ihr",
+   "wrong": [
+    "Zerrissene Umarmungen",
+    "Volver – Zurückkehren",
+    "Die Haut, in der ich wohne"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme von Danny Boyle erschien zuerst?",
+   "correct": "28 Days Later",
+   "wrong": [
+    "Yesterday",
+    "Sunshine",
+    "T2 Trainspotting"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme von Denis Villeneuve erschien zuerst?",
+   "correct": "Die Frau, die singt",
+   "wrong": [
+    "Prisoners",
+    "Arrival",
+    "Enemy"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme von Ang Lee erschien zuerst?",
+   "correct": "Hulk",
+   "wrong": [
+    "Life of Pi: Schiffbruch mit Tiger",
+    "Gemini Man",
+    "Gefahr und Begierde"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme von Charlie Chaplin erschien zuerst?",
+   "correct": "Moderne Zeiten",
+   "wrong": [
+    "Monsieur Verdoux – Der Frauenmörder von Paris",
+    "Rampenlicht",
+    "Die Gräfin von Hongkong"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme von Ron Howard erschien zuerst?",
+   "correct": "Willow",
+   "wrong": [
+    "Der Grinch",
+    "Solo: A Star Wars Story",
+    "Rush – Alles für den Sieg"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme von Sergio Leone erschien zuerst?",
+   "correct": "Für eine Handvoll Dollar",
+   "wrong": [
+    "Spiel mir das Lied vom Tod",
+    "Todesmelodie",
+    "Es war einmal in Amerika"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme von Akira Kurosawa erschien zuerst?",
+   "correct": "Rashomon – Das Lustwäldchen",
+   "wrong": [
+    "Kagemusha – Der Schatten des Kriegers",
+    "Die sieben Samurai",
+    "Uzala der Kirgise"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme von Federico Fellini erschien zuerst?",
+   "correct": "Julia und die Geister",
+   "wrong": [
+    "Amarcord",
+    "Fellinis Casanova",
+    "Fellinis Satyricon"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme von Sam Mendes erschien zuerst?",
+   "correct": "American Beauty",
+   "wrong": [
+    "1917",
+    "James Bond 007: Spectre",
+    "Jarhead – Willkommen im Dreck"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme von Michael Haneke erschien zuerst?",
+   "correct": "Die Klavierspielerin",
+   "wrong": [
+    "Liebe",
+    "Caché",
+    "Das weiße Band – Eine deutsche Kindergeschichte"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme von Werner Herzog erschien zuerst?",
+   "correct": "Jeder für sich und Gott gegen alle",
+   "wrong": [
+    "Nosferatu – Phantom der Nacht",
+    "Königin der Wüste",
+    "Fitzcarraldo"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme von Oliver Stone erschien zuerst?",
+   "correct": "Natural Born Killers",
+   "wrong": [
+    "Wall Street: Geld schläft nicht",
+    "An jedem verdammten Sonntag",
+    "Alexander"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme von Brian De Palma erschien zuerst?",
+   "correct": "Scarface",
+   "wrong": [
+    "Mission to Mars",
+    "The Untouchables – Die Unbestechlichen",
+    "Mission: Impossible"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme von Luc Besson erschien zuerst?",
+   "correct": "Das fünfte Element",
+   "wrong": [
+    "Malavita – The Family",
+    "Lucy",
+    "Arthur und die Minimoys"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme mit Tom Hanks erschien zuerst?",
+   "correct": "Cast Away – Verschollen",
+   "wrong": [
+    "Terminal",
+    "Bridge of Spies – Der Unterhändler",
+    "The Da Vinci Code – Sakrileg"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme mit Leonardo DiCaprio erschien zuerst?",
+   "correct": "Catch Me If You Can",
+   "wrong": [
+    "Django Unchained",
+    "Once Upon a Time in Hollywood",
+    "Shutter Island"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme mit Brad Pitt erschien zuerst?",
+   "correct": "Sieben",
+   "wrong": [
+    "Inglourious Basterds",
+    "Babel",
+    "Once Upon a Time in Hollywood"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme mit Johnny Depp erschien zuerst?",
+   "correct": "Pirates of the Caribbean – Am Ende der Welt",
+   "wrong": [
+    "Pirates of the Caribbean – Fremde Gezeiten",
+    "Phantastische Tierwesen und wo sie zu finden sind",
+    "Alice im Wunderland"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme mit Julia Roberts erschien zuerst?",
+   "correct": "Ocean’s Eleven",
+   "wrong": [
+    "Ocean’s 12",
+    "Hautnah",
+    "Valentinstag"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme mit Meryl Streep erschien zuerst?",
+   "correct": "Manhattan",
+   "wrong": [
+    "Don’t Look Up",
+    "Der Teufel trägt Prada",
+    "The Hours – Von Ewigkeit zu Ewigkeit"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme mit Tom Cruise erschien zuerst?",
+   "correct": "Top Gun – Sie fürchten weder Tod noch Teufel",
+   "wrong": [
+    "Minority Report",
+    "Vanilla Sky",
+    "Last Samurai"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme mit Arnold Schwarzenegger erschien zuerst?",
+   "correct": "Die totale Erinnerung – Total Recall",
+   "wrong": [
+    "The Expendables 2",
+    "Terminator 3 – Rebellion der Maschinen",
+    "Terminator: Genisys"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme mit Keanu Reeves erschien zuerst?",
+   "correct": "Speed",
+   "wrong": [
+    "Matrix",
+    "John Wick: Kapitel 2",
+    "Constantine"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme mit Harrison Ford erschien zuerst?",
+   "correct": "Jäger des verlorenen Schatzes",
+   "wrong": [
+    "Star Wars: Das Erwachen der Macht",
+    "Indiana Jones und der letzte Kreuzzug",
+    "Indiana Jones und das Königreich des Kristallschädels"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme mit Will Smith erschien zuerst?",
+   "correct": "Independence Day",
+   "wrong": [
+    "Hancock",
+    "I Am Legend",
+    "Aladdin"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme mit Sandra Bullock erschien zuerst?",
+   "correct": "Speed",
+   "wrong": [
+    "Selbst ist die Braut",
+    "Extrem laut & unglaublich nah",
+    "Das Haus am See"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme mit Bruce Willis erschien zuerst?",
+   "correct": "Armageddon – Das jüngste Gericht",
+   "wrong": [
+    "The Expendables",
+    "Sin City",
+    "Stirb langsam 4.0"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme mit Jim Carrey erschien zuerst?",
+   "correct": "Dumm und Dümmer",
+   "wrong": [
+    "Der Grinch",
+    "Vergiss mein nicht!",
+    "Sonic the Hedgehog 2"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher dieser Filme mit Robin Williams erschien zuerst?",
+   "correct": "Jumanji",
+   "wrong": [
+    "A.I. – Künstliche Intelligenz",
+    "Insomnia – Schlaflos",
+    "Nachts im Museum 2"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Werke von Thomas Mann erschien zuerst?",
+   "correct": "Tonio Kröger",
+   "wrong": [
+    "Joseph und seine Brüder",
+    "Der Zauberberg",
+    "Bekenntnisse des Hochstaplers Felix Krull"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Werke von Hermann Hesse erschien zuerst?",
+   "correct": "Demian",
+   "wrong": [
+    "Das Glasperlenspiel",
+    "Narziß und Goldmund",
+    "Der Steppenwolf"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Werke von Bertolt Brecht erschien zuerst?",
+   "correct": "Leben des Galilei",
+   "wrong": [
+    "Der aufhaltsame Aufstieg des Arturo Ui",
+    "Der kaukasische Kreidekreis",
+    "Herr Puntila und sein Knecht Matti"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Werke von Friedrich Schiller erschien zuerst?",
+   "correct": "Kabale und Liebe",
+   "wrong": [
+    "Die Jungfrau von Orleans",
+    "Maria Stuart",
+    "Wilhelm Tell"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Werke von Stefan Zweig erschien zuerst?",
+   "correct": "Brief einer Unbekannten",
+   "wrong": [
+    "Ungeduld des Herzens",
+    "Die Welt von Gestern",
+    "Schachnovelle"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Werke von Charles Dickens erschien zuerst?",
+   "correct": "Nicholas Nickleby",
+   "wrong": [
+    "Harte Zeiten",
+    "Eine Geschichte aus zwei Städten",
+    "Große Erwartungen"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Werke von Mark Twain erschien zuerst?",
+   "correct": "Die Abenteuer des Tom Sawyer",
+   "wrong": [
+    "Der Prinz und der Bettelknabe",
+    "Ein Yankee am Hofe des König Artus",
+    "Die Abenteuer des Huckleberry Finn"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Werke von Ernest Hemingway erschien zuerst?",
+   "correct": "Haben und Nichthaben",
+   "wrong": [
+    "Über den Fluss und in die Wälder",
+    "Der Garten Eden",
+    "Paris – Ein Fest fürs Leben"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Werke von John Steinbeck erschien zuerst?",
+   "correct": "Tortilla Flat",
+   "wrong": [
+    "Die Perle",
+    "Jenseits von Eden",
+    "Früchte des Zorns"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Werke von George Orwell erschien zuerst?",
+   "correct": "Die Wonnen der Aspidistra",
+   "wrong": [
+    "1984",
+    "Farm der Tiere",
+    "Auftauchen, um Luft zu holen"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Werke von Agatha Christie erschien zuerst?",
+   "correct": "Die Morde des Herrn ABC",
+   "wrong": [
+    "Und dann gabs keines mehr",
+    "Ein Mord wird angekündigt",
+    "Die Mausefalle"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Werke von Stephen King erschien zuerst?",
+   "correct": "Carrie",
+   "wrong": [
+    "Es",
+    "Das letzte Gefecht",
+    "The Green Mile"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Werke von J. R. R. Tolkien erschien zuerst?",
+   "correct": "Die Rückkehr des Königs",
+   "wrong": [
+    "Nachrichten aus Mittelerde",
+    "Die Kinder Húrins",
+    "Das Silmarillion"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Werke von Fjodor Dostojewski erschien zuerst?",
+   "correct": "Weiße Nächte",
+   "wrong": [
+    "Die Dämonen",
+    "Der Spieler",
+    "Die Brüder Karamasow"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Werke von Leo Tolstoi erschien zuerst?",
+   "correct": "Anna Karenina",
+   "wrong": [
+    "Wieviel Erde braucht der Mensch?",
+    "Die Kreutzersonate",
+    "Der Tod des Iwan Iljitsch"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Werke von Jules Verne erschien zuerst?",
+   "correct": "20.000 Meilen unter dem Meer",
+   "wrong": [
+    "Die geheimnisvolle Insel",
+    "Ein Kapitän von fünfzehn Jahren",
+    "Der Kurier des Zaren"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Werke von Victor Hugo erschien zuerst?",
+   "correct": "Hernani",
+   "wrong": [
+    "1793",
+    "Die Arbeiter des Meeres",
+    "Die Elenden"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Werke von Oscar Wilde erschien zuerst?",
+   "correct": "Das Gespenst von Canterville",
+   "wrong": [
+    "De Profundis",
+    "Das Bildnis des Dorian Gray",
+    "Ein Granatapfelhaus"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Werke von Virginia Woolf erschien zuerst?",
+   "correct": "Mrs. Dalloway",
+   "wrong": [
+    "Orlando",
+    "Die Wellen",
+    "Ein Zimmer für sich allein"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Werke von Astrid Lindgren erschien zuerst?",
+   "correct": "Pippi Langstrumpf",
+   "wrong": [
+    "Mio, mein Mio",
+    "Ronja Räubertochter",
+    "Die Brüder Löwenherz"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Werke von Dan Brown erschien zuerst?",
+   "correct": "Diabolus",
+   "wrong": [
+    "Meteor",
+    "Das verlorene Symbol",
+    "Sakrileg"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Werke von Roald Dahl erschien zuerst?",
+   "correct": "James und der Riesenpfirsich",
+   "wrong": [
+    "Charlie und der große gläserne Fahrstuhl",
+    "Der fantastische Mr. Fox",
+    "Danny oder Die Fasanenjagd"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Werke von Haruki Murakami erschien zuerst?",
+   "correct": "Hard-Boiled Wonderland und das Ende der Welt",
+   "wrong": [
+    "Kafka am Strand",
+    "Tanz mit dem Schafsmann",
+    "Die Pilgerjahre des farblosen Herrn Tazaki"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Werke von Gabriel García Márquez erschien zuerst?",
+   "correct": "Der Herbst des Patriarchen",
+   "wrong": [
+    "Die Liebe in den Zeiten der Cholera",
+    "Von der Liebe und anderen Dämonen",
+    "Erinnerung an meine traurigen Huren"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Werke von Albert Camus erschien zuerst?",
+   "correct": "Der Mensch in der Revolte",
+   "wrong": [
+    "Der Fall",
+    "Der glückliche Tod",
+    "Der erste Mensch"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Werke von Jane Austen erschien zuerst?",
+   "correct": "Verstand und Gefühl",
+   "wrong": [
+    "Die Abtei von Northanger",
+    "Mansfield Park",
+    "Emma"
+   ]
+  },
+  {
+   "category": "literatur",
+   "text": "Welches dieser Werke von Johann Wolfgang von Goethe erschien zuerst?",
+   "correct": "Der Zauberlehrling",
+   "wrong": [
+    "Zur Farbenlehre",
+    "West-östlicher Divan",
+    "Die Wahlverwandtschaften"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches dieser Alben von den Beatles erschien zuerst?",
+   "correct": "With the Beatles",
+   "wrong": [
+    "Sgt. Pepper’s Lonely Hearts Club Band",
+    "Let It Be",
+    "Revolver"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches dieser Alben von den Rolling Stones erschien zuerst?",
+   "correct": "Aftermath",
+   "wrong": [
+    "Goats Head Soup",
+    "Sticky Fingers",
+    "Let It Bleed"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches dieser Alben von Queen erschien zuerst?",
+   "correct": "A Day at the Races",
+   "wrong": [
+    "The Works",
+    "The Game",
+    "Innuendo"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches dieser Alben von Pink Floyd erschien zuerst?",
+   "correct": "Atom Heart Mother",
+   "wrong": [
+    "Wish You Were Here",
+    "Animals",
+    "The Wall"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches dieser Alben von Led Zeppelin erschien zuerst?",
+   "correct": "Led Zeppelin IV",
+   "wrong": [
+    "Presence",
+    "Physical Graffiti",
+    "In Through the Out Door"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches dieser Alben von AC/DC erschien zuerst?",
+   "correct": "Back in Black",
+   "wrong": [
+    "The Razors Edge",
+    "Power Up",
+    "Ballbreaker"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches dieser Alben von U2 erschien zuerst?",
+   "correct": "Achtung Baby",
+   "wrong": [
+    "No Line on the Horizon",
+    "All That You Can’t Leave Behind",
+    "How to Dismantle an Atomic Bomb"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches dieser Alben von Metallica erschien zuerst?",
+   "correct": "ReLoad",
+   "wrong": [
+    "St. Anger",
+    "Death Magnetic",
+    "Hardwired…to Self-Destruct"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches dieser Alben von Coldplay erschien zuerst?",
+   "correct": "Mylo Xyloto",
+   "wrong": [
+    "Music of the Spheres",
+    "Ghost Stories",
+    "Everyday Life"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches dieser Alben von Radiohead erschien zuerst?",
+   "correct": "Pablo Honey",
+   "wrong": [
+    "The King of Limbs",
+    "OK Computer",
+    "In Rainbows"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches dieser Alben von Depeche Mode erschien zuerst?",
+   "correct": "A Broken Frame",
+   "wrong": [
+    "Music for the Masses",
+    "Violator",
+    "Songs of Faith and Devotion"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches dieser Alben von ABBA erschien zuerst?",
+   "correct": "The Album",
+   "wrong": [
+    "Voyage",
+    "Super Trouper",
+    "The Visitors"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches dieser Alben von David Bowie erschien zuerst?",
+   "correct": "Pin Ups",
+   "wrong": [
+    "Low",
+    "Heroes",
+    "Let's Dance"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches dieser Alben von Michael Jackson erschien zuerst?",
+   "correct": "Music & Me",
+   "wrong": [
+    "Dangerous",
+    "Thriller",
+    "Bad"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches dieser Alben von Madonna erschien zuerst?",
+   "correct": "Like a Virgin",
+   "wrong": [
+    "Like a Prayer",
+    "Hard Candy",
+    "Ray of Light"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches dieser Alben von Bob Dylan erschien zuerst?",
+   "correct": "Bob Dylan",
+   "wrong": [
+    "John Wesley Harding",
+    "Blood on the Tracks",
+    "Bringing It All Back Home"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches dieser Alben von Elton John erschien zuerst?",
+   "correct": "Elton John",
+   "wrong": [
+    "Captain Fantastic and the Brown Dirt Cowboy",
+    "Caribou",
+    "Goodbye Yellow Brick Road"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches dieser Alben von Taylor Swift erschien zuerst?",
+   "correct": "Red",
+   "wrong": [
+    "Lover",
+    "The Life of a Showgirl",
+    "Midnights"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches dieser Alben von Rihanna erschien zuerst?",
+   "correct": "Good Girl Gone Bad",
+   "wrong": [
+    "Anti",
+    "Loud",
+    "Unapologetic"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches dieser Alben von Eminem erschien zuerst?",
+   "correct": "The Slim Shady LP",
+   "wrong": [
+    "Revival",
+    "The Marshall Mathers LP 2",
+    "Music to Be Murdered By"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches dieser Alben von Linkin Park erschien zuerst?",
+   "correct": "Meteora",
+   "wrong": [
+    "From Zero",
+    "The Hunting Party",
+    "Minutes to Midnight"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches dieser Alben von Green Day erschien zuerst?",
+   "correct": "Nimrod",
+   "wrong": [
+    "Uno",
+    "Warning",
+    "Dos"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches dieser Alben von den Red Hot Chili Peppers erschien zuerst?",
+   "correct": "Californication",
+   "wrong": [
+    "I’m with You",
+    "Stadium Arcadium",
+    "By the Way"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches dieser Alben von Rammstein erschien zuerst?",
+   "correct": "Herzeleid",
+   "wrong": [
+    "Reise, Reise",
+    "Mutter",
+    "Liebe ist für alle da"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches dieser Alben von den Scorpions erschien zuerst?",
+   "correct": "Lovedrive",
+   "wrong": [
+    "Love at First Sting",
+    "Crazy World",
+    "Blackout"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches dieser Alben von Iron Maiden erschien zuerst?",
+   "correct": "The Number of the Beast",
+   "wrong": [
+    "Seventh Son of a Seventh Son",
+    "Fear of the Dark",
+    "The Book of Souls"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches dieser Alben von Deep Purple erschien zuerst?",
+   "correct": "Deep Purple in Rock",
+   "wrong": [
+    "Stormbringer",
+    "Who Do We Think We Are",
+    "Perfect Strangers"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches dieser Alben von Bruce Springsteen erschien zuerst?",
+   "correct": "Born to Run",
+   "wrong": [
+    "Darkness on the Edge of Town",
+    "Born in the U.S.A.",
+    "The River"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches dieser Alben von Lady Gaga erschien zuerst?",
+   "correct": "Born This Way",
+   "wrong": [
+    "Love for Sale",
+    "Chromatica",
+    "Joanne"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches dieser Alben von Oasis erschien zuerst?",
+   "correct": "Definitely Maybe",
+   "wrong": [
+    "Standing on the Shoulder of Giants",
+    "Be Here Now",
+    "Heathen Chemistry"
+   ]
+  },
+  {
+   "category": "musik",
+   "text": "Welches dieser Alben von Bon Jovi erschien zuerst?",
+   "correct": "Crush",
+   "wrong": [
+    "The Circle",
+    "Have a Nice Day",
+    "Lost Highway"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welches dieser Gemälde von Vincent van Gogh entstand zuerst?",
+   "correct": "Die Kartoffelesser",
+   "wrong": [
+    "Die Kirche von Auvers",
+    "Krähen über Weizenfeld",
+    "Trauernder alter Mann"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welches dieser Gemälde von Claude Monet entstand zuerst?",
+   "correct": "Frauen im Garten",
+   "wrong": [
+    "Frau mit Sonnenschirm – Camille Monet und Sohn Jean auf dem Hügel",
+    "Madame Monet im Kimono",
+    "Impression, Sonnenaufgang"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welches dieser Gemälde von Pablo Picasso entstand zuerst?",
+   "correct": "Les Demoiselles d’Avignon",
+   "wrong": [
+    "Dora Maar au Chat",
+    "Guernica",
+    "Le Rêve"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welches dieser Gemälde von Rembrandt entstand zuerst?",
+   "correct": "Die Anatomie des Dr. Tulp",
+   "wrong": [
+    "Die Vorsteher der Tuchmacherzunft",
+    "Bathseba mit Davids Brief",
+    "Die Nachtwache"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welches dieser Gemälde von Gustav Klimt entstand zuerst?",
+   "correct": "Die drei Lebensalter einer Frau",
+   "wrong": [
+    "Dame mit Fächer",
+    "Die Jungfrauen",
+    "Tod und Leben"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welches dieser Gemälde von Pierre-Auguste Renoir entstand zuerst?",
+   "correct": "Im Sommer",
+   "wrong": [
+    "Bal du moulin de la Galette",
+    "Das Frühstück der Ruderer",
+    "Auf der Schaukel"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welches dieser Gemälde von Caspar David Friedrich entstand zuerst?",
+   "correct": "Tetschener Altar",
+   "wrong": [
+    "Lebensstufen",
+    "Zwei Männer in Betrachtung des Mondes",
+    "Das Eismeer"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welches dieser Gemälde von Francisco Goya entstand zuerst?",
+   "correct": "Die Erschießung der Aufständischen",
+   "wrong": [
+    "Der Hund",
+    "Der Hexensabbat",
+    "Milchmädchen von Bordeaux"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welches dieser Gemälde von Caravaggio entstand zuerst?",
+   "correct": "Die Wahrsagerin",
+   "wrong": [
+    "David mit dem Haupt des Goliath",
+    "Judith enthauptet Holofernes",
+    "Die Kreuzigung des Heiligen Petrus"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welches dieser Gemälde von Peter Paul Rubens entstand zuerst?",
+   "correct": "Samson und Delilah",
+   "wrong": [
+    "Haupt der Medusa",
+    "Helena Fourment (\"Das Pelzchen\")",
+    "Die drei Grazien"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welches dieser Gemälde von Édouard Manet entstand zuerst?",
+   "correct": "Das Frühstück im Grünen",
+   "wrong": [
+    "Nana",
+    "Die Pflaume",
+    "Die Eisenbahn"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welches dieser Gemälde von Raffael entstand zuerst?",
+   "correct": "Madonna im Grünen",
+   "wrong": [
+    "Madonna della Seggiola",
+    "Sixtinische Madonna",
+    "La Fornarina"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welcher dieser römischen Kaiser kam zuerst an die Macht?",
+   "correct": "Nero",
+   "wrong": [
+    "Mark Aurel",
+    "Konstantin der Große",
+    "Diokletian"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welcher dieser römischen Kaiser kam zuletzt an die Macht?",
+   "correct": "Mark Aurel",
+   "wrong": [
+    "Hadrian",
+    "Trajan",
+    "Augustus"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welcher dieser Päpste trat sein Amt zuerst an?",
+   "correct": "Leo XIII.",
+   "wrong": [
+    "Johannes Paul II.",
+    "Johannes XXIII.",
+    "Paul VI."
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welcher dieser Päpste trat sein Amt zuletzt an?",
+   "correct": "Johannes XXIII.",
+   "wrong": [
+    "Pius IX.",
+    "Pius XII.",
+    "Leo XIII."
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welcher dieser Kriege begann zuerst?",
+   "correct": "Siebenjähriger Krieg",
+   "wrong": [
+    "Sezessionskrieg",
+    "Deutsch-Französischer Krieg",
+    "Koreakrieg"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welcher dieser Kriege begann zuletzt?",
+   "correct": "Deutsch-Französischer Krieg",
+   "wrong": [
+    "Hundertjähriger Krieg",
+    "Dreißigjähriger Krieg",
+    "Rosenkriege"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welche dieser Schlachten fand zuerst statt?",
+   "correct": "Schlacht bei Marathon",
+   "wrong": [
+    "Schlacht von Trafalgar",
+    "Schlacht bei Austerlitz",
+    "Schlacht bei Hastings"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welche dieser Schlachten fand zuletzt statt?",
+   "correct": "Schlacht bei Tannenberg",
+   "wrong": [
+    "Schlacht von Cannae",
+    "Schlacht bei Marathon",
+    "Varusschlacht"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welcher dieser Verträge wurde zuerst geschlossen?",
+   "correct": "Vertrag von Tordesillas",
+   "wrong": [
+    "Vertrag von Lissabon",
+    "Westfälischer Friede",
+    "Vertrag von Maastricht"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welcher dieser Verträge wurde zuletzt geschlossen?",
+   "correct": "Vertrag von Maastricht",
+   "wrong": [
+    "Vertrag von Verdun",
+    "Friedensvertrag von Versailles",
+    "Westfälischer Friede"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welche dieser deutschen Universitäten wurde zuerst gegründet?",
+   "correct": "Eberhard Karls Universität Tübingen",
+   "wrong": [
+    "Rheinische Friedrich-Wilhelms-Universität Bonn",
+    "Georg-August-Universität Göttingen",
+    "Ruhr-Universität Bochum"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welche dieser deutschen Universitäten wurde zuletzt gegründet?",
+   "correct": "Georg-August-Universität Göttingen",
+   "wrong": [
+    "Ruprecht-Karls-Universität Heidelberg",
+    "Eberhard Karls Universität Tübingen",
+    "Universität Leipzig"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welche dieser US-amerikanischen Universitäten wurde zuerst gegründet?",
+   "correct": "Harvard University",
+   "wrong": [
+    "Massachusetts Institute of Technology",
+    "University of Chicago",
+    "Stanford University"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welcher dieser Staaten in Afrika wurde zuerst unabhängig?",
+   "correct": "Kenia",
+   "wrong": [
+    "Mosambik",
+    "Simbabwe",
+    "Eritrea"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welcher dieser Staaten in Afrika wurde zuletzt unabhängig?",
+   "correct": "Mosambik",
+   "wrong": [
+    "Ghana",
+    "Libyen",
+    "Kenia"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welches dieser Ereignisse des Kalten Krieges begann zuerst?",
+   "correct": "Koreakrieg",
+   "wrong": [
+    "Prager Frühling",
+    "Ungarischer Volksaufstand",
+    "Kubakrise"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welches dieser Ereignisse des Kalten Krieges begann zuletzt?",
+   "correct": "Sowjetischer Krieg in Afghanistan",
+   "wrong": [
+    "Koreakrieg",
+    "Berlin-Blockade",
+    "Prager Frühling"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welche dieser Katastrophen ereignete sich zuerst?",
+   "correct": "Erdbeben von San Francisco 1906",
+   "wrong": [
+    "Untergang der Titanic",
+    "Nuklearkatastrophe von Tschernobyl",
+    "Challenger-Katastrophe"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welche dieser Katastrophen ereignete sich zuletzt?",
+   "correct": "Nuklearkatastrophe von Tschernobyl",
+   "wrong": [
+    "Großer Brand von London",
+    "Erdbeben von Lissabon 1755",
+    "Untergang der Titanic"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welche dieser Revolutionen begann zuerst?",
+   "correct": "Glorious Revolution",
+   "wrong": [
+    "Julirevolution von 1830",
+    "Nelkenrevolution",
+    "Französische Revolution"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welche dieser Revolutionen begann zuletzt?",
+   "correct": "Nelkenrevolution",
+   "wrong": [
+    "Französische Revolution",
+    "Mexikanische Revolution",
+    "Amerikanische Revolution"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welches dieser Bauwerke ist am ältesten?",
+   "correct": "Pantheon",
+   "wrong": [
+    "Hagia Sophia",
+    "Brandenburger Tor",
+    "Taj Mahal"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welches dieser Bauwerke ist am jüngsten?",
+   "correct": "Notre-Dame de Paris",
+   "wrong": [
+    "Kolosseum",
+    "Hagia Sophia",
+    "Cheops-Pyramide"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welche dieser Spielkonsolen von Nintendo erschien zuerst?",
+   "correct": "Super Nintendo Entertainment System",
+   "wrong": [
+    "Nintendo GameCube",
+    "Wii",
+    "Nintendo 64"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welche dieser Spielkonsolen von Nintendo erschien zuletzt?",
+   "correct": "Nintendo DS",
+   "wrong": [
+    "Nintendo GameCube",
+    "Game Boy",
+    "Super Nintendo Entertainment System"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welche dieser Spielkonsolen erschien zuerst?",
+   "correct": "Sega Mega Drive",
+   "wrong": [
+    "Xbox",
+    "PlayStation 4",
+    "PlayStation 2"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welche dieser Spielkonsolen erschien zuletzt?",
+   "correct": "Dreamcast",
+   "wrong": [
+    "Sega Mega Drive",
+    "Atari 2600",
+    "PlayStation"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welche dieser Programmiersprachen erschien zuerst?",
+   "correct": "Java",
+   "wrong": [
+    "Rust",
+    "Swift",
+    "Go"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welche dieser Programmiersprachen erschien zuletzt?",
+   "correct": "Python",
+   "wrong": [
+    "Pascal",
+    "C++",
+    "Fortran"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welcher dieser deutschen Autohersteller wurde zuerst gegründet?",
+   "correct": "BMW",
+   "wrong": [
+    "Borgward",
+    "Porsche",
+    "smart"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welcher dieser japanischen Fahrzeughersteller wurde zuerst gegründet?",
+   "correct": "Honda",
+   "wrong": [
+    "Lexus",
+    "Subaru",
+    "Mitsubishi Motors"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welche dieser Websites wurde zuerst gegründet?",
+   "correct": "eBay",
+   "wrong": [
+    "LinkedIn",
+    "Instagram",
+    "YouTube"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welche dieser Websites wurde zuletzt gegründet?",
+   "correct": "Facebook",
+   "wrong": [
+    "Google",
+    "Wikipedia",
+    "Amazon"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welches dieser US-Technikunternehmen wurde zuerst gegründet?",
+   "correct": "IBM",
+   "wrong": [
+    "Intel",
+    "Hewlett-Packard",
+    "Tesla, Inc."
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welches dieser US-Technikunternehmen wurde zuletzt gegründet?",
+   "correct": "Microsoft",
+   "wrong": [
+    "Hewlett-Packard",
+    "IBM",
+    "Intel"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welches dieser Elektronikunternehmen wurde zuerst gegründet?",
+   "correct": "Philips",
+   "wrong": [
+    "Sony",
+    "Xiaomi",
+    "Huawei"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welche dieser Fluggesellschaften wurde zuerst gegründet?",
+   "correct": "Qantas Airways",
+   "wrong": [
+    "Lufthansa",
+    "Emirates",
+    "easyJet"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches dieser Edelgase wurde zuerst entdeckt?",
+   "correct": "Helium",
+   "wrong": [
+    "Neon",
+    "Radon",
+    "Argon"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches dieser Metalle wurde zuerst entdeckt?",
+   "correct": "Cobalt",
+   "wrong": [
+    "Francium",
+    "Radium",
+    "Nickel"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches dieser Metalle wurde zuletzt entdeckt?",
+   "correct": "Lithium",
+   "wrong": [
+    "Magnesium",
+    "Natrium",
+    "Cobalt"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welcher dieser Himmelskörper wurde zuerst entdeckt?",
+   "correct": "Titan",
+   "wrong": [
+    "Ceres",
+    "Neptun",
+    "Uranus"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welcher dieser Himmelskörper wurde zuletzt entdeckt?",
+   "correct": "Charon",
+   "wrong": [
+    "Uranus",
+    "Neptun",
+    "Ceres"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wer von diesen wurde zuerst deutscher Bundeskanzler?",
+   "correct": "Willy Brandt",
+   "wrong": [
+    "Angela Merkel",
+    "Gerhard Schröder",
+    "Friedrich Merz"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wer von diesen wurde zuletzt deutscher Bundeskanzler?",
+   "correct": "Gerhard Schröder",
+   "wrong": [
+    "Helmut Schmidt",
+    "Willy Brandt",
+    "Helmut Kohl"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wer von diesen wurde zuerst deutscher Bundespräsident?",
+   "correct": "Walter Scheel",
+   "wrong": [
+    "Johannes Rau",
+    "Frank-Walter Steinmeier",
+    "Roman Herzog"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wer von diesen wurde zuletzt deutscher Bundespräsident?",
+   "correct": "Frank-Walter Steinmeier",
+   "wrong": [
+    "Karl Carstens",
+    "Heinrich Lübke",
+    "Theodor Heuss"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wer von diesen wurde zuerst US-Präsident?",
+   "correct": "Thomas Jefferson",
+   "wrong": [
+    "Franklin D. Roosevelt",
+    "John F. Kennedy",
+    "Richard Nixon"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wer von diesen wurde zuletzt US-Präsident?",
+   "correct": "Ronald Reagan",
+   "wrong": [
+    "Franklin D. Roosevelt",
+    "Ulysses S. Grant",
+    "Woodrow Wilson"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wer von diesen wurde zuerst britischer Premierminister?",
+   "correct": "William Ewart Gladstone",
+   "wrong": [
+    "David Cameron",
+    "Tony Blair",
+    "David Lloyd George"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wer von diesen wurde zuerst französischer Staatspräsident?",
+   "correct": "Jacques Chirac",
+   "wrong": [
+    "Nicolas Sarkozy",
+    "François Hollande",
+    "Emmanuel Macron"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wer von diesen wurde zuletzt französischer Staatspräsident?",
+   "correct": "François Hollande",
+   "wrong": [
+    "François Mitterrand",
+    "Georges Pompidou",
+    "Jacques Chirac"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wer von diesen wurde zuerst UN-Generalsekretär?",
+   "correct": "Kurt Waldheim",
+   "wrong": [
+    "António Guterres",
+    "Ban Ki-moon",
+    "Kofi Annan"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wer von diesen wurde zuletzt UN-Generalsekretär?",
+   "correct": "Kurt Waldheim",
+   "wrong": [
+    "U Thant",
+    "Trygve Lie",
+    "Dag Hammarskjöld"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welches dieser Länder trat zuerst der EU oder ihren Vorläufern bei?",
+   "correct": "Österreich",
+   "wrong": [
+    "Rumänien",
+    "Polen",
+    "Kroatien"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welches dieser Länder trat zuletzt der EU oder ihren Vorläufern bei?",
+   "correct": "Spanien",
+   "wrong": [
+    "Irland",
+    "Dänemark",
+    "Griechenland"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welches dieser Länder trat zuerst der NATO bei?",
+   "correct": "Griechenland",
+   "wrong": [
+    "Nordmazedonien",
+    "Montenegro",
+    "Albanien"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welches dieser Länder trat zuletzt der NATO bei?",
+   "correct": "Nordmazedonien",
+   "wrong": [
+    "Türkei",
+    "Griechenland",
+    "Polen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welcher dieser deutschen Fußballvereine wurde zuerst gegründet?",
+   "correct": "FC Schalke 04",
+   "wrong": [
+    "1. FC Köln",
+    "Borussia Dortmund",
+    "RB Leipzig"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welcher dieser deutschen Fußballvereine wurde zuletzt gegründet?",
+   "correct": "1. FC Köln",
+   "wrong": [
+    "FC Bayern München",
+    "Eintracht Frankfurt",
+    "Bayer 04 Leverkusen"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welcher dieser englischen Fußballvereine wurde zuerst gegründet?",
+   "correct": "Manchester United",
+   "wrong": [
+    "Leeds United",
+    "FC Arsenal",
+    "Tottenham Hotspur"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welcher dieser italienischen Fußballvereine wurde zuerst gegründet?",
+   "correct": "AC Mailand",
+   "wrong": [
+    "SSC Neapel",
+    "AS Rom",
+    "AC Florenz"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welcher dieser spanischen Fußballvereine wurde zuerst gegründet?",
+   "correct": "FC Sevilla",
+   "wrong": [
+    "FC Villarreal",
+    "FC Valencia",
+    "FC Barcelona"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welcher dieser französischen Fußballvereine wurde zuerst gegründet?",
+   "correct": "Olympique Marseille",
+   "wrong": [
+    "OSC Lille",
+    "Olympique Lyon",
+    "AS Monaco"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welcher dieser österreichischen Fußballvereine wurde zuerst gegründet?",
+   "correct": "SK Rapid Wien",
+   "wrong": [
+    "LASK",
+    "FC Red Bull Salzburg",
+    "SK Sturm Graz"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welcher dieser Fußballvereine aus Südamerika wurde zuerst gegründet?",
+   "correct": "River Plate",
+   "wrong": [
+    "Corinthians São Paulo",
+    "Palmeiras São Paulo",
+    "Boca Juniors"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welche dieser Formel-1-Rennstrecken wurde zuerst eröffnet?",
+   "correct": "Circuit de Spa-Francorchamps",
+   "wrong": [
+    "Red Bull Ring",
+    "Suzuka International Racing Course",
+    "Circuit of The Americas"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welche dieser Formel-1-Rennstrecken wurde zuletzt eröffnet?",
+   "correct": "Autódromo José Carlos Pace",
+   "wrong": [
+    "Hockenheimring Baden-Württemberg",
+    "Circuit de Spa-Francorchamps",
+    "Autodromo Nazionale Monza"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welches dieser Sportereignisse gibt es am längsten?",
+   "correct": "Tour de France",
+   "wrong": [
+    "Ryder Cup",
+    "Fußball-Weltmeisterschaft",
+    "Super Bowl"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "Welcher dieser Sportverbände wurde zuerst gegründet?",
+   "correct": "Internationales Olympisches Komitee",
+   "wrong": [
+    "UEFA",
+    "National Basketball Association",
+    "FIFA"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie hoch ist die Zugspitze?",
+   "correct": "2.962 m",
+   "wrong": [
+    "2.469 m",
+    "3.645 m",
+    "4.556 m"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie hoch ist das Matterhorn?",
+   "correct": "4.478 m",
+   "wrong": [
+    "2.559 m",
+    "2.970 m",
+    "3.629 m"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie hoch ist der Mont Blanc?",
+   "correct": "4.806 m",
+   "wrong": [
+    "3.241 m",
+    "3.871 m",
+    "5.949 m"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie hoch ist der K2?",
+   "correct": "8.611 m",
+   "wrong": [
+    "4.604 m",
+    "5.777 m",
+    "6.903 m"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie hoch ist der Kilimandscharo?",
+   "correct": "5.895 m",
+   "wrong": [
+    "3.354 m",
+    "3.996 m",
+    "4.694 m"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie hoch ist der Denali?",
+   "correct": "6.190 m",
+   "wrong": [
+    "3.313 m",
+    "4.170 m",
+    "4.885 m"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie hoch ist der Aconcagua?",
+   "correct": "6.962 m",
+   "wrong": [
+    "4.768 m",
+    "5.502 m",
+    "8.457 m"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie hoch ist der Elbrus?",
+   "correct": "5.642 m",
+   "wrong": [
+    "4.609 m",
+    "6.989 m",
+    "8.085 m"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie hoch ist der Großglockner?",
+   "correct": "3.798 m",
+   "wrong": [
+    "3.214 m",
+    "4.774 m",
+    "5.764 m"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie hoch ist der Eiger?",
+   "correct": "3.967 m",
+   "wrong": [
+    "4.887 m",
+    "5.872 m",
+    "7.233 m"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie hoch ist der Fuji?",
+   "correct": "3.777 m",
+   "wrong": [
+    "2.572 m",
+    "3.133 m",
+    "4.562 m"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie hoch ist der Vesuv?",
+   "correct": "1.281 m",
+   "wrong": [
+    "830 m",
+    "1.064 m",
+    "1.538 m"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie hoch ist der Brocken?",
+   "correct": "1.141 m",
+   "wrong": [
+    "1.439 m",
+    "1.746 m",
+    "2.089 m"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie hoch ist der Feldberg im Schwarzwald?",
+   "correct": "1.494 m",
+   "wrong": [
+    "1.020 m",
+    "1.224 m",
+    "1.824 m"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie hoch ist der Watzmann?",
+   "correct": "2.713 m",
+   "wrong": [
+    "1.471 m",
+    "1.772 m",
+    "2.280 m"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie hoch ist der Olymp?",
+   "correct": "2.918 m",
+   "wrong": [
+    "3.628 m",
+    "4.260 m",
+    "5.272 m"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie hoch ist der Tafelberg in Kapstadt?",
+   "correct": "1.085 m",
+   "wrong": [
+    "577 m",
+    "704 m",
+    "866 m"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie hoch ist der Ben Nevis?",
+   "correct": "1.345 m",
+   "wrong": [
+    "764 m",
+    "881 m",
+    "1.072 m"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie hoch ist der Mount Kosciuszko?",
+   "correct": "2.228 m",
+   "wrong": [
+    "2.632 m",
+    "3.314 m",
+    "3.993 m"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie hoch ist der Mount Cook?",
+   "correct": "3.724 m",
+   "wrong": [
+    "3.126 m",
+    "4.500 m",
+    "5.649 m"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie hoch ist der Nanga Parbat?",
+   "correct": "8.126 m",
+   "wrong": [
+    "4.496 m",
+    "5.464 m",
+    "6.834 m"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie hoch ist der Teide auf Teneriffa?",
+   "correct": "3.715 m",
+   "wrong": [
+    "2.072 m",
+    "2.409 m",
+    "3.028 m"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie hoch ist der Ararat?",
+   "correct": "5.137 m",
+   "wrong": [
+    "2.755 m",
+    "3.390 m",
+    "4.327 m"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie hoch ist der Säntis?",
+   "correct": "2.501 m",
+   "wrong": [
+    "3.027 m",
+    "3.623 m",
+    "4.701 m"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie hoch ist der Mount Kenya?",
+   "correct": "5.199 m",
+   "wrong": [
+    "2.830 m",
+    "3.397 m",
+    "4.291 m"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie hoch ist der Popocatépetl?",
+   "correct": "5.393 m",
+   "wrong": [
+    "3.697 m",
+    "4.393 m",
+    "6.320 m"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie hoch ist der Triglav?",
+   "correct": "2.864 m",
+   "wrong": [
+    "3.444 m",
+    "4.341 m",
+    "5.197 m"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie hoch ist der Fichtelberg?",
+   "correct": "1.215 m",
+   "wrong": [
+    "1.494 m",
+    "1.776 m",
+    "2.259 m"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie lang ist der Rhein ungefähr?",
+   "correct": "1.200 km",
+   "wrong": [
+    "1.800 km",
+    "2.600 km",
+    "3.800 km"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie lang ist die Donau ungefähr?",
+   "correct": "2.800 km",
+   "wrong": [
+    "1.300 km",
+    "1.900 km",
+    "4.100 km"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie lang ist die Elbe ungefähr?",
+   "correct": "1.100 km",
+   "wrong": [
+    "780 km",
+    "1.600 km",
+    "2.300 km"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie lang ist der Nil ungefähr?",
+   "correct": "6.600 km",
+   "wrong": [
+    "2.100 km",
+    "3.200 km",
+    "4.600 km"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie lang ist der Mississippi ungefähr?",
+   "correct": "3.800 km",
+   "wrong": [
+    "1.200 km",
+    "1.800 km",
+    "2.700 km"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie lang ist die Wolga ungefähr?",
+   "correct": "3.500 km",
+   "wrong": [
+    "1.700 km",
+    "2.300 km",
+    "5.100 km"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie lang ist der Jangtse ungefähr?",
+   "correct": "6.300 km",
+   "wrong": [
+    "2.100 km",
+    "3.000 km",
+    "4.200 km"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie lang ist die Themse ungefähr?",
+   "correct": "330 km",
+   "wrong": [
+    "220 km",
+    "480 km",
+    "680 km"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie lang ist die Seine ungefähr?",
+   "correct": "780 km",
+   "wrong": [
+    "550 km",
+    "1.100 km",
+    "1.700 km"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie lang ist die Loire ungefähr?",
+   "correct": "1.000 km",
+   "wrong": [
+    "470 km",
+    "690 km",
+    "1.500 km"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie lang ist die Weser ungefähr?",
+   "correct": "450 km",
+   "wrong": [
+    "220 km",
+    "320 km",
+    "630 km"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie lang ist der Po ungefähr?",
+   "correct": "650 km",
+   "wrong": [
+    "220 km",
+    "300 km",
+    "460 km"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie hoch ist der Eiffelturm?",
+   "correct": "330 m",
+   "wrong": [
+    "165 m",
+    "203 m",
+    "274 m"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie hoch ist der Berliner Fernsehturm?",
+   "correct": "368 m",
+   "wrong": [
+    "289 m",
+    "463 m",
+    "567 m"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie hoch ist der Kölner Dom?",
+   "correct": "157 m",
+   "wrong": [
+    "102 m",
+    "128 m",
+    "192 m"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie hoch ist das Ulmer Münster?",
+   "correct": "162 m",
+   "wrong": [
+    "207 m",
+    "244 m",
+    "324 m"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie hoch ist der Tokyo Skytree?",
+   "correct": "634 m",
+   "wrong": [
+    "337 m",
+    "400 m",
+    "490 m"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie hoch ist der Shanghai Tower?",
+   "correct": "632 m",
+   "wrong": [
+    "313 m",
+    "397 m",
+    "512 m"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie hoch ist das Washington Monument?",
+   "correct": "169 m",
+   "wrong": [
+    "111 m",
+    "137 m",
+    "211 m"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie hoch ist der Gateway Arch in St. Louis?",
+   "correct": "192 m",
+   "wrong": [
+    "100 m",
+    "119 m",
+    "148 m"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie hoch ist die Space Needle in Seattle?",
+   "correct": "184 m",
+   "wrong": [
+    "120 m",
+    "144 m",
+    "236 m"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie hoch ist der Münchner Olympiaturm?",
+   "correct": "290 m",
+   "wrong": [
+    "372 m",
+    "437 m",
+    "564 m"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie hoch ist einer der Petronas Towers?",
+   "correct": "452 m",
+   "wrong": [
+    "285 m",
+    "363 m",
+    "582 m"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie hoch ist der Willis Tower in Chicago?",
+   "correct": "442 m",
+   "wrong": [
+    "545 m",
+    "694 m",
+    "833 m"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie hoch ist die Cheops-Pyramide heute?",
+   "correct": "138 m",
+   "wrong": [
+    "91 m",
+    "111 m",
+    "176 m"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie hoch ist der Stuttgarter Fernsehturm?",
+   "correct": "217 m",
+   "wrong": [
+    "273 m",
+    "334 m",
+    "432 m"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie hoch ist der Fernsehturm Ostankino in Moskau?",
+   "correct": "540 m",
+   "wrong": [
+    "339 m",
+    "421 m",
+    "700 m"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Wie hoch ist der Canton Tower in Guangzhou?",
+   "correct": "600 m",
+   "wrong": [
+    "396 m",
+    "496 m",
+    "738 m"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Bei welcher Temperatur schmilzt Eisen ungefähr?",
+   "correct": "1.540 °C",
+   "wrong": [
+    "1.100 °C",
+    "2.220 °C",
+    "3.070 °C"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Bei welcher Temperatur schmilzt Gold ungefähr?",
+   "correct": "1.060 °C",
+   "wrong": [
+    "540 °C",
+    "790 °C",
+    "1.490 °C"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Bei welcher Temperatur schmilzt Kupfer ungefähr?",
+   "correct": "1.080 °C",
+   "wrong": [
+    "410 °C",
+    "540 °C",
+    "770 °C"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Bei welcher Temperatur schmilzt Aluminium ungefähr?",
+   "correct": "660 °C",
+   "wrong": [
+    "480 °C",
+    "890 °C",
+    "1.260 °C"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Bei welcher Temperatur schmilzt Blei ungefähr?",
+   "correct": "330 °C",
+   "wrong": [
+    "460 °C",
+    "620 °C",
+    "870 °C"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Bei welcher Temperatur schmilzt Silber ungefähr?",
+   "correct": "960 °C",
+   "wrong": [
+    "360 °C",
+    "510 °C",
+    "680 °C"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Bei welcher Temperatur schmilzt Titan ungefähr?",
+   "correct": "1.670 °C",
+   "wrong": [
+    "870 °C",
+    "1.210 °C",
+    "2.280 °C"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Bei welcher Temperatur schmilzt Wolfram ungefähr?",
+   "correct": "3.410 °C",
+   "wrong": [
+    "1.260 °C",
+    "1.710 °C",
+    "2.520 °C"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Bei welcher Temperatur schmilzt Zinn ungefähr?",
+   "correct": "230 °C",
+   "wrong": [
+    "110 °C",
+    "160 °C",
+    "330 °C"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Bei welcher Temperatur schmilzt Zink ungefähr?",
+   "correct": "420 °C",
+   "wrong": [
+    "220 °C",
+    "300 °C",
+    "580 °C"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Bei welcher Temperatur schmilzt Platin ungefähr?",
+   "correct": "1.770 °C",
+   "wrong": [
+    "670 °C",
+    "930 °C",
+    "1.250 °C"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welchen Durchmesser hat der Merkur ungefähr?",
+   "correct": "4.900 km",
+   "wrong": [
+    "2.800 km",
+    "8.200 km",
+    "14.000 km"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welchen Durchmesser hat die Venus ungefähr?",
+   "correct": "12.000 km",
+   "wrong": [
+    "4.100 km",
+    "6.900 km",
+    "21.000 km"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welchen Durchmesser hat der Jupiter ungefähr?",
+   "correct": "140.000 km",
+   "wrong": [
+    "29.000 km",
+    "49.000 km",
+    "87.000 km"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welchen Durchmesser hat der Saturn ungefähr?",
+   "correct": "120.000 km",
+   "wrong": [
+    "42.000 km",
+    "70.000 km",
+    "200.000 km"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welchen Durchmesser hat der Uranus ungefähr?",
+   "correct": "51.000 km",
+   "wrong": [
+    "18.000 km",
+    "31.000 km",
+    "85.000 km"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welchen Durchmesser hat der Neptun ungefähr?",
+   "correct": "50.000 km",
+   "wrong": [
+    "17.000 km",
+    "29.000 km",
+    "87.000 km"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welchen Durchmesser hat der Mond ungefähr?",
+   "correct": "3.500 km",
+   "wrong": [
+    "6.100 km",
+    "10.000 km",
+    "18.000 km"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie viele Einwohner hatte Island 2024?",
+   "correct": "rund 380.000",
+   "wrong": [
+    "rund 110.000",
+    "rund 200.000",
+    "rund 690.000"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie viele Einwohner hatte Luxemburg 2024?",
+   "correct": "rund 670.000",
+   "wrong": [
+    "rund 350.000",
+    "rund 1,2 Millionen",
+    "rund 2,5 Millionen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie viele Einwohner hatte Malta 2024?",
+   "correct": "rund 550.000",
+   "wrong": [
+    "rund 300.000",
+    "rund 1,1 Millionen",
+    "rund 1,9 Millionen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie viele Einwohner hatte die Schweiz 2024?",
+   "correct": "rund 9,1 Millionen",
+   "wrong": [
+    "rund 18 Millionen",
+    "rund 34 Millionen",
+    "rund 60 Millionen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie viele Einwohner hatte Österreich 2024?",
+   "correct": "rund 9 Millionen",
+   "wrong": [
+    "rund 2,4 Millionen",
+    "rund 4,7 Millionen",
+    "rund 17 Millionen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie viele Einwohner hatte Norwegen 2024?",
+   "correct": "rund 5,6 Millionen",
+   "wrong": [
+    "rund 11 Millionen",
+    "rund 21 Millionen",
+    "rund 38 Millionen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie viele Einwohner hatte Schweden 2024?",
+   "correct": "rund 11 Millionen",
+   "wrong": [
+    "rund 1,6 Millionen",
+    "rund 2,9 Millionen",
+    "rund 5,6 Millionen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie viele Einwohner hatten die Niederlande 2024?",
+   "correct": "rund 18 Millionen",
+   "wrong": [
+    "rund 4,8 Millionen",
+    "rund 9,8 Millionen",
+    "rund 35 Millionen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie viele Einwohner hatte Australien 2024?",
+   "correct": "rund 27 Millionen",
+   "wrong": [
+    "rund 3,9 Millionen",
+    "rund 7,6 Millionen",
+    "rund 14 Millionen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie viele Einwohner hatte Kanada 2024?",
+   "correct": "rund 40 Millionen",
+   "wrong": [
+    "rund 11 Millionen",
+    "rund 21 Millionen",
+    "rund 75 Millionen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie viele Einwohner hatte Japan 2024?",
+   "correct": "rund 120 Millionen",
+   "wrong": [
+    "rund 230 Millionen",
+    "rund 460 Millionen",
+    "rund 820 Millionen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie viele Einwohner hatte Ägypten 2024?",
+   "correct": "rund 110 Millionen",
+   "wrong": [
+    "rund 16 Millionen",
+    "rund 32 Millionen",
+    "rund 62 Millionen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie viele Einwohner hatte Mexiko 2024?",
+   "correct": "rund 130 Millionen",
+   "wrong": [
+    "rund 68 Millionen",
+    "rund 250 Millionen",
+    "rund 460 Millionen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie viele Einwohner hatte Polen 2024?",
+   "correct": "rund 38 Millionen",
+   "wrong": [
+    "rund 19 Millionen",
+    "rund 70 Millionen",
+    "rund 130 Millionen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie viele Einwohner hatte Deutschland 2024?",
+   "correct": "rund 84 Millionen",
+   "wrong": [
+    "rund 12 Millionen",
+    "rund 23 Millionen",
+    "rund 44 Millionen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie viele Einwohner hatte Berlin 2024?",
+   "correct": "rund 3,7 Millionen",
+   "wrong": [
+    "rund 520.000",
+    "rund 1 Million",
+    "rund 2 Millionen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie viele Einwohner hatte Hamburg 2024?",
+   "correct": "rund 1,9 Millionen",
+   "wrong": [
+    "rund 990.000",
+    "rund 3,5 Millionen",
+    "rund 6,8 Millionen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie viele Einwohner hatte München 2024?",
+   "correct": "rund 1,5 Millionen",
+   "wrong": [
+    "rund 420.000",
+    "rund 810.000",
+    "rund 2,9 Millionen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie viele Einwohner hatte Köln 2024?",
+   "correct": "rund 1 Million",
+   "wrong": [
+    "rund 560.000",
+    "rund 2 Millionen",
+    "rund 3,7 Millionen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie viele Einwohner hatte Wien 2024?",
+   "correct": "rund 2 Millionen",
+   "wrong": [
+    "rund 1,1 Millionen",
+    "rund 3,9 Millionen",
+    "rund 7,2 Millionen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie viele Einwohner hatte Zürich 2024?",
+   "correct": "rund 450.000",
+   "wrong": [
+    "rund 63.000",
+    "rund 130.000",
+    "rund 240.000"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie viele Einwohner hatte Estland 2024?",
+   "correct": "rund 1,4 Millionen",
+   "wrong": [
+    "rund 390.000",
+    "rund 700.000",
+    "rund 2,6 Millionen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie viele Einwohner hatte Neuseeland 2024?",
+   "correct": "rund 5,3 Millionen",
+   "wrong": [
+    "rund 760.000",
+    "rund 1,5 Millionen",
+    "rund 2,8 Millionen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie groß ist die Fläche von Deutschland ungefähr?",
+   "correct": "360.000 km²",
+   "wrong": [
+    "660.000 km²",
+    "1.100.000 km²",
+    "2.000.000 km²"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie groß ist die Fläche von Island ungefähr?",
+   "correct": "100.000 km²",
+   "wrong": [
+    "58.000 km²",
+    "190.000 km²",
+    "350.000 km²"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie groß ist die Fläche der Schweiz ungefähr?",
+   "correct": "41.000 km²",
+   "wrong": [
+    "72.000 km²",
+    "130.000 km²",
+    "240.000 km²"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie groß ist die Fläche von Australien ungefähr?",
+   "correct": "7.700.000 km²",
+   "wrong": [
+    "4.400.000 km²",
+    "13.000.000 km²",
+    "25.000.000 km²"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie groß ist die Fläche von Brasilien ungefähr?",
+   "correct": "8.500.000 km²",
+   "wrong": [
+    "4.600.000 km²",
+    "15.000.000 km²",
+    "27.000.000 km²"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie groß ist die Fläche des Bodensees ungefähr?",
+   "correct": "540 km²",
+   "wrong": [
+    "93 km²",
+    "160 km²",
+    "310 km²"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie groß ist die Fläche von Sizilien ungefähr?",
+   "correct": "26.000 km²",
+   "wrong": [
+    "15.000 km²",
+    "47.000 km²",
+    "80.000 km²"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie groß ist die Fläche von Grönland ungefähr?",
+   "correct": "2.200.000 km²",
+   "wrong": [
+    "370.000 km²",
+    "690.000 km²",
+    "1.200.000 km²"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie groß ist die Fläche von Mallorca ungefähr?",
+   "correct": "3.600 km²",
+   "wrong": [
+    "6.500 km²",
+    "12.000 km²",
+    "21.000 km²"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Wie groß ist die Fläche von Bayern ungefähr?",
+   "correct": "71.000 km²",
+   "wrong": [
+    "12.000 km²",
+    "21.000 km²",
+    "40.000 km²"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "In welchem Jahr wurde die Universität Heidelberg gegründet?",
+   "correct": "1386",
+   "wrong": [
+    "1209",
+    "1257",
+    "1324"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "In welchem Jahr wurde die Universität Freiburg gegründet?",
+   "correct": "1457",
+   "wrong": [
+    "1510",
+    "1573",
+    "1625"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "In welchem Jahr wurde die Universität Göttingen gegründet?",
+   "correct": "1734",
+   "wrong": [
+    "1643",
+    "1673",
+    "1700"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "In welchem Jahr wurde die Universität Wien gegründet?",
+   "correct": "1365",
+   "wrong": [
+    "1194",
+    "1230",
+    "1305"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "In welchem Jahr wurde die Harvard University gegründet?",
+   "correct": "1636",
+   "wrong": [
+    "1667",
+    "1721",
+    "1761"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "In welchem Jahr wurde die Karls-Universität in Prag gegründet?",
+   "correct": "1348",
+   "wrong": [
+    "1159",
+    "1243",
+    "1289"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "In welchem Jahr wurde die Universität Basel gegründet?",
+   "correct": "1460",
+   "wrong": [
+    "1403",
+    "1526",
+    "1582"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "In welchem Jahr vor Christus fand die Schlacht bei Marathon statt?",
+   "correct": "490",
+   "wrong": [
+    "384",
+    "434",
+    "563"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "In welchem Jahr besiegten Polen und Litauen den Deutschen Orden bei Tannenberg?",
+   "correct": "1410",
+   "wrong": [
+    "1300",
+    "1339",
+    "1474"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "In welchem Jahr fand die Schlacht bei Austerlitz statt?",
+   "correct": "1805",
+   "wrong": [
+    "1823",
+    "1848",
+    "1866"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "In welchem Jahr teilte der Vertrag von Verdun das Frankenreich?",
+   "correct": "843",
+   "wrong": [
+    "915",
+    "958",
+    "1030"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "In welchem Jahr teilten Spanien und Portugal im Vertrag von Tordesillas die Welt auf?",
+   "correct": "1494",
+   "wrong": [
+    "1393",
+    "1442",
+    "1547"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "In welchem Jahr wurde der Augsburger Religionsfrieden geschlossen?",
+   "correct": "1555",
+   "wrong": [
+    "1472",
+    "1509",
+    "1597"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "In welchem Jahr stand Martin Luther vor dem Reichstag zu Worms?",
+   "correct": "1521",
+   "wrong": [
+    "1460",
+    "1560",
+    "1628"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "In welchem Jahr zerstörte der Große Brand weite Teile Londons?",
+   "correct": "1666",
+   "wrong": [
+    "1602",
+    "1637",
+    "1699"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "In welchem Jahr zerstörte ein großes Erdbeben Lissabon?",
+   "correct": "1755",
+   "wrong": [
+    "1781",
+    "1805",
+    "1830"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "In welchem Jahr wurde das Brandenburger Tor fertiggestellt?",
+   "correct": "1791",
+   "wrong": [
+    "1767",
+    "1813",
+    "1842"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "In welchem Jahr wurde die Freiheitsstatue eingeweiht?",
+   "correct": "1886",
+   "wrong": [
+    "1855",
+    "1874",
+    "1901"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "In welchem Jahr wurde die Christusstatue von Rio de Janeiro eingeweiht?",
+   "correct": "1931",
+   "wrong": [
+    "1940",
+    "1948",
+    "1957"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "In welchem Jahr wurde die Elbphilharmonie in Hamburg eröffnet?",
+   "correct": "2017",
+   "wrong": [
+    "1997",
+    "2002",
+    "2010"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "In welchem Jahr wurde die Tower Bridge in London eröffnet?",
+   "correct": "1894",
+   "wrong": [
+    "1852",
+    "1870",
+    "1880"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "In welchem Jahr wurde die Golden Gate Bridge eröffnet?",
+   "correct": "1937",
+   "wrong": [
+    "1946",
+    "1951",
+    "1962"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "In welchem Jahr vollendete Rembrandt „Die Nachtwache“?",
+   "correct": "1642",
+   "wrong": [
+    "1561",
+    "1595",
+    "1675"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "In welchem Jahr malte Picasso „Guernica“?",
+   "correct": "1937",
+   "wrong": [
+    "1927",
+    "1947",
+    "1951"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "In welchem Jahr malte Delacroix „Die Freiheit führt das Volk“?",
+   "correct": "1830",
+   "wrong": [
+    "1792",
+    "1815",
+    "1846"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "In welchem Jahr malte Vincent van Gogh die „Sternennacht“?",
+   "correct": "1889",
+   "wrong": [
+    "1861",
+    "1874",
+    "1904"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "In welchem Jahr malte Monet „Impression, Sonnenaufgang“?",
+   "correct": "1872",
+   "wrong": [
+    "1857",
+    "1885",
+    "1904"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welchem Jahr wurde der FC Bayern München gegründet?",
+   "correct": "1900",
+   "wrong": [
+    "1863",
+    "1876",
+    "1891"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welchem Jahr wurde Borussia Dortmund gegründet?",
+   "correct": "1909",
+   "wrong": [
+    "1898",
+    "1921",
+    "1933"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welchem Jahr wurde der 1. FC Köln gegründet?",
+   "correct": "1948",
+   "wrong": [
+    "1926",
+    "1934",
+    "1940"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welchem Jahr wurde der FC Barcelona gegründet?",
+   "correct": "1899",
+   "wrong": [
+    "1914",
+    "1923",
+    "1934"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welchem Jahr wurde Real Madrid gegründet?",
+   "correct": "1902",
+   "wrong": [
+    "1914",
+    "1924",
+    "1935"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welchem Jahr wurde Juventus Turin gegründet?",
+   "correct": "1897",
+   "wrong": [
+    "1873",
+    "1888",
+    "1912"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welchem Jahr wurde der FC Liverpool gegründet?",
+   "correct": "1892",
+   "wrong": [
+    "1863",
+    "1876",
+    "1904"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welchem Jahr wurde die FIFA gegründet?",
+   "correct": "1904",
+   "wrong": [
+    "1883",
+    "1892",
+    "1916"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welchem Jahr wurde die UEFA gegründet?",
+   "correct": "1954",
+   "wrong": [
+    "1932",
+    "1940",
+    "1947"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welchem Jahr wurde der Deutsche Fußball-Bund gegründet?",
+   "correct": "1900",
+   "wrong": [
+    "1891",
+    "1910",
+    "1922"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welchem Jahr fand die erste Tour de France statt?",
+   "correct": "1903",
+   "wrong": [
+    "1864",
+    "1882",
+    "1892"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welchem Jahr fand der erste Giro d’Italia statt?",
+   "correct": "1909",
+   "wrong": [
+    "1888",
+    "1897",
+    "1922"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welchem Jahr wurde die Rennstrecke von Monza eröffnet?",
+   "correct": "1922",
+   "wrong": [
+    "1890",
+    "1901",
+    "1912"
+   ]
+  },
+  {
+   "category": "sport",
+   "text": "In welchem Jahr wurde der Nürburgring eröffnet?",
+   "correct": "1927",
+   "wrong": [
+    "1899",
+    "1910",
+    "1919"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder in Europa hat die größte Fläche?",
+   "correct": "Portugal",
+   "wrong": [
+    "Irland",
+    "Tschechien",
+    "Litauen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder in Europa hat die kleinste Fläche?",
+   "correct": "Litauen",
+   "wrong": [
+    "Portugal",
+    "Island",
+    "Ungarn"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder in Europa hatte 2024 die meisten Einwohner?",
+   "correct": "Italien",
+   "wrong": [
+    "Belgien",
+    "Polen",
+    "Rumänien"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder in Europa hatte 2024 die wenigsten Einwohner?",
+   "correct": "Polen",
+   "wrong": [
+    "Russland",
+    "Italien",
+    "Deutschland"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder in Asien hat die größte Fläche?",
+   "correct": "Nepal",
+   "wrong": [
+    "Bhutan",
+    "Sri Lanka",
+    "Südkorea"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder in Asien hat die kleinste Fläche?",
+   "correct": "Iran",
+   "wrong": [
+    "Indien",
+    "Kasachstan",
+    "Indonesien"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder in Asien hatte 2024 die meisten Einwohner?",
+   "correct": "Iran",
+   "wrong": [
+    "Sri Lanka",
+    "Malaysia",
+    "Südkorea"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder in Asien hatte 2024 die wenigsten Einwohner?",
+   "correct": "Kuwait",
+   "wrong": [
+    "Kasachstan",
+    "Israel",
+    "Jordanien"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder in Afrika hat die größte Fläche?",
+   "correct": "Tschad",
+   "wrong": [
+    "Nigeria",
+    "Ägypten",
+    "Mosambik"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder in Afrika hat die kleinste Fläche?",
+   "correct": "Kenia",
+   "wrong": [
+    "Mosambik",
+    "Tansania",
+    "Namibia"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder in Afrika hatte 2024 die meisten Einwohner?",
+   "correct": "Tschad",
+   "wrong": [
+    "Tunesien",
+    "Ruanda",
+    "Libyen"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder in Afrika hatte 2024 die wenigsten Einwohner?",
+   "correct": "Kamerun",
+   "wrong": [
+    "Sudan",
+    "Angola",
+    "Algerien"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder in Südamerika hat die größte Fläche?",
+   "correct": "Bolivien",
+   "wrong": [
+    "Paraguay",
+    "Guyana",
+    "Chile"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder in Südamerika hat die kleinste Fläche?",
+   "correct": "Uruguay",
+   "wrong": [
+    "Bolivien",
+    "Guyana",
+    "Chile"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder in Südamerika hatte 2024 die meisten Einwohner?",
+   "correct": "Argentinien",
+   "wrong": [
+    "Ecuador",
+    "Venezuela",
+    "Bolivien"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder in Südamerika hatte 2024 die wenigsten Einwohner?",
+   "correct": "Peru",
+   "wrong": [
+    "Kolumbien",
+    "Argentinien",
+    "Brasilien"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder in Nord- und Mittelamerika hat die größte Fläche?",
+   "correct": "Dominikanische Republik",
+   "wrong": [
+    "Trinidad und Tobago",
+    "Belize",
+    "Haiti"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder in Nord- und Mittelamerika hat die kleinste Fläche?",
+   "correct": "Barbados",
+   "wrong": [
+    "Belize",
+    "Bahamas",
+    "Jamaika"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder in Nord- und Mittelamerika hatte 2024 die meisten Einwohner?",
+   "correct": "Kuba",
+   "wrong": [
+    "Belize",
+    "Costa Rica",
+    "Bahamas"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser Länder in Nord- und Mittelamerika hatte 2024 die wenigsten Einwohner?",
+   "correct": "Bahamas",
+   "wrong": [
+    "Panama",
+    "Nicaragua",
+    "Dominikanische Republik"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser deutschen Bundesländer hat die größte Fläche?",
+   "correct": "Nordrhein-Westfalen",
+   "wrong": [
+    "Hessen",
+    "Mecklenburg-Vorpommern",
+    "Rheinland-Pfalz"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser deutschen Bundesländer hat die kleinste Fläche?",
+   "correct": "Hamburg",
+   "wrong": [
+    "Schleswig-Holstein",
+    "Rheinland-Pfalz",
+    "Saarland"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser deutschen Bundesländer hatte 2024 die meisten Einwohner?",
+   "correct": "Hessen",
+   "wrong": [
+    "Berlin",
+    "Schleswig-Holstein",
+    "Rheinland-Pfalz"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welches dieser deutschen Bundesländer hatte 2024 die wenigsten Einwohner?",
+   "correct": "Niedersachsen",
+   "wrong": [
+    "Nordrhein-Westfalen",
+    "Bayern",
+    "Baden-Württemberg"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welche dieser deutschen Städte hatte 2024 die meisten Einwohner?",
+   "correct": "Hamburg",
+   "wrong": [
+    "Dortmund",
+    "Köln",
+    "Frankfurt am Main"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welche dieser deutschen Städte hatte 2024 die wenigsten Einwohner?",
+   "correct": "Bremen",
+   "wrong": [
+    "Frankfurt am Main",
+    "Hamburg",
+    "Berlin"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher dieser Vulkane ist der höchste?",
+   "correct": "Fuji",
+   "wrong": [
+    "Stromboli",
+    "Vesuv",
+    "Mount St. Helens"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher dieser Flüsse in Europa ist der längste?",
+   "correct": "Weichsel",
+   "wrong": [
+    "Seine",
+    "Themse",
+    "Weser"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welche dieser Inseln im Mittelmeer ist die größte?",
+   "correct": "Kreta",
+   "wrong": [
+    "Malta",
+    "Mallorca",
+    "Rhodos"
+   ]
+  },
+  {
+   "category": "geografie",
+   "text": "Welcher dieser Seen hat die größte Fläche?",
+   "correct": "Victoriasee",
+   "wrong": [
+    "Tanganjikasee",
+    "Michigansee",
+    "Ladogasee"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welcher dieser Türme und Bauwerke in Deutschland ist am höchsten?",
+   "correct": "Europaturm",
+   "wrong": [
+    "Kölner Dom",
+    "Stuttgarter Fernsehturm",
+    "Brandenburger Tor"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welcher dieser Wolkenkratzer war 2024 der höchste?",
+   "correct": "Shanghai Tower",
+   "wrong": [
+    "Empire State Building",
+    "One World Trade Center",
+    "The Shard"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welches dieser Wahrzeichen ist am höchsten?",
+   "correct": "Space Needle",
+   "wrong": [
+    "Schiefer Turm von Pisa",
+    "Big Ben",
+    "Cheops-Pyramide"
+   ]
+  },
+  {
+   "category": "technik",
+   "text": "Welche dieser Kirchen ist am höchsten?",
+   "correct": "Ulmer Münster",
+   "wrong": [
+    "Petersdom",
+    "Frauenkirche",
+    "Stephansdom"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches dieser Metalle hat den höchsten Schmelzpunkt?",
+   "correct": "Gold",
+   "wrong": [
+    "Aluminium",
+    "Blei",
+    "Zink"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches dieser Metalle hat den niedrigsten Schmelzpunkt?",
+   "correct": "Gallium",
+   "wrong": [
+    "Blei",
+    "Natrium",
+    "Zinn"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches dieser Metalle hat die höchste Dichte?",
+   "correct": "Platin",
+   "wrong": [
+    "Titan",
+    "Silber",
+    "Aluminium"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welches dieser Metalle hat die geringste Dichte?",
+   "correct": "Magnesium",
+   "wrong": [
+    "Eisen",
+    "Kupfer",
+    "Silber"
+   ]
+  },
+  {
+   "category": "wissenschaft",
+   "text": "Welcher dieser Monde ist der größte?",
+   "correct": "Mond",
+   "wrong": [
+    "Triton",
+    "Charon",
+    "Phobos"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wer von diesen war am längsten deutscher Bundeskanzler?",
+   "correct": "Angela Merkel",
+   "wrong": [
+    "Ludwig Erhard",
+    "Helmut Schmidt",
+    "Willy Brandt"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wer von diesen war am längsten britischer Premierminister?",
+   "correct": "Edward Heath",
+   "wrong": [
+    "Theresa May",
+    "Boris Johnson",
+    "James Callaghan"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wer von diesen war am längsten französischer Staatspräsident?",
+   "correct": "Jacques Chirac",
+   "wrong": [
+    "François Hollande",
+    "Nicolas Sarkozy",
+    "Georges Pompidou"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wer von diesen war am längsten US-Präsident?",
+   "correct": "Franklin D. Roosevelt",
+   "wrong": [
+    "Lyndon B. Johnson",
+    "Harry S. Truman",
+    "John F. Kennedy"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wer von diesen war am längsten UN-Generalsekretär?",
+   "correct": "Ban Ki-moon",
+   "wrong": [
+    "Trygve Lie",
+    "Dag Hammarskjöld",
+    "Boutros Boutros-Ghali"
+   ]
+  },
+  {
+   "category": "geschichte",
+   "text": "Welcher dieser Päpste war am längsten im Amt?",
+   "correct": "Leo XIII.",
+   "wrong": [
+    "Pius XII.",
+    "Benedikt XVI.",
+    "Paul VI."
+   ]
+  }
+ ]
+}

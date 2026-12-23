@@ -504,6 +504,7 @@
                 </li>
               {/each}
             </ol>
+            {#if question.duel === 'zoom' && !feedback}<p class="muted zoom-hint">{t('zoom.hint')}</p>{/if}
           {/if}
           {#if feedback}
             <!-- Eine Schätzfrage ist weder richtig noch falsch: Werte und Abstände stehen am Regler. -->
@@ -755,8 +756,9 @@
   .question h2.long { font-size: 1.15rem; }
   /* Das Bild bekommt, was Kopf, Frage und vier Antworten vom Schirm übrig lassen. */
   .qimage { --image-height: clamp(6rem, 100dvh - 38rem, 30vh); max-width: 100%; }
-  .zooming .qimage { --image-height: clamp(7rem, 100dvh - 38rem, 36vh); width: 100%; display: grid; justify-items: center; }
+  .zooming .qimage { --image-height: clamp(7rem, 100dvh - 39.5rem, 36vh); width: 100%; display: grid; justify-items: center; }
   .rimage { --image-height: 9rem; }
+  .zoom-hint { margin: 0; text-align: center; font-size: 0.85rem; }
   .secs { position: absolute; bottom: -0.75rem; background: var(--bg); border-radius: 999px; padding: 0 0.7rem; font-size: 1.1rem; font-variant-numeric: tabular-nums; color: var(--primary); }
   .answers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
   .answers li { display: grid; }
