@@ -55,6 +55,19 @@ describe('Mitgelieferte Fragendateien', () => {
   });
 });
 
+describe('Markenlogos im Bilderrätsel', () => {
+  it('bieten keine Teilantwort an („Adobe“ neben „Adobe Photoshop“)', () => {
+    const words = (name: string) => ` ${name.toLowerCase().match(/[\p{L}\p{N}]+/gu)!.join(' ')} `;
+    const partial = ['de-logos.json', 'en-logos.json'].flatMap((file) =>
+      (JSON.parse(readFileSync(new URL(file, DIR), 'utf8')) as ImportFile).questions.flatMap((q) => {
+        const correct = words(q.correct!);
+        return q.wrong!.filter((w) => correct.includes(words(w)) || words(w).includes(correct)).map((w) => `${file}: ${q.correct} / ${w}`);
+      }),
+    );
+    expect(partial).toEqual([]);
+  });
+});
+
 describe('Kunstwerke im Bilderrätsel', () => {
   it.each([
     ['de', 'Wie heißt dieses Kunstwerk?'],

@@ -286,7 +286,8 @@ Mausefalle, Wäscheklammer, Schraubenfeder, Reibe
 Segelschiff, Schaufelraddampfer, U-Boot, Tragflügelboot, Luftkissenboot
 Gondel, Kanu, Tragflügelboot, Segelschiff
 Heißluftballon, Luftschiff, Hubschrauber, Raumfähre, Seilbahn
-Fahrrad, Hochrad, Tandem, Motorroller, Draisine
+Fahrrad, Motorroller, Draisine, Rikscha
+Hochrad, Tandem, Motorroller, Draisine
 Kutsche, Rikscha, Draisine, Hochrad, Hundeschlitten
 Dampflokomotive, Straßenbahn, Seilbahn, Draisine
 Traktor, Feuerwehrauto, Straßenbahn, Dampflokomotive, Rikscha

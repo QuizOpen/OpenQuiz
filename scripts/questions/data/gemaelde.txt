@@ -75,7 +75,7 @@ Q687182|jahrhundert19|James McNeill Whistler|James McNeill Whistler|Arrangement 
 -|jahrhundert19|Gustave Courbet|Gustave Courbet|||
 
 # Impressionismus und Moderne
-Q45585|moderne|Vincent van Gogh|Vincent van Gogh|De sterrennacht|Wirbelnder Nachthimmel über einem Dorf mit Zypresse|Swirling night sky over a village with a cypress|Sternennacht|The Starry Night|Sternennacht über der Rhône;Straße mit Zypresse und Stern;Mondaufgang|Starry Night over the Rhône;Road with Cypress and Star;Moonrise
+Q45585|moderne|Vincent van Gogh|Vincent van Gogh|De sterrennacht|Wirbelnder Nachthimmel über einem Dorf mit Zypresse|Swirling night sky over a village with a cypress|Sternennacht|The Starry Night|Caféterrasse am Abend;Straße mit Zypresse und Stern;Mondaufgang|Café Terrace at Night;Road with Cypress and Star;Moonrise
 Q157541|moderne|Vincent van Gogh|Vincent van Gogh|Zonnebloemen|Strauß gelber Blumen in einer Vase|Bunch of yellow flowers in a vase
 Q1025704|moderne|Vincent van Gogh|Vincent van Gogh|Terrasse du café le soir|Erleuchtete Caféterrasse in einer Gasse unter Sternen|Lit café terrace in a street under the stars
 Q724377|moderne|Vincent van Gogh|Vincent van Gogh|De slaapkamer|Schlichtes Zimmer mit gelbem Bett und zwei Stühlen|Plain room with a yellow bed and two chairs
