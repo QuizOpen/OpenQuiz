@@ -98,6 +98,19 @@ pm build $DL/mehr-bilder data
 Kunstwerke, deren Urheber noch keine 70 Jahre tot sind, lehnt `fetch` ab. Das dritte Argument von `build` schrieb
 `0048_more_picture_puzzles.sql`; wie bei den Flaggen braucht jede spätere Änderung eine neue Migration.
 
+`estimate_build.py` erzeugt die Kategorie „Schätzen“ (`de-schaetzen.json`, `en-schaetzen.json`) aus der Tabelle
+`data/schaetzen.txt`. Die Grenzen des Reglers berechnet es aus Spannweite und Fragetext, sodass die Lösung zwischen
+10 und 90 % liegt und ein erneuter Lauf nichts verschiebt:
+
+```bash
+python3 -I scripts/questions/estimate_build.py verify $DL/schaetzen   # zeigt, wo jeder Wert in seinem Artikel steht
+python3 -I scripts/questions/estimate_build.py build data
+```
+
+`verify` findet nur Zahlen, die so im Quelltext stehen; wo es „FEHLT“ meldet oder die Fundstelle nicht passt, wird der
+Artikel von Hand geprüft. Das dritte Argument von `build` hat die Migration `0051_estimate_questions.sql` geschrieben;
+eine eingespielte Migration wird nie geändert, spätere Änderungen brauchen eine neue.
+
 `zoom_build.py` erzeugt die Kategorie „Zoom“: `de-zoom.json`, `en-zoom.json` und die Fotos in `data/images`. Die Motive
 stehen in `data/zoom.txt`, je Zeile Gruppe, deutscher und englischer Name, Fundstelle (Titel in der englischen Wikipedia,
 dessen Titelbild genommen wird, oder `File:…` auf Commons) und Startpunkt. Die falschen Antworten sind drei andere Motive
@@ -111,7 +124,7 @@ python3 -I scripts/questions/zoom_build.py build $DL/zoom data
 ```
 
 Titelbilder wechseln, ein neuer Lauf kann also andere Fotos bringen: Startpunkte danach prüfen. Das dritte Argument von
-`build` schreibt die SQL-Datei für den ersten Stand, `0050_zoom_category.sql`; eine eingespielte Migration wird nie
+`build` schreibt die SQL-Datei für den ersten Stand, `0053_zoom_category.sql`; eine eingespielte Migration wird nie
 geändert.
 
 `near_dupes.py <datei> <andere dateien…>` listet inhaltliche Dubletten (gleiche richtige Antwort, ähnlicher

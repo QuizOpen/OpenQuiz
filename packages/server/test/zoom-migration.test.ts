@@ -5,8 +5,8 @@ import type { Db } from '../src/db/types';
 import { importQuestions, type ImportFile } from '../src/questions';
 import { MIGRATIONS_DIR, createTestEnv } from './helpers';
 
-// Migration 0050 legt die Kategorie „Zoom“ an und spielt data/questions/*-zoom.json auf bestehenden Instanzen ein.
-const sql = readFileSync(join(MIGRATIONS_DIR, '0050_zoom_category.sql'), 'utf8');
+// Migration 0053 legt die Kategorie „Zoom“ an und spielt data/questions/*-zoom.json auf bestehenden Instanzen ein.
+const sql = readFileSync(join(MIGRATIONS_DIR, '0053_zoom_category.sql'), 'utf8');
 const [de, en] = (['de', 'en'] as const).map(
   (l) => JSON.parse(readFileSync(new URL(`../../../data/questions/${l}-zoom.json`, import.meta.url), 'utf8')) as ImportFile,
 ) as [ImportFile, ImportFile];
@@ -34,7 +34,7 @@ const stored = async () =>
       ORDER BY q.language, v.image, v.text`,
   )).rows;
 
-describe('Migration 0050 (Zoom)', () => {
+describe('Migration 0053 (Zoom)', () => {
   it('legt in einer neuen Datenbank nur die Kategorie an, die Fragen kommen über die Erstbefüllung', async () => {
     await db.exec(sql);
     const { rows } = await db.query<{ question_type: string }>("SELECT question_type FROM categories WHERE id = 'zoom'");

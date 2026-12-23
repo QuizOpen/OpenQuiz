@@ -1,6 +1,6 @@
 # Neue Fragetypen ohne Ton
 
-Status: **beschlossen (Dezember 2026); umgesetzt sind die Arbeitspakete 1 bis 5, 7 und 8**. Zurückgestellte und verworfene Ideen: [ideen.md](ideen.md). Begriffe: [Glossar](../GLOSSARY.md).
+Status: **beschlossen (Dezember 2026); umgesetzt sind die Arbeitspakete 1 bis 8**. Zurückgestellte und verworfene Ideen: [ideen.md](ideen.md). Begriffe: [Glossar](../GLOSSARY.md).
 
 ## Fragetypen und Kategorien
 
@@ -52,7 +52,7 @@ Begründung: [ADR 0007](adr/0007-duellfragen.md).
 ### Zwischenstand und Ergebnis
 
 - Der Stand zählt nur entschiedene Punkte. Dass ein Punkt offen ist, zeigt allein die Rundenübersicht (◐).
-- Sobald beide geantwortet haben, stehen beide an der Antwort: beim Zoom die Avatare mit ihrer Zeit, beim Schätzen auf dem Regler (**mit Paket 6**). Darunter steht, wer den Punkt hat. Dasselbe gilt im Rückblick.
+- Sobald beide geantwortet haben, stehen beide an der Antwort: beim Zoom die Avatare mit ihrer Zeit, beim Schätzen auf dem Regler. Darunter steht, wer den Punkt hat. Dasselbe gilt im Rückblick.
 
 ### Ablauf einer Zoomfrage
 
@@ -62,12 +62,12 @@ Begründung: [ADR 0007](adr/0007-duellfragen.md).
 - Nach einem Neuladen geht es dort weiter, wo die Uhr des Servers steht. Lässt sich das Bild nicht laden, sind die Antworten trotzdem wählbar, und es zählt die Zeit des Servers.
 - Mit der Antwort erscheint im Zeitraffer das ganze Bild.
 
-### Für Paket 6
+### Schätzfragen
 
-- Eine Kategorie ist über `categories.question_type` eine Duellkategorie: `zoom` oder `estimate`.
-- Der richtige Wert einer Schätzfrage steht in `question_versions.estimate_target`; ohne ihn kommt die Frage nicht ins Spiel. Grenzwerte, Skala, Import und die Pflicht zu vier Antworten sind noch offen.
-- Die Antwort schickt `estimate` (Schätzen, `choice` ist `null`). Vergleich, Punkte und Zeiten liefert die API in `duel`, in der Spielsicht als `point` je Antwort.
-- Erst mit der Anzeige kommt der Fragetyp in `SUPPORTED_QUESTION_TYPES`.
+- **Regler:** Der große Wert steht über einem gewöhnlichen Schieberegler, den auch Tastatur und Screenreader bedienen; „−“ und „+“ stellen um einen Schritt. Erst wer den Regler bewegt hat, kann den Tipp abgeben. Läuft die Zeit ab, gilt ein bewegter Regler als abgegeben.
+- **Skala:** nur linear. Es gewinnt der kleinere Abstand, und eine logarithmische Skala ließe sich bei kleinen Displays schlechter einstellen. Fragen, deren Wert um Größenordnungen offen ist, passen deshalb nicht.
+- **Grenzwerte:** Jede Frage speichert ihre eigenen. Bei den mitgelieferten liegt die Lösung an einer je Frage gezogenen Stelle zwischen 10 und 90 %, damit die Mitte nichts verrät; die Spannweite ist je Thema fest und wird nur schmaler, wo der Regler sonst unter null oder in die Zukunft reichte (`scripts/questions/estimate_build.py`; ein Test prüft die Verteilung).
+- **Inhalt:** vor allem außerhalb der Geografie (Körper, Tiere, Gewichte, Preise und Kosten, Technik, Sport, Kultur). Zahlen, die sich ändern, nennen ihren Stand im Fragetext.
 
 In Kauf genommen: Mit Entwicklerwerkzeugen lässt sich das ganze Bild sofort sehen, und Schnelligkeit benachteiligt langsame Leser, eingeschränkte Motorik und Screenreader, auch beim **Elo**.
 
@@ -99,8 +99,8 @@ Jedes Paket läuft in eigenem Branch und eigenem Chat.
 | 2 | Bild-Grundlage: speichern, ausliefern, Lizenzangabe, Meldung und Korrektur | 1 | |
 | 3 | Kategorie „Bilderrätsel“ mit Flaggen und Umrissen | 2 | |
 | 4 | Kunstwerke, Stadtpläne, Wappen, Markenlogos | 3 | |
-| 5 | Wertung im Duell (Punkt erst, wenn beide geantwortet haben) | 1 | Zwischenstand und Ergebnisanzeige |
-| 6 | Kategorie „Schätzen“ mit Regler | 5 | Grenzwerte (nicht so wählen, dass die Lösung in der Mitte liegt), lineare oder logarithmische Skala |
+| 5 | Wertung im Duell (Punkt erst, wenn beide geantwortet haben) | 1 | |
+| 6 | Kategorie „Schätzen“ mit Regler | 5 | |
 | 7 | Kategorie „Zoom“ | 2, 5 | |
 | 8 | Kategorie „Reihenfolge“ | 1 | |
 | 9 | Fragen mit vier Antworten: Reihenfolge, Schätzen, höher oder tiefer | – | |

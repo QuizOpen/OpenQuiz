@@ -49,7 +49,7 @@ beforeEach(() => {
     {
       load: async () => (calls.push('load'), next.load),
       startQuestion: async () => (calls.push('question'), served),
-      answer: async (choice, clientMs) => (reported.push(clientMs), calls.push(`answer:${choice}`), { correct: true, correctIndex: 1, timedOut: false, game: next.answer } as unknown as AnswerOutcome),
+      answer: async (choice, estimate, clientMs) => (reported.push(clientMs), calls.push(estimate === undefined ? `answer:${choice}` : `answer:${choice}:${estimate}`), { correct: true, correctIndex: 1, timedOut: false, game: next.answer } as unknown as AnswerOutcome),
       chooseCategory: async (id) => (calls.push(`category:${id}`), next.category),
     },
     clock,
@@ -248,5 +248,46 @@ describe('Zoomfrage', () => {
     turn.imageShown(true);
     await turn.answer(1);
     expect(reported).toEqual([undefined]);
+  });
+});
+
+describe('Schätzfrage', () => {
+  const slider = { ...question(), estimate: { min: 0, max: 100, step: 1, unit: null } } as unknown as Question;
+
+  async function startEstimate() {
+    const answered: (number | undefined)[] = [];
+    turn = createTurn(
+      view,
+      {
+        load: async () => next.load,
+        startQuestion: async () => slider,
+        answer: async (_choice, estimate) => (answered.push(estimate), { correct: false, correctIndex: 0, timedOut: estimate === undefined, game: next.answer } as unknown as AnswerOutcome),
+        chooseCategory: async () => next.category,
+      },
+      clock,
+      { errorText: (e) => String(e) },
+    );
+    await turn.load();
+    await turn.start();
+    return answered;
+  }
+
+  const timeOut = async () => {
+    now = 21_000;
+    tick!();
+    await Promise.resolve();
+  };
+
+  it('gibt beim Zeitablauf den bewegten Regler ab', async () => {
+    const answered = await startEstimate();
+    view.guess = 42;
+    await timeOut();
+    expect(answered).toEqual([42]);
+  });
+
+  it('gibt ohne Bewegung nichts ab', async () => {
+    const answered = await startEstimate();
+    await timeOut();
+    expect(answered).toEqual([undefined]);
   });
 });

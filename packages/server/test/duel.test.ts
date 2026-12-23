@@ -30,7 +30,12 @@ async function seedDuel(type: 'estimate' | 'zoom' | 'text') {
   const categories = ['schaetzen', 'messen', 'raten'];
   await seedQuestions(deps.db, 40, categories);
   await deps.db.query('UPDATE categories SET question_type = $1', [type]);
-  if (type === 'estimate') await deps.db.query('UPDATE question_versions SET estimate_target = $1', [TARGET]);
+  if (type !== 'estimate') return;
+  await deps.db.query(
+    `UPDATE question_versions SET answers = '{}', correct_index = 0,
+       estimate_target = $1, estimate_min = 2000, estimate_max = 4000, estimate_step = 10, estimate_unit = 'm'`,
+    [TARGET],
+  );
 }
 
 /** Partie von alice (Spieler 0) gegen bob. */

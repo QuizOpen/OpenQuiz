@@ -65,9 +65,10 @@ wartet nicht, sondern macht mit der nächsten Partie weiter. Die Zeit läuft ers
 - Eine Kategorie wird in derselben Partie nur einmal gespielt. Zur Auswahl stehen Geografie, Geschichte,
   Wissenschaft, Natur & Tiere, Sport, Kunst & Kultur, Musik, Film & TV, Literatur, Essen & Trinken,
   Technik & Computer, Politik & Gesellschaft, Bilderrätsel (Flaggen, Länderumrisse, Wappen, Markenlogos, Kunstwerke
-  und Stadtpläne ohne Beschriftung), Zoom, Reihenfolge: vier Filme, Berge oder Ereignisse sortieren, sowie Aktuelles: Fragen
-  zu den letzten Wochen, die eine KI aus Nachrichtenquellen schreibt und die nach sechs Wochen aus dem Spiel fallen
-  (siehe [docs/aktuelles.md](docs/aktuelles.md)).
+  und Stadtpläne ohne Beschriftung), Zoom, Reihenfolge: vier Filme, Berge oder Ereignisse sortieren, Schätzen: Wie viele
+  Knochen hat ein Mensch, was kostete das erste iPhone?, sowie Aktuelles: Fragen zu den letzten Wochen, die eine KI aus
+  Nachrichtenquellen schreibt und die nach sechs Wochen aus dem Spiel fallen (siehe
+  [docs/aktuelles.md](docs/aktuelles.md)).
 - **Zoom** ist ein Wettrennen: Du siehst einen kleinen Ausschnitt eines Fotos, der sich in 15 Sekunden weitet, bis das
   ganze Bild zu sehen ist. Eine richtige Antwort zählt erst im Vergleich: Den Punkt bekommt, wer schneller war, und
   liegen weniger als eine halbe Sekunde dazwischen, bekommen ihn beide. Bis dein Gegner geantwortet hat, ist der Punkt
