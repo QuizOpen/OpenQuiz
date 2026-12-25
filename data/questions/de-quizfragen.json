@@ -544,12 +544,12 @@
   },
   {
    "category": "wissenschaft",
-   "text": "Wie lange braucht der Saturn für einen Umlauf um die Sonne?",
-   "correct": "ca. 29 Jahre",
+   "text": "Wie lange braucht der Saturn ungefähr für einen Umlauf um die Sonne?",
+   "correct": "29 Jahre",
    "wrong": [
-    "ca. 40 Jahre",
-    "ca. 10 Jahre",
-    "ca. 20 Jahre"
+    "37 Jahre",
+    "17 Jahre",
+    "23 Jahre"
    ],
    "source": "github.com/nicoruti/quizfragen (aggregated.json), geprüft und überarbeitet"
   },
