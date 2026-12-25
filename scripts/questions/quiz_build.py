@@ -836,6 +836,8 @@ def load_existing(lang):
     for f in sorted(os.listdir(out)):
         if f.startswith(lang + '-') and f.endswith('.json') and f != f'{lang}-quiz.json' and f not in later:
             for q in json.load(open(os.path.join(out, f), encoding='utf-8'))['questions']:
+                if 'correct' not in q:
+                    continue  # Schätzen und Reihenfolge
                 pool.setdefault(q['correct'].lower(), []).append(q['text'])
                 for w in toks(q['text']):
                     df[w] = df.get(w, 0) + 1
