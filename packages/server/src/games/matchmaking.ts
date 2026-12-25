@@ -64,7 +64,7 @@ async function pairWithWaiting(deps: GameDeps, tx: Queryable, seeker: Seeker, no
   const candidates = await tx.query<{ account_id: string; elo: number; joined_at: Date }>(
     `SELECT q.account_id, q.elo, q.joined_at FROM matchmaking_queue q
       WHERE q.game_id IS NULL AND q.account_id <> $1 AND q.language = $3
-        AND NOT EXISTS (SELECT 1 FROM games g WHERE g.status = 'active'
+        AND NOT EXISTS (SELECT 1 FROM games g WHERE g.mode = 'random' AND g.status = 'active'
                           AND ((g.player0_id = $1 AND g.player1_id = q.account_id)
                             OR (g.player1_id = $1 AND g.player0_id = q.account_id)))
       ORDER BY abs(q.elo - $2), q.joined_at, q.account_id

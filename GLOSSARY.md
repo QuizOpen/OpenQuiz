@@ -85,7 +85,7 @@ Eine **Freundespartie**, die ein **Spieler** nach einer beendeten **Partie** geg
 _Avoid_: Rückspiel, Rematch (im Text für Nutzer)
 
 **Zufallspartie**:
-Eine **Partie** gegen einen über die Gegnersuche gefundenen **Spieler** gleicher Sprache und ähnlichen **Elos**.
+Eine **Partie** gegen einen über die Gegnersuche gefundenen **Spieler** gleicher Sprache und ähnlichen **Elos**. Gegen denselben Gegner läuft höchstens eine; eine laufende **Freundespartie** steht ihr nicht im Weg.
 _Avoid_: Matchmaking-Spiel, öffentliches Spiel
 
 **Aufgabe**:
