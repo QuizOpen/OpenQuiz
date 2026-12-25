@@ -5,12 +5,14 @@ def toks(s): return {w for w in re.findall(r'\w+', s.lower()) if w not in STOP a
 target = sys.argv[1]; others = sys.argv[2:]
 pool = []
 for p in others:
-    for q in json.load(open(p))['questions']: pool.append((p.split('/')[-1], q))
+    for q in json.load(open(p))['questions']:
+        if 'correct' in q: pool.append((p.split('/')[-1], q))  # Schätzen und Reihenfolge haben keine
 t = json.load(open(target))
 # auch innerhalb der Zieldatei
 for i, q in enumerate(t['questions']):
+    if 'correct' not in q: continue
     a = q['correct'].lower(); tq = toks(q['text'])
-    cands = pool + [('self', r) for j, r in enumerate(t['questions']) if j < i]
+    cands = pool + [('self', r) for j, r in enumerate(t['questions']) if j < i and 'correct' in r]
     for name, r in cands:
         if r['correct'].lower() != a: continue
         tr = toks(r['text'])

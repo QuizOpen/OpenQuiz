@@ -139,9 +139,11 @@ def load(src, repo):
     names = {s[1] for s in SOURCES}
     existing = [q for p in sorted(glob.glob(os.path.join(repo, 'de-*.json')))
                 if os.path.basename(p)[3:-5] not in names for q in json.load(open(p, encoding='utf8'))['questions']]
+    # Schätzen- und Reihenfolge-Fragen haben keine Antworttexte: Für sie zählt nur der Fragetext
+    answered = [q for q in existing if 'correct' in q]
     raw = {key: READERS[key](src) for key, *_ in SOURCES}
     texts = [q['text'] for q in existing] + [r[0] for key, rows in raw.items() if key != 'b' for r in rows if r]
-    texts += [a for q in existing for a in [q['correct']] + q['wrong']]
+    texts += [a for q in answered for a in [q['correct']] + q['wrong']]
     texts += [a for key, rows in raw.items() if key != 'b' for r in rows if r for a in [r[1]] + r[2]]
     umlaut = umlaut_fixer({w.lower() for t in texts for w in re.findall(r'[A-Za-zÄÖÜäöüß]+', t)})
 
@@ -150,7 +152,7 @@ def load(src, repo):
     with open(os.path.join(DATA, 'obmanns-tausch.txt'), encoding='utf8') as f:
         seen |= {norm(line.rstrip('\n').split('|', 1)[1]) for line in f if line.strip() and not line.startswith('#')}
     by_answer = {}
-    for q in existing:
+    for q in answered:
         by_answer.setdefault(norm(q['correct']), []).append((q['text'], tokens(q['text'])))
     cands, stats = [], {}
     for key, name, *_ in SOURCES:
