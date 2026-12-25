@@ -80,7 +80,7 @@ describe('Migration 0025 (Formulierungen aus Obmanns Kinder)', () => {
     await db.exec(sql);
     // Nur die getauschten Fragen importieren: Die ganze Datei dauert länger, als ein Test darf.
     const swapped = load('de-obmannskinder.json').questions.filter((q) => sql.includes(`'${q.text.replaceAll("'", "''")}'`));
-    const result = await importQuestions(db, { questions: swapped }, { status: 'approved' });
+    const result = await importQuestions(db, { questions: swapped });
     expect(result).toMatchObject({ imported: 0, duplicates: swapped.length, invalid: [] });
     const { rows } = await db.query<{ text: string; n: number }>(
       `SELECT v.text, count(*)::int AS n FROM questions q JOIN question_versions v ON v.question_id = q.id AND v.version = q.current_version

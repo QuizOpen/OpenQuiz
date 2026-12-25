@@ -7,7 +7,7 @@ import { protectionEnd } from './reports';
  * Der Server liest den Stand, fragt hier, was passieren soll, und schreibt das Ergebnis.
  */
 
-export const QUESTION_STATUSES = ['unverified', 'pending', 'approved', 'locked', 'removed'] as const;
+export const QUESTION_STATUSES = ['pending', 'approved', 'locked', 'removed'] as const;
 export type QuestionStatus = (typeof QUESTION_STATUSES)[number];
 
 export type ContributionKind = 'new_question' | 'correction';

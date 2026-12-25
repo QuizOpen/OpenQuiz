@@ -71,7 +71,7 @@ describe('Migration 0055 (Teilantworten)', () => {
     const imported = await emptyDb();
     for (const file of FILES) {
       const questions = file.questions.filter((q) => fixes.some((f) => f.language === file.language && f.text === q.text));
-      await importQuestions(imported, { ...file, questions }, { status: 'approved' });
+      await importQuestions(imported, { ...file, questions });
     }
     for (const [i, fix] of fixes.entries()) {
       const expected = await current(imported, fix.language, fix.text);

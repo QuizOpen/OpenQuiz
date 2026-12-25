@@ -1,9 +1,9 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import type { Db } from '../src/db/types';
 import type { ImportFile } from '../src/questions';
-import { MIGRATIONS_DIR, createTestEnv, makeAccount, seedQuestions } from './helpers';
+import { MIGRATIONS_DIR, createDbBefore, makeAccount } from './helpers';
 
 // Migration 0036 entfernt Fragen zu alten Ereignissen, die kein Allgemeinwissen sind (scripts/questions/data/veraltet.txt).
 const DATA = new URL('../../../data/questions/', import.meta.url);
@@ -19,10 +19,12 @@ const KEPT = 'In welcher Stadt fanden die Olympischen Sommerspiele 1936 statt?';
 
 let db: Db;
 
-beforeEach(async () => {
-  db = (await createTestEnv()).services.games.db;
-  await seedQuestions(db, 0); // nur die Kategorien
+// Die Migration kennt noch den Status „ungeprüft“, den 0056 streicht.
+beforeAll(async () => {
+  db = await createDbBefore('0056_drop_unverified_status.sql');
 });
+beforeEach(() => db.exec('DELETE FROM contributions; DELETE FROM questions'));
+afterAll(() => db.close());
 
 async function insertQuestion(text: string, language = 'de', status = 'approved', authoredBy: string | null = null): Promise<string> {
   const { rows } = await db.query<{ id: string }>(
