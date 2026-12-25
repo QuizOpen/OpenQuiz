@@ -51,6 +51,7 @@ d351- d352t d353t d354t d355t d356t d357t d358t d359t d360- d361t d362t d363t d3
 d399- d400g d401g d402- d405g d406g d407- d408- d409g d410- d411- d412- d414g d415- d416- d417g d418- d419- d420g d421g d423g d424- d425g d426g d427- d428l d429- d430g d431- d433- d434g d435- d436g d437g d438- d439g d440- d441- d442- d443g d444g d445g d446- d447- d448-
 d450- d451h d453h d454- d455h d456- d457- d458- d459h d460h d462- d464h d466- d467h d468h d469- d470h d471h d472h d473- d474h d475h d476h d477- d478- d479h d480- d481h d482- d483t d484t d486- d487- d488h d489h d490- d491h d492- d493h d494h d495h d496h d497h d498-
 d500t d501t d502t d503- d504t d505- d506t d507t d508- d509t d510t d511t d512t d513t d514t d515t d516t d517- d518t d519t d520t d521t d522t d523t d524t d525- d526t d527t d528t d529t d530t d531t d532t d533t d534t d535t d536t d537t d538t d539t d540t d541t d542t d543t d544t d545t d546t d547t d548t d549t d550t d551t d552t d553t d554t d555t d556t d557t d558t d559t d560t d561t d562t d563t
+=d168n|Welches dieser Säugetiere ist ausgewachsen das leichteste?|Etruskerspitzmaus|Zwergmaus;Zwergfledermaus;Mauswiesel
 =d266m|Welcher deutsche Komponist verlor im Laufe seines Lebens sein Gehör?
 =d306f|Welche Farbe hat die Pille, durch die Neo in „Matrix“ die Wahrheit erfährt?
 =d365t|||Babbel;Esperanto;Klingonisch

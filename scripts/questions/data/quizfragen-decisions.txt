@@ -51,7 +51,7 @@
 62|natur|m|||Welches Tier wird in den USA häufiger als Haustier gehalten, als es weltweit in freier Wildbahn vorkommt?
 63|literatur|m||Umberto Eco;Franz Kafka;Johann Wolfgang von Goethe|Wer schrieb die Komödie „Die Physiker“?
 64|film|h|||„Ich gehe gern im Regen spazieren, damit niemand meine Tränen sieht“ – von wem stammt dieses Zitat?
-65|wissenschaft|h|||Wie lange braucht der Saturn für einen Umlauf um die Sonne?
+65|wissenschaft|h|29 Jahre|37 Jahre;17 Jahre;23 Jahre|Wie lange braucht der Saturn ungefähr für einen Umlauf um die Sonne?
 67|literatur|m|||Wie wird das Wort richtig geschrieben?
 71|technik|m|||Auf welchem Kontinent wurde Elon Musk geboren?
 73|technik|h|||Wer erhielt 1810 das Patent auf die Blechdose zur Konservierung von Lebensmitteln?

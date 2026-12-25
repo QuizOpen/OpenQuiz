@@ -2,10 +2,12 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { currentActor, GAME_CONFIG, type GameState } from '@openquiz/core';
 import {
   chooseCategory,
+  createFriendGame,
   eloWindow,
   findRandomOpponent,
   startQuestion,
   getGame,
+  joinFriendGame,
   leaveQueue,
   matchWaiting,
   pollMatch,
@@ -170,6 +172,20 @@ describe('Zufallsgegner', () => {
     // c und d spielen schon gegeneinander: ein zweites Match zwischen ihnen gibt es nicht.
     await findRandomOpponent(deps, c);
     expect((await findRandomOpponent(deps, d)).matched).toBe(false);
+  });
+
+  it('paart trotz laufender Freundespartie, aber nur zu einer Zufallspartie je Gegner', async () => {
+    const a = await makeAccount(deps.db);
+    const b = await makeAccount(deps.db);
+    const { inviteCode } = await createFriendGame(deps, a);
+    await joinFriendGame(deps, inviteCode, b);
+
+    await findRandomOpponent(deps, a);
+    expect((await findRandomOpponent(deps, b)).matched).toBe(true);
+    await pollMatch(deps, a);
+
+    await findRandomOpponent(deps, a);
+    expect((await findRandomOpponent(deps, b)).matched).toBe(false);
   });
 
   it('beachtet das Partien-Limit für Gäste', async () => {
