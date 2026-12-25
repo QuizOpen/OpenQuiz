@@ -220,9 +220,9 @@ players' contributions, and they keep growing. Everyone can help to keep them go
 2. **Submit questions and corrections.** With at least 15 games played, a secured account and 7 days of membership you
    become an **author** and may propose new questions or correct existing ones.
 3. **Review and approve.** Authors with at least 20 accepted contributions and an acceptance rate of 80 % become
-   **reviewers**. They approve contributions or reject them with a note, and decide on locked questions. Reported
-   questions can be copied together with a review request; only admins see who
-   reported them. Nobody reviews
+   **reviewers**. They approve contributions or reject them with a note, and decide on locked questions. All open
+   contributions and reported questions can be copied in one go together with a review
+   request; only admins see who reported them. Nobody reviews
    their own contribution (four-eyes principle).
 4. **Administration.** Admins manage questions, accounts and roles and see analytics: hit rate per question and category,
    so that questions that are too easy or too hard stand out.
