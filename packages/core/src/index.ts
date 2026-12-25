@@ -1,4 +1,5 @@
 export * from './config';
+export * from './duel';
 export * from './elo';
 export * from './game';
 export * from './random';
@@ -13,3 +14,6 @@ export * from './balancing';
 export * from './avatar';
 export * from './clubs';
 export * from './question-types';
+export * from './images';
+export * from './estimate';
+export * from './ordering';

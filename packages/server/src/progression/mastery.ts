@@ -11,6 +11,12 @@ export interface MasteryAward {
 }
 
 /**
+ * Was für die Meisterschaft zählt (SQL über `answer_log a`): eine richtige Antwort, bei einer Schätzfrage der
+ * gewonnene Punkt.
+ */
+export const COUNTS_FOR_MASTERY = `(CASE WHEN a.duel = 'estimate' THEN a.point IS TRUE ELSE a.correct END)`;
+
+/**
  * Vergibt beim Partie-Ende die XP jeder neu erreichten Stufe in den Kategorien dieser Partie. Gezählt wird wie in
  * der Statistik, also auch Antworten aus noch laufenden Partien. Eine vergebene Stufe bleibt vergeben, auch wenn
  * der Stand durch eine später abgebrochene Partie wieder darunter fällt: So bringt sie nie zweimal XP.
@@ -20,7 +26,7 @@ export async function awardMastery(tx: Queryable, accountId: string, gameId: str
     `SELECT a.category_id, count(*)::int AS correct
        FROM answer_log a
        JOIN games g ON g.id = a.game_id
-      WHERE a.account_id = $1 AND a.correct AND g.status <> 'cancelled'
+      WHERE a.account_id = $1 AND ${COUNTS_FOR_MASTERY} AND g.status <> 'cancelled'
         AND a.category_id IN (SELECT category_id FROM answer_log WHERE game_id = $2 AND account_id = $1)
       GROUP BY a.category_id
       ORDER BY a.category_id`,

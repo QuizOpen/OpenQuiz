@@ -34,6 +34,7 @@ describe('progressBetween', () => {
     expect(progressBetween(before, after)).toEqual({
       answers: [],
       picks: [{ roundIndex: 0, offered: ['geo', 'history', 'science'], chosen: 'history' }],
+      decided: [],
     });
   });
 
@@ -53,13 +54,14 @@ describe('progressBetween', () => {
         categoryId: 'geo',
         question: { id: 'geo-1', categoryId: 'geo', correctIndex: 1, version: 2 },
         answer: { questionId: 'geo-1', choice: null, correct: false, elapsedMs: 1_000 },
+        point: null,
       },
     ]);
   });
 
   it('meldet nichts für Züge ohne Antwort oder Wahl', () => {
     const before = chooseCategory(newGame(), 0, 'geo', questions('geo'), 10);
-    expect(progressBetween(before, startQuestion(before, 0, 20))).toEqual({ answers: [], picks: [] });
-    expect(progressBetween(before, forfeit(before, 1, 30))).toEqual({ answers: [], picks: [] });
+    expect(progressBetween(before, startQuestion(before, 0, 20))).toEqual({ answers: [], picks: [], decided: [] });
+    expect(progressBetween(before, forfeit(before, 1, 30))).toEqual({ answers: [], picks: [], decided: [] });
   });
 });

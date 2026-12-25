@@ -1,10 +1,11 @@
-import { GAME_CONFIG, type PlayerView } from '@openquiz/core';
+import { GAME_CONFIG, type DuelKind, type EstimateScale, type PlayerView } from '@openquiz/core';
 import type { ClubResult } from '../clubs/types';
 import type { MasteryAward } from '../progression/mastery';
 import type { Db } from '../db/types';
 import { DomainError } from '../errors';
 import type { Message, MessageParams } from '../messages';
 import type { HeadToHead } from '../progression/player-stats';
+import type { OpenQuestionImage } from '../questions/images';
 
 export type GameErrorCode =
   | 'not_found'
@@ -142,6 +143,14 @@ export interface QuestionForPlayer {
   categoryId: string;
   text: string;
   answers: string[];
+  /** Nur bei Bildfragen, ohne alles, was die Lösung verraten könnte. */
+  image: OpenQuestionImage | null;
+  /** Nur bei Schätzfragen: der Regler, ohne den richtigen Wert. `answers` ist dann leer. */
+  estimate: EstimateScale | null;
+  /** Reihenfolge-Frage: Die `answers` sind zu sortieren, statt eine zu wählen. */
+  ordering: boolean;
+  /** Bei Duellfragen die Art; eine Zoomfrage zeigt ihr Bild erst als Ausschnitt. Sonst `null`. */
+  duel: DuelKind | null;
   secondsLimit: number;
   secondsLeft: number;
 }

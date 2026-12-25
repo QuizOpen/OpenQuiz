@@ -1,5 +1,6 @@
 import type { Db, Queryable } from '../db/types';
 import { flameColumns, flameOf } from './streak';
+import { COUNTS_FOR_MASTERY } from './mastery';
 
 /** Ausgang beendeter Partien aus Sicht eines Spielers. */
 export interface Tally {
@@ -46,8 +47,10 @@ export interface PlayerStats extends Tally {
   correct: number;
   /** Trefferquote über alle Antworten (0 bis 1); `null` ohne Antwort. */
   accuracy: number | null;
-  /** Alle Kategorien mit Antworten, von der höchsten Trefferquote zur niedrigsten. */
+  /** Alle Kategorien mit Antworten, von der höchsten Trefferquote zur niedrigsten. Schätzfragen haben keine. */
   categories: CategoryAccuracy[];
+  /** Je Kategorie, was für die Meisterschaft zählt: richtige Antworten und gewonnene Schätzfragen. */
+  mastery: { categoryId: string; name: string; count: number }[];
   /** Die Kategorie, die der Spieler am häufigsten wählt; `null`, wenn er noch nie gewählt hat. */
   mostChosen: CategoryChoice | null;
   /** Die Kategorie, die er am seltensten wählt, auch wenn er sie nie gewählt hat; `null`, wenn es keine zweite gibt. */
@@ -147,10 +150,12 @@ export async function getHeadToHeads(db: Queryable, accountId: string, opponentI
 async function getCategoryStats(
   db: Db,
   accountId: string,
-): Promise<Pick<PlayerStats, 'answers' | 'correct' | 'accuracy' | 'categories' | 'mostChosen' | 'leastChosen'>> {
-  const answered = await db.query<{ category_id: string; name: string; answers: number; correct: number }>(
+): Promise<Pick<PlayerStats, 'answers' | 'correct' | 'accuracy' | 'categories' | 'mastery' | 'mostChosen' | 'leastChosen'>> {
+  const answered = await db.query<{ category_id: string; name: string; answers: number; correct: number; mastery: number }>(
     `SELECT a.category_id, COALESCE(c.name, a.category_id) AS name,
-            count(*)::int AS answers, count(*) FILTER (WHERE a.correct)::int AS correct
+            count(*) FILTER (WHERE a.duel IS DISTINCT FROM 'estimate')::int AS answers,
+            count(*) FILTER (WHERE a.correct)::int AS correct,
+            count(*) FILTER (WHERE ${COUNTS_FOR_MASTERY})::int AS mastery
        FROM answer_log a
        JOIN games g ON g.id = a.game_id
        LEFT JOIN categories c ON c.id = a.category_id
@@ -175,8 +180,13 @@ async function getCategoryStats(
     [accountId],
   );
   const categories = rankCategories(
-    answered.rows.map((r) => ({ categoryId: r.category_id, name: r.name, answers: r.answers, correct: r.correct, rate: r.correct / r.answers })),
+    answered.rows
+      .filter((r) => r.answers > 0)
+      .map((r) => ({ categoryId: r.category_id, name: r.name, answers: r.answers, correct: r.correct, rate: r.correct / r.answers })),
   );
+  const mastery = answered.rows
+    .filter((r) => r.mastery > 0)
+    .map((r) => ({ categoryId: r.category_id, name: r.name, count: r.mastery }));
   const answers = categories.reduce((n, c) => n + c.answers, 0);
   const correct = categories.reduce((n, c) => n + c.correct, 0);
   return {
@@ -184,6 +194,7 @@ async function getCategoryStats(
     correct,
     accuracy: answers ? correct / answers : null,
     categories,
+    mastery,
     ...extremeChoices(picked.rows.map((r) => ({ categoryId: r.category_id, name: r.name, picks: r.picks, offered: r.offered }))),
   };
 }

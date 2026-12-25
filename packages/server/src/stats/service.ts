@@ -1,6 +1,7 @@
 import { DEFAULT_BALANCING_CONFIG, type BalancingConfig } from '@openquiz/core';
 import type { Queryable } from '../db/types';
 import { nowOf, requirePermission } from '../questions/roles';
+import { IMAGE_COLUMNS, IMAGE_JOIN, mapImage } from '../questions/images';
 import {
   DEFAULT_STATS_CONFIG,
   type QuestionStats,
@@ -31,6 +32,9 @@ export async function loadBalancing(db: Queryable): Promise<{ config: BalancingC
   return { config: { ...DEFAULT_BALANCING_CONFIG, ...rows[0]?.value }, minAnswers: stats.minAnswers };
 }
 
+/** Antworten, für die „richtig“ etwas heißt (SQL über `answer_log l`): Schätzfragen haben keine Trefferquote. */
+const WITH_RATE = `l.duel IS DISTINCT FROM 'estimate'`;
+
 const rate = (correct: number, answers: number): number | null => (answers > 0 ? correct / answers : null);
 
 /**
@@ -44,13 +48,15 @@ function statsCte(where: string, minParam: string): string {
   return `
   WITH target AS (
     SELECT q.id AS question_id, q.current_version AS version, q.category_id, q.language, q.status,
-           v.text, v.answers, v.correct_index
+           v.text, v.answers, v.correct_index, v.answer_values, ${IMAGE_COLUMNS}
       FROM questions q JOIN question_versions v ON v.question_id = q.id AND v.version = q.current_version
+      ${IMAGE_JOIN}
      WHERE ${where}
   ),
   cur AS (
     SELECT l.question_id, l.elo, l.correct, l.choice, l.elapsed_ms, l.game_id, l.slot
       FROM answer_log l JOIN target t ON t.question_id = l.question_id AND t.version = l.version
+     WHERE ${WITH_RATE}
   ),
   agg AS (
     SELECT question_id,
@@ -71,16 +77,17 @@ function statsCte(where: string, minParam: string): string {
   ),
   total AS (
     SELECT l.question_id, count(*)::int AS n, (count(*) FILTER (WHERE l.correct))::int AS c
-      FROM answer_log l JOIN target t ON t.question_id = l.question_id GROUP BY l.question_id
+      FROM answer_log l JOIN target t ON t.question_id = l.question_id WHERE ${WITH_RATE} GROUP BY l.question_id
   ),
   stats_rows AS (
     SELECT t.*,
            COALESCE(agg.n, 0) AS n, COALESCE(agg.c, 0) AS c, COALESCE(agg.timeouts, 0) AS timeouts, agg.avg_ms,
-           COALESCE(agg.choices, ARRAY[0, 0, 0, 0]) AS choices,
+           -- Bei Reihenfolge-Fragen ist choice die Nummer einer Folge, keine Antwort: Es gibt keine Verteilung.
+           CASE WHEN t.answer_values IS NULL THEN COALESCE(agg.choices, ARRAY[0, 0, 0, 0]) ELSE ARRAY[0, 0, 0, 0] END AS choices,
            CASE WHEN disc.ne >= ${minParam} THEN disc.d END AS d,
            COALESCE(total.n, 0) AS total_n, COALESCE(total.c, 0) AS total_c,
            COALESCE(agg.n, 0) >= ${minParam} AS enough,
-           COALESCE(agg.n, 0) >= ${minParam}
+           t.answer_values IS NULL AND COALESCE(agg.n, 0) >= ${minParam}
              AND (SELECT max(x) FROM unnest(agg.choices) WITH ORDINALITY u(x, i) WHERE i - 1 <> t.correct_index)
                  > agg.choices[t.correct_index + 1] AS suspicious
       FROM target t
@@ -165,8 +172,10 @@ export async function adminQuestionStats(
       language: r.language,
       status: r.status,
       text: r.text,
+      image: mapImage(r),
       answers: r.answers,
       correctIndex: r.correct_index,
+      values: r.answer_values ?? null,
       stats: mapStats(r),
     })),
   };
@@ -189,7 +198,7 @@ export async function adminStatsOverview(
   // Antworten im Zeitraum aus Partien der gewählten Sprache. Die Kategorien teilen sich alle Sprachen,
   // `categories.language` sagt deshalb nichts darüber, in welcher Sprache gespielt wurde.
   const window = `answer_log l JOIN games g ON g.id = l.game_id
-                  WHERE l.answered_at >= $1 AND ($2::text IS NULL OR g.language = $2)`;
+                  WHERE l.answered_at >= $1 AND ($2::text IS NULL OR g.language = $2) AND ${WITH_RATE}`;
 
   const [players, modes, categories, top] = await Promise.all([
     deps.db.query<Record<string, any>>(
@@ -230,7 +239,7 @@ export async function adminStatsOverview(
          FROM answer_log l
          JOIN games g ON g.id = l.game_id
          JOIN accounts a ON a.id = l.account_id
-        WHERE l.answered_at >= $1 AND ($2::text IS NULL OR g.language = $2)
+        WHERE l.answered_at >= $1 AND ($2::text IS NULL OR g.language = $2) AND ${WITH_RATE}
         GROUP BY a.id ORDER BY count(*) DESC, a.id LIMIT 50`,
       [since, language],
     ),

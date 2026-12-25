@@ -38,6 +38,7 @@
       <li><a href="https://github.com/uberspot/OpenTriviaQA" rel="noopener">OpenTriviaQA</a></li>
       <li><a href="https://github.com/nicoruti/quizfragen" rel="noopener">nicoruti/quizfragen</a></li>
     </ul>
+    <p>Bilder zu Fragen haben eigene Lizenzen. Urheber, Lizenz und Quelle stehen bei der Frage.</p>
     <p>Die Symbole der Kategorien stammen aus <a href="https://tabler.io/icons" rel="noopener">Tabler Icons</a> (MIT-Lizenz).</p>
     <p>
       Die Software nutzt Open-Source-Komponenten Dritter. Ihre Namen, Lizenzen und Lizenztexte stehen in der
@@ -79,6 +80,7 @@
       <li><a href="https://github.com/uberspot/OpenTriviaQA" rel="noopener">OpenTriviaQA</a></li>
       <li><a href="https://github.com/nicoruti/quizfragen" rel="noopener">nicoruti/quizfragen</a></li>
     </ul>
+    <p>Images used in questions have their own licences. Author, licence and source are shown with the question.</p>
     <p>The category icons are from <a href="https://tabler.io/icons" rel="noopener">Tabler Icons</a> (MIT licence).</p>
     <p>
       The software uses third-party open-source components. Their names, licences and licence texts are in the

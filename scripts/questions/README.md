@@ -64,8 +64,74 @@ lässt weg, was es in einer anderen Datei schon gibt.
 Stadien, Sportlerinnen und Sportler). Prüfen, Dublettensuche und Schreiben teilt es sich mit `food_build.py` in
 `own_common.py`.
 
+`order_build.py <cache> <data/questions>` erzeugt `de-order.json` und `en-order.json` (**Reihenfolge-Fragen**) aus Wikidata und, für
+Tiergewichte, aus EltonTraits 1.0 (CC0, wird nach `<cache>` geladen); die Themen samt Namen, die abweichen, stehen in `order_data.py`. `<cache>` hält die Abfrageergebnisse, `--table` zeigt die
+Werte zum Gegenlesen. Aufruf mit `python3 -B`, damit kein `__pycache__` entsteht.
+
 `quiz_build.py <data/questions>` erzeugt `de-quiz.json` und `en-quiz.json` aus Tabellen im Skript (Nachbarländer werden gegen
 Nachbarlisten geprüft, Dubletten gegenüber allen anderen Dateien entfernt und angezeigt). Es braucht die übrigen Dateien im Zielordner.
+
+`picture_build.py` erzeugt die Kategorie „Bilderrätsel“: `de-bilder.json`, `en-bilder.json` und die Bilder in
+`data/images`. Länder, ähnliche Flaggen und Alternativtexte stehen in `data/bilderraetsel.txt`. Es braucht Pillow und
+läuft in zwei Schritten; die Vorlagen liegen in einem eigenen Ordner:
+
+```bash
+python3 -I scripts/questions/picture_build.py fetch $DL/bilder
+python3 -I scripts/questions/picture_build.py build $DL/bilder data
+```
+
+Flaggen ändern sich auf Commons, die Bilder bekommen dann neue Namen. Eine neue Instanz lädt die neuen Dateien,
+bestehende brauchen eine neue Migration (das dritte Argument von `build` schreibt die SQL-Datei für den ersten Stand,
+`0044_picture_puzzles.sql`; eine eingespielte Migration wird nie geändert).
+
+`picture_more_build.py` ergänzt das Bilderrätsel um Wappen, Markenlogos, Kunstwerke und Stadtpläne
+(`{de,en}-{wappen,logos,gemaelde,stadtplaene}.json`). Was aufgenommen wird, steht in `data/{wappen,logos,gemaelde,stadtplaene}.txt`
+([ADR 0009](../../docs/adr/0009-wappen-und-markenlogos.md)); die Stadtpläne zeichnet `city_map.py` aus Daten der
+Overpass-API. Ob ein Kunstwerk nach seinem Titel oder nach dem Urheber fragt, steht in `data/gemaelde.txt`; `build`
+bricht ab, wenn nicht 60 % nach dem Titel fragen, `fetch`, wenn ein Titel nicht so
+auf Wikidata oder als Artikel in der Wikipedia geführt wird. Es braucht Pillow und Shapely:
+
+```bash
+alias pm='uv run --no-project --with pillow==12.1.1 --with shapely==2.1.2 python -I scripts/questions/picture_more_build.py'
+pm fetch $DL/mehr-bilder
+pm build $DL/mehr-bilder data
+```
+
+Kunstwerke, deren Urheber noch keine 70 Jahre tot sind, lehnt `fetch` ab. Das dritte Argument von `build` schrieb
+`0048_more_picture_puzzles.sql`; wie bei den Flaggen braucht jede spätere Änderung eine neue Migration (die Umstellung auf
+Titelfragen: `0054_painting_titles.sql`).
+
+`estimate_build.py` erzeugt die Kategorie „Schätzen“ (`de-schaetzen.json`, `en-schaetzen.json`) aus der Tabelle
+`data/schaetzen.txt`. Die Grenzen des Reglers berechnet es aus Spannweite und Fragetext, sodass die Lösung zwischen
+10 und 90 % liegt und ein erneuter Lauf nichts verschiebt:
+
+```bash
+python3 -I scripts/questions/estimate_build.py verify $DL/schaetzen   # zeigt, wo jeder Wert in seinem Artikel steht
+python3 -I scripts/questions/estimate_build.py build data
+```
+
+`verify` findet nur Zahlen, die so im Quelltext stehen; wo es „FEHLT“ meldet oder die Fundstelle nicht passt, wird der
+Artikel von Hand geprüft. Das dritte Argument von `build` hat die Migration `0051_estimate_questions.sql` geschrieben;
+eine eingespielte Migration wird nie geändert, spätere Änderungen brauchen eine neue.
+
+`zoom_build.py` erzeugt die Kategorie „Zoom“: `de-zoom.json`, `en-zoom.json` und die Fotos in `data/images`. Die Motive
+stehen in `data/zoom.txt`, je Zeile Gruppe, deutscher und englischer Name, Fundstelle (Titel in der englischen Wikipedia,
+dessen Titelbild genommen wird, oder `File:…` auf Commons) und Startpunkt. Ein Motiv ohne Startpunkt wird selbst nicht
+gefragt. Die falschen Antworten sehen der Lösung ähnlich: Welche Motive sich verwechseln lassen, steht in
+`data/zoom_similar.txt`. Wer dort etwas ändert, zieht sie mit `answers` neu, ohne die Fotos anzufassen. Die übrigen
+Befehle brauchen Pillow:
+
+```bash
+python3 -I scripts/questions/zoom_build.py fetch $DL/zoom          # lädt Vorlagen und Urheberangaben, nennt Verworfenes
+python3 -I scripts/questions/zoom_build.py sheet $DL/zoom $OUT     # Übersichtsblätter mit Raster, um Startpunkte zu setzen
+python3 -I scripts/questions/zoom_build.py sheet $DL/zoom $OUT start   # dieselben Blätter mit dem Startausschnitt
+python3 -I scripts/questions/zoom_build.py build $DL/zoom data
+python3 -I scripts/questions/zoom_build.py answers data            # nur die falschen Antworten neu
+```
+
+Titelbilder wechseln, ein neuer Lauf kann also andere Fotos bringen: Startpunkte danach prüfen. Das dritte Argument von
+`build` schreibt die SQL-Datei für den ersten Stand, `0053_zoom_category.sql`; eine eingespielte Migration wird nie
+geändert.
 
 `compare_build.py <ablage> <data/questions>` erzeugt `de-compare.json` und `en-compare.json`: Reihenfolge, Schätzen und
 höher oder tiefer. Die Themen stehen in `compare_data.py` (Einträge als Titel der englischen Wikipedia), Jahre und Zahlen

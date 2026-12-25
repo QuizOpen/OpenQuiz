@@ -5,6 +5,7 @@
   import CategoryIcon from './CategoryIcon.svelte';
   import StatsLine from './StatsLine.svelte';
   import { nextSort, pct, sortPlayers, type PlayerSort, type PlayerSortKey } from './stats';
+  import QuestionImage from './QuestionImage.svelte';
 
   type Overview = ApiOutput<'GET', '/admin/stats/overview'>;
   type Row = ApiOutput<'GET', '/admin/stats/questions'>['questions'][number];
@@ -199,8 +200,9 @@
   {#each rows as r (r.questionId)}
     <div class="card stack">
       <span class="muted small">{categoryName(r.categoryId, categories.find((c) => c.id === r.categoryId)?.name ?? r.categoryId)} · {r.language.toUpperCase()} · {t(`admin.status.${r.status as 'approved'}`)}</span>
+      {#if r.image}<div class="thumb"><QuestionImage image={r.image} credit={r.image.credit} /></div>{/if}
       <strong>{r.text}</strong>
-      <StatsLine stats={r.stats} answers={r.answers} correctIndex={r.correctIndex} />
+      <StatsLine stats={r.stats} answers={r.values ? undefined : r.answers} correctIndex={r.correctIndex} />
     </div>
   {:else}
     <p class="muted">{t('stats.none')}</p>
@@ -212,6 +214,7 @@
 </div>
 
 <style>
+  .thumb { --image-height: 9rem; }
   select { font: inherit; padding: 0.7rem; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); flex: 1; min-width: 0; }
   .catcell { white-space: nowrap; }
   .catcell :global(.cat-icon) { margin-right: 0.3rem; }

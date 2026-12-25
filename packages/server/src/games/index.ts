@@ -2,7 +2,7 @@ export { eloWindow, findRandomOpponent, leaveQueue, matchWaiting, pollMatch, pur
 export {
   blockAccount, unblockAccount, cancelWaitingGame, chooseCategory, createFriendGame, forfeitGame, startQuestion, getGame, getInvite, getInviteLink, getRoundReview, answerDisplayOrder, type ReviewedQuestion,
   joinFriendGame, listGames, markResultSeen, startRematch, declineRematch, processInactivity,
-  remindIdlePlayers, warnStreaks, submitAnswer, type AnswerOutcome, type InviteInfo,
+  remindIdlePlayers, warnStreaks, submitAnswer, type AnswerOutcome, type DuelOutcome, type DuelSide, type InviteInfo,
 } from './service';
 export { addFriend, challengeFriend, listFriends, removeFriend, type Friend } from './friends';
 export * from './types';

@@ -1,3 +1,4 @@
+import type { QuestionImage } from '../questions/images';
 import type { Db } from '../db/types';
 
 export interface StatsDeps {
@@ -74,8 +75,11 @@ export interface QuestionStatsRow {
   language: string;
   status: string;
   text: string;
+  image: QuestionImage | null;
   answers: string[];
   correctIndex: number;
+  /** Nur bei Reihenfolge-Fragen, siehe `QuestionContent.values`. */
+  values: string[] | null;
   stats: QuestionStats;
 }
 

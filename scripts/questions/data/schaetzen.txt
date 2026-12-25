@@ -1,0 +1,310 @@
+# Schätzfragen (Kategorie „Schätzen“), verarbeitet von ../estimate_build.py.
+# Je Zeile: Spannweite | Schritt | richtiger Wert | Einheit de;en | Artikel der englischen Wikipedia | Frage de | Frage en
+# Die Spannweite ist die Breite des Reglers (schmaler, wo er sonst unter null oder in die Zukunft reichte); wo die Lösung
+# darin liegt, zieht das Skript je Frage. Ähnlich große Werte
+# derselben Art bekommen dieselbe Spannweite. Einheit „-“ heißt Jahreszahl. Zahlen, die sich noch ändern können,
+# nennen in der Frage ihren Stand. Der Wert muss im genannten Artikel stehen (estimate_build.py verify).
+
+# --- Körper des Menschen ---
+300 | 2 | 206 | Knochen;bones | Human skeleton | Wie viele Knochen hat das Skelett eines erwachsenen Menschen? | How many bones are in the skeleton of an adult human?
+300 | 2 | 270 | Knochen;bones | Human skeleton | Aus wie vielen Knochen besteht das Skelett eines Neugeborenen ungefähr? | Roughly how many bones make up the skeleton of a newborn baby?
+40 | 1 | 32 | Zähne;teeth | Human tooth | Wie viele Zähne hat ein vollständiges Gebiss eines Erwachsenen samt Weisheitszähnen? | How many teeth does a complete adult set have, wisdom teeth included?
+30 | 1 | 20 | Zähne;teeth | Deciduous teeth | Wie viele Milchzähne hat ein Kind, wenn alle da sind? | How many baby teeth does a child have once all have come in?
+40 | 1 | 33 | Wirbel;vertebrae | Vertebral column | Aus wie vielen Wirbeln besteht die Wirbelsäule des Menschen in der Regel? | How many vertebrae does the human spine usually consist of?
+40 | 1 | 27 | Knochen;bones | Hand | Wie viele Knochen hat eine menschliche Hand samt Handwurzel? | How many bones are in a human hand, wrist included?
+40 | 1 | 26 | Knochen;bones | Foot | Wie viele Knochen hat ein menschlicher Fuß? | How many bones are in a human foot?
+40 | 1 | 22 | Knochen;bones | Skull | Aus wie vielen Knochen besteht der Schädel eines Erwachsenen, ohne Gehörknöchelchen? | How many bones make up an adult skull, not counting the ear ossicles?
+100 | 1 | 86 | Milliarden;billion | Human brain | Wie viele Milliarden Nervenzellen hat das menschliche Gehirn ungefähr? | Roughly how many billion neurons does the human brain have?
+5 | 0.1 | 3.1 | Milliarden;billion | Human genome | Wie viele Milliarden Basenpaare umfasst ein einfacher Satz des menschlichen Erbguts? | How many billion base pairs are in one copy of the human genome?
+200 | 1 | 122 | Jahre;years | Jeanne Calment | Welches Alter erreichte Jeanne Calment, der älteste verlässlich belegte Mensch? | What age did Jeanne Calment reach, the oldest reliably documented person?
+200 | 1 | 272 | cm;cm | Robert Wadlow | Wie groß war Robert Wadlow, der größte verlässlich gemessene Mensch? | How tall was Robert Wadlow, the tallest reliably measured person?
+80 | 0.2 | 54.6 | cm;cm | Chandra Bahadur Dangi | Wie groß war Chandra Bahadur Dangi, der kleinste gemessene erwachsene Mensch? | How tall was Chandra Bahadur Dangi, the shortest adult ever measured?
+200 | 1 | 280 | Tage;days | Pregnancy | Wie viele Tage dauert eine Schwangerschaft beim Menschen, vom ersten Tag der letzten Regel an gerechnet? | How many days does a human pregnancy last, counted from the first day of the last period?
+
+# --- Tiere und Pflanzen ---
+80 | 1 | 46 | Chromosomen;chromosomes | Chromosome | Wie viele Chromosomen hat eine gewöhnliche Körperzelle des Menschen? | How many chromosomes does an ordinary human body cell have?
+100 | 1 | 78 | Chromosomen;chromosomes | List of organisms by chromosome count | Wie viele Chromosomen hat eine Körperzelle des Hundes? | How many chromosomes does a dog's body cell have?
+60 | 1 | 38 | Chromosomen;chromosomes | Cat | Wie viele Chromosomen hat eine Körperzelle der Hauskatze? | How many chromosomes does a domestic cat's body cell have?
+100 | 1 | 64 | Chromosomen;chromosomes | Horse | Wie viele Chromosomen hat eine Körperzelle des Pferds? | How many chromosomes does a horse's body cell have?
+80 | 1 | 48 | Chromosomen;chromosomes | Chimpanzee | Wie viele Chromosomen hat eine Körperzelle des Schimpansen? | How many chromosomes does a chimpanzee's body cell have?
+100 | 1 | 60 | Chromosomen;chromosomes | List of organisms by chromosome count | Wie viele Chromosomen hat eine Körperzelle des Rinds? | How many chromosomes does a cow's body cell have?
+60 | 1 | 42 | Zähne;teeth | Canidae | Wie viele Zähne hat ein ausgewachsener Hund? | How many teeth does an adult dog have?
+50 | 1 | 30 | Zähne;teeth | Felidae | Wie viele Zähne hat eine ausgewachsene Katze? | How many teeth does an adult cat have?
+60 | 1 | 44 | Zähne;teeth | Pig | Wie viele Zähne hat ein ausgewachsenes Hausschwein? | How many teeth does an adult domestic pig have?
+100 | 1 | 63 | Tage;days | Dog | Wie viele Tage trägt eine Hündin ungefähr? | Roughly how many days does a dog's pregnancy last?
+500 | 5 | 340 | Tage;days | Horse | Wie viele Tage trägt eine Pferdestute ungefähr? | Roughly how many days does a mare's pregnancy last?
+200 | 1 | 114 | Tage;days | Pig | Wie viele Tage trägt eine Sau ungefähr? | Roughly how many days does a sow's pregnancy last?
+30 | 1 | 22 | Monate;months | African bush elephant | Wie viele Monate trägt eine Kuh des Afrikanischen Elefanten ungefähr? | Roughly how many months does an African bush elephant's pregnancy last?
+30 | 1 | 21 | Tage;days | Chicken | Wie viele Tage wird ein Hühnerei bebrütet, bis das Küken schlüpft? | How many days is a chicken egg incubated before the chick hatches?
+500 | 2 | 302 | Nervenzellen;neurons | Caenorhabditis elegans | Wie viele Nervenzellen hat der Fadenwurm Caenorhabditis elegans? | How many neurons does the roundworm Caenorhabditis elegans have?
+2000 | 10 | 1306 | Beine;legs | Eumillipes | Wie viele Beine hatte der Tausendfüßer mit den meisten je gezählten Beinen? | How many legs did the millipede with the most legs ever counted have?
+10000 | 50 | 6500 | Arten;species | Mammal | Wie viele Säugetierarten sind ungefähr bekannt (Stand 2025)? | Roughly how many species of mammals are known (as of 2025)?
+20000 | 100 | 11000 | Arten;species | Bird | Wie viele Vogelarten gibt es ungefähr (Stand 2025)? | Roughly how many species of birds are there (as of 2025)?
+20000 | 100 | 12000 | Arten;species | Reptile | Wie viele Reptilienarten sind ungefähr bekannt (Stand 2025)? | Roughly how many species of reptiles are known (as of 2025)?
+2000 | 10 | 1500 | Arten;species | Bat | Wie viele Fledertierarten gibt es ungefähr (Stand 2025)? | Roughly how many species of bats are there (as of 2025)?
+800 | 5 | 500 | Arten;species | Shark | Wie viele Haiarten sind ungefähr bekannt (Stand 2025)? | Roughly how many species of sharks are known (as of 2025)?
+150 | 1 | 90 | Arten;species | Cetacea | Wie viele Arten von Walen, Delfinen und Tümmlern gibt es ungefähr (Stand 2025)? | Roughly how many species of whales, dolphins and porpoises are there (as of 2025)?
+600 | 5 | 410 | Arten;species | Parrot | Wie viele Papageienarten gibt es ungefähr (Stand 2025)? | Roughly how many species of parrots are there (as of 2025)?
+25000 | 200 | 14000 | Arten;species | Ant | Wie viele Ameisenarten sind ungefähr beschrieben (Stand 2025)? | Roughly how many species of ants have been described (as of 2025)?
+80000 | 500 | 53000 | Arten;species | Spider | Wie viele Spinnenarten sind ungefähr beschrieben (Stand 2025)? | Roughly how many species of spiders have been described (as of 2025)?
+600000 | 5000 | 400000 | Arten;species | Beetle | Wie viele Käferarten sind ungefähr beschrieben (Stand 2025)? | Roughly how many species of beetles have been described (as of 2025)?
+30000 | 200 | 18500 | Arten;species | Butterfly | Wie viele Tagfalterarten gibt es ungefähr (Stand 2025)? | Roughly how many species of butterflies are there (as of 2025)?
+2000 | 10 | 1487 | m³;m³ | General Sherman (tree) | Wie viele Kubikmeter Holz hat der Stamm des Mammutbaums General Sherman ungefähr? | Roughly how many cubic metres of wood are in the trunk of the General Sherman sequoia?
+150 | 1 | 116 | m;m | Hyperion (tree) | Wie hoch ist Hyperion, ein Küstenmammutbaum und höchster bekannter Baum der Erde? | How tall is Hyperion, a coast redwood and the tallest known tree on Earth?
+1500 | 10 | 900 | Hektar;hectares | Armillaria ostoyae | Welche Fläche bedeckt der riesige Hallimasch-Pilz in Oregon ungefähr? | Roughly what area does the giant honey fungus in Oregon cover?
+
+# --- Gewichte ---
+12 | 0.1 | 7.26 | kg;kg | Shot put | Wie viel Kilogramm wiegt die Kugel der Männer beim Kugelstoßen? | How heavy is the men's shot put?
+1200 | 10 | 800 | g;g | Javelin throw | Wie schwer ist der Speer der Männer beim Speerwurf mindestens? | What is the minimum weight of the men's javelin?
+1000 | 5 | 600 | g;g | Javelin throw | Wie schwer ist der Speer der Frauen beim Speerwurf mindestens? | What is the minimum weight of the women's javelin?
+600 | 5 | 450 | g;g | Ball (association football) | Wie schwer darf ein Fußball laut Spielregeln höchstens sein? | What is the maximum weight of a football under the Laws of the Game?
+80 | 0.5 | 59.4 | g;g | Tennis ball | Wie schwer darf ein Tennisball höchstens sein? | What is the maximum weight of a tennis ball?
+60 | 0.5 | 45.93 | g;g | Golf ball | Wie schwer darf ein Golfball höchstens sein? | What is the maximum weight of a golf ball?
+5 | 0.1 | 2.7 | g;g | Table tennis | Wie schwer ist ein Tischtennisball? | How heavy is a table tennis ball?
+12 | 0.1 | 7.5 | g;g | 1 euro coin | Wie schwer ist eine 1-Euro-Münze? | How heavy is a 1 euro coin?
+12 | 0.1 | 8.5 | g;g | 2 euro coin | Wie schwer ist eine 2-Euro-Münze? | How heavy is a 2 euro coin?
+4 | 0.05 | 2.3 | g;g | 1 cent euro coin | Wie schwer ist eine 1-Cent-Münze des Euro? | How heavy is a 1 cent euro coin?
+1500 | 10 | 943 | kg;kg | Liberty Bell | Wie schwer ist die Freiheitsglocke in Philadelphia ungefähr? | Roughly how heavy is the Liberty Bell in Philadelphia?
+25 | 0.2 | 13.8 | t;t | Big Ben | Wie schwer ist „Big Ben“, die große Glocke im Londoner Uhrturm? | How heavy is Big Ben, the Great Bell in London's clock tower?
+12000 | 100 | 7300 | t;t | Eiffel Tower | Wie viele Tonnen Eisen stecken ungefähr in der Konstruktion des Eiffelturms? | Roughly how many tonnes of iron are in the structure of the Eiffel Tower?
+900 | 5 | 575 | t;t | Airbus A380 | Wie viele Tonnen darf ein Airbus A380 beim Start höchstens wiegen? | What is the maximum take-off weight of an Airbus A380?
+700 | 5 | 448 | t;t | Boeing 747-8 | Wie viele Tonnen darf eine Boeing 747-8 beim Start höchstens wiegen? | What is the maximum take-off weight of a Boeing 747-8?
+1000 | 5 | 640 | t;t | Antonov An-225 Mriya | Wie viele Tonnen durfte das Frachtflugzeug Antonov An-225 beim Start höchstens wiegen? | What was the maximum take-off weight of the Antonov An-225 cargo plane?
+150 | 1 | 84 | kg;kg | Sputnik 1 | Wie schwer war der Satellit Sputnik 1 ungefähr? | Roughly how heavy was the Sputnik 1 satellite?
+600 | 5 | 381 | kg;kg | Moon rock | Wie viele Kilogramm Mondgestein brachten die Apollo-Flüge zur Erde? | How many kilograms of Moon rock did the Apollo missions bring back?
+5000 | 20 | 3106 | Karat;carats | Cullinan Diamond | Wie viel Karat hatte der Rohdiamant Cullinan? | How many carats did the rough Cullinan diamond weigh?
+80 | 0.5 | 45.52 | Karat;carats | Hope Diamond | Wie viel Karat hat der blaue Hope-Diamant? | How many carats is the blue Hope Diamond?
+200 | 1 | 106 | Karat;carats | Koh-i-Noor | Wie viel Karat hat der Diamant Koh-i-Noor in den britischen Kronjuwelen ungefähr? | Roughly how many carats is the Koh-i-Noor diamond in the British Crown Jewels?
+120 | 1 | 72 | kg;kg | Welcome Stranger | Wie viel reines Gold enthielt der Nugget „Welcome Stranger“ ungefähr? | Roughly how much pure gold did the Welcome Stranger nugget contain?
+100 | 1 | 60 | t;t | Hoba meteorite | Wie schwer ist der Hoba-Meteorit in Namibia ungefähr? | Roughly how heavy is the Hoba meteorite in Namibia?
+40 | 0.5 | 27 | t;t | Tsar Bomba | Wie schwer war die sowjetische „Zar-Bombe“ ungefähr? | Roughly how heavy was the Soviet Tsar Bomba?
+80000 | 500 | 52000 | t;t | Titanic | Wie viele Tonnen Wasser verdrängte die Titanic ungefähr? | Roughly how many tonnes of water did the Titanic displace?
+25 | 0.1 | 15.5 | kg;kg | Stanley Cup | Wie schwer ist der Stanley Cup, die Trophäe im Eishockey? | How heavy is ice hockey's Stanley Cup?
+10 | 0.1 | 6.175 | kg;kg | FIFA World Cup Trophy | Wie schwer ist der FIFA-WM-Pokal? | How heavy is the FIFA World Cup Trophy?
+6 | 0.05 | 3.86 | kg;kg | Academy Awards | Wie schwer ist eine Oscar-Statuette ungefähr? | Roughly how heavy is an Oscar statuette?
+16000 | 100 | 10400 | kg;kg | African bush elephant | Wie schwer war der schwerste verzeichnete Afrikanische Elefant ungefähr? | Roughly how heavy was the heaviest African elephant on record?
+
+# --- Preise zum Verkaufsstart ---
+800 | 5 | 499 | US-$;US$ | IPhone (1st generation) | Was kostete das erste iPhone mit 4 GB beim US-Verkaufsstart 2007? | What did the first iPhone with 4 GB cost at its US launch in 2007?
+800 | 5 | 499 | US-$;US$ | IPad (1st generation) | Was kostete das günstigste erste iPad beim US-Verkaufsstart 2010? | What did the cheapest first iPad cost at its US launch in 2010?
+600 | 5 | 399 | US-$;US$ | IPod Classic | Was kostete der erste iPod beim Verkaufsstart 2001? | What did the first iPod cost at its launch in 2001?
+600 | 5 | 349 | US-$;US$ | Apple Watch | Was kostete die günstigste erste Apple Watch beim US-Verkaufsstart 2015? | What did the cheapest first Apple Watch cost at its US launch in 2015?
+5000 | 50 | 3500 | US-$;US$ | Apple Vision Pro | Was kostete die Brille Apple Vision Pro beim US-Verkaufsstart 2024 ungefähr? | Roughly what did the Apple Vision Pro headset cost at its US launch in 2024?
+4000 | 20 | 2495 | US-$;US$ | Macintosh 128K | Was kostete der erste Macintosh beim US-Verkaufsstart 1984? | What did the first Macintosh cost at its US launch in 1984?
+1000 | 5 | 667 | US-$;US$ | Apple I | Für wie viel wurde der Computer Apple I 1976 ungefähr verkauft? | Roughly what was the price of the Apple I computer in 1976?
+15000 | 100 | 9995 | US-$;US$ | Apple Lisa | Was kostete der Computer Apple Lisa beim Verkaufsstart 1983? | What did the Apple Lisa computer cost at its launch in 1983?
+1000 | 5 | 595 | US-$;US$ | Commodore 64 | Was kostete der Heimcomputer Commodore 64 beim US-Verkaufsstart 1982? | What did the Commodore 64 home computer cost at its US launch in 1982?
+2500 | 20 | 1565 | US-$;US$ | IBM Personal Computer | Was kostete der erste IBM PC in der Grundausstattung 1981? | What did the basic model of the first IBM PC cost in 1981?
+500 | 5 | 299 | US-$;US$ | PlayStation (console) | Was kostete die erste PlayStation beim US-Verkaufsstart 1995? | What did the first PlayStation cost at its US launch in 1995?
+600 | 5 | 399 | US-$;US$ | PlayStation 4 | Was kostete die PlayStation 4 beim US-Verkaufsstart 2013? | What did the PlayStation 4 cost at its US launch in 2013?
+800 | 5 | 499 | US-$;US$ | PlayStation 5 | Was kostete die PlayStation 5 mit Laufwerk beim US-Verkaufsstart 2020? | What did the PlayStation 5 with disc drive cost at its US launch in 2020?
+500 | 5 | 299 | US-$;US$ | Xbox (console) | Was kostete die erste Xbox beim US-Verkaufsstart 2001? | What did the first Xbox cost at its US launch in 2001?
+400 | 2 | 250 | US-$;US$ | Wii | Was kostete die Nintendo Wii beim US-Verkaufsstart 2006 ungefähr? | Roughly what did the Nintendo Wii cost at its US launch in 2006?
+500 | 5 | 300 | US-$;US$ | Nintendo Switch | Was kostete die Nintendo Switch beim US-Verkaufsstart 2017 ungefähr? | Roughly what did the Nintendo Switch cost at its US launch in 2017?
+150 | 1 | 90 | US-$;US$ | Game Boy | Was kostete der erste Game Boy beim US-Verkaufsstart 1989 ungefähr? | Roughly what did the first Game Boy cost at its US launch in 1989?
+300 | 2 | 199 | US-$;US$ | Dreamcast | Was kostete die Sega Dreamcast beim US-Verkaufsstart 1999? | What did the Sega Dreamcast cost at its US launch in 1999?
+300 | 2 | 180 | US-$;US$ | Virtual Boy | Was kostete Nintendos Virtual Boy beim US-Verkaufsstart 1995 ungefähr? | Roughly what did Nintendo's Virtual Boy cost at its US launch in 1995?
+600 | 5 | 399 | US-$;US$ | Steam Deck | Was kostete das günstigste Steam Deck beim Verkaufsstart 2022? | What did the cheapest Steam Deck cost at its launch in 2022?
+600 | 5 | 399 | US-$;US$ | Amazon Kindle | Was kostete der erste Kindle beim Verkaufsstart 2007? | What did the first Kindle cost at its launch in 2007?
+60 | 1 | 35 | US-$;US$ | Raspberry Pi | Zu welchem Preis kam der Raspberry Pi Modell B 2012 auf den Markt? | What was the launch price of the Raspberry Pi Model B in 2012?
+1500 | 10 | 990 | RM;RM | Volkswagen | Wie viele Reichsmark sollte der VW Käfer in den 1930er-Jahren kosten? | How many Reichsmarks was the Volkswagen Beetle meant to cost in the 1930s?
+
+# --- Übernahmen, Kosten, Geld ---
+3 | 0.05 | 1.65 | Mrd. US-$;billion US$ | YouTube | Wie viel zahlte Google 2006 für YouTube? | How much did Google pay for YouTube in 2006?
+30 | 0.5 | 19 | Mrd. US-$;billion US$ | WhatsApp | Welchen Kaufpreis nannte Facebook 2014 ungefähr für WhatsApp? | Roughly what price did Facebook announce for WhatsApp in 2014?
+15 | 0.1 | 8.5 | Mrd. US-$;billion US$ | Skype | Wie viel zahlte Microsoft 2011 für Skype? | How much did Microsoft pay for Skype in 2011?
+40 | 0.2 | 26.2 | Mrd. US-$;billion US$ | LinkedIn | Wie viel zahlte Microsoft 2016 für LinkedIn? | How much did Microsoft pay for LinkedIn in 2016?
+100 | 1 | 69 | Mrd. US-$;billion US$ | Acquisition of Activision Blizzard by Microsoft | Welchen Kaufpreis nannte Microsoft 2022 für Activision Blizzard? | What price did Microsoft announce for Activision Blizzard in 2022?
+4 | 0.05 | 2.5 | Mrd. US-$;billion US$ | Mojang Studios | Wie viel zahlte Microsoft 2014 für das Studio hinter „Minecraft“? | How much did Microsoft pay for the studio behind "Minecraft" in 2014?
+70 | 0.5 | 44 | Mrd. US-$;billion US$ | Acquisition of Twitter by Elon Musk | Wie viel zahlte Elon Musk 2022 für Twitter? | How much did Elon Musk pay for Twitter in 2022?
+12 | 0.1 | 7.4 | Mrd. US-$;billion US$ | Pixar | Wie viel war Disneys Übernahme von Pixar 2006 wert? | What was Disney's 2006 acquisition of Pixar worth?
+6 | 0.05 | 4 | Mrd. US-$;billion US$ | Marvel Entertainment | Wie viel zahlte Disney 2009 ungefähr für Marvel? | Roughly how much did Disney pay for Marvel in 2009?
+100 | 1 | 71 | Mrd. US-$;billion US$ | Acquisition of 21st Century Fox by Disney | Wie viel zahlte Disney 2019 ungefähr für große Teile von 21st Century Fox? | Roughly how much did Disney pay for most of 21st Century Fox in 2019?
+20 | 0.1 | 13.7 | Mrd. US-$;billion US$ | Whole Foods Market | Wie viel zahlte Amazon 2017 für die Supermarktkette Whole Foods? | How much did Amazon pay for the Whole Foods supermarket chain in 2017?
+20 | 0.1 | 12.5 | Mrd. US-$;billion US$ | Motorola Mobility | Wie viel zahlte Google 2012 für Motorola Mobility? | How much did Google pay for Motorola Mobility in 2012?
+45 | 0.5 | 27.7 | Mrd. US-$;billion US$ | Slack (software) | Wie viel zahlte Salesforce 2021 für den Dienst Slack? | How much did Salesforce pay for Slack in 2021?
+40 | 0.5 | 25.4 | Mrd. US-$;billion US$ | Apollo program | Wie viel kostete das Apollo-Programm laut der Abrechnung von 1973? | What did the Apollo program cost according to the 1973 accounts?
+16 | 0.1 | 10 | Mrd. US-$;billion US$ | James Webb Space Telescope | Wie viel kostete die Entwicklung des James-Webb-Weltraumteleskops ungefähr? | Roughly what did the development of the James Webb Space Telescope cost?
+3 | 0.05 | 1.5 | Mrd. US-$;billion US$ | Burj Khalifa | Wie viel kostete der Bau des Burj Khalifa in Dubai ungefähr? | Roughly what did it cost to build the Burj Khalifa in Dubai?
+1400 | 10 | 866 | Mio. €;million € | Elbphilharmonie | Wie viel kostete der Bau der Elbphilharmonie in Hamburg ungefähr? | Roughly what did it cost to build the Elbphilharmonie in Hamburg?
+70 | 0.5 | 41 | Mio. US-$;million US$ | Empire State Building | Wie viel kostete der Bau des Empire State Building 1931 ungefähr? | Roughly what did it cost to build the Empire State Building in 1931?
+60 | 0.5 | 35 | Mio. US-$;million US$ | Golden Gate Bridge | Wie viel kostete der Bau der Golden Gate Bridge in den 1930er-Jahren ungefähr? | Roughly what did it cost to build the Golden Gate Bridge in the 1930s?
+25 | 0.1 | 15 | Mio. US-$;million US$ | Louisiana Purchase | Wie viel zahlten die USA 1803 beim Kauf Louisianas an Frankreich? | How much did the US pay France for the Louisiana Purchase in 1803?
+12 | 0.1 | 7.2 | Mio. US-$;million US$ | Alaska Purchase | Wie viel zahlten die USA 1867 für Alaska an Russland? | How much did the US pay Russia for Alaska in 1867?
+700 | 5 | 450 | Mio. US-$;million US$ | Salvator Mundi (Leonardo) | Für wie viel wurde das Gemälde „Salvator Mundi“ 2017 versteigert? | How much did the painting "Salvator Mundi" fetch at auction in 2017?
+300 | 2 | 195 | Mio. US-$;million US$ | Shot Marilyns | Für wie viel wurde Andy Warhols „Shot Sage Blue Marilyn“ 2022 versteigert? | How much did Andy Warhol's "Shot Sage Blue Marilyn" fetch at auction in 2022?
+300 | 2 | 179 | Mio. US-$;million US$ | Les Femmes d'Alger | Für wie viel wurde Picassos „Les femmes d’Alger (Version O)“ 2015 versteigert? | How much did Picasso's "Les femmes d'Alger (Version O)" fetch at auction in 2015?
+200 | 1 | 120 | Mio. US-$;million US$ | The Scream | Für wie viel wurde eine Fassung von Munchs „Der Schrei“ 2012 versteigert? | How much did a version of Munch's "The Scream" fetch at auction in 2012?
+50 | 0.5 | 31 | Mio. US-$;million US$ | Codex Leicester | Wie viel zahlte Bill Gates 1994 für Leonardos Codex Leicester? | How much did Bill Gates pay for Leonardo's Codex Leicester in 1994?
+300 | 2 | 222 | Mio. €;million € | Neymar | Wie hoch war die Ablöse, als Neymar 2017 vom FC Barcelona zu Paris Saint-Germain wechselte? | What was the transfer fee when Neymar moved from Barcelona to Paris Saint-Germain in 2017?
+300 | 2 | 180 | Mio. €;million € | Kylian Mbappé | Wie hoch war die vereinbarte Ablöse für Kylian Mbappés Wechsel von Monaco zu Paris Saint-Germain? | What was the agreed fee for Kylian Mbappé's move from Monaco to Paris Saint-Germain?
+150 | 1 | 94 | Mio. €;million € | Cristiano Ronaldo | Wie hoch war die Ablöse, als Cristiano Ronaldo 2009 zu Real Madrid wechselte? | What was the transfer fee when Cristiano Ronaldo joined Real Madrid in 2009?
+2500 | 20 | 1500 | US-$;US$ | Monopoly (game) | Mit wie viel Spielgeld beginnt jeder in der US-Ausgabe von Monopoly? | How much money does each player start with in the US edition of Monopoly?
+20000 | 100 | 10000 | BTC;BTC | Bitcoin | Wie viele Bitcoin kosteten 2010 zwei Pizzas beim ersten bekannten Kauf mit Bitcoin? | How many bitcoins did two pizzas cost in the first known purchase with bitcoin in 2010?
+35 | 1 | 21 | Millionen;million | Bitcoin | Wie viele Millionen Bitcoin kann es höchstens geben? | How many million bitcoins can there ever be?
+18 | 0.5 | 12 | Mio. SEK;million SEK | Nobel Prize | Wie viele Millionen Schwedische Kronen ist ein Nobelpreis wert (Stand 2026)? | How many million Swedish kronor is a Nobel Prize worth (as of 2026)?
+3 | 0.05 | 1.96 | DM;DM | Deutsche Mark | Wie vielen D-Mark entsprach ein Euro bei der Umstellung? | How many Deutsche Marks did one euro equal at the changeover?
+80 | 1 | 49 | €;€ | Deutschlandticket | Was kostete das Deutschlandticket bei seiner Einführung 2023 im Monat? | What did the monthly Deutschlandticket cost when it was introduced in 2023?
+
+# --- Verkaufte und gebaute Stückzahlen ---
+250 | 2 | 160 | Millionen;million | PlayStation 2 | Wie viele Millionen PlayStation 2 wurden ungefähr verkauft? | Roughly how many million PlayStation 2 consoles were sold?
+250 | 2 | 154 | Millionen;million | Nintendo DS | Wie viele Millionen Nintendo DS wurden ungefähr verkauft? | Roughly how many million Nintendo DS handhelds were sold?
+200 | 1 | 119 | Millionen;million | Game Boy | Wie viele Millionen Game Boy und Game Boy Color wurden ungefähr verkauft? | Roughly how many million Game Boy and Game Boy Color units were sold?
+35 | 0.5 | 21.5 | Millionen;million | Volkswagen Beetle | Wie viele Millionen VW Käfer wurden ungefähr gebaut? | Roughly how many million Volkswagen Beetles were built?
+25 | 0.5 | 15 | Millionen;million | Ford Model T | Wie viele Millionen Ford Modell T wurden ungefähr gebaut? | Roughly how many million Ford Model T cars were built?
+400 | 2 | 250 | Millionen;million | Nokia 1100 | Wie viele Millionen Stück wurden vom Handy Nokia 1100 ungefähr verkauft? | Roughly how many million Nokia 1100 phones were sold?
+
+# --- Technik ---
+200 | 1 | 128 | Zeichen;characters | ASCII | Wie viele Zeichen umfasst der ursprüngliche ASCII-Code? | How many characters does the original ASCII code contain?
+2500 | 20 | 1440 | KB;KB | Floppy disk | Wie viele Kilobyte passten auf eine 3,5-Zoll-HD-Diskette? | How many kilobytes did a 3.5-inch HD floppy disk hold?
+120 | 1 | 74 | Minuten;minutes | Compact disc | Wie viele Minuten Musik fasste die Audio-CD nach dem ursprünglichen Standard ungefähr? | Roughly how many minutes of music did an audio CD hold under the original standard?
+200 | 1 | 120 | mm;mm | Compact disc | Welchen Durchmesser hat eine CD? | What is the diameter of a CD?
+3500 | 20 | 2154 | km/h;km/h | Concorde | Wie schnell flog die Concorde im Reiseflug ungefähr? | Roughly how fast did Concorde cruise?
+900 | 5 | 575 | km/h;km/h | TGV world speed record | Welche Höchstgeschwindigkeit erreichte ein französischer TGV bei seiner Rekordfahrt 2007? | What top speed did a French TGV reach in its 2007 record run?
+2000 | 10 | 1228 | km/h;km/h | ThrustSSC | Welchen Geschwindigkeitsrekord an Land stellte das Fahrzeug ThrustSSC 1997 auf? | What land speed record did the ThrustSSC car set in 1997?
+900 | 5 | 603 | km/h;km/h | L0 Series | Wie schnell fuhr die japanische Magnetschwebebahn L0 bei ihrem Rekord 2015? | How fast did Japan's L0 maglev train go in its 2015 record run?
+20 | 1 | 12 | Sekunden;seconds | Wright Flyer | Wie viele Sekunden dauerte der erste Motorflug der Brüder Wright ungefähr? | Roughly how many seconds did the Wright brothers' first powered flight last?
+60 | 1 | 37 | m;m | Wright Flyer | Wie weit reichte der erste Motorflug der Brüder Wright ungefähr? | Roughly how far did the Wright brothers' first powered flight go?
+35 | 0.5 | 21.6 | Stunden;hours | Apollo 11 | Wie viele Stunden stand die Mondfähre von Apollo 11 auf dem Mond? | How many hours did the Apollo 11 lunar module spend on the Moon?
+180 | 1 | 108 | Minuten;minutes | Vostok 1 | Wie viele Minuten dauerte Juri Gagarins Flug ins All? | How many minutes did Yuri Gagarin's spaceflight last?
+60000 | 500 | 35800 | km;km | Geostationary orbit | In welcher Höhe über dem Äquator kreisen geostationäre Satelliten ungefähr? | At roughly what altitude above the equator do geostationary satellites orbit?
+700 | 5 | 440 | Hz;Hz | A440 (pitch standard) | Auf wie viele Hertz ist der Kammerton a heute üblicherweise gestimmt? | To how many hertz is concert pitch A usually tuned today?
+600 | 2 | 343 | m/s;m/s | Speed of sound | Wie schnell breitet sich Schall in trockener Luft bei 20 °C ungefähr aus? | Roughly how fast does sound travel in dry air at 20 °C?
+30000 | 200 | 20000 | Hz;Hz | Hearing range | Bis zu welcher Frequenz können junge Menschen ungefähr höchstens hören? | Up to roughly what frequency can young people hear at most?
+60 | 0.5 | 39 | m;m | Extremely Large Telescope | Welchen Durchmesser hat der Hauptspiegel des Extremely Large Telescope ungefähr? | Roughly what is the diameter of the Extremely Large Telescope's main mirror?
+4 | 0.1 | 2.4 | m;m | Hubble Space Telescope | Welchen Durchmesser hat der Hauptspiegel des Weltraumteleskops Hubble? | What is the diameter of the Hubble Space Telescope's main mirror?
+45 | 0.5 | 27 | km;km | Large Hadron Collider | Welchen Umfang hat der Ringtunnel des Teilchenbeschleunigers LHC ungefähr? | Roughly what is the circumference of the LHC particle accelerator ring?
+90 | 1 | 57 | km;km | Gotthard Base Tunnel | Wie lang ist der Gotthard-Basistunnel ungefähr? | Roughly how long is the Gotthard Base Tunnel?
+
+# --- Chemie, Physik, Astronomie ---
+200 | 1 | 118 | Elemente;elements | Periodic table | Wie viele chemische Elemente umfasst das Periodensystem (Stand 2025)? | How many chemical elements are in the periodic table (as of 2025)?
+100 | 1 | 79 | -;- | Gold | Welche Ordnungszahl hat Gold? | What is the atomic number of gold?
+40 | 1 | 26 | -;- | Iron | Welche Ordnungszahl hat Eisen? | What is the atomic number of iron?
+120 | 1 | 92 | -;- | Uranium | Welche Ordnungszahl hat Uran? | What is the atomic number of uranium?
+80 | 1 | 47 | -;- | Silver | Welche Ordnungszahl hat Silber? | What is the atomic number of silver?
+1600 | 10 | 1064 | °C;°C | Gold | Bei wie viel Grad Celsius wird Gold flüssig? | At how many degrees Celsius does gold turn liquid?
+2500 | 20 | 1538 | °C;°C | Iron | Bei wie viel Grad Celsius wird Eisen flüssig? | At how many degrees Celsius does iron turn liquid?
+5000 | 20 | 3422 | °C;°C | Tungsten | Bei wie viel Grad Celsius wird Wolfram flüssig? | At how many degrees Celsius does tungsten turn liquid?
+1000 | 5 | 660 | °C;°C | Aluminium | Bei wie viel Grad Celsius wird Aluminium flüssig? | At how many degrees Celsius does aluminium turn liquid?
+500 | 5 | 327 | °C;°C | Lead | Bei wie viel Grad Celsius wird Blei flüssig? | At how many degrees Celsius does lead turn liquid?
+400 | 2 | 232 | °C;°C | Tin | Bei wie viel Grad Celsius wird Zinn flüssig? | At how many degrees Celsius does tin turn liquid?
+2500 | 20 | 1668 | °C;°C | Titanium | Bei wie viel Grad Celsius wird Titan flüssig? | At how many degrees Celsius does titanium turn liquid?
+120 | 1 | -196 | °C;°C | Nitrogen | Bei welcher Temperatur siedet Stickstoff ungefähr? | At roughly what temperature does nitrogen boil?
+30 | 0.5 | 19.3 | g/cm³;g/cm³ | Gold | Wie viele Gramm wiegt ein Kubikzentimeter Gold ungefähr? | Roughly how many grams does a cubic centimetre of gold weigh?
+10000 | 50 | 5700 | Jahre;years | Carbon-14 | Wie groß ist die Halbwertszeit von Kohlenstoff-14 ungefähr? | Roughly what is the half-life of carbon-14?
+20 | 0.1 | 13.8 | Milliarden Jahre;billion years | Age of the universe | Wie alt ist das Universum nach heutigem Stand ungefähr? | According to current estimates, roughly how old is the universe?
+7 | 0.05 | 4.54 | Milliarden Jahre;billion years | Age of Earth | Wie viele Milliarden Jahre ist die Erde ungefähr alt? | Roughly how old is the Earth?
+800 | 5 | 499 | Sekunden;seconds | Astronomical unit | Wie viele Sekunden braucht das Licht von der Sonne zur Erde ungefähr? | Roughly how many seconds does light take from the Sun to the Earth?
+600000 | 5000 | 384000 | km;km | Lunar distance | Wie weit ist der Mond im Mittel von der Erde entfernt? | How far is the Moon from the Earth on average?
+1000 | 5 | 687 | Tage;days | Mars | Wie viele Erdentage braucht der Mars für einen Umlauf um die Sonne? | How many Earth days does Mars take to orbit the Sun?
+350 | 2 | 225 | Tage;days | Venus | Wie viele Erdentage braucht die Venus für einen Umlauf um die Sonne? | How many Earth days does Venus take to orbit the Sun?
+140 | 1 | 88 | Tage;days | Mercury (planet) | Wie viele Erdentage braucht der Merkur für einen Umlauf um die Sonne? | How many Earth days does Mercury take to orbit the Sun?
+20 | 0.1 | 11.86 | Jahre;years | Jupiter | Wie viele Erdjahre braucht der Jupiter für einen Umlauf um die Sonne? | How many Earth years does Jupiter take to orbit the Sun?
+120 | 1 | 76 | Jahre;years | Halley's Comet | Alle wie viele Jahre kehrt der Halleysche Komet ungefähr wieder? | Roughly every how many years does Halley's Comet return?
+
+# --- Musik, Film, Fernsehen, Bücher ---
+140 | 1 | 88 | Tasten;keys | Piano | Wie viele Tasten hat ein gewöhnliches modernes Klavier? | How many keys does a standard modern piano have?
+80 | 1 | 47 | Saiten;strings | Pedal harp | Wie viele Saiten hat eine Konzertharfe üblicherweise? | How many strings does a concert harp usually have?
+180 | 1 | 104 | Sinfonien;symphonies | Joseph Haydn | Wie viele Sinfonien hat Joseph Haydn in der üblichen Zählung geschrieben? | How many symphonies did Joseph Haydn write, in the usual numbering?
+600 | 5 | 355 | Sekunden;seconds | Bohemian Rhapsody | Wie viele Sekunden dauert Queens „Bohemian Rhapsody“ ungefähr? | Roughly how many seconds long is Queen's "Bohemian Rhapsody"?
+60 | 1 | 37 | Wochen;weeks | Thriller (album) | Wie viele Wochen stand Michael Jacksons Album „Thriller“ an der Spitze der US-Charts? | How many weeks did Michael Jackson's album "Thriller" top the US charts?
+300 | 2 | 195 | Minuten;minutes | Titanic (1997 film) | Wie viele Minuten dauert der Film „Titanic“ von 1997? | How many minutes long is the 1997 film "Titanic"?
+300 | 2 | 201 | Minuten;minutes | The Lord of the Rings: The Return of the King | Wie viele Minuten dauert die Kinofassung von „Der Herr der Ringe: Die Rückkehr des Königs“? | How many minutes long is the theatrical version of "The Lord of the Rings: The Return of the King"?
+300 | 2 | 195 | Minuten;minutes | Schindler's List | Wie viele Minuten dauert der Film „Schindlers Liste“? | How many minutes long is the film "Schindler's List"?
+300 | 2 | 175 | Minuten;minutes | The Godfather | Wie viele Minuten dauert der Film „Der Pate“? | How many minutes long is the film "The Godfather"?
+300 | 2 | 180 | Minuten;minutes | Oppenheimer (film) | Wie viele Minuten dauert der Film „Oppenheimer“ ungefähr? | Roughly how many minutes long is the film "Oppenheimer"?
+180 | 1 | 109 | Minuten;minutes | Psycho (1960 film) | Wie viele Minuten dauert Hitchcocks „Psycho“? | How many minutes long is Hitchcock's "Psycho"?
+350 | 2 | 237 | Mio. US-$;million US$ | Avatar (2009 film) | Wie hoch war das Budget des ersten „Avatar“-Films ungefähr? | Roughly what was the budget of the first "Avatar" film?
+300 | 2 | 200 | Mio. US-$;million US$ | Titanic (1997 film) | Wie hoch war das Budget des Films „Titanic“ ungefähr? | Roughly what was the budget of the film "Titanic"?
+18 | 0.5 | 11 | Mio. US-$;million US$ | Star Wars (film) | Wie hoch war das Budget des ersten „Star Wars“-Films von 1977 ungefähr? | Roughly what was the budget of the first "Star Wars" film from 1977?
+100 | 1 | 63 | Mio. US-$;million US$ | Jurassic Park (film) | Wie hoch war das Budget von „Jurassic Park“ (1993) ungefähr? | Roughly what was the budget of "Jurassic Park" (1993)?
+100 | 1 | 63 | Mio. US-$;million US$ | The Matrix | Wie hoch war das Budget des ersten „Matrix“-Films ungefähr? | Roughly what was the budget of the first "Matrix" film?
+14 | 0.5 | 9 | Mio. US-$;million US$ | Jaws (film) | Wie hoch war das Budget von Spielbergs „Der weiße Hai“ ungefähr? | Roughly what was the budget of Spielberg's "Jaws"?
+14 | 0.5 | 8 | Mio. US-$;million US$ | Pulp Fiction | Wie hoch war das Budget von „Pulp Fiction“ ungefähr? | Roughly what was the budget of "Pulp Fiction"?
+70 | 1 | 45 | Mio. US-$;million US$ | The Lion King | Wie hoch war das Budget des Zeichentrickfilms „Der König der Löwen“ (1994) ungefähr? | Roughly what was the budget of the animated film "The Lion King" (1994)?
+50 | 1 | 30 | Mio. US-$;million US$ | Toy Story | Wie hoch war das Budget des ersten „Toy Story“-Films ungefähr? | Roughly what was the budget of the first "Toy Story" film?
+16 | 0.5 | 10.5 | Mio. US-$;million US$ | E.T. the Extra-Terrestrial | Wie hoch war das Budget von „E.T.“ ungefähr? | Roughly what was the budget of "E.T."?
+30 | 0.5 | 19 | Mio. US-$;million US$ | Back to the Future | Wie hoch war das Budget von „Zurück in die Zukunft“ ungefähr? | Roughly what was the budget of "Back to the Future"?
+10 | 0.1 | 6.4 | Mio. US-$;million US$ | The Terminator | Wie hoch war das Budget des ersten „Terminator“-Films ungefähr? | Roughly what was the budget of the first "Terminator" film?
+4 | 0.1 | 2.8 | Mrd. US-$;billion US$ | Avengers: Endgame | Wie viel spielte „Avengers: Endgame“ weltweit ungefähr an den Kinokassen ein? | Roughly how much did "Avengers: Endgame" gross at the box office worldwide?
+30 | 1 | 22 | Oscars;Oscars | Walt Disney | Wie viele reguläre Oscars gewann Walt Disney, Ehrenpreise nicht mitgezählt? | How many competitive Academy Awards did Walt Disney win, not counting honorary ones?
+20 | 1 | 11 | Oscars;Oscars | Ben-Hur (1959 film) | Wie viele Oscars gewann der Film „Ben Hur“ von 1959? | How many Oscars did the 1959 film "Ben-Hur" win?
+250 | 2 | 154 | Sonette;sonnets | Shakespeare's sonnets | Wie viele Sonette umfasst Shakespeares Sammlung von 1609? | How many sonnets are in Shakespeare's 1609 collection?
+800 | 5 | 500 | Exemplare;copies | Harry Potter and the Philosopher's Stone | Wie hoch war die erste gebundene Auflage von „Harry Potter und der Stein der Weisen“? | How large was the first hardback print run of "Harry Potter and the Philosopher's Stone"?
+100 | 1 | 66 | Bücher;books | Protestant Bible | Wie viele Bücher umfasst die protestantische Bibel? | How many books does the Protestant Bible contain?
+300 | 2 | 200 | Märchen;tales | Grimms' Fairy Tales | Wie viele Märchen enthält die Ausgabe letzter Hand der Brüder Grimm, ohne die Kinderlegenden? | How many tales are in the Brothers Grimm's final edition, not counting the children's legends?
+50 | 1 | 34 | Gesänge;cantos | Inferno (Dante) | Wie viele Gesänge hat das „Inferno“ in Dantes „Göttlicher Komödie“? | How many cantos does "Inferno" in Dante's "Divine Comedy" have?
+350 | 2 | 236 | Folgen;episodes | Friends | Wie viele Folgen hat die Serie „Friends“? | How many episodes does the series "Friends" have?
+300 | 2 | 180 | Folgen;episodes | Seinfeld | Wie viele Folgen hat die Serie „Seinfeld“? | How many episodes does the series "Seinfeld" have?
+100 | 1 | 62 | Folgen;episodes | Breaking Bad | Wie viele Folgen hat die Serie „Breaking Bad“? | How many episodes does the series "Breaking Bad" have?
+120 | 1 | 73 | Folgen;episodes | Game of Thrones | Wie viele Folgen hat die Serie „Game of Thrones“? | How many episodes does the series "Game of Thrones" have?
+
+# --- Sport ---
+60000 | 500 | 42200 | m;m | Marathon | Wie viele Meter ist ein Marathonlauf lang, auf 100 Meter gerundet? | How many metres long is a marathon, rounded to the nearest 100?
+12 | 0.1 | 7.32 | m;m | Goal (sports) | Wie breit ist ein Fußballtor? | How wide is a football goal?
+4 | 0.02 | 2.44 | m;m | Goal (sports) | Wie viele Meter hoch ist ein Fußballtor? | How high is a football goal?
+500 | 5 | 305 | cm;cm | Basketball court | In welcher Höhe hängt ein Basketballkorb? | How high is a basketball hoop?
+150 | 1 | 91 | cm;cm | Tennis court | Wie hoch ist ein Tennisnetz in der Mitte? | How high is a tennis net at the centre?
+40 | 0.2 | 23.8 | m;m | Tennis court | Wie viele Meter misst ein Tennisplatz in der Länge? | How long is a tennis court?
+120 | 1 | 76 | cm;cm | Table tennis | Wie hoch ist eine Tischtennisplatte? | How high is a table tennis table?
+400 | 2 | 243 | cm;cm | Volleyball | Wie hoch hängt die Netzoberkante beim Volleyball der Männer? | How high is the top of the net in men's volleyball?
+400 | 2 | 245 | cm;cm | High jump | Wie hoch liegt der Weltrekord der Männer im Hochsprung (Stand 2025)? | What is the men's high jump world record (as of 2025)?
+1400 | 10 | 895 | cm;cm | Long jump | Wie weit reicht der Weltrekord der Männer im Weitsprung (Stand 2025)? | What is the men's long jump world record (as of 2025)?
+2 | 0.02 | 9.58 | Sekunden;seconds | 100 metres | Wie lautet der Weltrekord der Männer über 100 Meter (Stand 2025)? | What is the men's 100 metres world record (as of 2025)?
+250 | 1 | 147 | Punkte;points | Maximum break | Wie viele Punkte bringt das höchste übliche Break beim Snooker? | How many points is a standard maximum break in snooker worth?
+300 | 2 | 180 | Punkte;points | Glossary of darts | Wie viele Punkte kann man beim Darts höchstens mit drei Pfeilen werfen? | What is the highest score possible with three darts?
+500 | 2 | 300 | Punkte;points | Perfect game (bowling) | Wie viele Punkte hat ein perfektes Spiel beim Bowling? | How many points is a perfect game in bowling?
+50 | 1 | 32 | Felder;panels | Adidas Telstar | Aus wie vielen Lederfeldern bestand der klassische schwarz-weiße Fußball Telstar? | How many panels made up the classic black-and-white Telstar football?
+300 | 2 | 200 | Runden;laps | Indianapolis 500 | Wie viele Runden werden beim Autorennen Indianapolis 500 gefahren? | How many laps are driven in the Indianapolis 500?
+120 | 1 | 78 | Runden;laps | Monaco Grand Prix | Wie viele Runden fährt die Formel 1 üblicherweise beim Großen Preis von Monaco? | How many laps does Formula One usually drive at the Monaco Grand Prix?
+4000 | 20 | 2428 | km;km | 1903 Tour de France | Wie viele Kilometer lang war die erste Tour de France 1903? | How many kilometres long was the first Tour de France in 1903?
+300000 | 2000 | 173850 | Zuschauer;spectators | Maracanã Stadium | Wie viele Zuschauer sahen offiziell ungefähr das entscheidende WM-Spiel 1950 im Maracanã? | Officially, roughly how many spectators watched the deciding 1950 World Cup match at the Maracanã?
+35 | 1 | 23 | Goldmedaillen;gold medals | Michael Phelps | Wie viele olympische Goldmedaillen gewann der Schwimmer Michael Phelps? | How many Olympic gold medals did swimmer Michael Phelps win?
+150 | 1 | 91 | Siege;wins | Michael Schumacher | Wie viele Formel-1-Rennen gewann Michael Schumacher? | How many Formula One races did Michael Schumacher win?
+30 | 1 | 16 | Tore;goals | Miroslav Klose | Wie viele Tore erzielte Miroslav Klose bei Fußball-Weltmeisterschaften? | How many goals did Miroslav Klose score at World Cups?
+600 | 5 | 365 | Tore;goals | Gerd Müller | Wie viele Bundesligatore erzielte Gerd Müller? | How many Bundesliga goals did Gerd Müller score?
+35 | 1 | 22 | Titel;titles | Steffi Graf | Wie viele Einzeltitel bei Grand-Slam-Turnieren holte Steffi Graf? | How many Grand Slam singles titles did Steffi Graf win in her career?
+160 | 1 | 103 | Titel;titles | Roger Federer | Wie viele Einzeltitel gewann Roger Federer auf der ATP-Tour? | How many ATP singles titles did Roger Federer win?
+20 | 1 | 14 | Titel;titles | Rafael Nadal | Wie oft gewann Rafael Nadal die French Open im Einzel? | How many times did Rafael Nadal win the French Open singles?
+4500 | 50 | 2857 | Scorerpunkte;points | Wayne Gretzky | Wie viele Scorerpunkte sammelte Wayne Gretzky in der regulären NHL-Saison insgesamt? | How many regular-season NHL points did Wayne Gretzky record in his career?
+800 | 5 | 511 | Siege;wins | Cy Young | Wie viele Siege holte der Baseball-Pitcher Cy Young in seiner Karriere? | How many career wins did baseball pitcher Cy Young record?
+
+# --- Jahreszahlen ---
+300 | 2 | 1215 | - | Magna Carta | In welchem Jahr wurde die Magna Carta besiegelt? | In which year was Magna Carta sealed?
+300 | 2 | 1455 | - | Gutenberg Bible | In welchem Jahr wurde Gutenbergs Bibeldruck ungefähr fertig? | Around which year was Gutenberg's printed Bible completed?
+100 | 1 | 1810 | - | Oktoberfest | In welchem Jahr fand das erste Münchner Oktoberfest statt? | In which year was the first Munich Oktoberfest held?
+100 | 1 | 1873 | - | Levi Strauss & Co. | In welchem Jahr wurde die Nietenjeans patentiert? | In which year were riveted jeans patented?
+100 | 1 | 1876 | - | Invention of the telephone | In welchem Jahr erhielt Alexander Graham Bell sein Telefonpatent? | In which year was Alexander Graham Bell granted his telephone patent?
+100 | 1 | 1886 | - | Coca-Cola | In welchem Jahr wurde Coca-Cola erfunden? | In which year was Coca-Cola invented?
+100 | 1 | 1889 | - | Nintendo | In welchem Jahr wurde die Firma Nintendo gegründet? | In which year was the company Nintendo founded?
+100 | 1 | 1895 | - | X-ray | In welchem Jahr entdeckte Wilhelm Conrad Röntgen die nach ihm benannten Strahlen? | In which year did Wilhelm Röntgen discover X-rays?
+100 | 1 | 1901 | - | Nobel Prize | In welchem Jahr wurden die ersten Nobelpreise verliehen? | In which year were the first Nobel Prizes awarded?
+100 | 1 | 1924 | - | 1924 Winter Olympics | In welchem Jahr fanden die ersten Olympischen Winterspiele statt? | In which year were the first Winter Olympics held?
+100 | 1 | 1928 | - | Penicillin | In welchem Jahr entdeckte Alexander Fleming das Penicillin? | In which year did Alexander Fleming discover penicillin?
+100 | 1 | 1930 | - | 1930 FIFA World Cup | In welchem Jahr fand die erste Fußball-Weltmeisterschaft statt? | In which year was the first FIFA World Cup held?
+100 | 1 | 1932 | - | The Lego Group | In welchem Jahr wurde das Unternehmen Lego gegründet? | In which year was the Lego company founded?
+100 | 1 | 1943 | - | IKEA | In welchem Jahr wurde IKEA gegründet? | In which year was IKEA founded?
+60 | 1 | 1956 | - | Eurovision Song Contest 1956 | In welchem Jahr fand der erste Eurovision Song Contest statt? | In which year was the first Eurovision Song Contest held?
+60 | 1 | 1959 | - | Barbie | In welchem Jahr kam die erste Barbie-Puppe auf den Markt? | In which year did the first Barbie doll go on sale?
+60 | 1 | 1963 | - | Bundesliga | In welchem Jahr begann die erste Saison der Fußball-Bundesliga? | In which year did the first Bundesliga season begin?
+60 | 1 | 1967 | - | Christiaan Barnard | In welchem Jahr gelang die erste Herztransplantation von Mensch zu Mensch? | In which year was the first human-to-human heart transplant performed?
+60 | 1 | 1970 | - | Tatort | In welchem Jahr lief der erste „Tatort“ im Fernsehen? | In which year was the first "Tatort" crime drama broadcast?
+60 | 1 | 1971 | - | Email | In welchem Jahr wurde die erste E-Mail zwischen zwei Rechnern eines Netzes verschickt? | In which year was the first email sent between two computers on a network?
+60 | 1 | 1972 | - | Pong | In welchem Jahr erschien das Videospiel „Pong“? | In which year was the video game "Pong" released?
+60 | 1 | 1974 | - | Rubik's Cube | In welchem Jahr erfand Ernő Rubik seinen Zauberwürfel? | In which year did Ernő Rubik invent his cube?
+50 | 1 | 1984 | - | Tetris | In welchem Jahr wurde das Spiel „Tetris“ entwickelt? | In which year was the game "Tetris" created?
+30 | 1 | 1991 | - | World Wide Web | In welchem Jahr wurde das World Wide Web öffentlich zugänglich? | In which year did the World Wide Web become publicly available?
+30 | 1 | 1992 | - | SMS | In welchem Jahr wurde die erste SMS verschickt? | In which year was the first text message sent?
+30 | 1 | 1998 | - | Google | Aus welchem Jahr stammt das Unternehmen Google? | In which year was Google founded?
+30 | 1 | 2001 | - | Wikipedia | In welchem Jahr ging die Wikipedia online? | In which year did Wikipedia go online?
+30 | 1 | 2002 | - | Euro | In welchem Jahr kamen Euro-Münzen und -Scheine in Umlauf? | In which year did euro coins and notes enter circulation?
+30 | 1 | 2005 | - | YouTube | In welchem Jahr wurde YouTube gegründet? | In which year was YouTube founded?
+
+# --- Geografie (bewusst wenig) ---
+10000 | 50 | 8849 | m;m | Mount Everest | Wie viele Meter über dem Meer liegt der Gipfel des Mount Everest? | How many metres above sea level is the summit of Mount Everest?
+4500 | 20 | 2962 | m;m | Zugspitze | Wie viele Meter über dem Meer liegt der Gipfel der Zugspitze? | How many metres above sea level is the summit of the Zugspitze?
+16000 | 100 | 10900 | m;m | Challenger Deep | Wie tief ist die tiefste bekannte Stelle im Meer ungefähr? | Roughly how deep is the deepest known point in the ocean?
+2000 | 10 | 1230 | km;km | Rhine | Wie viele Kilometer lang ist der Rhein ungefähr? | Roughly how many kilometres long is the Rhine?
+2500 | 20 | 1642 | m;m | Lake Baikal | Wie viele Meter tief ist der Baikalsee an seiner tiefsten Stelle? | How many metres deep is Lake Baikal at its deepest point?
+1500 | 10 | 979 | m;m | Angel Falls | Wie viele Meter stürzt das Wasser am Salto Ángel insgesamt in die Tiefe? | How many metres is the total drop of Angel Falls?
+35000 | 200 | 21200 | km;km | Great Wall of China | Wie lang sind alle Abschnitte der Chinesischen Mauer zusammen laut der Vermessung von 2012 ungefähr? | Roughly how long are all sections of the Great Wall of China together, according to the 2012 survey?

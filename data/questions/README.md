@@ -23,6 +23,69 @@ Fragen werden als JSON importiert (`npm run import-questions -w @openquiz/api --
 - `en-seed.json` enthält 120 englische Startfragen (10 je Kategorie) unter CC BY-SA 4.0: überwiegend Übersetzungen
   der deutschen Fragen; Deutschland-spezifische Fragen sind durch international bekannte ersetzt.
 
+## Bildfragen
+
+Fragen einer Kategorie mit Fragetyp `image` oder `zoom` haben zusätzlich `image`, alle anderen nie:
+
+```json
+{
+  "category": "<Bilderkategorie>", "text": "Welches Land hat diese Flagge?", "correct": "…", "wrong": ["…", "…", "…"],
+  "image": {
+    "file": "<32 Hex-Zeichen>.webp", "alt": "Flagge mit drei senkrechten Streifen", "width": 640, "height": 427,
+    "license": "CC BY-SA 4.0", "author": "Name", "title": "Titel der Vorlage",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:…", "modified": true
+  }
+}
+```
+
+`file`, `alt`, `width`, `height` und `license` sind Pflicht, `author` bei allen Lizenzen außer `PD` und `CC0 1.0`.
+Zoomfragen haben außerdem `focus`: `[x, y]` als Anteil von Breite und Höhe, dort beginnt der
+Ausschnitt. `alt` darf die richtige Antwort nicht nennen. Doppelt ist eine Frage nur bei gleichem Text und gleichem Bild. Regeln für
+die Datei selbst: [../images/README.md](../images/README.md).
+
+`de-bilder.json` und `en-bilder.json` sind die Kategorie „Bilderrätsel“: je 127 Flaggen (die 100 bevölkerungsreichsten
+Staaten nach Weltbank 2024 samt Taiwan und alle in Europa) und 120 Umrisse (alle Staaten ab 100.000 km² und 15 kleinere mit markanter Form). Bestehende
+Instanzen bekommen sie mit der Migration `0044_picture_puzzles.sql`.
+
+Zur selben Kategorie gehören `{de,en}-wappen.json` (36), `-logos.json` (103), `-gemaelde.json` (83 Kunstwerke) und
+`-stadtplaene.json` (46), erzeugt mit `scripts/questions/picture_more_build.py`; Migration
+`0048_more_picture_puzzles.sql`. Von den Kunstwerken fragen 60 % nach dem Titel und die übrigen nach dem Urheber;
+bestehende Instanzen stellt `0054_painting_titles.sql` um.
+
+`de-zoom.json` und `en-zoom.json` sind die Kategorie „Zoom“, je ein Foto pro Frage. Bestehende Instanzen bekommen sie mit
+der Migration `0053_zoom_category.sql`.
+
+## Reihenfolge-Fragen
+
+Fragen einer Kategorie mit Fragetyp `order` haben statt `correct` und `wrong` die vier Einträge in der richtigen Folge
+und je Eintrag den Wert, nach dem sortiert wird; die Auflösung zeigt ihn. `source` nennt, woher er stammt:
+
+```json
+{ "category": "reihenfolge", "text": "Sortiere die Filme nach Erscheinungsjahr, den ältesten zuerst.",
+  "order": ["Der weiße Hai", "Alien", "E.T.", "Titanic"], "values": ["1975", "1979", "1982", "1997"],
+  "source": "Wikidata (https://www.wikidata.org)" }
+```
+
+Ein Eintrag hat höchstens 100 Zeichen (auf dem Handy passen rund 30), ein Wert höchstens 30. Doppelt ist eine Frage nur
+bei gleichem Text und gleichen Einträgen.
+
+## Schätzfragen
+
+Fragen einer Kategorie mit Fragetyp `estimate` haben statt `correct` und `wrong` das Feld `estimate`, alle anderen nie:
+
+```json
+{
+  "category": "schaetzen", "text": "Wie viele Knochen hat …?", "source": "https://en.wikipedia.org/wiki/…",
+  "estimate": { "target": 206, "min": 80, "max": 380, "step": 2, "unit": "Knochen" }
+}
+```
+
+`target` ist der richtige Wert, `min` und `max` sind die Grenzen des Reglers, `unit` ist `null` bei Jahreszahlen und
+reinen Zahlen. Der Regler braucht 10 bis 1000 ganze Schritte. Die Lösung soll nicht regelmäßig in der Mitte liegen.
+
+`de-schaetzen.json` und `en-schaetzen.json` sind die Kategorie „Schätzen“, mit denselben Werten in beiden Sprachen.
+Bestehende Instanzen bekommen sie mit der Migration `0051_estimate_questions.sql`.
+
 ## Erstbefüllung
 
 Startet die App mit einer leeren Datenbank, importiert sie alle Dateien in diesem Ordner, freigegeben (siehe
@@ -35,8 +98,8 @@ Eine solche ist `0025_obmanns_wording.sql`: Wo „Obmanns Kinder“ dieselbe Fra
 Frage diese Fassung (Liste: `scripts/questions/data/obmanns-tausch.txt`). Die eigenen Fragen aus `de-seed.json` und
 `de-quiz.json` bleiben dabei bis auf zwei unverändert.
 Ebenso spielt `0026_food_questions.sql` die Fragen aus `de-food.json` und `en-food.json` ein, und
-`0034_sport_questions.sql` die aus `de-sport.json` und `en-sport.json` und `0042_compare_questions.sql` die aus
-`de-compare.json` und `en-compare.json`.
+`0034_sport_questions.sql` die aus `de-sport.json` und `en-sport.json`, `0042_compare_questions.sql` die aus
+`de-compare.json` und `en-compare.json` und `0047_order_questions.sql` die aus `de-order.json` und `en-order.json`.
 
 ## Zusätzliche Fragen
 
@@ -48,9 +111,14 @@ Jede Frage trägt ihre Quelle im Feld `source`.
 | `de-quiz.json` / `en-quiz.json` | 436 / 394 | Eigene Fragen nach festen Mustern (Nachbarländer und Landgrenzen, fehlende Hauptstädte, Elementsymbole und -namen, Regie, „In welchem Film nicht?“, Interpreten, Erscheinungsjahre, Autoren, „Welches Buch nicht?“, Erfinder, Herkunft von Speisen und Instrumenten, Rekorde und Flüsse, Tierfakten, Amtssprachen, Serienhauptrollen), gegen vorhandene Fragen auf Dubletten geprüft; erzeugt mit `scripts/questions/quiz_build.py` | CC BY-SA 4.0 |
 | `de-food.json` / `en-food.json` | 128 / 112 | Eigene Fragen zu Essen und Trinken (Cocktails und Zutaten, Biermarken und Bierwissen, Käse, Wein, Kaffee, Küchenbegriffe, Saucen, regionale Namen in Deutschland, Österreich und der Schweiz – diese nur deutsch), erzeugt mit `scripts/questions/food_build.py` | CC BY-SA 4.0 |
 | `de-sport.json` / `en-sport.json` | 319 / 230 | Eigene Sportfragen (Mannschaftsgrößen, Zählweise, Spielzeiten, Maße und Gewichte, Begriffe, Ursprung, Trophäen, Stadien, Rennstrecken, Vereinsspitznamen – diese überwiegend nur deutsch –, Sportlerinnen und Sportler), ohne Austragungsorte Olympischer Spiele und ohne Sieger und Gastgeber der Fußball-WM der Männer; erzeugt mit `scripts/questions/sport_build.py` | CC BY-SA 4.0 |
+| `de-order.json` / `en-order.json` | 322 / 322 | Reihenfolge-Fragen aus [Wikidata](https://www.wikidata.org), Tiergewichte aus [EltonTraits 1.0](https://doi.org/10.6084/m9.figshare.c.3306933) (je zur Hälfte nach Jahreszahlen – Filme, Bücher, Spiele, Gemälde, Personen, Ereignisse, Bauwerke, Firmen, Kanzler, Präsidenten – und nach Größen – Höhen von Bergen und Bauwerken, Flächen von Ländern und Inseln, Einwohnerzahlen, Flusslängen, Filmlängen, Tiergewichte, Ordnungszahlen, Planeten, Lage von Städten), erzeugt mit `scripts/questions/order_build.py` | CC0 1.0 |
 | `de-compare.json` / `en-compare.json` | 384 / 383 | Fragen zum Vergleichen und Schätzen (Was erschien zuerst? Wie hoch ist …? Welches Land hat die meisten Einwohner?), Themen ausgewählt, Jahre und Zahlen aus [Wikidata](https://www.wikidata.org) (Stand 22.12.2026); erzeugt mit `scripts/questions/compare_build.py` | CC0 1.0 |
 | `de-learnclash.json` / `en-learnclash.json` | 51 / 69 | [LearnClash Open Trivia](https://github.com/Pluxia-GmbH/learnclash-open-trivia): kuratierte Auswahl, Antworten gekürzt, falsche Antworten ergänzt | CC BY 4.0 |
 | `de-wikidata.json` / `en-wikidata.json` | 515 / 646 | Aus [Wikidata](https://www.wikidata.org) erzeugt (Hauptstädte, Währungen, Elemente, Romane, Gemälde, Opern, Filme, Monde, Berge, Welterbe, Literaturnobelpreis, Landeshauptstädte, Flüsse) | CC0 1.0 |
+| `de-wappen.json`, `-logos.json`, `-gemaelde.json`, `-stadtplaene.json` (ebenso `en-`) | 268 / 268 | Eigene Bildfragen zu Wappen, Markenlogos und Kunstwerken ([Wikimedia Commons](https://commons.wikimedia.org/), [Wikidata](https://www.wikidata.org)) und Stadtplänen ([© OpenStreetMap](https://www.openstreetmap.org/copyright)) | Fragen CC BY-SA 4.0; Bilder gemeinfrei, einige Wappen CC BY-SA, Stadtpläne ODbL 1.0 |
+| `de-bilder.json` / `en-bilder.json` | 247 / 247 | Eigene Bildfragen zu Flaggen ([Wikimedia Commons](https://commons.wikimedia.org/)) und Länderumrissen ([Natural Earth](https://www.naturalearthdata.com/), Grenzen in deutscher Sicht); Bilder gemeinfrei, erzeugt mit `scripts/questions/picture_build.py` | Fragen CC BY-SA 4.0, Bilder gemeinfrei |
+| `de-schaetzen.json` / `en-schaetzen.json` | 280 / 280 | Eigene Schätzfragen (Körper, Tiere, Gewichte, Preise und Kosten, Technik, Sport, Kultur, Jahreszahlen), Werte mit der englischen [Wikipedia](https://en.wikipedia.org/) abgeglichen, Artikel je Frage in `source`; erzeugt mit `scripts/questions/estimate_build.py` | CC BY-SA 4.0 |
+| `de-zoom.json` / `en-zoom.json` | 653 / 653 | Eigene Zoomfragen zu Fotos von [Wikimedia Commons](https://commons.wikimedia.org/) (Tiere, Bauwerke, Landschaften, Obst, Gemüse, Speisen, Pflanzen, Instrumente, Werkzeug, Dinge, Fahrzeuge), erzeugt mit `scripts/questions/zoom_build.py` | Fragen CC BY-SA 4.0, Fotos je Bild (PD, CC0, CC BY, CC BY-SA) |
 | `en-opentdb.json` | 2349 | [Open Trivia Database](https://opentdb.com), nur geprüfte Fragen; ohne zeitabhängige, „All of the above“- und sehr spezielle Popkultur-Fragen | CC BY-SA 4.0 |
 | `de-opentdb.json` | 1229 | Open Trivia Database, ins Deutsche übersetzt (deutsche Werktitel, metrische Einheiten) und für ein deutsches Publikum ausgewählt | CC BY-SA 4.0 |
 | `de-quizfragen.json` | 477 | [nicoruti/quizfragen](https://github.com/nicoruti/quizfragen), gesammelt aus Wer-wird-Millionär-Nachbauten (Patrick-DE/OOT_WWM, PatrikLeg/WerWirdMillionaer); Schweizer Schreibweise angepasst, falsche Lösungen der Vorlage korrigiert | **unklar** (keine Lizenzangabe) |

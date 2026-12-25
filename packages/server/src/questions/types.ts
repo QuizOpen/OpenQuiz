@@ -1,8 +1,9 @@
-import type { Role, ReportReason } from '@openquiz/core';
+import type { Estimate, Role, ReportReason } from '@openquiz/core';
 import type { Db } from '../db/types';
 import { DomainError } from '../errors';
 import type { Message, MessageParams } from '../messages';
 import type { QuestionStats } from '../stats/types';
+import type { QuestionImage } from './images';
 
 export type QuestionErrorCode =
   | 'forbidden'
@@ -30,15 +31,32 @@ export interface QuestionDeps {
 
 export interface QuestionContent {
   text: string;
-  answers: [string, string, string, string];
+  /** Vier Antworten; bei Schätzfragen keine. */
+  answers: string[];
+  /** Bei Schätzfragen ohne Bedeutung (0). */
   correctIndex: number;
   source: string | null;
+  /** Nur bei Bildfragen. Ein Beitrag kann den Alternativtext ändern, das Bild nicht. */
+  image: QuestionImage | null;
+  /** Nur bei **Schätzfragen**: richtiger Wert und Regler. */
+  estimate: Estimate | null;
+  /**
+   * Nur bei Reihenfolge-Fragen: der Wert je Eintrag (Jahr, Höhe …). `answers` steht dann in der richtigen Folge,
+   * `correctIndex` ist 0.
+   */
+  values: string[] | null;
 }
 
 export interface QuestionInput extends Partial<Pick<QuestionContent, 'source'>> {
   text: string;
   answers: string[];
   correctIndex: number;
+  /** Neuer Alternativtext einer Bildfrage; ohne Angabe bleibt der bisherige. */
+  imageAlt?: string | null;
+  /** Richtiger Wert und Regler einer Schätzfrage; `answers` bleibt dann leer. */
+  estimate?: Estimate | null;
+  /** Werte einer Reihenfolge-Frage; ohne Angabe bleiben bei einer Korrektur die bisherigen. */
+  values?: string[] | null;
 }
 
 export { QUESTION_STATUSES, type QuestionStatus } from '@openquiz/core';

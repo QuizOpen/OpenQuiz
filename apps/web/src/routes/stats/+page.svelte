@@ -45,6 +45,10 @@
 
   const share = (n: number) => (stats && stats.played ? pct(n / stats.played) : pct(null));
   const marked = $derived(stats ? highlights(stats.categories) : { top: [], flop: [] });
+  /** Ein älterer selbst betriebener Server liefert `mastery` noch nicht; dort zählten die richtigen Antworten. */
+  const mastery = $derived(
+    stats?.mastery ?? stats?.categories.map((c) => ({ categoryId: c.categoryId, name: c.name, count: c.correct })) ?? [],
+  );
   const tone = (c: PlayerStats['categories'][number]) => (marked.top.includes(c) ? 'top' : marked.flop.includes(c) ? 'flop' : '');
   const tiles = $derived(
     stats
@@ -158,7 +162,7 @@
         {/if}
       </section>
 
-      {#if stats.categories.length}<MasteryList categories={stats.categories} />{/if}
+      {#if mastery.length}<MasteryList categories={mastery} />{/if}
 
       <section class="card stack">
         <h2>{t('ps.choices')}</h2>

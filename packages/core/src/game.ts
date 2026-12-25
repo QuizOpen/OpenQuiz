@@ -1,4 +1,6 @@
 import { GAME_CONFIG } from './config';
+import { acceptedZoomMs, pointFor, type DuelKind, type Point } from './duel';
+import { ORDERINGS } from './ordering';
 import type { PoolQuestion } from './selection';
 
 export type Slot = 0 | 1;
@@ -12,6 +14,8 @@ export interface AnswerRecord {
   choice: number | null;
   correct: boolean;
   elapsedMs: number;
+  /** Nur bei Schätzfragen: der gewählte Wert, `null` bei Zeitablauf. `choice` ist dort immer `null`. */
+  estimate?: number | null;
 }
 
 export interface RoundState {
@@ -166,9 +170,21 @@ export function slotOf(state: GameState, playerId: string): Slot {
   return slot;
 }
 
+/** Der Punkt für die Antwort des Spielers auf diese Frage; sie muss gegeben sein. */
+export function answerPoint(state: GameState, roundIndex: number, questionIndex: number, slot: Slot): Point {
+  const round = state.rounds[roundIndex]!;
+  return pointFor(
+    round.questions[questionIndex]!,
+    round.answers[slot][questionIndex]!,
+    round.answers[other(slot)][questionIndex],
+    state.status !== 'active',
+  );
+}
+
+/** Die entschiedenen Punkte; offene zählen noch nicht. */
 export function scores(state: GameState): [number, number] {
   const total = (slot: Slot) =>
-    state.rounds.reduce((sum, r) => sum + r.answers[slot].filter((a) => a.correct).length, 0);
+    state.rounds.reduce((sum, r, ri) => sum + r.answers[slot].filter((_, qi) => answerPoint(state, ri, qi, slot) === true).length, 0);
   return [total(0), total(1)];
 }
 
@@ -280,6 +296,14 @@ export function questionTimeLeft(state: GameState, now: number): number | null {
   return Math.max(0, GAME_CONFIG.secondsPerQuestion * 1000 - (now - state.questionStartedAt));
 }
 
+/** Was eine Antwort außer der gewählten Position mitbringt. */
+export interface AnswerExtra {
+  /** Schätzfrage: der gewählte Wert; fehlt er, gilt die Antwort als Zeitablauf. */
+  estimate?: number;
+  /** Zoomfrage: die vom Client gemessene Antwortzeit. */
+  clientMs?: number;
+}
+
 export interface AnswerResult {
   correct: boolean;
   timedOut: boolean;
@@ -287,35 +311,40 @@ export interface AnswerResult {
 }
 
 /**
- * Beantwortet die gestartete Frage. `choice` ist der gespeicherte Antwort-Index (0..3) oder `null`
- * ohne Antwort. Die Zeit misst die Partie selbst seit `startQuestion`; nach Limit plus Toleranz zählt
- * die Antwort als falsch.
+ * Beantwortet die gestartete Frage. `choice` ist der gespeicherte Antwort-Index (0..3), bei Reihenfolge-Fragen die
+ * Nummer der Folge (0..23), oder `null` ohne Antwort; eine Schätzfrage hat keine Position, ihr Wert steht in `extra`.
+ * Die Zeit misst die Partie selbst seit `startQuestion`; nach Limit plus Toleranz zählt die Antwort als falsch.
  */
 export function answerQuestion(
   state: GameState,
   slot: Slot,
   choice: number | null,
   now: number,
+  extra: AnswerExtra = {},
 ): { state: GameState; result: AnswerResult } {
-  const { roundIndex, questionIndex } = openQuestion(state, slot);
+  const { roundIndex, questionIndex, question } = openQuestion(state, slot);
+  const estimating = question.duel === 'estimate';
   if (state.questionStartedAt === null) throw new GameRuleError('Die Frage wurde noch nicht gestartet', 'invalid_state');
-  if (choice !== null && (!Number.isInteger(choice) || choice < 0 || choice >= GAME_CONFIG.answersPerQuestion)) {
-    throw new GameRuleError('Ungültige Antwort');
-  }
+  const choices = question.ordering ? ORDERINGS : GAME_CONFIG.answersPerQuestion;
+  const validChoice = choice === null || (!estimating && Number.isInteger(choice) && choice >= 0 && choice < choices);
+  const validEstimate = extra.estimate === undefined || (estimating && Number.isFinite(extra.estimate));
+  if (!validChoice || !validEstimate) throw new GameRuleError('Ungültige Antwort');
   const elapsedMs = Math.max(0, now - state.questionStartedAt);
 
   const next = clone(state);
   const round = next.rounds[roundIndex]!;
-  const question = round.questions[questionIndex]!;
   const limit = GAME_CONFIG.secondsPerQuestion * 1000 + GAME_CONFIG.graceMs;
-  const timedOut = choice === null || elapsedMs > limit;
-  const correct = !timedOut && choice === question.correctIndex;
+  const given = estimating ? extra.estimate !== undefined : choice !== null;
+  const timedOut = !given || elapsedMs > limit;
+  const correct = !timedOut && !estimating && choice === question.correctIndex;
+  const measuredMs = question.duel === 'zoom' ? acceptedZoomMs(elapsedMs, extra.clientMs) : elapsedMs;
 
   round.answers[slot].push({
     questionId: question.id,
     choice: timedOut ? null : choice,
     correct,
-    elapsedMs: Math.min(elapsedMs, limit),
+    elapsedMs: Math.min(measuredMs, limit),
+    ...(estimating ? { estimate: timedOut ? null : extra.estimate! } : {}),
   });
   next.lastActivityAt = now;
   next.reminderSent = false;
@@ -410,10 +439,12 @@ export interface PlayerRoundView {
   categoryChoices: string[];
   categoryId: string | null;
   questionIds: string[];
-  /** Eigene Antworten inklusive der richtigen Antwort der bereits beantworteten Fragen. */
-  myAnswers: (AnswerRecord & { correctIndex: number })[];
+  /** Art der Duellfragen dieser Runde, sonst `null`. */
+  duel: DuelKind | null;
+  /** Eigene Antworten inklusive der richtigen Antwort (bei Schätzfragen `target`) der beantworteten Fragen. */
+  myAnswers: (AnswerRecord & { correctIndex: number; point: Point; target?: number })[];
   /** Antworten des Gegners auf die Fragen, die man selbst schon beantwortet hat; `null` vor der eigenen ersten Antwort. */
-  opponentAnswers: AnswerRecord[] | null;
+  opponentAnswers: (AnswerRecord & { point: Point })[] | null;
 }
 
 export interface PlayerView {
@@ -428,22 +459,28 @@ export interface PlayerView {
 }
 
 export function toPlayerView(state: GameState, slot: Slot): PlayerView {
-  const rounds = state.rounds.map((round): PlayerRoundView => {
+  const rounds = state.rounds.map((round, roundIndex): PlayerRoundView => {
     const mine = round.answers[slot];
+    const theirs = other(slot);
+    const point = (s: Slot, questionIndex: number) => answerPoint(state, roundIndex, questionIndex, s);
     return {
       chooser: round.chooser,
       categoryChoices: [...round.categoryChoices],
       categoryId: round.categoryId,
       questionIds: round.questions.map((q) => q.id),
-      myAnswers: mine.map((a, i) => ({ ...a, correctIndex: round.questions[i]!.correctIndex })),
-      opponentAnswers: mine.length > 0 ? round.answers[other(slot)].slice(0, mine.length).map((a) => ({ ...a })) : null,
+      duel: round.questions[0]?.duel ?? null,
+      myAnswers: mine.map((a, i) => {
+        const { correctIndex, target } = round.questions[i]!;
+        return { ...a, correctIndex, point: point(slot, i), ...(target === undefined ? {} : { target }) };
+      }),
+      opponentAnswers: mine.length > 0 ? round.answers[theirs].slice(0, mine.length).map((a, i) => ({ ...a, point: point(theirs, i) })) : null,
     };
   });
   // Punktestand nur aus sichtbaren Antworten, damit er nichts vorab verrät.
   const visible: [number, number] = [0, 0];
   for (const r of rounds) {
-    visible[slot] += r.myAnswers.filter((a) => a.correct).length;
-    if (r.opponentAnswers) visible[other(slot)] += r.opponentAnswers.filter((a) => a.correct).length;
+    visible[slot] += r.myAnswers.filter((a) => a.point === true).length;
+    if (r.opponentAnswers) visible[other(slot)] += r.opponentAnswers.filter((a) => a.point === true).length;
   }
   return {
     id: state.id,

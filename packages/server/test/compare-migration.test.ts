@@ -42,7 +42,8 @@ describe('Migration 0042 (Vergleichen und Schätzen)', () => {
       );
       const byText = (a: string[], b: string[]) => a[0]!.localeCompare(b[0]!);
       expect(stored.rows.map((r) => [r.text, r.category_id, r.right]).sort(byText)).toEqual(
-        file.questions.map((q) => [q.text, q.category, q.correct]).sort(byText),
+        // Vergleichsfragen haben vier Antworten; `correct` fehlt nur anderen Fragetypen.
+        file.questions.map((q) => [q.text, q.category, q.correct!]).sort(byText),
       );
     }
   });

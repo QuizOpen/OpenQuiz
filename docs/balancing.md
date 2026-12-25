@@ -20,7 +20,7 @@ Wie stark jede Ursache wirkt, ist offen. Die Messungen unten klären das, bevor 
 
 ## Schritt 0: Messen (vor jeder Änderung)
 
-Nach ein bis zwei Wochen Spielbetrieb mit dem Antwortprotokoll auf der Produktionsdatenbank ausführen. Die Kennzahl selbst zeigt der Admin-Bereich; diese Abfragen zerlegen sie in die Ursachen.
+Nach ein bis zwei Wochen Spielbetrieb mit dem Antwortprotokoll auf der Produktionsdatenbank ausführen. Die Kennzahl selbst zeigt der Admin-Bereich; diese Abfragen zerlegen sie in die Ursachen. Schätzfragen haben keine Trefferquote: Sobald es welche gibt, in jeder Abfrage `duel IS DISTINCT FROM 'estimate'` ergänzen.
 
 ```sql
 -- 1. Wählervorteil: Trefferquote in selbst gewählten gegenüber fremd gewählten Kategorien (Zufallspartien)

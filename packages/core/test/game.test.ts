@@ -378,7 +378,7 @@ describe('Spieleransicht', () => {
 
     for (let n = 1; n <= 3; n++) {
       ({ state: g } = answer(g, 1, 1, 3, 1));
-      expect(toPlayerView(g, 1).rounds[0]!.opponentAnswers).toEqual(g.rounds[0]!.answers[0].slice(0, n));
+      expect(toPlayerView(g, 1).rounds[0]!.opponentAnswers).toMatchObject(g.rounds[0]!.answers[0].slice(0, n));
     }
   });
 
@@ -405,5 +405,26 @@ describe('Spieleransicht', () => {
     for (let i = 0; i < 3; i++) ({ state: g } = answer(g, 0, 1, 2, 1));
     expect(toPlayerView(g, 1).scores).toEqual([0, 0]);
     expect(toPlayerView(g, 0).scores).toEqual([3, 0]);
+  });
+});
+
+describe('Reihenfolge-Fragen', () => {
+  const ordering = () => questionsFor(CATS[0]!, 0).map((q) => ({ ...q, ordering: true }));
+  const open = () => startQuestion(chooseCategory(newGame(), 0, CATS[0]!, ordering(), 0), 0, 0);
+
+  it('richtig ist nur die Folge 0; jede andere der 24 zählt als falsch', () => {
+    expect(answerQuestion(open(), 0, 0, 1).result).toMatchObject({ correct: true, correctIndex: 0 });
+    expect(answerQuestion(open(), 0, 23, 1).result).toMatchObject({ correct: false, timedOut: false });
+    expect(() => answerQuestion(open(), 0, 24, 1)).toThrow('Ungültige Antwort');
+  });
+
+  it('lässt dieselbe Zeit wie jede Frage', () => {
+    const late = GAME_CONFIG.secondsPerQuestion * 1000 + GAME_CONFIG.graceMs + 1;
+    expect(answerQuestion(open(), 0, 0, late).result).toMatchObject({ correct: false, timedOut: true });
+  });
+
+  it('lässt bei Fragen mit vier Antworten weiter nur 0 bis 3 zu', () => {
+    const g = startQuestion(chooseCategory(newGame(), 0, CATS[0]!, questionsFor(CATS[0]!), 0), 0, 0);
+    expect(() => answerQuestion(g, 0, 4, 1)).toThrow('Ungültige Antwort');
   });
 });

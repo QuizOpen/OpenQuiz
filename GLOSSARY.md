@@ -20,8 +20,24 @@ _Avoid_: Spielmodus, Modus, Fragenformat
 Was in einer **Partie** über den Sieg entscheidet: einer je richtig beantworteter Frage, bei **Duellfragen** höchstens einer je Frage.
 _Avoid_: Score
 
+**Bildfrage**:
+Eine Frage mit Bild. Das Bild liefert OpenQuiz selbst unter einem Namen aus, der nichts verrät; Bildfragen legt nur das Projekt an.
+_Avoid_: Fotofrage, Medienfrage
+
+**Bildnachweis**:
+Urheber, Lizenz, Titel und Quelle eines Bilds. Während der Frage steht davon nur, was die Lizenz verlangt; der Rest folgt mit der Antwort.
+_Avoid_: Credit, Attribution, Copyright-Zeile
+
+**Alternativtext**:
+Die Beschreibung des Bilds einer **Bildfrage** für Screenreader. Er nennt die Lösung nicht.
+_Avoid_: Alt-Text, Bildunterschrift
+
+**Reihenfolge-Frage**:
+Eine Frage mit vier **Einträgen**, die der **Spieler** nacheinander antippend sortiert; den **Punkt** gibt es nur, wenn alle vier am richtigen Platz stehen. Jeder Eintrag hat einen **Wert** (etwa das Jahr), den erst die Auflösung zeigt.
+_Avoid_: Sortierfrage, Ranking-Frage
+
 **Duellfrage**:
-Eine Frage, deren **Punkt** vom Vergleich beider **Spieler** abhängt und deshalb erst feststeht, wenn beide geantwortet haben. Bei Gleichstand bekommen ihn beide.
+Eine Frage, deren **Punkt** vom Vergleich beider **Spieler** abhängt und deshalb erst feststeht, wenn beide geantwortet haben. Bei Gleichstand bekommen ihn beide; endet die **Partie** vorher, bekommt ihn, wer geantwortet hat (beim Zoom nur richtig).
 _Avoid_: Vergleichsfrage, Battle-Frage
 
 **Schätzfrage**:
@@ -31,6 +47,10 @@ _Avoid_: Schätzspiel, Schätzmodus
 **Zoomfrage**:
 Eine **Duellfrage** zu einem Bild, dessen Ausschnitt sich weitet; den **Punkt** bekommt, wer schneller richtig antwortet.
 _Avoid_: Zoom-Modus, Bilderraten
+
+**Auflösung**:
+Was ein **Spieler** über eine beantwortete Frage erfährt: die richtige Lösung, die Antworten beider und wer den **Punkt** hat, gleich nach der Antwort und später im Rückblick.
+_Avoid_: Feedback, Ergebnis (meint den Ausgang der **Partie**)
 
 **Zug**:
 Die Handlung, die gerade ein **Spieler** schuldet: eine **Kategorie** wählen oder die Fragen der **Runde** beantworten.

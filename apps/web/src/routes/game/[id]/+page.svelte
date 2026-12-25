@@ -12,14 +12,21 @@
   import { NEWS_CATEGORY_ID, SPARKLES_ICON } from '#lib/categoryIcons.ts';
   import { fireConfetti } from '#lib/confetti.ts';
   import DuelStage from '#lib/DuelStage.svelte';
+  import EstimateResult from '#lib/EstimateResult.svelte';
+  import EstimateSlider from '#lib/EstimateSlider.svelte';
   import InviteShare from '#lib/InviteShare.svelte';
   import NotifyPrompt from '#lib/NotifyPrompt.svelte';
   import { notifications, watchTurns } from '#lib/notifications.svelte.ts';
   import { session } from '#lib/session.svelte.ts';
   import { MAX_REPORT_COMMENT } from '@openquiz/core';
-  import { REPORT_REASON_KEYS, categoryName, reportReason as reasonLabel, t } from '#lib/i18n.svelte.ts';
+  import { REPORT_REASON_KEYS, categoryName, i18n, reportReason as reasonLabel, t } from '#lib/i18n.svelte.ts';
   import { browserClock, createTurn, emptyTurnView } from '#lib/turn.ts';
+  import { markOf, revealOutcome, revealReview, seconds, type Reveal } from '#lib/reveal.ts';
   import NextGame from '#lib/NextGame.svelte';
+  import QuestionImage from '#lib/QuestionImage.svelte';
+  import OrderPick from '#lib/OrderPick.svelte';
+  import OrderSolution from '#lib/OrderSolution.svelte';
+  import { solvedEntries } from '#lib/order.ts';
   import { awaitsOthers, waitPollDelay } from '#lib/poll.ts';
 
   const id = $derived(page.params.id ?? '');
@@ -38,7 +45,7 @@
     {
       load: () => api('GET', '/games/:id', { params: { id } }),
       startQuestion: () => api('GET', '/games/:id/question', { params: { id } }),
-      answer: (choice) => api('POST', '/games/:id/answer', { params: { id }, body: { choice } }),
+      answer: (choice, estimate, clientMs) => api('POST', '/games/:id/answer', { params: { id }, body: { choice, estimate, clientMs } }),
       chooseCategory: (categoryId) => api('POST', '/games/:id/category', { params: { id }, body: { categoryId } }),
     },
     browserClock,
@@ -73,15 +80,17 @@
         await load();
         unchangedPolls = pollKey() === before ? unchangedPolls + 1 : 0;
       }
+      if (document.visibilityState === 'visible') refreshReview();
       schedulePoll();
     }, waitPollDelay(unchangedPolls));
   }
 
   /** Fragen abgeschlossener Runden, ohne Zeitdruck meldbar/korrigierbar. */
   type ReviewQ = ApiOutput<'GET', '/games/:id/rounds/:round/review'>['questions'][number];
-  let reviews = $state<Record<number, ReviewQ[]>>({});
-  /** Wie viele Antworten des Gegners beim Laden des Rückblicks bekannt waren; spielt er weiter, wird neu geladen. */
-  let reviewedWith: Record<number, number> = {};
+  /** `over`: ob die Partie beim Laden zu Ende war; gehört zu den Fragen, sonst widerspräche ein alter Stand dem neuen. */
+  let reviews = $state<Record<number, { questions: ReviewQ[]; over: boolean }>>({});
+  /** Für welchen Stand der Partie je Rückblick geladen wurde (Antworten des Gegners und Status). */
+  let loadedFor: Record<number, string> = {};
   let openRound = $state<number | null>(null);
   let reportReason = $state<Record<string, string>>({});
   let reportComment = $state<Record<string, string>>({});
@@ -95,6 +104,7 @@
   const myTurn = $derived(!!turn && turn.slot === mySlot);
   const catName = (cid: string | null) => categoryName(cid, (cid && detail?.categories[cid]) || '');
   const inviteLink = $derived(detail?.inviteCode ? inviteUrl(detail.inviteCode) : '');
+  const over = $derived(detail?.status === 'finished' || detail?.status === 'forfeited');
 
   async function forfeit() {
     if (!confirm(t('game.confirmForfeit'))) return;
@@ -125,23 +135,41 @@
     }
   }
 
-  async function toggleRound(i: number) {
-    if (openRound === i) {
-      openRound = null;
-      return;
-    }
-    openRound = i;
-    const theirs = view?.rounds[i]?.opponentAnswers?.length ?? 0;
-    if (reviews[i] && reviewedWith[i] === theirs) return;
+  function toggleRound(i: number) {
+    openRound = openRound === i ? null : i;
+  }
+
+  async function loadReview(i: number, stateKey: string) {
+    loadedFor[i] = stateKey;
+    const ended = over;
     try {
       const res = await api('GET', '/games/:id/rounds/:round/review', { params: { id, round: i } });
-      reviews = { ...reviews, [i]: res.questions };
-      reviewedWith[i] = theirs;
+      // Eine überholte Antwort darf keine neuere überschreiben.
+      if (loadedFor[i] === stateKey) reviews = { ...reviews, [i]: { questions: res.questions, over: ended } };
     } catch (e) {
+      if (loadedFor[i] !== stateKey) return;
+      delete loadedFor[i];
+      // Was schon dasteht, bleibt stehen; der Takt von `schedulePoll` versucht es wieder, auch nach dem Ende der Partie.
+      if (reviews[i]) return;
       fail(e);
       openRound = null;
     }
   }
+
+  /** Lädt den aufgeklappten Rückblick, wenn er fehlt oder veraltet ist. */
+  function refreshReview() {
+    const i = openRound;
+    if (i === null || !detail) return;
+    const stateKey = `${view?.rounds[i]?.opponentAnswers?.length ?? 0} ${detail.status}`;
+    if (loadedFor[i] !== stateKey) void loadReview(i, stateKey);
+  }
+
+  $effect(() => {
+    // Neu prüfen, wenn auf- oder zugeklappt wird oder sich die Partie ändert.
+    void openRound;
+    void detail;
+    untrack(refreshReview);
+  });
 
   async function report(q: ReviewQ) {
     try {
@@ -161,7 +189,15 @@
       JSON.stringify({
         questionId: q.questionId,
         categoryId: q.categoryId,
-        content: { text: q.text, answers: q.answers, correctIndex: q.correctIndex, source: null },
+        content: {
+          text: q.text,
+          answers: q.estimate ? [] : q.answers,
+          correctIndex: q.correctIndex,
+          source: null,
+          image: q.image,
+          estimate: q.estimate && { ...q.estimate, target: q.duel!.target! },
+          values: q.ordering?.values ?? null,
+        },
       }),
     );
     void goto('/contribute');
@@ -193,13 +229,21 @@
     };
   });
   /** Die drei Zeichen ●✕○ einer Runde in Worten. */
-  const marksLabel = (label: string, answers: readonly { correct: boolean }[] | null | undefined) =>
-    `${label}: ${[0, 1, 2]
-      .map((n) => {
-        const a = answers?.[n];
-        return t(a ? (a.correct ? 'game.markRight' : 'game.markWrong') : 'game.markOpen');
-      })
-      .join(', ')}`;
+  /** Zeichen, Farbe und Vorlesetext je Antwort in der Rundenübersicht. */
+  const MARKS = {
+    unplayed: { sign: '○', cls: 'muted', label: 'game.markOpen' },
+    point: { sign: '●', cls: 'pill-ok', label: 'game.markRight' },
+    miss: { sign: '✕', cls: 'pill-bad', label: 'game.markWrong' },
+    pending: { sign: '◐', cls: '', label: 'game.markPending' },
+  } as const;
+  const marksLabel = (label: string, answers: readonly { correct: boolean; point?: boolean | null }[] | null | undefined) =>
+    `${label}: ${[0, 1, 2].map((n) => t(MARKS[markOf(answers?.[n])].label)).join(', ')}`;
+
+  const shown = $derived(feedback ? revealOutcome(feedback) : null);
+  /** Ergebnis und Punkt einer Zoomfrage, am Bild an der Stelle der Restzeit. */
+  const zoomVerdict = $derived(
+    shown?.oneSentence ? { text: shown.oneSentence.map((key) => t(key, { name: opponentName })).join(' · '), mark: shown.mark } : null,
+  );
 
   /*
    * Fokus im Spiel: Knöpfe verschwinden, während der Zug weiterläuft. Jede neue Frage bekommt den Fokus, damit
@@ -256,7 +300,7 @@
     turnFlow.dispose();
     Object.assign(ui, emptyTurnView());
     reviews = {};
-    reviewedWith = {};
+    loadedFor = {};
     openRound = null;
     reportReason = {};
     reportComment = {};
@@ -280,7 +324,7 @@
   });
 
   const result = $derived.by(() => {
-    if (!view || !(detail?.status === 'finished' || detail?.status === 'forfeited')) return null;
+    if (!view || !over) return null;
     if (view.winner === 'draw') return { text: t('game.draw'), cls: '' };
     return view.winner === mySlot ? { text: t('game.won'), cls: 'pill-ok' } : { text: t('game.lost'), cls: 'pill-bad' };
   });
@@ -335,6 +379,12 @@
   {/if}
 {/snippet}
 
+{#snippet reviewOpponent(line: Reveal['opponentLine'])}
+  {#if line}
+    <p class="muted small opp-timeout"><span class="pin-inline"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={20} /></span>{t(line, { name: opponentName })}</p>
+  {/if}
+{/snippet}
+
 {#snippet roundCells(r: NonNullable<typeof view>['rounds'][number], i: number, reviewable: boolean)}
   <span class="muted">{i + 1}</span>
   <span class="cname">
@@ -343,10 +393,10 @@
     {#if reviewable}<span class="chev" aria-hidden="true">›</span>{/if}
   </span>
   <span class="marks" role="img" aria-label={marksLabel(t('game.yourAnswers'), r.myAnswers)}>
-    {#each [0, 1, 2] as n (n)}{@const a = r.myAnswers[n]}<span class={a ? (a.correct ? 'pill-ok' : 'pill-bad') : 'muted'}>{a ? (a.correct ? '●' : '✕') : '○'}</span>{/each}
+    {#each [0, 1, 2] as n (n)}{@const m = MARKS[markOf(r.myAnswers[n])]}<span class={m.cls}>{m.sign}</span>{/each}
   </span>
   <span class="marks" role="img" aria-label={marksLabel(t('game.opponentAnswers'), r.opponentAnswers)}>
-    {#each [0, 1, 2] as n (n)}{@const a = r.opponentAnswers?.[n]}<span class={a ? (a.correct ? 'pill-ok' : 'pill-bad') : 'muted'}>{a ? (a.correct ? '●' : '✕') : '○'}</span>{/each}
+    {#each [0, 1, 2] as n (n)}{@const m = MARKS[markOf(r.opponentAnswers?.[n])]}<span class={m.cls}>{m.sign}</span>{/each}
   </span>
 {/snippet}
 
@@ -412,7 +462,7 @@
     {#if question}
       <!-- Vor dem Ergebnis: Die Auflösung der letzten Frage bleibt stehen, auch wenn die Partie schon vorbei ist. -->
       {@const n = question.questionIndex + 1}
-      <div class="turnview">
+      <div class="turnview" class:pictured={!!question.image} class:zooming={question.duel === 'zoom'}>
         <div class="path" role="img" aria-label={t('game.questionOf', { n, total: question.totalQuestions })}>
           {#each { length: question.totalQuestions }, i}
             {#if i}<span class="link" class:done={i < n}></span>{/if}
@@ -431,32 +481,67 @@
           <!-- Steht leer bereit, damit die Warnung angesagt wird, sobald sie erscheint. -->
           <p class="sr-only" role="status">{!feedback && timeLeft > 0 && timeLeft <= 5 ? t('game.timeAlmostUp') : ''}</p>
           <h2 class:long={question.text.length > LONG_QUESTION} tabindex="-1" use:focusQuestion>{question.text}</h2>
-          <span class="secs" role="progressbar" aria-label={t('game.timeLeft')} aria-valuetext={t('game.seconds', { n: Math.ceil(timeLeft) })} aria-valuemin="0" aria-valuemax={question.secondsLimit} aria-valuenow={Math.ceil(timeLeft)}>{Math.ceil(timeLeft)} s</span>
+          {#if question.image}
+            {#key question.questionId}
+              <div class="qimage">
+                <QuestionImage
+                  image={question.image}
+                  credit={feedback?.imageCredit ?? question.image.credit}
+                  zoom={question.duel === 'zoom' ? { from: ui.zoomFrom, revealed: !!feedback, onshown: turnFlow.imageShown } : null}
+                  reserveCredit />
+              </div>
+            {/key}
+          {/if}
+          {#if zoomVerdict}
+            <!-- Angesagt wird der Satz in der Auflösung darunter, dort steht der Bereich schon bereit. -->
+            <span class="secs verdict {zoomVerdict.mark}" aria-hidden="true">{zoomVerdict.text}</span>
+          {:else}
+            <span class="secs" role="progressbar" aria-label={t('game.timeLeft')} aria-valuetext={t('game.seconds', { n: Math.ceil(timeLeft) })} aria-valuemin="0" aria-valuemax={question.secondsLimit} aria-valuenow={Math.ceil(timeLeft)}>{Math.ceil(timeLeft)} s</span>
+          {/if}
         </div>
 
         <div class="stack" aria-live="polite">
-          <ol class="answers">
-            {#each question.answers as text, i (i)}
-              {@const mine = !!feedback && feedback.choice === i}
-              {@const theirs = !!feedback?.opponent && feedback.opponent.choice === i}
-              {@const right = !!feedback && i === feedback.correctIndex}
-              {@const wrong = !!feedback && i === feedback.choice && !feedback.correct}
-              <li>
-                <button class="answer" class:ok={right} class:bad={wrong} class:crowded={mine && theirs} aria-disabled={busy || !!feedback} onclick={() => { played = true; void turnFlow.answer(i); }}
-                  ><span class="node" aria-hidden="true">{right ? '✓' : wrong ? '✕' : LETTERS[i]}</span><span class="text">{text}{#if right || wrong}<span class="sr-only">{` (${t(right ? 'game.answerRight' : 'game.answerWrong')})`}</span>{/if}</span>{#if mine || theirs}<span class="pins"
-                      >{#if mine}<span class="pin"><Avatar id={me.id} avatar={me.avatar} flame={me.flame} size={32} label={t('game.youChose')} /></span>{/if}{#if theirs}<span class="pin theirs"
-                          ><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={32} label={t('game.opponentChose', { name: opponentName })} /></span
-                        >{/if}</span
-                    >{/if}</button>
-              </li>
-            {/each}
-          </ol>
-          {#if feedback}
-            <p class={feedback.correct ? 'pill-ok' : 'pill-bad'}>
-              {feedback.correct ? t('game.correct') : feedback.timedOut ? t('game.timeUp') : t('game.wrong')}
-            </p>
-            {#if feedback.opponent && feedback.opponent.choice === null}
-              <p class="muted opp-timeout"><span class="pin-inline"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={24} /></span>{t('game.opponentTimedOut', { name: opponentName })}</p>
+          {#if question.estimate && feedback}
+            {#if feedback.duel}<EstimateResult scale={question.estimate} duel={feedback.duel} {me} {opponent} />{/if}
+          {:else if question.estimate}
+            <EstimateSlider scale={question.estimate} value={ui.guess} {busy} onchange={(v) => (ui.guess = v)} onsubmit={() => { played = true; void turnFlow.answer(null); }} />
+          {:else if question.ordering}
+            {#if feedback?.solution}
+              {@const mine = Array.isArray(feedback.choice) ? feedback.choice : null}
+              <OrderSolution entries={solvedEntries(question.answers, feedback.solution.values, feedback.solution.order, mine)} />
+            {:else}
+              {#key question.questionId}
+                <OrderPick answers={question.answers} {busy} onsubmit={(order) => { played = true; void turnFlow.answer(order); }} />
+              {/key}
+            {/if}
+          {:else}
+            <ol class="answers">
+              {#each question.answers as text, i (i)}
+                {@const mine = !!feedback && feedback.choice === i}
+                {@const theirs = !!feedback?.opponent && feedback.opponent.choice === i}
+                {@const right = !!feedback && i === feedback.correctIndex}
+                {@const wrong = !!feedback && i === feedback.choice && !feedback.correct}
+                <li>
+                  <button class="answer" class:ok={right} class:bad={wrong} class:crowded={mine && theirs} aria-disabled={busy || !!feedback || (question.duel === 'zoom' && ui.zoomFrom === null)} onclick={() => { played = true; void turnFlow.answer(i); }}
+                    ><span class="node" aria-hidden="true">{right ? '✓' : wrong ? '✕' : LETTERS[i]}</span><span class="text">{text}{#if right || wrong}<span class="sr-only">{` (${t(right ? 'game.answerRight' : 'game.answerWrong')})`}</span>{/if}</span>{#if mine || theirs}<span class="pins"
+                        >{#if mine}{@const time = shown?.times.mine}<span class="pin"><Avatar id={me.id} avatar={me.avatar} flame={me.flame} size={32} label={t('game.youChose')} />{#if time != null}<span class="ptime">{seconds(time, i18n.lang)}</span>{/if}</span>{/if}{#if theirs}{@const time = shown?.times.theirs}<span class="pin theirs"
+                            ><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={32} label={t('game.opponentChose', { name: opponentName })} />{#if time != null}<span class="ptime">{seconds(time, i18n.lang)}</span>{/if}</span
+                          >{/if}</span
+                      >{/if}</button>
+                </li>
+              {/each}
+            </ol>
+            {#if question.duel === 'zoom' && !feedback}<p class="muted zoom-hint">{t('zoom.hint')}</p>{/if}
+          {/if}
+          {#if feedback && shown}
+            {#if zoomVerdict}
+              <p class="sr-only">{zoomVerdict.text}</p>
+            {:else}
+              {#if shown.verdict}<p class={feedback.correct ? 'pill-ok' : 'pill-bad'}>{t(shown.verdict)}</p>{/if}
+              {#if shown.pointLine}<p class="muted duel-point">{t(shown.pointLine, { name: opponentName })}</p>{/if}
+            {/if}
+            {#if shown.opponentLine}
+              <p class="muted opp-timeout"><span class="pin-inline"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={24} /></span>{t(shown.opponentLine, { name: opponentName })}</p>
             {/if}
           {/if}
         </div>
@@ -584,21 +669,38 @@
             </button>
             {#if openRound === i}
               <div class="review">
-                {#each reviews[i] ?? [] as q, qi (q.questionId)}
+                {#each reviews[i]?.questions ?? [] as q, qi (q.questionId)}
+                  {@const r = revealReview(q, reviews[i]!.over)}
                   <div class="rq">
                     <p class="qtext"><span class="muted">{qi + 1}.</span> {q.text}</p>
-                    <ul class="ans">
-                      {#each q.answers as text, n (n)}
-                        <li class:ok={n === q.correctIndex} class:bad={n === q.myChoice && !q.correct} class:theirs={q.opponentAnswer?.choice === n}>
-                          {text}{#if n === q.correctIndex}&nbsp;✓{/if}{#if n === q.myChoice}&nbsp;<span class="muted">{t('game.yourChoice')}</span>{/if}
-                          {#if q.opponentAnswer?.choice === n}<span class="rpin"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={22} label={t('game.opponentChose', { name: opponentName })} /></span>{/if}
-                        </li>
-                      {/each}
-                    </ul>
-                    {#if q.myChoice === null}<p class="muted small">{t('game.timeUp')}</p>{/if}
-                    {#if q.opponentAnswer && q.opponentAnswer.choice === null}
-                      <p class="muted small opp-timeout"><span class="pin-inline"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={20} /></span>{t('game.opponentTimedOut', { name: opponentName })}</p>
+                    {#if q.image}<div class="rimage"><QuestionImage image={q.image} credit={q.image.credit} /></div>{/if}
+                    {#if q.estimate && q.duel}
+                      <EstimateResult scale={q.estimate} duel={q.duel} {me} {opponent} />
+                    {:else if q.ordering}
+                      <OrderSolution entries={solvedEntries(q.answers, q.ordering.values, [0, 1, 2, 3], q.ordering.mine)} />
+                      <!-- Hat der Gegner sortiert, steht seine Zeile direkt an der Folge. -->
+                      {#if q.ordering.theirs}{@render reviewOpponent(r.opponentLine)}{/if}
+                    {:else}
+                      <ul class="ans">
+                        {#each q.answers as text, n (n)}
+                          {@const mine = n === q.myChoice}
+                          {@const theirs = q.opponentAnswer?.choice === n}
+                          {@const myTime = mine ? r.times.mine : null}
+                          {@const theirTime = theirs ? r.times.theirs : null}
+                          <li class:ok={n === q.correctIndex} class:bad={mine && !q.correct}>
+                            <span class="rtext">{text}{#if n === q.correctIndex}&nbsp;✓{/if}</span>
+                            {#if mine || theirs}<span class="rpins"
+                                >{#if mine}<span class="rpin"><Avatar id={me.id} avatar={me.avatar} flame={me.flame} size={22} label={t('game.youChose')} />{#if myTime !== null}<span class="ptime">{seconds(myTime, i18n.lang)}</span>{/if}</span>{/if}{#if theirs}<span class="rpin"><Avatar id={opponent.id} avatar={opponent.avatar} flame={opponent.flame} size={22} label={t('game.opponentChose', { name: opponentName })} />{#if theirTime !== null}<span class="ptime">{seconds(theirTime, i18n.lang)}</span>{/if}</span>{/if}</span
+                              >{/if}
+                          </li>
+                        {/each}
+                      </ul>
                     {/if}
+                    {#if r.pointLine}<p class="muted small duel-point">{t(r.pointLine, { name: opponentName })}</p>{/if}
+                    {#if !q.estimate && r.timedOut}
+                      <p class="muted small opp-timeout"><span class="pin-inline"><Avatar id={me.id} avatar={me.avatar} flame={me.flame} size={20} /></span>{t('game.timeUp')}</p>
+                    {/if}
+                    {#if !q.ordering?.theirs}{@render reviewOpponent(r.opponentLine)}{/if}
                     {#if reportState[q.questionId]}
                       <p class="pill-ok small">{t('game.thanksReport')}{reportState[q.questionId] === 'locked' ? t('game.underReview') : ''}</p>
                     {:else if reporting === q.questionId}
@@ -678,11 +780,33 @@
   .qcat { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--primary); }
   .question h2 { margin: 0; max-width: 100%; font-size: 1.35rem; font-weight: 500; line-height: 1.3; overflow-wrap: break-word; hyphens: auto; }
   .question h2.long { font-size: 1.15rem; }
+  /* Das Bild bekommt, was Kopf, Frage und vier Antworten vom Schirm übrig lassen. */
+  .qimage { --image-height: clamp(6rem, 100dvh - 39.5rem, 30vh); max-width: 100%; }
+  .zooming .qimage { --image-height: clamp(7rem, 100dvh - 40rem, 36vh); width: 100%; display: grid; justify-items: center; }
+  .pictured .question { padding-bottom: 1.1rem; }
+  .rimage { --image-height: 9rem; }
+  .zoom-hint { margin: 0; text-align: center; font-size: 0.85rem; }
   .secs { position: absolute; bottom: -0.75rem; background: var(--bg); border-radius: 999px; padding: 0 0.7rem; font-size: 1.1rem; font-variant-numeric: tabular-nums; color: var(--primary); }
+  /*
+   * Statt der Restzeit: Ergebnis und Punkt der Zoomfrage, die Farbe folgt dem Punkt. Einzeilig, sonst verdeckt der
+   * Satz den Bildnachweis; ein langer Name steht am Ende und wird gekürzt.
+   */
+  .verdict { max-width: calc(100% - 1rem); margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-block: 0.1rem; border: 1.5px solid currentColor; font-size: 0.95rem; font-weight: 700; line-height: 1.35; }
+  .verdict.point { color: var(--ok); }
+  .verdict.miss { color: var(--bad); }
+  .verdict.pending { color: var(--text); }
   .answers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
   .answers li { display: grid; }
   .answer { position: relative; display: flex; align-items: center; gap: 0.9rem; min-height: 3.6rem; padding: 0.55rem 3.25rem 0.55rem 0.8rem; font-weight: 500; }
   .answer:active:not([aria-disabled='true']) { transform: scale(0.98); }
+  /* Niedrige Handys: Bildfragen rücken zusammen, damit alle vier Antworten ohne Scrollen erreichbar sind. */
+  @media (max-height: 700px) {
+    .pictured, .pictured .answers { gap: 0.4rem; }
+    .pictured .question { gap: 0.35rem; min-height: 0; padding-top: 0.75rem; padding-bottom: 1.1rem; }
+    .pictured .answer { min-height: 2.9rem; padding-top: 0.3rem; padding-bottom: 0.3rem; }
+    .pictured .qimage { --image-height: clamp(6rem, 100dvh - 32rem, 30vh); }
+    .zooming .qimage { --image-height: clamp(6.5rem, 100dvh - 33.5rem, 36vh); }
+  }
   .node { flex: none; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--primary) 45%, transparent); background: var(--card); font-size: 0.85rem; color: var(--primary); }
   .ok .node { background: var(--ok); border-color: var(--ok); color: var(--card); font-weight: 800; }
   .bad .node { border-color: var(--bad); color: var(--bad); }
@@ -700,8 +824,13 @@
   /* Die eigene Wahl erscheint sofort, die des Gegners kurz danach. */
   .pin { transform: scale(0); animation: pin-pop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) 0.1s forwards; }
   .pin.theirs { animation-delay: 0.35s; }
-  .ans li.theirs { position: relative; padding-right: 1.9rem; }
-  .rpin { position: absolute; right: 0.2rem; top: 50%; transform: translateY(-50%); line-height: 0; }
+  /* Zoomfrage: die Antwortzeit unter dem Avatar. */
+  .pin, .rpin { display: grid; justify-items: center; }
+  .ptime { font-size: 0.7rem; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--muted); }
+  .duel-point { margin: 0; }
+  /* Passt die Antwort nicht in einer Zeile neben die Avatare, rutschen diese darunter, statt ein Wort zu zerteilen. */
+  .rtext { flex: 1 1 auto; min-width: 0; }
+  .rpins { display: flex; gap: 0.15rem; margin-left: auto; line-height: 0; }
   .waiting { display: flex; align-items: center; gap: 1.4rem; }
   .waiting h2 { margin: 0; }
   .thinker { position: relative; line-height: 0; flex: none; }
@@ -752,7 +881,13 @@
   /* ●, ✕ und ○ sind verschieden breit; jedes Zeichen bekommt dieselbe Zelle. */
   .marks > span { width: 1.1rem; text-align: center; }
   .cname { display: flex; align-items: center; gap: 0.45rem; min-width: 0; }
-  .ctext { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ctext { min-width: 0; overflow-wrap: break-word; hyphens: auto; }
+  /* Schmale Handys: engere Spalten, damit die Kategorienamen ungetrennt bleiben. */
+  @media (max-width: 380px) {
+    .round, button.round { gap: 0.4rem; grid-template-columns: 1.25rem minmax(0, 1fr) 3.2rem 3.2rem; }
+    .cname { gap: 0.3rem; }
+    .marks > span { width: 1rem; }
+  }
   button.round { font: inherit; font-weight: 400; width: 100%; text-align: left; background: transparent; color: var(--text); border: 0; border-radius: 8px; padding: 0.25rem 0.5rem; cursor: pointer; }
   button.round:hover, button.round.open { background: var(--bg); }
   .chev { display: inline-block; margin-left: 0.25rem; color: var(--muted); transition: transform 0.15s ease; }
@@ -761,8 +896,9 @@
   .rq { display: grid; gap: 0.35rem; padding: 0.25rem 0; font-size: 0.9rem; }
   .qtext { margin: 0; font-weight: 600; }
   .small { margin: 0; font-size: 0.85rem; }
-  .ans { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; }
-  .ans li { padding: 0.25rem 0.45rem; border-radius: 6px; border: 1px solid var(--border); font-size: 0.85rem; }
+  .ans { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.25rem; }
+  /* Lange Wörter brechen um, sonst schieben sie den Rückblick aus der Karte. */
+  .ans li { display: flex; flex-wrap: wrap; align-items: center; align-content: flex-start; column-gap: 0.25rem; padding: 0.25rem 0.45rem; border-radius: 6px; border: 1px solid var(--border); font-size: 0.85rem; overflow-wrap: break-word; hyphens: auto; }
   .ans li.ok { background: var(--ok-bg); border-color: var(--ok); }
   .ans li.bad { background: var(--bad-bg); border-color: var(--bad); }
   .actions { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }

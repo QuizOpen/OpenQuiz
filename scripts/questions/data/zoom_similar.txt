@@ -1,0 +1,293 @@
+# Motive der Kategorie „Zoom“, die sich im Ausschnitt verwechseln lassen, gelesen von scripts/questions/zoom_build.py.
+#
+# Je Zeile deutsche Namen aus zoom.txt, mit Komma getrennt: gleiche Farbe, Struktur oder Form. Die falschen Antworten
+# einer Zoomfrage sind drei Motive, die mit der Lösung in einer Zeile stehen; ein Motiv darf in mehreren Zeilen stehen.
+# Jedes Motiv mit Startpunkt braucht mindestens drei passende, sonst bricht das Skript ab. Passend heißt: dieselbe
+# Gruppe; Tiere (außer Vögeln) auch aus den anderen Tiergruppen; Gegenstände auch Werkzeuge, Instrumente, Fahrzeuge.
+# Namen, die es zweimal gibt, stehen als gruppe/Name.
+#
+# Nicht in eine Zeile gehört, was auch das ganze Bild nicht eindeutig unterscheidet (Bleistift und Buntstifte,
+# Gänseblümchen und Margerite, Xylophon und Marimba, Crêpe und Pfannkuchen, Curry und Gulasch), was zugleich
+# zutrifft (ein Kondor ist auch ein Geier, neben den Schlüsseln liegt ein Vorhängeschloss) oder was das Foto nicht hergibt (vom Cello sind nur Steg und Schalllöcher
+# zu sehen, deshalb weder Geige noch Kontrabass).
+
+# Säugetiere
+Leopard, Gepard, Jaguar, Ozelot, Schneeleopard, Luchs
+Löwe, Puma, Luchs, Tiger, Gepard
+Tiger, Leopard, Jaguar, Löwe
+Wolf, Fuchs, Hyäne, Luchs, Dachs
+Fuchs, Roter Panda, Eichhörnchen, Reh
+Braunbär, Gorilla, Bison, Wombat, Moschusochse
+Eisbär, Alpaka, Schaf, Ziege, Seehund
+Großer Panda, Dachs, Stinktier, Waschbär, Katta
+Waschbär, Roter Panda, Nasenbär, Katta, Dachs
+Zebra, Okapi, Giraffe, Gnu, Esel
+Elefant, Nashorn, Flusspferd, Tapir, Wasserbüffel
+Kamel, Alpaka, Esel, Pferd, Ziege
+Elch, Rentier, Rothirsch, Reh
+Steinbock, Gämse, Ziege, Impala, Gnu
+Reh, Impala, Gämse, Rothirsch, Känguru
+Bison, Yak, Moschusochse, Wasserbüffel, Gnu
+Kuh, Pferd, Schwein, Esel, Yak
+Gorilla, Schimpanse, Orang-Utan, Gibbon
+Mandrill, Nasenaffe, Orang-Utan, Gibbon, Schimpanse
+Koboldmaki, Katta, Siebenschläfer, Gibbon, Chinchilla
+Faultier, Koala, Orang-Utan, Gibbon, Ameisenbär
+Koala, Wombat, Känguru, Chinchilla
+Känguru, Feldhase, Erdferkel, Wombat
+Igel, Stachelschwein, Gürteltier, Wildschwein, Ameisenbär
+Ameisenbär, Erdferkel, Gürteltier, Tapir
+Wildschwein, Warzenschwein, Schwein, Erdferkel, Tapir
+Biber, Otter, Seehund, Capybara, Schnabeltier
+Walross, Seehund, Flusspferd, Elefant, Delfin
+Delfin, Orca, Weißer Hai, Buckelwal, Seehund
+Capybara, Biber, Meerschweinchen, Wombat, Hamster
+Hamster, Meerschweinchen, Chinchilla, Siebenschläfer, Feldhase
+Eichhörnchen, Siebenschläfer, Chinchilla, Hamster
+Otter, Frettchen, Biber, Maulwurf, Erdmännchen
+Erdmännchen, Frettchen, Nasenbär, Feldhase
+Tasmanischer Teufel, Wombat, Maulwurf, Frettchen, Braunbär
+Flughund, Koboldmaki, Fuchs, Chinchilla
+
+# Vögel
+Flamingo, Roter Ibis, Ara, Kakadu
+Pfau, Eisvogel, Bienenfresser, Mandarinente, Stockente
+Ara, Tukan, Eisvogel, Bienenfresser, Wellensittich
+Uhu, Schneeeule, Steinadler, Turmfalke, Kuckuck
+Weißkopfseeadler, Steinadler, Turmfalke, Geier, Sekretär
+Weißkopfseeadler, Steinadler, Kondor, Sekretär
+Papageitaucher, Pinguin, Blaufußtölpel, Möwe, Elster
+Tukan, Nashornvogel, Papageitaucher, Schuhschnabel
+Storch, Schwan, Pelikan, Möwe, Graugans, Kakadu
+Storch, Graureiher, Marabu, Kronenkranich, Schuhschnabel, Sekretär, Flamingo
+Strauß, Emu, vogel/Kiwi, Truthahn, Marabu
+Rotkehlchen, Stieglitz, Specht, Spatz, Eisvogel
+Amsel, Blaumeise, Elster, Spatz, Stieglitz, Kuckuck
+Kolibri, Eisvogel, Bienenfresser, Wellensittich, Blaumeise
+Wiedehopf, Specht, Bienenfresser, Kronenkranich, Stieglitz
+Stockente, Mandarinente, Graugans, Kormoran, Schwan
+Kormoran, Amsel, Kondor, Elster
+Hahn, Truthahn, Pfau, Mandarinente
+
+# Reptilien und Amphibien
+Chamäleon, Grüner Leguan, Gecko, Waran, Zauneidechse
+Krokodil, Waran, Grüner Leguan, Klapperschlange
+Kobra, Python, Klapperschlange, Blindschleiche
+Meeresschildkröte, Landschildkröte, Gürteltier, Krokodil
+Laubfrosch, Pfeilgiftfrosch, Erdkröte, Chamäleon, Gecko
+Feuersalamander, Axolotl, Kammmolch, Pfeilgiftfrosch, Erdkröte
+
+# Meerestiere
+Clownfisch, Feuerfisch, Kaiserfisch, Papageifisch, Koi
+Kugelfisch, Muräne, Hecht, Mondfisch, Papageifisch
+Regenbogenforelle, Hecht, Koi, Papageifisch
+Weißer Hai, Hammerhai, Walhai, Buckelwal, Orca, Mantarochen
+Mondfisch, Walhai, Mantarochen, Kugelfisch
+Krake, Sepia, Nautilus, Qualle, Seeanemone
+Seestern, Seeigel, Koralle, Seeanemone, Nacktschnecke (Meer)
+Seepferdchen, Feuerfisch, Nacktschnecke (Meer), Koralle, Muräne
+Hummer, Krabbe, Skorpion, Vogelspinne
+Nautilus, Weinbergschnecke, Sepia, Nacktschnecke (Meer)
+
+# Insekten und Spinnen
+Honigbiene, Hummel, Wespe, Stubenfliege
+Tagpfauenauge, Schwalbenschwanz, Monarchfalter, Admiral
+Marienkäfer, Feuerwanze, Rosenkäfer, Hirschkäfer, Nashornkäfer
+Hirschkäfer, Nashornkäfer, Rosenkäfer, Ameise, Skorpion
+Gottesanbeterin, Heuschrecke, Stabschrecke, Zikade
+Libelle, Stubenfliege, Zikade, Stechmücke, Wespe
+Vogelspinne, Kreuzspinne, Skorpion, Ameise, Tausendfüßer
+Ameise, Wespe, Feuerwanze, Stechmücke
+Weinbergschnecke, Tausendfüßer, Landschildkröte, Nacktschnecke (Meer)
+
+# Bauwerke
+Kölner Dom, Notre-Dame de Paris, Stephansdom, Mailänder Dom, Westminster Abbey, Sagrada Família
+Big Ben, Astronomische Uhr in Prag, Schiefer Turm von Pisa, Turm von Belém, Holstentor
+Petersdom, Kapitol in Washington, Sacré-Cœur, Frauenkirche Dresden, Dom von Florenz, Pantheon
+Reichstagsgebäude, Kapitol in Washington, Weißes Haus, Buckingham Palace, Semperoper, Walhalla
+Taj Mahal, Hagia Sophia, Blaue Moschee, Scheich-Zayid-Moschee, Felsendom
+Basilius-Kathedrale, Markusdom, Hawa Mahal, Palácio da Pena, Sagrada Família
+Alhambra, Dogenpalast, Hawa Mahal, Markusdom, Goldener Tempel
+Goldener Tempel, Shwedagon-Pagode, Kinkaku-ji, Wat Arun, Felsendom
+Angkor Wat, Borobudur, Wat Arun, Tikal, Shwedagon-Pagode
+Verbotene Stadt, Himmelstempel, Burg Himeji, Kinkaku-ji, Potala-Palast
+Schloss Neuschwanstein, Burg Eltz, Wartburg, Heidelberger Schloss, Schloss Chambord, Palácio da Pena
+Windsor Castle, Edinburgh Castle, Eilean Donan Castle, Mont-Saint-Michel, Alcatraz, Heidelberger Schloss
+Schloss Versailles, Schloss Schönbrunn, Schloss Sanssouci, Dresdner Zwinger, El Escorial, Buckingham Palace
+Metéora-Klöster, Mont-Saint-Michel, Potala-Palast, Petra, Machu Picchu
+Kolosseum, Akropolis, Pont du Gard, Porta Nigra, Löwentor von Mykene, Engelsburg
+Stonehenge, Löwentor von Mykene, Pyramiden von Gizeh, Machu Picchu, Moai auf der Osterinsel
+Pyramiden von Gizeh, Sphinx von Gizeh, Chichén Itzá, Tikal, Abu Simbel
+Brandenburger Tor, Arc de Triomphe, Porta Nigra, Holstentor, Lincoln Memorial
+Lincoln Memorial, Walhalla, Pantheon, Akropolis, Brandenburger Tor
+Freiheitsstatue, Christus der Erlöser, Hermannsdenkmal, Völkerschlachtdenkmal, Mount Rushmore
+Mount Rushmore, Sphinx von Gizeh, Abu Simbel, Moai auf der Osterinsel, Terrakotta-Armee
+Trevi-Brunnen, Dresdner Zwinger, Mount Rushmore, Völkerschlachtdenkmal
+Eiffelturm, CN Tower, Berliner Fernsehturm, Space Needle, Atomium
+Burj Khalifa, Empire State Building, Chrysler Building, Taipei 101, Petronas Towers, CN Tower
+Flatiron Building, Empire State Building, Chrysler Building, Reichstagsgebäude
+Elbphilharmonie, Guggenheim-Museum Bilbao, Burj al Arab, Marina Bay Sands, Atomium, Opernhaus Sydney
+Opernhaus Sydney, Lotustempel, Guggenheim-Museum Bilbao, Gateway Arch
+Tower Bridge, Golden Gate Bridge, Brooklyn Bridge, Viadukt von Millau, Gateway Arch
+Karlsbrücke, Rialtobrücke, Kapellbrücke, Pont du Gard, Tower Bridge
+Chinesische Mauer, Machu Picchu, Edinburgh Castle, Pont du Gard
+Parlamentsgebäude in Budapest, Westminster Abbey, Reichstagsgebäude, Mailänder Dom, Big Ben
+
+# Landschaften
+Matterhorn, Kilimandscharo, Fuji, Mount Everest, Tafelberg
+Grand Canyon, Uluru, Monument Valley, Tafelberg
+Niagarafälle, Victoriafälle, Plitvicer Seen, Halong-Bucht
+Cliffs of Moher, Giant's Causeway, Königsstuhl auf Rügen, Bastei, Halong-Bucht
+
+# Obst und Nüsse
+Erdbeere, Himbeere, Johannisbeere, Cranberry, Kirsche
+Brombeere, Heidelbeere, Himbeere, Weintraube, Pflaume
+Zitrone, Limette, Orange, Pampelmuse, Kumquat
+Orange, Aprikose, Pfirsich, Kaki, Mango, Kumquat
+Banane, Zitrone, Quitte, Birne, Karambole
+Apfel, Birne, Quitte, Stachelbeere, Limette
+obst/Kiwi, Feige, Stachelbeere, Passionsfrucht, Karambole
+Litschi, Rambutan, Drachenfrucht, Granatapfel, Mangostan
+Durian, Jackfrucht, Ananas, Rambutan, Litschi
+Granatapfel, Feige, Passionsfrucht, Papaya, Wassermelone
+Papaya, Mango, Kaki, Pfirsich
+Walnuss, Erdnuss, Haselnuss, Mandel, Cashew, Pistazie
+Haselnuss, Esskastanie, Dattel, Kokosnuss, Mangostan
+Kokosnuss, Litschi, Drachenfrucht, Pampelmuse, Mangostan
+Physalis, Aprikose, Kumquat, Kirsche, Kaki
+Apfel, Kirsche, Pfirsich, Birne
+
+# Gemüse
+Brokkoli, Romanesco, Blumenkohl, Rosenkohl, Artischocke
+Rotkohl, Wirsing, Rosenkohl, Pak Choi, Chicorée
+Spargel, Lauch, Sellerie, Rhabarber, Fenchel
+Fenchel, Pak Choi, Chicorée, Kohlrabi, Lauch
+Gurke, Zucchini, Okra, Grüne Bohne, Erbse
+Erbse, Olive, Rosenkohl, Avocado
+Paprika, Chili, Tomate, Radieschen, Rhabarber
+Aubergine, Avocado, Olive, Rote Bete, Rotkohl
+Karotte, Kürbis, Süßkartoffel, Paprika
+Kartoffel, Süßkartoffel, Ingwer, Rote Bete, Kohlrabi
+Zwiebel, Knoblauch, Fenchel, Kohlrabi, Rote Bete
+Radieschen, Rote Bete, Zwiebel, Kohlrabi
+Mais, Erbse, Spargel, Okra, Romanesco
+
+# Speisen
+Brezel, Croissant, Baguette, Zimtschnecke, Churros
+Waffel, Pfannkuchen, Croissant, Apfelstrudel
+Waffel, Crêpe, Croissant, Apfelstrudel
+Tiramisu, Schwarzwälder Kirschtorte, Käsekuchen, Baumkuchen, Crème brûlée
+Donut, Muffin, Macarons, Lebkuchen, Zimtschnecke
+Schokolade, Lebkuchen, Tiramisu, Schwarzwälder Kirschtorte
+Baklava, Baumkuchen, Apfelstrudel, Lasagne
+Speiseeis, Crème brûlée, Käsekuchen, Macarons
+Spaghetti, Lasagne, Ravioli, Gnocchi, Ramen
+Paella, Risotto, Curry, Pizza
+Paella, Risotto, Gulasch, Käsefondue
+Hummus, Guacamole, Käsefondue, Curry, Risotto
+Dim Sum, Ravioli, Frühlingsrolle, Knödel, Gnocchi
+Burrito, Taco, Döner Kebab, Frühlingsrolle, Hamburger
+Currywurst, Weißwurst, Hotdog, Salami
+Pommes frites, Falafel, Churros, Frühlingsrolle, Popcorn
+Tofu, Käse, Knödel, Sauerkraut, Popcorn
+Käse, Käsefondue, Tofu, Salami
+Spiegelei, Käsefondue, Sauerkraut, Pfannkuchen, Crème brûlée
+Pizza, Lasagne, Paella, Salami
+Sushi, Dim Sum, Frühlingsrolle, Macarons
+Falafel, Knödel, Lebkuchen
+
+# Blumen
+Sonnenblume, Löwenzahn, Ringelblume, Narzisse, Gerbera
+Gerbera, Dahlie, Chrysantheme, Sonnenblume, Ringelblume
+Rose, Pfingstrose, Nelke, Dahlie, Chrysantheme
+Margerite, Buschwindröschen, Edelweiß, Frangipani, Magnolie
+Gänseblümchen, Buschwindröschen, Schneeglöckchen, Kirschblüte
+Schneeglöckchen, Maiglöckchen, Fuchsie, blume/Fingerhut, Hyazinthe
+Lavendel, Hyazinthe, Rittersporn, blume/Fingerhut, Hortensie
+Kornblume, Enzian, Rittersporn, Clematis, Akelei
+Krokus, Schwertlilie, Clematis, Stiefmütterchen, Orchidee
+Seerose, Lotosblume, Magnolie, Pfingstrose
+Klatschmohn, Tulpe, Hibiskus, Kapuzinerkresse, Rose
+Strelitzie, Passionsblume, Orchidee, Hibiskus, Fuchsie
+Tulpe, Krokus, Narzisse, Magnolie
+Akelei, Fuchsie, Schwertlilie, Orchidee
+Kirschblüte, Magnolie, Frangipani, Hibiskus
+
+# Pflanzen und Pilze
+Fliegenpilz, Steinpilz, Pfifferling, Morchel, Champignon
+Weizen, Gerste, Hafer, Reis
+Bambus, Zuckerrohr, Schachtelhalm, Rohrkolben
+Venusfliegenfalle, Sonnentau, Kannenpflanze, Mimose
+Rafflesia, Titanwurz, Welwitschia, Kannenpflanze
+Kaktus, Aloe vera, Welwitschia, Distel
+Basilikum, Minze, Brennnessel, Bärlauch, Teepflanze
+Rosmarin, Schachtelhalm, Farn, Moos, Mimose
+Ginkgo, Klee, Efeu, Ahorn, Farn
+Kaffeepflanze, Teepflanze, Kakao, Mistel, Efeu
+Kiefernzapfen, Eichel, Kastanie, Kakao, Morchel
+Baumwolle, Distel, Rohrkolben, Mistel
+Affenbrotbaum, Ginkgo, Ahorn, Kastanie
+
+# Instrumente
+Geige, Kontrabass, Drehleier, Balalaika
+Cello, Gitarre, Mandoline, Harfe
+Gitarre, Banjo, Mandoline, Balalaika, Sitar
+Harfe, Zither, Cembalo, Klavier, Sitar
+Klavier, Cembalo, Orgel, Akkordeon, Drehleier
+Trompete, Posaune, Waldhorn, Tuba, Saxophon
+Querflöte, Klarinette, Oboe, Fagott, Blockflöte
+Blockflöte, Panflöte, Dudelsack, Orgel, Didgeridoo, Alphorn
+Pauke, Bongos, Djembe, Schlagzeug, Tamburin
+Tamburin, Triangel, Maracas, Kastagnetten, Gong
+Xylophon, Orgel, Panflöte, Klavier
+Mundharmonika, Akkordeon, Panflöte, Xylophon
+
+# Werkzeuge
+Hammer, Axt, Spitzhacke, Amboss
+Säge, Sense, Sichel, Axt, Meißel
+Zange, Pinzette, Gartenschere, Schraubenschlüssel
+Schraubendreher, Bohrer, Feile, Meißel, Lötkolben
+Wasserwaage, Messschieber, Zollstock, Maßband
+Schraubstock, Schraubzwinge, Amboss, Schraubenschlüssel
+Rechen, Spaten, Mistgabel, Spitzhacke, Schubkarre
+Hobel, Feile, Meißel, Säge, Maurerkelle
+Bohrmaschine, Lötkolben, Schraubendreher, Schraubstock
+Maurerkelle, Spaten, Sichel, Hobel
+Schubkarre, Spaten, Amboss, Schraubstock
+
+# Gegenstände
+Taschenuhr, Wecker, Kompass, Metronom, Thermometer
+Sanduhr, Glühlampe, Schneekugel, Murmeln, Lupe
+Mikroskop, Fernglas, Lupe, Kaleidoskop, Brille
+Schreibmaschine, Nähmaschine, Wählscheibentelefon, Abakus, Balkenwaage
+Balkenwaage, Glocke, Öllampe, Mörser, Teekanne
+Teekanne, Gießkanne, Öllampe, Mörser
+Würfel, Dominosteine, Schachfiguren, Puzzle, Murmeln
+Kreisel, Jo-Jo, Lenkdrachen, Quietscheente, Murmeln
+Fingerhut (Nähen), Sicherheitsnadel, Reißverschluss, Knopf, Wollknäuel
+Büroklammer, Reißzwecke, Sicherheitsnadel, Wäscheklammer, Schraube
+Zahnrad, Kugellager, Schraubenfeder, Schraube, Kette
+Stimmgabel, Hufeisen, Magnet, Schlüssel, Kette
+Vorhängeschloss, Kette, Feuerzeug, Glocke
+Pinsel, Zahnbürste, Kamm, Reißverschluss
+Bleistift, Füllfederhalter, Pinsel, Streichholz
+Buntstifte, Streichholz, Pinsel, Murmeln, Würfel
+Korkenzieher, Schneebesen, Nudelholz, Reibe, Nussknacker, Mörser
+Korkenzieher, Schraube, Schraubenfeder, Büroklammer
+Kerze, Feuerzeug, Streichholz, Öllampe, Glühlampe
+Schere, Nussknacker, Sicherheitsnadel, Zange, Gartenschere, Pinzette
+Schallplatte, Fingerkuppe, Zahnrad, Kamm
+Bienenwabe, Reibe, Kugellager, Puzzle
+Globus, Kompass, Schneekugel, Lenkdrachen
+Regenschirm, Lenkdrachen, Heißluftballon, Kreisel
+Mausefalle, Wäscheklammer, Schraubenfeder, Reibe
+
+# Fahrzeuge
+Segelschiff, Schaufelraddampfer, U-Boot, Tragflügelboot, Luftkissenboot
+Gondel, Kanu, Tragflügelboot, Segelschiff
+Heißluftballon, Luftschiff, Hubschrauber, Raumfähre, Seilbahn
+Fahrrad, Motorroller, Draisine, Rikscha
+Hochrad, Tandem, Motorroller, Draisine
+Kutsche, Rikscha, Draisine, Hochrad, Hundeschlitten
+Dampflokomotive, Straßenbahn, Seilbahn, Draisine
+Traktor, Feuerwehrauto, Straßenbahn, Dampflokomotive, Rikscha

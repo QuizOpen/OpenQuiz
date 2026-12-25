@@ -16,6 +16,7 @@ erDiagram
     accounts   ||--o{ question_reports  : "meldet"
     categories ||--o{ questions         : "enthält"
     questions  ||--o{ question_versions : "hat Fassungen"
+    images     |o--o{ question_versions : "zeigt"
     questions  ||--o{ contributions     : "betrifft"
     questions  ||--o{ question_reports  : "betrifft"
     games      ||--o{ answer_log        : "protokolliert"
@@ -125,6 +126,7 @@ erDiagram
     accounts          |o--o{ questions         : "legt an"
     questions         ||--o{ question_versions : "hat Fassungen"
     accounts          |o--o{ question_versions : "verfasst"
+    images            |o--o{ question_versions : "zeigt"
     question_versions ||--o{ contributions     : "wird vorgeschlagen"
     questions         ||--o{ contributions     : "betrifft"
     accounts          ||--o{ contributions     : "reicht ein"
@@ -158,12 +160,32 @@ erDiagram
         uuid question_id PK, FK
         integer version PK
         text text
-        text[] answers "genau 4"
-        smallint correct_index "0 bis 3"
+        text[] answers "genau 4; bei Reihenfolge-Fragen in der richtigen Folge, bei Schätzfragen leer"
+        smallint correct_index "0 bis 3; bei Reihenfolge-Fragen 0"
         text source "optional"
         text license_note "optional"
         uuid authored_by FK "optional"
         timestamptz created_at
+        text image FK "optional, nur bei Bildfragen"
+        text image_alt "optional, genau dann mit image"
+        float estimate_target "optional, richtiger Wert einer Schätzfrage"
+        float estimate_min "optional, linke Grenze des Reglers"
+        float estimate_max "optional, rechte Grenze"
+        float estimate_step "optional, Schrittweite"
+        text estimate_unit "optional, Einheit"
+        text[] answer_values "optional, genau 4: nur bei Reihenfolge-Fragen"
+    }
+    images {
+        text file PK "Name in data/images, folgt aus dem Inhalt"
+        integer width
+        integer height
+        text license
+        text author "optional"
+        text title "optional, erst nach der Antwort sichtbar"
+        text source_url "optional, erst nach der Antwort sichtbar"
+        boolean modified
+        real focus_x "optional, Startpunkt einer Zoomfrage, Anteil der Breite"
+        real focus_y "optional, ebenso der Höhe"
     }
     contributions {
         uuid id PK
@@ -263,10 +285,13 @@ erDiagram
         uuid account_id FK "optional, NULL nach Löschung"
         game_mode mode
         integer elo "optional, beim Antworten"
-        smallint choice "optional, NULL = Zeitablauf"
+        smallint choice "optional, NULL = Zeitablauf; bei Reihenfolge-Fragen Rang der Folge (0 = richtig, bis 23)"
         boolean correct
         integer elapsed_ms
         timestamptz answered_at
+        text duel "optional, zoom oder estimate"
+        float estimate "optional, gewählter Wert"
+        boolean point "nur Duellfragen, NULL = offen"
     }
     answer_tallies {
         uuid question_id PK, FK

@@ -1,0 +1,5481 @@
+{
+ "language": "de",
+ "source": "Wikidata (https://www.wikidata.org), EltonTraits 1.0 (https://doi.org/10.6084/m9.figshare.c.3306933)",
+ "license": "CC0 1.0",
+ "questions": [
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "Metropolis",
+    "Psycho",
+    "Matrix",
+    "The Dark Knight"
+   ],
+   "values": [
+    "1927",
+    "1960",
+    "1999",
+    "2008"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "Lichter der Großstadt",
+    "Casablanca",
+    "Zurück in die Zukunft",
+    "Inception"
+   ],
+   "values": [
+    "1931",
+    "1942",
+    "1985",
+    "2010"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "Meine Lieder – meine Träume",
+    "Der Pate",
+    "Kevin – Allein zu Haus",
+    "Findet Nemo"
+   ],
+   "values": [
+    "1965",
+    "1972",
+    "1990",
+    "2003"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "Vom Winde verweht",
+    "Dr. Seltsam",
+    "Der weiße Hai",
+    "Titanic"
+   ],
+   "values": [
+    "1939",
+    "1964",
+    "1975",
+    "1997"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "King Kong und die weiße Frau",
+    "Krieg der Sterne",
+    "Pulp Fiction",
+    "Die Eiskönigin"
+   ],
+   "values": [
+    "1933",
+    "1977",
+    "1994",
+    "2013"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "Alien",
+    "E.T. – Der Außerirdische",
+    "Parasite",
+    "Oppenheimer"
+   ],
+   "values": [
+    "1979",
+    "1982",
+    "2019",
+    "2023"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "Die sieben Samurai",
+    "Gladiator",
+    "Avatar",
+    "Interstellar"
+   ],
+   "values": [
+    "1954",
+    "2000",
+    "2009",
+    "2014"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "Ben Hur",
+    "Krieg der Sterne",
+    "Stirb langsam",
+    "Matrix"
+   ],
+   "values": [
+    "1959",
+    "1977",
+    "1988",
+    "1999"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "Die sieben Samurai",
+    "Zurück in die Zukunft",
+    "Titanic",
+    "Inception"
+   ],
+   "values": [
+    "1954",
+    "1985",
+    "1997",
+    "2010"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "Ben Hur",
+    "Pulp Fiction",
+    "The Dark Knight",
+    "Die Eiskönigin"
+   ],
+   "values": [
+    "1959",
+    "1994",
+    "2008",
+    "2013"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "Lichter der Großstadt",
+    "Der Pate",
+    "Kevin – Allein zu Haus",
+    "Gladiator"
+   ],
+   "values": [
+    "1931",
+    "1972",
+    "1990",
+    "2000"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "Metropolis",
+    "Meine Lieder – meine Träume",
+    "Der weiße Hai",
+    "E.T. – Der Außerirdische"
+   ],
+   "values": [
+    "1927",
+    "1965",
+    "1975",
+    "1982"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "Vom Winde verweht",
+    "Dr. Seltsam",
+    "Alien",
+    "Oppenheimer"
+   ],
+   "values": [
+    "1939",
+    "1964",
+    "1979",
+    "2023"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "Casablanca",
+    "Findet Nemo",
+    "Avatar",
+    "Parasite"
+   ],
+   "values": [
+    "1942",
+    "2003",
+    "2009",
+    "2019"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "King Kong und die weiße Frau",
+    "Psycho",
+    "Stirb langsam",
+    "Interstellar"
+   ],
+   "values": [
+    "1933",
+    "1960",
+    "1988",
+    "2014"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "King Kong und die weiße Frau",
+    "Dr. Seltsam",
+    "E.T. – Der Außerirdische",
+    "Pulp Fiction"
+   ],
+   "values": [
+    "1933",
+    "1964",
+    "1982",
+    "1994"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "Der Pate",
+    "Kevin – Allein zu Haus",
+    "Matrix",
+    "Avatar"
+   ],
+   "values": [
+    "1972",
+    "1990",
+    "1999",
+    "2009"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "Vom Winde verweht",
+    "Titanic",
+    "Gladiator",
+    "Findet Nemo"
+   ],
+   "values": [
+    "1939",
+    "1997",
+    "2000",
+    "2003"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "Metropolis",
+    "Meine Lieder – meine Träume",
+    "The Dark Knight",
+    "Parasite"
+   ],
+   "values": [
+    "1927",
+    "1965",
+    "2008",
+    "2019"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "Lichter der Großstadt",
+    "Psycho",
+    "Alien",
+    "Die Eiskönigin"
+   ],
+   "values": [
+    "1931",
+    "1960",
+    "1979",
+    "2013"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "Casablanca",
+    "Zurück in die Zukunft",
+    "Stirb langsam",
+    "Inception"
+   ],
+   "values": [
+    "1942",
+    "1985",
+    "1988",
+    "2010"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme in die Reihenfolge ihres Erscheinens, den ältesten zuerst.",
+   "order": [
+    "Ben Hur",
+    "Der weiße Hai",
+    "Interstellar",
+    "Oppenheimer"
+   ],
+   "values": [
+    "1959",
+    "1975",
+    "2014",
+    "2023"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
+   "order": [
+    "Frankenstein",
+    "Die Abenteuer des Tom Sawyer",
+    "Hundert Jahre Einsamkeit",
+    "Harry Potter und der Stein der Weisen"
+   ],
+   "values": [
+    "1818",
+    "1876",
+    "1967",
+    "1997"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
+   "order": [
+    "Robinson Crusoe",
+    "Krieg und Frieden",
+    "Der Fänger im Roggen",
+    "Der Name der Rose"
+   ],
+   "values": [
+    "1719",
+    "1869",
+    "1951",
+    "1980"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
+   "order": [
+    "Dracula",
+    "Der Zauberberg",
+    "Der kleine Prinz",
+    "Die Blechtrommel"
+   ],
+   "values": [
+    "1897",
+    "1924",
+    "1943",
+    "1959"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
+   "order": [
+    "Die Leiden des jungen Werthers",
+    "Stolz und Vorurteil",
+    "Oliver Twist",
+    "Moby-Dick"
+   ],
+   "values": [
+    "1774",
+    "1813",
+    "1839",
+    "1851"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
+   "order": [
+    "Jane Eyre",
+    "Der große Gatsby",
+    "1984",
+    "Sakrileg"
+   ],
+   "values": [
+    "1847",
+    "1925",
+    "1949",
+    "2003"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
+   "order": [
+    "Don Quijote",
+    "Gullivers Reisen",
+    "Madame Bovary",
+    "Alice im Wunderland"
+   ],
+   "values": [
+    "1605",
+    "1726",
+    "1857",
+    "1865"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
+   "order": [
+    "Die Schatzinsel",
+    "Buddenbrooks",
+    "Schöne neue Welt",
+    "Der alte Mann und das Meer"
+   ],
+   "values": [
+    "1883",
+    "1901",
+    "1932",
+    "1952"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
+   "order": [
+    "Buddenbrooks",
+    "Ulysses",
+    "Der Hobbit",
+    "Hundert Jahre Einsamkeit"
+   ],
+   "values": [
+    "1901",
+    "1922",
+    "1937",
+    "1967"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
+   "order": [
+    "Oliver Twist",
+    "Der große Gatsby",
+    "Der alte Mann und das Meer",
+    "Der Name der Rose"
+   ],
+   "values": [
+    "1839",
+    "1925",
+    "1952",
+    "1980"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
+   "order": [
+    "Frankenstein",
+    "Madame Bovary",
+    "Dracula",
+    "Ulysses"
+   ],
+   "values": [
+    "1818",
+    "1857",
+    "1897",
+    "1922"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
+   "order": [
+    "Moby-Dick",
+    "Die Schatzinsel",
+    "Der Zauberberg",
+    "Die Blechtrommel"
+   ],
+   "values": [
+    "1851",
+    "1883",
+    "1924",
+    "1959"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
+   "order": [
+    "Alice im Wunderland",
+    "Der Hobbit",
+    "1984",
+    "Harry Potter und der Stein der Weisen"
+   ],
+   "values": [
+    "1865",
+    "1937",
+    "1949",
+    "1997"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
+   "order": [
+    "Don Quijote",
+    "Schöne neue Welt",
+    "Der kleine Prinz",
+    "Sakrileg"
+   ],
+   "values": [
+    "1605",
+    "1932",
+    "1943",
+    "2003"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
+   "order": [
+    "Robinson Crusoe",
+    "Die Leiden des jungen Werthers",
+    "Jane Eyre",
+    "Krieg und Frieden"
+   ],
+   "values": [
+    "1719",
+    "1774",
+    "1847",
+    "1869"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
+   "order": [
+    "Gullivers Reisen",
+    "Stolz und Vorurteil",
+    "Die Abenteuer des Tom Sawyer",
+    "Der Fänger im Roggen"
+   ],
+   "values": [
+    "1726",
+    "1813",
+    "1876",
+    "1951"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
+   "order": [
+    "Stolz und Vorurteil",
+    "Ulysses",
+    "Der alte Mann und das Meer",
+    "Harry Potter und der Stein der Weisen"
+   ],
+   "values": [
+    "1813",
+    "1922",
+    "1952",
+    "1997"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
+   "order": [
+    "Don Quijote",
+    "Alice im Wunderland",
+    "Der große Gatsby",
+    "Der Fänger im Roggen"
+   ],
+   "values": [
+    "1605",
+    "1865",
+    "1925",
+    "1951"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bücher in die Reihenfolge ihres ersten Erscheinens, das älteste zuerst.",
+   "order": [
+    "Oliver Twist",
+    "Krieg und Frieden",
+    "Die Schatzinsel",
+    "1984"
+   ],
+   "values": [
+    "1839",
+    "1869",
+    "1883",
+    "1949"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Videospiele in die Reihenfolge ihres Erscheinens, das älteste zuerst.",
+   "order": [
+    "Pong",
+    "The Legend of Zelda",
+    "Pokémon Go",
+    "Elden Ring"
+   ],
+   "values": [
+    "1972",
+    "1986",
+    "2016",
+    "2022"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Videospiele in die Reihenfolge ihres Erscheinens, das älteste zuerst.",
+   "order": [
+    "Super Mario Bros.",
+    "SimCity",
+    "Doom",
+    "The Witcher 3: Wild Hunt"
+   ],
+   "values": [
+    "1985",
+    "1989",
+    "1993",
+    "2015"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Videospiele in die Reihenfolge ihres Erscheinens, das älteste zuerst.",
+   "order": [
+    "Pac-Man",
+    "Tomb Raider",
+    "Die Sims",
+    "Fortnite"
+   ],
+   "values": [
+    "1980",
+    "1996",
+    "2000",
+    "2017"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Videospiele in die Reihenfolge ihres Erscheinens, das älteste zuerst.",
+   "order": [
+    "Sonic the Hedgehog",
+    "Half-Life",
+    "Wii Sports",
+    "Minecraft"
+   ],
+   "values": [
+    "1991",
+    "1998",
+    "2006",
+    "2011"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Videospiele in die Reihenfolge ihres Erscheinens, das älteste zuerst.",
+   "order": [
+    "Pong",
+    "Space Invaders",
+    "Super Mario Bros.",
+    "World of Warcraft"
+   ],
+   "values": [
+    "1972",
+    "1978",
+    "1985",
+    "2004"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Videospiele in die Reihenfolge ihres Erscheinens, das älteste zuerst.",
+   "order": [
+    "Die Sims",
+    "Wii Sports",
+    "Minecraft",
+    "Pokémon Go"
+   ],
+   "values": [
+    "2000",
+    "2006",
+    "2011",
+    "2016"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Videospiele in die Reihenfolge ihres Erscheinens, das älteste zuerst.",
+   "order": [
+    "The Legend of Zelda",
+    "Tomb Raider",
+    "World of Warcraft",
+    "Elden Ring"
+   ],
+   "values": [
+    "1986",
+    "1996",
+    "2004",
+    "2022"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Videospiele in die Reihenfolge ihres Erscheinens, das älteste zuerst.",
+   "order": [
+    "Space Invaders",
+    "SimCity",
+    "Doom",
+    "The Witcher 3: Wild Hunt"
+   ],
+   "values": [
+    "1978",
+    "1989",
+    "1993",
+    "2015"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Videospiele in die Reihenfolge ihres Erscheinens, das älteste zuerst.",
+   "order": [
+    "Pac-Man",
+    "Sonic the Hedgehog",
+    "Half-Life",
+    "Fortnite"
+   ],
+   "values": [
+    "1980",
+    "1991",
+    "1998",
+    "2017"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Videospiele in die Reihenfolge ihres Erscheinens, das älteste zuerst.",
+   "order": [
+    "The Legend of Zelda",
+    "Sonic the Hedgehog",
+    "Tomb Raider",
+    "Die Sims"
+   ],
+   "values": [
+    "1986",
+    "1991",
+    "1996",
+    "2000"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Videospiele in die Reihenfolge ihres Erscheinens, das älteste zuerst.",
+   "order": [
+    "Space Invaders",
+    "Minecraft",
+    "Fortnite",
+    "Elden Ring"
+   ],
+   "values": [
+    "1978",
+    "2011",
+    "2017",
+    "2022"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Videospiele in die Reihenfolge ihres Erscheinens, das älteste zuerst.",
+   "order": [
+    "Pong",
+    "Pac-Man",
+    "Super Mario Bros.",
+    "Wii Sports"
+   ],
+   "values": [
+    "1972",
+    "1980",
+    "1985",
+    "2006"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Videospiele in die Reihenfolge ihres Erscheinens, das älteste zuerst.",
+   "order": [
+    "SimCity",
+    "Doom",
+    "World of Warcraft",
+    "Pokémon Go"
+   ],
+   "values": [
+    "1989",
+    "1993",
+    "2004",
+    "2016"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Videospiele in die Reihenfolge ihres Erscheinens, das älteste zuerst.",
+   "order": [
+    "The Legend of Zelda",
+    "Sonic the Hedgehog",
+    "Half-Life",
+    "The Witcher 3: Wild Hunt"
+   ],
+   "values": [
+    "1986",
+    "1991",
+    "1998",
+    "2015"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Videospiele in die Reihenfolge ihres Erscheinens, das älteste zuerst.",
+   "order": [
+    "Pac-Man",
+    "Super Mario Bros.",
+    "Doom",
+    "The Witcher 3: Wild Hunt"
+   ],
+   "values": [
+    "1980",
+    "1985",
+    "1993",
+    "2015"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Videospiele in die Reihenfolge ihres Erscheinens, das älteste zuerst.",
+   "order": [
+    "SimCity",
+    "Die Sims",
+    "World of Warcraft",
+    "Elden Ring"
+   ],
+   "values": [
+    "1989",
+    "2000",
+    "2004",
+    "2022"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Gemälde in die Reihenfolge ihrer Entstehung, das älteste zuerst.",
+   "order": [
+    "Mona Lisa",
+    "Das Mädchen mit dem Perlenohrring",
+    "Die Freiheit führt das Volk",
+    "Nighthawks"
+   ],
+   "values": [
+    "1503",
+    "1665",
+    "1830",
+    "1942"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Gemälde in die Reihenfolge ihrer Entstehung, das älteste zuerst.",
+   "order": [
+    "Arnolfini-Porträt",
+    "Die Geburt der Venus",
+    "Die Nachtwache",
+    "Die Beständigkeit der Erinnerung"
+   ],
+   "values": [
+    "1434",
+    "1485",
+    "1642",
+    "1931"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Gemälde in die Reihenfolge ihrer Entstehung, das älteste zuerst.",
+   "order": [
+    "Las Meninas",
+    "Die Erschießung der Aufständischen",
+    "Sternennacht",
+    "Les Demoiselles d’Avignon"
+   ],
+   "values": [
+    "1656",
+    "1814",
+    "1889",
+    "1907"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Gemälde in die Reihenfolge ihrer Entstehung, das älteste zuerst.",
+   "order": [
+    "Wanderer über dem Nebelmeer",
+    "Impression, Sonnenaufgang",
+    "Der Schrei",
+    "Guernica"
+   ],
+   "values": [
+    "1817",
+    "1872",
+    "1893",
+    "1937"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Gemälde in die Reihenfolge ihrer Entstehung, das älteste zuerst.",
+   "order": [
+    "Sixtinische Madonna",
+    "Impression, Sonnenaufgang",
+    "Sternennacht",
+    "Die Beständigkeit der Erinnerung"
+   ],
+   "values": [
+    "1512",
+    "1872",
+    "1889",
+    "1931"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Gemälde in die Reihenfolge ihrer Entstehung, das älteste zuerst.",
+   "order": [
+    "Las Meninas",
+    "Die Freiheit führt das Volk",
+    "Der Schrei",
+    "Nighthawks"
+   ],
+   "values": [
+    "1656",
+    "1830",
+    "1893",
+    "1942"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Gemälde in die Reihenfolge ihrer Entstehung, das älteste zuerst.",
+   "order": [
+    "Sixtinische Madonna",
+    "Das Mädchen mit dem Perlenohrring",
+    "Die Erschießung der Aufständischen",
+    "Les Demoiselles d’Avignon"
+   ],
+   "values": [
+    "1512",
+    "1665",
+    "1814",
+    "1907"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Gemälde in die Reihenfolge ihrer Entstehung, das älteste zuerst.",
+   "order": [
+    "Arnolfini-Porträt",
+    "Die Geburt der Venus",
+    "Mona Lisa",
+    "Wanderer über dem Nebelmeer"
+   ],
+   "values": [
+    "1434",
+    "1485",
+    "1503",
+    "1817"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Gemälde in die Reihenfolge ihrer Entstehung, das älteste zuerst.",
+   "order": [
+    "Die Nachtwache",
+    "Wanderer über dem Nebelmeer",
+    "Impression, Sonnenaufgang",
+    "Guernica"
+   ],
+   "values": [
+    "1642",
+    "1817",
+    "1872",
+    "1937"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Gemälde in die Reihenfolge ihrer Entstehung, das älteste zuerst.",
+   "order": [
+    "Arnolfini-Porträt",
+    "Las Meninas",
+    "Die Freiheit führt das Volk",
+    "Nighthawks"
+   ],
+   "values": [
+    "1434",
+    "1656",
+    "1830",
+    "1942"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Gemälde in die Reihenfolge ihrer Entstehung, das älteste zuerst.",
+   "order": [
+    "Sixtinische Madonna",
+    "Die Erschießung der Aufständischen",
+    "Der Schrei",
+    "Guernica"
+   ],
+   "values": [
+    "1512",
+    "1814",
+    "1893",
+    "1937"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Gemälde in die Reihenfolge ihrer Entstehung, das älteste zuerst.",
+   "order": [
+    "Mona Lisa",
+    "Die Nachtwache",
+    "Das Mädchen mit dem Perlenohrring",
+    "Sternennacht"
+   ],
+   "values": [
+    "1503",
+    "1642",
+    "1665",
+    "1889"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Gemälde in die Reihenfolge ihrer Entstehung, das älteste zuerst.",
+   "order": [
+    "Die Geburt der Venus",
+    "Die Freiheit führt das Volk",
+    "Les Demoiselles d’Avignon",
+    "Die Beständigkeit der Erinnerung"
+   ],
+   "values": [
+    "1485",
+    "1830",
+    "1907",
+    "1931"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Gemälde in die Reihenfolge ihrer Entstehung, das älteste zuerst.",
+   "order": [
+    "Arnolfini-Porträt",
+    "Das Mädchen mit dem Perlenohrring",
+    "Die Erschießung der Aufständischen",
+    "Impression, Sonnenaufgang"
+   ],
+   "values": [
+    "1434",
+    "1665",
+    "1814",
+    "1872"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Florence Nightingale",
+    "Sigmund Freud",
+    "Pablo Picasso",
+    "Marilyn Monroe"
+   ],
+   "values": [
+    "1820",
+    "1856",
+    "1881",
+    "1926"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Marco Polo",
+    "Martin Luther",
+    "Marie Curie",
+    "Nelson Mandela"
+   ],
+   "values": [
+    "1254",
+    "1483",
+    "1867",
+    "1918"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Gaius Iulius Caesar",
+    "Johannes Gutenberg",
+    "Charles Darwin",
+    "Martin Luther King"
+   ],
+   "values": [
+    "100 v. Chr.",
+    "1400",
+    "1809",
+    "1929"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Galileo Galilei",
+    "Johann Sebastian Bach",
+    "Wolfgang Amadeus Mozart",
+    "Karl Marx"
+   ],
+   "values": [
+    "1564",
+    "1685",
+    "1756",
+    "1818"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Isaac Newton",
+    "Vincent van Gogh",
+    "Albert Einstein",
+    "Frida Kahlo"
+   ],
+   "values": [
+    "1643",
+    "1853",
+    "1879",
+    "1907"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Leonardo da Vinci",
+    "William Shakespeare",
+    "Ludwig van Beethoven",
+    "Mahatma Gandhi"
+   ],
+   "values": [
+    "1452",
+    "1564",
+    "1770",
+    "1869"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Karl der Große",
+    "Christoph Kolumbus",
+    "Napoleon Bonaparte",
+    "Neil Armstrong"
+   ],
+   "values": [
+    "742",
+    "1451",
+    "1769",
+    "1930"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Christoph Kolumbus",
+    "Wolfgang Amadeus Mozart",
+    "Albert Einstein",
+    "Martin Luther King"
+   ],
+   "values": [
+    "1451",
+    "1756",
+    "1879",
+    "1929"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Marco Polo",
+    "Napoleon Bonaparte",
+    "Charles Darwin",
+    "Sigmund Freud"
+   ],
+   "values": [
+    "1254",
+    "1769",
+    "1809",
+    "1856"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Isaac Newton",
+    "Karl Marx",
+    "Marie Curie",
+    "Frida Kahlo"
+   ],
+   "values": [
+    "1643",
+    "1818",
+    "1867",
+    "1907"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Gaius Iulius Caesar",
+    "Martin Luther",
+    "Mahatma Gandhi",
+    "Nelson Mandela"
+   ],
+   "values": [
+    "100 v. Chr.",
+    "1483",
+    "1869",
+    "1918"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Karl der Große",
+    "Galileo Galilei",
+    "Florence Nightingale",
+    "Vincent van Gogh"
+   ],
+   "values": [
+    "742",
+    "1564",
+    "1820",
+    "1853"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Leonardo da Vinci",
+    "William Shakespeare",
+    "Ludwig van Beethoven",
+    "Pablo Picasso"
+   ],
+   "values": [
+    "1452",
+    "1564",
+    "1770",
+    "1881"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Johannes Gutenberg",
+    "Johann Sebastian Bach",
+    "Sigmund Freud",
+    "Marilyn Monroe"
+   ],
+   "values": [
+    "1400",
+    "1685",
+    "1856",
+    "1926"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Karl der Große",
+    "Isaac Newton",
+    "Charles Darwin",
+    "Neil Armstrong"
+   ],
+   "values": [
+    "742",
+    "1643",
+    "1809",
+    "1930"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Gaius Iulius Caesar",
+    "Marco Polo",
+    "Leonardo da Vinci",
+    "Nelson Mandela"
+   ],
+   "values": [
+    "100 v. Chr.",
+    "1254",
+    "1452",
+    "1918"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "William Shakespeare",
+    "Wolfgang Amadeus Mozart",
+    "Karl Marx",
+    "Albert Einstein"
+   ],
+   "values": [
+    "1564",
+    "1756",
+    "1818",
+    "1879"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Johann Sebastian Bach",
+    "Florence Nightingale",
+    "Vincent van Gogh",
+    "Martin Luther King"
+   ],
+   "values": [
+    "1685",
+    "1820",
+    "1853",
+    "1929"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Personen nach ihrer Geburt in die richtige Reihenfolge, die älteste zuerst.",
+   "order": [
+    "Martin Luther",
+    "Ludwig van Beethoven",
+    "Mahatma Gandhi",
+    "Neil Armstrong"
+   ],
+   "values": [
+    "1483",
+    "1770",
+    "1869",
+    "1930"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Schwarzer Tod",
+    "Eroberung von Konstantinopel",
+    "Untergang der Titanic",
+    "Zweiter Weltkrieg"
+   ],
+   "values": [
+    "1346",
+    "1453",
+    "1912",
+    "1939"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Schlacht bei Hastings",
+    "Großer Brand von London",
+    "Amerikanischer Unabhängigkeitskrieg",
+    "Koreakrieg"
+   ],
+   "values": [
+    "1066",
+    "1666",
+    "1775",
+    "1950"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Französische Revolution",
+    "Erster Weltkrieg",
+    "Mauerfall",
+    "Terroranschläge vom 11. September"
+   ],
+   "values": [
+    "1789",
+    "1914",
+    "1989",
+    "2001"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Reformation",
+    "Deutsch-Französischer Krieg",
+    "Kubakrise",
+    "Nuklearkatastrophe von Tschernobyl"
+   ],
+   "values": [
+    "1517",
+    "1870",
+    "1962",
+    "1986"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Dreißigjähriger Krieg",
+    "Sezessionskrieg",
+    "Russische Revolution",
+    "Erste bemannte Mondlandung"
+   ],
+   "values": [
+    "1618",
+    "1861",
+    "1917",
+    "1969"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Französische Revolution",
+    "Schlacht bei Waterloo",
+    "Untergang der Titanic",
+    "Erste bemannte Mondlandung"
+   ],
+   "values": [
+    "1789",
+    "1815",
+    "1912",
+    "1969"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Dreißigjähriger Krieg",
+    "Großer Brand von London",
+    "Amerikanischer Unabhängigkeitskrieg",
+    "Mauerfall"
+   ],
+   "values": [
+    "1618",
+    "1666",
+    "1775",
+    "1989"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Reformation",
+    "Schlacht bei Waterloo",
+    "Zweiter Weltkrieg",
+    "Koreakrieg"
+   ],
+   "values": [
+    "1517",
+    "1815",
+    "1939",
+    "1950"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Schlacht bei Hastings",
+    "Eroberung von Konstantinopel",
+    "Russische Revolution",
+    "Nuklearkatastrophe von Tschernobyl"
+   ],
+   "values": [
+    "1066",
+    "1453",
+    "1917",
+    "1986"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Deutsch-Französischer Krieg",
+    "Erster Weltkrieg",
+    "Kubakrise",
+    "Terroranschläge vom 11. September"
+   ],
+   "values": [
+    "1870",
+    "1914",
+    "1962",
+    "2001"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Schwarzer Tod",
+    "Großer Brand von London",
+    "Sezessionskrieg",
+    "Untergang der Titanic"
+   ],
+   "values": [
+    "1346",
+    "1666",
+    "1861",
+    "1912"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Eroberung von Konstantinopel",
+    "Französische Revolution",
+    "Schlacht bei Waterloo",
+    "Kubakrise"
+   ],
+   "values": [
+    "1453",
+    "1789",
+    "1815",
+    "1962"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Sezessionskrieg",
+    "Koreakrieg",
+    "Mauerfall",
+    "Terroranschläge vom 11. September"
+   ],
+   "values": [
+    "1861",
+    "1950",
+    "1989",
+    "2001"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Schwarzer Tod",
+    "Deutsch-Französischer Krieg",
+    "Erster Weltkrieg",
+    "Zweiter Weltkrieg"
+   ],
+   "values": [
+    "1346",
+    "1870",
+    "1914",
+    "1939"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Dreißigjähriger Krieg",
+    "Russische Revolution",
+    "Erste bemannte Mondlandung",
+    "Nuklearkatastrophe von Tschernobyl"
+   ],
+   "values": [
+    "1618",
+    "1917",
+    "1969",
+    "1986"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Schlacht bei Hastings",
+    "Eroberung von Konstantinopel",
+    "Reformation",
+    "Amerikanischer Unabhängigkeitskrieg"
+   ],
+   "values": [
+    "1066",
+    "1453",
+    "1517",
+    "1775"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Schlacht bei Hastings",
+    "Sezessionskrieg",
+    "Erster Weltkrieg",
+    "Zweiter Weltkrieg"
+   ],
+   "values": [
+    "1066",
+    "1861",
+    "1914",
+    "1939"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Schwarzer Tod",
+    "Reformation",
+    "Deutsch-Französischer Krieg",
+    "Erste bemannte Mondlandung"
+   ],
+   "values": [
+    "1346",
+    "1517",
+    "1870",
+    "1969"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Amerikanischer Unabhängigkeitskrieg",
+    "Französische Revolution",
+    "Schlacht bei Waterloo",
+    "Mauerfall"
+   ],
+   "values": [
+    "1775",
+    "1789",
+    "1815",
+    "1989"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Ereignisse nach ihrem Beginn in die richtige Reihenfolge, das früheste zuerst.",
+   "order": [
+    "Dreißigjähriger Krieg",
+    "Großer Brand von London",
+    "Koreakrieg",
+    "Terroranschläge vom 11. September"
+   ],
+   "values": [
+    "1618",
+    "1666",
+    "1950",
+    "2001"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke in die Reihenfolge ihrer Eröffnung oder Fertigstellung, das älteste zuerst.",
+   "order": [
+    "Triumphbogen",
+    "Eiffelturm",
+    "CN Tower",
+    "Elbphilharmonie"
+   ],
+   "values": [
+    "1836",
+    "1889",
+    "1976",
+    "2017"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke in die Reihenfolge ihrer Eröffnung oder Fertigstellung, das älteste zuerst.",
+   "order": [
+    "Brandenburger Tor",
+    "Freiheitsstatue",
+    "Berliner Fernsehturm",
+    "Burj Khalifa"
+   ],
+   "values": [
+    "1791",
+    "1886",
+    "1969",
+    "2010"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke in die Reihenfolge ihrer Eröffnung oder Fertigstellung, das älteste zuerst.",
+   "order": [
+    "Tower Bridge",
+    "Empire State Building",
+    "Atomium",
+    "Sydney Opera House"
+   ],
+   "values": [
+    "1894",
+    "1931",
+    "1958",
+    "1973"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke in die Reihenfolge ihrer Eröffnung oder Fertigstellung, das älteste zuerst.",
+   "order": [
+    "Tower Bridge",
+    "Golden Gate Bridge",
+    "Berliner Fernsehturm",
+    "Burj Khalifa"
+   ],
+   "values": [
+    "1894",
+    "1937",
+    "1969",
+    "2010"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke in die Reihenfolge ihrer Eröffnung oder Fertigstellung, das älteste zuerst.",
+   "order": [
+    "Brandenburger Tor",
+    "Freiheitsstatue",
+    "Cristo Redentor",
+    "Elbphilharmonie"
+   ],
+   "values": [
+    "1791",
+    "1886",
+    "1931",
+    "2017"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke in die Reihenfolge ihrer Eröffnung oder Fertigstellung, das älteste zuerst.",
+   "order": [
+    "Triumphbogen",
+    "Eiffelturm",
+    "Golden Gate Bridge",
+    "Sydney Opera House"
+   ],
+   "values": [
+    "1836",
+    "1889",
+    "1937",
+    "1973"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke in die Reihenfolge ihrer Eröffnung oder Fertigstellung, das älteste zuerst.",
+   "order": [
+    "Triumphbogen",
+    "Empire State Building",
+    "Atomium",
+    "CN Tower"
+   ],
+   "values": [
+    "1836",
+    "1931",
+    "1958",
+    "1976"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke in die Reihenfolge ihrer Eröffnung oder Fertigstellung, das älteste zuerst.",
+   "order": [
+    "Freiheitsstatue",
+    "Cristo Redentor",
+    "Atomium",
+    "Sydney Opera House"
+   ],
+   "values": [
+    "1886",
+    "1931",
+    "1958",
+    "1973"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke in die Reihenfolge ihrer Eröffnung oder Fertigstellung, das älteste zuerst.",
+   "order": [
+    "Tower Bridge",
+    "Golden Gate Bridge",
+    "CN Tower",
+    "Elbphilharmonie"
+   ],
+   "values": [
+    "1894",
+    "1937",
+    "1976",
+    "2017"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke in die Reihenfolge ihrer Eröffnung oder Fertigstellung, das älteste zuerst.",
+   "order": [
+    "Brandenburger Tor",
+    "Eiffelturm",
+    "Cristo Redentor",
+    "Burj Khalifa"
+   ],
+   "values": [
+    "1791",
+    "1889",
+    "1931",
+    "2010"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke in die Reihenfolge ihrer Eröffnung oder Fertigstellung, das älteste zuerst.",
+   "order": [
+    "Eiffelturm",
+    "Empire State Building",
+    "Berliner Fernsehturm",
+    "Elbphilharmonie"
+   ],
+   "values": [
+    "1889",
+    "1931",
+    "1969",
+    "2017"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke in die Reihenfolge ihrer Eröffnung oder Fertigstellung, das älteste zuerst.",
+   "order": [
+    "Brandenburger Tor",
+    "Triumphbogen",
+    "Freiheitsstatue",
+    "Cristo Redentor"
+   ],
+   "values": [
+    "1791",
+    "1836",
+    "1886",
+    "1931"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke in die Reihenfolge ihrer Eröffnung oder Fertigstellung, das älteste zuerst.",
+   "order": [
+    "Empire State Building",
+    "Atomium",
+    "Sydney Opera House",
+    "Burj Khalifa"
+   ],
+   "values": [
+    "1931",
+    "1958",
+    "1973",
+    "2010"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke in die Reihenfolge ihrer Eröffnung oder Fertigstellung, das älteste zuerst.",
+   "order": [
+    "Tower Bridge",
+    "Golden Gate Bridge",
+    "Berliner Fernsehturm",
+    "Elbphilharmonie"
+   ],
+   "values": [
+    "1894",
+    "1937",
+    "1969",
+    "2017"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Unternehmen in die Reihenfolge ihrer Gründung, das älteste zuerst.",
+   "order": [
+    "Coca-Cola",
+    "Ford",
+    "Sony",
+    "Amazon"
+   ],
+   "values": [
+    "1886",
+    "1903",
+    "1946",
+    "1994"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Unternehmen in die Reihenfolge ihrer Gründung, das älteste zuerst.",
+   "order": [
+    "Siemens",
+    "IBM",
+    "IKEA",
+    "SAP"
+   ],
+   "values": [
+    "1847",
+    "1911",
+    "1943",
+    "1972"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Unternehmen in die Reihenfolge ihrer Gründung, das älteste zuerst.",
+   "order": [
+    "Nintendo",
+    "Disney",
+    "Samsung",
+    "Google"
+   ],
+   "values": [
+    "1889",
+    "1923",
+    "1938",
+    "1998"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Unternehmen in die Reihenfolge ihrer Gründung, das älteste zuerst.",
+   "order": [
+    "Toyota",
+    "Intel",
+    "Amazon",
+    "Facebook"
+   ],
+   "values": [
+    "1937",
+    "1968",
+    "1994",
+    "2004"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Unternehmen in die Reihenfolge ihrer Gründung, das älteste zuerst.",
+   "order": [
+    "Nintendo",
+    "Volkswagen",
+    "Microsoft",
+    "Tesla"
+   ],
+   "values": [
+    "1889",
+    "1937",
+    "1975",
+    "2003"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Unternehmen in die Reihenfolge ihrer Gründung, das älteste zuerst.",
+   "order": [
+    "Coca-Cola",
+    "IKEA",
+    "Apple",
+    "Spotify"
+   ],
+   "values": [
+    "1886",
+    "1943",
+    "1976",
+    "2006"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Unternehmen in die Reihenfolge ihrer Gründung, das älteste zuerst.",
+   "order": [
+    "IBM",
+    "Disney",
+    "Microsoft",
+    "Tesla"
+   ],
+   "values": [
+    "1911",
+    "1923",
+    "1975",
+    "2003"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Unternehmen in die Reihenfolge ihrer Gründung, das älteste zuerst.",
+   "order": [
+    "Siemens",
+    "Samsung",
+    "SAP",
+    "Facebook"
+   ],
+   "values": [
+    "1847",
+    "1938",
+    "1972",
+    "2004"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Unternehmen in die Reihenfolge ihrer Gründung, das älteste zuerst.",
+   "order": [
+    "Ford",
+    "Toyota",
+    "Intel",
+    "Google"
+   ],
+   "values": [
+    "1903",
+    "1937",
+    "1968",
+    "1998"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Unternehmen in die Reihenfolge ihrer Gründung, das älteste zuerst.",
+   "order": [
+    "Nintendo",
+    "Volkswagen",
+    "Apple",
+    "Spotify"
+   ],
+   "values": [
+    "1889",
+    "1937",
+    "1976",
+    "2006"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Unternehmen in die Reihenfolge ihrer Gründung, das älteste zuerst.",
+   "order": [
+    "Ford",
+    "Sony",
+    "Apple",
+    "Facebook"
+   ],
+   "values": [
+    "1903",
+    "1946",
+    "1976",
+    "2004"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Unternehmen in die Reihenfolge ihrer Gründung, das älteste zuerst.",
+   "order": [
+    "Disney",
+    "IKEA",
+    "Microsoft",
+    "Tesla"
+   ],
+   "values": [
+    "1923",
+    "1943",
+    "1975",
+    "2003"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Unternehmen in die Reihenfolge ihrer Gründung, das älteste zuerst.",
+   "order": [
+    "Coca-Cola",
+    "Volkswagen",
+    "SAP",
+    "Amazon"
+   ],
+   "values": [
+    "1886",
+    "1937",
+    "1972",
+    "1994"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Unternehmen in die Reihenfolge ihrer Gründung, das älteste zuerst.",
+   "order": [
+    "Siemens",
+    "Sony",
+    "Intel",
+    "Google"
+   ],
+   "values": [
+    "1847",
+    "1946",
+    "1968",
+    "1998"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Unternehmen in die Reihenfolge ihrer Gründung, das älteste zuerst.",
+   "order": [
+    "IBM",
+    "Disney",
+    "Samsung",
+    "Spotify"
+   ],
+   "values": [
+    "1911",
+    "1923",
+    "1938",
+    "2006"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Unternehmen in die Reihenfolge ihrer Gründung, das älteste zuerst.",
+   "order": [
+    "Toyota",
+    "Microsoft",
+    "Amazon",
+    "Spotify"
+   ],
+   "values": [
+    "1937",
+    "1975",
+    "1994",
+    "2006"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bundeskanzler nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "Kurt Georg Kiesinger",
+    "Helmut Schmidt",
+    "Olaf Scholz",
+    "Friedrich Merz"
+   ],
+   "values": [
+    "1966",
+    "1974",
+    "2021",
+    "2025"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bundeskanzler nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "Konrad Adenauer",
+    "Ludwig Erhard",
+    "Helmut Kohl",
+    "Angela Merkel"
+   ],
+   "values": [
+    "1949",
+    "1963",
+    "1982",
+    "2005"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bundeskanzler nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "Ludwig Erhard",
+    "Willy Brandt",
+    "Gerhard Schröder",
+    "Angela Merkel"
+   ],
+   "values": [
+    "1963",
+    "1969",
+    "1998",
+    "2005"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bundeskanzler nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "Kurt Georg Kiesinger",
+    "Helmut Schmidt",
+    "Helmut Kohl",
+    "Olaf Scholz"
+   ],
+   "values": [
+    "1966",
+    "1974",
+    "1982",
+    "2021"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bundeskanzler nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "Konrad Adenauer",
+    "Willy Brandt",
+    "Gerhard Schröder",
+    "Friedrich Merz"
+   ],
+   "values": [
+    "1949",
+    "1969",
+    "1998",
+    "2025"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bundeskanzler nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "Konrad Adenauer",
+    "Willy Brandt",
+    "Helmut Kohl",
+    "Gerhard Schröder"
+   ],
+   "values": [
+    "1949",
+    "1969",
+    "1982",
+    "1998"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bundeskanzler nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "Ludwig Erhard",
+    "Kurt Georg Kiesinger",
+    "Helmut Schmidt",
+    "Angela Merkel"
+   ],
+   "values": [
+    "1963",
+    "1966",
+    "1974",
+    "2005"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bundeskanzler nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "Helmut Kohl",
+    "Angela Merkel",
+    "Olaf Scholz",
+    "Friedrich Merz"
+   ],
+   "values": [
+    "1982",
+    "2005",
+    "2021",
+    "2025"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese US-Präsidenten nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "Thomas Jefferson",
+    "John F. Kennedy",
+    "Bill Clinton",
+    "Barack Obama"
+   ],
+   "values": [
+    "1801",
+    "1961",
+    "1993",
+    "2009"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese US-Präsidenten nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "George Washington",
+    "Franklin D. Roosevelt",
+    "Jimmy Carter",
+    "Joe Biden"
+   ],
+   "values": [
+    "1789",
+    "1933",
+    "1977",
+    "2021"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese US-Präsidenten nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "Dwight D. Eisenhower",
+    "Richard Nixon",
+    "Ronald Reagan",
+    "George W. Bush"
+   ],
+   "values": [
+    "1953",
+    "1969",
+    "1981",
+    "2001"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese US-Präsidenten nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "Abraham Lincoln",
+    "Theodore Roosevelt",
+    "Woodrow Wilson",
+    "Harry S. Truman"
+   ],
+   "values": [
+    "1861",
+    "1901",
+    "1913",
+    "1945"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese US-Präsidenten nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "John F. Kennedy",
+    "Richard Nixon",
+    "Ronald Reagan",
+    "Bill Clinton"
+   ],
+   "values": [
+    "1961",
+    "1969",
+    "1981",
+    "1993"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese US-Präsidenten nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "Abraham Lincoln",
+    "Woodrow Wilson",
+    "Jimmy Carter",
+    "George W. Bush"
+   ],
+   "values": [
+    "1861",
+    "1913",
+    "1977",
+    "2001"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese US-Präsidenten nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "Theodore Roosevelt",
+    "Harry S. Truman",
+    "Dwight D. Eisenhower",
+    "Joe Biden"
+   ],
+   "values": [
+    "1901",
+    "1945",
+    "1953",
+    "2021"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese US-Präsidenten nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "George Washington",
+    "Thomas Jefferson",
+    "Franklin D. Roosevelt",
+    "Barack Obama"
+   ],
+   "values": [
+    "1789",
+    "1801",
+    "1933",
+    "2009"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese US-Präsidenten nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "Abraham Lincoln",
+    "Harry S. Truman",
+    "Ronald Reagan",
+    "Joe Biden"
+   ],
+   "values": [
+    "1861",
+    "1945",
+    "1981",
+    "2021"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese US-Präsidenten nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "Theodore Roosevelt",
+    "Franklin D. Roosevelt",
+    "Dwight D. Eisenhower",
+    "Richard Nixon"
+   ],
+   "values": [
+    "1901",
+    "1933",
+    "1953",
+    "1969"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese US-Präsidenten nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "George Washington",
+    "Thomas Jefferson",
+    "Woodrow Wilson",
+    "George W. Bush"
+   ],
+   "values": [
+    "1789",
+    "1801",
+    "1913",
+    "2001"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese US-Präsidenten nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "John F. Kennedy",
+    "Jimmy Carter",
+    "Bill Clinton",
+    "Barack Obama"
+   ],
+   "values": [
+    "1961",
+    "1977",
+    "1993",
+    "2009"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese US-Präsidenten nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "Dwight D. Eisenhower",
+    "Jimmy Carter",
+    "Ronald Reagan",
+    "Bill Clinton"
+   ],
+   "values": [
+    "1953",
+    "1977",
+    "1981",
+    "1993"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese US-Präsidenten nach ihrem ersten Amtsantritt in die richtige Reihenfolge, den frühesten zuerst.",
+   "order": [
+    "Abraham Lincoln",
+    "Franklin D. Roosevelt",
+    "Harry S. Truman",
+    "George W. Bush"
+   ],
+   "values": [
+    "1861",
+    "1933",
+    "1945",
+    "2001"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Berge nach ihrer Höhe in die richtige Reihenfolge, den höchsten zuerst.",
+   "order": [
+    "Denali",
+    "Elbrus",
+    "Matterhorn",
+    "Feldberg (Schwarzwald)"
+   ],
+   "values": [
+    "6.190 m",
+    "5.642 m",
+    "4.478 m",
+    "1.494 m"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Berge nach ihrer Höhe in die richtige Reihenfolge, den höchsten zuerst.",
+   "order": [
+    "Mount Everest",
+    "Großglockner",
+    "Ätna",
+    "Vesuv"
+   ],
+   "values": [
+    "8.849 m",
+    "3.798 m",
+    "3.403 m",
+    "1.281 m"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Berge nach ihrer Höhe in die richtige Reihenfolge, den höchsten zuerst.",
+   "order": [
+    "Aconcagua",
+    "Kilimandscharo",
+    "Mont Blanc",
+    "Fuji"
+   ],
+   "values": [
+    "6.962 m",
+    "5.895 m",
+    "4.806 m",
+    "3.777 m"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Berge nach ihrer Höhe in die richtige Reihenfolge, den höchsten zuerst.",
+   "order": [
+    "K2",
+    "Teide",
+    "Olymp",
+    "Brocken"
+   ],
+   "values": [
+    "8.611 m",
+    "3.715 m",
+    "2.918 m",
+    "1.141 m"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Berge nach ihrer Höhe in die richtige Reihenfolge, den höchsten zuerst.",
+   "order": [
+    "Aconcagua",
+    "Mount Cook",
+    "Zugspitze",
+    "Mount Kosciuszko"
+   ],
+   "values": [
+    "6.962 m",
+    "3.724 m",
+    "2.962 m",
+    "2.228 m"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Berge nach ihrer Höhe in die richtige Reihenfolge, den höchsten zuerst.",
+   "order": [
+    "Denali",
+    "Mont Blanc",
+    "Fuji",
+    "Olymp"
+   ],
+   "values": [
+    "6.190 m",
+    "4.806 m",
+    "3.777 m",
+    "2.918 m"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Berge nach ihrer Höhe in die richtige Reihenfolge, den höchsten zuerst.",
+   "order": [
+    "Mount Everest",
+    "Ätna",
+    "Feldberg (Schwarzwald)",
+    "Brocken"
+   ],
+   "values": [
+    "8.849 m",
+    "3.403 m",
+    "1.494 m",
+    "1.141 m"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Berge nach ihrer Höhe in die richtige Reihenfolge, den höchsten zuerst.",
+   "order": [
+    "Elbrus",
+    "Großglockner",
+    "Zugspitze",
+    "Vesuv"
+   ],
+   "values": [
+    "5.642 m",
+    "3.798 m",
+    "2.962 m",
+    "1.281 m"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Berge nach ihrer Höhe in die richtige Reihenfolge, den höchsten zuerst.",
+   "order": [
+    "K2",
+    "Kilimandscharo",
+    "Mount Cook",
+    "Mount Kosciuszko"
+   ],
+   "values": [
+    "8.611 m",
+    "5.895 m",
+    "3.724 m",
+    "2.228 m"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Berge nach ihrer Höhe in die richtige Reihenfolge, den höchsten zuerst.",
+   "order": [
+    "K2",
+    "Matterhorn",
+    "Teide",
+    "Mount Kosciuszko"
+   ],
+   "values": [
+    "8.611 m",
+    "4.478 m",
+    "3.715 m",
+    "2.228 m"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Berge nach ihrer Höhe in die richtige Reihenfolge, den höchsten zuerst.",
+   "order": [
+    "Elbrus",
+    "Mount Cook",
+    "Olymp",
+    "Vesuv"
+   ],
+   "values": [
+    "5.642 m",
+    "3.724 m",
+    "2.918 m",
+    "1.281 m"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Berge nach ihrer Höhe in die richtige Reihenfolge, den höchsten zuerst.",
+   "order": [
+    "Mount Everest",
+    "Kilimandscharo",
+    "Mont Blanc",
+    "Teide"
+   ],
+   "values": [
+    "8.849 m",
+    "5.895 m",
+    "4.806 m",
+    "3.715 m"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Berge nach ihrer Höhe in die richtige Reihenfolge, den höchsten zuerst.",
+   "order": [
+    "Denali",
+    "Fuji",
+    "Zugspitze",
+    "Feldberg (Schwarzwald)"
+   ],
+   "values": [
+    "6.190 m",
+    "3.777 m",
+    "2.962 m",
+    "1.494 m"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Berge nach ihrer Höhe in die richtige Reihenfolge, den höchsten zuerst.",
+   "order": [
+    "Aconcagua",
+    "Matterhorn",
+    "Großglockner",
+    "Ätna"
+   ],
+   "values": [
+    "6.962 m",
+    "4.478 m",
+    "3.798 m",
+    "3.403 m"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
+   "order": [
+    "Russland",
+    "Kasachstan",
+    "Mexiko",
+    "Österreich"
+   ],
+   "values": [
+    "17.100.000 km²",
+    "2.720.000 km²",
+    "1.960.000 km²",
+    "83.900 km²"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
+   "order": [
+    "Kanada",
+    "Indien",
+    "Spanien",
+    "Luxemburg"
+   ],
+   "values": [
+    "9.980.000 km²",
+    "3.290.000 km²",
+    "506.000 km²",
+    "2.590 km²"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
+   "order": [
+    "Argentinien",
+    "Japan",
+    "Vereinigtes Königreich",
+    "Schweiz"
+   ],
+   "values": [
+    "2.780.000 km²",
+    "378.000 km²",
+    "242.000 km²",
+    "41.300 km²"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
+   "order": [
+    "Ägypten",
+    "Polen",
+    "Portugal",
+    "Belgien"
+   ],
+   "values": [
+    "1.010.000 km²",
+    "313.000 km²",
+    "92.200 km²",
+    "30.700 km²"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
+   "order": [
+    "Australien",
+    "Türkei",
+    "Italien",
+    "Griechenland"
+   ],
+   "values": [
+    "7.690.000 km²",
+    "784.000 km²",
+    "302.000 km²",
+    "132.000 km²"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
+   "order": [
+    "Algerien",
+    "Ukraine",
+    "Deutschland",
+    "Niederlande"
+   ],
+   "values": [
+    "2.380.000 km²",
+    "604.000 km²",
+    "358.000 km²",
+    "37.400 km²"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
+   "order": [
+    "Brasilien",
+    "Schweden",
+    "Vereinigtes Königreich",
+    "Belgien"
+   ],
+   "values": [
+    "8.510.000 km²",
+    "447.000 km²",
+    "242.000 km²",
+    "30.700 km²"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
+   "order": [
+    "Russland",
+    "Algerien",
+    "Deutschland",
+    "Österreich"
+   ],
+   "values": [
+    "17.100.000 km²",
+    "2.380.000 km²",
+    "358.000 km²",
+    "83.900 km²"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
+   "order": [
+    "Indien",
+    "Türkei",
+    "Japan",
+    "Polen"
+   ],
+   "values": [
+    "3.290.000 km²",
+    "784.000 km²",
+    "378.000 km²",
+    "313.000 km²"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
+   "order": [
+    "Australien",
+    "Ägypten",
+    "Ukraine",
+    "Schweiz"
+   ],
+   "values": [
+    "7.690.000 km²",
+    "1.010.000 km²",
+    "604.000 km²",
+    "41.300 km²"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
+   "order": [
+    "Brasilien",
+    "Mexiko",
+    "Spanien",
+    "Niederlande"
+   ],
+   "values": [
+    "8.510.000 km²",
+    "1.960.000 km²",
+    "506.000 km²",
+    "37.400 km²"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
+   "order": [
+    "Argentinien",
+    "Schweden",
+    "Italien",
+    "Luxemburg"
+   ],
+   "values": [
+    "2.780.000 km²",
+    "447.000 km²",
+    "302.000 km²",
+    "2.590 km²"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
+   "order": [
+    "Kanada",
+    "Kasachstan",
+    "Griechenland",
+    "Portugal"
+   ],
+   "values": [
+    "9.980.000 km²",
+    "2.720.000 km²",
+    "132.000 km²",
+    "92.200 km²"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
+   "order": [
+    "Russland",
+    "Spanien",
+    "Schweiz",
+    "Belgien"
+   ],
+   "values": [
+    "17.100.000 km²",
+    "506.000 km²",
+    "41.300 km²",
+    "30.700 km²"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
+   "order": [
+    "Brasilien",
+    "Türkei",
+    "Ukraine",
+    "Griechenland"
+   ],
+   "values": [
+    "8.510.000 km²",
+    "784.000 km²",
+    "604.000 km²",
+    "132.000 km²"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Fläche in die richtige Reihenfolge, das größte zuerst.",
+   "order": [
+    "Ägypten",
+    "Japan",
+    "Polen",
+    "Portugal"
+   ],
+   "values": [
+    "1.010.000 km²",
+    "378.000 km²",
+    "313.000 km²",
+    "92.200 km²"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Elemente nach ihrer Ordnungszahl in die richtige Reihenfolge, die kleinste zuerst.",
+   "order": [
+    "Lithium",
+    "Chlor",
+    "Zink",
+    "Quecksilber"
+   ],
+   "values": [
+    "3",
+    "17",
+    "30",
+    "80"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Elemente nach ihrer Ordnungszahl in die richtige Reihenfolge, die kleinste zuerst.",
+   "order": [
+    "Wasserstoff",
+    "Neon",
+    "Silber",
+    "Zinn"
+   ],
+   "values": [
+    "1",
+    "10",
+    "47",
+    "50"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Elemente nach ihrer Ordnungszahl in die richtige Reihenfolge, die kleinste zuerst.",
+   "order": [
+    "Magnesium",
+    "Schwefel",
+    "Calcium",
+    "Gold"
+   ],
+   "values": [
+    "12",
+    "16",
+    "20",
+    "79"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Elemente nach ihrer Ordnungszahl in die richtige Reihenfolge, die kleinste zuerst.",
+   "order": [
+    "Helium",
+    "Eisen",
+    "Platin",
+    "Uran"
+   ],
+   "values": [
+    "2",
+    "26",
+    "78",
+    "92"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Elemente nach ihrer Ordnungszahl in die richtige Reihenfolge, die kleinste zuerst.",
+   "order": [
+    "Stickstoff",
+    "Natrium",
+    "Kupfer",
+    "Iod"
+   ],
+   "values": [
+    "7",
+    "11",
+    "29",
+    "53"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Elemente nach ihrer Ordnungszahl in die richtige Reihenfolge, die kleinste zuerst.",
+   "order": [
+    "Sauerstoff",
+    "Silicium",
+    "Eisen",
+    "Blei"
+   ],
+   "values": [
+    "8",
+    "14",
+    "26",
+    "82"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Elemente nach ihrer Ordnungszahl in die richtige Reihenfolge, die kleinste zuerst.",
+   "order": [
+    "Lithium",
+    "Kohlenstoff",
+    "Aluminium",
+    "Uran"
+   ],
+   "values": [
+    "3",
+    "6",
+    "13",
+    "92"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Elemente nach ihrer Ordnungszahl in die richtige Reihenfolge, die kleinste zuerst.",
+   "order": [
+    "Stickstoff",
+    "Natrium",
+    "Silicium",
+    "Gold"
+   ],
+   "values": [
+    "7",
+    "11",
+    "14",
+    "79"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Elemente nach ihrer Ordnungszahl in die richtige Reihenfolge, die kleinste zuerst.",
+   "order": [
+    "Sauerstoff",
+    "Magnesium",
+    "Calcium",
+    "Kupfer"
+   ],
+   "values": [
+    "8",
+    "12",
+    "20",
+    "29"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Elemente nach ihrer Ordnungszahl in die richtige Reihenfolge, die kleinste zuerst.",
+   "order": [
+    "Schwefel",
+    "Zink",
+    "Zinn",
+    "Platin"
+   ],
+   "values": [
+    "16",
+    "30",
+    "50",
+    "78"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Elemente nach ihrer Ordnungszahl in die richtige Reihenfolge, die kleinste zuerst.",
+   "order": [
+    "Wasserstoff",
+    "Neon",
+    "Chlor",
+    "Blei"
+   ],
+   "values": [
+    "1",
+    "10",
+    "17",
+    "82"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Elemente nach ihrer Ordnungszahl in die richtige Reihenfolge, die kleinste zuerst.",
+   "order": [
+    "Helium",
+    "Kohlenstoff",
+    "Aluminium",
+    "Silber"
+   ],
+   "values": [
+    "2",
+    "6",
+    "13",
+    "47"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Planeten nach ihrem Durchmesser in die richtige Reihenfolge, den größten zuerst.",
+   "order": [
+    "Jupiter",
+    "Uranus",
+    "Erde",
+    "Venus"
+   ],
+   "values": [
+    "142.980 km",
+    "51.120 km",
+    "12.740 km",
+    "12.100 km"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Planeten nach ihrem Durchmesser in die richtige Reihenfolge, den größten zuerst.",
+   "order": [
+    "Jupiter",
+    "Saturn",
+    "Neptun",
+    "Merkur"
+   ],
+   "values": [
+    "142.980 km",
+    "120.540 km",
+    "49.530 km",
+    "4.880 km"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Planeten nach ihrem Durchmesser in die richtige Reihenfolge, den größten zuerst.",
+   "order": [
+    "Saturn",
+    "Uranus",
+    "Neptun",
+    "Erde"
+   ],
+   "values": [
+    "120.540 km",
+    "51.120 km",
+    "49.530 km",
+    "12.740 km"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Planeten nach ihrem Durchmesser in die richtige Reihenfolge, den größten zuerst.",
+   "order": [
+    "Uranus",
+    "Neptun",
+    "Venus",
+    "Merkur"
+   ],
+   "values": [
+    "51.120 km",
+    "49.530 km",
+    "12.100 km",
+    "4.880 km"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Planeten nach ihrem Durchmesser in die richtige Reihenfolge, den größten zuerst.",
+   "order": [
+    "Jupiter",
+    "Saturn",
+    "Venus",
+    "Merkur"
+   ],
+   "values": [
+    "142.980 km",
+    "120.540 km",
+    "12.100 km",
+    "4.880 km"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Planeten nach ihrem Durchmesser in die richtige Reihenfolge, den größten zuerst.",
+   "order": [
+    "Saturn",
+    "Erde",
+    "Venus",
+    "Merkur"
+   ],
+   "values": [
+    "120.540 km",
+    "12.740 km",
+    "12.100 km",
+    "4.880 km"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Planeten nach ihrem Durchmesser in die richtige Reihenfolge, den größten zuerst.",
+   "order": [
+    "Jupiter",
+    "Uranus",
+    "Neptun",
+    "Erde"
+   ],
+   "values": [
+    "142.980 km",
+    "51.120 km",
+    "49.530 km",
+    "12.740 km"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Planeten nach ihrem Durchmesser in die richtige Reihenfolge, den größten zuerst.",
+   "order": [
+    "Jupiter",
+    "Neptun",
+    "Erde",
+    "Venus"
+   ],
+   "values": [
+    "142.980 km",
+    "49.530 km",
+    "12.740 km",
+    "12.100 km"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Flüsse nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Nil",
+    "Gelber Fluss",
+    "Colorado",
+    "Elbe"
+   ],
+   "values": [
+    "6.650 km",
+    "5.460 km",
+    "2.330 km",
+    "1.090 km"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Flüsse nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Amazonas",
+    "Weichsel",
+    "Seine",
+    "Weser"
+   ],
+   "values": [
+    "6.400 km",
+    "1.050 km",
+    "780 km",
+    "450 km"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Flüsse nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Niger",
+    "Rhein",
+    "Loire",
+    "Rhone"
+   ],
+   "values": [
+    "4.180 km",
+    "1.230 km",
+    "1.010 km",
+    "810 km"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Flüsse nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Mekong",
+    "Donau",
+    "Tajo",
+    "Main"
+   ],
+   "values": [
+    "4.500 km",
+    "2.850 km",
+    "1.010 km",
+    "520 km"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Flüsse nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Jangtsekiang",
+    "Wolga",
+    "Oder",
+    "Po"
+   ],
+   "values": [
+    "6.300 km",
+    "3.530 km",
+    "850 km",
+    "650 km"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Flüsse nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Kongo",
+    "Po",
+    "Tiber",
+    "Isar"
+   ],
+   "values": [
+    "4.700 km",
+    "650 km",
+    "400 km",
+    "290 km"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Flüsse nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Gelber Fluss",
+    "Mekong",
+    "Elbe",
+    "Weser"
+   ],
+   "values": [
+    "5.460 km",
+    "4.500 km",
+    "1.090 km",
+    "450 km"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Flüsse nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Amazonas",
+    "Wolga",
+    "Tajo",
+    "Main"
+   ],
+   "values": [
+    "6.400 km",
+    "3.530 km",
+    "1.010 km",
+    "520 km"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Flüsse nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Jangtsekiang",
+    "Niger",
+    "Donau",
+    "Seine"
+   ],
+   "values": [
+    "6.300 km",
+    "4.180 km",
+    "2.850 km",
+    "780 km"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Flüsse nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Kongo",
+    "Colorado",
+    "Oder",
+    "Tiber"
+   ],
+   "values": [
+    "4.700 km",
+    "2.330 km",
+    "850 km",
+    "400 km"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Flüsse nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Nil",
+    "Rhein",
+    "Loire",
+    "Rhone"
+   ],
+   "values": [
+    "6.650 km",
+    "1.230 km",
+    "1.010 km",
+    "810 km"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Flüsse nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Weichsel",
+    "Rhone",
+    "Po",
+    "Isar"
+   ],
+   "values": [
+    "1.050 km",
+    "810 km",
+    "650 km",
+    "290 km"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke nach ihrer Höhe in die richtige Reihenfolge, das höchste zuerst.",
+   "order": [
+    "Burj Khalifa",
+    "Berliner Fernsehturm",
+    "Petersdom",
+    "Brandenburger Tor"
+   ],
+   "values": [
+    "828 m",
+    "368 m",
+    "137 m",
+    "26 m"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke nach ihrer Höhe in die richtige Reihenfolge, das höchste zuerst.",
+   "order": [
+    "Shanghai Tower",
+    "Eiffelturm",
+    "Kölner Dom",
+    "Big Ben (Uhrturm in London)"
+   ],
+   "values": [
+    "632 m",
+    "330 m",
+    "157 m",
+    "96 m"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke nach ihrer Höhe in die richtige Reihenfolge, das höchste zuerst.",
+   "order": [
+    "Tokyo Skytree",
+    "Messeturm",
+    "Gateway Arch",
+    "Ulmer Münster"
+   ],
+   "values": [
+    "634 m",
+    "256 m",
+    "192 m",
+    "162 m"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke nach ihrer Höhe in die richtige Reihenfolge, das höchste zuerst.",
+   "order": [
+    "Oriental Pearl Tower",
+    "Stuttgarter Fernsehturm",
+    "Washington Monument",
+    "Cheops-Pyramide"
+   ],
+   "values": [
+    "468 m",
+    "217 m",
+    "169 m",
+    "138 m"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke nach ihrer Höhe in die richtige Reihenfolge, das höchste zuerst.",
+   "order": [
+    "Petronas Towers",
+    "Space Needle",
+    "Petersdom",
+    "Elbphilharmonie"
+   ],
+   "values": [
+    "452 m",
+    "184 m",
+    "137 m",
+    "110 m"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke nach ihrer Höhe in die richtige Reihenfolge, das höchste zuerst.",
+   "order": [
+    "Berliner Fernsehturm",
+    "Stuttgarter Fernsehturm",
+    "Gateway Arch",
+    "Ulmer Münster"
+   ],
+   "values": [
+    "368 m",
+    "217 m",
+    "192 m",
+    "162 m"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke nach ihrer Höhe in die richtige Reihenfolge, das höchste zuerst.",
+   "order": [
+    "Burj Khalifa",
+    "Tokyo Skytree",
+    "Eiffelturm",
+    "Washington Monument"
+   ],
+   "values": [
+    "828 m",
+    "634 m",
+    "330 m",
+    "169 m"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke nach ihrer Höhe in die richtige Reihenfolge, das höchste zuerst.",
+   "order": [
+    "Kölner Dom",
+    "Elbphilharmonie",
+    "Big Ben (Uhrturm in London)",
+    "Brandenburger Tor"
+   ],
+   "values": [
+    "157 m",
+    "110 m",
+    "96 m",
+    "26 m"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke nach ihrer Höhe in die richtige Reihenfolge, das höchste zuerst.",
+   "order": [
+    "Shanghai Tower",
+    "Oriental Pearl Tower",
+    "Messeturm",
+    "Space Needle"
+   ],
+   "values": [
+    "632 m",
+    "468 m",
+    "256 m",
+    "184 m"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke nach ihrer Höhe in die richtige Reihenfolge, das höchste zuerst.",
+   "order": [
+    "Petronas Towers",
+    "Berliner Fernsehturm",
+    "Kölner Dom",
+    "Cheops-Pyramide"
+   ],
+   "values": [
+    "452 m",
+    "368 m",
+    "157 m",
+    "138 m"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke nach ihrer Höhe in die richtige Reihenfolge, das höchste zuerst.",
+   "order": [
+    "Eiffelturm",
+    "Messeturm",
+    "Washington Monument",
+    "Elbphilharmonie"
+   ],
+   "values": [
+    "330 m",
+    "256 m",
+    "169 m",
+    "110 m"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke nach ihrer Höhe in die richtige Reihenfolge, das höchste zuerst.",
+   "order": [
+    "Shanghai Tower",
+    "Petronas Towers",
+    "Cheops-Pyramide",
+    "Big Ben (Uhrturm in London)"
+   ],
+   "values": [
+    "632 m",
+    "452 m",
+    "138 m",
+    "96 m"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Bauwerke nach ihrer Höhe in die richtige Reihenfolge, das höchste zuerst.",
+   "order": [
+    "Tokyo Skytree",
+    "Oriental Pearl Tower",
+    "Space Needle",
+    "Petersdom"
+   ],
+   "values": [
+    "634 m",
+    "468 m",
+    "184 m",
+    "137 m"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Einwohnerzahl (Stand: 2020er-Jahre) in die richtige Reihenfolge, die meisten zuerst.",
+   "order": [
+    "Indonesien",
+    "Deutschland",
+    "Australien",
+    "Island"
+   ],
+   "values": [
+    "280 Mio.",
+    "83 Mio.",
+    "28 Mio.",
+    "380.000"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Einwohnerzahl (Stand: 2020er-Jahre) in die richtige Reihenfolge, die meisten zuerst.",
+   "order": [
+    "Vereinigte Staaten",
+    "Russland",
+    "Polen",
+    "Neuseeland"
+   ],
+   "values": [
+    "340 Mio.",
+    "150 Mio.",
+    "38 Mio.",
+    "5,3 Mio."
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Einwohnerzahl (Stand: 2020er-Jahre) in die richtige Reihenfolge, die meisten zuerst.",
+   "order": [
+    "Brasilien",
+    "Ägypten",
+    "Spanien",
+    "Norwegen"
+   ],
+   "values": [
+    "210 Mio.",
+    "110 Mio.",
+    "49 Mio.",
+    "5,6 Mio."
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Einwohnerzahl (Stand: 2020er-Jahre) in die richtige Reihenfolge, die meisten zuerst.",
+   "order": [
+    "China",
+    "Pakistan",
+    "Belgien",
+    "Schweiz"
+   ],
+   "values": [
+    "1,4 Mrd.",
+    "260 Mio.",
+    "12 Mio.",
+    "9,1 Mio."
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Einwohnerzahl (Stand: 2020er-Jahre) in die richtige Reihenfolge, die meisten zuerst.",
+   "order": [
+    "Japan",
+    "Italien",
+    "Niederlande",
+    "Luxemburg"
+   ],
+   "values": [
+    "120 Mio.",
+    "59 Mio.",
+    "18 Mio.",
+    "690.000"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Einwohnerzahl (Stand: 2020er-Jahre) in die richtige Reihenfolge, die meisten zuerst.",
+   "order": [
+    "Vereinigte Staaten",
+    "Frankreich",
+    "Kanada",
+    "Schweden"
+   ],
+   "values": [
+    "340 Mio.",
+    "69 Mio.",
+    "42 Mio.",
+    "11 Mio."
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Einwohnerzahl (Stand: 2020er-Jahre) in die richtige Reihenfolge, die meisten zuerst.",
+   "order": [
+    "Deutschland",
+    "Polen",
+    "Schweden",
+    "Neuseeland"
+   ],
+   "values": [
+    "83 Mio.",
+    "38 Mio.",
+    "11 Mio.",
+    "5,3 Mio."
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Einwohnerzahl (Stand: 2020er-Jahre) in die richtige Reihenfolge, die meisten zuerst.",
+   "order": [
+    "Pakistan",
+    "Spanien",
+    "Norwegen",
+    "Luxemburg"
+   ],
+   "values": [
+    "260 Mio.",
+    "49 Mio.",
+    "5,6 Mio.",
+    "690.000"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Einwohnerzahl (Stand: 2020er-Jahre) in die richtige Reihenfolge, die meisten zuerst.",
+   "order": [
+    "Australien",
+    "Niederlande",
+    "Schweiz",
+    "Island"
+   ],
+   "values": [
+    "28 Mio.",
+    "18 Mio.",
+    "9,1 Mio.",
+    "380.000"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Einwohnerzahl (Stand: 2020er-Jahre) in die richtige Reihenfolge, die meisten zuerst.",
+   "order": [
+    "Brasilien",
+    "Japan",
+    "Kanada",
+    "Belgien"
+   ],
+   "values": [
+    "210 Mio.",
+    "120 Mio.",
+    "42 Mio.",
+    "12 Mio."
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Einwohnerzahl (Stand: 2020er-Jahre) in die richtige Reihenfolge, die meisten zuerst.",
+   "order": [
+    "Indonesien",
+    "Russland",
+    "Ägypten",
+    "Italien"
+   ],
+   "values": [
+    "280 Mio.",
+    "150 Mio.",
+    "110 Mio.",
+    "59 Mio."
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Länder nach ihrer Einwohnerzahl (Stand: 2020er-Jahre) in die richtige Reihenfolge, die meisten zuerst.",
+   "order": [
+    "China",
+    "Ägypten",
+    "Frankreich",
+    "Kanada"
+   ],
+   "values": [
+    "1,4 Mrd.",
+    "110 Mio.",
+    "69 Mio.",
+    "42 Mio."
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Inseln nach ihrer Fläche in die richtige Reihenfolge, die größte zuerst.",
+   "order": [
+    "Madagaskar",
+    "Island",
+    "Sizilien",
+    "Korsika"
+   ],
+   "values": [
+    "587.000 km²",
+    "103.000 km²",
+    "25.700 km²",
+    "8.680 km²"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Inseln nach ihrer Fläche in die richtige Reihenfolge, die größte zuerst.",
+   "order": [
+    "Grönland",
+    "Kuba",
+    "Kreta",
+    "Mallorca"
+   ],
+   "values": [
+    "2.170.000 km²",
+    "110.000 km²",
+    "8.340 km²",
+    "3.620 km²"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Inseln nach ihrer Fläche in die richtige Reihenfolge, die größte zuerst.",
+   "order": [
+    "Sumatra",
+    "Irland",
+    "Sri Lanka",
+    "Sardinien"
+   ],
+   "values": [
+    "473.000 km²",
+    "84.400 km²",
+    "65.600 km²",
+    "23.900 km²"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Inseln nach ihrer Fläche in die richtige Reihenfolge, die größte zuerst.",
+   "order": [
+    "Borneo",
+    "Honshū",
+    "Tasmanien",
+    "Zypern"
+   ],
+   "values": [
+    "748.000 km²",
+    "230.000 km²",
+    "68.400 km²",
+    "9.240 km²"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Inseln nach ihrer Fläche in die richtige Reihenfolge, die größte zuerst.",
+   "order": [
+    "Neuguinea",
+    "Großbritannien",
+    "Java",
+    "Malta"
+   ],
+   "values": [
+    "786.000 km²",
+    "229.000 km²",
+    "128.000 km²",
+    "316 km²"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Inseln nach ihrer Fläche in die richtige Reihenfolge, die größte zuerst.",
+   "order": [
+    "Honshū",
+    "Java",
+    "Korsika",
+    "Rügen"
+   ],
+   "values": [
+    "230.000 km²",
+    "128.000 km²",
+    "8.680 km²",
+    "926 km²"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Inseln nach ihrer Fläche in die richtige Reihenfolge, die größte zuerst.",
+   "order": [
+    "Sumatra",
+    "Großbritannien",
+    "Tasmanien",
+    "Sardinien"
+   ],
+   "values": [
+    "473.000 km²",
+    "229.000 km²",
+    "68.400 km²",
+    "23.900 km²"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Inseln nach ihrer Fläche in die richtige Reihenfolge, die größte zuerst.",
+   "order": [
+    "Irland",
+    "Sri Lanka",
+    "Rügen",
+    "Malta"
+   ],
+   "values": [
+    "84.400 km²",
+    "65.600 km²",
+    "926 km²",
+    "316 km²"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Inseln nach ihrer Fläche in die richtige Reihenfolge, die größte zuerst.",
+   "order": [
+    "Grönland",
+    "Neuguinea",
+    "Kuba",
+    "Mallorca"
+   ],
+   "values": [
+    "2.170.000 km²",
+    "786.000 km²",
+    "110.000 km²",
+    "3.620 km²"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Inseln nach ihrer Fläche in die richtige Reihenfolge, die größte zuerst.",
+   "order": [
+    "Borneo",
+    "Madagaskar",
+    "Island",
+    "Sizilien"
+   ],
+   "values": [
+    "748.000 km²",
+    "587.000 km²",
+    "103.000 km²",
+    "25.700 km²"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Inseln nach ihrer Fläche in die richtige Reihenfolge, die größte zuerst.",
+   "order": [
+    "Tasmanien",
+    "Sardinien",
+    "Zypern",
+    "Rügen"
+   ],
+   "values": [
+    "68.400 km²",
+    "23.900 km²",
+    "9.240 km²",
+    "926 km²"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Inseln nach ihrer Fläche in die richtige Reihenfolge, die größte zuerst.",
+   "order": [
+    "Sri Lanka",
+    "Sizilien",
+    "Kreta",
+    "Malta"
+   ],
+   "values": [
+    "65.600 km²",
+    "25.700 km²",
+    "8.340 km²",
+    "316 km²"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Tiere nach ihrem durchschnittlichen Gewicht in die richtige Reihenfolge, das schwerste zuerst.",
+   "order": [
+    "Pottwal",
+    "Afrikanischer Strauß",
+    "Europäischer Dachs",
+    "Haussperling"
+   ],
+   "values": [
+    "14 t",
+    "110 kg",
+    "13 kg",
+    "27 g"
+   ],
+   "source": "EltonTraits 1.0 (https://doi.org/10.6084/m9.figshare.c.3306933)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Tiere nach ihrem durchschnittlichen Gewicht in die richtige Reihenfolge, das schwerste zuerst.",
+   "order": [
+    "Afrikanischer Elefant",
+    "Walross",
+    "Großer Ameisenbär",
+    "Höckerschwan"
+   ],
+   "values": [
+    "3,9 t",
+    "820 kg",
+    "22 kg",
+    "11 kg"
+   ],
+   "source": "EltonTraits 1.0 (https://doi.org/10.6084/m9.figshare.c.3306933)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Tiere nach ihrem durchschnittlichen Gewicht in die richtige Reihenfolge, das schwerste zuerst.",
+   "order": [
+    "Giraffe",
+    "Großer Tümmler",
+    "Steinadler",
+    "Blaumeise"
+   ],
+   "values": [
+    "900 kg",
+    "180 kg",
+    "4,2 kg",
+    "13 g"
+   ],
+   "source": "EltonTraits 1.0 (https://doi.org/10.6084/m9.figshare.c.3306933)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Tiere nach ihrem durchschnittlichen Gewicht in die richtige Reihenfolge, das schwerste zuerst.",
+   "order": [
+    "Flusspferd",
+    "Elch",
+    "Tiger",
+    "Koala"
+   ],
+   "values": [
+    "1,4 t",
+    "360 kg",
+    "160 kg",
+    "10 kg"
+   ],
+   "source": "EltonTraits 1.0 (https://doi.org/10.6084/m9.figshare.c.3306933)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Tiere nach ihrem durchschnittlichen Gewicht in die richtige Reihenfolge, das schwerste zuerst.",
+   "order": [
+    "Eisbär",
+    "Wolf",
+    "Rotfuchs",
+    "Wanderratte"
+   ],
+   "values": [
+    "390 kg",
+    "32 kg",
+    "5,5 kg",
+    "340 g"
+   ],
+   "source": "EltonTraits 1.0 (https://doi.org/10.6084/m9.figshare.c.3306933)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Tiere nach ihrem durchschnittlichen Gewicht in die richtige Reihenfolge, das schwerste zuerst.",
+   "order": [
+    "Amerikanischer Bison",
+    "Wildschwein",
+    "Capybara",
+    "Igel"
+   ],
+   "values": [
+    "580 kg",
+    "96 kg",
+    "48 kg",
+    "770 g"
+   ],
+   "source": "EltonTraits 1.0 (https://doi.org/10.6084/m9.figshare.c.3306933)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Tiere nach ihrem durchschnittlichen Gewicht in die richtige Reihenfolge, das schwerste zuerst.",
+   "order": [
+    "Braunbär",
+    "Europäischer Biber",
+    "Feldhase",
+    "Ringeltaube"
+   ],
+   "values": [
+    "180 kg",
+    "19 kg",
+    "3,7 kg",
+    "490 g"
+   ],
+   "source": "EltonTraits 1.0 (https://doi.org/10.6084/m9.figshare.c.3306933)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Tiere nach ihrem durchschnittlichen Gewicht in die richtige Reihenfolge, das schwerste zuerst.",
+   "order": [
+    "Breitmaulnashorn",
+    "Löwe",
+    "Wanderfalke",
+    "Amsel"
+   ],
+   "values": [
+    "2,9 t",
+    "160 kg",
+    "760 g",
+    "100 g"
+   ],
+   "source": "EltonTraits 1.0 (https://doi.org/10.6084/m9.figshare.c.3306933)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Tiere nach ihrem durchschnittlichen Gewicht in die richtige Reihenfolge, das schwerste zuerst.",
+   "order": [
+    "Rothirsch",
+    "Weißstorch",
+    "Stockente",
+    "Hausmaus"
+   ],
+   "values": [
+    "170 kg",
+    "3,4 kg",
+    "840 g",
+    "16 g"
+   ],
+   "source": "EltonTraits 1.0 (https://doi.org/10.6084/m9.figshare.c.3306933)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Tiere nach ihrem durchschnittlichen Gewicht in die richtige Reihenfolge, das schwerste zuerst.",
+   "order": [
+    "Schwertwal",
+    "Großer Panda",
+    "Gepard",
+    "Eichhörnchen"
+   ],
+   "values": [
+    "4,3 t",
+    "110 kg",
+    "47 kg",
+    "330 g"
+   ],
+   "source": "EltonTraits 1.0 (https://doi.org/10.6084/m9.figshare.c.3306933)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Tiere nach ihrem durchschnittlichen Gewicht in die richtige Reihenfolge, das schwerste zuerst.",
+   "order": [
+    "Amerikanischer Bison",
+    "Gorilla",
+    "Kaiserpinguin",
+    "Steinadler"
+   ],
+   "values": [
+    "580 kg",
+    "130 kg",
+    "34 kg",
+    "4,2 kg"
+   ],
+   "source": "EltonTraits 1.0 (https://doi.org/10.6084/m9.figshare.c.3306933)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Tiere nach ihrem durchschnittlichen Gewicht in die richtige Reihenfolge, das schwerste zuerst.",
+   "order": [
+    "Schimpanse",
+    "Koala",
+    "Feldhase",
+    "Wanderfalke"
+   ],
+   "values": [
+    "42 kg",
+    "10 kg",
+    "3,7 kg",
+    "760 g"
+   ],
+   "source": "EltonTraits 1.0 (https://doi.org/10.6084/m9.figshare.c.3306933)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Tiere nach ihrem durchschnittlichen Gewicht in die richtige Reihenfolge, das schwerste zuerst.",
+   "order": [
+    "Giraffe",
+    "Großer Ameisenbär",
+    "Europäischer Dachs",
+    "Igel"
+   ],
+   "values": [
+    "900 kg",
+    "22 kg",
+    "13 kg",
+    "770 g"
+   ],
+   "source": "EltonTraits 1.0 (https://doi.org/10.6084/m9.figshare.c.3306933)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Tiere nach ihrem durchschnittlichen Gewicht in die richtige Reihenfolge, das schwerste zuerst.",
+   "order": [
+    "Walross",
+    "Wolf",
+    "Ringeltaube",
+    "Hausmaus"
+   ],
+   "values": [
+    "820 kg",
+    "32 kg",
+    "490 g",
+    "16 g"
+   ],
+   "source": "EltonTraits 1.0 (https://doi.org/10.6084/m9.figshare.c.3306933)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Tiere nach ihrem durchschnittlichen Gewicht in die richtige Reihenfolge, das schwerste zuerst.",
+   "order": [
+    "Pottwal",
+    "Eisbär",
+    "Löwe",
+    "Höckerschwan"
+   ],
+   "values": [
+    "14 t",
+    "390 kg",
+    "160 kg",
+    "11 kg"
+   ],
+   "source": "EltonTraits 1.0 (https://doi.org/10.6084/m9.figshare.c.3306933)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Tiere nach ihrem durchschnittlichen Gewicht in die richtige Reihenfolge, das schwerste zuerst.",
+   "order": [
+    "Afrikanischer Elefant",
+    "Gorilla",
+    "Gepard",
+    "Eichhörnchen"
+   ],
+   "values": [
+    "3,9 t",
+    "130 kg",
+    "47 kg",
+    "330 g"
+   ],
+   "source": "EltonTraits 1.0 (https://doi.org/10.6084/m9.figshare.c.3306933)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Die sieben Samurai",
+    "Avatar",
+    "Matrix",
+    "Psycho"
+   ],
+   "values": [
+    "207 Min.",
+    "162 Min.",
+    "136 Min.",
+    "109 Min."
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Titanic",
+    "Pulp Fiction",
+    "Barbie",
+    "Der König der Löwen"
+   ],
+   "values": [
+    "194 Min.",
+    "154 Min.",
+    "114 Min.",
+    "88 Min."
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Schindlers Liste",
+    "The Dark Knight",
+    "Stirb langsam",
+    "Shrek – Der tollkühne Held"
+   ],
+   "values": [
+    "195 Min.",
+    "155 Min.",
+    "131 Min.",
+    "90 Min."
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Lawrence von Arabien",
+    "Interstellar",
+    "Alien",
+    "Findet Nemo"
+   ],
+   "values": [
+    "216 Min.",
+    "169 Min.",
+    "117 Min.",
+    "100 Min."
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Vom Winde verweht",
+    "Der weiße Hai",
+    "Casablanca",
+    "Lichter der Großstadt"
+   ],
+   "values": [
+    "238 Min.",
+    "124 Min.",
+    "102 Min.",
+    "87 Min."
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Ben Hur",
+    "Oppenheimer",
+    "Toy Story",
+    "Dumbo"
+   ],
+   "values": [
+    "222 Min.",
+    "180 Min.",
+    "80 Min.",
+    "64 Min."
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Die sieben Samurai",
+    "Der Pate",
+    "Inception",
+    "Die Eiskönigin"
+   ],
+   "values": [
+    "207 Min.",
+    "175 Min.",
+    "148 Min.",
+    "101 Min."
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Ben Hur",
+    "Pulp Fiction",
+    "Zurück in die Zukunft",
+    "Dumbo"
+   ],
+   "values": [
+    "222 Min.",
+    "154 Min.",
+    "115 Min.",
+    "64 Min."
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Interstellar",
+    "Matrix",
+    "Kevin – Allein zu Haus",
+    "Der König der Löwen"
+   ],
+   "values": [
+    "169 Min.",
+    "136 Min.",
+    "103 Min.",
+    "88 Min."
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Inception",
+    "Der weiße Hai",
+    "Kevin – Allein zu Haus",
+    "Toy Story"
+   ],
+   "values": [
+    "148 Min.",
+    "124 Min.",
+    "103 Min.",
+    "80 Min."
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Vom Winde verweht",
+    "Der Pate",
+    "Stirb langsam",
+    "Findet Nemo"
+   ],
+   "values": [
+    "238 Min.",
+    "175 Min.",
+    "131 Min.",
+    "100 Min."
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Lawrence von Arabien",
+    "Oppenheimer",
+    "The Dark Knight",
+    "Psycho"
+   ],
+   "values": [
+    "216 Min.",
+    "180 Min.",
+    "155 Min.",
+    "109 Min."
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Schindlers Liste",
+    "Avatar",
+    "Die Eiskönigin",
+    "Lichter der Großstadt"
+   ],
+   "values": [
+    "195 Min.",
+    "162 Min.",
+    "101 Min.",
+    "87 Min."
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Filme nach ihrer Länge in die richtige Reihenfolge, den längsten zuerst.",
+   "order": [
+    "Titanic",
+    "Pulp Fiction",
+    "Zurück in die Zukunft",
+    "Shrek – Der tollkühne Held"
+   ],
+   "values": [
+    "194 Min.",
+    "154 Min.",
+    "115 Min.",
+    "90 Min."
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Städte von Norden nach Süden in die richtige Reihenfolge, die nördlichste zuerst.",
+   "order": [
+    "Warschau",
+    "Madrid",
+    "Caracas",
+    "Singapur"
+   ],
+   "values": [
+    "52,2° N",
+    "40,4° N",
+    "10,5° N",
+    "1,3° N"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Städte von Norden nach Süden in die richtige Reihenfolge, die nördlichste zuerst.",
+   "order": [
+    "Sankt Petersburg",
+    "Hongkong",
+    "Mumbai",
+    "Kapstadt"
+   ],
+   "values": [
+    "60,0° N",
+    "22,3° N",
+    "19,1° N",
+    "33,9° S"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Städte von Norden nach Süden in die richtige Reihenfolge, die nördlichste zuerst.",
+   "order": [
+    "Venedig",
+    "Casablanca",
+    "Dakar",
+    "Bogotá"
+   ],
+   "values": [
+    "45,4° N",
+    "33,6° N",
+    "14,7° N",
+    "4,6° N"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Städte von Norden nach Süden in die richtige Reihenfolge, die nördlichste zuerst.",
+   "order": [
+    "Helsinki",
+    "Dublin",
+    "Istanbul",
+    "Mexiko-Stadt"
+   ],
+   "values": [
+    "60,2° N",
+    "53,3° N",
+    "41,0° N",
+    "19,4° N"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Städte von Norden nach Süden in die richtige Reihenfolge, die nördlichste zuerst.",
+   "order": [
+    "Oslo",
+    "München",
+    "Barcelona",
+    "Havanna"
+   ],
+   "values": [
+    "59,9° N",
+    "48,1° N",
+    "41,4° N",
+    "23,1° N"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Städte von Norden nach Süden in die richtige Reihenfolge, die nördlichste zuerst.",
+   "order": [
+    "Stockholm",
+    "London",
+    "Rom",
+    "Dubai"
+   ],
+   "values": [
+    "59,3° N",
+    "51,5° N",
+    "41,9° N",
+    "25,3° N"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Städte von Norden nach Süden in die richtige Reihenfolge, die nördlichste zuerst.",
+   "order": [
+    "Moskau",
+    "Chicago",
+    "Athen",
+    "Nairobi"
+   ],
+   "values": [
+    "55,8° N",
+    "41,9° N",
+    "38,0° N",
+    "1,3° S"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Städte von Norden nach Süden in die richtige Reihenfolge, die nördlichste zuerst.",
+   "order": [
+    "Amsterdam",
+    "Wien",
+    "Lagos",
+    "Jakarta"
+   ],
+   "values": [
+    "52,4° N",
+    "48,2° N",
+    "6,5° N",
+    "6,2° S"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Städte von Norden nach Süden in die richtige Reihenfolge, die nördlichste zuerst.",
+   "order": [
+    "Edinburgh",
+    "Kairo",
+    "Lima",
+    "Buenos Aires"
+   ],
+   "values": [
+    "56,0° N",
+    "30,0° N",
+    "12,1° S",
+    "34,6° S"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Städte von Norden nach Süden in die richtige Reihenfolge, die nördlichste zuerst.",
+   "order": [
+    "Berlin",
+    "Paris",
+    "San Francisco",
+    "Rio de Janeiro"
+   ],
+   "values": [
+    "52,5° N",
+    "48,9° N",
+    "37,8° N",
+    "22,9° S"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Städte von Norden nach Süden in die richtige Reihenfolge, die nördlichste zuerst.",
+   "order": [
+    "Reykjavík",
+    "Mailand",
+    "Jerusalem",
+    "Bangkok"
+   ],
+   "values": [
+    "64,1° N",
+    "45,5° N",
+    "31,8° N",
+    "13,8° N"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Städte von Norden nach Süden in die richtige Reihenfolge, die nördlichste zuerst.",
+   "order": [
+    "Vancouver",
+    "New York",
+    "Miami",
+    "Auckland"
+   ],
+   "values": [
+    "49,3° N",
+    "40,7° N",
+    "25,8° N",
+    "36,8° S"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Städte von Westen nach Osten in die richtige Reihenfolge, die westlichste zuerst.",
+   "order": [
+    "Vancouver",
+    "Dublin",
+    "Moskau",
+    "Bangkok"
+   ],
+   "values": [
+    "123,1° W",
+    "6,3° W",
+    "37,6° O",
+    "100,5° O"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Städte von Westen nach Osten in die richtige Reihenfolge, die westlichste zuerst.",
+   "order": [
+    "Miami",
+    "Rio de Janeiro",
+    "Zürich",
+    "Mumbai"
+   ],
+   "values": [
+    "80,2° W",
+    "43,2° W",
+    "8,5° O",
+    "72,9° O"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Städte von Westen nach Osten in die richtige Reihenfolge, die westlichste zuerst.",
+   "order": [
+    "San Francisco",
+    "New York",
+    "Madrid",
+    "Hongkong"
+   ],
+   "values": [
+    "122,4° W",
+    "74,0° W",
+    "3,7° W",
+    "114,2° O"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Städte von Westen nach Osten in die richtige Reihenfolge, die westlichste zuerst.",
+   "order": [
+    "Mexiko-Stadt",
+    "Chicago",
+    "Bogotá",
+    "Rom"
+   ],
+   "values": [
+    "99,1° W",
+    "87,6° W",
+    "74,1° W",
+    "12,5° O"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Städte von Westen nach Osten in die richtige Reihenfolge, die westlichste zuerst.",
+   "order": [
+    "Santiago de Chile",
+    "Lagos",
+    "Peking",
+    "Auckland"
+   ],
+   "values": [
+    "70,7° W",
+    "3,4° O",
+    "116,4° O",
+    "174,8° O"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Städte von Westen nach Osten in die richtige Reihenfolge, die westlichste zuerst.",
+   "order": [
+    "Caracas",
+    "Barcelona",
+    "Budapest",
+    "Singapur"
+   ],
+   "values": [
+    "66,9° W",
+    "2,2° O",
+    "19,0° O",
+    "103,8° O"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Städte von Westen nach Osten in die richtige Reihenfolge, die westlichste zuerst.",
+   "order": [
+    "Edinburgh",
+    "Stockholm",
+    "Nairobi",
+    "Dubai"
+   ],
+   "values": [
+    "3,2° W",
+    "18,1° O",
+    "36,8° O",
+    "55,3° O"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Städte von Westen nach Osten in die richtige Reihenfolge, die westlichste zuerst.",
+   "order": [
+    "Los Angeles",
+    "Paris",
+    "Athen",
+    "Neu-Delhi"
+   ],
+   "values": [
+    "118,2° W",
+    "2,4° O",
+    "23,7° O",
+    "77,2° O"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Städte von Westen nach Osten in die richtige Reihenfolge, die westlichste zuerst.",
+   "order": [
+    "Toronto",
+    "Neapel",
+    "Kairo",
+    "Teheran"
+   ],
+   "values": [
+    "79,4° W",
+    "14,2° O",
+    "31,2° O",
+    "51,4° O"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Städte von Westen nach Osten in die richtige Reihenfolge, die westlichste zuerst.",
+   "order": [
+    "Havanna",
+    "Casablanca",
+    "Kopenhagen",
+    "Tokio"
+   ],
+   "values": [
+    "82,4° W",
+    "7,6° W",
+    "12,6° O",
+    "139,7° O"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Städte nach ihrer Entfernung (Luftlinie) von Berlin in die richtige Reihenfolge, die nächste zuerst.",
+   "order": [
+    "Warschau",
+    "Oslo",
+    "Dakar",
+    "Mumbai"
+   ],
+   "values": [
+    "520 km",
+    "840 km",
+    "5.010 km",
+    "6.290 km"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Städte nach ihrer Entfernung (Luftlinie) von Berlin in die richtige Reihenfolge, die nächste zuerst.",
+   "order": [
+    "Kopenhagen",
+    "Neapel",
+    "New York",
+    "Rio de Janeiro"
+   ],
+   "values": [
+    "360 km",
+    "1.300 km",
+    "6.390 km",
+    "10.010 km"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Städte nach ihrer Entfernung (Luftlinie) von Berlin in die richtige Reihenfolge, die nächste zuerst.",
+   "order": [
+    "München",
+    "Budapest",
+    "Bogotá",
+    "Sydney"
+   ],
+   "values": [
+    "500 km",
+    "690 km",
+    "9.430 km",
+    "16.090 km"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Städte nach ihrer Entfernung (Luftlinie) von Berlin in die richtige Reihenfolge, die nächste zuerst.",
+   "order": [
+    "Venedig",
+    "Sankt Petersburg",
+    "Buenos Aires",
+    "Auckland"
+   ],
+   "values": [
+    "790 km",
+    "1.330 km",
+    "11.910 km",
+    "17.750 km"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Städte nach ihrer Entfernung (Luftlinie) von Berlin in die richtige Reihenfolge, die nächste zuerst.",
+   "order": [
+    "Wien",
+    "Edinburgh",
+    "Caracas",
+    "Santiago de Chile"
+   ],
+   "values": [
+    "520 km",
+    "1.140 km",
+    "8.430 km",
+    "12.520 km"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Städte nach ihrer Entfernung (Luftlinie) von Berlin in die richtige Reihenfolge, die nächste zuerst.",
+   "order": [
+    "London",
+    "Rom",
+    "Madrid",
+    "Kapstadt"
+   ],
+   "values": [
+    "930 km",
+    "1.180 km",
+    "1.870 km",
+    "9.620 km"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Städte nach ihrer Entfernung (Luftlinie) von Berlin in die richtige Reihenfolge, die nächste zuerst.",
+   "order": [
+    "Stockholm",
+    "Barcelona",
+    "Neu-Delhi",
+    "Los Angeles"
+   ],
+   "values": [
+    "810 km",
+    "1.500 km",
+    "5.780 km",
+    "9.310 km"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Städte nach ihrer Entfernung (Luftlinie) von Berlin in die richtige Reihenfolge, die nächste zuerst.",
+   "order": [
+    "Istanbul",
+    "Casablanca",
+    "Toronto",
+    "Mexiko-Stadt"
+   ],
+   "values": [
+    "1.740 km",
+    "2.690 km",
+    "6.470 km",
+    "9.730 km"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Städte nach ihrer Entfernung (Luftlinie) von Berlin in die richtige Reihenfolge, die nächste zuerst.",
+   "order": [
+    "Amsterdam",
+    "Dublin",
+    "Athen",
+    "Tokio"
+   ],
+   "values": [
+    "580 km",
+    "1.320 km",
+    "1.800 km",
+    "8.920 km"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  },
+  {
+   "category": "reihenfolge",
+   "text": "Bring diese Städte nach ihrer Entfernung (Luftlinie) von Berlin in die richtige Reihenfolge, die nächste zuerst.",
+   "order": [
+    "Paris",
+    "Helsinki",
+    "Reykjavík",
+    "San Francisco"
+   ],
+   "values": [
+    "880 km",
+    "1.110 km",
+    "2.390 km",
+    "9.110 km"
+   ],
+   "source": "Wikidata (https://www.wikidata.org)"
+  }
+ ]
+}

@@ -5,13 +5,13 @@
   import Coin from './Coin.svelte';
   import { categoryName, t } from './i18n.svelte';
 
-  /** Kategorie-Meisterschaft: je Kategorie der Weg zur nächsten Stufe, die mit den meisten richtigen Antworten zuerst. */
-  let { categories }: { categories: PlayerStats['categories'] } = $props();
+  /** Kategorie-Meisterschaft: je Kategorie der Weg zur nächsten Stufe, die mit dem höchsten Stand zuerst. */
+  let { categories }: { categories: PlayerStats['mastery'] } = $props();
 
   const rows = $derived(
     categories
-      .map((c) => ({ ...c, label: categoryName(c.categoryId, c.name), tier: masteryTier(c.correct), next: nextMasteryAt(c.correct) }))
-      .sort((a, b) => b.correct - a.correct || a.label.localeCompare(b.label)),
+      .map((c) => ({ ...c, label: categoryName(c.categoryId, c.name), tier: masteryTier(c.count), next: nextMasteryAt(c.count) }))
+      .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label)),
   );
 </script>
 
@@ -25,9 +25,9 @@
         <div class="body">
           <div class="row between">
             <span class="name">{c.label}</span>
-            <span class="muted small count">{c.next === null ? t('mastery.done', { n: c.correct }) : `${c.correct} / ${c.next}`}</span>
+            <span class="muted small count">{c.next === null ? t('mastery.done', { n: c.count }) : `${c.count} / ${c.next}`}</span>
           </div>
-          <span class="meter" class:done={c.next === null} aria-hidden="true"><span style:width="{c.next === null ? 100 : (c.correct / c.next) * 100}%"></span></span>
+          <span class="meter" class:done={c.next === null} aria-hidden="true"><span style:width="{c.next === null ? 100 : (c.count / c.next) * 100}%"></span></span>
         </div>
         <Coin tier={c.tier} />
       </li>

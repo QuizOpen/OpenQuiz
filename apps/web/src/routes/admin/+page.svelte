@@ -1,13 +1,15 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { api, type ApiOutput, type Category, type QuestionContent } from '#lib/api.ts';
+  import { api, type ApiOutput, type Category, type QuestionDraft } from '#lib/api.ts';
+  import QuestionImage from '#lib/QuestionImage.svelte';
   import QuestionForm from '#lib/QuestionForm.svelte';
   import StatsLine from '#lib/StatsLine.svelte';
   import StatsPanel from '#lib/StatsPanel.svelte';
   import QuestionView from '#lib/QuestionView.svelte';
   import { reviewTasks } from '#lib/review-tasks.svelte.ts';
   import { session } from '#lib/session.svelte.ts';
-  import { categoryName, languageName, LANGS, t } from '#lib/i18n.svelte.ts';
+  import { categoryName, i18n, languageName, LANGS, t } from '#lib/i18n.svelte.ts';
+  import { formatEstimate } from '#lib/estimate.ts';
 
   type AQ = ApiOutput<'GET', '/admin/questions'>['questions'][number];
   type AA = ApiOutput<'GET', '/admin/accounts'>['accounts'][number];
@@ -97,6 +99,12 @@
     }
   }
 
+  /** Kategorien, in die eine Frage wechseln kann: dieselbe Art, mit oder ohne Bild. */
+  const sameType = (categoryId: string) => {
+    const type = categories.find((c) => c.id === categoryId)?.questionType;
+    return categories.filter((c) => c.questionType === type);
+  };
+
   onMount(async () => {
     await session.ensure().catch(() => {});
     // Die Review-Seite verlinkt direkt auf die offenen Korrekturen.
@@ -135,7 +143,7 @@
     }
   }
 
-  async function save(id: string, v: QuestionContent & { categoryId: string }) {
+  async function save(id: string, v: QuestionDraft & { categoryId: string }) {
     try {
       await api('PUT', '/admin/questions/:id', { params: { id }, body: v });
       editing = null;
@@ -197,15 +205,22 @@
     {#each questions as q (q.id)}
       <div class="card stack">
         {#if editing === q.id}
-          <QuestionForm {categories} initial={{ ...q.content, categoryId: q.categoryId }} submitLabel={t('common.save')} onsubmit={(v) => save(q.id, v)} />
+          <QuestionForm categories={sameType(q.categoryId)} initial={{ ...q.content, categoryId: q.categoryId }} submitLabel={t('common.save')} onsubmit={(v) => save(q.id, v)} />
           <button class="secondary" onclick={() => (editing = null)}>{t('common.cancel')}</button>
         {:else}
           <div class="row between wrap">
             <span class="muted">{categoryName(q.categoryId, categories.find((c) => c.id === q.categoryId)?.name ?? q.categoryId)} · {q.language.toUpperCase()} · {q.origin} · {t('admin.plays', { n: q.plays })}{q.reportCount ? ` · ${t('admin.reports', { n: q.reportCount })}` : ''}</span>
             <span class="badge">{statusLabel(q.status)}</span>
           </div>
+          {#if q.content.image}<div class="thumb"><QuestionImage image={q.content.image} credit={q.content.image.credit} /></div>{/if}
           <strong>{q.content.text}</strong>
-          <div class="muted">{q.content.answers.map((a, i) => (i === q.content.correctIndex ? `✓ ${a}` : a)).join(' · ')}</div>
+          <div class="muted">
+            {#if q.content.estimate}
+              {@const e = q.content.estimate}✓ {formatEstimate(e.target, e, i18n.lang)} ({formatEstimate(e.min, e, i18n.lang)} – {formatEstimate(e.max, e, i18n.lang)})
+            {:else}
+              {q.content.answers.map((a, i) => (q.content.values ? `${i + 1}. ${a} (${q.content.values[i]})` : i === q.content.correctIndex ? `✓ ${a}` : a)).join(' · ')}
+            {/if}
+          </div>
           <StatsLine stats={q.stats} />
           {#each q.corrections as c (c.id)}
             <div class="correction stack">
@@ -285,6 +300,7 @@
 
 <style>
   select { font: inherit; padding: 0.7rem; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); flex: 1; min-width: 0; }
+  .thumb { --image-height: 9rem; }
   .correction { border-left: 3px solid var(--accent); padding-left: 0.75rem; }
   .status { display: flex; align-items: center; gap: 0.5rem; margin: 0; font-weight: 400; flex: 1; }
   .status select { padding: 0.5rem; }
