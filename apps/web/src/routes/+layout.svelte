@@ -7,7 +7,7 @@
   import LangSwitch from '#lib/LangSwitch.svelte';
   import { APP_VERSION, REPOSITORY_URL } from '#lib/version.ts';
   import { rulesPath, t } from '#lib/i18n.svelte.ts';
-  import { APP_MODE } from '#lib/api.ts';
+  import { serverUrl } from '#lib/api.ts';
   let { children } = $props();
 
   // Android öffnet Anmeldelinks, Einladungslinks und Benachrichtigungen in der App; hier geht es zur passenden Seite.
@@ -31,9 +31,8 @@
       <a href="/impressum">{t('footer.imprint')}</a>
       <a href="/datenschutz">{t('footer.privacy')}</a>
     </nav>
-    {#if !APP_MODE}
-      <p class="rules"><a href={rulesPath()} data-sveltekit-reload>{t('footer.rules')}</a></p>
-    {/if}
+    <!-- Die Spielregeln liefert der Server, sie stecken nicht in der App: Dort führt die volle Adresse in den Browser. -->
+    <p class="rules"><a href={`${serverUrl()}${rulesPath()}`} data-sveltekit-reload>{t('footer.rules')}</a></p>
     <a class="version" href={REPOSITORY_URL} rel="noopener">OpenQuiz {APP_VERSION}</a>
   </footer>
 </main>
