@@ -58,7 +58,7 @@ const flags = (images: ImportImage[], language = 'de'): ImportFile => ({
   questions: images.map((image) => ({ category: PICTURES, text: TEXT, correct: COUNTRIES[0]!, wrong: COUNTRIES.slice(1), image })),
 });
 
-const importFlags = (file: ImportFile) => importQuestions(deps.db, file, { status: 'approved' });
+const importFlags = (file: ImportFile) => importQuestions(deps.db, file);
 
 beforeEach(async () => {
   env = await createTestEnv();

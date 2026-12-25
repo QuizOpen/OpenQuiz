@@ -13,7 +13,7 @@ beforeEach(async () => {
 const q = (text: string, over = {}) => ({ category: 'geografie', text, correct: 'A', wrong: ['B', 'C', 'D'], ...over });
 
 describe('Fragen-Import', () => {
-  it('importiert als ungeprüft, mischt die Antworten stabil und merkt die Lizenz', async () => {
+  it('importiert freigegeben, mischt die Antworten stabil und merkt die Lizenz', async () => {
     const file: ImportFile = { source: 'Testquelle', license: 'CC BY-SA 4.0', questions: [q('Was ist die Hauptstadt von Testland?')] };
     expect(await importQuestions(env.deps.db, file)).toEqual({ imported: 1, duplicates: 0, invalid: [] });
     const { rows } = await env.deps.db.query(
@@ -21,7 +21,7 @@ describe('Fragen-Import', () => {
          FROM questions q JOIN question_versions v ON v.question_id = q.id`,
     );
     expect(rows).toHaveLength(1);
-    expect(rows[0]).toMatchObject({ status: 'unverified', origin: 'import', language: 'de', license_note: 'Testquelle, CC BY-SA 4.0' });
+    expect(rows[0]).toMatchObject({ status: 'approved', origin: 'import', language: 'de', license_note: 'Testquelle, CC BY-SA 4.0' });
     expect(rows[0]!.answers[rows[0]!.correct_index]).toBe('A');
     expect([...rows[0]!.answers].sort()).toEqual(['A', 'B', 'C', 'D']);
   });
@@ -40,14 +40,14 @@ describe('Fragen-Import', () => {
   });
 
   it('kann Fragen sofort freigeben', async () => {
-    await importQuestions(env.deps.db, { questions: [q('Wie heißt die Hauptstadt von Testland?')] }, { status: 'approved' });
+    await importQuestions(env.deps.db, { questions: [q('Wie heißt die Hauptstadt von Testland?')] });
     const { rows } = await env.deps.db.query("SELECT count(*)::int AS n FROM questions WHERE status = 'approved'");
     expect(rows[0]!.n).toBe(1);
   });
 
   it('akzeptiert die mitgelieferte deutsche Startdatei vollständig', async () => {
     const file = JSON.parse(readFileSync(new URL('../../../data/questions/de-seed.json', import.meta.url), 'utf8')) as ImportFile;
-    const r = await importQuestions(env.deps.db, file, { status: 'approved' });
+    const r = await importQuestions(env.deps.db, file);
     expect(r.invalid).toEqual([]);
     expect(r.imported).toBe(119); // eine Naturfrage ist durch eine aus „Obmanns Kinder“ ersetzt
     const { rows } = await env.deps.db.query("SELECT category_id, count(*)::int AS n FROM questions GROUP BY category_id");
@@ -58,8 +58,8 @@ describe('Fragen-Import', () => {
   it('akzeptiert die englische Startdatei vollständig, getrennt von der deutschen', async () => {
     const load = (name: string) =>
       JSON.parse(readFileSync(new URL(`../../../data/questions/${name}`, import.meta.url), 'utf8')) as ImportFile;
-    await importQuestions(env.deps.db, load('de-seed.json'), { status: 'approved' });
-    const r = await importQuestions(env.deps.db, load('en-seed.json'), { status: 'approved' });
+    await importQuestions(env.deps.db, load('de-seed.json'));
+    const r = await importQuestions(env.deps.db, load('en-seed.json'));
     expect(r.invalid).toEqual([]);
     expect(r.imported).toBe(120);
     const { rows } = await env.deps.db.query(

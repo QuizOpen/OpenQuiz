@@ -11,9 +11,9 @@
    (`docker compose logs -f app`). Wird die App dabei gestoppt, setzt sie beim nächsten Start fort. Bestehende
    Datenbanken bleiben unverändert (neue Fragen kommen dort über Migrationen, z. B. `0019_quiz_questions.sql`, oder
    per `import-questions`). Mit `QUESTIONS_DIR=off` in `.env` entfällt die Erstbefüllung; einzelne Dateien
-   lassen sich dann von Hand laden:
+   lassen sich dann von Hand laden (sie sind sofort im Spiel):
    ```bash
-   docker compose run --rm --no-deps app sh -c 'cd apps/api && node --import tsx src/cli/import-questions.ts ../../data/questions/de-seed.json --approve'
+   docker compose run --rm --no-deps app sh -c 'cd apps/api && node --import tsx src/cli/import-questions.ts ../../data/questions/de-seed.json'
    ```
    Die Kategorie „Aktuelles“ bekommt ihre Fragen nicht so, sondern wöchentlich von einer Quelle im Netz
    ([aktuelles.md](aktuelles.md)); ohne `NEWS_QUESTIONS_URL` bleibt sie leer und wird nicht angeboten.

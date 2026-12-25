@@ -21,7 +21,7 @@ export async function importInitialQuestions(db: Db, dir: string): Promise<Initi
   const results: InitialImportFile[] = [];
   for (const file of files) {
     const content = JSON.parse(await readFile(join(dir, file), 'utf8')) as ImportFile;
-    results.push({ file, ...(await importQuestions(db, content, { status: 'approved' })) });
+    results.push({ file, ...(await importQuestions(db, content)) });
   }
   await db.query('UPDATE initial_question_import SET finished_at = now()');
   return results;
