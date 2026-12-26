@@ -19,7 +19,9 @@ Von Hand erarbeitete Eingaben liegen in `data/`:
 - `veraltet.txt`: Fragen zu Ereignissen vor 1980, die kein Allgemeinwissen sind (Sprache|Text); `retire.py` entfernt sie.
 
 Die übrigen redaktionellen Entscheidungen stehen direkt in den Skripten (`own_build.py`, `lc_build.py`,
-`wd_build.py`, `wd_review_de.py`).
+`wd_build.py`, `wd_review_de.py`, `quiz_build.py`; Korrekturen an einzelnen Antworten: `FIX` in `opentdb_build.py` und
+`otqa_build.py`). Wer eine erzeugte Datei in `data/questions/` von Hand ändert, trägt die Änderung auch dort bzw. in
+`data/` nach.
 
 ## Ablauf
 
@@ -27,11 +29,13 @@ Die übrigen redaktionellen Entscheidungen stehen direkt in den Skripten (`own_b
 # Quelldaten (einmalig)
 scripts/questions/fetch_opentdb.sh $DL/opentdb                 # Open Trivia DB, mit Pausen wegen Rate-Limit
 python3 -I scripts/questions/wd_fetch.py $DL/wdq               # Wikidata-Abfragen
-# LearnClash: de.html und en.html aus github.com/Pluxia-GmbH/learnclash-open-trivia nach $DL/lc
+# LearnClash: aus github.com/Pluxia-GmbH/learnclash-open-trivia die de/index.html als de.html und die index.html als
+# en.html nach $DL/lc
 python3 -I scripts/questions/lc_extract.py $DL/lc
-# nicoruti/quizfragen: aggregated.json, wwmQuestions.json, wwm.csv nach $DL/nico
+# nicoruti/quizfragen: aus src/main/resources/ die aggregated.json, wwmQuestions.json und wwm.csv nach $DL/nico
 python3 -I scripts/questions/nico_parse.py $DL/nico
-# OpenTriviaQA: Inhalt des Ordners categories/ aus github.com/uberspot/OpenTriviaQA nach $DL/otqa
+# OpenTriviaQA: Inhalt des Ordners categories/ aus github.com/uberspot/OpenTriviaQA nach $DL/otqa, jede Datei mit der
+# Endung .txt
 scripts/questions/fetch_unclear.sh $DL/unclear                 # fünf Quellen mit unklarer Lizenz, feste Commits
 
 # Dateien erzeugen
@@ -76,9 +80,12 @@ Nachbarlisten geprüft, Dubletten gegenüber allen anderen Dateien entfernt und 
 läuft in zwei Schritten; die Vorlagen liegen in einem eigenen Ordner:
 
 ```bash
-python3 -I scripts/questions/picture_build.py fetch $DL/bilder
-python3 -I scripts/questions/picture_build.py build $DL/bilder data
+alias pb='uv run --no-project --with pillow==11.3.0 python -I scripts/questions/picture_build.py'
+pb fetch $DL/bilder
+pb build $DL/bilder data
 ```
+
+Mit Pillow 12.1.1 sehen die Bilder gleich aus, ein Teil der Dateien ist aber anders kodiert und heißt dann anders.
 
 Flaggen ändern sich auf Commons, die Bilder bekommen dann neue Namen. Eine neue Instanz lädt die neuen Dateien,
 bestehende brauchen eine neue Migration (das dritte Argument von `build` schreibt die SQL-Datei für den ersten Stand,
@@ -147,6 +154,19 @@ Fragetext) in deutschen Dateien; so sind `opentdb-de-drop.txt` und `opentriviaqa
 `unclear_build.py list <quellordner> <data/questions>` zeigt die Kandidaten mit ihren IDs und markiert mit `≈`
 Verdachtsfälle auf Dubletten. Die IDs sind Positionen in den fest gepinnten Quelldateien.
 
-Mit den Quelldaten vom 07.12.2026 erzeugt dieser Ablauf die Dateien in `data/questions/` bytegleich. Ändern sich
-die Quellen, verschieben sich die Indizes in `wd_review_de.py` und `quizfragen-decisions.txt`; das Skript
-bricht dann mit einem Hinweis ab bzw. die Entscheidungen müssen neu zugeordnet werden.
+## Was ein neuer Lauf trifft
+
+Mit denselben Quelldaten wie beim ersten Lauf entstehen die Dateien in `data/questions/` und die Bilder in
+`data/images` bytegleich; nur `en-wikidata.json` endet im Repo ohne den Zeilenumbruch, den `assemble.py` anhängt. Die
+Quelldaten liegen aber nicht im Repo, und nicht alle lassen sich wieder so laden (Stand 26.12.2026):
+
+- **Open Trivia DB** liefert dieselben Fragen in zufälliger Reihenfolge: `en-opentdb.json` ist anders sortiert.
+- **Wikidata** (`wd_fetch.py`) hat sich geändert, `de-wikidata.json` und `en-wikidata.json` bekommen andere Fragen und
+  falsche Antworten. Die Indizes in `wd_review_de.py` treffen dann andere Fragen; das Skript bricht nur ab, wenn sich
+  die Anzahl ändert. Diese beiden Dateien nicht aus neu abgefragten Daten überschreiben. `otqa_dedupe.py` vergleicht
+  dann besser mit `data/questions/en-wikidata.json`, sonst fallen auch in `en-opentriviaqa.json` Fragen weg.
+- **`compare_build.py`** ist nur mit den abgelegten Abfragen bytegleich; neu abgefragt ändern sich einzelne Fragen.
+- **`zoom_build.py fetch`** und **`picture_more_build.py fetch`** holen den heutigen Stand von Commons, Wikipedia und
+  OpenStreetMap. Fotos, Stadtpläne und damit Dateinamen können sich dann ändern.
+- Die übrigen Quellen sind unverändert oder auf feste Commits gepinnt. Ändern sich die Dateien von nicoruti/quizfragen,
+  müssen die Entscheidungen in `quizfragen-decisions.txt` neu zugeordnet werden.

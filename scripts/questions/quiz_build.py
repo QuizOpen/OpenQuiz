@@ -828,16 +828,32 @@ def quoted(s):
     return {norm(m) for m in re.findall(r'[„"“]([^“"”]+)[“"”]', s)}
 
 
+# Diese Fragen waren Dubletten von Fragen, die swap.py inzwischen ersetzt hat. Der Vergleich sieht die Vorgänger nicht
+# mehr, die Nachfolger stehen in de-obmannskinder.json (hat Nachrang).
+COVERED = {
+    'Wer schrieb „Max und Moritz“?',
+    'Wer meldete 1886 den „Motorwagen“ zum Patent an, der als Geburtsurkunde des Automobils gilt?',
+    'Woraus besteht Hummus hauptsächlich?',
+    'Woraus wird Tofu hergestellt?',
+    'Wie viele Herzen hat ein Oktopus?',
+    'Welcher See ist der tiefste der Erde?',
+    'Welches ist das flächenmäßig größte Land Afrikas?',
+    'Welcher Vogel ist der schnellste im Sturzflug?',
+    'Wie lange ist ein Elefantenweibchen trächtig?',
+}
+
+
 def load_existing(lang):
     """Liest alle vorhandenen Fragen der Sprache: richtige Antwort -> Fragetexte, dazu die Häufigkeit jedes Worts."""
     pool, df = {}, {}
-    # Die später ergänzten Dateien (unclear_build.py, food_build.py, compare_build.py) haben Nachrang: Sie weichen den Quiz-Fragen, nicht umgekehrt
-    later = {f'{lang}-{n}.json' for n in ('obmannskinder', 'quizzie', 'zepcon', 'sp4c38', 'gerritkainz', 'food', 'compare')}
+    # Die später ergänzten Dateien (unclear_build.py, food_build.py, sport_build.py, compare_build.py) haben Nachrang:
+    # Sie weichen den Quiz-Fragen, nicht umgekehrt
+    later = {f'{lang}-{n}.json' for n in ('obmannskinder', 'quizzie', 'zepcon', 'sp4c38', 'gerritkainz', 'food', 'sport', 'compare')}
     for f in sorted(os.listdir(out)):
         if f.startswith(lang + '-') and f.endswith('.json') and f != f'{lang}-quiz.json' and f not in later:
             for q in json.load(open(os.path.join(out, f), encoding='utf-8'))['questions']:
-                if 'correct' not in q:
-                    continue  # Schätzen und Reihenfolge
+                if 'correct' not in q or 'image' in q:
+                    continue  # Schätzen und Reihenfolge; bei Bildfragen sagt der Text nichts über den Inhalt
                 pool.setdefault(q['correct'].lower(), []).append(q['text'])
                 for w in toks(q['text']):
                     df[w] = df.get(w, 0) + 1
@@ -869,6 +885,8 @@ for lang, idx, src in (('de', 1, 'OpenQuiz-Projekt (eigene Fragen nach festen Mu
         if norm(q[0]) in seen:
             raise SystemExit(f'Doppelte Frage: {q[0]}')
         seen.add(norm(q[0]))
+        if q[0] in COVERED:
+            continue
         dup = duplicate_of(q[0], q[1], pool, df) or next((t for ts in pool.values() for t in ts if norm(t) == norm(q[0])), None)
         if dup:
             print(f'  [{lang}] entfernt: {q[0]}  (schon vorhanden: {dup})')

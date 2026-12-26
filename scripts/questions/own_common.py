@@ -31,13 +31,14 @@ def quoted(s):
 
 def load_existing(out, lang, own):
     pool, df = {}, {}
-    # compare_build.py kam zuletzt dazu: Seine Fragen weichen den früheren, nicht umgekehrt
-    later = set() if own == f'{lang}-compare.json' else {f'{lang}-compare.json'}
+    # In dieser Reihenfolge kamen die Dateien dazu: Spätere weichen den früheren, nicht umgekehrt
+    added = [f'{lang}-{n}.json' for n in ('food', 'sport', 'compare')]
+    later = set(added[added.index(own) + 1:])
     for f in sorted(os.listdir(out)):
         if f.startswith(lang + '-') and f.endswith('.json') and f != own and f not in later:
             for q in json.load(open(os.path.join(out, f), encoding='utf-8'))['questions']:
-                if 'correct' not in q:
-                    continue  # Schätzen und Reihenfolge
+                if 'correct' not in q or 'image' in q:
+                    continue  # Schätzen und Reihenfolge; bei Bildfragen sagt der Text nichts über den Inhalt
                 pool.setdefault(q['correct'].lower(), []).append(q['text'])
                 for w in toks(q['text']):
                     df[w] = df.get(w, 0) + 1
