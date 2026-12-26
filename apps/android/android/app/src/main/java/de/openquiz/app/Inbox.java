@@ -66,6 +66,11 @@ final class Inbox {
         return sb.toString();
     }
 
+    /** {@code null} auch bei älteren Servern, die keinen Namen mitschicken. */
+    private static String nameOf(JSONObject item) {
+        return item.isNull("name") ? null : item.optString("name");
+    }
+
     /**
      * Ein Abruf. Mit {@code waitSeconds > 0} hält der Server die Anfrage offen, bis etwas Neues da ist (Long-Polling).
      *
@@ -109,7 +114,7 @@ final class Inbox {
                     JSONObject item = items.getJSONObject(i);
                     long id = item.getLong("id");
                     if (id <= known) continue; // hat der andere Abrufer schon angezeigt
-                    NotificationHelper.show(context, item.getString("kind"), item.isNull("gameId") ? null : item.getString("gameId"));
+                    NotificationHelper.show(context, item.getString("kind"), item.isNull("gameId") ? null : item.getString("gameId"), nameOf(item));
                     newest = Math.max(newest, id);
                     shown++;
                 }

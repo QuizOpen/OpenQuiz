@@ -32,7 +32,7 @@ beforeEach(async () => {
   env = await createTestEnv();
 });
 
-const payload: PushPayload = { kind: 'your_turn', gameId: 'g1', url: '/game/g1', title: 'Du bist dran', body: 'Alice hat gespielt.' };
+const payload: PushPayload = { kind: 'your_turn', gameId: 'g1', name: 'Alice', url: '/game/g1', title: 'Du bist dran', body: 'Alice hat gespielt.' };
 const sub = (over: Partial<Subscription> = {}): Subscription => ({ id: 's1', accountId: 'a', channel: 'unifiedpush', endpoint: 'https://push.example/up/abc', keys: null, clientVersion: 1, ...over });
 
 describe('Netzwerk-Schutz', () => {
@@ -214,9 +214,9 @@ describe('FCM', () => {
     expect(msg.url).toBe('https://fcm.googleapis.com/v1/projects/proj/messages:send');
     expect((msg.init.headers as Record<string, string>).authorization).toBe('Bearer tok');
     const body = JSON.parse(msg.init.body as string);
-    expect(body.message).toMatchObject({ token: 'device-token', data: { k: 'your_turn', g: 'g1' } });
-    expect(body.message.notification).toBeUndefined(); // kein Klartext bei Google
-    expect(JSON.stringify(body)).not.toContain('Alice');
+    expect(body.message).toMatchObject({ token: 'device-token', data: { k: 'your_turn', g: 'g1', n: 'Alice' } });
+    expect(body.message.notification).toBeUndefined();
+    expect(JSON.stringify(body)).not.toContain('hat gespielt'); // außer dem Spitznamen kein Klartext bei Google
   });
 
   it('erkennt ungültige Tokens und Fehler', async () => {
@@ -357,8 +357,13 @@ describe('Benachrichtigungsdienst', () => {
     expect(sent.map((s) => s.channel).sort()).toEqual(['fcm', 'up']);
     expect(sent[0]!.payload).toMatchObject({ kind: 'your_turn', url: `/game/${gameId}`, title: 'Du bist dran', body: 'Bob hat gespielt.' });
     const inbox = await listNotifications(env.deps.db, a, 0);
-    expect(inbox.items).toEqual([expect.objectContaining({ kind: 'your_turn', gameId })]);
+    // Die Android-App baut ihren Text selbst und braucht dafür den Namen, per FCM wie beim Abruf des Postfachs.
+    expect(inbox.items).toEqual([expect.objectContaining({ kind: 'your_turn', gameId, name: 'Bob' })]);
     expect(inbox.latestId).toBe(inbox.items[0]!.id);
+    expect(sent.map((s) => s.payload.name)).toEqual(['Bob', 'Bob']);
+    // Jeder sieht den jeweils anderen.
+    await notifier.notify({ accountId: b, gameId, kind: 'your_turn' });
+    expect((await listNotifications(env.deps.db, b, 0)).items[0]!.name).toBe('Alice');
   });
 
   it('stellt ohne Abo nur ins Postfach, auch bei nicht eingerichtetem Kanal', async () => {
