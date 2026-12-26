@@ -66,7 +66,7 @@ for cat in 10 11 12 13 14 17 18 19 20 21 22 23 24 25 27 28 30; do
     rm -f "$tmp/c${cat}_"*.json
     new_token
   done
-  [ $i -gt 0 ] || die "cat $cat: keine Fragen"
+  [ "$i" -gt 0 ] || die "cat $cat: keine Fragen"
   echo "cat $cat: $i pages"
 done
 
