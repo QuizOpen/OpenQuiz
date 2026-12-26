@@ -7,6 +7,11 @@ CAT = {10:'literatur',11:'film',12:'musik',13:'kunst',14:'film',17:'wissenschaft
 NATURE = re.compile(r'\b(animal|species|plant|bird|fish|mammal|tree|insect|flower|reptile|amphibian|whale|shark|dog|cat|horse|frog|snake|spider|bee|ant|fung|leaf|seed|fruit|bacteri|dinosaur)', re.I)
 TIME = re.compile(r'\b(current(ly)?|as of|this year|latest|most recent|recent(ly)?|newest|nowadays|today|at the time of writing|so far|to date|right now|upcoming|still)\b', re.I)
 BAD_ANS = {'all of the above','none of the above','both','neither','all of these','none of these'}
+# Von Hand geändert, weil eine vorgegebene falsche Antwort auch richtig war (auf bestehenden Instanzen: Migration 0055).
+FIX = {
+    'Sting, the lead vocalist of The Police, primarily plays what instrument?':
+        {'wrong': ['Drums', 'Trumpet', 'Keyboards']},
+}
 seen, qs, drop = set(), [], {}
 def skip(reason):
     drop[reason] = drop.get(reason, 0) + 1
@@ -28,6 +33,7 @@ for f in sorted(glob.glob(os.path.join(src, 'c*_*.json'))):
         seen.add(t.lower())
         qs.append({'category': k, 'text': t, 'correct': c, 'wrong': w,
                    'source': 'Open Trivia DB (opentdb.com), Kategorie ' + unquote(r['category'])})
+        qs[-1].update(FIX.get(t, {}))
 print(len(qs), drop)
 from collections import Counter; print(Counter(q['category'] for q in qs))
 json.dump({'language': 'en', 'source': 'Open Trivia Database (https://opentdb.com)', 'license': 'CC BY-SA 4.0', 'questions': qs},

@@ -170,7 +170,7 @@
 549|musik|m|Welcher dieser Songs stammt nicht von Men at Work?|The Safety Dance|Down Under;Who Can It Be Now?;Overkill
 550|musik|m|Eine Violine hat die Saiten G, D, A und …?|E|C;H;F
 556|musik|m|Wer ist der Sänger von Pearl Jam?|Eddie Vedder|Kurt Cobain;Chris Cornell;Layne Staley
-577|musik|m|Welches Instrument spielte Sting bei The Police hauptsächlich?|E-Bass|Schlagzeug;Gitarre;Keyboard
+577|musik|m|Welches Instrument spielte Sting bei The Police hauptsächlich?|E-Bass|Schlagzeug;Trompete;Keyboard
 582|musik|m|Auf welchem Led-Zeppelin-Album ist „Stairway to Heaven“ erschienen?|Led Zeppelin IV|Houses of the Holy;Physical Graffiti;Led Zeppelin III
 588|musik|m|Unter welchem Namen wurde ein Ausschnitt aus Francisco Tárregas Gitarrenstück „Gran Vals“ weltbekannt?|Nokia-Klingelton|Windows-Startmelodie;Motorola-Klingelton;Melodie der Telekom
 589|musik|m|Wen unterbrach Kanye West 2009 bei den MTV Video Music Awards auf der Bühne?|Taylor Swift|Beyoncé;Lady Gaga;Rihanna

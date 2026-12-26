@@ -8,6 +8,25 @@ TECH = re.compile(r'\b(computer|software|internet|program|email|e-mail|web|digit
 TIME = re.compile(r'\b(current(ly)?|as of|this year|latest|most recent|recent(ly)?|newest|nowadays|today|so far|to date|right now|upcoming|still|in 20\d\d)\b', re.I)
 US = re.compile(r"\b(U\.S\.|USA|United States|American|America|state of|US state|Canadian|province|NFL|NBA|MLB|NHL|NCAA|baseball|Super Bowl|sitcom|Congress|Senat\w*|Governor|county|college|Miss Universe|Genre:)", re.I)
 BAD = {'all of the above','none of the above','both','neither','all of these','none of these','true','false'}
+# Von Hand geändert, weil eine vorgegebene falsche Antwort auch richtig war (auf bestehenden Instanzen: Migration 0055).
+FIX = {
+    'Hitler promoted General Friedrich Paulus in February 1943, in an attempt to lift his spirits. What was his promotion?':
+        {'wrong': ['Senior Marshal', 'Senior Field Marshal', 'Colonel General']},
+    'What does the term “Paleozoic” mean?':
+        {'wrong': ['Recent life', 'Middle life', 'Visible life']},
+    'What is Shawn Michaels real name?':
+        {'wrong': ['Michael Shawn Higgins', 'Michael Shawn Hicks', 'Michael Shawn Hills']},
+    'What is the name of LSUs mascot?':
+        {'wrong': ['Mike the Rabbit', 'Michael the Lion', 'Tony the Tiger']},
+    'Which of the following is a line in Lou Gehrigs famous farewell speach?':
+        {'correct': 'Today I consider myself the luckiest man on the face of the Earth.', 'wrong': ['Winning isn’t everything, it’s the only thing.', 'I am the greatest, I said that even before I knew I was.', 'It ain’t over till it’s over.']},
+    'What is the capital of Monaco?':
+        {'wrong': ['Fontvieille', 'Monte Carlo', 'Saint Michel']},
+    'What does a caterpillar turn into?':
+        {'wrong': ['beetle', 'dragonfly', 'larva']},
+    'What kind of Galaxy is the Milky Way?':
+        {'wrong': ['Elliptical', 'Lenticular', 'Irregular']},
+}
 qs, seen, drop = [], set(), Counter()
 for name, cat in CAT.items():
     text = open(os.path.join(src, name + '.txt'), encoding='utf-8', errors='replace').read()
@@ -30,6 +49,7 @@ for name, cat in CAT.items():
         k = cat
         if name == 'science-technology' and TECH.search(q): k = 'technik'
         qs.append({'category': k, 'text': q, 'correct': c, 'wrong': w, 'source': f'OpenTriviaQA, Kategorie {name}'})
+        qs[-1].update(FIX.get(q, {}))
 print(len(qs), dict(drop)); print(Counter(q['category'] for q in qs))
 json.dump({'language': 'en', 'source': 'OpenTriviaQA (https://github.com/uberspot/OpenTriviaQA)', 'license': 'CC BY-SA 4.0 laut Repository, Herkunft der Fragen unklar',
            'questions': qs}, open(os.path.join(out, 'en-opentriviaqa.json'), 'w'), ensure_ascii=False, indent=1)

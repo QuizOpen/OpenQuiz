@@ -7,7 +7,7 @@ e160s e161s e162s e163s e164s e165s e166s e167s e168s e169t e170f e171f e172f e1
 e206k e207l e208k e210l e211k e213n e214n e215w e216- e217g e218e e219e e220e e221- e222e e223e e224g e225t e226l e227g e228l e229l e230e e231- e232t e233h e234w e235l e236g e237t e238h e239w e240g e241l e242- e243h
 e244h e245h e246t e247h e248h e249h e250h e251g e252g e253g e254g e255g e256- e257g e258g e259g e260g e261g e262g e263g e264g e265g e266g e267g e268g e269g e270g e271g e272g e273g e274g e275g e276g e277- e279g e280g e281g e283-
 e284n e285n e286n e287n e288n e290n e291n e292n e293n e294n e295n e296n e297n e298n e299n e300n e301n e302n e303n e304n e305n e306n e307n e308n e309n e310n e311n e312n e314w e315w e316w e318w e319w e321t e322w e324w e325w
-e326w e327w e328w e329w e330w e331w e332t e334t e335- e337h e338w e339w e340w e341t e342t e343w e344- e345t e346t e347t e349w e350w e351s e352s e353s e354s e356- e357s e358- e359s e360s e361s e362s e363s e364s e365s e366s e367s
+e326w e327w e328w e329w e330w e331w e332t e334t e335- e337h e338w e339w e340w e341t e342t e343w e344- e345t e346t e347t e349w e350w e351s e352s e353s e354s e355- e356- e357s e358- e359s e360s e361s e362s e363s e364s e365s e366s e367s
 e368s e369s e370s e371s e372s e373s e374s e375s e376s e377s e378s e379s e380s e381s e382s e383s e384s e385s e386s e387s e388s e389s e390s e391f e392f e393f e394f e396f e397f e398- e399f e400f e401f e402f e403f e404f e405f e406f
 e409f e410f e411f e412f e413f e414f e416f e417f e418f e419f e420f e421f e422f e423f e424f e425f e426f e427f e428f e430- e431m e432m e433m e434m e435m e436m e437m e438m e439m e440m e441m e442m e443m e444m
 e447m e448m e449m e450m e451m e452m e453m e454m e455m e456m e457m e458m e459m e460m e461m e462m e463m e464m e465m e466m e467m e468m e470e e471e e472e e473e e474e e475e e476e e477- e478e e479e e480e e482e e483e
@@ -80,11 +80,13 @@ d804m d805m d806m d808- d809m d810m d811m d812m d813m d814m d815- d816m d817m d8
 d860m d861m d862m d863m d864m d865m d866m d867m d868m d869m d870m d871m d872m d873m d874m d875m d876m d877m d878m d879m d880m d881m d882m
 d883w d885- d886w d887w d888- d889- d890- d891w d892w d893w d894- d895w d896w d897w d898- d899w d900w d901w d902w d904w d905w d906w d907w d909w d910- d911- d912w d913w d914w d915w d916w d917w d918w d919w d920w d921w d922w d923w d924w d925w d926w d927w d928w d929w d930w d931w d932w
 =d836m|Was ist eine Fermate?|Ein Haltezeichen|Ein Wiederholungszeichen;Ein Taktstrich;Ein Versetzungszeichen
+=d850m|||Langsam;Mäßig;Sanft
 =d880m|Wer komponierte die „Ouvertüre 1812“?
 # zepcon (c)
 c0s c1g c2w c3g c4w c5t c6g c7h c8s c9s c10l c11- c12l c13n c14p c15- c16w c17- c18p c19- c20h c21k c22g c23l c24l c25w c26- c28h c29- c30t c31s c32p c33h c34g c35- c36- c37l c38p c39- c40m c41f c42f c43w c44s c45- c46s c47- c48f c49- c50- c51- c52f c53f c54k c55- c56- c57- c58f c59- c60g
 c61g c62- c63g c64- c65g c66- c67g c68g c69g c70g c71g c72g c73g c74g c75g c76w c77g c78- c79g c80- c81- c82- c83n c84n c85n c86n c87n c88n c90n c91- c92n c93- c94n c95n c96n c97n c98n c99- c100t c101- c102p c103- c104- c105- c106- c107p c108- c109e c110- c111- c112- c113- c114p c115- c116t c117- c118t c119- c120- c121h c122- c123h c124- c125h c126t
 =c18p|Wer erhält mit dem Amtsantritt automatisch die höchste Stufe des Bundesverdienstordens?
+=c23l|||Präteritum;Futur I;Plusquamperfekt
 =c25w|Welches dieser Elemente zählt beim Menschen nicht zu den Spurenelementen?
 =c33h|In welche Stadt emigrierte Willy Brandt 1933?
 =c41f|Wer spielt Elizabeth Swann in dem Film „Fluch der Karibik“?
@@ -147,7 +149,7 @@ c320- c321- c322- c323- c324w c325g c326- c327- c328- c329-
 # sp4c38 (a)
 a1- a2p a3t a4l a5l a6l a8p a9- a10- a12w a14- a15- a16- a17- a18- a19- a20- a21- a22- a23l a25t a26l a28- a29l a31- a36- a38- a46- a47- a49- a53- a55- a56g a62- a75l a78- a79p a82n a91- a97e a101g a114- a115- a116- a119n a120l a124- a126s a138m a142- a148p a151- a152h a154- a156g a157- a159t a160s a163t a168- a169- a170g a171l a172- a174- a176-
 a190e a198- a202g a204- a211w a212- a217- a224- a227- a228- a229h a231w a243- a245- a246- a247l a248- a249w a252g a258h a260w a263- a265- a266- a268- a271g a276l a284- a289- a299p a300- a309n a310- a311e a312- a313w a316- a317g a318- a319- a327t a333- a334- a339- a344g a348g a353- a358- a360- a361- a362- a363- a365- a368- a370- a373p a375- a377- a382- a383- a384- a386- a387- a389s a390- a393- a395- a397- a398-
-a407w a410- a412- a414e a415e a416- a420t a428h a429m a431l a432- a433- a434- a436- a437e a440l a441g a443g a444h a445- a446- a447l a448n
+a407w a410- a412- a414e a415e a416- a420t a428h a429m a431l a432- a433- a434- a436- a437e a439- a440l a441g a443g a444h a445- a446- a447l a448n
 =a12w|Wie wird der am Hals hervortretende Kehlkopf umgangssprachlich genannt?
 =a75l|Wer schrieb die „Winnetou“-Romane?
 =a82n|Wie nennt man die Paarungszeit der Hirsche?
@@ -280,6 +282,7 @@ b640l b641g b642- b643l b644- b645w b646p b647- b648h b649l b650- b651h b652g b6
 =b595m|Aus der Geschichte welchen Fachs ist der Name Guido von Arezzo nicht wegzudenken?
 =b609g|Die Entfernung von Berlin zum Erdmittelpunkt entspricht etwa der Entfernung Berlins zu welcher Stadt?|Mumbai
 =b612p|Ein unvorhersehbares, aber wirkungsstarkes Ereignis nennt man an der Börse …?
+=b617t|||Godtfred Kirk Christiansen;Kjeld Kirk Kristiansen;Christian Christiansen
 =b636p|Welche Reihenfolge ist richtig, wenn man die ersten vier US-Präsidenten aufzählt?
 =b643l|Von wem ist das Gedicht, das mit den Worten „Wie jede Blüte welkt“ beginnt?
 =b645w|Welche chemische Verbindung entsteht als Nebenprodukt bei einer Veresterung?|Wasser|Natriumchlorid;Salpetersäure;Ascorbinsäure
