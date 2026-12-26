@@ -325,9 +325,9 @@ describe('Benachrichtigung', () => {
     await subscribe('webpush', 'https://push.example/ben');
     await invite();
     expect(sent.map((s) => s.payload)).toEqual([
-      { kind: 'club_invitation', gameId: null, url: '/', title: 'Einladung in einen Club', body: 'Lena lädt dich in „Familie“ ein.' },
+      { kind: 'club_invitation', gameId: null, name: 'Lena', url: '/', title: 'Einladung in einen Club', body: 'Lena lädt dich in „Familie“ ein.' },
     ]);
-    expect(await inbox()).toEqual([expect.objectContaining({ kind: 'club_invitation', gameId: null })]);
+    expect(await inbox()).toEqual([expect.objectContaining({ kind: 'club_invitation', gameId: null, name: 'Lena' })]);
   });
 
   it('kommt in der Sprache des Clubs', async () => {

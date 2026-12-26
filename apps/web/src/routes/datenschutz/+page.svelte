@@ -117,7 +117,9 @@
       </li>
       <li>
         <strong>Android-App, Variante „play“:</strong> Wir speichern ein Gerätetoken von Firebase Cloud Messaging, einem Dienst der Google
-        Ireland Limited bzw. Google LLC (USA). Gesendet werden nur die Art der Nachricht und die Partie, kein Klartext. Die Daten können
+        Ireland Limited bzw. Google LLC (USA). Gesendet werden nur die Art der Nachricht, die Partie und der Spitzname deines
+        Gegners, damit er in der Benachrichtigung stehen kann; Google kann ihn lesen. Benutzt dein Gegner diese Variante, geht
+        ebenso dein Spitzname an Firebase. Die Daten können
         in die USA übermittelt werden; Google ist nach dem EU-US Data Privacy Framework zertifiziert (Angemessenheitsbeschluss, Art. 45 DSGVO).
       </li>
       <li>
@@ -127,7 +129,7 @@
     </ul>
     <p>
       Lädt dich ein Freund in einen Club ein, bekommst du ebenfalls eine Benachrichtigung, von derselben Person höchstens eine am Tag. Beim
-      Web-Push stehen darin der Spitzname des Freundes und der Clubname (verschlüsselt); an Firebase geht nur die Art der Nachricht.
+      Web-Push stehen darin der Spitzname des Freundes und der Clubname (verschlüsselt); an Firebase gehen nur die Art der Nachricht und der Spitzname.
     </p>
     <p>
       Droht deine Serie zu reißen und bist du in einer Partie am Zug, erinnern wir dich am Abend höchstens einmal am Tag. Diese
@@ -311,8 +313,9 @@
       </li>
       <li>
         <strong>Android app, “play” variant:</strong> We store a device token from Firebase Cloud Messaging, a service of Google Ireland Limited
-        and Google LLC (USA). Only the type of message and the game are sent, no plain text. The data may be transferred to the USA; Google is
-        certified under the EU-US Data Privacy Framework (adequacy decision, Art. 45 GDPR).
+        and Google LLC (USA). Only the type of message, the game and your opponent’s nickname are sent, so that the notification can name
+        them; Google can read it. If your opponent uses this variant, your nickname is sent to Firebase in the same way. The data may
+        be transferred to the USA; Google is certified under the EU-US Data Privacy Framework (adequacy decision, Art. 45 GDPR).
       </li>
       <li>
         <strong>Android app, “fdroid” variant:</strong> It uses no Google services and asks our server at regular intervals (about every 15
@@ -321,7 +324,7 @@
     </ul>
     <p>
       If a friend invites you to a club, you also get a notification, at most one a day from the same person. With web push it contains the
-      friend’s nickname and the club name (encrypted); Firebase only receives the type of message.
+      friend’s nickname and the club name (encrypted); Firebase only receives the type of message and the nickname.
     </p>
     <p>
       If your streak is about to break and it is your turn in a game, we remind you in the evening, at most once a day. You can turn this

@@ -42,7 +42,8 @@ export interface FcmOptions {
 
 /**
  * FCM über die HTTP-v1-Schnittstelle, ohne Firebase-SDK. Es werden nur Datennachrichten gesendet
- * (Art und Partie); die App baut den Text selbst. So steht kein Klartext bei Google.
+ * (Art, Partie und Spitzname des Gegners bzw. Einladenden); die App baut den Text selbst. Den Spitznamen kann
+ * Google lesen, sonst geht kein Klartext dorthin.
  * Dieser Kanal ist optional und wird nur für die `play`-Variante der App gebraucht.
  */
 export function createFcmSender(opts: FcmOptions): ChannelSender {
@@ -72,7 +73,7 @@ export function createFcmSender(opts: FcmOptions): ChannelSender {
         body: JSON.stringify({
           message: {
             token: sub.endpoint,
-            data: { k: payload.kind, ...(payload.gameId ? { g: payload.gameId } : {}) },
+            data: { k: payload.kind, ...(payload.gameId ? { g: payload.gameId } : {}), ...(payload.name ? { n: payload.name } : {}) },
             android: { priority: 'HIGH', ttl: '86400s' },
           },
         }),

@@ -29,6 +29,8 @@ export interface PushPayload {
   kind: NotificationKind;
   /** `null` bei Benachrichtigungen ohne Partie (Clubeinladung). */
   gameId: string | null;
+  /** Spitzname des Gegners bzw. des Einladenden, für Apps, die ihren Text selbst bauen; `null` ohne Konto. */
+  name: string | null;
   /** Pfad in der App, z. B. /game/<id>. */
   url: string;
   title: string;
