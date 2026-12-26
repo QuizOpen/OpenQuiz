@@ -52,7 +52,7 @@ describe('Import', () => {
     (await env.services.games.db.query<{ n: number }>('SELECT count(*)::int AS n FROM questions WHERE category_id = $1', [CATEGORY])).rows[0]!.n;
 
   it('speichert die richtige Folge und die Werte; doppelt ist erst dieselbe Auswahl', async () => {
-    const first = await importQuestions(env.services.games.db, file, { status: 'approved' });
+    const first = await importQuestions(env.services.games.db, file);
     expect(first).toMatchObject({ imported: 8, duplicates: 0, invalid: [] });
     const again = await importQuestions(env.services.games.db, { ...file, questions: [{ ...file.questions[0]!, order: [...file.questions[0]!.order!].reverse() }] });
     expect(again).toMatchObject({ imported: 0, duplicates: 1 });
@@ -91,7 +91,7 @@ describe('Im Spiel', () => {
 
   beforeEach(async () => {
     deps = env.services.games;
-    await importQuestions(deps.db, file, { status: 'approved' });
+    await importQuestions(deps.db, file);
     [a, b] = [await player(), await player()];
     const { inviteCode } = await createFriendGame(deps, a);
     gameId = (await joinFriendGame(deps, inviteCode, b)).gameId;
@@ -165,7 +165,7 @@ describe('Korrekturen', () => {
   let questionId: string;
 
   beforeEach(async () => {
-    await importQuestions(env.services.games.db, file, { status: 'approved' });
+    await importQuestions(env.services.games.db, file);
     questionId = (
       await env.services.games.db.query<{ question_id: string }>("SELECT question_id FROM question_versions WHERE answers[1] = 'Erster 0'")
     ).rows[0]!.question_id;

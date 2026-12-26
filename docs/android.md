@@ -9,7 +9,7 @@ Der Server ist in der App einstellbar. Standardserver ist `https://www.openquiz.
 | Variante | applicationId | Benachrichtigungen | Google-Bibliotheken |
 | --- | --- | --- | --- |
 | `fdroid` | `de.openquiz.app` | Abruf im Hintergrund (WorkManager, frühestens alle 15 Minuten) über `GET /api/notifications`; optional sofort über den Vordergrunddienst (siehe unten) | keine |
-| `play` | `de.openquiz.app.play` | Firebase Cloud Messaging (nur Art und Partie, kein Klartext) | ja (`firebase-messaging`) |
+| `play` | `de.openquiz.app.play` | Firebase Cloud Messaging (nur Art, Partie und Spitzname des Gegners) | ja (`firebase-messaging`) |
 
 Die applicationId folgt der Domain des Standardservers in umgekehrter Schreibweise (`openquiz.de` → `de.openquiz`).
 Nach der ersten Veröffentlichung bleibt sie fest: Mit einer neuen ID gilt die App für Android, Play und F-Droid als
@@ -34,7 +34,9 @@ Eintrag nicht doppelt angezeigt wird.
 
 UnifiedPush ist serverseitig vorbereitet (`channel: "unifiedpush"`), die App nutzt es noch nicht.
 
-Die Texte der Benachrichtigungen stehen in `NotificationHelper`, der Server schickt nur die Art. Damit eine installierte App
+Die Texte der Benachrichtigungen stehen in `NotificationHelper`, der Server schickt nur die Art und den Namen des Gegners
+(bzw. des Einladenden): im Postfach als `name`, in der FCM-Nachricht als `n` (Google kann ihn lesen). Ohne Namen erscheint
+der allgemeine Text. Damit eine installierte App
 keine leere Meldung zeigt, bekommt sie nur Arten, die sie kennt: Bei einer neuen Art steigt `NOTIFICATION_VERSION` in `Inbox.java`
 und in `apps/web/src/lib/native.ts`, und der Server trägt die Art in `SINCE_VERSION` (`packages/server/src/push/types.ts`) ein.
 

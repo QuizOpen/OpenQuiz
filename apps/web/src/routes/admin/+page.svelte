@@ -40,7 +40,7 @@
 
   const SORTS = ['newest', 'oldest', 'plays_desc', 'plays_asc', 'reports'] as const;
   const ROLES = ['player', 'author', 'reviewer', 'admin'] as const;
-  const STATUSES = ['unverified', 'pending', 'approved', 'locked', 'removed'] as const;
+  const STATUSES = ['pending', 'approved', 'locked', 'removed'] as const;
   const statusLabel = (s: string) => ((STATUSES as readonly string[]).includes(s) ? t(`admin.status.${s as (typeof STATUSES)[number]}`) : s);
 
   async function loadQuestions() {

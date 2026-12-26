@@ -38,7 +38,7 @@ describe('Erstbefüllung mit Fragen', () => {
 
   it('setzt eine abgebrochene Erstbefüllung fort', async () => {
     await env.deps.db.query('INSERT INTO initial_question_import DEFAULT VALUES');
-    await importQuestions(env.deps.db, de, { status: 'approved' });
+    await importQuestions(env.deps.db, de);
     const results = await importInitialQuestions(env.deps.db, dir);
     expect(results?.map((r) => [r.file, r.imported, r.duplicates])).toEqual([['de-test.json', 0, 2], ['en-test.json', 1, 0]]);
     expect(await importInitialQuestions(env.deps.db, dir)).toBeNull();

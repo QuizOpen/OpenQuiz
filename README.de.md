@@ -223,8 +223,8 @@ aus Beiträgen der Spieler, und sie wachsen weiter. Damit sie gut bleiben, kann 
    seit 7 Tagen dabei ist, wird **Autor** und darf neue Fragen vorschlagen oder bestehende korrigieren.
 3. **Prüfen und freigeben.** Autoren mit mindestens 20 angenommenen Beiträgen und einer Annahmequote von 80 % werden
    **Reviewer**. Sie geben Beiträge frei oder lehnen sie mit einer Notiz ab und entscheiden über gesperrte Fragen.
-   Gemeldete Fragen lassen sich samt Prüfauftrag kopieren; wer gemeldet hat, sehen
-   nur Admins. Niemand prüft den eigenen Beitrag (Vier-Augen-Prinzip).
+   Alle offenen Beiträge und gemeldeten Fragen lassen sich zusammen samt Prüfauftrag kopieren;
+   wer gemeldet hat, sehen nur Admins. Niemand prüft den eigenen Beitrag (Vier-Augen-Prinzip).
 4. **Administration.** Admins verwalten Fragen, Konten und Rollen und sehen Auswertungen: Trefferquote pro Frage und
    Kategorie, damit zu leichte oder zu schwere Fragen auffallen.
 

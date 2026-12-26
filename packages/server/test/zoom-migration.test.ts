@@ -45,7 +45,7 @@ describe('Migration 0053 (Zoom)', () => {
 
   it('legt auf einer bestehenden Instanz alles so an wie der Import, auch bei wiederholtem Lauf', async () => {
     await db.exec(sql);
-    for (const file of [de, en]) await importQuestions(db, file, { status: 'approved' });
+    for (const file of [de, en]) await importQuestions(db, file);
     const imported = await stored();
 
     db = await emptyDb();

@@ -47,22 +47,24 @@ final class NotificationHelper {
         }
     }
 
-    static String body(String kind) {
+    /** {@code name} ist der Gegner bzw. der Einladende; ohne ihn (Server nicht erreichbar, Konto gelöscht) bleibt der Text allgemein. */
+    static String body(String kind, String name) {
+        boolean named = name != null;
         switch (kind) {
-            case "your_turn": return "Dein Gegner hat gespielt. Jetzt bist du an der Reihe.";
-            case "game_started": return "Ein Gegner ist deiner Partie beigetreten.";
-            case "reminder": return "Deine Partie wartet auf dich, sonst läuft sie bald ab.";
-            case "game_finished": return "Wie ist deine Partie ausgegangen? Sieh nach.";
-            case "idle": return "Du bist in einer Partie am Zug.";
-            case "last_call": return "Eine Partie läuft in weniger als 4 Stunden ab.";
-            case "streak": return "Du bist am Zug. Beantworte heute eine Frage, um deine Serie zu halten.";
-            case "club_invitation": return "Ein Freund lädt dich in einen Club ein. Sieh nach.";
+            case "your_turn": return (named ? name : "Dein Gegner") + " hat gespielt. Jetzt bist du an der Reihe.";
+            case "game_started": return named ? "Du spielst gegen " + name + ". Wähle die erste Kategorie." : "Ein Gegner ist deiner Partie beigetreten.";
+            case "reminder": return named ? name + " wartet auf deinen Zug, sonst läuft die Partie bald ab." : "Deine Partie wartet auf dich, sonst läuft sie bald ab.";
+            case "game_finished": return "Wie ist deine Partie " + (named ? "gegen " + name + " " : "") + "ausgegangen? Sieh nach.";
+            case "idle": return "Du bist in " + (named ? "deiner Partie gegen " + name : "einer Partie") + " am Zug.";
+            case "last_call": return (named ? "Deine Partie gegen " + name : "Eine Partie") + " läuft in weniger als 4 Stunden ab.";
+            case "streak": return "Du bist " + (named ? "gegen " + name + " " : "") + "am Zug. Beantworte heute eine Frage, um deine Serie zu halten.";
+            case "club_invitation": return (named ? name : "Ein Freund") + " lädt dich in einen Club ein. Sieh nach.";
             default: return "";
         }
     }
 
     /** Gleiche Art und Partie ersetzen sich gegenseitig, so entstehen keine Doppelmeldungen (Abruf + FCM). */
-    static void show(Context context, String kind, String gameId) {
+    static void show(Context context, String kind, String gameId, String name) {
         NotificationManagerCompat manager = NotificationManagerCompat.from(context);
         if (!manager.areNotificationsEnabled()) return;
         ensureChannel(context);
@@ -75,7 +77,7 @@ final class NotificationHelper {
         android.app.Notification n = new NotificationCompat.Builder(context, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_stat_openquiz)
                 .setContentTitle(title(kind))
-                .setContentText(body(kind))
+                .setContentText(body(kind, name))
                 .setContentIntent(pending)
                 .setAutoCancel(true)
                 .build();

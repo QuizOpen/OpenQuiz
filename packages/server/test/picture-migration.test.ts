@@ -74,7 +74,7 @@ describe.each(MIGRATIONS)('$title', ({ files: names, topics }) => {
 
   it('legt auf einer bestehenden Instanz alles so an wie der Import, auch bei wiederholtem Lauf', async () => {
     await db.exec(category);
-    for (const f of files) await importQuestions(db, f, { status: 'approved' });
+    for (const f of files) await importQuestions(db, f);
     const imported = await stored();
     expect(imported).toHaveLength(total);
 
@@ -90,7 +90,7 @@ describe.each(MIGRATIONS)('$title', ({ files: names, topics }) => {
   it('doppelt nichts, was schon von Hand importiert wurde', async () => {
     await prepare();
     await finishInitialImport();
-    for (const f of files.filter((f) => f.language === 'de')) await importQuestions(db, f, { status: 'approved' });
+    for (const f of files.filter((f) => f.language === 'de')) await importQuestions(db, f);
     await migrate();
     const { rows } = await db.query<{ n: number }>("SELECT count(*)::int AS n FROM questions WHERE status <> 'removed'");
     expect(rows[0]!.n).toBe(total);

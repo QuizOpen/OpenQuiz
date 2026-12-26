@@ -55,8 +55,6 @@ export interface ImportImage {
 }
 
 export interface ImportOptions {
-  /** `unverified` (Standard) braucht noch eine Freigabe; `approved` ist sofort im Spiel. */
-  status?: 'unverified' | 'approved';
   origin?: 'import' | 'ai';
   /** Ab diesem Zeitpunkt gilt jede importierte Frage als abgelaufen (siehe Kategorie „Aktuelles“). */
   expiresAt?: Date;
@@ -121,13 +119,12 @@ const duplicateKey = (text: string, image: string | null | undefined, entries: r
   `${text.toLowerCase()}|${image ?? ''}|${entries ? [...entries].sort().join('|').toLowerCase() : ''}`;
 
 /**
- * Importiert Fragen aus einer Datei. Bereits vorhandene Fragen (gleicher Text, gleiches Bild und bei
- * Reihenfolge-Fragen gleiche Einträge, gleiche Sprache) werden übersprungen.
+ * Importiert Fragen aus einer Datei; sie sind sofort im Spiel. Bereits vorhandene Fragen (gleicher Text,
+ * gleiches Bild und bei Reihenfolge-Fragen gleiche Einträge, gleiche Sprache) werden übersprungen.
  */
 export async function importQuestions(db: Db, file: ImportFile, opts: ImportOptions = {}): Promise<ImportResult> {
   const now = (opts.now ?? (() => new Date()))();
   const language = file.language ?? 'de';
-  const status = opts.status ?? 'unverified';
   const origin = opts.origin ?? 'import';
   const licenseNote = [file.source, file.license].filter(Boolean).join(', ') || null;
   const result: ImportResult = { imported: 0, duplicates: 0, invalid: [] };
@@ -176,8 +173,8 @@ export async function importQuestions(db: Db, file: ImportFile, opts: ImportOpti
       seen.add(key);
       await db.transaction(async (tx) => {
         const { rows } = await tx.query<{ id: string }>(
-          `INSERT INTO questions (category_id, language, status, origin, created_at, expires_at) VALUES ($1, $2, $3, $4, $5, $6) RETURNING id`,
-          [q.category, language, status, origin, now, opts.expiresAt ?? null],
+          `INSERT INTO questions (category_id, language, status, origin, created_at, expires_at) VALUES ($1, $2, 'approved', $3, $4, $5) RETURNING id`,
+          [q.category, language, origin, now, opts.expiresAt ?? null],
         );
         const { image } = content;
         // Ein Bild dient mehreren Fragen (etwa de und en); seine Angaben bleiben, wie sie zuerst angelegt wurden.
