@@ -1475,7 +1475,7 @@
   },
   {
    "category": "technik",
-   "text": "Wie viele Byte sind ein Kilobyte?",
+   "text": "Wie viele Byte sind ein Kibibyte?",
    "correct": "1024",
    "wrong": [
     "12",

@@ -127,6 +127,7 @@ c320- c321- c322- c323- c324w c325g c326- c327- c328- c329-
 =c205t|||Concorde;Boeing 747;Falcon 9
 =c207t|Was bedeutet die Abkürzung „ROM“ bei CDs?
 =c215t|In welchem Jahr veröffentlichte Microsoft Windows 3.0?
+=c218t|Wie viele Byte sind ein Kibibyte?
 =c232s|Wie weit ist der Weltrekord im Speerwurf der Männer?|98,48 Meter|72,28 Meter;103,30 Meter;96,43 Meter
 =c233s|Wie weit ist der Weltrekord im Weitsprung der Männer?|8,95 Meter|6,97 Meter;9,28 Meter;8,45 Meter
 =c235s|Wie oft wurde Englands Männer-Nationalmannschaft Fußball-Weltmeister?
