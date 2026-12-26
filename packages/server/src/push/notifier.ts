@@ -61,6 +61,7 @@ export function createNotifier(opts: NotifierOptions): BackgroundNotifier {
     return {
       kind,
       gameId,
+      name: game.rows[0]?.nickname ?? null,
       url: `/game/${gameId}`,
       title: renderMessage(title, language),
       body: renderMessage(body, language, { name, hours: GAME_CONFIG.lastCallBeforeForfeitHours, days: game.rows[0]?.days ?? 0 }),
@@ -83,6 +84,7 @@ export function createNotifier(opts: NotifierOptions): BackgroundNotifier {
     return {
       kind: 'club_invitation',
       gameId: null,
+      name: row.nickname,
       // Die Einladung steht auf der Startseite.
       url: '/',
       title: renderMessage(title, language),
@@ -138,6 +140,8 @@ export interface InboxItem {
   id: number;
   kind: NotificationKind;
   gameId: string | null;
+  /** Spitzname des Gegners bzw. des Einladenden, für den Text der App; `null`, wenn es das Konto nicht mehr gibt. */
+  name: string | null;
   createdAt: Date;
 }
 
@@ -152,13 +156,16 @@ export async function listNotifications(
   opts: { limit?: number; version?: number } = {},
 ): Promise<{ items: InboxItem[]; latestId: number }> {
   const { rows } = await db.query<Record<string, any>>(
-    `SELECT id, kind, game_id, created_at FROM notifications
-      WHERE account_id = $1 AND id > $2 AND kind <> ALL($4::text[]) ORDER BY id LIMIT $3`,
+    `SELECT n.id, n.kind, n.game_id, n.created_at, a.nickname AS name FROM notifications n
+       LEFT JOIN games g ON g.id = n.game_id
+       LEFT JOIN club_invitations i ON i.id = n.club_invitation_id
+       LEFT JOIN accounts a ON a.id = COALESCE(i.inviter_id, CASE WHEN g.player0_id = n.account_id THEN g.player1_id ELSE g.player0_id END)
+      WHERE n.account_id = $1 AND n.id > $2 AND n.kind <> ALL($4::text[]) ORDER BY n.id LIMIT $3`,
     [accountId, afterId, Math.min(Math.max(opts.limit ?? 50, 1), 100), unknownKinds(opts.version ?? 1)],
   );
   const latest = await db.query<{ id: number | null }>('SELECT max(id)::int AS id FROM notifications WHERE account_id = $1', [accountId]);
   return {
-    items: rows.map((r) => ({ id: Number(r.id), kind: r.kind, gameId: r.game_id ?? null, createdAt: new Date(r.created_at) })),
+    items: rows.map((r) => ({ id: Number(r.id), kind: r.kind, gameId: r.game_id ?? null, name: r.name ?? null, createdAt: new Date(r.created_at) })),
     latestId: latest.rows[0]?.id ?? 0,
   };
 }

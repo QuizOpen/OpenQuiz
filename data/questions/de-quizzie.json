@@ -975,12 +975,12 @@
   },
   {
    "category": "natur",
-   "text": "Welches ist das kleinste Säugetier?",
+   "text": "Welches dieser Säugetiere ist ausgewachsen das leichteste?",
    "correct": "Etruskerspitzmaus",
    "wrong": [
-    "Maus",
-    "Fledermaus",
-    "Hamster"
+    "Zwergmaus",
+    "Zwergfledermaus",
+    "Mauswiesel"
    ]
   },
   {

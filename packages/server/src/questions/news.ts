@@ -107,7 +107,7 @@ async function importEdition(
   if (expiresAt.getTime() <= now.getTime()) {
     result.expired = true;
   } else {
-    Object.assign(result, await importQuestions(db, content, { status: 'approved', origin: 'ai', expiresAt, now: () => now }));
+    Object.assign(result, await importQuestions(db, content, { origin: 'ai', expiresAt, now: () => now }));
   }
   await db.query('UPDATE news_editions SET finished_at = $2, imported = $3 WHERE file = $1', [file, now, result.imported]);
   return result;

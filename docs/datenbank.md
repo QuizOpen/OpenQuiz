@@ -415,7 +415,7 @@ erDiagram
 | --- | --- |
 | `game_mode` | `friend`, `random` |
 | `game_status` | `waiting`, `active`, `finished`, `forfeited`, `cancelled` |
-| `question_status` | `unverified`, `pending`, `approved`, `locked`, `removed` |
+| `question_status` | `pending`, `approved`, `locked`, `removed` |
 | `contribution_kind` | `new_question`, `correction` |
 | `contribution_status` | `pending`, `accepted`, `rejected`, `withdrawn` |
 | `report_reason` | `wrong_answer`, `outdated`, `unclear`, `offensive` |

@@ -20,9 +20,10 @@
   let notes = $state<Record<string, string>>({});
   let error = $state('');
   let loading = $state(true);
-  /** Welcher Kopierknopf zuletzt Erfolg hatte: die Frage-ID oder `all`. */
-  let copied = $state('');
+  /** Der Kopierknopf hatte gerade Erfolg. */
+  let copied = $state(false);
   let copiedTimer: ReturnType<typeof setTimeout> | undefined;
+  const openCount = $derived(items.length + reported.length);
 
   async function load() {
     try {
@@ -63,12 +64,13 @@
     }
   }
 
-  async function copyForClaude(key: string, questions: Reported[]) {
-    if (await copyText(claudePrompt(t('review.claudePrompt'), questions, (file) => new URL(imageUrl(file), location.href).href))) {
-      copied = key;
+  async function copyForClaude() {
+    const open = { contributions: items, reportedQuestions: reported };
+    if (await copyText(claudePrompt(t('review.claudePrompt'), open, (file) => new URL(imageUrl(file), location.href).href))) {
+      copied = true;
       error = '';
       clearTimeout(copiedTimer);
-      copiedTimer = setTimeout(() => (copied = ''), 2000);
+      copiedTimer = setTimeout(() => (copied = false), 2000);
     } else {
       error = t('review.copyFailed');
     }
@@ -85,6 +87,12 @@
   <h1>Review</h1>
   {#if error}<p class="error">{error}</p>{/if}
   {#if loading}<p class="muted">{t('common.loading')}</p>{:else}
+    {#if openCount}
+      <button class="secondary" onclick={copyForClaude}>
+        {copied ? t('review.copied') : t('review.copy', { n: openCount })}
+      </button>
+    {/if}
+
     <section class="stack">
       <h2>{t('review.contributions', { n: items.length })}</h2>
       {#each items as it (it.id)}
@@ -134,11 +142,6 @@
 
     <section class="stack">
       <h2>{t('review.reported', { n: reported.length })}</h2>
-      {#if reported.length > 1}
-        <button class="secondary" onclick={() => copyForClaude('all', reported)}>
-          {copied === 'all' ? t('review.copied') : t('review.copyAll', { n: reported.length })}
-        </button>
-      {/if}
       {#each reported as q (q.questionId)}
         <div class="card stack">
           <div class="row between wrap">
@@ -180,9 +183,6 @@
           <div class="row wrap">
             <button onclick={() => release(q)}>{q.locked ? t('review.unlock') : t('review.dismiss')}</button>
             <button class="secondary" disabled={q.ownCorrectionPending} onclick={() => correct(q)}>{t('review.correct')}</button>
-            <button class="secondary" onclick={() => copyForClaude(q.questionId, [q])}>
-              {copied === q.questionId ? t('review.copied') : t('review.copy')}
-            </button>
           </div>
         </div>
       {:else}

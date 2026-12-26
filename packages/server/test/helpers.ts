@@ -1,3 +1,6 @@
+import { cp, mkdtemp, readdir, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { authConfig, createMemoryMailer, type AuthDeps } from '../src/auth';
 import { createPgDb } from '../src/db/pg';
@@ -60,6 +63,24 @@ export async function createTestEnv(): Promise<TestEnv> {
     rng: seededRng(1),
   });
   return { services, deps: services.auth, mailer, clock };
+}
+
+/**
+ * Eigene Datenbank auf dem Stand vor einer Migration, für Tests, deren SQL auf dem heutigen Schema nicht mehr läuft.
+ * Der Aufrufer schließt sie.
+ */
+export async function createDbBefore(migration: string): Promise<Db> {
+  const dir = await mkdtemp(join(tmpdir(), 'oq-migrations-'));
+  try {
+    for (const file of await readdir(MIGRATIONS_DIR)) {
+      if (file < migration) await cp(join(MIGRATIONS_DIR, file), join(dir, file));
+    }
+    const db = await createPgliteDb();
+    await migrate(db, dir);
+    return db;
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
 }
 
 /** Liest Link-Token und Code aus der letzten E-Mail. */

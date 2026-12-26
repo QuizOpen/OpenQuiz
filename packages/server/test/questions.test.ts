@@ -740,10 +740,10 @@ describe('Administration', () => {
     await expectQErr(adminEditQuestion(deps, admin, qid, { ...good(9), categoryId: 'gibtsnicht' }), 'invalid_input');
   });
 
-  it('setzt jeden Status direkt, auch ungeprüfte und gesperrte Fragen', async () => {
+  it('setzt jeden Status direkt, auch entfernte und gesperrte Fragen', async () => {
     const admin = await makeUser(deps.db, 'admin');
     const qid = await oneApprovedQuestion();
-    for (const status of ['unverified', 'locked', 'approved', 'removed', 'approved'] as const) {
+    for (const status of ['locked', 'approved', 'removed', 'approved'] as const) {
       await adminSetQuestionStatus(deps, admin, qid, status);
       expect(await statusOf(qid)).toBe(status);
     }
