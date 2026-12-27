@@ -12,6 +12,7 @@ const CATALOG = {
   'Bitte melde dich an': 'Please sign in',
   'Ungültige Eingabe': 'Invalid input',
   'Interner Fehler': 'Internal error',
+  'Die Anfrage ist zu groß': 'The request is too large',
   'Nicht gefunden': 'Not found',
   'Anfrage von einer fremden Seite abgelehnt': 'Request from a foreign site rejected',
 

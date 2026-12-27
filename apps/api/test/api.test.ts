@@ -69,6 +69,35 @@ describe('Grundlagen', () => {
     expect((await call('GET', '/api/unbekannt')).status).toBe(404);
   });
 
+  // Ohne Grenze liest die API jeden Körper ganz in den Speicher, schon vor der Anmeldung.
+  it.each([
+    ['mit Content-Length', true],
+    ['ohne Content-Length (gestreamt)', false],
+  ])('lehnt zu große Anfragen ab, %s', async (_name, declared) => {
+    const post = async (email: string) => {
+      const body = JSON.stringify({ email });
+      const res = await app.request('/api/auth/request', {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          origin: 'https://app.example',
+          ...(declared ? { 'content-length': String(Buffer.byteLength(body)) } : {}),
+        },
+        body,
+      });
+      return { status: res.status, origin: res.headers.get('access-control-allow-origin'), body: (await res.json()) as any };
+    };
+
+    expect(await post('x'.repeat(70_000))).toMatchObject({
+      status: 413,
+      // Auch die Ablehnung darf die App lesen.
+      origin: 'https://app.example',
+      body: { error: { code: 'payload_too_large' } },
+    });
+    // Unter der Grenze entscheidet wie bisher die Prüfung der Eingabe.
+    expect((await post('x'.repeat(60_000))).body.error.code).toBe('invalid_request');
+  });
+
   it('antwortet auf Preflight nur für erlaubte Ursprünge', async () => {
     const ok = await call('OPTIONS', '/api/me', {
       headers: { origin: 'https://app.example', 'access-control-request-method': 'GET' },

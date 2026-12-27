@@ -39,14 +39,18 @@ describe('Netzwerk-Schutz', () => {
   it.each([
     '127.0.0.1', '10.1.2.3', '172.16.0.1', '172.31.255.1', '192.168.1.1', '169.254.169.254', '100.64.0.1', '0.0.0.0', '224.0.0.1',
     '::1', '::', 'fe80::1', 'fd12:3456::1', '::ffff:127.0.0.1', '::ffff:10.0.0.1',
+    // Dieselben IPv4-Ziele in Hex-Form (so schreibt sie der URL-Parser), über NAT64 und 6to4 verpackt
+    '::ffff:7f00:1', '::ffff:a00:1', '64:ff9b::7f00:1', '64:ff9b::a9fe:a9fe', '2002:7f00:1::', '2002:c0a8:101::1',
+    // Außerhalb von Global Unicast (2000::/3) oder Tunnel: nie ein öffentlicher Push-Dienst
+    '0:0:0:0:0:0:0:1', '::127.0.0.1', '::ffff:0:7f00:1', '64:ff9b:1::a00:1', '100::1', 'fec0::1', 'ff02::1', '2001::1', 'fe80::1%eth0',
   ])('erkennt %s als privat', (addr) => expect(isPrivateAddress(addr)).toBe(true));
 
-  it.each(['8.8.8.8', '93.184.216.34', '172.32.0.1', '2606:4700:4700::1111', '::ffff:8.8.8.8'])('lässt %s zu', (addr) =>
+  it.each(['8.8.8.8', '93.184.216.34', '172.32.0.1', '2606:4700:4700::1111', '::ffff:8.8.8.8', '::ffff:808:808', '64:ff9b::808:808', '2002:808:808::1', '2a00:1450:4001:82a::200a'])('lässt %s zu', (addr) =>
     expect(isPrivateAddress(addr)).toBe(false));
 
   it('prüft Endpunkt-Adressen', () => {
     expect(validateEndpointUrl('https://ntfy.example/abc').hostname).toBe('ntfy.example');
-    for (const bad of ['http://ntfy.example/x', 'ftp://x.example', 'nicht-url', 'https://user:pw@x.example/', 'https://127.0.0.1/x', 'https://[::1]/x', `https://x.example/${'a'.repeat(1100)}`]) {
+    for (const bad of ['http://ntfy.example/x', 'ftp://x.example', 'nicht-url', 'https://user:pw@x.example/', 'https://127.0.0.1/x', 'https://[::1]/x', 'https://[::ffff:127.0.0.1]/x', 'https://[64:ff9b::a9fe:a9fe]/x', `https://x.example/${'a'.repeat(1100)}`]) {
       expect(() => validateEndpointUrl(bad), bad).toThrow();
     }
     // Im eigenen Netz (Selbsthosting) können private Ziele erlaubt werden.
