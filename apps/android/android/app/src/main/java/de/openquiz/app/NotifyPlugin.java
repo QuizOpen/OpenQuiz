@@ -113,14 +113,14 @@ public class NotifyPlugin extends Plugin {
     @PluginMethod
     public void setLive(PluginCall call) {
         if (!BuildConfig.USE_POLLING) {
-            call.reject("Nicht verfügbar in dieser Variante");
+            call.reject(getContext().getString(R.string.error_unsupported));
             return;
         }
         boolean enabled = Boolean.TRUE.equals(call.getBoolean("enabled", false));
         Context context = getContext();
         Prefs prefs = new Prefs(context);
         if (enabled && prefs.token() == null) {
-            call.reject("Nicht angemeldet");
+            call.reject(context.getString(R.string.error_not_signed_in));
             return;
         }
         prefs.setLive(enabled);

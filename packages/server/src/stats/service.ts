@@ -204,7 +204,7 @@ export async function adminStatsOverview(
     deps.db.query<Record<string, any>>(
       `WITH p AS (
          SELECT l.account_id, avg(l.correct::int)::float8 AS rate
-           FROM ${window} AND l.mode = 'random' AND l.account_id IS NOT NULL
+           FROM ${window} AND l.mode = 'random' AND l.account_id IS NOT NULL AND g.status <> 'cancelled'
           GROUP BY l.account_id HAVING count(DISTINCT l.game_id) >= $3)
        SELECT count(*)::int AS counted,
               percentile_cont(0.25) WITHIN GROUP (ORDER BY rate) AS p25,
@@ -239,7 +239,7 @@ export async function adminStatsOverview(
          FROM answer_log l
          JOIN games g ON g.id = l.game_id
          JOIN accounts a ON a.id = l.account_id
-        WHERE l.answered_at >= $1 AND ($2::text IS NULL OR g.language = $2) AND ${WITH_RATE}
+        WHERE l.answered_at >= $1 AND ($2::text IS NULL OR g.language = $2) AND ${WITH_RATE} AND g.status <> 'cancelled'
         GROUP BY a.id ORDER BY count(*) DESC, a.id LIMIT 50`,
       [since, language],
     ),

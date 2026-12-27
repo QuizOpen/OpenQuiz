@@ -47,7 +47,7 @@ async function playOut(gameId: string, ids: [string, string], correct: [boolean,
     } else {
       await startQuestion(deps, gameId, account);
       const q = state.rounds[actor.roundIndex]!.questions[actor.questionIndex]!;
-      await submitAnswer(deps, gameId, account, shownIndex(gameId, actor.slot, actor.roundIndex, actor.questionIndex, correct[actor.slot] ? q.correctIndex : (q.correctIndex + 1) % 4));
+      await submitAnswer(deps, gameId, account, await shownIndex(deps.db, gameId, actor.slot, actor.roundIndex, actor.questionIndex, correct[actor.slot] ? q.correctIndex : (q.correctIndex + 1) % 4));
     }
   }
   throw new Error('Partie endet nicht');

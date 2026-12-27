@@ -207,7 +207,23 @@ describe('Review', () => {
     await decideContribution(deps, reviewer, c1.contributionId, 'accept');
     const second = await deps.db.query('SELECT status, review_note FROM contributions WHERE id = $1', [c2.contributionId]);
     expect(second.rows[0]).toMatchObject({ status: 'rejected', review_note: expect.stringContaining('ersetzt') });
+    expect((await listMyContributions(deps, a2, 'en'))[0]!.reviewNote).toBe('Replaced by a newer version');
     const acc = await deps.db.query('SELECT rejected_contributions AS r FROM accounts WHERE id = $1', [a2]);
+    expect(acc.rows[0]!.r).toBe(0);
+  });
+
+  it('verwirft offene Korrekturen, wenn ein Admin die Frage bearbeitet', async () => {
+    const author = await makeUser(deps.db, 'author');
+    const admin = await makeUser(deps.db, 'admin');
+    const reviewer = await makeUser(deps.db, 'reviewer');
+    const qid = await oneApprovedQuestion();
+    const old = await proposeCorrection(deps, author, qid, good(1));
+    const own = await proposeCorrection(deps, admin, qid, good(2));
+    await adminEditQuestion(deps, admin, qid, good(3));
+    for (const id of [old.contributionId, own.contributionId]) {
+      await expectQErr(decideContribution(deps, reviewer, id, 'accept'), 'invalid_state');
+    }
+    const acc = await deps.db.query('SELECT rejected_contributions AS r FROM accounts WHERE id = $1', [author]);
     expect(acc.rows[0]!.r).toBe(0);
   });
 
@@ -546,6 +562,17 @@ describe('Meldungen und Sperre', () => {
     const again = await reporters(2, 'registered', qid);
     await reportQuestion(deps, again[0]!, qid, 'unclear');
     expect((await reportQuestion(deps, again[1]!, qid, 'unclear')).locked).toBe(true);
+  });
+
+  it('zählt eine erneute Meldung nach der Freigabe wieder', async () => {
+    const qid = await oneApprovedQuestion();
+    const [a, b] = await reporters(2, 'registered', qid);
+    await reportQuestion(deps, a!, qid, 'unclear');
+    await reportQuestion(deps, b!, qid, 'unclear');
+    await releaseLockedQuestion(deps, await makeUser(deps.db, 'reviewer'), qid);
+    env.clock.advance(31 * DAY);
+    await reportQuestion(deps, a!, qid, 'wrong_answer');
+    expect((await reportQuestion(deps, b!, qid, 'wrong_answer')).locked).toBe(true);
   });
 
   it('gibt eine gesperrte Frage frei, wenn eine Korrektur angenommen wird', async () => {

@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Sichtbare Texte der App, Standard Englisch; deutsch in values-de. Die Sprache folgt dem Gerät. -->
+<resources>
+    <string name="channel_games_name">Games</string>
+    <string name="channel_games_description">Your turn, new games and results</string>
+    <string name="title_your_turn">Your turn</string>
+    <string name="title_game_started">New game</string>
+    <string name="title_reminder">Reminder</string>
+    <string name="title_game_finished">Game over</string>
+    <string name="title_idle">Long time no see</string>
+    <string name="title_last_call">Last chance</string>
+    <string name="title_streak">Your streak is waiting</string>
+    <string name="title_club_invitation">Club invitation</string>
+    <string name="body_your_turn">Your opponent has played. It\'s your turn now.</string>
+    <string name="body_your_turn_named">%1$s has played. It\'s your turn now.</string>
+    <string name="body_game_started">An opponent has joined your game.</string>
+    <string name="body_game_started_named">You are playing against %1$s. Choose the first category.</string>
+    <string name="body_reminder">Your game is waiting for you, or it will expire soon.</string>
+    <string name="body_reminder_named">%1$s is waiting for your move, or the game will expire soon.</string>
+    <string name="body_game_finished">How did your game end? Take a look.</string>
+    <string name="body_game_finished_named">How did your game against %1$s end? Take a look.</string>
+    <string name="body_idle">It is your turn in a game.</string>
+    <string name="body_idle_named">It is your turn in your game against %1$s.</string>
+    <string name="body_last_call">A game expires in less than 4 hours.</string>
+    <string name="body_last_call_named">Your game against %1$s expires in less than 4 hours.</string>
+    <string name="body_streak">It is your turn. Answer a question today to keep your streak.</string>
+    <string name="body_streak_named">It is your turn against %1$s. Answer a question today to keep your streak.</string>
+    <string name="body_club_invitation">A friend invites you to a club. Take a look.</string>
+    <string name="body_club_invitation_named">%1$s invites you to a club. Take a look.</string>
+    <string name="channel_live_name">Server connection</string>
+    <string name="channel_live_description">Keeps the connection open so that notifications arrive immediately</string>
+    <string name="live_waiting">Waiting for new moves</string>
+    <string name="error_not_signed_in">Not signed in</string>
+    <string name="error_unsupported">Not available in this variant</string>
+</resources>

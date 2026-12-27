@@ -303,4 +303,76 @@ describe('Schätzfrage', () => {
     await timeOut();
     expect(answered).toEqual([undefined]);
   });
+
+  // Fehler: Nach einem gescheiterten Abruf holte der nächste Tab-Wechsel die Frage ohne neuen Klick.
+  it('holt nach einem gescheiterten Abruf die Frage erst wieder auf Klick', async () => {
+    let fails = true;
+    turn = createTurn(
+      view,
+      {
+        load: async () => next.load,
+        startQuestion: async () => {
+          calls.push('question');
+          if (fails) throw new Error('Netz');
+          return served;
+        },
+        answer: async () => ({}) as AnswerOutcome,
+        chooseCategory: async () => next.category,
+      },
+      clock,
+      { errorText: String },
+    );
+    await turn.load();
+    await turn.start();
+    fails = false;
+    await turn.load();
+    expect(calls).toEqual(['question']);
+    expect(view.started).toBe(false);
+    await turn.start();
+    expect(view.question).not.toBeNull();
+  });
+
+  // Fehler: Wer während der Einblendung die Seite verließ, bekam die Frage trotzdem, samt laufender Uhr.
+  it('holt nach dem Verlassen der Seite keine Frage mehr', async () => {
+    const leaving: TurnClock = { ...clock, sleep: async () => turn.dispose() };
+    turn = createTurn(
+      view,
+      {
+        load: async () => next.load,
+        startQuestion: async () => (calls.push('question'), served),
+        answer: async () => ({}) as AnswerOutcome,
+        chooseCategory: async () => next.category,
+      },
+      leaving,
+      { errorText: String },
+    );
+    await turn.load();
+    await turn.start();
+    expect(calls).toEqual([]);
+    expect(tick).toBeNull();
+  });
+
+  // Fehler: Ging die Antwort des Servers verloren, blieb die Frage ohne Countdown und Meldung stehen.
+  it('kehrt nach einer verlorenen Antwort mit Meldung zum Start-Knopf zurück', async () => {
+    turn = createTurn(
+      view,
+      {
+        load: async () => next.load,
+        startQuestion: async () => served,
+        answer: async () => {
+          throw new Error('Netz');
+        },
+        chooseCategory: async () => next.category,
+      },
+      clock,
+      { errorText: (e) => (e as Error).message },
+    );
+    await turn.load();
+    await turn.start();
+    await turn.answer(1);
+    expect(view.question).toBeNull();
+    expect(view.started).toBe(false);
+    expect(view.busy).toBe(false);
+    expect(view.error).toBe('Netz');
+  });
 });

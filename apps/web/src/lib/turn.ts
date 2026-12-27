@@ -112,6 +112,8 @@ export function createTurn(view: TurnView, api: TurnApi, clock: TurnClock, opts:
   let stopCountdown: (() => void) | null = null;
   /** Seit wann das Bild der Zoomfrage zu sehen ist; `null` ohne eigene Zeitmessung. */
   let shownAt: number | null = null;
+  /** Zählt die Abbrüche: Wer nach einem Warten eine ältere Zahl sieht, gehört zu einer verlassenen Seite oder Partie. */
+  let generation = 0;
 
   const fail = (e: unknown) => (view.error = opts.errorText(e));
 
@@ -152,34 +154,42 @@ export function createTurn(view: TurnView, api: TurnApi, clock: TurnClock, opts:
       return;
     }
     if (!view.started || view.question || view.feedback || view.intro) return;
+    const current = generation;
     try {
       const round = view.detail!.view!.rounds[turn.roundIndex];
       // Vor der ersten Frage der Runde die Kategorie ankündigen; die Uhr startet erst danach.
       if (round && round.myAnswers.length === 0 && round.categoryId) {
         view.intro = round.categoryId;
         await clock.sleep(opts.reducedMotion?.() ? TURN_TIMING.introReducedMs : TURN_TIMING.introMs);
+        if (current !== generation) return;
         view.intro = null;
       }
       const question = await api.startQuestion();
+      if (current !== generation) return;
       view.zoomFrom = null;
       shownAt = null;
       view.guess = null;
       view.question = question;
       countdown(view.question.secondsLeft);
     } catch (e) {
-      // Diese Fassung kann den Fragetyp nicht: zurück zum Start-Knopf statt endlos „Frage wird geladen“.
-      if ((e as { code?: string }).code === 'update_required') view.started = false;
+      if (current !== generation) return;
+      // Zurück zum Start-Knopf: Sonst holte der nächste Tab-Wechsel die Frage ohne neuen Klick.
+      view.started = false;
+      view.intro = null;
       fail(e);
     }
   }
 
   async function load() {
+    const current = generation;
     try {
-      view.detail = await api.load();
+      const detail = await api.load();
+      if (current !== generation) return;
+      view.detail = detail;
       view.error = '';
       await sync();
     } catch (e) {
-      fail(e);
+      if (current === generation) fail(e);
     }
   }
 
@@ -190,15 +200,22 @@ export function createTurn(view: TurnView, api: TurnApi, clock: TurnClock, opts:
     const clientMs = shownAt === null ? undefined : Math.round(view.zoomFrom! + clock.now() - shownAt);
     view.busy = true;
     stop();
+    const current = generation;
     try {
       const guess = view.question.estimate ? view.guess : null;
       const out = await api.answer(choice, guess ?? undefined, clientMs);
+      if (current !== generation) return;
       view.feedback = { choice, correct: out.correct, correctIndex: out.correctIndex, timedOut: out.timedOut, opponent: out.opponentAnswer, imageCredit: out.imageCredit, duel: out.duel, solution: out.solution };
       view.detail = out.game;
     } catch (e) {
-      fail(e);
+      if (current !== generation) return;
+      // Ob die Antwort angekommen ist, weiß nur der Server: Die Frage verwerfen, weiter geht es mit dem Start-Knopf.
+      view.question = null;
+      view.started = false;
       view.busy = false;
       await load();
+      // Erst nach dem Laden, das eine alte Meldung wegräumt.
+      if (current === generation) fail(e);
       return;
     }
     // Endet mit dieser Antwort der Zug (Gegner dran oder Partie vorbei), bleibt die Auflösung länger stehen.
@@ -210,6 +227,7 @@ export function createTurn(view: TurnView, api: TurnApi, clock: TurnClock, opts:
           (view.feedback?.solution ? TURN_TIMING.orderingMs : 0) +
           (view.feedback?.duel?.kind === 'zoom' ? TURN_TIMING.zoomMs : 0);
     await clock.sleep(pause + reading);
+    if (current !== generation) return;
     view.feedback = null;
     view.question = null;
     view.busy = false;
@@ -235,12 +253,15 @@ export function createTurn(view: TurnView, api: TurnApi, clock: TurnClock, opts:
     async chooseCategory(categoryId) {
       view.busy = true;
       view.error = '';
+      const current = generation;
       try {
-        view.detail = await api.chooseCategory(categoryId);
+        const detail = await api.chooseCategory(categoryId);
+        if (current !== generation) return;
+        view.detail = detail;
         view.started = true;
         await sync();
       } catch (e) {
-        fail(e);
+        if (current === generation) fail(e);
       }
       view.busy = false;
     },
@@ -248,6 +269,9 @@ export function createTurn(view: TurnView, api: TurnApi, clock: TurnClock, opts:
       view.detail = detail;
       void sync();
     },
-    dispose: stop,
+    dispose() {
+      generation++;
+      stop();
+    },
   };
 }

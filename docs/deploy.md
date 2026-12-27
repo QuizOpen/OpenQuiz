@@ -136,6 +136,9 @@ nach `postgres-upgrade-<Zeit>/`, spielt sie in PostgreSQL 19 ein, vergleicht die
 und startet alles wieder. `scripts/deploy.sh` bricht ab, solange der Umzug fehlt; ein bloßes `docker compose up -d`
 dagegen würde PostgreSQL 19 mit leerer Datenbank starten (die Daten im alten Volume bleiben dabei erhalten).
 
+Ob der Umzug gelaufen ist, merkt sich das Script in der Datei `.postgres-upgraded`. Wer schon früher umgezogen ist und
+das alte Volume noch hat, legt sie einmal von Hand an (`touch .postgres-upgraded`) oder löscht das alte Volume.
+
 Das alte Volume bleibt zum Zurückrollen erhalten. Zurück auf 16: den vorherigen Stand der `docker-compose.yml`
 auschecken und `docker compose up -d`; was seit dem Umzug geschrieben wurde, fehlt dann. Läuft alles, gibt
 `docker volume rm <projekt>_pgdata` den Platz frei (der Name steht in der letzten Ausgabe des Scripts).
@@ -166,10 +169,21 @@ Beim ersten Start nach dieser Änderung startet Postgres einmal neu, weil sich s
 
 ## Sicherung
 
-Der Dienst `backup` schreibt täglich einen Dump nach `./backups` und behält 14 Tage. Wiederherstellen:
+Der Dienst `backup` schreibt täglich einen Dump nach `./backups` und behält 14 Tage. Wiederherstellen: Der Dump
+gehört in eine leere Datenbank, die bisherige wird also **gelöscht**. Erst prüfen, dass die Datei vollständig ist:
 
 ```bash
-gunzip -c backups/openquiz-DATUM.sql.gz | docker compose exec -T postgres psql -U openquiz openquiz
+gunzip -t backups/openquiz-DATUM.sql.gz
+```
+
+Dann die App anhalten, die Datenbank neu anlegen und einspielen; bei einem Fehler bleibt sie leer:
+
+```bash
+docker compose stop app
+docker compose exec -T postgres dropdb -U openquiz --force openquiz
+docker compose exec -T postgres createdb -U openquiz openquiz
+gunzip -c backups/openquiz-DATUM.sql.gz | docker compose exec -T postgres psql -q -v ON_ERROR_STOP=1 --single-transaction -U openquiz openquiz
+docker compose start app
 ```
 
 Kopiere `./backups` zusätzlich an einen anderen Ort; ein Dump auf demselben Rechner schützt nicht vor dessen Ausfall.

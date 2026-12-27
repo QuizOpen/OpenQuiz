@@ -18,7 +18,8 @@ export const DEFAULT_APP_SERVER = 'https://www.openquiz.de';
 /** Basis-URL des Servers. Im Browser leer (gleicher Ursprung); in der App einstellbar. */
 export function serverUrl(): string {
   const stored = storage()?.getItem(SERVER_KEY);
-  const configured = stored ?? import.meta.env.VITE_API_BASE ?? (APP_MODE ? DEFAULT_APP_SERVER : '');
+  // `||`: Ein geleertes Feld heißt Standardserver.
+  const configured = stored || (import.meta.env.VITE_API_BASE ?? (APP_MODE ? DEFAULT_APP_SERVER : ''));
   return String(configured).replace(/\/$/, '');
 }
 
@@ -38,7 +39,9 @@ export function clubInviteUrl(code: string): string {
 }
 
 export function setServerUrl(url: string): void {
-  storage()?.setItem(SERVER_KEY, url.trim().replace(/\/$/, ''));
+  const address = url.trim().replace(/\/$/, '');
+  // Ohne Schema wäre die Adresse ein Pfad auf dem Gerät.
+  storage()?.setItem(SERVER_KEY, address && !/^https?:\/\//i.test(address) ? `https://${address}` : address);
   storage()?.removeItem(TOKEN_KEY);
 }
 
@@ -148,7 +151,13 @@ export async function api<M extends Method, R extends Route<M>>(
     throw new ApiError(0, 'network', t('api.network'));
   }
   const text = await res.text();
-  const data = text ? JSON.parse(text) : null;
+  let data: any = null;
+  try {
+    data = text ? JSON.parse(text) : null;
+  } catch {
+    // Etwa die HTML-Fehlerseite eines Proxys.
+    throw new ApiError(res.status, 'error', t('api.unknown'));
+  }
   if (!res.ok) {
     const e = data?.error;
     throw new ApiError(res.status, e?.code ?? 'error', e?.message ?? t('api.unknown'));

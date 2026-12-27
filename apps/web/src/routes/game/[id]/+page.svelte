@@ -61,6 +61,7 @@
   const error = $derived(ui.error);
 
   let pollTimer: ReturnType<typeof setTimeout> | undefined;
+  let left = false;
   /** Abfragen in Folge, nach denen die Partie unverändert war; bestimmt den nächsten Abstand. */
   let unchangedPolls = 0;
   const pollKey = () => (ui.detail ? `${ui.detail.status}:${ui.detail.lastActivityAt}` : '');
@@ -72,6 +73,8 @@
    */
   function schedulePoll() {
     clearTimeout(pollTimer);
+    // Eine Abfrage, die beim Verlassen noch lief, plant sonst die nächste.
+    if (left) return;
     pollTimer = setTimeout(async () => {
       const waiting = awaitsOthers(detail);
       if (!waiting) unchangedPolls = 0;
@@ -286,6 +289,7 @@
     };
     document.addEventListener('visibilitychange', onVisible);
     return () => {
+      left = true;
       turnFlow.dispose();
       clearTimeout(pollTimer);
       document.removeEventListener('visibilitychange', onVisible);

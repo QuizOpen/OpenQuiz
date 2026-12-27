@@ -131,6 +131,9 @@ done
 echo "==> Aktualisiere die Statistiken"
 new_run vacuumdb --all --analyze-only --quiet
 
+# Für scripts/deploy.sh: Der Umzug ist vollständig, auch wenn das alte Volume noch da ist.
+if [ "${1:-}" != --dev ]; then touch .postgres-upgraded; fi
+
 echo "==> Starte alle Dienste"
 "${compose[@]}" up -d
 

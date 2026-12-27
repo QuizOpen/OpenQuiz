@@ -21,6 +21,7 @@ Wer in keinem **Club** ist, sieht fast nichts davon. Es gibt keine neue Navigati
 - Jedes Mitglied kann einen **Freund** in den Club einladen (**Clubeinladung**). Mitglied wird der Freund erst, wenn er annimmt: Freundschaften sind einseitig, sonst könnte jeder frühere Gegner ihn in seinen Club setzen.
 - Je Club und Eingeladenem gibt es eine Einladung. Wird sie abgelehnt, sieht der Einladende weiter „Eingeladen“, und aus diesem Club kann niemand erneut fragen.
 - Die Grenzen (30 Mitglieder, 10 Clubs) gelten beim Annehmen. In einen Club, der schon voll ist, lässt sich nicht einladen.
+- Wird ein **Gast** in ein bestehendes Konto übernommen, kann es danach über der Grenze von 10 Clubs liegen, ebenso über der Grenze gleichzeitiger Partien. Es behält alles und kann erst wieder unter der Grenze beitreten oder neu beginnen.
 - Eine offene Einladung verfällt, wenn der Einladende den Club verlässt, der Club aufgelöst wird oder einer den anderen blockiert.
 - Tritt der Eingeladene bei, auch über den Clublink, ist die Einladung erledigt. Wird er später entfernt, kann er neu eingeladen werden.
 - Eine neue Einladung löst eine Benachrichtigung aus, von derselben Person höchstens eine am Tag: Freundschaften sind einseitig, und mit neuen Clubs ließe sich sonst beliebig oft klingeln. Die Einladung selbst steht in jedem Fall auf der Startseite.

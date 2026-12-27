@@ -253,6 +253,7 @@ erDiagram
         boolean club_challenge "aus einem Club gestartet, ablehnbar"
         uuid club_id FK "optional, NULL nach Auflösen des Clubs"
         boolean lapsed "vor der ersten Runde verfallen"
+        text shuffle_salt "optional, Geheimnis der Antwort-Mischung"
         boolean result_seen0
         boolean result_seen1
         timestamptz created_at

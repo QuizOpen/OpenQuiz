@@ -40,10 +40,15 @@
 
   async function load() {
     loading = true;
+    // Kommt die Antwort erst, wenn schon ein anderer Reiter gewählt ist, gehört sie nicht mehr auf die Seite.
+    const wanted = kind;
     try {
-      board = await api('GET', '/leaderboards/:kind', { params: { kind } });
+      const result = await api('GET', '/leaderboards/:kind', { params: { kind: wanted } });
+      if (wanted !== kind) return;
+      board = result;
       error = '';
     } catch (e) {
+      if (wanted !== kind) return;
       error = e instanceof Error ? e.message : t('common.error');
     }
     loading = false;

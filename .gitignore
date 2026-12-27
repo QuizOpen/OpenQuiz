@@ -27,6 +27,7 @@ e2e/report/
 # Datenbank-Sicherungen (docker-compose.yml) und Dumps von scripts/postgres-upgrade.sh
 backups/
 postgres-upgrade-*/
+.postgres-upgraded
 
 # Werbevideo für den Play-Eintrag (scripts/play-video.sh)
 store-video/

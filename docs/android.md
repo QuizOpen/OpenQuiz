@@ -34,7 +34,8 @@ Eintrag nicht doppelt angezeigt wird.
 
 UnifiedPush ist serverseitig vorbereitet (`channel: "unifiedpush"`), die App nutzt es noch nicht.
 
-Die Texte der Benachrichtigungen stehen in `NotificationHelper`, der Server schickt nur die Art und den Namen des Gegners
+Die Texte der Benachrichtigungen stehen in `res/values/notifications.xml` (englisch) und `res/values-de/`; die Sprache
+folgt dem Gerät, nicht der Sprachwahl in der App. Der Server schickt nur die Art und den Namen des Gegners
 (bzw. des Einladenden): im Postfach als `name`, in der FCM-Nachricht als `n` (Google kann ihn lesen). Ohne Namen erscheint
 der allgemeine Text. Damit eine installierte App
 keine leere Meldung zeigt, bekommt sie nur Arten, die sie kennt: Bei einer neuen Art steigt `NOTIFICATION_VERSION` in `Inbox.java`

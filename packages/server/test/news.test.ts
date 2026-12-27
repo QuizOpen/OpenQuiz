@@ -265,7 +265,7 @@ describe('Aktuelle Fragen pflegen', () => {
     const queue = await getReviewQueue(deps, reviewer);
     const item = queue.reportedQuestions.find((q) => q.questionId === id);
     expect(item?.locked).toBe(true);
-    expect(item?.comments).toEqual([{ reason: 'wrong_answer', text: 'Korrekturvorschlag: Wer wurde gestern Kanzler? | A | [B] | C | D' }]);
+    expect(item?.comments).toEqual([{ reason: 'wrong_answer', text: '✔ B | A | C | D — Wer wurde gestern Kanzler?' }]);
     expect(item?.content.source).toContain('https://example.org/a');
   });
 
@@ -280,7 +280,7 @@ describe('Aktuelle Fragen pflegen', () => {
 
     const item = (await getReviewQueue(deps, reviewer)).reportedQuestions.find((q) => q.questionId === id);
     expect(item).toMatchObject({ locked: false, reportCount: 1 });
-    expect(item?.comments[0]!.text).toContain('Korrekturvorschlag: Wer wurde gestern Kanzler?');
+    expect(item?.comments[0]!.text).toContain('— Wer wurde gestern Kanzler?');
   });
 
   it('sperrt, solange nach der Sperre noch genug frische Fragen bleiben', async () => {

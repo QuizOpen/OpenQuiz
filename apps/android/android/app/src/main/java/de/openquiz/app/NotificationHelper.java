@@ -19,8 +19,8 @@ final class NotificationHelper {
 
     static void ensureChannel(Context context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return;
-        NotificationChannel channel = new NotificationChannel(CHANNEL_ID, "Partien", NotificationManager.IMPORTANCE_DEFAULT);
-        channel.setDescription("Du bist dran, neue Partien und Ergebnisse");
+        NotificationChannel channel = new NotificationChannel(CHANNEL_ID, context.getString(R.string.channel_games_name), NotificationManager.IMPORTANCE_DEFAULT);
+        channel.setDescription(context.getString(R.string.channel_games_description));
         context.getSystemService(NotificationManager.class).createNotificationChannel(channel);
     }
 
@@ -33,34 +33,37 @@ final class NotificationHelper {
         }
     }
 
-    static String title(String kind) {
+    static String title(Context context, String kind) {
         switch (kind) {
-            case "your_turn": return "Du bist dran";
-            case "game_started": return "Neue Partie";
-            case "reminder": return "Erinnerung";
-            case "game_finished": return "Partie beendet";
-            case "idle": return "Lange nicht gesehen";
-            case "last_call": return "Letzte Chance";
-            case "streak": return "Deine Serie wartet";
-            case "club_invitation": return "Einladung in einen Club";
+            case "your_turn": return context.getString(R.string.title_your_turn);
+            case "game_started": return context.getString(R.string.title_game_started);
+            case "reminder": return context.getString(R.string.title_reminder);
+            case "game_finished": return context.getString(R.string.title_game_finished);
+            case "idle": return context.getString(R.string.title_idle);
+            case "last_call": return context.getString(R.string.title_last_call);
+            case "streak": return context.getString(R.string.title_streak);
+            case "club_invitation": return context.getString(R.string.title_club_invitation);
             default: return "OpenQuiz";
         }
     }
 
     /** {@code name} ist der Gegner bzw. der Einladende; ohne ihn (Server nicht erreichbar, Konto gelöscht) bleibt der Text allgemein. */
-    static String body(String kind, String name) {
-        boolean named = name != null;
+    static String body(Context context, String kind, String name) {
         switch (kind) {
-            case "your_turn": return (named ? name : "Dein Gegner") + " hat gespielt. Jetzt bist du an der Reihe.";
-            case "game_started": return named ? "Du spielst gegen " + name + ". Wähle die erste Kategorie." : "Ein Gegner ist deiner Partie beigetreten.";
-            case "reminder": return named ? name + " wartet auf deinen Zug, sonst läuft die Partie bald ab." : "Deine Partie wartet auf dich, sonst läuft sie bald ab.";
-            case "game_finished": return "Wie ist deine Partie " + (named ? "gegen " + name + " " : "") + "ausgegangen? Sieh nach.";
-            case "idle": return "Du bist in " + (named ? "deiner Partie gegen " + name : "einer Partie") + " am Zug.";
-            case "last_call": return (named ? "Deine Partie gegen " + name : "Eine Partie") + " läuft in weniger als 4 Stunden ab.";
-            case "streak": return "Du bist " + (named ? "gegen " + name + " " : "") + "am Zug. Beantworte heute eine Frage, um deine Serie zu halten.";
-            case "club_invitation": return (named ? name : "Ein Freund") + " lädt dich in einen Club ein. Sieh nach.";
+            case "your_turn": return text(context, name, R.string.body_your_turn_named, R.string.body_your_turn);
+            case "game_started": return text(context, name, R.string.body_game_started_named, R.string.body_game_started);
+            case "reminder": return text(context, name, R.string.body_reminder_named, R.string.body_reminder);
+            case "game_finished": return text(context, name, R.string.body_game_finished_named, R.string.body_game_finished);
+            case "idle": return text(context, name, R.string.body_idle_named, R.string.body_idle);
+            case "last_call": return text(context, name, R.string.body_last_call_named, R.string.body_last_call);
+            case "streak": return text(context, name, R.string.body_streak_named, R.string.body_streak);
+            case "club_invitation": return text(context, name, R.string.body_club_invitation_named, R.string.body_club_invitation);
             default: return "";
         }
+    }
+
+    private static String text(Context context, String name, int named, int general) {
+        return name == null ? context.getString(general) : context.getString(named, name);
     }
 
     /** Gleiche Art und Partie ersetzen sich gegenseitig, so entstehen keine Doppelmeldungen (Abruf + FCM). */
@@ -76,8 +79,8 @@ final class NotificationHelper {
         PendingIntent pending = PendingIntent.getActivity(context, 0, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         android.app.Notification n = new NotificationCompat.Builder(context, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_stat_openquiz)
-                .setContentTitle(title(kind))
-                .setContentText(body(kind, name))
+                .setContentTitle(title(context, kind))
+                .setContentText(body(context, kind, name))
                 .setContentIntent(pending)
                 .setAutoCancel(true)
                 .build();
