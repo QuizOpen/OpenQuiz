@@ -118,6 +118,8 @@ export interface ReviewQueue {
   contributions: ContributionItem[];
   own: OwnContributionItem[];
   reportedQuestions: ReportedQuestionItem[];
+  /** Es liegt mehr vor, als `contributions` und `reportedQuestions` zeigen (je höchstens 100). */
+  truncated: boolean;
 }
 
 export interface MyContribution {

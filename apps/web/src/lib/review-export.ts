@@ -35,6 +35,8 @@ export function claudePrompt(
       language: q.language,
       ...contentData(q.content, imageUrl),
       locked: q.locked,
+      // Dann lässt sich die Frage nicht noch einmal korrigieren, der Auftrag nennt die möglichen Urteile.
+      ...(q.ownCorrectionPending ? { ownCorrectionPending: true } : {}),
       reports: Object.fromEntries(q.reports.map((r) => [r.reason, r.count])),
       ...(q.comments.length ? { comments: q.comments.map((c) => ({ reason: c.reason, text: c.text })) } : {}),
       ...playedData(q.stats, q.content),

@@ -17,6 +17,7 @@
   let items = $state<Item[]>([]);
   let reported = $state<Reported[]>([]);
   let own = $state<Queue['own']>([]);
+  let truncated = $state(false);
   let notes = $state<Record<string, string>>({});
   let error = $state('');
   let loading = $state(true);
@@ -31,6 +32,7 @@
       items = q.contributions;
       reported = q.reportedQuestions;
       own = q.own;
+      truncated = q.truncated;
       void reviewTasks.refresh();
       error = '';
     } catch (e) {
@@ -92,6 +94,7 @@
         {copied ? t('review.copied') : t('review.copy', { n: openCount })}
       </button>
     {/if}
+    {#if truncated}<p class="muted">{t('review.truncated')}</p>{/if}
 
     <section class="stack">
       <h2>{t('review.contributions', { n: items.length })}</h2>

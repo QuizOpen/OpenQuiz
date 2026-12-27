@@ -356,6 +356,9 @@ export async function countReviewTasks(deps: QuestionDeps, reviewerId: string): 
   return { count: rows[0]!.n };
 }
 
+/** So viele Beiträge und so viele gemeldete Fragen zeigt die Review-Seite höchstens; der Hinweistext nennt die Zahl. */
+const REVIEW_QUEUE_LIMIT = 100;
+
 export async function getReviewQueue(deps: QuestionDeps, reviewerId: string): Promise<ReviewQueue> {
   const role = await requirePermission(deps, reviewerId, 'review_submission');
   const { rows } = await deps.db.query<Record<string, any>>(
@@ -365,11 +368,11 @@ export async function getReviewQueue(deps: QuestionDeps, reviewerId: string): Pr
        JOIN questions q ON q.id = c.question_id
        JOIN accounts a ON a.id = c.author_id
       WHERE c.status = 'pending' AND c.author_id <> $1
-      ORDER BY c.created_at LIMIT 100`,
+      ORDER BY c.created_at, c.id LIMIT ${REVIEW_QUEUE_LIMIT + 1}`,
     [reviewerId],
   );
   const contributions: ContributionItem[] = [];
-  for (const r of rows) {
+  for (const r of rows.slice(0, REVIEW_QUEUE_LIMIT)) {
     contributions.push({
       id: r.id,
       kind: r.kind,
@@ -384,12 +387,17 @@ export async function getReviewQueue(deps: QuestionDeps, reviewerId: string): Pr
     });
   }
 
-  // Gesperrte Fragen und Fragen mit offenen Meldungen unterhalb der Sperrschwelle.
+  // Gesperrte Fragen und Fragen mit offenen Meldungen unterhalb der Sperrschwelle. Das Gewicht steht erst unten
+  // fest; die Vorauswahl nimmt darum gesperrte und oft gemeldete zuerst.
   const reported = await deps.db.query<Record<string, any>>(
     `SELECT q.id, q.category_id, q.language, q.current_version, q.reports_reset_at, q.status
        FROM questions q
       WHERE ${REPORTED_QUESTION}
-      LIMIT 200`,
+      ORDER BY (q.status = 'locked') DESC,
+               (SELECT count(*) FROM question_reports r
+                 WHERE r.question_id = q.id AND (q.reports_reset_at IS NULL OR r.created_at > q.reports_reset_at)) DESC,
+               q.id
+      LIMIT ${REVIEW_QUEUE_LIMIT * 2}`,
   );
   const corrections = await deps.db.query<{ question_id: string; others: number; mine: boolean }>(
     `SELECT question_id, count(*) FILTER (WHERE author_id <> $2)::int AS others, bool_or(author_id = $2) AS mine
@@ -434,9 +442,13 @@ export async function getReviewQueue(deps: QuestionDeps, reviewerId: string): Pr
   }
   // Gesperrte zuerst, dann nach Gewicht und Zahl der Meldungen.
   reportedQuestions.sort(
-    (x, y) => Number(y.locked) - Number(x.locked) || y.weight - x.weight || y.reportCount - x.reportCount,
+    (x, y) =>
+      Number(y.locked) - Number(x.locked) ||
+      y.weight - x.weight ||
+      y.reportCount - x.reportCount ||
+      (x.questionId < y.questionId ? -1 : 1),
   );
-  const shown = reportedQuestions.slice(0, 100);
+  const shown = reportedQuestions.slice(0, REVIEW_QUEUE_LIMIT);
   // Bei Korrekturen und Meldungen hilft, wie die Frage bisher beantwortet wurde.
   const stats = await loadQuestionStats(deps.db, [
     ...contributions.filter((c) => c.kind === 'correction').map((c) => c.questionId),
@@ -463,7 +475,8 @@ export async function getReviewQueue(deps: QuestionDeps, reviewerId: string): Pr
       current: r.kind === 'correction' ? await loadVersion(deps.db, r.question_id, r.current_version) : null,
     });
   }
-  return { contributions, own, reportedQuestions: shown };
+  const truncated = rows.length > REVIEW_QUEUE_LIMIT || reportedQuestions.length > REVIEW_QUEUE_LIMIT;
+  return { contributions, own, reportedQuestions: shown, truncated };
 }
 
 /** Gibt einen Beitrag frei oder lehnt ihn ab. */
