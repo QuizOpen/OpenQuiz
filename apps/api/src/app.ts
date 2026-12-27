@@ -1,4 +1,5 @@
 import { Hono, type Context, type MiddlewareHandler } from 'hono';
+import { bodyLimit } from 'hono/body-limit';
 import { cors } from 'hono/cors';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { routePath } from 'hono/route';
@@ -126,6 +127,8 @@ export interface ApiContext {
 export const SESSION_COOKIE = 'oq_session';
 
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
+/** Weit über der größten echten Anfrage (eine Frage mit Antworten sind wenige KB). */
+const MAX_BODY_BYTES = 64 * 1024;
 
 type Env = { Variables: { account: Account | null; token: string | null; questionTypes: string[] } };
 
@@ -237,6 +240,17 @@ export function createApp(ctx: ApiContext) {
     const incoming = (c.env as { incoming?: { socket?: { remoteAddress?: string } } } | undefined)?.incoming;
     return incoming?.socket?.remoteAddress ?? 'unknown';
   };
+
+  // Vor Sitzung und Routen: Sonst liegt jeder Körper ganz im Speicher, bevor zod seine Längen prüft, auch ohne Anmeldung.
+  app.use(
+    '/api/*',
+    bodyLimit({
+      maxSize: MAX_BODY_BYTES,
+      onError: () => {
+        throw new DomainError('payload_too_large', 'Die Anfrage ist zu groß');
+      },
+    }),
+  );
 
   // Sitzung aus Bearer-Token (App) oder Cookie (Web) lesen.
   const loadSession: MiddlewareHandler<Env> = async (c, next) => {

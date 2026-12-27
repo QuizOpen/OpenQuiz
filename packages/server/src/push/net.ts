@@ -19,14 +19,39 @@ export function isPrivateAddress(address: string): boolean {
       a >= 224 // Multicast und reserviert
     );
   }
-  if (v === 6) {
-    const lower = address.toLowerCase();
-    if (lower === '::' || lower === '::1') return true;
-    const mapped = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/.exec(lower);
-    if (mapped) return isPrivateAddress(mapped[1]!);
-    return /^f[cd]/.test(lower) || /^fe[89ab]/.test(lower) || lower.startsWith('ff');
-  }
+  if (v === 6) return isPrivateIPv6(address);
   return true; // unbekanntes Format: sicherheitshalber ablehnen
+}
+
+/**
+ * Öffentlich ist nur Global Unicast (2000::/3). Verglichen werden die Zahlen, nicht der Text: dieselbe Adresse
+ * lässt sich auf viele Arten schreiben (`::ffff:127.0.0.1` macht der URL-Parser zu `::ffff:7f00:1`).
+ */
+function isPrivateIPv6(address: string): boolean {
+  const g = ipv6Groups(address);
+  if (!g) return true;
+  const zero = (from: number, to: number) => g.slice(from, to).every((x) => x === 0);
+  const ipv4At = (i: number) => isPrivateAddress([g[i]! >> 8, g[i]! & 255, g[i + 1]! >> 8, g[i + 1]! & 255].join('.'));
+  // IPv4-mapped (::ffff:0:0/96) und NAT64 (64:ff9b::/96, auch die DNS-Antwort auf reinen IPv6-Servern)
+  // sowie 6to4 (2002::/16) führen zu der eingebetteten IPv4-Adresse, also entscheidet diese.
+  if (zero(0, 5) && g[5] === 0xffff) return ipv4At(6);
+  if (g[0] === 0x64 && g[1] === 0xff9b && zero(2, 6)) return ipv4At(6);
+  if (g[0] === 0x2002) return ipv4At(1);
+  if (g[0] === 0x2001 && g[1] === 0) return true; // Teredo-Tunnel
+  return (g[0]! & 0xe000) !== 0x2000;
+}
+
+/** Die acht 16-Bit-Gruppen einer IPv6-Adresse, `null` bei Zonen-Angabe (`%eth0`, nur lokal gültig). */
+function ipv6Groups(address: string): number[] | null {
+  let canonical: string;
+  try {
+    // Der URL-Parser vereinheitlicht die Schreibweise: hexadezimal, höchstens ein `::`.
+    canonical = new URL(`http://[${address}]/`).hostname.slice(1, -1);
+  } catch {
+    return null;
+  }
+  const [head, tail] = canonical.split('::').map((part) => (part ? part.split(':').map((x) => parseInt(x, 16)) : []));
+  return tail ? [...head!, ...new Array<number>(8 - head!.length - tail.length).fill(0), ...tail] : head!;
 }
 
 export interface SafeNetOptions {

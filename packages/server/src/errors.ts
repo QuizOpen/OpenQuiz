@@ -27,6 +27,7 @@ export const ERROR_STATUS = {
   rule_violation: 400,
   invalid_input: 400,
   not_seen: 403,
+  payload_too_large: 413,
 } as const;
 
 export type ErrorCode = keyof typeof ERROR_STATUS;
