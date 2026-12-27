@@ -492,7 +492,8 @@
                   image={question.image}
                   credit={feedback?.imageCredit ?? question.image.credit}
                   zoom={question.duel === 'zoom' ? { from: ui.zoomFrom, revealed: !!feedback, onshown: turnFlow.imageShown } : null}
-                  reserveCredit />
+                  reserveCredit
+                  overlayCredit />
               </div>
             {/key}
           {/if}
@@ -772,7 +773,8 @@
   .link { flex: 1; height: 1.5px; background: var(--border); }
   .link.done { background: var(--primary); }
   .question { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; gap: 0.6rem; min-height: 11rem; margin-bottom: 0.5rem; padding: 1.5rem 1.25rem 1.75rem; text-align: center; background: var(--card); border-radius: 24px; }
-  .frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  /* Der Zeitrahmen liegt über der ganzen Karte; Klicks gehen durch zu den Links im Bildnachweis. */
+  .frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
   .frame rect { width: calc(100% - 2px); height: calc(100% - 2px); fill: none; }
   .from { stop-color: var(--grad-from); }
   .to { stop-color: var(--grad-to); }
@@ -803,8 +805,11 @@
   .answers li { display: grid; }
   .answer { position: relative; display: flex; align-items: center; gap: 0.9rem; min-height: 3.6rem; padding: 0.55rem 3.25rem 0.55rem 0.8rem; font-weight: 500; }
   .answer:active:not([aria-disabled='true']) { transform: scale(0.98); }
-  /* Niedrige Handys: Bildfragen rücken zusammen, damit alle vier Antworten ohne Scrollen erreichbar sind. */
-  @media (max-height: 700px) {
+  /*
+   * Niedrige Schirme (Handys, in der App bei rund 700 bis 750 px): Bildfragen rücken zusammen, damit alle vier
+   * Antworten ohne Scrollen erreichbar sind. Grenze wie in QuestionImage.
+   */
+  @media (max-height: 820px) {
     .pictured, .pictured .answers { gap: 0.4rem; }
     .pictured .question { gap: 0.35rem; min-height: 0; padding-top: 0.75rem; padding-bottom: 1.1rem; }
     .pictured .answer { min-height: 2.9rem; padding-top: 0.3rem; padding-bottom: 0.3rem; }

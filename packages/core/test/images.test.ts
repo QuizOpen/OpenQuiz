@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { imageLicenseUrl, imageNeedsCredit, isImageLicense } from '../src';
+import { imageLicenseUrl, imageNeedsCredit, imageNeedsTitle, isImageLicense } from '../src';
 
 describe('Bildlizenzen', () => {
   it.each([
@@ -12,6 +12,18 @@ describe('Bildlizenzen', () => {
     expect(isImageLicense(license)).toBe(true);
     expect(imageLicenseUrl(license)).toBe(url);
     expect(imageNeedsCredit(license)).toBe(credit);
+  });
+
+  it.each([
+    ['PD', false],
+    ['CC0 1.0', false],
+    ['CC BY 4.0', false],
+    ['CC BY-SA 4.0', false],
+    ['CC BY 2.5', true],
+    ['CC BY-SA 3.0 de', true],
+    ['ODbL 1.0', true],
+  ])('%s verlangt den Werktitel: %s', (license, title) => {
+    expect(imageNeedsTitle(license)).toBe(title);
   });
 
   it.each(['CC BY-NC 4.0', 'CC BY-ND 4.0', 'CC BY-NC-SA 3.0', 'CC BY 5.0', 'GFDL', 'fair use', ''])('lehnt %j ab', (license) => {

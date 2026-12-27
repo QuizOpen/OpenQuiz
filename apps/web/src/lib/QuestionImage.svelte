@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { GAME_CONFIG, zoomOrigin } from '@openquiz/core';
+  import { GAME_CONFIG, imageNeedsTitle, zoomOrigin } from '@openquiz/core';
   import { imageUrl, type ImageCreditView } from './api';
   import { t } from './i18n.svelte';
 
@@ -14,8 +14,10 @@
     zoom?: { from: number | null; revealed: boolean; onshown: (loaded: boolean) => void } | null;
     /** Hält Platz für zwei Zeilen Nachweis frei, damit die Antworten beim Auflösen nicht nach unten rutschen. */
     reserveCredit?: boolean;
+    /** Auf niedrigen Schirmen steht der Nachweis dann im Bild statt darunter, vor und nach der Auflösung. */
+    overlayCredit?: boolean;
   }
-  let { image, credit, zoom = null, reserveCredit = false }: Props = $props();
+  let { image, credit, zoom = null, reserveCredit = false, overlayCredit = false }: Props = $props();
 
   const license = $derived(credit?.license === 'PD' ? t('image.publicDomain') : (credit?.license ?? ''));
   const focus = $derived(image.focus ?? { x: 0.5, y: 0.5 });
@@ -44,7 +46,7 @@
   });
 </script>
 
-<figure>
+<figure class:overlay={overlayCredit}>
   {#if zoom}
     <div class="frame" style:aspect-ratio="{image.width} / {image.height}" style:--ratio={image.width / image.height}>
       <img
@@ -65,7 +67,7 @@
     <figcaption class="muted" class:reserved={reserveCredit} class:blank={!credit}>
       {#if credit}
         {t('image.credit')}
-        {#if credit.title}„{credit.title}“ ·{/if}
+        {#if credit.title}<span class:optional={!imageNeedsTitle(credit.license)}>„{credit.title}“ ·</span>{/if}
         {#if credit.author}{credit.author} ·{/if}
         {#if credit.licenseUrl}<a href={credit.licenseUrl} target="_blank" rel="noopener noreferrer">{license}</a>{:else}{license}{/if}
         {#if credit.sourceUrl}· <a href={credit.sourceUrl} target="_blank" rel="noopener noreferrer">{t('image.source')}</a>{/if}
@@ -84,9 +86,15 @@
   .frame img { display: block; width: 100%; height: 100%; max-height: none; border-radius: 0; }
   figcaption { font-size: 0.7rem; line-height: 1.4; text-align: center; overflow-wrap: anywhere; }
   figcaption.reserved { min-height: 2.8em; }
-  /* Niedrige Handys: Dort zählt jede Zeile mehr als eine ruhige Auflösung. */
-  @media (max-height: 700px) {
+  /* Niedrige Schirme (Handys): Dort zählt jede Zeile mehr als eine ruhige Auflösung. Grenze wie in der Spielseite. */
+  @media (max-height: 820px) {
     figcaption.reserved { min-height: 0; }
     figcaption.blank { display: none; }
+    /* Bild und Nachweis teilen sich eine Zelle; der dunkle Grund hält die Schrift auf jedem Bild lesbar. */
+    .overlay > * { grid-area: 1 / 1; }
+    .overlay figcaption { align-self: end; position: relative; z-index: 1; max-width: calc(100% - 8px); margin-bottom: 4px; padding: 1px 8px; border-radius: 12px; background: rgb(0 0 0 / 0.65); color: #fff; }
+    .overlay a { color: inherit; }
+    /* Ein langer Werktitel verdeckte das halbe Bild; er fällt weg, wo die Lizenz ihn nicht verlangt. */
+    .overlay .optional { display: none; }
   }
 </style>
