@@ -70,7 +70,7 @@ export interface TurnClock {
  * `feedbackLastMs`: Auflösung der letzten Frage eines Zugs. Danach wechselt die Seite zum Gegner oder
  * zum Ergebnis; ohne eigene, längere Pause verschwindet die richtige Antwort sofort.
  */
-export const TURN_TIMING = { introMs: 1900, introReducedMs: 600, feedbackMs: 1500, feedbackLastMs: 2500, opponentMs: 800, estimateMs: 2000, zoomMs: 2000, orderingMs: 2500, tickMs: 100 } as const;
+export const TURN_TIMING = { introMs: 1900, introReducedMs: 600, feedbackMs: 1500, feedbackLastMs: 2500, opponentMs: 800, estimateMs: 2000, zoomMs: 2000, orderingMs: 5000, tickMs: 100 } as const;
 
 export function emptyTurnView(): TurnView {
   return { detail: null, question: null, feedback: null, intro: null, timeLeft: 0, zoomFrom: null, guess: null, started: false, busy: false, error: '' };
