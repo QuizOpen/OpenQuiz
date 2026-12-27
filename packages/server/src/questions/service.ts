@@ -20,7 +20,7 @@ import {
 import type { Queryable } from '../db/types';
 import { DEFAULT_GAMES_CONFIG } from '../games/types';
 import { NEWS_CATEGORY_ID } from './news';
-import type { Message } from '../messages';
+import { translateStored, type Language, type Message } from '../messages';
 import { liftLock, lockIfCategoryStaysPlayable } from './locking';
 import { ESTIMATE_COLUMNS, categoryType, insertVersion, loadVersion, mapContent, sameContent, validateContent } from './content';
 import { IMAGE_COLUMNS, IMAGE_JOIN } from './images';
@@ -110,7 +110,8 @@ function assertOpenQuestion<T extends { status: QuestionStatus }>(question: T | 
 const minPlayable = (deps: QuestionDeps): number => deps.minQuestionsPerCategory ?? DEFAULT_GAMES_CONFIG.minQuestionsPerCategory;
 
 /**
- * Legt die Meldung eines Kontos zu einer Frage an. Wer dieselbe Frage nochmal meldet, zählt nicht neu. Bei
+ * Legt die Meldung eines Kontos zu einer Frage an. Wer dieselbe Frage nochmal meldet, zählt nicht neu, außer die
+ * frühere Meldung ist durch Freigabe oder Korrektur erledigt: Dann ersetzt eine neue sie. Bei
  * `keep` bleibt ein vorhandener Kommentar, wenn der neue leer ist; bei `replace` ersetzt der neue den alten.
  */
 async function recordReport(
@@ -124,6 +125,11 @@ async function recordReport(
 ): Promise<void> {
   const onConflict = onRepeat === 'keep' ? 'coalesce(EXCLUDED.comment, question_reports.comment)' : 'EXCLUDED.comment';
   await tx.query(
+    `DELETE FROM question_reports r USING questions q
+      WHERE r.question_id = $1 AND r.reporter_id = $2 AND q.id = r.question_id AND r.created_at <= q.reports_reset_at`,
+    [questionId, reporterId],
+  );
+  await tx.query(
     `INSERT INTO question_reports (question_id, reporter_id, reason, created_at, comment)
      VALUES ($1, $2, $3, $4, $5)
      ON CONFLICT (question_id, reporter_id) DO UPDATE SET comment = ${onConflict}`,
@@ -131,12 +137,13 @@ async function recordReport(
   );
 }
 
-/** Wirft, wenn das Konto sein Tageskontingent an Meldungen verbraucht hat. Eine schon gemeldete Frage zählt nicht neu. */
+/** Wirft, wenn das Konto sein Tageskontingent an Meldungen verbraucht hat. Eine noch offene eigene Meldung zählt nicht neu. */
 async function assertReportLimit(tx: Queryable, accountId: string, questionId: string, now: Date): Promise<void> {
   const limit = DEFAULT_REPORT_CONFIG.maxReportsPerDay;
   const { rows } = await tx.query<{ n: number; repeated: boolean }>(
-    `SELECT count(*) FILTER (WHERE created_at > $3)::int AS n, coalesce(bool_or(question_id = $2), false) AS repeated
-       FROM question_reports WHERE reporter_id = $1`,
+    `SELECT count(*) FILTER (WHERE r.created_at > $3)::int AS n,
+            coalesce(bool_or(r.question_id = $2 AND (q.reports_reset_at IS NULL OR r.created_at > q.reports_reset_at)), false) AS repeated
+       FROM question_reports r JOIN questions q ON q.id = r.question_id WHERE r.reporter_id = $1`,
     [accountId, questionId, new Date(now.getTime() - 86_400_000)],
   );
   if (!rows[0]!.repeated && rows[0]!.n >= limit) {
@@ -300,15 +307,17 @@ export async function submitCorrection(
       throw new QuestionError('invalid_input', 'Die Korrektur ändert nichts');
     }
     await assertReportLimit(tx, authorId, questionId, now);
-    const proposal = content.answers.map((a, i) => (i === content.correctIndex ? `[${a}]` : a)).join(' | ');
-    await recordReport(tx, questionId, authorId, 'wrong_answer', `Korrekturvorschlag: ${content.text} | ${proposal}`, now, 'replace');
+    // Die richtige Antwort steht vorn: Der Kommentar ist auf MAX_REPORT_COMMENT begrenzt, abgeschnitten wird so
+    // höchstens die Frage.
+    const answers = [`✔ ${content.answers[content.correctIndex]}`, ...content.answers.filter((_, i) => i !== content.correctIndex)];
+    await recordReport(tx, questionId, authorId, 'wrong_answer', `${answers.join(' | ')} — ${content.text}`, now, 'replace');
     if (question.status === 'locked') return true;
     return lockIfCategoryStaysPlayable(tx, { id: questionId, categoryId: NEWS_CATEGORY_ID, language: question.language }, minPlayable(deps), now);
   });
   return { contributionId: null, locked };
 }
 
-export async function listMyContributions(deps: QuestionDeps, accountId: string): Promise<MyContribution[]> {
+export async function listMyContributions(deps: QuestionDeps, accountId: string, language: Language = 'de'): Promise<MyContribution[]> {
   const { rows } = await deps.db.query<Record<string, any>>(
     `SELECT c.id, c.kind, c.status, c.question_id, c.review_note, c.created_at, v.text
        FROM contributions c JOIN question_versions v ON v.question_id = c.question_id AND v.version = c.version
@@ -321,7 +330,7 @@ export async function listMyContributions(deps: QuestionDeps, accountId: string)
     status: r.status,
     questionId: r.question_id,
     text: r.text,
-    reviewNote: r.review_note ?? null,
+    reviewNote: r.review_note ? translateStored(r.review_note, language) : null,
     createdAt: new Date(r.created_at),
   }));
 }
@@ -504,7 +513,7 @@ export async function adminResolveOwnCorrection(
     if (c.status !== 'pending') throw new QuestionError('invalid_state', 'Dieser Beitrag wurde schon entschieden');
     if (c.author_id !== adminId) throw new QuestionError('forbidden', 'Fremde Korrekturen entscheidest du im Review');
     const apply = decision === 'apply';
-    await applyDecision(tx, c, adminId, apply, apply ? 'Vom Autor (Admin) direkt übernommen' : 'Vom Autor (Admin) zurückgezogen', now);
+    await applyDecision(tx, c, adminId, apply, (apply ? 'Vom Autor (Admin) direkt übernommen' : 'Vom Autor (Admin) zurückgezogen') satisfies Message, now);
   });
 }
 
@@ -542,20 +551,13 @@ async function applyDecision(
   if (effects.questionStatus) {
     await tx.query('UPDATE questions SET status = $2 WHERE id = $1', [c.question_id, effects.questionStatus]);
   }
-  if (effects.appliesCorrection) {
-    await applyVersion(tx, c.question_id, c.version, now);
-    // Offene Korrekturen auf der alten Fassung sind überholt (zählen nicht gegen die Autoren).
-    await tx.query(
-      `UPDATE contributions SET status = 'rejected', review_note = 'Durch eine neuere Fassung ersetzt', decided_at = $3
-        WHERE question_id = $1 AND status = 'pending' AND kind = 'correction' AND id <> $2`,
-      [c.question_id, c.id, now],
-    );
-  }
+  if (effects.appliesCorrection) await applyVersion(tx, c.question_id, c.version, now);
 }
 
 /**
  * Setzt eine Version als aktuelle Fassung. Die offenen Meldungen galten der alten und sind damit erledigt;
- * eine gesperrte Frage wird dadurch wieder freigegeben.
+ * eine gesperrte Frage wird dadurch wieder freigegeben. Offene Korrekturen auf der alten Fassung sind überholt und
+ * zählen nicht gegen die Autoren (eine gerade angenommene ist nicht mehr offen).
  */
 async function applyVersion(tx: Queryable, questionId: string, version: number, now: Date): Promise<void> {
   const { rows } = await tx.query<{ status: QuestionStatus }>(
@@ -564,6 +566,11 @@ async function applyVersion(tx: Queryable, questionId: string, version: number, 
   );
   if (rows[0]?.status === 'locked') await liftLock(tx, questionId, now);
   else await tx.query('UPDATE questions SET reports_reset_at = $2 WHERE id = $1', [questionId, now]);
+  await tx.query(
+    `UPDATE contributions SET status = 'rejected', review_note = $3, decided_at = $2
+      WHERE question_id = $1 AND status = 'pending' AND kind = 'correction'`,
+    [questionId, now, 'Durch eine neuere Fassung ersetzt' satisfies Message],
+  );
 }
 
 /**
@@ -756,7 +763,7 @@ export async function adminSetQuestionStatus(
         throw new QuestionError('invalid_state', '„In Prüfung“ ist nur für eingereichte Fragen mit offenem Beitrag möglich');
       case 'decide_submission': {
         const own = submission!.author_id === adminId;
-        const note = own ? (change.accepted ? 'Vom Autor (Admin) direkt aktiviert' : 'Vom Autor (Admin) zurückgezogen') : 'Vom Admin direkt entschieden';
+        const note: Message = own ? (change.accepted ? 'Vom Autor (Admin) direkt aktiviert' : 'Vom Autor (Admin) zurückgezogen') : 'Vom Admin direkt entschieden';
         await applyDecision(tx, submission!, adminId, change.accepted, note, now);
         return;
       }

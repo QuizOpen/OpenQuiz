@@ -167,6 +167,11 @@ describe('Gast und Sitzung', () => {
     expect(again.body.account.id).toBe(guest.id);
   });
 
+  it('nimmt die IP, die der eigene Proxy angehängt hat, nicht die vom Client behauptete', async () => {
+    for (let i = 0; i < 20; i++) expect((await call('POST', '/api/guest', { ip: `9.9.9.${i}, 6.6.6.6` })).status).toBe(201);
+    expect((await call('POST', '/api/guest', { ip: '9.9.9.99, 6.6.6.6' })).status).toBe(429);
+  });
+
   it('begrenzt neue Gäste pro IP', async () => {
     for (let i = 0; i < 20; i++) expect((await call('POST', '/api/guest', { ip: '5.5.5.5' })).status).toBe(201);
     const res = await call('POST', '/api/guest', { ip: '5.5.5.5' });

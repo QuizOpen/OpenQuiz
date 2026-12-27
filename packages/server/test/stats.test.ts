@@ -193,6 +193,16 @@ describe('Übersicht', () => {
     expect(o.topPlayers[0]).toMatchObject({ answers: 3, games: 3 });
   });
 
+  it('zählt Antworten aus abgebrochenen Partien nicht für den Spieler', async () => {
+    const admin = await makeUser(db(), 'admin');
+    const q = await someQuestion();
+    const account = await makeAccount(db());
+    const gameId = await frameGame('random', account, null);
+    await db().query("UPDATE games SET status = 'cancelled' WHERE id = $1", [gameId]);
+    await logAnswer({ questionId: q.id, account, gameId, correct: true, choice: q.correctIndex });
+    expect((await adminStatsOverview(stats, admin)).topPlayers).toEqual([]);
+  });
+
   it('zählt, wie oft eine angebotene Kategorie gewählt wird', async () => {
     const admin = await makeUser(db(), 'admin');
     const a = await makeAccount(db());

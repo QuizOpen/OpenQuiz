@@ -19,6 +19,7 @@ import { ACCOUNT_TRANSFERS } from '../src/auth/merge';
 import { awardXp } from '../src/progression/xp';
 import { getLeaderboard } from '../src/progression/leaderboard';
 import { DAY, HOUR, MINUTE } from '../src/auth/config';
+import { consume } from '../src/auth/rate-limit';
 import { MIGRATIONS_DIR, createTestEnv, lastLogin, type TestEnv } from './helpers';
 
 let env: TestEnv;
@@ -114,6 +115,15 @@ describe('Gäste', () => {
     expect(renamed.nickname).toBe('Quizfuchs');
     await expectAuthError(changeNickname(env.deps.db, b.id, 'quizfuchs'), 'nickname_taken');
     await expectAuthError(changeNickname(env.deps.db, b.id, 'Nazi123'), 'invalid_nickname');
+  });
+});
+
+describe('Rate-Limit', () => {
+  it('hält auch bei gleichzeitigen Anfragen', async () => {
+    const results = await Promise.allSettled(
+      Array.from({ length: 8 }, () => consume(env.deps.db, 'test:parallel', 3, HOUR, env.deps.now!())),
+    );
+    expect(results.filter((r) => r.status === 'fulfilled')).toHaveLength(3);
   });
 });
 

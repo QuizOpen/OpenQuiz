@@ -1,4 +1,4 @@
-import { randomBytes } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 import { IMAGE_COLUMNS, IMAGE_JOIN, mapImage, openImage, type ImageCredit, type QuestionImage } from '../questions/images';
 import { ESTIMATE_COLUMNS, mapEstimate } from '../questions/content';
 import {
@@ -97,6 +97,8 @@ export interface GameRow {
   club_id: string | null;
   /** Abgebrochen durch Verfall vor der ersten gemeinsamen Runde. */
   lapsed: boolean;
+  /** Geheimnis der Mischung; `null` bei Partien von davor. */
+  shuffle_salt: string | null;
   elo_before: number[] | null;
   elo_after: number[] | null;
   last_activity_at: Date;
@@ -105,7 +107,7 @@ export interface GameRow {
 
 const GAME_COLUMN_NAMES = [
   'id', 'mode', 'status', 'player0_id', 'player1_id', 'invite_code', 'state',
-  'language', 'rematch', 'club_challenge', 'club_id', 'lapsed', 'elo_before', 'elo_after', 'last_activity_at', 'created_at',
+  'language', 'rematch', 'club_challenge', 'club_id', 'lapsed', 'shuffle_salt', 'elo_before', 'elo_after', 'last_activity_at', 'created_at',
 ] as const;
 const GAME_COLUMNS = GAME_COLUMN_NAMES.join(', ');
 
@@ -873,10 +875,18 @@ export async function chooseCategory(
 
 /**
  * Anzeige-Reihenfolge der Antworten für einen Spieler: `order[angezeigt] = gespeicherter Index`.
- * Hängt von Partie, Spieler und Frage ab und bleibt stabil, damit ein Neuladen nichts verändert.
+ * Hängt von Partie, Spieler und Frage ab und bleibt stabil, damit ein Neuladen nichts verändert. Das Geheimnis der
+ * Partie verhindert, dass der Client sie nachrechnet: Bei Reihenfolge-Fragen ist die gespeicherte Folge die Lösung.
  */
-export function answerDisplayOrder(gameId: string, slot: 0 | 1, roundIndex: number, questionIndex: number): number[] {
-  return answerOrder(`${gameId}:${slot}:${roundIndex}:${questionIndex}`, GAME_CONFIG.answersPerQuestion);
+export function answerDisplayOrder(
+  game: Pick<GameRow, 'id' | 'shuffle_salt'>,
+  slot: 0 | 1,
+  roundIndex: number,
+  questionIndex: number,
+): number[] {
+  const key = `${game.id}:${slot}:${roundIndex}:${questionIndex}`;
+  const salted = game.shuffle_salt === null ? key : createHash('sha256').update(`${game.shuffle_salt}:${key}`).digest('hex');
+  return answerOrder(salted, GAME_CONFIG.answersPerQuestion);
 }
 
 /**
@@ -897,7 +907,7 @@ export async function startQuestion(
     // Der Fehler verwirft den Zug samt gestarteter Uhr.
     await assertCanShow(tx, categoryId, questionTypes);
     const content = await loadPlayedVersion(tx, question);
-    const order = answerDisplayOrder(game.id, slot, roundIndex, questionIndex);
+    const order = answerDisplayOrder(game, slot, roundIndex, questionIndex);
     const msLeft = questionTimeLeft(next, now.getTime()) ?? 0;
     return {
       state: next,
@@ -988,7 +998,7 @@ export async function submitAnswer(
 ): Promise<AnswerOutcome> {
   const result = await move(deps, gameId, accountId, async ({ tx, game, slot, state, now }) => {
     const { roundIndex, questionIndex, question } = openQuestion(state, slot);
-    const order = answerDisplayOrder(game.id, slot, roundIndex, questionIndex);
+    const order = answerDisplayOrder(game, slot, roundIndex, questionIndex);
     const ordering = question.ordering ?? false;
     // Gewertet wird der gespeicherte Index oder die Nummer der Folge; Unpassendes wird zu -1, das core ablehnt.
     let stored: number | null = null;

@@ -234,7 +234,8 @@ export function createApp(ctx: ApiContext) {
 
   const clientIp = (c: Context): string => {
     if (ctx.trustProxy) {
-      const forwarded = c.req.header('x-forwarded-for')?.split(',')[0]?.trim();
+      // Der letzte Eintrag stammt vom eigenen Proxy; davor steht, was der Client selbst mitgeschickt hat.
+      const forwarded = c.req.header('x-forwarded-for')?.split(',').at(-1)?.trim();
       if (forwarded) return forwarded;
     }
     const incoming = (c.env as { incoming?: { socket?: { remoteAddress?: string } } } | undefined)?.incoming;
@@ -706,7 +707,7 @@ export function createApp(ctx: ApiContext) {
     })
 
     .get('/api/contributions', async (c) =>
-      c.json({ contributions: await listMyContributions(services.questions, requireAccount(c).id) }),
+      c.json({ contributions: await listMyContributions(services.questions, requireAccount(c).id, lang(c)) }),
     )
 
     .post('/api/contributions', async (c) => {

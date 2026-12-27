@@ -75,7 +75,7 @@ async function zoom(gameId: string, right: boolean, clientMs: number, serverMs =
   const correct = state.rounds[question.roundIndex]!.questions[question.questionIndex]!.correctIndex;
   const original = right ? correct : (correct + 1) % 4;
   env.clock.advance(serverMs);
-  return submitAnswer(deps, gameId, account, shownIndex(gameId, slot, question.roundIndex, question.questionIndex, original), { clientMs });
+  return submitAnswer(deps, gameId, account, await shownIndex(deps.db, gameId, slot, question.roundIndex, question.questionIndex, original), { clientMs });
 }
 
 const times = async (n: number, play: () => Promise<unknown>) => {

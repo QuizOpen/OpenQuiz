@@ -180,7 +180,7 @@ export async function playOut(deps: GameDeps, gameId: string, ids: [string, stri
       await startQuestion(deps, gameId, account);
       const q = state.rounds[actor.roundIndex]!.questions[actor.questionIndex]!;
       const original = correct[actor.slot] ? q.correctIndex : (q.correctIndex + 1) % 4;
-      await submitAnswer(deps, gameId, account, shownIndex(gameId, actor.slot, actor.roundIndex, actor.questionIndex, original));
+      await submitAnswer(deps, gameId, account, await shownIndex(deps.db, gameId, actor.slot, actor.roundIndex, actor.questionIndex, original));
     }
   }
   if (steps === Infinity) throw new Error('Partie endet nicht');
@@ -196,6 +196,14 @@ export async function playFriendGame(deps: GameDeps, a: string, b: string, corre
 }
 
 /** Position, an der eine gespeicherte Antwort dem Spieler angezeigt wird (Antworten werden gemischt). */
-export function shownIndex(gameId: string, slot: 0 | 1, roundIndex: number, questionIndex: number, original: number): number {
-  return answerDisplayOrder(gameId, slot, roundIndex, questionIndex).indexOf(original);
+export async function shownIndex(
+  db: Queryable,
+  gameId: string,
+  slot: 0 | 1,
+  roundIndex: number,
+  questionIndex: number,
+  original: number,
+): Promise<number> {
+  const { rows } = await db.query<{ shuffle_salt: string | null }>('SELECT shuffle_salt FROM games WHERE id = $1', [gameId]);
+  return answerDisplayOrder({ id: gameId, shuffle_salt: rows[0]!.shuffle_salt }, slot, roundIndex, questionIndex).indexOf(original);
 }

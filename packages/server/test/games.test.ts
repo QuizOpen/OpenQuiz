@@ -26,9 +26,11 @@ import {
   submitAnswer,
   type GameDeps,
   type NotificationEvent,
+  answerDisplayOrder,
 } from '../src/games';
 import { getPlayerStats } from '../src/progression';
 import { createTestEnv, makeAccount, playFriendGame, playOut, seedQuestions, shownIndex, type TestEnv, makeUser } from './helpers';
+import { answerOrder } from '@openquiz/core';
 
 const MINUTE = 60_000;
 const HOUR = 3_600_000;
@@ -82,8 +84,20 @@ async function playTurn(gameId: string, ids: [string, string], correct: boolean)
   }
   await startQuestion(deps, gameId, account);
   const q = state.rounds[actor.roundIndex]!.questions[actor.questionIndex]!;
-  await submitAnswer(deps, gameId, account, shownIndex(gameId, actor.slot, actor.roundIndex, actor.questionIndex, correct ? q.correctIndex : (q.correctIndex + 1) % 4));
+  await submitAnswer(deps, gameId, account, await shownIndex(deps.db, gameId, actor.slot, actor.roundIndex, actor.questionIndex, correct ? q.correctIndex : (q.correctIndex + 1) % 4));
 }
+
+describe('Mischung der Antworten', () => {
+  it('hängt am Geheimnis der Partie, Partien ohne behalten ihre Reihenfolge', async () => {
+    const orders = (salt: string | null) =>
+      Array.from({ length: 12 }, (_, i) => answerDisplayOrder({ id: 'partie', shuffle_salt: salt }, 0, 0, i).join('')).join();
+    expect(orders('a')).not.toBe(orders('b'));
+    expect(orders(null)).toBe(Array.from({ length: 12 }, (_, i) => answerOrder(`partie:0:0:${i}`).join('')).join());
+    const { gameId } = await createFriendGame(deps, await makeAccount(deps.db));
+    const { rows } = await deps.db.query('SELECT shuffle_salt FROM games WHERE id = $1', [gameId]);
+    expect(rows[0]!.shuffle_salt).toBeTruthy();
+  });
+});
 
 describe('Persönlicher Einladungslink', () => {
   it('bleibt für jeden Spieler derselbe und läuft nie ab', async () => {
@@ -593,7 +607,7 @@ describe('Spielzüge', () => {
     const { gameId, a } = await startedGame();
     const state = await readState(gameId);
     await chooseCategory(deps, gameId, a, state.rounds[0]!.categoryChoices[0]!);
-    const correct = shownIndex(gameId, 0, 0, 0, (await readState(gameId)).rounds[0]!.questions[0]!.correctIndex);
+    const correct = await shownIndex(deps.db, gameId, 0, 0, 0, (await readState(gameId)).rounds[0]!.questions[0]!.correctIndex);
 
     await startQuestion(deps, gameId, a);
     env.clock.advance(5_000);
@@ -610,7 +624,7 @@ describe('Spielzüge', () => {
     const { gameId, a } = await startedGame();
     const state = await readState(gameId);
     await chooseCategory(deps, gameId, a, state.rounds[0]!.categoryChoices[0]!);
-    const correct = shownIndex(gameId, 0, 0, 0, (await readState(gameId)).rounds[0]!.questions[0]!.correctIndex);
+    const correct = await shownIndex(deps.db, gameId, 0, 0, 0, (await readState(gameId)).rounds[0]!.questions[0]!.correctIndex);
     await startQuestion(deps, gameId, a);
     env.clock.advance(3_000);
     const res = await submitAnswer(deps, gameId, a, correct);
@@ -623,7 +637,7 @@ describe('Spielzüge', () => {
     await chooseCategory(deps, gameId, a, (await readState(gameId)).rounds[0]!.categoryChoices[0]!);
     // A wählt die gespeicherte Antwort 2, lässt bei Frage 2 die Zeit ablaufen und beantwortet Frage 3.
     await startQuestion(deps, gameId, a);
-    const first = await submitAnswer(deps, gameId, a, shownIndex(gameId, 0, 0, 0, 2));
+    const first = await submitAnswer(deps, gameId, a, await shownIndex(deps.db, gameId, 0, 0, 0, 2));
     expect(first.opponentAnswer).toBeNull();
     await startQuestion(deps, gameId, a);
     await submitAnswer(deps, gameId, a, null);
@@ -632,7 +646,7 @@ describe('Spielzüge', () => {
 
     await startQuestion(deps, gameId, b);
     const seen = await submitAnswer(deps, gameId, b, 0);
-    expect(seen.opponentAnswer).toEqual({ choice: shownIndex(gameId, 1, 0, 0, 2) });
+    expect(seen.opponentAnswer).toEqual({ choice: await shownIndex(deps.db, gameId, 1, 0, 0, 2) });
     await startQuestion(deps, gameId, b);
     expect((await submitAnswer(deps, gameId, b, 0)).opponentAnswer).toEqual({ choice: null });
   });
@@ -739,7 +753,7 @@ describe('Spielzüge', () => {
     const shown = await startQuestion(deps, gameId, a);
     expect(shown.text).not.toBe('Korrigierte Frage?');
     expect(shown.answers).not.toContain('W');
-    const res = await submitAnswer(deps, gameId, a, shownIndex(gameId, 0, 0, 0, q.correctIndex));
+    const res = await submitAnswer(deps, gameId, a, await shownIndex(deps.db, gameId, 0, 0, 0, q.correctIndex));
     expect(res.correct).toBe(true);
   });
 
@@ -1013,7 +1027,7 @@ describe('Prüfung einer abgeschlossenen Runde', () => {
     for (let i = 0; i < 3; i++) {
       await startQuestion(deps, gameId, a);
       await expect(getRoundReview(deps, gameId, a, 0)).rejects.toMatchObject({ code: 'invalid_state' });
-      await submitAnswer(deps, gameId, a, i === 0 ? null : shownIndex(gameId, 0, 0, i, st.rounds[0]!.questions[i]!.correctIndex));
+      await submitAnswer(deps, gameId, a, i === 0 ? null : await shownIndex(deps.db, gameId, 0, 0, i, st.rounds[0]!.questions[i]!.correctIndex));
     }
     env.clock.advance(2 * HOUR); // Zeit spielt keine Rolle mehr
     const review = await getRoundReview(deps, gameId, a, 0);
@@ -1032,10 +1046,10 @@ describe('Prüfung einer abgeschlossenen Runde', () => {
     await chooseCategory(deps, gameId, a, (await load(gameId)).rounds[0]!.categoryChoices[0]!);
     for (let i = 0; i < 3; i++) {
       await startQuestion(deps, gameId, a);
-      await submitAnswer(deps, gameId, a, i === 1 ? null : shownIndex(gameId, 0, 0, i, 2));
+      await submitAnswer(deps, gameId, a, i === 1 ? null : await shownIndex(deps.db, gameId, 0, 0, i, 2));
     }
     await startQuestion(deps, gameId, b);
-    await submitAnswer(deps, gameId, b, shownIndex(gameId, 1, 0, 0, 3));
+    await submitAnswer(deps, gameId, b, await shownIndex(deps.db, gameId, 1, 0, 0, 3));
     // A sieht B erst bei den Fragen, die B schon gespielt hat.
     expect((await getRoundReview(deps, gameId, a, 0)).map((q) => q.opponentAnswer)).toEqual([{ choice: 3 }, null, null]);
     for (let i = 1; i < 3; i++) {

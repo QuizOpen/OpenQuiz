@@ -99,8 +99,8 @@ public class ListenService extends Service {
 
     private Notification notification() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            NotificationChannel channel = new NotificationChannel(CHANNEL_ID, "Verbindung zum Server", NotificationManager.IMPORTANCE_MIN);
-            channel.setDescription("Hält die Verbindung, damit Benachrichtigungen sofort ankommen");
+            NotificationChannel channel = new NotificationChannel(CHANNEL_ID, getString(R.string.channel_live_name), NotificationManager.IMPORTANCE_MIN);
+            channel.setDescription(getString(R.string.channel_live_description));
             getSystemService(NotificationManager.class).createNotificationChannel(channel);
         }
         Intent open = new Intent(this, MainActivity.class).setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
@@ -108,7 +108,7 @@ public class ListenService extends Service {
         return new NotificationCompat.Builder(this, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_stat_openquiz)
                 .setContentTitle("OpenQuiz")
-                .setContentText("Wartet auf neue Züge")
+                .setContentText(getString(R.string.live_waiting))
                 .setContentIntent(pending)
                 .setOngoing(true)
                 .setShowWhen(false)

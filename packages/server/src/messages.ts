@@ -188,6 +188,12 @@ const CATALOG = {
   'Du bist in deiner Partie gegen {name} am Zug.': 'It is your turn in your game against {name}.',
   'Gewonnen oder verloren? Sieh dir das Ergebnis gegen {name} an.': 'Won or lost? See your result against {name}.',
   'Deine Partie gegen {name} ist verfallen.': 'Your game against {name} has expired.',
+  // Prüfnotizen, die der Server selbst an einen Beitrag schreibt.
+  'Durch eine neuere Fassung ersetzt': 'Replaced by a newer version',
+  'Vom Autor (Admin) direkt übernommen': 'Applied directly by the author (admin)',
+  'Vom Autor (Admin) direkt aktiviert': 'Activated directly by the author (admin)',
+  'Vom Autor (Admin) zurückgezogen': 'Withdrawn by the author (admin)',
+  'Vom Admin direkt entschieden': 'Decided directly by an admin',
 } as const satisfies Record<string, string>;
 
 export type Language = 'de' | 'en';
@@ -204,6 +210,11 @@ export type CoreRuleMessage = Covered<GameRuleMessage>;
 export function renderMessage(message: Message, language: Language, params: MessageParams = {}): string {
   const template: string = language === 'en' ? CATALOG[message] : message;
   return template.replace(/\{(\w+)\}/g, (whole, name: string) => (name in params ? String(params[name]) : whole));
+}
+
+/** Übersetzt gespeicherten Text, wenn er vom Server stammt; freier Text eines Prüfers bleibt, wie er ist. */
+export function translateStored(text: string, language: Language): string {
+  return Object.hasOwn(CATALOG, text) ? renderMessage(text as Message, language) : text;
 }
 
 /** Alle Einträge, für die Vollständigkeitsprüfung in den Tests. */
