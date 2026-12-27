@@ -623,6 +623,40 @@ describe('Meldungen und Sperre', () => {
   });
 });
 
+describe('Review-Warteschlange mit vielen Einträgen', () => {
+  /** Je `n` gesperrte Fragen und offene Beiträge dazu, alle gleich alt und gleich schwer: Nur die id entscheidet. */
+  async function fill(n: number) {
+    await seedQuestions(deps.db, n, ['musik']);
+    await deps.db.query("UPDATE questions SET status = 'locked' WHERE category_id = 'musik'");
+    await deps.db.query(
+      `INSERT INTO contributions (kind, question_id, version, author_id, created_at)
+       SELECT 'new_question', id, 1, $1, $2 FROM questions WHERE category_id = 'musik'`,
+      [await makeUser(deps.db, 'author'), new Date(T0)],
+    );
+    return getReviewQueue(deps, await makeUser(deps.db, 'reviewer'));
+  }
+
+  const firstHundred = async (sql: string) => (await deps.db.query<{ id: string }>(`${sql} LIMIT 100`)).rows.map((r) => r.id);
+
+  it('zeigt bei 100 Einträgen alles', async () => {
+    const queue = await fill(100);
+    expect(queue.contributions).toHaveLength(100);
+    expect(queue.reportedQuestions).toHaveLength(100);
+    expect(queue.truncated).toBe(false);
+  });
+
+  it('sagt ab 101 Einträgen, dass mehr vorliegt, und wählt eindeutig aus', async () => {
+    const queue = await fill(101);
+    expect(queue.truncated).toBe(true);
+    expect(queue.contributions.map((c) => c.questionId)).toEqual(
+      await firstHundred('SELECT question_id AS id FROM contributions ORDER BY created_at, contributions.id'),
+    );
+    expect(queue.reportedQuestions.map((q) => q.questionId)).toEqual(
+      await firstHundred("SELECT id FROM questions WHERE category_id = 'musik' ORDER BY id"),
+    );
+  });
+});
+
 describe('Administration', () => {
   it('ist Admins vorbehalten', async () => {
     const reviewer = await makeUser(deps.db, 'reviewer');

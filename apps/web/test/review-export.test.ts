@@ -58,6 +58,10 @@ describe('claudePrompt', () => {
     expect(entry).not.toHaveProperty('answers');
   });
 
+  it('kennzeichnet Fragen, zu denen die eigene Korrektur noch wartet', () => {
+    expect(data(prompt('x', [{ ...question, ownCorrectionPending: true }]))[0].ownCorrectionPending).toBe(true);
+  });
+
   it('gibt nichts über die Melder weiter', () => {
     expect(prompt('x', [question])).not.toContain('Anna');
   });

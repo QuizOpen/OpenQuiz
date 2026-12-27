@@ -29,18 +29,21 @@ def quoted(s):
     return {norm(m) for m in re.findall(r'[„"“]([^“"”]+)[“"”]', s)}
 
 
-def load_existing(out, lang, own):
+# In dieser Reihenfolge kamen die Dateien mit eigenen Fragen dazu: Spätere weichen den früheren, nicht umgekehrt
+OWN_FILES = ('food', 'sport', 'compare')
+
+
+def load_existing(out, lang, skip, tokenize):
+    """Vorhandene Fragen der Sprache ohne die Dateien `skip`: richtige Antwort -> Fragetexte, dazu die Häufigkeit jedes Worts."""
     pool, df = {}, {}
-    # In dieser Reihenfolge kamen die Dateien dazu: Spätere weichen den früheren, nicht umgekehrt
-    added = [f'{lang}-{n}.json' for n in ('food', 'sport', 'compare')]
-    later = set(added[added.index(own) + 1:])
+    skipped = {f'{lang}-{n}.json' for n in skip}
     for f in sorted(os.listdir(out)):
-        if f.startswith(lang + '-') and f.endswith('.json') and f != own and f not in later:
+        if f.startswith(lang + '-') and f.endswith('.json') and f not in skipped:
             for q in json.load(open(os.path.join(out, f), encoding='utf-8'))['questions']:
                 if 'correct' not in q or 'image' in q:
                     continue  # Schätzen und Reihenfolge; bei Bildfragen sagt der Text nichts über den Inhalt
                 pool.setdefault(q['correct'].lower(), []).append(q['text'])
-                for w in toks(q['text']):
+                for w in tokenize(q['text']):
                     df[w] = df.get(w, 0) + 1
     return pool, df
 
@@ -67,7 +70,7 @@ def write(out, questions, name, category, sources, covered=frozenset(), distinct
     """
     for lang, idx, src in (('de', 0, sources[0]), ('en', 1, sources[1])):
         qs, seen = [], set()
-        pool, df = load_existing(out, lang, f'{lang}-{name}.json')
+        pool, df = load_existing(out, lang, OWN_FILES[OWN_FILES.index(name):], toks)
         for item in questions:
             q = item[idx]
             if not q or q[0] in covered:
