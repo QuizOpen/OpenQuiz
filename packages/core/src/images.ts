@@ -45,3 +45,11 @@ export function zoomOrigin(focus: number): number {
 export function imageNeedsCredit(license: string): boolean {
   return license !== 'PD' && license !== 'CC0 1.0';
 }
+
+/**
+ * Muss der Nachweis auch den Werktitel nennen? CC-Lizenzen vor 4.0 verlangen ihn, ab 4.0 nicht mehr. Bei allem,
+ * was hier nicht ausdrücklich ausgenommen ist, bleibt er stehen.
+ */
+export function imageNeedsTitle(license: string): boolean {
+  return imageNeedsCredit(license) && !/^CC BY(-SA)? 4\.0$/.test(license);
+}
