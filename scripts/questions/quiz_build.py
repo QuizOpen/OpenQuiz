@@ -4,6 +4,9 @@
 # die Nachbarlisten unten geprüft, damit richtige und falsche Antworten nicht versehentlich vertauscht sind.
 import json, os, re, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from own_common import OWN_FILES, load_existing
+
 out = sys.argv[1]
 Q = []  # (kategorie, de|None, en|None); de/en = (frage, richtig, [falsch, falsch, falsch])
 
@@ -843,23 +846,6 @@ COVERED = {
 }
 
 
-def load_existing(lang):
-    """Liest alle vorhandenen Fragen der Sprache: richtige Antwort -> Fragetexte, dazu die Häufigkeit jedes Worts."""
-    pool, df = {}, {}
-    # Die später ergänzten Dateien (unclear_build.py, food_build.py, sport_build.py, compare_build.py) haben Nachrang:
-    # Sie weichen den Quiz-Fragen, nicht umgekehrt
-    later = {f'{lang}-{n}.json' for n in ('obmannskinder', 'quizzie', 'zepcon', 'sp4c38', 'gerritkainz', 'food', 'sport', 'compare')}
-    for f in sorted(os.listdir(out)):
-        if f.startswith(lang + '-') and f.endswith('.json') and f != f'{lang}-quiz.json' and f not in later:
-            for q in json.load(open(os.path.join(out, f), encoding='utf-8'))['questions']:
-                if 'correct' not in q or 'image' in q:
-                    continue  # Schätzen und Reihenfolge; bei Bildfragen sagt der Text nichts über den Inhalt
-                pool.setdefault(q['correct'].lower(), []).append(q['text'])
-                for w in toks(q['text']):
-                    df[w] = df.get(w, 0) + 1
-    return pool, df
-
-
 def duplicate_of(text, right, pool, df):
     # Nur seltene Wörter zählen (nicht „Land“, „Stadt“, „Element“ …), sonst melden Vorlagenfragen sich gegenseitig
     rare = lambda t: {w for w in t if df.get(w, 0) <= 60}
@@ -873,9 +859,13 @@ def duplicate_of(text, right, pool, df):
     return None
 
 
+# Die später ergänzten Dateien (unclear_build.py, food_build.py, sport_build.py, compare_build.py) haben Nachrang:
+# Sie weichen den Quiz-Fragen, nicht umgekehrt
+LATER = ('obmannskinder', 'quizzie', 'zepcon', 'sp4c38', 'gerritkainz', *OWN_FILES)
+
 for lang, idx, src in (('de', 1, 'OpenQuiz-Projekt (eigene Fragen nach festen Mustern)'), ('en', 2, 'OpenQuiz project (original questions from fixed patterns)')):
     qs = []
-    pool, df = load_existing(lang)
+    pool, df = load_existing(out, lang, ('quiz', *LATER), toks)
     seen = set()
     for item in Q:
         q = item[idx]
