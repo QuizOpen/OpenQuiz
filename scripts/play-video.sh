@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Erzeugt das Werbevideo für den Play-Eintrag auf Deutsch und Englisch nach store-video/ (nicht in Git).
-# Voraussetzung: die lokale Umgebung läuft (scripts/dev.sh start) und hat Fragen; Browser und ffmpeg
+# Voraussetzung: die lokale Umgebung läuft (scripts/dev.sh start) und hat Fragen,
+# auch die Zoomfragen (data/questions/*-zoom.json); Browser und ffmpeg
 # von Playwright auf dem Host (npx playwright install chromium ffmpeg).
 # Aufruf: scripts/play-video.sh [de|en ...]   (ohne Angabe beide)
 # Hochgeladen wird von Hand auf YouTube; die Adresse kommt in der Play Console unter „Video“ in den Eintrag.
@@ -23,6 +24,6 @@ langs=("$@")
 for lang in "${langs[@]}"; do
   [[ "$lang" == de || "$lang" == en ]] || { echo "Unbekannte Sprache: $lang (de, en)" >&2; exit 1; }
   # Die Aufnahme beantwortet Fragen, deshalb jedes Mal neue Partien.
-  seed=$(npm run -s screenshot-seed -w @openquiz/api -- "$api" "$lang")
+  seed=$(npm run -s screenshot-seed -w @openquiz/api -- "$api" "$lang" zoom)
   SEED="$seed" WEB="$web" SHOT_LANG="$lang" node --env-file=.env scripts/play-video.mjs
 done
