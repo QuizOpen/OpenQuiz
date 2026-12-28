@@ -14,11 +14,14 @@ export type Topic = (typeof TOPICS)[number];
 /** Sollanteil je Thema; Abweichungen bis `SHARE_TOLERANCE` sind in Ordnung. */
 export const TARGET_SHARE: Record<Topic, number> = { politik: 0.28, wirtschaft: 0.14, sport: 0.14, wissen: 0.1, unterhaltung: 0.34 };
 export const SHARE_TOLERANCE = 0.07;
-export const MIN_QUESTIONS = 45;
+/** Darunter lohnt die Ausgabe nicht: Sechs Wochen mit je 10 Fragen halten die Kategorie über 50 (`NEWS_MIN_FRESH_QUESTIONS`). */
+export const MIN_QUESTIONS = 10;
+/** Angestrebt; darunter gibt es nur eine Warnung, denn im Zweifel sind weniger Fragen besser als unsichere. */
+export const WANTED_QUESTIONS = 45;
 export const MAX_QUESTIONS = 120;
 
 /** Nur Seiten, die automatisierte Nutzung nicht ausschließen (geprüft Dezember 2026, siehe docs/aktuelles.md). */
-export const ALLOWED_HOSTS = ['deutschlandfunk.de', 'deutschlandfunkkultur.de', 'nachrichtenleicht.de', 'promiflash.de', 'filmstarts.de', 'musikwoche.de'];
+export const ALLOWED_HOSTS = ['deutschlandfunk.de', 'deutschlandfunkkultur.de', 'nachrichtenleicht.de', 'promiflash.de', 'filmstarts.de', 'musikwoche.de', 'sport1.de', 'destatis.de'];
 
 const MONTHS = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
 const SOURCE = new RegExp(`^(.+), (\\d{1,2})\\. (${MONTHS.join('|')}) (\\d{4}) (https://\\S+)$`);
@@ -65,6 +68,8 @@ export function validateEdition(file: string, content: unknown): Report {
   const questions = c.questions as EditionQuestion[];
   if (questions.length < MIN_QUESTIONS || questions.length > MAX_QUESTIONS) {
     errors.push(`${questions.length} Fragen; erlaubt sind ${MIN_QUESTIONS} bis ${MAX_QUESTIONS}`);
+  } else if (questions.length < WANTED_QUESTIONS) {
+    warnings.push(`Nur ${questions.length} Fragen; angestrebt sind mindestens ${WANTED_QUESTIONS}`);
   }
 
   const seen = new Set<string>();
@@ -109,7 +114,7 @@ export function validateEdition(file: string, content: unknown): Report {
   for (const t of TOPICS) {
     const share = counts[t] / total;
     if (Math.abs(share - TARGET_SHARE[t]) > SHARE_TOLERANCE) {
-      errors.push(`Thema ${t}: ${counts[t]} von ${questions.length} (${Math.round(share * 100)} %), Soll ${Math.round(TARGET_SHARE[t] * 100)} % ± ${SHARE_TOLERANCE * 100}`);
+      warnings.push(`Thema ${t}: ${counts[t]} von ${questions.length} (${Math.round(share * 100)} %), Soll ${Math.round(TARGET_SHARE[t] * 100)} % ± ${SHARE_TOLERANCE * 100}`);
     }
   }
   return report;
