@@ -1,11 +1,12 @@
 # Markenlogos der Kategorie „Bilderrätsel“, gelesen von scripts/questions/picture_more_build.py (ADR 0009).
 #
-# Code | Gruppe | Name | Datei auf Commons | Ausschnitt | Alternativtext de | Alternativtext en
+# Code | Gruppe | Name | Datei auf Commons | Ausschnitt | Alternativtext de | Alternativtext en [| falsche Antworten]
 #
 # Aufgenommen wird nur ein schlichtes Zeichen ohne Markennamen, dessen Datei auf Commons gemeinfrei ist; keine Figuren
 # oder Illustrationen (Urheberrecht), keine Vereinswappen, nicht das Rote Kreuz und nicht die Olympischen Ringe.
 # Ausschnitt: links,oben,rechts,unten als Anteil der Vorlage, um den Schriftzug wegzulassen. Zeilen ohne Datei sind nur
-# falsche Antworten. Die falschen Antworten kommen aus derselben Gruppe.
+# falsche Antworten. Die falschen Antworten kommen aus derselben Gruppe, also derselben Branche; wo diese Wahl zu leicht
+# ist, stehen drei Namen mit `;` getrennt am Ende der Zeile.
 
 # Autos
 AUDI|auto|Audi|Audi-Logo 2016.svg||Vier ineinandergreifende Ringe|Four interlocking rings
@@ -27,7 +28,7 @@ SMART|auto|Smart|Smart logo.svg||Grauer Bogen mit gelbem Pfeil|Grey arc with a y
 YAMAHA|auto|Yamaha|Yamaha logo.svg|0,0,0.23,1|Drei gekreuzte Stimmgabeln in einem Ring|Three crossed tuning forks in a ring
 INFINITI|auto|Infiniti|Infiniti logo.svg|0,0,1,0.6|Oval mit einer Straße zum Horizont|Oval with a road towards the horizon
 
-# Sport
+# Sportartikel
 NIKE|sport|Nike|Logo NIKE.svg||Geschwungener Haken|Curved tick
 ADIDAS|sport|Adidas|Adidas Logo.svg|0,0,1,0.64|Drei schräg ansteigende Balken|Three slanted bars rising in height
 REEBOK|sport|Reebok|Reebok delta logo.svg|0.755,0,1,1|Rotes Dreieck aus drei Teilen|Red triangle made of three parts
@@ -35,88 +36,278 @@ PUMA|sport|Puma||||
 UNDERARMOUR|sport|Under Armour|Under armour logo.svg|0,0,1,0.82|Zwei ineinandergreifende Bögen|Two interlocking arches
 ASICS|sport|Asics|Asics Logo.svg|0,0,0.327,1|Geschwungene blaue Schleife|Curved blue loop
 UMBRO|sport|Umbro|Umbro logo.svg|0,0,1,0.76|Zwei Rauten ineinander|Two nested diamonds
+CONVERSE|sport|Converse|Converse logo.svg|0,0,1,0.76|Stern neben einem breiten Winkel|Star next to a broad chevron
+OAKLEY|sport|Oakley|Oakley logo.svg|0,0,1,0.68|Flaches schwarzes Oval mit ovaler Öffnung|Flat black oval with an oval opening
+NORTHFACE|sport|The North Face|The North Face logo.svg|0.648,0,1,1|Drei gebogene Streifen wie eine halbe Kuppel|Three curved stripes like half a dome
+NEWBALANCE|sport|New Balance||||
+FILA|sport|Fila||||
 
-# Internet und Technik
+# Technikkonzerne
 APPLE|technik|Apple|Apple logo black.svg||Angebissene Frucht|Piece of fruit with a bite missing
 MICROSOFT|technik|Microsoft|Microsoft logo.svg||Vier farbige Quadrate|Four coloured squares
-BLUETOOTH|technik|Bluetooth|Bluetooth.svg||Weiße Rune auf blauem Oval|White rune on a blue oval
-PLAYSTATION|technik|PlayStation|Playstation logo colour.svg||Aufrechtes rotes Zeichen über einem liegenden bunten|Upright red sign above a flat multicoloured one
-CHROME|technik|Google Chrome|Google Chrome icon (February 2022).svg||Blauer Kreis in einem dreifarbigen Ring|Blue circle inside a three-coloured ring
-GMAIL|technik|Gmail|Gmail icon (2020).svg||Bunter Briefumschlag|Multicoloured envelope
-DROPBOX|technik|Dropbox|Dropbox Icon.svg||Offene Schachtel aus blauen Rauten|Open box made of blue diamonds
-SLACK|technik|Slack|Slack icon 2019.svg||Bunte Raute aus Strichen und Tropfen|Colourful hash of bars and drops
 GOOGLE|technik|Google|Google "G" logo.svg||Buntes G|Multicoloured G
-GOOGLEDRIVE|technik|Google Drive|Google Drive icon (2020).svg||Buntes Dreieck aus Bändern|Multicoloured triangle made of bands
-GOOGLEMAPS|technik|Google Maps|Google Maps icon (2020).svg||Bunte Ortsmarke|Multicoloured location pin
-GOOGLEPLAY|technik|Google Play|Google Play 2022 icon.svg||Buntes Dreieck, das nach rechts zeigt|Multicoloured triangle pointing right
-WINDOWS|technik|Windows|Windows logo - 2021.svg||Vier blaue Quadrate|Four blue squares
-XBOX|technik|Xbox|Xbox one logo.svg||Grüne Kugel mit weißem Kreuz|Green sphere with a white cross
-SWITCH|technik|Nintendo Switch|Nintendo Switch Logo.svg|0,0,1,0.65|Zwei abgerundete Hälften mit je einem Punkt|Two rounded halves with one dot each
-STEAM|technik|Steam|Steam icon logo.svg||Weißer Hebel mit zwei Kreisen auf blauer Scheibe|White lever with two circles on a blue disc
-APPSTORE|technik|App Store|App Store (iOS).svg||A aus Stäben auf blauem Quadrat|A made of sticks on a blue square
-ATARI|technik|Atari|Atari Official 2012 Logo.svg|0,0,1,0.66|Drei Streifen, die sich nach unten spreizen|Three stripes spreading towards the bottom
 ADOBE|technik|Adobe|Adobe Corporate logo.svg|0,0,0.34,1|Rotes A aus zwei Keilen|Red A made of two wedges
-CHATGPT|technik|ChatGPT|ChatGPT logo.svg||Verschlungener Knoten in Weiß auf Grün|Interwoven white knot on green
-WORD|technik|Microsoft Word|Microsoft Office Word (2019–2025).svg||Weißes W vor blauen Flächen|White W in front of blue panels
-EXCEL|technik|Microsoft Excel|Microsoft Office Excel (2019–2025).svg||Weißes X vor grünen Flächen|White X in front of green panels
-POWERPOINT|technik|Microsoft PowerPoint|Microsoft Office PowerPoint (2019–2025).svg||Weißes P vor einem orangen Kreis|White P in front of an orange circle
-OUTLOOK|technik|Microsoft Outlook|Microsoft Office Outlook (2018–2024).svg||Weißes O vor einem blauen Umschlag|White O in front of a blue envelope
-TEAMS|technik|Microsoft Teams|Microsoft Office Teams (2019–2025).svg||Weißes T vor zwei Personensymbolen|White T in front of two person symbols
-IEXPLORER|technik|Internet Explorer|Internet Explorer 10+11 logo.svg||Hellblaues e mit einer Umlaufbahn|Light blue e with an orbit
-OPERA|technik|Opera|Opera 2015 icon.svg||Großes rotes O|Large red O
-PHOTOSHOP|technik|Adobe Photoshop|Adobe Photoshop CC icon.svg||Blaues Ps auf dunklem Quadrat|Blue Ps on a dark square
-ACROBAT|technik|Adobe Acrobat|Adobe Acrobat DC logo 2020.svg||Weiße Schleife auf rotem Quadrat|White looping figure on a red square
-GEMINI|technik|Google Gemini|Google Gemini icon 2025.svg||Vierzackiger bunter Stern|Multicoloured four-pointed star
-ROBLOX|technik|Roblox|Roblox player icon black.svg||Gekipptes schwarzes Quadrat mit Loch|Tilted black square with a hole
-ROCKSTAR|technik|Rockstar Games|Rockstar Games Logo.svg||R mit Stern auf gelbem Grund|R with a star on yellow
-FACETIME|technik|FaceTime|FaceTime iOS.svg||Weiße Videokamera auf grünem Quadrat|White video camera on a green square
-ICLOUD|technik|iCloud|ICloud logo.svg||Hellblaue Wolke|Light blue cloud
+SAMSUNG|technik|Samsung||||
+SONY|technik|Sony||||
+IBM|technik|IBM||||
+INTEL|technik|Intel||||
 
-# Apps und Dienste
-INSTAGRAM|app|Instagram|Instagram logo 2016.svg||Kamerasymbol auf buntem Verlauf|Camera symbol on a colourful gradient
-WHATSAPP|app|WhatsApp|WhatsApp.svg||Telefonhörer in einer grünen Sprechblase|Telephone handset in a green speech bubble
-TELEGRAM|app|Telegram|Telegram logo.svg||Papierflieger in einem blauen Kreis|Paper plane in a blue circle
-SIGNAL|app|Signal|Signal-Logo-Ultramarine (2024).svg||Blaue Sprechblase in einem gestrichelten Ring|Blue speech bubble in a dashed ring
-TIKTOK|app|TikTok|Ionicons logo-tiktok.svg||Schwarze Musiknote|Black musical note
-YOUTUBE|app|YouTube|YouTube full-color icon (2017).svg||Weißes Dreieck in einem roten Rechteck|White triangle in a red rectangle
-SPOTIFY|app|Spotify|Spotify logo without text.svg||Drei Bögen in einem grünen Kreis|Three arcs in a green circle
-TWITCH|app|Twitch|Twitch Glitch Logo Purple.svg||Violette eckige Sprechblase|Purple angular speech bubble
-AIRBNB|app|Airbnb|Airbnb Logo Bélo.svg|0,0,0.32,1|Rote geschlungene Linie|Red looping line
-FACEBOOK|app|Facebook|2023 Facebook icon.svg||Weißes f in einem blauen Kreis|White f in a blue circle
-MESSENGER|app|Facebook Messenger|Facebook Messenger logo 2025.svg||Blaue Sprechblase mit Blitz|Blue speech bubble with a lightning bolt
-LINKEDIN|app|LinkedIn|LinkedIn icon.svg||Weißes in auf blauem Quadrat|White in on a blue square
-PINTEREST|app|Pinterest|Pinterest-logo.png||Weißes P in einem roten Kreis|White P in a red circle
-NETFLIX|app|Netflix|Netflix 2016 N logo.svg||Rotes N aus einem Band|Red N made of a ribbon
-SHAZAM|app|Shazam|Shazam icon.svg||Zwei ineinandergreifende Haken in einem blauen Kreis|Two interlocking hooks in a blue circle
-APPLEMUSIC|app|Apple Music|Apple Music icon.svg||Weiße Doppelnote auf rotem Quadrat|White double note on a red square
-WIKIPEDIA|app|Wikipedia|Wikipedia's W.svg||Schwarzes W mit Serifen|Black W with serifs
-THREADS|app|Threads|Threads (app) logo.svg||Schwarze Schlaufe ähnlich einem At-Zeichen|Black loop resembling an at sign
-YOUTUBEMUSIC|app|YouTube Music|Youtube Music icon.svg||Abspieldreieck in einem Ring auf rotem Kreis|Play triangle in a ring on a red circle
-PODCASTS|app|Apple Podcasts|Podcasts (iOS).svg||Weiße Figur mit Funkwellen auf Violett|White figure with radio waves on purple
-TINDER|app|Tinder|Logo-Tinder.svg|0.095,0,0.2,0.33|Rosarote Flamme|Pink flame
-PROSIEBEN|app|ProSieben|ProSieben Logo 2015.svg||Rotes Quadrat mit weißem Bogen und Balken|Red square with a white arc and bar
-SOUNDCLOUD|app|SoundCloud|Soundcloud logo.svg|0,0,0.27,1|Orange Wolke aus Balken|Orange cloud made of bars
-DEEZER|app|Deezer|Deezer logo 2019.svg|0,0,0.215,1|Gestapelte bunte Balken wie ein Equalizer|Stacked coloured bars like an equaliser
+# Büro- und Grafikprogramme
+WORD|programm|Microsoft Word|Microsoft Office Word (2019–2025).svg||Weißes W vor blauen Flächen|White W in front of blue panels
+EXCEL|programm|Microsoft Excel|Microsoft Office Excel (2019–2025).svg||Weißes X vor grünen Flächen|White X in front of green panels
+POWERPOINT|programm|Microsoft PowerPoint|Microsoft Office PowerPoint (2019–2025).svg||Weißes P vor einem orangen Kreis|White P in front of an orange circle
+OUTLOOK|programm|Microsoft Outlook|Microsoft Office Outlook (2018–2024).svg||Weißes O vor einem blauen Umschlag|White O in front of a blue envelope
+PHOTOSHOP|programm|Adobe Photoshop|Adobe Photoshop CC icon.svg||Blaues Ps auf dunklem Quadrat|Blue Ps on a dark square
+ACROBAT|programm|Adobe Acrobat|Adobe Acrobat DC logo 2020.svg||Weiße Schleife auf rotem Quadrat|White looping figure on a red square
 
-# Essen, Handel und Geld
-MCDONALDS|handel|McDonald's|McDonald's Golden Arches.svg||Zwei goldene Bögen|Two golden arches
-PEPSI|handel|Pepsi|Pepsi logo 2008.svg|0,0,0.4,1|Rot-weiß-blaue Kugel|Red, white and blue globe
-TARGET|handel|Target|Target logo.svg|0,0,1,0.77|Roter Punkt in einem roten Ring|Red dot in a red ring
-MASTERCARD|handel|Mastercard|Mastercard-logo.svg|0,0,1,0.82|Zwei sich überschneidende Kreise in Rot und Orange|Two overlapping circles in red and orange
-DEUTSCHEBANK|handel|Deutsche Bank|Deutsche Bank logo without wordmark.svg||Schrägstrich in einem blauen Quadrat|Slash in a blue square
-AMAZON|handel|Amazon|Amazon icon.svg||Schwarzes a über einem orangen Bogenpfeil|Black a above an orange curved arrow
-PAYPAL|handel|PayPal|PayPal Logo Icon 2014.svg||Zwei versetzte blaue P|Two offset blue Ps
-SPARKASSE|handel|Sparkasse|Sparkasse.svg||Rotes S mit einem Punkt darüber|Red S with a dot above
-TELEKOM|handel|Deutsche Telekom|Deutsche Telekom 2022.svg||Magentafarbenes T mit zwei Quadraten|Magenta T with two squares
-DEUTSCHEPOST|handel|Deutsche Post|Deutsche Post-Logo.svg|0.705,0,0.97,1|Schwarzes Posthorn auf gelbem Grund|Black post horn on yellow
-COMMERZBANK|handel|Commerzbank|Commerzbank (2009).svg|0.82,0,1,1|Gelbes verschlungenes Band|Yellow folded ribbon
-DOMINOS|handel|Domino's|Domino's pizza logo.svg||Roter und blauer Spielstein mit Punkten|Red and blue game tile with dots
-EDEKA|handel|Edeka|Logo Edeka.svg|0,0,1,0.75|Blaues E auf gelbem Grund|Blue E on yellow
-BITCOIN|handel|Bitcoin|Bitcoin.svg||Weißes B mit zwei Strichen in einem orangen Kreis|White B with two strokes in an orange circle
-GUCCI|handel|Gucci|Gucci logo.svg|0,0.38,1,1|Zwei ineinandergreifende Ringe in Buchstabenform|Two interlocking letter-shaped rings
-ALDI|handel|Aldi|Aldi Süd 2017 logo.svg|0.12,0.1,0.88,0.56|Blaue geschwungene Streifen auf dunklem Grund|Curved blue stripes on a dark background
-KAUFLAND|handel|Kaufland|Kaufland Logo.svg|0.2,0.075,0.8,0.74|Rot-weißes K aus Quadraten und Dreiecken|Red and white K made of squares and triangles
-VODAFONE|handel|Vodafone|Vodafone logo 2017.svg|0,0,0.265,1|Rotes Anführungszeichen in einem Kreis|Red quotation mark in a circle
-WALMART|handel|Walmart|Walmart Spark (2007).svg||Sechs gelbe Strahlen im Kreis|Six yellow rays in a circle
-ETHEREUM|handel|Ethereum|Ethereum-icon-purple.svg||Violetter Kristall aus Dreiecken|Purple crystal made of triangles
-MAESTRO|handel|Maestro|Maestro 2016.svg|0,0,1,0.82|Zwei sich überschneidende Kreise in Rot und Blau|Two overlapping circles in red and blue
+# Betriebssysteme
+WINDOWS|system|Windows|Windows logo - 2021.svg||Vier blaue Quadrate|Four blue squares
+ANDROID|system|Android||||
+LINUX|system|Linux||||
+MACOS|system|macOS||||
+CHROMEOS|system|ChromeOS||||
+UBUNTU|system|Ubuntu|UbuntuCoF.svg||Weißer Ring mit drei Punkten auf orangem Kreis|White ring with three dots on an orange circle|Fedora;Android;macOS
+FEDORA|system|Fedora|Fedora-logo.svg||Weißes f mit Schlaufe auf blauem Grund|White looped f on blue|Ubuntu;Windows;macOS
+
+# Funk und Anschlüsse
+BLUETOOTH|funk|Bluetooth|Bluetooth.svg||Weiße Rune auf blauem Oval|White rune on a blue oval
+WIFI|funk|Wi-Fi||||
+THUNDERBOLT|funk|Thunderbolt||||
+USB|funk|USB|USB icon.svg||Dreizack aus Pfeil, Kreis und Quadrat|Trident made of an arrow, a circle and a square
+NFC|funk|NFC|NFC logo.svg||Verschachteltes N in Schwarz und Weiß|Nested N in black and white
+AIRPLAY|funk|AirPlay|AirPlay logo.svg||Bildschirm mit einem Dreieck darunter|Screen with a triangle below|Chromecast;Miracast;Bluetooth
+CHROMECAST|funk|Chromecast||||
+MIRACAST|funk|Miracast||||
+
+# Browser
+CHROME|browser|Google Chrome|Google Chrome icon (February 2022).svg||Blauer Kreis in einem dreifarbigen Ring|Blue circle inside a three-coloured ring
+IEXPLORER|browser|Internet Explorer|Internet Explorer 10+11 logo.svg||Hellblaues e mit einer Umlaufbahn|Light blue e with an orbit
+OPERA|browser|Opera|Opera 2015 icon.svg||Großes rotes O|Large red O
+MOZILLAFIREFOX|browser|Mozilla Firefox||||
+SAFARI|browser|Safari||||
+MICROSOFTEDGE|browser|Microsoft Edge||||
+BRAVE|browser|Brave||||
+
+# Online-Dienste
+GMAIL|dienst|Gmail|Gmail icon (2020).svg||Bunter Briefumschlag|Multicoloured envelope
+GOOGLEDRIVE|dienst|Google Drive|Google Drive icon (2020).svg||Buntes Dreieck aus Bändern|Multicoloured triangle made of bands
+GOOGLEMAPS|dienst|Google Maps|Google Maps icon (2020).svg||Bunte Ortsmarke|Multicoloured location pin
+GOOGLEPLAY|dienst|Google Play|Google Play 2022 icon.svg||Buntes Dreieck, das nach rechts zeigt|Multicoloured triangle pointing right
+APPSTORE|dienst|App Store|App Store (iOS).svg||A aus Stäben auf blauem Quadrat|A made of sticks on a blue square
+DROPBOX|dienst|Dropbox|Dropbox Icon.svg||Offene Schachtel aus blauen Rauten|Open box made of blue diamonds
+ICLOUD|dienst|iCloud|ICloud logo.svg||Hellblaue Wolke|Light blue cloud
+ONEDRIVE|dienst|OneDrive||||
+WETRANSFER|dienst|WeTransfer||||
+GOOGLEPHOTOS|dienst|Google Photos||||
+
+# KI-Assistenten
+CHATGPT|ki|ChatGPT|ChatGPT logo.svg||Verschlungener Knoten in Weiß auf Grün|Interwoven white knot on green
+GEMINI|ki|Google Gemini|Google Gemini icon 2025.svg||Vierzackiger bunter Stern|Multicoloured four-pointed star
+MICROSOFTCOPILOT|ki|Microsoft Copilot||||
+DEEPSEEK|ki|DeepSeek||||
+CLAUDE|ki|Claude|Claude AI symbol.svg||Orangefarbener Stern aus unregelmäßigen Strahlen|Orange burst of uneven rays
+PERPLEXITY|ki|Perplexity|Perplexity AI logo.svg|0,0,0.22,1|Symmetrisches Gitter aus dünnen Linien|Symmetrical lattice of thin lines
+MISTRAL|ki|Mistral AI|Mistral AI logo (2025–).svg||Klötzchenmuster von Gelb bis Rot|Blocky pattern from yellow to red
+GROK|ki|Grok||||
+
+# Videospiele
+PLAYSTATION|spiele|PlayStation|Playstation logo colour.svg||Aufrechtes rotes Zeichen über einem liegenden bunten|Upright red sign above a flat multicoloured one
+XBOX|spiele|Xbox|Xbox one logo.svg||Grüne Kugel mit weißem Kreuz|Green sphere with a white cross|Razer;Sega;Nvidia
+SWITCH|spiele|Nintendo Switch|Nintendo Switch Logo.svg|0,0,1,0.65|Zwei abgerundete Hälften mit je einem Punkt|Two rounded halves with one dot each
+STEAM|spiele|Steam|Steam icon logo.svg||Weißer Hebel mit zwei Kreisen auf blauer Scheibe|White lever with two circles on a blue disc
+ATARI|spiele|Atari|Atari Official 2012 Logo.svg|0,0,1,0.66|Drei Streifen, die sich nach unten spreizen|Three stripes spreading towards the bottom
+ROBLOX|spiele|Roblox|Roblox player icon black.svg||Gekipptes schwarzes Quadrat mit Loch|Tilted black square with a hole
+ROCKSTAR|spiele|Rockstar Games|Rockstar Games Logo.svg||R mit Stern auf gelbem Grund|R with a star on yellow
+UBISOFT|spiele|Ubisoft|Ubisoft logo.svg|0,0,1,0.76|Schwarzer Wirbel|Black swirl
+SEGA|spiele|Sega||||
+RAZER|spiele|Razer||||
+NINTENDO|spiele|Nintendo||||
+ELECTRONICARTS|spiele|Electronic Arts||||
+EPICGAMES|spiele|Epic Games||||
+VALVE|spiele|Valve||||
+ACTIVISION|spiele|Activision||||
+NVIDIA|spiele|Nvidia||||
+
+# Messenger und Anrufe
+WHATSAPP|messenger|WhatsApp|WhatsApp.svg||Telefonhörer in einer grünen Sprechblase|Telephone handset in a green speech bubble
+TELEGRAM|messenger|Telegram|Telegram logo.svg||Papierflieger in einem blauen Kreis|Paper plane in a blue circle
+SIGNAL|messenger|Signal|Signal-Logo-Ultramarine (2024).svg||Blaue Sprechblase in einem gestrichelten Ring|Blue speech bubble in a dashed ring
+MESSENGER|messenger|Facebook Messenger|Facebook Messenger logo 2025.svg||Blaue Sprechblase mit Blitz|Blue speech bubble with a lightning bolt
+TEAMS|messenger|Microsoft Teams|Microsoft Office Teams (2019–2025).svg||Weißes T vor zwei Personensymbolen|White T in front of two person symbols
+SLACK|messenger|Slack|Slack icon 2019.svg||Bunte Raute aus Strichen und Tropfen|Colourful hash of bars and drops
+FACETIME|messenger|FaceTime|FaceTime iOS.svg||Weiße Videokamera auf grünem Quadrat|White video camera on a green square
+SKYPE|messenger|Skype||||
+THREEMA|messenger|Threema||||
+DISCORD|messenger|Discord||||
+ZOOM|messenger|Zoom||||
+VIBER|messenger|Viber||||
+
+# Soziale Netzwerke
+INSTAGRAM|sozial|Instagram|Instagram logo 2016.svg||Kamerasymbol auf buntem Verlauf|Camera symbol on a colourful gradient
+TIKTOK|sozial|TikTok|Ionicons logo-tiktok.svg||Schwarze Musiknote|Black musical note
+FACEBOOK|sozial|Facebook|2023 Facebook icon.svg||Weißes f in einem blauen Kreis|White f in a blue circle
+LINKEDIN|sozial|LinkedIn|LinkedIn icon.svg||Weißes in auf blauem Quadrat|White in on a blue square
+PINTEREST|sozial|Pinterest|Pinterest-logo.png||Weißes P in einem roten Kreis|White P in a red circle
+THREADS|sozial|Threads|Threads (app) logo.svg||Schwarze Schlaufe ähnlich einem At-Zeichen|Black loop resembling an at sign
+SNAPCHAT|sozial|Snapchat||||
+REDDIT|sozial|Reddit||||
+XING|sozial|Xing|Xing logo.svg|0.74,0,1,1|Zwei schräge Winkel in Grün und Petrol|Two slanted angles in green and teal
+BEREAL|sozial|BeReal||||
+MASTODON|sozial|Mastodon||||
+
+# Dating
+TINDER|dating|Tinder|Logo-Tinder.svg|0.095,0,0.2,0.33|Rosarote Flamme|Pink flame
+LOVOO|dating|Lovoo||||
+PARSHIP|dating|Parship||||
+HINGE|dating|Hinge||||
+GRINDR|dating|Grindr||||
+BUMBLE|dating|Bumble|Bumble Logo 2025.svg|0.03,0,0.222,1|Sechseck mit drei Balken|Hexagon with three bars
+
+# Musik und Podcasts
+SPOTIFY|musik|Spotify|Spotify logo without text.svg||Drei Bögen in einem grünen Kreis|Three arcs in a green circle
+APPLEMUSIC|musik|Apple Music|Apple Music icon.svg||Weiße Doppelnote auf rotem Quadrat|White double note on a red square
+YOUTUBEMUSIC|musik|YouTube Music|Youtube Music icon.svg||Abspieldreieck in einem Ring auf rotem Kreis|Play triangle in a ring on a red circle
+SOUNDCLOUD|musik|SoundCloud|Soundcloud logo.svg|0,0,0.27,1|Orange Wolke aus Balken|Orange cloud made of bars
+DEEZER|musik|Deezer|Deezer logo 2019.svg|0,0,0.215,1|Gestapelte bunte Balken wie ein Equalizer|Stacked coloured bars like an equaliser
+SHAZAM|musik|Shazam|Shazam icon.svg||Zwei ineinandergreifende Haken in einem blauen Kreis|Two interlocking hooks in a blue circle
+PODCASTS|musik|Apple Podcasts|Podcasts (iOS).svg||Weiße Figur mit Funkwellen auf Violett|White figure with radio waves on purple
+
+# Videoportale und Streaming
+YOUTUBE|video|YouTube|YouTube full-color icon (2017).svg||Weißes Dreieck in einem roten Rechteck|White triangle in a red rectangle
+NETFLIX|video|Netflix|Netflix 2016 N logo.svg||Rotes N aus einem Band|Red N made of a ribbon
+TWITCH|video|Twitch|Twitch Glitch Logo Purple.svg||Violette eckige Sprechblase|Purple angular speech bubble
+DISNEYPLUS|video|Disney+||||
+DAZN|video|DAZN||||
+PARAMOUNTPLUS|video|Paramount+||||
+VIMEO|video|Vimeo|Vimeo icon block.png||Weißes v auf hellblauem Quadrat|White v on a light blue square
+PRIMEVIDEO|video|Prime Video||||
+
+# Fernsehsender
+PROSIEBEN|sender|ProSieben|ProSieben Logo 2015.svg||Rotes Quadrat mit weißem Bogen und Balken|Red square with a white arc and bar
+RTL|sender|RTL||||
+SAT1|sender|Sat.1||||
+VOX|sender|VOX||||
+KABELEINS|sender|Kabel Eins||||
+ZDF|sender|ZDF||||
+CBS|sender|CBS|CBS Eye (Didot).svg|0,0,0.307,1|Stilisiertes schwarzes Auge in einem Kreis|Stylised black eye in a circle
+DASERSTE|sender|Das Erste|ARD 2019 logo.svg|0.593,0,1,1|Blaue Eins in einem Kreis|Blue figure one in a circle
+
+# Reisen
+AIRBNB|reise|Airbnb|Airbnb Logo Bélo.svg|0,0,0.32,1|Rote geschlungene Linie|Red looping line
+TRIVAGO|reise|Trivago||||
+TRIPADVISOR|reise|Tripadvisor||||
+HOLIDAYCHECK|reise|HolidayCheck||||
+EXPEDIA|reise|Expedia|Expedia Logo 2023.svg|0,0,0.21,1|Schräger Pfeil auf gelbem Quadrat|Slanted arrow on a yellow square
+BOOKINGCOM|reise|Booking.com||||
+
+# Nachschlagewerke
+WIKIPEDIA|wissen|Wikipedia|Wikipedia's W.svg||Schwarzes W mit Serifen|Black W with serifs|Wikimedia;Wikidata;Wiktionary
+BRITANNICA|wissen|Britannica||||
+BROCKHAUS|wissen|Brockhaus||||
+DUDEN|wissen|Duden||||
+WIKTIONARY|wissen|Wiktionary||||
+ENCARTA|wissen|Encarta||||
+WIKIDATA|wissen|Wikidata|Wikidata-logo.svg||Senkrechte Balken in Rot, Grün und Blau|Vertical bars in red, green and blue|Wikipedia;Wikimedia;Wiktionary
+WIKIMEDIA|wissen|Wikimedia|Wikimedia-logo.svg||Roter Punkt über einer grünen Form in einem blauen Bogen|Red dot above a green shape inside a blue arc|Wikipedia;Wikidata;Wiktionary
+
+# Schnellrestaurants
+MCDONALDS|gastro|McDonald's|McDonald's Golden Arches.svg||Zwei goldene Bögen|Two golden arches
+DOMINOS|gastro|Domino's|Domino's pizza logo.svg||Roter und blauer Spielstein mit Punkten|Red and blue game tile with dots
+BURGERKING|gastro|Burger King||||
+SUBWAY|gastro|Subway||||
+KFC|gastro|KFC||||
+PIZZAHUT|gastro|Pizza Hut||||
+WENDYS|gastro|Wendy's||||
+
+# Getränke
+PEPSI|getraenk|Pepsi|Pepsi logo 2008.svg|0,0,0.4,1|Rot-weiß-blaue Kugel|Red, white and blue globe
+COCACOLA|getraenk|Coca-Cola||||
+FANTA|getraenk|Fanta||||
+SPRITE|getraenk|Sprite||||
+REDBULL|getraenk|Red Bull||||
+7UP|getraenk|7 Up||||
+MONSTER|getraenk|Monster Energy|Logo Monster Energy.webp|0,0,0.323,1|Drei grüne Krallenspuren|Three green claw marks|Red Bull;Rockstar Energy;Burn
+
+# Kaffee
+NESPRESSO|kaffee|Nespresso|Monogramme Nespresso.png||Weißes N mit geschwungenen Linien auf Schwarz|White N with sweeping lines on black
+TCHIBO|kaffee|Tchibo||||
+SENSEO|kaffee|Senseo||||
+LAVAZZA|kaffee|Lavazza||||
+JACOBS|kaffee|Jacobs||||
+TASSIMO|kaffee|Tassimo||||
+
+# Supermärkte und Kaufhäuser
+ALDI|markt|Aldi|Aldi Süd 2017 logo.svg|0.12,0.1,0.88,0.56|Blaue geschwungene Streifen auf dunklem Grund|Curved blue stripes on a dark background
+EDEKA|markt|Edeka|Logo Edeka.svg|0,0,1,0.75|Blaues E auf gelbem Grund|Blue E on yellow
+KAUFLAND|markt|Kaufland|Kaufland Logo.svg|0.2,0.075,0.8,0.74|Rot-weißes K aus Quadraten und Dreiecken|Red and white K made of squares and triangles
+WALMART|markt|Walmart|Walmart Spark (2007).svg||Sechs gelbe Strahlen im Kreis|Six yellow rays in a circle
+TARGET|markt|Target|Target logo.svg|0,0,1,0.77|Roter Punkt in einem roten Ring|Red dot in a red ring
+LIDL|markt|Lidl||||
+REWE|markt|Rewe||||
+
+# Onlinehandel
+AMAZON|versand|Amazon|Amazon icon.svg||Schwarzes a über einem orangen Bogenpfeil|Black a above an orange curved arrow
+EBAY|versand|eBay||||
+OTTO|versand|Otto||||
+ALIBABA|versand|Alibaba||||
+TEMU|versand|Temu||||
+ZALANDO|versand|Zalando|Zalando logo.svg|0,0,0.18,1|Orange abgerundetes Dreieck|Orange rounded triangle
+SHOPIFY|versand|Shopify|Shopify logo 2018.svg|0,0,0.265,1|Grüne Einkaufstüte mit einem S|Green shopping bag with an S
+
+# Banken
+DEUTSCHEBANK|bank|Deutsche Bank|Deutsche Bank logo without wordmark.svg||Schrägstrich in einem blauen Quadrat|Slash in a blue square
+SPARKASSE|bank|Sparkasse|Sparkasse.svg||Rotes S mit einem Punkt darüber|Red S with a dot above
+COMMERZBANK|bank|Commerzbank|Commerzbank (2009).svg|0.82,0,1,1|Gelbes verschlungenes Band|Yellow folded ribbon
+VOLKSBANK|bank|Volksbank||||
+ING|bank|ING||||
+POSTBANK|bank|Postbank||||
+SANTANDER|bank|Santander|Banco Santander Logotipo.svg|0,0,0.2,1|Rote Flamme|Red flame
+HSBC|bank|HSBC|HSBC logo (2018).svg|0,0,0.56,1|Sechseck aus roten und weißen Dreiecken|Hexagon made of red and white triangles
+
+# Bezahlen
+MASTERCARD|zahlung|Mastercard|Mastercard-logo.svg|0,0,1,0.82|Zwei sich überschneidende Kreise in Rot und Orange|Two overlapping circles in red and orange
+MAESTRO|zahlung|Maestro|Maestro 2016.svg|0,0,1,0.82|Zwei sich überschneidende Kreise in Rot und Blau|Two overlapping circles in red and blue
+PAYPAL|zahlung|PayPal|PayPal Logo Icon 2014.svg||Zwei versetzte blaue P|Two offset blue Ps
+VISA|zahlung|Visa||||
+AMERICANEXPRESS|zahlung|American Express||||
+KLARNA|zahlung|Klarna||||
+
+# Kryptowährungen
+BITCOIN|krypto|Bitcoin|Bitcoin.svg||Weißes B mit zwei Strichen in einem orangen Kreis|White B with two strokes in an orange circle
+ETHEREUM|krypto|Ethereum|Ethereum-icon-purple.svg||Violetter Kristall aus Dreiecken|Purple crystal made of triangles
+DOGECOIN|krypto|Dogecoin||||
+RIPPLE|krypto|Ripple||||
+SOLANA|krypto|Solana||||
+CARDANO|krypto|Cardano||||
+LITECOIN|krypto|Litecoin|Official Litecoin Logo.png||Silberne Münze mit einem durchgestrichenen L|Silver coin with a crossed L
+MONERO|krypto|Monero|Monero-Logo.svg|0,0,0.28,1|Weißes M auf orange-grauem Kreis|White M on an orange and grey circle
+TETHER|krypto|Tether|Tether Logo.svg|0,0,0.3,1|Weißes T mit einem Ring auf grünem Kreis|White T with a ring on a green circle
+
+# Telekommunikation
+TELEKOM|mobilfunk|Deutsche Telekom|Deutsche Telekom 2022.svg||Magentafarbenes T mit zwei Quadraten|Magenta T with two squares
+VODAFONE|mobilfunk|Vodafone|Vodafone logo 2017.svg|0,0,0.265,1|Rotes Anführungszeichen in einem Kreis|Red quotation mark in a circle
+O2|mobilfunk|O2||||
+11|mobilfunk|1&1||||
+CONGSTAR|mobilfunk|Congstar||||
+FREENET|mobilfunk|Freenet||||
+ATT|mobilfunk|AT&T|AT&T logo 2016.svg|0,0,0.45,1|Blau gestreifte Kugel|Blue striped globe
+SWISSCOM|mobilfunk|Swisscom|Swisscom Logo.svg|0,0,0.22,1|Rot-blaue geschwungene Form|Curved shape in red and blue
+
+# Post und Pakete
+DEUTSCHEPOST|post|Deutsche Post|Deutsche Post-Logo.svg|0.705,0,0.97,1|Schwarzes Posthorn auf gelbem Grund|Black post horn on yellow
+HERMES|post|Hermes||||
+UPS|post|UPS||||
+GLS|post|GLS||||
+FEDEX|post|FedEx||||
+DPD|post|DPD|DPD logo (2015).svg|0,0,0.43,1|Roter Würfel|Red cube
+LAPOSTE|post|La Poste|La Poste (Frankreich) logo.svg|0,0,0.447,1|Blauer stilisierter Vogel aus Streifen auf Gelb|Blue bird made of stripes on yellow
+
+# Modemarken
+GUCCI|mode|Gucci|Gucci logo.svg|0,0.38,1,1|Zwei ineinandergreifende Ringe in Buchstabenform|Two interlocking letter-shaped rings
+CHANEL|mode|Chanel||||
+LOUISVUITTON|mode|Louis Vuitton||||
+PRADA|mode|Prada||||
+VERSACE|mode|Versace||||
+DIOR|mode|Dior||||
+GIVENCHY|mode|Givenchy|Givenchy - logo (France, 2003).svg|0,0,1,0.72|Vier spiegelbildliche Zeichen als Quadrat|Four mirrored signs forming a square
+FENDI|mode|Fendi|Fendi logo.svg|0,0,1,0.47|Zwei F, eines auf dem Kopf|Two Fs, one upside down

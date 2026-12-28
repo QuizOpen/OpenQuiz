@@ -7,7 +7,7 @@ import { MIGRATIONS_DIR, createTestEnv } from './helpers';
 
 // Die Migrationen des Bilderrätsels spielen die Dateien aus data/questions auf bestehenden Instanzen ein: 0044 legt die
 // Kategorie an und bringt Flaggen und Umrisse, 0048 Wappen, Logos, Kunstwerke und Stadtpläne; 0054 stellt danach einen
-// Teil der Kunstwerkfragen auf den Titel um.
+// Teil der Kunstwerkfragen auf den Titel um, 0060 bringt weitere Logos und stellt die falschen Antworten auf die Branche um.
 const migration = (name: string) => readFileSync(join(MIGRATIONS_DIR, name), 'utf8');
 const category = migration('0044_picture_puzzles.sql');
 const load = (name: string) =>
@@ -16,8 +16,8 @@ const load = (name: string) =>
 const MIGRATIONS = [
   { title: 'Migration 0044 (Flaggen und Umrisse)', files: ['0044_picture_puzzles.sql'], topics: ['bilder'] },
   {
-    title: 'Migrationen 0048 und 0054 (Wappen, Logos, Kunstwerke, Stadtpläne)',
-    files: ['0048_more_picture_puzzles.sql', '0054_painting_titles.sql'],
+    title: 'Migrationen 0048, 0054 und 0060 (Wappen, Logos, Kunstwerke, Stadtpläne)',
+    files: ['0048_more_picture_puzzles.sql', '0054_painting_titles.sql', '0060_more_logos.sql'],
     topics: ['wappen', 'logos', 'gemaelde', 'stadtplaene'],
   },
 ];

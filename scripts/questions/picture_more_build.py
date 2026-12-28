@@ -84,6 +84,7 @@ class Logo(NamedTuple):
     file: str
     crop: tuple
     alt: dict
+    wrong: list
 
 
 class Painting(NamedTuple):
@@ -121,8 +122,9 @@ def arms() -> list:
 
 
 def logos() -> list:
-    return [Logo(c, g, n, f, tuple(float(x) for x in crop.split(',')) if crop else (), {'de': alt_de, 'en': alt_en})
-            for c, g, n, f, crop, alt_de, alt_en in rows('logos')]
+    return [Logo(c, g, n, f, tuple(float(x) for x in crop.split(',')) if crop else (), {'de': alt_de, 'en': alt_en},
+                 picked[0].split(';') if picked else [])
+            for c, g, n, f, crop, alt_de, alt_en, *picked in rows('logos')]
 
 
 def painting(q, g, painter_de, painter_en, original, alt_de, alt_en, *titles) -> Painting:
@@ -362,7 +364,7 @@ def build(source: Path, data_dir: Path, migration: Path | None) -> None:
         # Ein Logo mit Namensnennung verriete die Marke schon während der Frage.
         if credit['license'] not in ('PD', 'CC0 1.0'):
             raise SystemExit(f'Logo nicht gemeinfrei: {logo.name}')
-        wrong = others([b.name for b in brands if b.group == logo.group], logo.name, logo.code)
+        wrong = logo.wrong or others([b.name for b in brands if b.group == logo.group], logo.name, logo.code)
         add('logos', 'logo', {l: logo.name for l in TEXTS}, {l: wrong for l in TEXTS}, logo.alt,
             card(source / kind / f'{logo.code}.img', (360, 260), logo.crop), credit)
 
