@@ -137,7 +137,7 @@ Ein **Spieler** ohne E-Mail-Adresse, an ein Gerät gebunden; er bleibt immer in 
 _Avoid_: anonymer Nutzer
 
 **Rolle**:
-Die Stufe, die bestimmt, was ein **Spieler** an Fragen tun darf: Spieler, Autor, Reviewer oder Admin. Alle außer Admin ergeben sich automatisch aus Erfahrung und **Annahmequote**.
+Die Stufe, die bestimmt, was ein **Spieler** an Fragen tun darf: Spieler, Autor, Reviewer oder Admin. Alle außer Admin ergeben sich automatisch aus Erfahrung und **Annahmequote**. Admins vergeben Admin von Hand und können außerdem zum Reviewer ernennen.
 _Avoid_: Level (das ist der XP-Fortschritt), Rang
 
 **Elo**:

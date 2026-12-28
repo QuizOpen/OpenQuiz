@@ -92,6 +92,7 @@ import {
   releaseLockedQuestion,
   reportQuestion,
   setAdminFlag,
+  setReviewerFlag,
   submitQuestion,
 } from '@openquiz/server';
 
@@ -801,6 +802,12 @@ export function createApp(ctx: ApiContext) {
     .post('/api/admin/accounts/:id/admin', async (c) => {
       const { isAdmin } = await json(c, z.object({ isAdmin: z.boolean() }));
       await setAdminFlag(services.questions, requireAccount(c).id, uuid(c, 'id'), isAdmin);
+      return c.json({ ok: true });
+    })
+
+    .post('/api/admin/accounts/:id/reviewer', async (c) => {
+      const { isReviewer } = await json(c, z.object({ isReviewer: z.boolean() }));
+      await setReviewerFlag(services.questions, requireAccount(c).id, uuid(c, 'id'), isReviewer);
       return c.json({ ok: true });
     })
 

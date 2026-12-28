@@ -15,6 +15,8 @@ export type Action =
 export interface Profile {
   isGuest: boolean;
   isAdmin: boolean;
+  /** Von einem Admin zum Reviewer ernannt. */
+  isReviewer: boolean;
   createdAt: number;
   gamesPlayed: number;
   acceptedContributions: number;
@@ -29,8 +31,8 @@ export function acceptanceRate(profile: Pick<Profile, 'acceptedContributions' | 
 }
 
 /**
- * Berechnet die Rolle automatisch. Gäste bleiben immer Spieler,
- * Admin wird nur manuell vergeben.
+ * Berechnet die Rolle. Gäste bleiben immer Spieler, Admin wird nur manuell vergeben.
+ * Reviewer ergibt sich von selbst oder durch Ernennung; die Ernennung braucht keine Voraussetzungen.
  */
 export function computeRole(
   profile: Profile,
@@ -39,16 +41,17 @@ export function computeRole(
 ): Role {
   if (profile.isGuest) return 'player';
   if (profile.isAdmin) return 'admin';
+  if (profile.isReviewer) return 'reviewer';
 
   const ageDays = (now - profile.createdAt) / DAY_MS;
   const isAuthor =
     profile.gamesPlayed >= thresholds.author.minGames && ageDays >= thresholds.author.minAccountAgeDays;
   if (!isAuthor) return 'player';
 
-  const isReviewer =
+  const qualifies =
     profile.acceptedContributions >= thresholds.reviewer.minAcceptedContributions &&
     acceptanceRate(profile) >= thresholds.reviewer.minAcceptanceRate;
-  return isReviewer ? 'reviewer' : 'author';
+  return qualifies ? 'reviewer' : 'author';
 }
 
 const PERMISSIONS: Record<Role, ReadonlySet<Action>> = {

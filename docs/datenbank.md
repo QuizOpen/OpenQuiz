@@ -50,6 +50,7 @@ erDiagram
         citext email UK "optional, NULL = Gast"
         boolean is_guest "berechnet aus email"
         boolean is_admin
+        boolean is_reviewer "von einem Admin ernannt"
         integer elo
         integer xp
         integer games_played

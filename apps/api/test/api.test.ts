@@ -700,6 +700,11 @@ describe('Rollen über die API', () => {
     const found = await call('GET', `/api/admin/accounts?search=spieler`, { token: admin.token });
     expect(found.body.accounts.length).toBeGreaterThan(0);
     const target = found.body.accounts.find((a: { id: string }) => a.id === reviewer.id);
+    const appointed = await userWithRole('player');
+    const appoint = `/api/admin/accounts/${appointed.id}/reviewer`;
+    expect((await call('POST', appoint, { token: reviewer.token, body: { isReviewer: true } })).status).toBe(403);
+    expect((await call('POST', appoint, { token: admin.token, body: { isReviewer: true } })).status).toBe(200);
+    expect((await call('GET', '/api/me', { token: appointed.token })).body.role).toBe('reviewer');
     expect((await call('POST', `/api/admin/accounts/${target.id}/admin`, { token: admin.token, body: { isAdmin: true } })).status).toBe(200);
     expect((await call('GET', '/api/me', { token: reviewer.token })).body.role).toBe('admin');
   });

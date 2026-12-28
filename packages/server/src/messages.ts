@@ -152,6 +152,7 @@ const CATALOG = {
   '„In Prüfung“ ist nur für eingereichte Fragen mit offenem Beitrag möglich':
     '“In review” is only possible for submitted questions with an open contribution',
   'Gäste können keine Admins sein': 'Guests cannot be admins',
+  'Gäste können keine Reviewer sein': 'Guests cannot be reviewers',
   'Es muss mindestens ein Admin bleiben': 'At least one admin must remain',
   'Dein eigenes Konto kannst du hier nicht löschen. Nimm dafür „Konto löschen“ im Menü.':
     'You cannot delete your own account here. Use “Delete account” in the menu.',
