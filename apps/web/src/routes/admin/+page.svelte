@@ -153,6 +153,16 @@
     }
   }
 
+  async function toggleReviewer(a: AA) {
+    if (!confirm(t(a.isReviewer ? 'admin.confirmRevokeReviewer' : 'admin.confirmMakeReviewer', { name: a.nickname }))) return;
+    try {
+      await api('POST', '/admin/accounts/:id/reviewer', { params: { id: a.id }, body: { isReviewer: !a.isReviewer } });
+      await loadAccounts();
+    } catch (e) {
+      error = e instanceof Error ? e.message : t('common.error');
+    }
+  }
+
   async function toggleAdmin(a: AA) {
     if (!confirm(t(a.isAdmin ? 'admin.confirmRevokeAdmin' : 'admin.confirmMakeAdmin', { name: a.nickname }))) return;
     try {
@@ -283,6 +293,8 @@
           <div class="muted">{a.email ?? t('admin.noEmail')} · {t('common.games', { n: a.gamesPlayed })}</div>
         </div>
         <div class="row wrap">
+          <!-- Admins prüfen ohnehin; wer die Rolle selbst erreicht hat, braucht keine Ernennung. -->
+          {#if !a.isGuest && !a.isAdmin && (a.isReviewer || a.role !== 'reviewer')}<button class="secondary" onclick={() => toggleReviewer(a)}>{a.isReviewer ? t('admin.revokeReviewer') : t('admin.makeReviewer')}</button>{/if}
           {#if !a.isGuest}<button class="secondary" onclick={() => toggleAdmin(a)}>{a.isAdmin ? t('admin.revokeAdmin') : t('admin.makeAdmin')}</button>{/if}
           {#if a.id !== session.account?.id}<button class="danger" onclick={() => deleteAccount(a)}>{t('admin.delete')}</button>{/if}
         </div>

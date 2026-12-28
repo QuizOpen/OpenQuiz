@@ -15,6 +15,7 @@ import {
   releaseLockedQuestion,
   reportQuestion,
   setAdminFlag,
+  setReviewerFlag,
   submitQuestion,
   type QuestionDeps,
 } from '../src/questions';
@@ -61,6 +62,33 @@ describe('Rollen und Fortschritt', () => {
     const guest = await makeAccount(deps.db, { guest: true });
     await deps.db.query('UPDATE accounts SET games_played = 99, created_at = $2 WHERE id = $1', [guest, new Date(0)]);
     expect((await getRoleInfo(deps, guest)).role).toBe('player');
+  });
+
+  it('lässt Admins Reviewer ernennen und die Ernennung zurücknehmen', async () => {
+    const admin = await makeUser(deps.db, 'admin');
+    const player = await makeUser(deps.db, 'player');
+    const listed = async (role: 'player' | 'reviewer') =>
+      (await adminListAccounts(deps, admin, { role, limit: 200 })).accounts.find((a) => a.id === player);
+
+    await setReviewerFlag(deps, admin, player, true);
+    expect((await getRoleInfo(deps, player)).role).toBe('reviewer');
+    expect(await listed('reviewer')).toMatchObject({ role: 'reviewer', isReviewer: true });
+    await expect(getReviewQueue(deps, player)).resolves.toBeDefined();
+
+    await setReviewerFlag(deps, admin, player, false);
+    expect((await getRoleInfo(deps, player)).role).toBe('player');
+    expect(await listed('player')).toMatchObject({ role: 'player', isReviewer: false });
+    await expectQErr(getReviewQueue(deps, player), 'forbidden');
+  });
+
+  it('lässt nur Admins ernennen, und keine Gäste', async () => {
+    const admin = await makeUser(deps.db, 'admin');
+    const reviewer = await makeUser(deps.db, 'reviewer');
+    const player = await makeUser(deps.db, 'player');
+    await expectQErr(setReviewerFlag(deps, reviewer, player, true), 'forbidden');
+    const guest = await makeAccount(deps.db, { guest: true });
+    await expectQErr(setReviewerFlag(deps, admin, guest, true), 'invalid_input');
+    await expectQErr(setReviewerFlag(deps, admin, '00000000-0000-0000-0000-000000000000', true), 'not_found');
   });
 
   it('liest Schwellen aus den Einstellungen', async () => {

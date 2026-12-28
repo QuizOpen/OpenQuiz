@@ -28,7 +28,7 @@ export async function loadThresholds(db: Queryable): Promise<RoleThresholds> {
 
 export async function loadProfile(db: Queryable, accountId: string): Promise<Profile> {
   const { rows } = await db.query<Record<string, any>>(
-    `SELECT is_guest, is_admin, created_at, games_played, accepted_contributions, rejected_contributions
+    `SELECT is_guest, is_admin, is_reviewer, created_at, games_played, accepted_contributions, rejected_contributions
        FROM accounts WHERE id = $1 AND deleted_at IS NULL`,
     [accountId],
   );
@@ -37,6 +37,7 @@ export async function loadProfile(db: Queryable, accountId: string): Promise<Pro
   return {
     isGuest: r.is_guest,
     isAdmin: r.is_admin,
+    isReviewer: r.is_reviewer,
     createdAt: new Date(r.created_at).getTime(),
     gamesPlayed: r.games_played,
     acceptedContributions: r.accepted_contributions,
@@ -79,6 +80,7 @@ export function roleSql(thresholds: RoleThresholds, now: Date, param: (value: un
   return `CASE
     WHEN is_guest THEN 'player'
     WHEN is_admin THEN 'admin'
+    WHEN is_reviewer THEN 'reviewer'
     WHEN games_played < ${param(author.minGames)} OR created_at > ${param(oldEnough)} THEN 'player'
     WHEN accepted_contributions >= ${param(reviewer.minAcceptedContributions)}
      AND COALESCE(accepted_contributions::float8 / NULLIF(accepted_contributions + rejected_contributions, 0), 0)
