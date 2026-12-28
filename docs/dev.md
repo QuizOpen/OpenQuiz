@@ -102,6 +102,8 @@ Renovate (GitHub-App, Konfiguration in [`renovate.json`](../renovate.json)) öff
 
 Actions sind auf den Commit-SHA gepinnt (die Version steht als Kommentar dahinter), fremde Docker-Images auf `Tag@sha256:…`. Neue Verweise genauso eintragen, `scripts/test/pinning.test.ts` prüft das. Renovate hält die Hashes aktuell, auch in den Scripten unter `scripts/`; ein neu gebautes Image unter demselben Tag kommt deshalb als eigener PR. Nicht gepinnt ist das eigene Image `ghcr.io/…/openquiz` (Version über `OPENQUIZ_TAG`). Die Images in `branding/` hebt man von Hand.
 
+Ob das Lockfile alle verlangten Pakete enthält, prüft `scripts/test/lockfile.test.ts`; schlägt er an, das Lockfile von `main` holen und `npm update <paket>` ausführen.
+
 - Gruppiert: Capacitor-Pakete; Playwright als npm-Paket und Image; Node.js in `.nvmrc`, `Dockerfile`, CI und `@types/node`; das JDK in `apps/android/build.Dockerfile` und CI.
 - Kein PR für einen Postgres-Major: der braucht Dump und Restore, das geht nur von Hand.
 - `apps/android/android/` ist ausgenommen, die Gradle-Dateien folgen der Capacitor-Version.
