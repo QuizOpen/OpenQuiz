@@ -9,8 +9,8 @@ No ads, no in-app purchases: no video ads between two questions, no coins, no li
 HOW A DUEL WORKS
 • Six rounds of three questions each
 • In every round one of you picks one of three categories
-• Four answers, 20 seconds – watch the time run out around the question
-• Right after each answer you see the solution and what your opponent picked
+• 20 seconds per question, usually with four answers – watch the time run out around the question
+• Right after each answer you see the solution. If your opponent has already played the question, you see their pick too
 • Play whenever you have time. Nobody has to wait, and the clock only starts when you tap "Start turn"
 
 WHO YOU PLAY AGAINST
@@ -19,7 +19,12 @@ WHO YOU PLAY AGAINST
 • Clubs: a ranking of your own for family, office or friends
 
 16 CATEGORIES PLUS CURRENT EVENTS
-Geography, history, science, nature & animals, sports, art & culture, music, film & TV, literature, food & drink, technology & computers, politics & society, picture puzzles with flags and country outlines, ordering four entries, estimation questions where the closer guess wins, and zoom, where the faster correct answer counts. Plus "Current Affairs": questions about events of the past weeks, created with AI and labelled as such.
+Geography, history, science, nature & animals, sports, art & culture, music, film & TV, literature, food & drink, technology & computers, politics & society. And four for looking closely, sorting and guessing:
+• Picture puzzles: flags, country outlines, coats of arms, brand logos, works of art and street maps
+• Zoom: a detail of a photo widens to the whole picture, and the faster correct answer gets the point
+• Ordering: sort four films, mountains or events
+• Estimation: the closer guess gets the point
+Plus "Current Affairs": questions about events of the past weeks, created with AI and labelled as such.
 
 A REASON TO COME BACK
 • XP, levels and daily streaks
@@ -29,7 +34,7 @@ A REASON TO COME BACK
 • Your own avatar: over 30 cartoon animals with colours and accessories
 
 QUESTIONS BY EVERYONE, FOR EVERYONE
-A question is wrong or unclear? Report it right in the app. You can also submit your own questions and suggest corrections. The community reviews and approves them.
+A question is wrong or unclear? Report it right in the app. Once you have played for a while and secured your account, you can also submit your own questions and suggest corrections. The community reviews and approves them.
 
 ENGLISH AND GERMAN
 Every game is played in one language, with questions in that language.

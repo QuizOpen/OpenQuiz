@@ -224,7 +224,7 @@ Die Screenshots für Play entstehen mit `scripts/play-screenshots.sh` (alle 9:16
 (Konten `screenshots-*@openquiz.test`, frühere Läufe räumt es ab) und fotografiert sie mit Playwright. Die Store-Texte für Play stehen in `docs/store/play-de-DE/` und `docs/store/play-en-US/`. Voraussetzung ist die laufende Umgebung
 (`scripts/dev.sh start`) mit Fragen. Play verlangt 9:16 (oder 16:9), mindestens 1080 Pixel und vier Bilder; die Bilder in `docs/screenshots/` erfüllen das nicht.
 
-Das Werbevideo erzeugt `scripts/play-video.sh` (deutsch und englisch, 1920×1080, gut 30 Sekunden, ohne Ton) nach `store-video/`, das nicht in Git liegt. Play nimmt nur eine YouTube-Adresse: Video selbst hochladen (öffentlich oder nicht gelistet, ohne Monetarisierung und ohne Altersbeschränkung) und die Adresse im Store-Eintrag unter „Video“ eintragen, je Sprache.
+Das Werbevideo erzeugt `scripts/play-video.sh` (deutsch und englisch, 1920×1080, gut 40 Sekunden, ohne Ton) nach `store-video/`, das nicht in Git liegt. Play nimmt nur eine YouTube-Adresse: Video selbst hochladen (öffentlich oder nicht gelistet, ohne Monetarisierung und ohne Altersbeschränkung) und die Adresse im Store-Eintrag unter „Video“ eintragen, je Sprache.
 
 ## Stand
 

@@ -26,6 +26,7 @@ const T = {
     choose: ['Wähle deine Kategorie', 'Eine von drei. Du entscheidest.'],
     question: ['20 Sekunden pro Frage', 'Die Zeit läuft um die Frage ab.'],
     reveal: ['Sofort die Auflösung', 'Und du siehst, was dein Gegner getippt hat.'],
+    zoom: ['Zoom: Wer erkennt’s zuerst?', 'Das Bild weitet sich. Die schnellere richtige Antwort punktet.'],
     win: ['Gewinne das Duell', 'Gegen Freunde oder Zufallsgegner.'],
     avatar: ['Dein eigener Avatar', 'Über 30 Tiere mit Farben und Zubehör.'],
     ranks: ['Serien, Clubs, Ranglisten', 'Jeden Tag ein Grund für eine Runde.'],
@@ -36,6 +37,7 @@ const T = {
     choose: ['Pick your category', 'One of three. Your call.'],
     question: ['20 seconds per question', 'Watch the time run out around it.'],
     reveal: ['Instant answers', 'And see what your opponent picked.'],
+    zoom: ['Zoom: spot it first', 'The picture widens. The faster right answer wins.'],
     win: ['Win the duel', 'Against friends or random players.'],
     avatar: ['Your own avatar', 'Over 30 animals with colours and accessories.'],
     ranks: ['Streaks, clubs, leaderboards', 'A reason to play every day.'],
@@ -146,6 +148,16 @@ await record('reveal', async () => {
   await answerCurrent();
   await wait(3100);
 });
+await open(`/game/${seed.games.zoom}`);
+await record('zoom', async () => {
+  await wait(500);
+  await tap(start);
+  // Erst die Ankündigung der Kategorie, dann weitet sich der Ausschnitt.
+  await page.locator('button.answer').first().waitFor({ timeout: 15_000 });
+  await wait(4800);
+  await tap(page.getByRole('button', { name: seed.zoomAnswer, exact: true }));
+  await wait(3600);
+});
 await record('win', async () => {
   await page.goto(`${web}/game/${seed.games.win}`);
   await page.waitForLoadState('networkidle');
@@ -176,7 +188,7 @@ const icon = b64('fastlane/metadata/android/de-DE/images/icon.png', 'png');
 
 // Zeitplan des Videos: Vorspann, Szenen in Originalgeschwindigkeit, Abspann.
 const plan = [{ kind: 'intro', len: 3.5 }];
-for (const name of ['choose', 'question', 'reveal', 'win', 'avatar', 'ranks']) {
+for (const name of ['choose', 'question', 'reveal', 'zoom', 'win', 'avatar', 'ranks']) {
   plan.push({ kind: 'app', name, len: scenes[name].end - scenes[name].start });
 }
 plan.push({ kind: 'outro', len: 4.5 });

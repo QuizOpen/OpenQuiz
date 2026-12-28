@@ -1,6 +1,7 @@
-OpenQuiz is a free, turn-based quiz game. Challenge friends with an invite link or play against a random opponent: in every round you pick one of three categories and answer three questions with four possible answers each.
+OpenQuiz is a free, turn-based quiz game. Challenge friends with an invite link or play against a random opponent: in every round you pick one of three categories and answer three questions, usually with four possible answers.
 
 • Six rounds per game, asynchronous – play whenever it suits you
+• More than text: picture puzzles, zoom (who recognises the photo first?), ordering questions and estimation questions
 • Start without signing up (guest account), secure it later with an e-mail link
 • XP, levels, daily streaks, and weekly and overall leaderboards
 • Community question catalogue: report mistakes, submit and correct questions, review and approve them
