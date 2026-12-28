@@ -77,7 +77,7 @@
     {
       "category": "aktuelles",
       "topic": "sport",
-      "text": "Gegen wen spielt Alexander Zverev im Halbfinale des „Six Kings Slam“ im Dezember 2026 in Riad?",
+      "text": "Ende Dezember 2026 erreichte Alexander Zverev in Riad das Halbfinale des „Six Kings Slam“. Wer war dort als sein Gegner angesetzt?",
       "correct": "Novak Djokovic",
       "wrong": [
         "Carlos Alcaraz",
@@ -289,18 +289,6 @@
         "Ellie Goulding"
       ],
       "source": "Promiflash, 21. Dezember 2026 https://www.promiflash.de/news/2026/12/21/elton-john-koennte-last-christmas-vom-thron-stossen.html"
-    },
-    {
-      "category": "aktuelles",
-      "topic": "unterhaltung",
-      "text": "Seit welchem Jahr präsentiert Horst Lichter die ZDF-Trödelshow „Bares für Rares“?",
-      "correct": "Seit 2013",
-      "wrong": [
-        "Seit 2009",
-        "Seit 2016",
-        "Seit 2019"
-      ],
-      "source": "Promiflash, 27. Dezember 2026 https://www.promiflash.de/news/2026/12/27/dann-waere-fuer-horst-lichter-bei-bares-fuer-rares-schluss.html"
     },
     {
       "category": "aktuelles",
@@ -697,18 +685,6 @@
         "Der früheren Regierungspartei Likud"
       ],
       "source": "Deutschlandfunk, 28. Dezember 2026 https://www.deutschlandfunk.de/eisenkot-kuendigt-entschiedenes-vorgehen-gegen-gewalttaeter-an-112.html"
-    },
-    {
-      "category": "aktuelles",
-      "topic": "wirtschaft",
-      "text": "Mehr als die Hälfte der Zahlungen der Bundesagentur für Arbeit entfällt auf Arbeitslosengeld. Wie hoch war der Anteil vor vier Jahren?",
-      "correct": "44 Prozent",
-      "wrong": [
-        "36 Prozent",
-        "28 Prozent",
-        "22 Prozent"
-      ],
-      "source": "Deutschlandfunk, 28. Dezember 2026 https://www.deutschlandfunk.de/nahles-weniger-gefluechtete-in-grundsicherung-102.html"
     }
   ]
 }
