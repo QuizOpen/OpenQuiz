@@ -1,8 +1,9 @@
 /**
  * Nur für die lokale Entwicklung: legt erfundene Spieler, Clubs und Partien an, aus denen
  * `scripts/play-screenshots.sh` die Store-Screenshots aufnimmt.
- *   npm run screenshot-seed -w @openquiz/api -- <API-Adresse> [de|en]
- * Gibt JSON mit Sitzungs-Token, Partie-IDs und der richtigen Antwort der offenen Frage aus.
+ *   npm run screenshot-seed -w @openquiz/api -- <API-Adresse> [de|en] [zoom]
+ * Gibt JSON mit Sitzungs-Token, Partie-IDs und der richtigen Antwort der offenen Frage aus. Mit `zoom` kommt für
+ * das Werbevideo (`scripts/play-video.sh`) eine Partie mit offener Zoomfrage dazu.
  * Frühere Läufe räumt das Skript vorher ab (Konten `screenshots-*@openquiz.test` samt Partien).
  */
 import { createPgDb, createSession } from '@openquiz/server';
@@ -10,6 +11,7 @@ import { createPgDb, createSession } from '@openquiz/server';
 const api = process.argv[2]?.replace(/\/$/, '');
 /** Sprache der Partien und Fragen (folgt dem Kopf Accept-Language des Besitzers der Einladung). */
 const language = process.argv[3] === 'en' ? 'en' : 'de';
+const withZoom = process.argv[4] === 'zoom';
 const url = process.env.DATABASE_URL;
 if (!api || !url) {
   console.error('Aufruf: screenshot-seed <API-Adresse>   (DATABASE_URL aus der .env)');
@@ -138,6 +140,46 @@ async function newGame(creator: Name, joiner: Name): Promise<string> {
   return gameId;
 }
 
+/** Das Chamäleon aus data/questions/*-zoom.json: Zuerst ist nur der eingerollte Schwanz zu sehen. */
+const ZOOM_IMAGE = 'e14a5f494016cf848caedd9b31927e66.webp';
+
+/**
+ * Lena ist bei einer Zoomfrage am Zug, die Mia schon richtig, aber langsam beantwortet hat: So steht der Punkt fest,
+ * sobald Lena antwortet. Kategorie und Frage setzt die Datenbank, statt dass der Zufall sie wählt.
+ */
+async function zoomGame(): Promise<{ gameId: string; answer: string }> {
+  const types = '?questionTypes=text,zoom';
+  const { rows } = await db.query<{ id: string; version: number; answers: string[]; correct_index: number }>(
+    `SELECT qu.id, v.version, v.answers, v.correct_index FROM question_versions v
+       JOIN questions qu ON qu.id = v.question_id AND qu.current_version = v.version
+      WHERE v.image = $1 AND qu.language = $2 AND qu.category_id = 'zoom' LIMIT 1`,
+    [ZOOM_IMAGE, language],
+  );
+  const q = rows[0];
+  if (!q) throw new Error(`Die Zoomfragen fehlen: data/questions/${language}-zoom.json importieren.`);
+  const answer = q.answers[q.correct_index]!;
+
+  const gameId = await newGame('lena', 'mia');
+  await db.query(
+    `UPDATE games SET state = jsonb_set(state, '{rounds,0,categoryChoices,0}', '"zoom"') WHERE id = $1`,
+    [gameId],
+  );
+  await call(tokens.mia, 'POST', `/api/games/${gameId}/category${types}`, { categoryId: 'zoom' });
+  const first = { id: q.id, version: q.version, categoryId: 'zoom', correctIndex: q.correct_index, duel: 'zoom' };
+  await db.query(`UPDATE games SET state = jsonb_set(state, '{rounds,0,questions,0}', $2::jsonb) WHERE id = $1`, [
+    gameId,
+    JSON.stringify(first),
+  ]);
+  for (let i = 0; i < 3; i++) {
+    const shown = await call<Question>(tokens.mia, 'GET', `/api/games/${gameId}/question${types}`);
+    // Langsamer, als Lena im Video antwortet.
+    if (i === 0) await new Promise((done) => setTimeout(done, 8500));
+    const choice = i === 0 ? shown.answers.indexOf(answer) : 0;
+    await call(tokens.mia, 'POST', `/api/games/${gameId}/answer${types}`, { choice });
+  }
+  return { gameId, answer };
+}
+
 /** Eine komplett gespielte Partie. */
 async function finished(a: Name, b: Name, skillA: Skill, skillB: Skill): Promise<string> {
   const id = await newGame(a, b);
@@ -209,10 +251,11 @@ try {
   await play(waiting, ['lena', 'felix'], { lena: strong }, (_d, who, moves) => moves >= 4 && who === 'felix');
   await call(tokens.lena, 'POST', '/api/games');
   const rightAnswer = await nextRightText(turn, 'lena');
+  const zoom = withZoom ? await zoomGame() : null;
   // Die Medaille vom Levelaufstieg soll nicht über den Bildern liegen.
   await call(tokens.lena, 'POST', '/api/me/level-seen', { level: 1000 });
 
-  console.log(JSON.stringify({ tokens, accountIds, clubs, games: { win, turn, choose, waiting }, rightAnswer }));
+  console.log(JSON.stringify({ tokens, accountIds, clubs, games: { win, turn, choose, waiting, zoom: zoom?.gameId }, rightAnswer, zoomAnswer: zoom?.answer }));
 } finally {
   await db.close();
 }

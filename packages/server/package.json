@@ -18,7 +18,7 @@
   },
   "dependencies": {
     "@openquiz/core": "*",
-    "nodemailer": "^10.6.4",
+    "nodemailer": "^11.0.0",
     "pg": "^8.23.1",
     "web-push": "^4.0.0"
   }

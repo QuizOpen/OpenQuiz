@@ -193,12 +193,14 @@ export async function adminStatsOverview(
   await requirePermission(deps, adminId, 'manage_questions');
   const config = await loadStatsConfig(deps.db);
   const days = Math.min(Math.max(Math.round(opts.days ?? config.windowDays), 1), 3650);
-  const since = new Date(nowOf(deps).getTime() - days * DAY);
+  const now = nowOf(deps);
+  const since = new Date(now.getTime() - days * DAY);
   const language = opts.language ?? null;
   // Antworten im Zeitraum aus Partien der gewählten Sprache. Die Kategorien teilen sich alle Sprachen,
   // `categories.language` sagt deshalb nichts darüber, in welcher Sprache gespielt wurde.
-  const window = `answer_log l JOIN games g ON g.id = l.game_id
-                  WHERE l.answered_at >= $1 AND ($2::text IS NULL OR g.language = $2) AND ${WITH_RATE}`;
+  const inPeriod = `answer_log l JOIN games g ON g.id = l.game_id
+                    WHERE l.answered_at >= $1 AND ($2::text IS NULL OR g.language = $2)`;
+  const window = `${inPeriod} AND ${WITH_RATE}`;
 
   const [players, modes, categories, top] = await Promise.all([
     deps.db.query<Record<string, any>>(
@@ -220,18 +222,24 @@ export async function adminStatsOverview(
       [since, language],
     ),
     deps.db.query<Record<string, any>>(
-      `SELECT c.id, c.name, COALESCE(a.n, 0) AS n, COALESCE(a.c, 0) AS c,
+      `SELECT c.id, c.name, COALESCE(q.n, 0) AS questions, COALESCE(a.n, 0) AS n, COALESCE(a.rated, 0) AS rated,
+              COALESCE(a.c, 0) AS c,
               COALESCE(o.offered, 0) AS offered, COALESCE(o.chosen, 0) AS chosen
          FROM categories c
-         LEFT JOIN (SELECT l.category_id, count(*)::int AS n, (count(*) FILTER (WHERE l.correct))::int AS c
-                      FROM ${window} GROUP BY l.category_id) a ON a.category_id = c.id
+         LEFT JOIN (SELECT category_id, count(*)::int AS n FROM questions
+                     WHERE status = 'approved' AND (expires_at IS NULL OR expires_at > $3)
+                       AND ($2::text IS NULL OR language = $2)
+                     GROUP BY category_id) q ON q.category_id = c.id
+         LEFT JOIN (SELECT l.category_id, count(*)::int AS n, (count(*) FILTER (WHERE ${WITH_RATE}))::int AS rated,
+                           (count(*) FILTER (WHERE ${WITH_RATE} AND l.correct))::int AS c
+                      FROM ${inPeriod} GROUP BY l.category_id) a ON a.category_id = c.id
          LEFT JOIN (SELECT x.cat, count(*)::int AS offered, (count(*) FILTER (WHERE x.cat = p.chosen))::int AS chosen
                       FROM category_picks p JOIN games g ON g.id = p.game_id
                      CROSS JOIN LATERAL unnest(p.offered) AS x(cat)
                      WHERE p.picked_at >= $1 AND ($2::text IS NULL OR g.language = $2)
                      GROUP BY x.cat) o ON o.cat = c.id
         ORDER BY c.position, c.id`,
-      [since, language],
+      [since, language, now],
     ),
     deps.db.query<Record<string, any>>(
       `SELECT a.id, a.nickname, a.is_guest, a.elo, count(DISTINCT l.game_id)::int AS games,
@@ -255,8 +263,9 @@ export async function adminStatsOverview(
       id: r.id,
       name: r.name,
       language: '',
+      questions: r.questions,
       answers: r.n,
-      rate: rate(r.c, r.n),
+      rate: rate(r.c, r.rated),
       offered: r.offered,
       chosen: r.chosen,
     })),
