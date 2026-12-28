@@ -109,6 +109,16 @@ describe('Wochenausgabe prüfen', () => {
     expect(r.errors).toEqual([]);
   });
 
+  it('warnt bei Rückblick-Fragen, ohne die Ausgabe abzulehnen', () => {
+    const e = edition();
+    e.questions[0]!.text = 'Wie oft gewann sie in den 1960er- und 70er-Jahren in Wimbledon?';
+    e.questions[1]!.text = 'Welcher Song hält seit 1942 den Verkaufsrekord?';
+    e.questions[2]!.text = 'Welchen Wert aus dem Jahr 2025 übertraf der Export im Dezember 2026?';
+    const r = validateEdition('2026-12-07.json', e);
+    expect(r.errors).toEqual([]);
+    expect(r.warnings.filter((w) => w.includes('Rückblick')).map((w) => w.slice(0, 2))).toEqual(['#1', '#2']);
+  });
+
   it('verlangt den Eintrag im Index', () => {
     expect(validateIndex('2026-12-07.json', { files: ['2026-12-07.json'] })).toEqual([]);
     expect(validateIndex('2026-12-07.json', { files: [] })).toEqual(['index.json nennt 2026-12-07.json nicht']);
