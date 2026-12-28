@@ -217,6 +217,34 @@ describe('Übersicht', () => {
     expect(o.categories.reduce((s, c) => s + c.chosen, 0)).toBe(6);
   });
 
+  it('zählt Schätzantworten je Kategorie mit, ohne ihnen eine Trefferquote zu geben', async () => {
+    const admin = await makeUser(db(), 'admin');
+    const q = await someQuestion();
+    await logAnswer({ questionId: q.id, correct: false, choice: null });
+    await db().query("UPDATE answer_log SET duel = 'estimate', estimate = 5");
+    const sport = async () => (await adminStatsOverview(stats, admin)).categories.find((c) => c.id === 'sport');
+    expect(await sport()).toMatchObject({ answers: 1, rate: null });
+
+    // Gemischt zählt die Trefferquote nur die Antworten, bei denen „richtig“ etwas heißt.
+    await logAnswer({ questionId: q.id, correct: true, choice: q.correctIndex });
+    expect(await sport()).toMatchObject({ answers: 2, rate: 1 });
+  });
+
+  it('nennt je Kategorie die Fragen, die jetzt im Spiel sind, in der gewählten Sprache', async () => {
+    const admin = await makeUser(db(), 'admin');
+    await seedQuestions(db(), 2, CATEGORY_IDS, 'en');
+    const count = async (language?: string) => (await adminStatsOverview(stats, admin, { language })).categories.find((c) => c.id === 'sport')!.questions;
+    const de = await count('de');
+    expect(await count('en')).toBe(2);
+    expect(await count()).toBe(de + 2);
+
+    // Gesperrte und abgelaufene Fragen sind nicht im Spiel.
+    const { rows } = await db().query<{ id: string }>("SELECT id FROM questions WHERE category_id = 'sport' AND language = 'de' ORDER BY id LIMIT 2");
+    await db().query("UPDATE questions SET status = 'locked' WHERE id = $1", [rows[0]!.id]);
+    await db().query('UPDATE questions SET expires_at = $2 WHERE id = $1', [rows[1]!.id, new Date(T0.getTime() - DAY)]);
+    expect(await count('de')).toBe(de - 2);
+  });
+
   it('filtert nach der Sprache der Partie, nicht nach der Kategorie (die alle Sprachen teilen)', async () => {
     const admin = await makeUser(db(), 'admin');
     await seedQuestions(db(), 8, CATEGORY_IDS, 'en');
