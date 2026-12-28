@@ -1,0 +1,714 @@
+{
+  "edition": "2026-12-28",
+  "language": "de",
+  "questions": [
+    {
+      "category": "aktuelles",
+      "topic": "politik",
+      "text": "Mit welcher Partei lehnte Vonovia-Chef Mucic Ende Dezember 2026 Gespräche über geplante Enteignungen vorerst ab?",
+      "correct": "Die Linke",
+      "wrong": [
+        "Die Grünen",
+        "Der SPD",
+        "Der CDU"
+      ],
+      "source": "Deutschlandfunk, 28. Dezember 2026 https://www.deutschlandfunk.de/vonovia-chef-mucic-lehnt-gespraeche-mit-die-linke-vorerst-ab-100.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "unterhaltung",
+      "text": "Für die Fortsetzung welches Weihnachtsklassikers schlug Will Ferrell laut Bericht vom Dezember 2026 eine Gage von 29 Millionen Dollar aus?",
+      "correct": "„Elf“",
+      "wrong": [
+        "„Kevin – Allein zu Haus“",
+        "„Der Grinch“",
+        "„Santa Clause“"
+      ],
+      "source": "Promiflash, 27. Dezember 2026 https://www.promiflash.de/news/2026/12/27/will-ferrell-schlug-29-millionen-dollar-fuer-elf-2-film-aus.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "politik",
+      "text": "Ab welchem Jahr haben von Gewalt betroffene Frauen in Deutschland laut Gewalthilfegesetz erstmals einen gesetzlichen Anspruch auf Schutz und Beratung?",
+      "correct": "2032",
+      "wrong": [
+        "2027",
+        "2029",
+        "2035"
+      ],
+      "source": "Deutschlandfunk, 21. Dezember 2026 https://www.deutschlandfunk.de/gewaelthilfegesetz-frauenhaeuser-kuerzungen-laender-2027-100.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "unterhaltung",
+      "text": "Wie viele einzelne Großauftritte sind laut Bericht vom Dezember 2026 für Helene Fischer im Sommer und Spätsommer 2027 geplant?",
+      "correct": "Drei",
+      "wrong": [
+        "Zwei",
+        "Fünf",
+        "Zehn"
+      ],
+      "source": "Promiflash, 27. Dezember 2026 https://www.promiflash.de/news/2026/12/27/tv-ueberraschung-helene-fischer-verkuendet-eine-konzertpause.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "unterhaltung",
+      "text": "Welche Strafe mussten Joko und Klaas an Heiligabend 2026 nach ihrer Niederlage gegen ProSieben absolvieren?",
+      "correct": "Mindestens drei Weihnachtsklassiker singen",
+      "wrong": [
+        "Eine Liveshow auf dem Eis moderieren",
+        "Als Weihnachtsmänner Pakete ausliefern",
+        "Die Tagesschau sprechen"
+      ],
+      "source": "Promiflash, 24. Dezember 2026 https://www.promiflash.de/news/2026/12/24/weihnachtsstrafe-prosieben-zwingt-joko-und-klaas-zum-singen.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "wissen",
+      "text": "Ende Dezember 2026 fiel einer der beiden externen Kühlkreisläufe der ISS aus. Wovor schützt das System die Elektronik an Bord?",
+      "correct": "Vor Überhitzung",
+      "wrong": [
+        "Vor Strahlung",
+        "Vor Mikrometeoriten",
+        "Vor Unterkühlung"
+      ],
+      "source": "Deutschlandfunk, 28. Dezember 2026 https://www.deutschlandfunk.de/weiterer-astronauten-einsatz-an-der-aussenseite-der-raumstation-iss-118.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "sport",
+      "text": "Gegen wen spielt Alexander Zverev im Halbfinale des „Six Kings Slam“ im Dezember 2026 in Riad?",
+      "correct": "Novak Djokovic",
+      "wrong": [
+        "Carlos Alcaraz",
+        "Jannik Sinner",
+        "Casper Ruud"
+      ],
+      "source": "Sport1, 27. Dezember 2026 https://wp.sport1.de/news/tennis/2026/12/zverev-im-halbfinale-des-six-kings-slam"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "wirtschaft",
+      "text": "Wie hoch war der Schuldenstand des Öffentlichen Gesamthaushalts in Deutschland Ende des 3. Quartals 2026?",
+      "correct": "2.807,1 Milliarden Euro",
+      "wrong": [
+        "1.954,3 Milliarden Euro",
+        "2.322,8 Milliarden Euro",
+        "3.411,6 Milliarden Euro"
+      ],
+      "source": "Destatis, 22. Dezember 2026 https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_452_713.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "politik",
+      "text": "Wer gewann Ende Dezember 2026 die Präsidentenwahl in Serbien?",
+      "correct": "Saičić, Kandidat der Studentenliste",
+      "wrong": [
+        "Innenminister Dačić",
+        "Unternehmer Karić",
+        "Aleksandar Vučić"
+      ],
+      "source": "Deutschlandfunk, 28. Dezember 2026 https://www.deutschlandfunk.de/studentenlisten-kandidat-saicic-gewinnt-praesidentenwahl-in-serbien-116.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "wirtschaft",
+      "text": "Auf wie viel Ackerland säten Deutschlands Betriebe im Herbst 2026 Wintergetreide für die Ernte 2027 aus?",
+      "correct": "Auf 4,9 Millionen Hektar",
+      "wrong": [
+        "Auf 2,1 Millionen Hektar",
+        "Auf 7,3 Millionen Hektar",
+        "Auf 9,6 Millionen Hektar"
+      ],
+      "source": "Destatis, 22. Dezember 2026 https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_454_41241.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "sport",
+      "text": "Wer erreichte bei der Darts-WM 2027 als erste Frau überhaupt das Achtelfinale einer PDC-Weltmeisterschaft?",
+      "correct": "Beau Greaves",
+      "wrong": [
+        "Fallon Sherrock",
+        "Lisa Ashton",
+        "Mikuru Suzuki"
+      ],
+      "source": "Sport1, 27. Dezember 2026 https://wp.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/darts-wm-beau-greaves-erreicht-neue-dimensionen"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "politik",
+      "text": "Wie hoch lag die AfD laut Wahlforscher Matthias Jung beim Ausscheiden von Angela Merkel aus dem Kanzleramt in den Umfragen?",
+      "correct": "Bei zehn Prozent",
+      "wrong": [
+        "Bei fünf Prozent",
+        "Bei 15 Prozent",
+        "Bei 20 Prozent"
+      ],
+      "source": "Deutschlandfunk, 28. Dezember 2026 https://www.deutschlandfunk.de/wahlforscher-jung-wirft-kanzler-merz-schwere-fuehrungsfehler-vor-100.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "politik",
+      "text": "Das US-Militär brachte Venezuelas Präsidenten Maduro im Januar 2026 nach New York. Wer wurde danach zur Übergangspräsidentin ernannt?",
+      "correct": "Rodríguez, seine Stellvertreterin",
+      "wrong": [
+        "María Corina Machado",
+        "Cilia Flores",
+        "Edmundo González"
+      ],
+      "source": "Deutschlandfunk, 28. Dezember 2026 https://www.deutschlandfunk.de/deutsche-aussenpolitiker-blicken-unterschiedlich-auf-entmachtung-von-venezuelas-praesident-maduro-vo-100.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "sport",
+      "text": "Wer wurde bei der Umfrage der Polnischen Presseagentur PAP zu Europas Sportler des Jahres 2026 gewählt?",
+      "correct": "Tadej Pogacar",
+      "wrong": [
+        "Harry Kane",
+        "Alexander Zverev",
+        "Armand Duplantis"
+      ],
+      "source": "Sport1, 26. Dezember 2026 https://wp.sport1.de/news/mehr-sport/2026/12/vor-kane-oder-zverev-pogacar-ist-europas-sportler-des-jahres"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "unterhaltung",
+      "text": "Wann soll „Avengers: Secret Wars“ laut Marvel-Präsident Kevin Feige in die Kinos kommen?",
+      "correct": "Im Dezember 2027",
+      "wrong": [
+        "Im Mai 2027",
+        "Im Mai 2028",
+        "Im Juli 2026"
+      ],
+      "source": "Promiflash, 22. Dezember 2026 https://www.promiflash.de/news/2026/12/22/avengers-doomsday-marvel-wagt-den-grossen-neustart.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "unterhaltung",
+      "text": "Wer führt im Januar 2027 bei RTLZWEI durch die Primetime-Rückkehr des „Glücksrads“?",
+      "correct": "Sonya Kraus und Guido Cantz",
+      "wrong": [
+        "Barbara Schöneberger und Johannes B. Kerner",
+        "Palina Rojinski und Matthias Opdenhövel",
+        "Laura Wontorra und Steven Gätjen"
+      ],
+      "source": "Promiflash, 23. Dezember 2026 https://www.promiflash.de/news/2026/12/23/sonya-kraus-und-guido-cantz-drehen-wieder-am-gluecksrad.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "wirtschaft",
+      "text": "Wie viele Menschen mit Studienabschluss waren im August 2026 in Deutschland arbeitslos, so viele wie nie zuvor?",
+      "correct": "Mehr als 370.000",
+      "wrong": [
+        "Rund 150.000",
+        "Mehr als 220.000",
+        "Mehr als 520.000"
+      ],
+      "source": "Deutschlandfunk, 22. Dezember 2026 https://www.deutschlandfunk.de/arbeitsmarkt-studium-ausbildung-akademiker-arbeitslosigkeit-ki-100.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "unterhaltung",
+      "text": "Was kündigte Helene Fischer in ihrer ZDF-Show am ersten Weihnachtsfeiertag 2026 für das Jahr 2027 an?",
+      "correct": "Eine kleine Live-Pause",
+      "wrong": [
+        "Ihren Abschied von der Bühne",
+        "Eine Welttournee durch die USA",
+        "Ein Album mit englischen Liedern"
+      ],
+      "source": "Promiflash, 27. Dezember 2026 https://www.promiflash.de/news/2026/12/27/tv-ueberraschung-helene-fischer-verkuendet-eine-konzertpause.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "wirtschaft",
+      "text": "Welches Wirtschaftswachstum für das neue Jahr nannte IW-Präsident Hüther Ende Dezember 2026 als Erwartung?",
+      "correct": "Ein Prozent",
+      "wrong": [
+        "Drei Prozent",
+        "Zweieinhalb Prozent",
+        "Minus ein Prozent"
+      ],
+      "source": "Deutschlandfunk, 28. Dezember 2026 https://www.deutschlandfunk.de/huether-wirtschaft-angesichts-der-energiepreise-robuster-als-erwartet-100.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "sport",
+      "text": "Gegen welchen Aufsteiger verloren die Basketballer des FC Bayern Ende Dezember 2026 in der Bundesliga erstmals überhaupt?",
+      "correct": "Phoenix Hagen",
+      "wrong": [
+        "Veolia Towers Hamburg",
+        "Rasta Vechta",
+        "Löwen Braunschweig"
+      ],
+      "source": "Sport1, 27. Dezember 2026 https://wp.sport1.de/news/basketball/bbl/2026/12/verdient-verloren-bayern-krise-setzt-sich-fort"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "wirtschaft",
+      "text": "Wie veränderten sich die Preise für Wohnimmobilien in Deutschland im 3. Quartal 2026 im Schnitt gegenüber dem Vorjahresquartal?",
+      "correct": "Sie sanken um 0,3 Prozent",
+      "wrong": [
+        "Sie stiegen um 0,3 Prozent",
+        "Sie stiegen um 2,4 Prozent",
+        "Sie sanken um 3,8 Prozent"
+      ],
+      "source": "Destatis, 23. Dezember 2026 https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_457_61262.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "unterhaltung",
+      "text": "Was wollten die Verkäufer bei „Bares für Rares“ im Dezember 2026 für ihre Flasche Zwetschgenbrand von 1947 haben?",
+      "correct": "79 Euro",
+      "wrong": [
+        "300 Euro",
+        "650 Euro",
+        "1.100 Euro"
+      ],
+      "source": "Promiflash, 26. Dezember 2026 https://www.promiflash.de/news/2026/12/26/bares-fuer-rares-zwetschgenbrand-erzielt-hammerpreis.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "wissen",
+      "text": "Wie lange müssen Kommunen sogenannte „Schrotträder“ nach den geltenden Regeln oft aufbewahren?",
+      "correct": "Bis zu sechs Monate",
+      "wrong": [
+        "Zwei Wochen",
+        "Vier Wochen",
+        "Ein Jahr"
+      ],
+      "source": "Deutschlandfunk, 28. Dezember 2026 https://www.deutschlandfunk.de/schrottraeder-blockieren-zu-viele-stellplaetze-kommunen-wollen-einfachere-entsorgungsmoeglichkeiten-100.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "unterhaltung",
+      "text": "Mit welcher irischen Sängerin hat Elton John im Dezember 2026 seinen Klassiker „Step Into Christmas“ neu aufgelegt?",
+      "correct": "CMAT",
+      "wrong": [
+        "Dua Lipa",
+        "Lorde",
+        "Ellie Goulding"
+      ],
+      "source": "Promiflash, 21. Dezember 2026 https://www.promiflash.de/news/2026/12/21/elton-john-koennte-last-christmas-vom-thron-stossen.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "unterhaltung",
+      "text": "Seit welchem Jahr präsentiert Horst Lichter die ZDF-Trödelshow „Bares für Rares“?",
+      "correct": "Seit 2013",
+      "wrong": [
+        "Seit 2009",
+        "Seit 2016",
+        "Seit 2019"
+      ],
+      "source": "Promiflash, 27. Dezember 2026 https://www.promiflash.de/news/2026/12/27/dann-waere-fuer-horst-lichter-bei-bares-fuer-rares-schluss.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "unterhaltung",
+      "text": "Welcher Song von Bing Crosby hält laut Deutschlandfunk seit 1942 den Rekord als meistverkaufte Single aller Zeiten?",
+      "correct": "„White Christmas“",
+      "wrong": [
+        "„Last Christmas“",
+        "„Jingle Bell Rock“",
+        "„Silent Night“"
+      ],
+      "source": "Deutschlandfunk, 22. Dezember 2026 https://www.deutschlandfunk.de/last-christmas-und-sonst-eine-kulturgeschichte-des-weihnachtssongs-100.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "unterhaltung",
+      "text": "Welches Weihnachtsgeschenk machen König Charles und Königin Camilla laut Bericht vom Dezember 2026 rund 1.500 Palastmitarbeitenden?",
+      "correct": "Einen Christmas-Pudding",
+      "wrong": [
+        "Einen Gutschein über 100 Pfund",
+        "Eine Flasche Whisky",
+        "Eine Thermoskanne"
+      ],
+      "source": "Promiflash, 27. Dezember 2026 https://www.promiflash.de/news/2026/12/27/charles-und-camilla-kaufen-heimlich-1-500-weihnachtsgeschenke.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "wirtschaft",
+      "text": "Wie viele Tonnen Äpfel wurden 2026 in Deutschland geerntet, die drittniedrigste Ernte der vergangenen zehn Jahre?",
+      "correct": "915.500 Tonnen",
+      "wrong": [
+        "1.480.000 Tonnen",
+        "1.050.000 Tonnen",
+        "640.000 Tonnen"
+      ],
+      "source": "Destatis, 21. Dezember 2026 https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_451_412.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "sport",
+      "text": "Marcus Rashford erzielte Ende Dezember 2026 beim 2:0 von Manchester United gegen Nottingham Forest seinen ersten Treffer seit wie vielen Tagen?",
+      "correct": "756 Tagen",
+      "wrong": [
+        "364 Tagen",
+        "512 Tagen",
+        "1.024 Tagen"
+      ],
+      "source": "Sport1, 27. Dezember 2026 https://wp.sport1.de/news/internationaler-fussball/premier-league/2026/12/nach-756-tagen-bayern-flirt-rashford-laesst-united-jubeln"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "unterhaltung",
+      "text": "Welchem Film nahm „Avengers: Doomsday“ im Dezember 2026 den Dienstagsrekord an den nordamerikanischen Kinokassen ab?",
+      "correct": "„Spider-Man: Brand New Day“",
+      "wrong": [
+        "„Avengers: Endgame“",
+        "„Star Wars: Das Erwachen der Macht“",
+        "„Avatar: Fire and Ash“"
+      ],
+      "source": "Promiflash, 24. Dezember 2026 https://www.promiflash.de/news/2026/12/24/doomsday-bricht-rekord-435-millionen-an-einem-dienstag.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "politik",
+      "text": "Ende Dezember 2026 meldete US-Präsident Trump Angriffe auf Ziele in Havanna. Was soll Kuba dort laut Trump gebaut und getestet haben?",
+      "correct": "Drohnen",
+      "wrong": [
+        "Mittelstreckenraketen",
+        "Chemiewaffen",
+        "Kampfflugzeuge"
+      ],
+      "source": "Deutschlandfunk, 28. Dezember 2026 https://www.deutschlandfunk.de/us-praesident-trump-haben-ziele-in-havanna-angegriffen-kuba-wirft-usa-verstoss-gegen-das-voelkerrech-100.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "unterhaltung",
+      "text": "Mit der Neuaufnahme welches Liedes sammelte Reinhard Mey mehr als 120.000 Euro für das Friedensdorf?",
+      "correct": "„Nein, meine Söhne geb’ ich nicht“",
+      "wrong": [
+        "„Über den Wolken“",
+        "„Gute Nacht, Freunde“",
+        "„Der Mörder ist immer der Gärtner“"
+      ],
+      "source": "MusikWoche, 22. Dezember 2026 https://musikwoche.de/artists/reinhard-mey-sammelt-120-000-euro-fuer-das-friedensdorf/"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "unterhaltung",
+      "text": "In welchem Stadion trat Nena im Dezember 2026 beim „Großen Adventskonzert“ in Dresden auf?",
+      "correct": "Im Rudolf-Harbig-Stadion",
+      "wrong": [
+        "In der Frauenkirche",
+        "In der Messe Dresden",
+        "Auf der Jungen Garde"
+      ],
+      "source": "Promiflash, 22. Dezember 2026 https://www.promiflash.de/news/2026/12/22/20-000-singen-mit-gaensehaut-mit-nena-und-howard.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "politik",
+      "text": "Welcher österreichische Vizekanzler stellte am 21. Dezember 2026 die Arbeiten an einer Musikstrategie vor, die eine Abgabe für Streamingplattformen bringen soll?",
+      "correct": "Andreas Babler",
+      "wrong": [
+        "Werner Kogler",
+        "Christian Stocker",
+        "Beate Meinl-Reisinger"
+      ],
+      "source": "MusikWoche, 22. Dezember 2026 https://musikwoche.de/recorded-publishing/oesterreichs-musikstrategie-soll-streamingabgabe-mit-sich-bringen/"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "politik",
+      "text": "Wessen Anwesen „La Boisserie“ wurde Ende Dezember 2026 zum historischen Denkmal erklärt?",
+      "correct": "Charles de Gaulle",
+      "wrong": [
+        "Georges Pompidou",
+        "François Mitterrand",
+        "Jacques Chirac"
+      ],
+      "source": "Deutschlandfunk, 28. Dezember 2026 https://www.deutschlandfunk.de/anwesen-von-charles-de-gaulle-zu-historischem-denkmal-erklaert-110.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "unterhaltung",
+      "text": "Wie viele Zuschauer sahen die ORF-Weihnachtssendung „Zauberhafte Weihnacht im Land der Stillen Nacht“ mit Melissa Naschenweng?",
+      "correct": "481.000",
+      "wrong": [
+        "215.000",
+        "760.000",
+        "1,2 Millionen"
+      ],
+      "source": "Promiflash, 27. Dezember 2026 https://www.promiflash.de/news/2026/12/27/481-000-schauen-zu-melissa-naschenweng-trotzt-orf-boykott.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "unterhaltung",
+      "text": "In welcher kalifornischen Stadt gaben sich Miley Cyrus und Maxx Morando im Dezember 2026 das Jawort?",
+      "correct": "Palm Springs",
+      "wrong": [
+        "Malibu",
+        "San Diego",
+        "Santa Barbara"
+      ],
+      "source": "Promiflash, 25. Dezember 2026 https://www.promiflash.de/news/2026/12/25/miley-cyrus-koennte-mit-hochzeitsfilm-millionen-kassieren.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "wissen",
+      "text": "Wie viele Babys kamen an Heiligabend im Durchschnitt der Jahre 2016 bis 2025 in Deutschland zur Welt?",
+      "correct": "1.459",
+      "wrong": [
+        "1.832",
+        "2.105",
+        "1.108"
+      ],
+      "source": "Destatis, 22. Dezember 2026 https://www.destatis.de/DE/Presse/Pressemitteilungen/Zahl-der-Woche/2026/PD26_52_p002.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "unterhaltung",
+      "text": "Sam Smiths Album „Hazel Eyes“ beruht auf einem Irrtum. Was glaubte der Popstar lange, was „hazel eyes“ bedeutet?",
+      "correct": "Haselnussbraune Augen",
+      "wrong": [
+        "Himmelblaue Augen",
+        "Tiefschwarze Augen",
+        "Eisgraue Augen"
+      ],
+      "source": "Promiflash, 27. Dezember 2026 https://www.promiflash.de/news/2026/12/27/sam-smiths-albumtitel-beruht-auf-weit-verbreitetem-irrtum.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "wirtschaft",
+      "text": "Um wie viel Prozent lagen die deutschen Importpreise im November 2026 über denen des Vorjahresmonats?",
+      "correct": "11,3 Prozent",
+      "wrong": [
+        "3,1 Prozent",
+        "7,6 Prozent",
+        "15,2 Prozent"
+      ],
+      "source": "Destatis, 23. Dezember 2026 https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_455_614.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "unterhaltung",
+      "text": "Für welchen Monat 2027 ist laut Bericht vom Dezember 2026 der Start der zweiten Staffel von „Heated Rivalry“ angepeilt?",
+      "correct": "April",
+      "wrong": [
+        "Januar",
+        "Juli",
+        "Oktober"
+      ],
+      "source": "Promiflash, 23. Dezember 2026 https://www.promiflash.de/news/2026/12/23/heated-rivalry-staffel-2-soll-im-april-2027-starten.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "sport",
+      "text": "Luke Littler peilt bei der Darts-WM 2027 den dritten Titel in Folge an. Wem gelang das bislang als Einzigem bei der PDC-WM?",
+      "correct": "Phil Taylor",
+      "wrong": [
+        "Michael van Gerwen",
+        "Gary Anderson",
+        "Peter Wright"
+      ],
+      "source": "Sport1, 27. Dezember 2026 https://wp.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/littler-nimmt-naechste-huerde-auf-dem-weg-zum-titel-hattrick"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "sport",
+      "text": "Die wievielte Vierschanzentournee startete am 28. Dezember 2026 in Oberstdorf, erstmals mit Frauen an allen vier Stationen?",
+      "correct": "Die 75.",
+      "wrong": [
+        "Die 65.",
+        "Die 70.",
+        "Die 80."
+      ],
+      "source": "Sport1, 27. Dezember 2026 https://wp.sport1.de/news/wintersport/skispringen/2026/12/vierschanzentournee-2026-27-das-ist-neu"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "politik",
+      "text": "Wie viele Tage im Jahr können sich Vollzeitbeschäftigte in Sachsen ab dem 1. Januar 2027 für Bildungsurlaub freistellen lassen?",
+      "correct": "Bis zu drei Tage",
+      "wrong": [
+        "Bis zu zehn Tage",
+        "Einen Tag",
+        "Bis zu 20 Tage"
+      ],
+      "source": "Deutschlandfunk, 28. Dezember 2026 https://www.deutschlandfunk.de/bildungsurlaub-ab-januar-auch-in-sachsen-wirtschaftsminister-panter-nennt-regelung-fair-und-zeitgema-100.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "politik",
+      "text": "Welchen bisherigen Höchstwert aus dem Jahr 2024 übertrafen die genehmigten deutschen Rüstungsexporte 2026 schon Anfang Dezember?",
+      "correct": "13,4 Milliarden Euro",
+      "wrong": [
+        "8,1 Milliarden Euro",
+        "10,2 Milliarden Euro",
+        "16,9 Milliarden Euro"
+      ],
+      "source": "Deutschlandfunk, 28. Dezember 2026 https://www.deutschlandfunk.de/deutsche-ruestungsexporte-erreichen-2026-rekordwert-100.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "politik",
+      "text": "Ende Dezember 2026 will Trump ein Exportkontrollgesetz ohne seine Unterschrift in Kraft treten lassen. Was soll es verhindern?",
+      "correct": "Dass Hochleistungs-Computerchips nach China gelangen",
+      "wrong": [
+        "Dass Seltene Erden aus China ankommen",
+        "Dass Waffen an die Ukraine geliefert werden",
+        "Dass chinesische Elektroautos verkauft werden"
+      ],
+      "source": "Deutschlandfunk, 28. Dezember 2026 https://www.deutschlandfunk.de/trump-will-exportkontrollgesetz-doch-nicht-unterschreiben-102.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "sport",
+      "text": "Wer besiegte Darts-Weltmeister Luke Littler im Oktober 2026 in der Netflix-Show „Beat Luke Littler“ und gewann 501.000 Pfund?",
+      "correct": "Fallon Sherrock",
+      "wrong": [
+        "Beau Greaves",
+        "Lisa Ashton",
+        "Mikuru Suzuki"
+      ],
+      "source": "Sport1, 27. Dezember 2026 https://wp.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/luke-littler-verraet-spendenplan-nach-sherrock-sieg"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "unterhaltung",
+      "text": "In wie vielen Staffeln soll die neue „Harry Potter“-Serie von HBO die Buchreihe erzählen?",
+      "correct": "In sieben Staffeln",
+      "wrong": [
+        "In drei Staffeln",
+        "In vier Staffeln",
+        "In zehn Staffeln"
+      ],
+      "source": "Promiflash, 23. Dezember 2026 https://www.promiflash.de/news/2026/12/23/neue-harry-potter-serie-stars-packen-ueber-details-aus.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "wissen",
+      "text": "In welcher Stadt fand Ende Dezember 2026 der Jahreskongress des Chaos Computer Clubs statt?",
+      "correct": "Hamburg",
+      "wrong": [
+        "Leipzig",
+        "Berlin",
+        "München"
+      ],
+      "source": "Deutschlandfunk, 28. Dezember 2026 https://www.deutschlandfunk.de/immer-nur-whatsapp-chaos-computer-club-raet-elterngruppen-zur-alternative-100.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "sport",
+      "text": "Gegen welchen Polen warf Martin Schindler im Dezember 2026 als erster Deutscher einen 9-Darter bei einer PDC-Weltmeisterschaft?",
+      "correct": "Krzysztof Ratajski",
+      "wrong": [
+        "Radek Szaganski",
+        "Krzysztof Kciuk",
+        "Tytus Kanik"
+      ],
+      "source": "Sport1, 27. Dezember 2026 https://wp.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/mit-neundarter-schindler-stuermt-ins-achtelfinale"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "politik",
+      "text": "Welcher Inselstaat im Indischen Ozean hob Ende Dezember 2026 nach internationaler Kritik ein Verbot von Weihnachts- und Neujahrsfeiern wieder auf?",
+      "correct": "Malediven",
+      "wrong": [
+        "Sri Lanka",
+        "Mauritius",
+        "Seychellen"
+      ],
+      "source": "Deutschlandfunk, 28. Dezember 2026 https://www.deutschlandfunk.de/malediven-heben-verbot-von-weihnachts-und-neujahrsfeiern-wieder-auf-100.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "wissen",
+      "text": "Wie viel Grad Celsius im Schatten wurden laut Deutschlandfunk 2026 in Drewitz in Sachsen-Anhalt gemessen?",
+      "correct": "41,8 Grad Celsius",
+      "wrong": [
+        "38,3 Grad Celsius",
+        "39,6 Grad Celsius",
+        "43,5 Grad Celsius"
+      ],
+      "source": "Deutschlandfunk, 27. Dezember 2026 https://www.deutschlandfunk.de/kommentar-klimawandel-erderwaermung-politischer-wille-fehlt-100.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "unterhaltung",
+      "text": "Was schloss Regisseur Denis Villeneuve im Dezember 2026 für „Dune: Part Three“ aus?",
+      "correct": "Einen Director’s Cut",
+      "wrong": [
+        "Eine Fernsehserie als Fortsetzung",
+        "Ein Prequel",
+        "Einen frühen Streaming-Start"
+      ],
+      "source": "Promiflash, 26. Dezember 2026 https://www.promiflash.de/news/2026/12/26/denis-villeneuve-schliesst-directors-cut-von-dune-3-aus.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "politik",
+      "text": "Welches Bundesland hat Ende Dezember 2026 als einziges noch keine gesetzliche Regelung zum Bildungsurlaub?",
+      "correct": "Bayern",
+      "wrong": [
+        "Baden-Württemberg",
+        "Hessen",
+        "Niedersachsen"
+      ],
+      "source": "Deutschlandfunk, 28. Dezember 2026 https://www.deutschlandfunk.de/bildungsurlaub-ab-januar-auch-in-sachsen-wirtschaftsminister-panter-nennt-regelung-fair-und-zeitgema-100.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "politik",
+      "text": "Für welches Land wurden 2026 die meisten deutschen Rüstungsexporte genehmigt?",
+      "correct": "Ukraine",
+      "wrong": [
+        "Israel",
+        "Türkei",
+        "Polen"
+      ],
+      "source": "Deutschlandfunk, 28. Dezember 2026 https://www.deutschlandfunk.de/deutsche-ruestungsexporte-erreichen-2026-rekordwert-100.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "unterhaltung",
+      "text": "In welcher Stadt wird Prinz Williams Earthshot Prize 2027 erstmals in Australien verliehen?",
+      "correct": "Sydney",
+      "wrong": [
+        "Melbourne",
+        "Singapur",
+        "Kapstadt"
+      ],
+      "source": "Promiflash, 24. Dezember 2026 https://www.promiflash.de/news/2026/12/24/prinz-williams-earthshot-prize-zieht-2027-nach-sydney.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "sport",
+      "text": "Wie viel Pfund schüttete der Hauptsponsor Paddy Power in den beiden Jahren vor der Darts-WM 2027 bei einem WM-9-Darter insgesamt aus?",
+      "correct": "180.000 Pfund",
+      "wrong": [
+        "60.000 Pfund",
+        "100.000 Pfund",
+        "250.000 Pfund"
+      ],
+      "source": "Sport1, 27. Dezember 2026 https://wp.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/darts-wm-2027-praemie-fuer-9-darter-gestrichen"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "politik",
+      "text": "Mit der Unterstützung welcher Parteien wurde Gadi Eisenkot laut Deutschlandfunk zum israelischen Regierungschef gewählt?",
+      "correct": "Arabisch geführter Parteien",
+      "wrong": [
+        "Ultraorthodoxer Parteien",
+        "Der Siedlerbewegung",
+        "Der früheren Regierungspartei Likud"
+      ],
+      "source": "Deutschlandfunk, 28. Dezember 2026 https://www.deutschlandfunk.de/eisenkot-kuendigt-entschiedenes-vorgehen-gegen-gewalttaeter-an-112.html"
+    },
+    {
+      "category": "aktuelles",
+      "topic": "wirtschaft",
+      "text": "Mehr als die Hälfte der Zahlungen der Bundesagentur für Arbeit entfällt auf Arbeitslosengeld. Wie hoch war der Anteil vor vier Jahren?",
+      "correct": "44 Prozent",
+      "wrong": [
+        "36 Prozent",
+        "28 Prozent",
+        "22 Prozent"
+      ],
+      "source": "Deutschlandfunk, 28. Dezember 2026 https://www.deutschlandfunk.de/nahles-weniger-gefluechtete-in-grundsicherung-102.html"
+    }
+  ]
+}
