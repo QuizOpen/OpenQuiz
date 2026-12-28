@@ -38,13 +38,30 @@ Der Pull Request kommt von `aktuelles/YYYY-MM-DD` nach `aktuelles-fragen`, enth�
 5. **Jede Frage belegen.** Zu jeder Frage gehört ein wörtlicher Satz aus dem Artikel, der die richtige Antwort trägt. Das Prüfen
    geschieht im Arbeitsverzeichnis, nicht in der Datei: Stimmt ein Satz nicht wörtlich mit dem geladenen Artikel überein, fliegt
    die Frage raus oder wird umgeschrieben. Die Wissensbasis des Modells ist keine Quelle, auch nicht zum „Gegenprüfen“.
-6. Datei schreiben, `index.json` ergänzen, dann prüfen (auch eine kleine Ausgabe ab 10 Fragen ist gültig):
+6. **Gegenlesen** (eigener Abschnitt unten), bevor die Datei als fertig gilt.
+7. Datei schreiben, `index.json` ergänzen, dann prüfen (auch eine kleine Ausgabe ab 10 Fragen ist gültig):
    ```bash
    node scripts/news/validate-edition.ts <Worktree von aktuelles-fragen>/YYYY-MM-DD.json
    ```
    Fehler müssen weg sein; Warnungen liest man und begründet im Pull Request, falls sie bleiben.
-7. Pull Request öffnen. Im Text: Zahl der Fragen je Thema, Warnungen des Prüfskripts, nicht erreichte und auffällige
-   Quellen.
+8. Pull Request öffnen. Im Text: Zahl der Fragen je Thema, Warnungen des Prüfskripts, beim Gegenlesen umformulierte und
+   gestrichene Fragen mit Grund, nicht erreichte und auffällige Quellen.
+
+## Gegenlesen
+
+Ein eigener Durchgang, nachdem die Auswahl steht. Belegt ist eine Frage da schon; geprüft wird, ob sie als Quizfrage
+taugt. Gelesen wird jede Frage mit ihren vier Antworten so, wie sie jemand in vier Wochen sieht, ohne den Artikel zu
+kennen. Steht ein Unteragent zur Verfügung, liest er: Er bekommt nur die Fragen und die Regeln, nicht die Notizen aus
+dem Schreiben.
+
+| Prüffrage | Bei Nein | Beispiel |
+| --- | --- | --- |
+| Stimmt die Formulierung auch in vier Wochen noch? | umformulieren | nicht „Gegen wen spielt Zverev im Halbfinale?“, sondern „Wer war im Halbfinale als sein Gegner angesetzt?“ |
+| Fragt sie nach etwas, das in dieser Woche passiert, beschlossen oder bekannt geworden ist? | streichen | „Seit welchem Jahr präsentiert Horst Lichter ‚Bares für Rares‘?“ ist keine Nachricht, auch wenn ein Artikel der Woche es erwähnt |
+| Versteht man sie beim ersten Lesen, und fragt sie nach dem Kern der Meldung? | umformulieren oder streichen | der Anteil einer Zahlungsart vor vier Jahren ist ein Nebendetail |
+
+Im Zweifel streichen; nachgerückt wird nur mit einer Frage, die alle drei Prüfungen besteht. Eine umformulierte Frage
+muss weiterhin durch den belegten Satz gedeckt sein.
 
 ## Wann der Lauf abbricht
 
@@ -70,7 +87,10 @@ dünnes oder leeres Thema, eine Feiertagswoche, ein leerer Feed. Bevor ein Thema
 ## Regeln für die Fragen
 
 - **Zeitbezug in der Frage.** „Im Dezember 2026 …“, „nach der Wahl am Sonntag …“. Die Frage muss auch in vier Wochen noch
-  eindeutig sein und darf nicht von „heute“ oder „gestern“ leben.
+  eindeutig sein und darf nicht von „heute“ oder „gestern“ leben. Was bei Redaktionsschluss noch aussteht (Spiel, Wahl,
+  Start, Entscheidung), steht nicht im Präsens oder Futur, sondern als Stand von damals: „war angesetzt“, „kündigte an“.
+- **Eine Nachricht der Woche**: Zeitlose Fakten aus Porträts, Jubiläumstexten oder Nebensätzen sind keine
+  Aktuelles-Fragen.
 - **Eine richtige Antwort**, drei falsche, die glaubhaft, aber eindeutig falsch sind. Keine „alle/keine der genannten“. Falsche
   Antworten dürfen aus dem Allgemeinwissen kommen, die richtige nie.
 - **Kurz**: Frage höchstens 300 Zeichen, Antworten höchstens 100.
