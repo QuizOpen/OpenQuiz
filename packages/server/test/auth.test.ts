@@ -1,3 +1,5 @@
+import { domainToASCII } from 'node:url';
+import nodemailer from 'nodemailer';
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
   AuthError,
@@ -77,6 +79,56 @@ describe('E-Mail-Adressen', () => {
   });
   it.each(['', 'max', 'max@', '@example.com', 'max@example', 'a b@example.com'])('lehnt %j ab', (v) => {
     expect(() => normalizeEmail(v)).toThrow(AuthError);
+  });
+  // Jede dieser Schreibweisen käme bei v@example.com an, ergäbe aber ein eigenes Konto.
+  it.each([
+    'a,v@example.com',
+    'a;v@example.com',
+    'a:v@example.com',
+    'g:v@example.com;',
+    ',v@example.com',
+    'v@example.com,',
+    '<v@example.com>',
+    'x<v@example.com',
+    '"x"<v@example.com>',
+    '"v"@example.com',
+    '(1)v@example.com',
+    'v(1)@example.com',
+    'v@(1)example.com',
+    'v@example.com(1)',
+    'v@example.com.',
+    '.v@example.com',
+    'v.@example.com',
+    'v..w@example.com',
+    '\u200bv@example.com',
+    '\u0011v@example.com',
+    'v@exam\u00adple.com',
+    'v@\uff45xample.com',
+    'v@example\u3002com',
+    'v@-example.com',
+    'v@example..com',
+    'v@w@example.com',
+  ])('lehnt die Schreibweise %j ab', (v) => {
+    expect(() => normalizeEmail(v)).toThrow(AuthError);
+  });
+  it.each([
+    'max.muster+quiz@example.co.uk',
+    "o'neil@example.com",
+    'a_b-c!#$%&*/=?^`{|}~@example.com',
+    '=?utf-8?q?x?=@example.com',
+    'jörg@müller.de',
+    'max@xn--mller-kva.de',
+    'почта@пример.рф',
+  ])('nimmt %j an und stellt genau dorthin zu', async (v) => {
+    const email = normalizeEmail(v);
+    expect(email).toBe(v);
+    const transport = nodemailer.createTransport({ jsonTransport: true });
+    const { envelope } = await transport.sendMail({ from: 'login@example.org', to: email, text: 't' });
+    const [local, domain] = email.split('@') as [string, string];
+    expect(envelope.to).toHaveLength(1);
+    const [toLocal, toDomain] = envelope.to[0]!.split('@') as [string, string];
+    expect(toLocal).toBe(local);
+    expect(domainToASCII(toDomain)).toBe(domainToASCII(domain));
   });
 });
 

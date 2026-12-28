@@ -36,6 +36,17 @@ describe('Konto löschen', () => {
     expect(await getAccount(db(), friend)).not.toBeNull();
   });
 
+  it('löscht auch ein Altkonto, dessen Adresse heute nicht mehr gültig ist', async () => {
+    const a = await makeAccount(db());
+    await db().query("UPDATE accounts SET email = 'a,v@example.com' WHERE id = $1", [a]);
+    await db().query("INSERT INTO rate_limit_events (key, created_at) VALUES ('login:email:a,v@example.com', $1)", [env.clock.now]);
+
+    await deleteAccount(env.services, a);
+
+    expect(await getAccount(db(), a)).toBeNull();
+    expect(await count("SELECT count(*)::int AS n FROM rate_limit_events WHERE key = 'login:email:a,v@example.com'")).toBe(0);
+  });
+
   it('löscht auch ein Gastkonto', async () => {
     const { account } = await createGuest(env.deps, { ip: '9.0.0.2' });
     await deleteAccount(env.services, account.id);
