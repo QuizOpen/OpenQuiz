@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { domainToASCII, domainToUnicode } from 'node:url';
 import { dayKey } from '@openquiz/core';
 import type { Queryable } from '../db/types';
 import { mergeGuestInto } from './merge';
@@ -11,13 +12,32 @@ import { consume } from './rate-limit';
 import { createSession } from './sessions';
 import { hashCode, newCode, newToken, safeEqual, sha256 } from './tokens';
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+// Nur die schlichte Form local@domain. Kommas, Klammern, Anführungszeichen und Ähnliches liest der Mailversand
+// als Anzeigenamen oder Kommentar: Die Mail käme beim selben Postfach an, das Konto wäre aber ein anderes.
+const LOCAL_CHARS = "[\\p{L}\\p{M}\\p{N}!#$%&'*+/=?^_`{|}~-]+";
+const LOCAL_RE = new RegExp(`^${LOCAL_CHARS}(\\.${LOCAL_CHARS})*$`, 'u');
+const LABEL = '[\\p{L}\\p{M}\\p{N}](?:[\\p{L}\\p{M}\\p{N}-]*[\\p{L}\\p{M}\\p{N}])?';
+const DOMAIN_RE = new RegExp(`^(?:${LABEL}\\.)+(?=[^.]{2})${LABEL}$`, 'u');
+
+/** Gilt die Domain so, wie sie dasteht? Sonst stellt der Versand an eine andere Schreibweise zu. */
+function isCanonicalDomain(domain: string): boolean {
+  const ascii = domainToASCII(domain);
+  return ascii !== '' && (domain === ascii || domain === domainToUnicode(ascii));
+}
 
 export function normalizeEmail(raw: string): string {
   const email = raw.trim().toLowerCase();
-  if (email.length > 254 || !EMAIL_RE.test(email)) {
-    throw new AuthError('invalid_email', 'Bitte gib eine gültige E-Mail-Adresse ein');
-  }
+  const [local = '', domain = '', ...rest] = email.split('@');
+  const valid =
+    email.length <= 254 &&
+    rest.length === 0 &&
+    email === email.normalize('NFC') &&
+    // Unsichtbare Zeichen.
+    !/\p{Default_Ignorable_Code_Point}/u.test(email) &&
+    LOCAL_RE.test(local) &&
+    DOMAIN_RE.test(domain) &&
+    isCanonicalDomain(domain);
+  if (!valid) throw new AuthError('invalid_email', 'Bitte gib eine gültige E-Mail-Adresse ein');
   return email;
 }
 

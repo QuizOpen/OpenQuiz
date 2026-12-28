@@ -1,4 +1,4 @@
-import { AuthError, normalizeEmail } from './auth';
+import { AuthError } from './auth';
 import { leaveAllClubs } from './clubs/membership';
 import { GameError, forfeitGame } from './games';
 import { QuestionError, requirePermission } from './questions';
@@ -90,7 +90,7 @@ export async function deleteAccount(services: Pick<Services, 'db' | 'games'>, ac
 
     if (email) {
       await tx.query('DELETE FROM login_tokens WHERE email = $1', [email]);
-      await tx.query('DELETE FROM rate_limit_events WHERE key = $1', [`login:email:${normalizeEmail(email)}`]);
+      await tx.query('DELETE FROM rate_limit_events WHERE key = $1', [`login:email:${email.toLowerCase()}`]);
     }
     await leaveAllClubs(tx, accountId);
     await tx.query('DELETE FROM accounts WHERE id = $1', [accountId]);
