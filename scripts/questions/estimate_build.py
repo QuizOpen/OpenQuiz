@@ -8,8 +8,14 @@
 die Fundstellen prüft ein Mensch. `build` schreibt data/questions/{de,en}-schaetzen.json und auf Wunsch die SQL-Datei,
 die die Fragen auf bestehenden Instanzen einspielt.
 
-Die Grenzen des Reglers: Wo die Lösung darin liegt (zwischen 10 und 90 %), folgt aus dem Fragetext, die Spannweite
-steht in der Tabelle. So verrät die Mitte nichts, und ein erneuter Lauf ändert nichts.
+Die Grenzen des Reglers: Wo die Lösung darin liegt (zwischen 5 und 95 %), folgt aus dem Fragetext; ein erneuter Lauf
+ändert nichts. Weil beide Spieler die Grenzen vor dem Tipp sehen, darf aus ihnen nicht folgen, ob die Lösung eher links
+oder rechts liegt. Deshalb wird nie ein Regler nachträglich bei null oder beim laufenden Jahr abgeschnitten (sonst
+stünde die Lösung in jedem Regler ab 0 rechts der Mitte):
+- Liegt der Wert mindestens 2,5 Spannweiten von der Schranke entfernt (null, bei Jahreszahlen das laufende Jahr) oder
+  ist er negativ, gilt die Spannweite der Tabelle.
+- Sonst wird das Verhältnis der beiden Abstände zur Schranke gezogen, ohne die Lage zu kennen; daraus folgt die Breite.
+  Ein Teil der Mengen-Regler beginnt bei 0, Jahresregler enden nie beim laufenden Jahr.
 """
 import hashlib
 import json
@@ -29,7 +35,17 @@ WIKIPEDIA_API = 'https://en.wikipedia.org/w/api.php'
 UA = 'OpenQuiz-question-builder/1.0 (open-source quiz game)'
 # Kein Regler für Jahreszahlen reicht in die Zukunft.
 LAST_YEAR = 2026
-LOWEST, HIGHEST = Decimal('0.1'), Decimal('0.9')
+LOWEST, HIGHEST = Decimal('0.05'), Decimal('0.95')
+# Näher als so viele Spannweiten an der Schranke folgt die Breite aus dem Verhältnis.
+FAR = Decimal('2.5')
+# Abstand des näheren Endes zur Schranke im Verhältnis zum ferneren. Bei Jahren enger begrenzt, sonst reichten die Regler
+# über Jahrhunderte.
+AMOUNT_RATIOS = Decimal('0.1'), Decimal('0.5')
+YEAR_RATIOS = Decimal('0.2'), Decimal('0.6')
+# Jeder zweite Mengen-Regler beginnt bei 0, sofern die Schritte das zulassen.
+ZERO_SHARE = Decimal(1) / 2
+# Schritte eines Reglers mit etwas Abstand zu den erlaubten 10 bis 1000, weil die Grenzen noch gerundet werden.
+FEWEST_STEPS, MOST_STEPS = 12, 900
 
 LANGUAGES = {
     'de': {'source': 'OpenQuiz-Projekt (Schätzen)'},
@@ -62,22 +78,57 @@ def round_grid(width, step):
     return max(nice, step) if nice % step == 0 else step
 
 
+def draw(digest, index):
+    """Die `index`-te Zahl zwischen 0 und 1 aus dem Fragetext."""
+    return Decimal(int.from_bytes(digest[8 * index:8 * index + 8], 'big')) / Decimal(2**64)
+
+
+def limit_ratio(row, digest, distance):
+    """Abstand des näheren Endes zur Schranke durch den des ferneren. Die Lage der Lösung geht nicht ein, nur deshalb
+    verrät sie nichts."""
+    steps = distance / row['step']
+    widest, narrowest = MOST_STEPS / steps, FEWEST_STEPS / steps
+    # Aus den Schritten: Bei jeder möglichen Lage muss der Regler bedienbar bleiben.
+    lowest = max(Decimal(0), (1 - LOWEST * widest) / (1 + HIGHEST * widest))
+    highest = (1 - HIGHEST * narrowest) / (1 + LOWEST * narrowest)
+    bottom, top = YEAR_RATIOS if row['year'] else AMOUNT_RATIOS
+    if not row['year'] and lowest == 0 and (draw(digest, 1) < ZERO_SHARE or highest < bottom):
+        return Decimal(0)
+    low, high = max(lowest, bottom), min(highest, top)
+    if low > high:
+        raise SystemExit(f'Zeile {row["line"]}: kein bedienbarer Regler für {row["value"]} mit Schritt {row["step"]}')
+    return low + (high - low) * draw(digest, 2)
+
+
+def from_zero(row, position):
+    """(0, max): Die Obergrenze folgt aus der Lage."""
+    value, step = row['value'], row['step']
+    grid = round_grid(value / position, step)
+    # Die Rundung darf die Lösung nicht aus dem Bereich schieben.
+    first, last = math.ceil(value / HIGHEST / grid), math.floor(value / LOWEST / grid)
+    high = min(max(round(value / position / grid), first), last) * grid
+    if not 10 <= high / step <= 1000:
+        raise SystemExit(f'Zeile {row["line"]}: keine Obergrenze für {value} ab 0')
+    return Decimal(0), high
+
+
 def scale_of(row):
     """(min, max) des Reglers."""
     width, step, value = row['width'], row['step'], row['value']
     if width % step or not 10 <= width / step <= 1000:
         raise SystemExit(f'Zeile {row["line"]}: Spannweite und Schritt passen nicht zusammen')
-    digest = hashlib.sha256(row['text']['de'].encode()).digest()[:8]
-    position = LOWEST + (HIGHEST - LOWEST) * Decimal(int.from_bytes(digest, 'big')) / Decimal(2**64)
-    # Erst die Lage, dann die Breite: Stünden Mengen dabei unter null oder Jahre in der Zukunft, wird der Regler schmaler,
-    # statt die Lösung zu verschieben. Sonst lägen die meisten Lösungen links.
-    floor = None
-    if row['year']:
-        if value + (1 - position) * width > LAST_YEAR:
-            width = (LAST_YEAR - value) / (1 - position)
-    elif value >= 0:
-        floor = 0
-        width = min(width, value / position)
+    digest = hashlib.sha256(row['text']['de'].encode()).digest()
+    position = LOWEST + (HIGHEST - LOWEST) * draw(digest, 0)
+    # Mengen reichen nicht unter null, Jahre nicht in die Zukunft.
+    limit = LAST_YEAR if row['year'] else 0 if value >= 0 else None
+    ratio = None
+    if limit is not None and abs(value - limit) < FAR * width:
+        distance = abs(value - limit)
+        ratio = limit_ratio(row, digest, distance)
+        if not ratio:
+            return from_zero(row, position)
+        share = 1 - position if row['year'] else position
+        width = distance * (1 - ratio) / (ratio + share * (1 - ratio))
     width = max(width, 10 * step)
     grid = round_grid(width, step)
     width = round(width / grid) * grid
@@ -86,7 +137,11 @@ def scale_of(row):
         first = math.ceil((value - HIGHEST * span) / grid)
         last = math.floor((value - LOWEST * span) / grid)
         minimums = [k * grid for k in range(first, last + 1)]
-        minimums = [m for m in minimums if (floor is None or m >= floor) and (not row['year'] or m + span <= LAST_YEAR)]
+        if row['year']:
+            minimums = [m for m in minimums if m + span < LAST_YEAR]
+        elif limit is not None:
+            # Ein gezogener Abstand zu 0 darf beim Runden nicht verschwinden.
+            minimums = [m for m in minimums if m >= (grid if ratio else 0)]
         if minimums and span / step >= 10:
             low = min(minimums, key=lambda m: abs((value - m) / span - position))
             return low, low + span
