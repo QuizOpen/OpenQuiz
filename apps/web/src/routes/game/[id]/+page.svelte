@@ -813,6 +813,8 @@
     .pictured, .pictured .answers { gap: 0.4rem; }
     .pictured .question { gap: 0.35rem; min-height: 0; padding-top: 0.75rem; padding-bottom: 1.1rem; }
     .pictured .answer { min-height: 2.9rem; padding-top: 0.3rem; padding-bottom: 0.3rem; }
+    /* Die Kategorie steht schon in Ankündigung und Rundenverlauf; vorgelesen wird sie weiterhin. */
+    .pictured .qcat { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .pictured .qimage { --image-height: clamp(6rem, 100dvh - 32rem, 30vh); }
     .zooming .qimage { --image-height: clamp(6.5rem, 100dvh - 33.5rem, 36vh); }
   }
