@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { highlights, nextSort, pct, sortPlayers } from '../src/lib/stats';
+import { average, highlights, nextSort, pct, perQuestion, shortCount, sortCategories, sortPlayers, type CategorySortKey } from '../src/lib/stats';
 
 describe('highlights', () => {
   const list = (n: number) => Array.from({ length: n }, (_, i) => `k${i + 1}`);
@@ -48,5 +48,65 @@ describe('sortPlayers', () => {
     expect(byElo).toEqual({ key: 'elo', descending: true });
     expect(nextSort(byElo, 'elo')).toEqual({ key: 'elo', descending: false });
     expect(nextSort(byElo, 'nickname')).toEqual({ key: 'nickname', descending: false });
+  });
+});
+
+describe('sortCategories', () => {
+  const category = (id: string, questions: number, offered: number, chosen: number, rate: number | null) => ({ id, name: id, questions, offered, chosen, rate, answers: 0 });
+  // „b“ wurde öfter gewählt als „a“, aber seltener gemessen am Angebot; „c“ stand nie zur Wahl.
+  const list = [category('c', 30, 0, 0, null), category('a', 10, 4, 3, 0.4), category('b', 20, 20, 5, 0.8)];
+  const ids = (key: CategorySortKey, descending: boolean) => sortCategories(list, { key, descending }, (c) => c.name).map((c) => c.id);
+
+  it('sortiert „Gewählt“ nach Anteil', () => {
+    expect(ids('picked', true)).toEqual(['a', 'b', 'c']);
+    expect(ids('picked', false)).toEqual(['b', 'a', 'c']);
+  });
+
+  it('sortiert nach Fragen, Name und Trefferquote, ohne Wert immer unten', () => {
+    expect(ids('questions', true)).toEqual(['c', 'b', 'a']);
+    expect(ids('name', false)).toEqual(['a', 'b', 'c']);
+    expect(ids('rate', true)).toEqual(['b', 'a', 'c']);
+    expect(ids('rate', false)).toEqual(['a', 'b', 'c']);
+  });
+
+  it('sortiert nach Antworten je Frage, ohne Fragen unten', () => {
+    const played = [{ ...list[0]!, id: 'leer', questions: 0, answers: 5 }, { ...list[1]!, answers: 10 }, { ...list[2]!, answers: 60 }];
+    const by = (descending: boolean) => sortCategories(played, { key: 'perQuestion', descending }, (c) => c.name).map((c) => c.id);
+    expect(by(true)).toEqual(['b', 'a', 'leer']);
+    expect(by(false)).toEqual(['a', 'b', 'leer']);
+  });
+
+  it('behält ohne Wahl und bei Gleichstand die Reihenfolge des Servers', () => {
+    expect(sortCategories(list, null, (c) => c.name)).toEqual(list);
+    expect(ids('answers', true)).toEqual(['c', 'a', 'b']);
+  });
+
+  it('beginnt bei Namen mit A, bei Zahlen oben', () => {
+    expect(nextSort(null, 'name')).toEqual({ key: 'name', descending: false });
+    expect(nextSort(null, 'picked')).toEqual({ key: 'picked', descending: true });
+  });
+});
+
+describe('shortCount', () => {
+  it('kürzt erst ab zehntausend ab, je Sprache', () => {
+    expect(shortCount(9999, 'de')).toBe('9999');
+    expect(shortCount(32_000, 'de')).toBe('32K');
+    expect(shortCount(32_450, 'de')).toBe('32,5K');
+    expect(shortCount(456_789, 'de')).toBe('457K');
+    expect(shortCount(999_999, 'de')).toBe('1 Mio.');
+    expect(shortCount(1_234_567, 'de')).toBe('1,2 Mio.');
+    expect(shortCount(1_234_567, 'en')).toBe('1.2M');
+  });
+});
+
+describe('Antworten je Frage', () => {
+  it('rundet auf ganze Zahlen, kürzt große ab und zeigt ohne Fragen einen Strich', () => {
+    expect(average(perQuestion({ answers: 7, questions: 3 }), 'de')).toBe('2');
+    expect(average(1234.6, 'de')).toBe('1235');
+    expect(average(32_450, 'de')).toBe('32K');
+    expect(average(1_234_567, 'en')).toBe('1M');
+    expect(average(perQuestion({ answers: 1, questions: 4846 }), 'de')).toBe('<1');
+    expect(average(perQuestion({ answers: 0, questions: 10 }), 'de')).toBe('0');
+    expect(average(perQuestion({ answers: 3, questions: 0 }), 'de')).toBe('–');
   });
 });

@@ -95,6 +95,8 @@ export interface StatsOverview {
     name: string;
     /** Immer leer, die Oberfläche nutzt es nicht. Bleibt für Apps bis 1.15, die `language.toUpperCase()` aufrufen. */
     language: '';
+    /** Fragen, die jetzt im Spiel sind (freigegeben, nicht abgelaufen), unabhängig vom Zeitraum. */
+    questions: number;
     answers: number;
     rate: number | null;
     offered: number;

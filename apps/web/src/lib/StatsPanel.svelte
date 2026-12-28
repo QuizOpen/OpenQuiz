@@ -1,10 +1,10 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { api, type ApiOutput, type Category } from './api';
-  import { categoryName, languageName, LANGS, t } from './i18n.svelte';
+  import { categoryName, i18n, languageName, LANGS, t } from './i18n.svelte';
   import CategoryIcon from './CategoryIcon.svelte';
   import StatsLine from './StatsLine.svelte';
-  import { nextSort, pct, sortPlayers, type PlayerSort, type PlayerSortKey } from './stats';
+  import { average, nextSort, pct, perQuestion, shortCount, sortCategories, sortPlayers, type CategorySort, type CategorySortKey, type PlayerSort, type PlayerSortKey, type Sort } from './stats';
   import QuestionImage from './QuestionImage.svelte';
 
   type Overview = ApiOutput<'GET', '/admin/stats/overview'>;
@@ -36,6 +36,17 @@
     { key: 'answers', label: () => t('stats.col.answers') },
     { key: 'games', label: () => t('stats.col.games') },
     { key: 'elo', label: () => 'Elo' },
+  ];
+
+  let categorySort = $state<CategorySort | null>(null);
+  const categoryRows = $derived(sortCategories(overview?.categories ?? [], categorySort, (c) => categoryName(c.id, c.name)));
+  const CATEGORY_COLUMNS: { key: CategorySortKey; label: () => string }[] = [
+    { key: 'name', label: () => t('stats.col.category') },
+    { key: 'questions', label: () => t('stats.col.questions') },
+    { key: 'rate', label: () => t('stats.col.rate') },
+    { key: 'answers', label: () => t('stats.col.answers') },
+    { key: 'perQuestion', label: () => t('stats.col.perQuestion') },
+    { key: 'picked', label: () => t('stats.col.picked') },
   ];
 
   /** Lage der mittleren Trefferquote zum Zielbereich. */
@@ -85,6 +96,19 @@
   onMount(reload);
 </script>
 
+{#snippet sortHeader<K extends string>(columns: { key: K; label: () => string }[], current: Sort<K> | null, select: (next: Sort<K>) => void)}
+  <tr>
+    {#each columns as col (col.key)}
+      {@const active = current?.key === col.key}
+      <th aria-sort={active ? (current?.descending ? 'descending' : 'ascending') : undefined}>
+        <button type="button" class="sort" class:active onclick={() => select(nextSort(current, col.key))}>
+          {col.label()}<span class="arrow" aria-hidden="true">{active ? (current?.descending ? '▼' : '▲') : ''}</span>
+        </button>
+      </th>
+    {/each}
+  </tr>
+{/snippet}
+
 <div class="stack">
   {#if error}<p class="error">{error}</p>{/if}
   <div class="row wrap">
@@ -127,15 +151,20 @@
     <div class="card stack">
       <h2>{t('stats.categories')}</h2>
       <div class="scroll">
-        <table>
-          <thead><tr><th>{t('stats.col.category')}</th><th>{t('stats.col.rate')}</th><th>{t('stats.col.answers')}</th><th>{t('stats.col.picked')}</th></tr></thead>
+        <table class="categories">
+          <thead>{@render sortHeader(CATEGORY_COLUMNS, categorySort, (s) => (categorySort = s))}</thead>
           <tbody>
-            {#each overview.categories as c (c.id)}
+            {#each categoryRows as c (c.id)}
               <tr>
                 <td class="catcell"><CategoryIcon id={c.id} size={20} /> {categoryName(c.id, c.name)}</td>
+                <td title={String(c.questions)}>{shortCount(c.questions, i18n.lang)}</td>
                 <td>{pct(c.rate)}</td>
-                <td>{c.answers}</td>
-                <td>{c.offered ? `${pct(c.chosen / c.offered)} (${c.chosen}/${c.offered})` : '–'}</td>
+                <td title={String(c.answers)}>{shortCount(c.answers, i18n.lang)}</td>
+                <td>{average(perQuestion(c), i18n.lang)}</td>
+                <td title={`${c.chosen}/${c.offered}`}>
+                  {c.offered ? pct(c.chosen / c.offered) : '–'}
+                  {#if c.offered}<span class="counts muted">{shortCount(c.chosen, i18n.lang)}/{shortCount(c.offered, i18n.lang)}</span>{/if}
+                </td>
               </tr>
             {/each}
           </tbody>
@@ -149,16 +178,7 @@
       <div class="scroll">
         <table>
           <thead>
-            <tr>
-              {#each PLAYER_COLUMNS as col (col.key)}
-                {@const active = playerSort.key === col.key}
-                <th aria-sort={active ? (playerSort.descending ? 'descending' : 'ascending') : undefined}>
-                  <button type="button" class="sort" class:active onclick={() => (playerSort = nextSort(playerSort, col.key))}>
-                    {col.label()}<span class="arrow" aria-hidden="true">{active ? (playerSort.descending ? '▼' : '▲') : ''}</span>
-                  </button>
-                </th>
-              {/each}
-            </tr>
+            {@render sortHeader(PLAYER_COLUMNS, playerSort, (s) => (playerSort = s))}
           </thead>
           <tbody>
             {#each players as p (p.id)}
@@ -225,6 +245,10 @@
   table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
   th, td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--border); white-space: nowrap; }
   th { color: var(--muted); font-weight: 600; }
+  /* Sechs Spalten: enger als die übrigen Tabellen, und beim seitlichen Scrollen bleibt der Name stehen. */
+  .categories th, .categories td { padding-inline: 0.25rem; }
+  .categories th:first-child, .categories td:first-child { position: sticky; left: 0; background: var(--card); white-space: normal; }
+  .counts { display: block; font-size: 0.75rem; }
   .sort { background: none; border: 0; border-radius: 4px; padding: 0; color: inherit; font: inherit; font-weight: 600; }
   .sort.active { color: var(--text); }
   .arrow { display: inline-block; width: 1em; font-size: 0.7em; }
