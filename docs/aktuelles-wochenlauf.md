@@ -19,7 +19,9 @@ Der Pull Request kommt von `aktuelles/YYYY-MM-DD` nach `aktuelles-fragen`, enth�
 2. Das Datum des Montags der laufenden Woche bestimmen. Gibt es die Datei schon, endet der Lauf ohne Änderung.
 3. **Artikel sammeln** aus den erlaubten Quellen (unten), Zeitraum: die letzten 7 Tage vor dem Montag. Gelesen werden Titel,
    Teaser und der Artikeltext selbst.
-4. **Fragen schreiben**, rund 100 Kandidaten, danach die besten 50 bis 60 auswählen:
+4. **Fragen schreiben**, rund 100 Kandidaten, danach die besten 50 bis 60 auswählen. **Im Zweifel weniger:** Eine Frage,
+   die nicht sicher belegt, eindeutig und unbedenklich ist, fliegt raus und wird nicht durch eine schwächere ersetzt. Die
+   Anteile sind ein Ziel, keine Bedingung:
 
    | Thema (`topic`) | Anteil | Beispiele |
    | --- | --- | --- |
@@ -30,15 +32,40 @@ Der Pull Request kommt von `aktuelles/YYYY-MM-DD` nach `aktuelles-fragen`, enth�
    | `unterhaltung` | 34 % | Promis und Boulevard, Film, Musik, TV, Medien |
 
    Etwa zwei Drittel der Unterhaltungsfragen sind Promi- und Boulevard-Fragen, der Rest Film, Musik und Fernsehen.
+
+   Gibt ein Thema weniger her, bekommt es weniger Fragen. Die Lücke wird nur mit Fragen gefüllt, die für sich gut genug
+   sind, sonst bleibt die Ausgabe kleiner.
 5. **Jede Frage belegen.** Zu jeder Frage gehört ein wörtlicher Satz aus dem Artikel, der die richtige Antwort trägt. Das Prüfen
    geschieht im Arbeitsverzeichnis, nicht in der Datei: Stimmt ein Satz nicht wörtlich mit dem geladenen Artikel überein, fliegt
    die Frage raus oder wird umgeschrieben. Die Wissensbasis des Modells ist keine Quelle, auch nicht zum „Gegenprüfen“.
-6. Datei schreiben, `index.json` ergänzen, dann prüfen:
+6. Datei schreiben, `index.json` ergänzen, dann prüfen (auch eine kleine Ausgabe ab 10 Fragen ist gültig):
    ```bash
    node scripts/news/validate-edition.ts <Worktree von aktuelles-fragen>/YYYY-MM-DD.json
    ```
    Fehler müssen weg sein; Warnungen liest man und begründet im Pull Request, falls sie bleiben.
-7. Pull Request öffnen. Im Text: Zahl der Fragen je Thema, Warnungen des Prüfskripts, auffällige Quellen.
+7. Pull Request öffnen. Im Text: Zahl der Fragen je Thema, Warnungen des Prüfskripts, nicht erreichte und auffällige
+   Quellen.
+
+## Wann der Lauf abbricht
+
+Nur wenn weniger als **10** sichere Fragen zusammenkommen oder ein technischer Fehler (Branch, Prüfskript, Pull Request)
+die Ausgabe verhindert. Dann gibt es keinen Pull Request, sondern einen Bericht mit dem Grund.
+
+Kein Grund zum Abbruch: ein unerreichbares oder gesperrtes Portal (die übrigen Quellen nutzen, den Ausfall nennen), ein
+dünnes oder leeres Thema, eine Feiertagswoche, ein leerer Feed. Bevor ein Thema als leer gilt, werden alle Wege aus
+„Artikel finden“ versucht.
+
+## Artikel finden
+
+| Quelle | Weg | Hinweis |
+| --- | --- | --- |
+| Deutschlandfunk | `https://www.deutschlandfunk.de/<name>.sitemap` (Liste in `robots.txt`), `…/nachrichten-100.rss` | Kurzmeldungen reichen oft nur wenige Tage zurück |
+| Deutschlandfunk Sport | `https://www.deutschlandfunk.de/sportnachrichten-100.html` | Das Sportportal und sein RSS-Feed zeigen kaum Aktuelles |
+| Promiflash | `https://www.promiflash.de/sitemaps/sitemap-articles-YYYY-MM.xml` | Der ganze Monat; `sitemap-news.xml` nur die letzten Tage |
+| Filmstarts | `https://www.filmstarts.de/news/`, Artikel unter `/nachrichten/<Nummer>.html` | |
+| MusikWoche | `https://musikwoche.de/feed/?paged=N` | |
+| Sport1 | `https://wp.sport1.de/sitemap/news/current` | Etwa die letzten drei Tage |
+| Destatis | `https://www.destatis.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/Aktuell.xml` | Pressemitteilungen mit Zahlen zu Wirtschaft und Gesellschaft |
 
 ## Regeln für die Fragen
 
@@ -66,10 +93,14 @@ Nur Seiten, deren Nutzungsbedingungen oder `robots.txt` automatisiertes Lesen ni
 | promiflash.de | Promis und Boulevard |
 | filmstarts.de | Film und Fernsehen |
 | musikwoche.de | Musik |
+| sport1.de | Sport |
+| destatis.de | Wirtschaft, Gesellschaft (Weiterverwendung mit Quellenangabe erlaubt) |
 
-Nicht nutzbar sind Spiegel, Zeit, Tagesschau, n-tv, Sportschau, DWDL, RND, ORF, SRF, BR, NDR, MDR, Watson und Heise. Das
+Nicht nutzbar sind Spiegel, Zeit, Tagesschau, n-tv, Sportschau, DWDL, RND, ORF, SRF, BR, NDR, MDR, Watson, Heise, Deutsche
+Welle, kicker, kino.de, DOSB, bundesliga.com und sport.de. Das
 Prüfskript lässt in `source` nur die Seiten der Tabelle zu. Neue Quellen kommen erst in die Liste (`ALLOWED_HOSTS` im
-Prüfskript, diese Tabelle), wenn jemand ihre Bedingungen gelesen hat. Beim Abruf gilt: höflich bleiben (ein Aufruf pro
+Prüfskript, diese Tabelle), wenn jemand ihre Bedingungen gelesen hat. Die Cloud-Umgebung des Laufs muss jeden Host in ihren Netzwerkeinstellungen erlauben (auch `wp.sport1.de`), sonst ist
+die Quelle dort gesperrt. Beim Abruf gilt: höflich bleiben (ein Aufruf pro
 Sekunde, bei Deutschlandfunk fünf Sekunden Pause laut `robots.txt`), `robots.txt` beachten, keine Anmeldung umgehen.
 
 Die RSS-Feeds der Seiten decken oft nur wenige Tage ab; für die ganze Woche hilft die Suche der jeweiligen Seite.

@@ -40,7 +40,14 @@ describe('Wochenausgabe prüfen', () => {
   });
 
   it('prüft die Zahl der Fragen', () => {
-    expect(errorsOf(edition(10)).some((e) => /10 Fragen/.test(e))).toBe(true);
+    expect(errorsOf(edition(9)).some((e) => /9 Fragen/.test(e))).toBe(true);
+    expect(errorsOf(edition(121)).some((e) => /121 Fragen/.test(e))).toBe(true);
+  });
+
+  it('nimmt eine kleine Ausgabe an und warnt nur', () => {
+    const r = validateEdition('2026-12-07.json', edition(20));
+    expect(r.errors).toEqual([]);
+    expect(r.warnings).toContain('Nur 20 Fragen; angestrebt sind mindestens 45');
   });
 
   it('lehnt Fragen ab, die der Server nicht annähme', () => {
@@ -69,6 +76,8 @@ describe('Wochenausgabe prüfen', () => {
       q[2]!.source = 'Deutschlandfunk, 8. Dezember 2026 http://www.deutschlandfunk.de/a';
       q[3]!.source = 'Promiflash, 9. Dezember 2026 https://www.promiflash.de/a';
       q[4]!.source = 'Deutschlandfunk, 8. Dezember 2026 https://deutschlandfunk.de.evil.example/a';
+      q[5]!.source = 'Sport1, 7. Dezember 2026 https://www.sport1.de/news/a';
+      q[6]!.source = 'Destatis, 7. Dezember 2026 https://www.destatis.de/a';
     }));
     expect(e.filter((x) => /Quelle|source/.test(x))).toEqual([
       '#1: Quelle spiegel.de steht nicht auf der Liste erlaubter Quellen',
@@ -87,9 +96,10 @@ describe('Wochenausgabe prüfen', () => {
     expect(r.errors).toContain('#2: Das Datum der Quelle liegt nach der Ausgabe');
   });
 
-  it('verlangt die Themenverteilung (ein Drittel Unterhaltung)', () => {
-    const e = errorsOf(edition(50, (q) => q.forEach((x) => (x.topic = 'politik'))));
-    expect(e.some((x) => /Thema unterhaltung: 0 von 50/.test(x))).toBe(true);
+  it('warnt bei schiefer Themenverteilung, ohne die Ausgabe abzulehnen', () => {
+    const r = validateEdition('2026-12-07.json', edition(50, (q) => q.forEach((x) => (x.topic = 'politik'))));
+    expect(r.warnings.some((x) => /Thema unterhaltung: 0 von 50/.test(x))).toBe(true);
+    expect(r.errors).toEqual([]);
     expect(errorsOf(edition(50, (q) => (q[0]!.topic = 'kochen')))).toContain('#1: "topic" muss eines von politik, wirtschaft, sport, wissen, unterhaltung sein');
   });
 

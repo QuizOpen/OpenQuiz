@@ -11,7 +11,7 @@ Begriffe: [Aktuelle Frage, Wochenausgabe, abgelaufen](../GLOSSARY.md). Entscheid
 
 ## Wochenausgabe
 
-Jede Woche entsteht eine Datei `YYYY-MM-DD.json` (Datum des Montags) mit rund 50 Fragen, dazu die Liste `index.json`:
+Jede Woche entsteht eine Datei `YYYY-MM-DD.json` (Datum des Montags) mit in der Regel rund 50 Fragen (mindestens 10), dazu die Liste `index.json`:
 
 ```json
 { "files": ["2026-12-14.json", "2026-12-21.json"] }
@@ -40,11 +40,11 @@ Jede Woche entsteht eine Datei `YYYY-MM-DD.json` (Datum des Montags) mit rund 50
 - Fragen und Antworten folgen den Grenzen aller Fragen (Text 10 bis 300 Zeichen, Antworten bis 100, vier verschiedene).
 
 Inhaltlich gilt: Quellen sind nur Seiten, die automatisierte Nutzung nicht ausschließen (bisher Deutschlandfunk, Promiflash,
-Filmstarts, MusikWoche); nie das Wissen des Modells. Gossip nur über öffentliche oder selbst bestätigte Ereignisse, nichts zu
+Filmstarts, MusikWoche, Sport1, Destatis); nie das Wissen des Modells. Gossip nur über öffentliche oder selbst bestätigte Ereignisse, nichts zu
 Gerüchten, Ermittlungen, Gesundheit, Sexualität oder Kindern, keine Opferzahlen bei Anschlägen und Katastrophen.
 
 Wie die Wochenausgabe entsteht (Branch, Quellen, Regeln), steht in [aktuelles-wochenlauf.md](aktuelles-wochenlauf.md); das Skript
-`scripts/news/validate-edition.ts` prüft Format, Quellenliste und Themenverteilung (`node scripts/news/validate-edition.ts <Datei>`).
+`scripts/news/validate-edition.ts` prüft Format und Quellenliste und warnt bei wenigen Fragen oder schiefer Themenverteilung (`node scripts/news/validate-edition.ts <Datei>`).
 Dafür trägt jede Frage in der Datei zusätzlich ein Feld `topic` (`politik`, `wirtschaft`, `sport`, `wissen`, `unterhaltung`); die
 App ignoriert es.
 
