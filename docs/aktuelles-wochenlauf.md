@@ -57,7 +57,7 @@ dem Schreiben.
 | Prüffrage | Bei Nein | Beispiel |
 | --- | --- | --- |
 | Stimmt die Formulierung auch in vier Wochen noch? | umformulieren | nicht „Gegen wen spielt Zverev im Halbfinale?“, sondern „Wer war im Halbfinale als sein Gegner angesetzt?“ |
-| Fragt sie nach etwas, das in dieser Woche passiert, beschlossen oder bekannt geworden ist? | streichen | „Seit welchem Jahr präsentiert Horst Lichter ‚Bares für Rares‘?“ ist keine Nachricht, auch wenn ein Artikel der Woche es erwähnt |
+| Fragt sie nach etwas, das in dieser Woche passiert, beschlossen oder bekannt geworden ist? | streichen | „Wie oft gewann Billie Jean King in den 1960er- und 70er-Jahren in Wimbledon?“ war vor einem Jahr genauso zu beantworten, auch wenn ein Artikel der Woche es erwähnt |
 | Versteht man sie beim ersten Lesen, und fragt sie nach dem Kern der Meldung? | umformulieren oder streichen | der Anteil einer Zahlungsart vor vier Jahren ist ein Nebendetail |
 
 Im Zweifel streichen; nachgerückt wird nur mit einer Frage, die alle drei Prüfungen besteht. Eine umformulierte Frage
@@ -89,8 +89,9 @@ dünnes oder leeres Thema, eine Feiertagswoche, ein leerer Feed. Bevor ein Thema
 - **Zeitbezug in der Frage.** „Im Dezember 2026 …“, „nach der Wahl am Sonntag …“. Die Frage muss auch in vier Wochen noch
   eindeutig sein und darf nicht von „heute“ oder „gestern“ leben. Was bei Redaktionsschluss noch aussteht (Spiel, Wahl,
   Start, Entscheidung), steht nicht im Präsens oder Futur, sondern als Stand von damals: „war angesetzt“, „kündigte an“.
-- **Eine Nachricht der Woche**: Zeitlose Fakten aus Porträts, Jubiläumstexten oder Nebensätzen sind keine
-  Aktuelles-Fragen.
+- **Eine Nachricht der Woche**: Zeitlose Fakten aus Porträts, Jubiläumstexten, Rückblicken oder Nebensätzen sind keine
+  Aktuelles-Fragen, auch wenn der Artikel neu ist. Probe: Hätte man die Frage schon vor einem Jahr genauso stellen und
+  beantworten können, fliegt sie raus.
 - **Eine richtige Antwort**, drei falsche, die glaubhaft, aber eindeutig falsch sind. Keine „alle/keine der genannten“. Falsche
   Antworten dürfen aus dem Allgemeinwissen kommen, die richtige nie.
 - **Kurz**: Frage höchstens 300 Zeichen, Antworten höchstens 100.

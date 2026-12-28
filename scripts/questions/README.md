@@ -110,7 +110,8 @@ Titelfragen: `0054_painting_titles.sql`).
 
 `estimate_build.py` erzeugt die Kategorie „Schätzen“ (`de-schaetzen.json`, `en-schaetzen.json`) aus der Tabelle
 `data/schaetzen.txt`. Die Grenzen des Reglers berechnet es aus Spannweite und Fragetext, sodass die Lösung zwischen
-10 und 90 % liegt und ein erneuter Lauf nichts verschiebt:
+5 und 95 % liegt, die Grenzen nicht verraten, auf welcher Seite (docs/fragetypen.md), und ein erneuter Lauf nichts
+verschiebt:
 
 ```bash
 python3 -I scripts/questions/estimate_build.py verify $DL/schaetzen   # zeigt, wo jeder Wert in seinem Artikel steht
@@ -119,7 +120,8 @@ python3 -I scripts/questions/estimate_build.py build data
 
 `verify` findet nur Zahlen, die so im Quelltext stehen; wo es „FEHLT“ meldet oder die Fundstelle nicht passt, wird der
 Artikel von Hand geprüft. Das dritte Argument von `build` hat die Migration `0051_estimate_questions.sql` geschrieben;
-eine eingespielte Migration wird nie geändert, spätere Änderungen brauchen eine neue.
+eine eingespielte Migration wird nie geändert, spätere Änderungen brauchen eine neue (die neuen Reglergrenzen:
+`0059_estimate_bounds.sql`).
 
 `zoom_build.py` erzeugt die Kategorie „Zoom“: `de-zoom.json`, `en-zoom.json` und die Fotos in `data/images`. Die Motive
 stehen in `data/zoom.txt`, je Zeile Gruppe, deutscher und englischer Name, Fundstelle (Titel in der englischen Wikipedia,
