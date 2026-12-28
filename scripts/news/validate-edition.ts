@@ -30,6 +30,14 @@ const SOURCE_MAX_AGE_DAYS = 14;
 /** Themen, die nicht in die Ausgabe gehören; ein Treffer ist nur eine Warnung, entscheiden muss ein Mensch. */
 const SENSITIVE = /gerücht|verdacht|ermittl|missbrauch|krebs|schlaganfall|suizid|schwanger|\btot\b|\btote[nr]?\b|gestorben|verstorben|opfer|\bsex|\bkinder?\b/i;
 
+/** Jahreszahlen und Jahrzehnte („1960er“, „70er-Jahren“), an denen man Rückblick-Fragen erkennt. */
+const YEAR = /\b(?:1[6-9]|20)\d\d(?=er\b|\b)|\b\d0er(?=-Jahr)/g;
+
+/** Das erste Jahr, das vor dem Vorjahr der Ausgabe liegt, sonst `undefined`. */
+function pastYear(text: string, editionYear: number): string | undefined {
+  return text.match(YEAR)?.find((y) => Number(y.length === 2 ? `19${y}` : y) < editionYear - 1);
+}
+
 export interface EditionQuestion {
   category?: unknown;
   topic?: unknown;
@@ -107,6 +115,8 @@ export function validateEdition(file: string, content: unknown): Report {
       if (published > editionTime + 7 * 86_400_000) err('Das Datum der Quelle liegt nach der Ausgabe');
       else if (published < editionTime - SOURCE_MAX_AGE_DAYS * 86_400_000) warn(`Quelle älter als ${SOURCE_MAX_AGE_DAYS} Tage`);
     }
+    const year = pastYear(`${text} ${clean(q.correct)}`, new Date(editionTime).getUTCFullYear());
+    if (year) warn(`Rückblick (${year})? Nur behalten, wenn die Antwort selbst die Nachricht der Woche ist`);
     if (SENSITIVE.test(text) || SENSITIVE.test(clean(q.correct))) warn('Heikles Stichwort: Gossip-Regeln prüfen');
   }
 
