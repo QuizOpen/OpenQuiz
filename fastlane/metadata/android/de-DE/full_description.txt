@@ -1,6 +1,7 @@
-OpenQuiz ist ein freies, rundenbasiertes Quizspiel. Tritt gegen Freunde per Einladungslink oder gegen Zufallsgegner an, wähle in jeder Runde eine von drei Kategorien und beantworte drei Fragen mit jeweils vier Antwortmöglichkeiten.
+OpenQuiz ist ein freies, rundenbasiertes Quizspiel. Tritt gegen Freunde per Einladungslink oder gegen Zufallsgegner an, wähle in jeder Runde eine von drei Kategorien und beantworte drei Fragen, meist mit vier Antwortmöglichkeiten.
 
 • Sechs Runden pro Partie, asynchron – du spielst, wann es dir passt
+• Nicht nur Text: Bilderrätsel, Zoom (wer erkennt das Foto zuerst?), Reihenfolge-Fragen zum Sortieren und Schätzfragen
 • Ohne Anmeldung starten (Gastzugang), später per E-Mail-Link absichern
 • XP, Level, tägliche Serien sowie Wochen- und Gesamtranglisten
 • Fragenkatalog der Community: Fehler melden, Fragen einreichen und korrigieren, prüfen und freigeben
