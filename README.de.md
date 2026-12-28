@@ -222,7 +222,7 @@ aus Beiträgen der Spieler, und sie wachsen weiter. Damit sie gut bleiben, kann 
 2. **Fragen und Korrekturen einreichen.** Wer mindestens 15 Partien gespielt hat, ein gesichertes Konto besitzt und
    seit 7 Tagen dabei ist, wird **Autor** und darf neue Fragen vorschlagen oder bestehende korrigieren.
 3. **Prüfen und freigeben.** Autoren mit mindestens 20 angenommenen Beiträgen und einer Annahmequote von 80 % werden
-   **Reviewer**. Sie geben Beiträge frei oder lehnen sie mit einer Notiz ab und entscheiden über gesperrte Fragen.
+   **Reviewer**; Admins können auch ohne diese Voraussetzungen dazu ernennen. Reviewer geben Beiträge frei oder lehnen sie mit einer Notiz ab und entscheiden über gesperrte Fragen.
    Alle offenen Beiträge und gemeldeten Fragen lassen sich zusammen samt Prüfauftrag kopieren;
    wer gemeldet hat, sehen nur Admins. Niemand prüft den eigenen Beitrag (Vier-Augen-Prinzip).
 4. **Administration.** Admins verwalten Fragen, Konten und Rollen und sehen Auswertungen: Trefferquote pro Frage und

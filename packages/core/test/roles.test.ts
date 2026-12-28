@@ -14,6 +14,7 @@ const NOW = 100 * DAY;
 const profile = (overrides: Partial<Profile> = {}): Profile => ({
   isGuest: false,
   isAdmin: false,
+  isReviewer: false,
   createdAt: NOW - 30 * DAY,
   gamesPlayed: 0,
   acceptedContributions: 0,
@@ -54,6 +55,12 @@ describe('computeRole', () => {
   it('lässt Gäste immer Spieler bleiben, auch bei vielen Partien', () => {
     expect(computeRole(profile({ isGuest: true, gamesPlayed: 500, acceptedContributions: 99 }), NOW)).toBe('player');
     expect(computeRole(profile({ isGuest: true, isAdmin: true }), NOW)).toBe('player');
+  });
+
+  it('macht Ernannte ohne jede Voraussetzung zum Reviewer, aber keine Gäste', () => {
+    expect(computeRole(profile({ isReviewer: true }), NOW)).toBe('reviewer');
+    expect(computeRole(profile({ isReviewer: true, isAdmin: true }), NOW)).toBe('admin');
+    expect(computeRole(profile({ isReviewer: true, isGuest: true }), NOW)).toBe('player');
   });
 
   it('vergibt Admin nur über das Flag', () => {

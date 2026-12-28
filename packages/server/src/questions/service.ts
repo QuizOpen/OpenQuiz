@@ -421,7 +421,7 @@ export async function getReviewQueue(deps: QuestionDeps, reviewerId: string): Pr
       reports: [...counts.entries()].map(([reason, count]) => ({ reason, count })),
       reportCount: reports.length,
       comments: reports.flatMap((r) => (r.comment ? [{ reason: r.reason, text: r.comment }] : [])),
-      // Nur Admins: Die Rolle Reviewer vergibt sich von selbst, wer gemeldet hat, geht sie nichts an.
+      // Nur Admins: Wer gemeldet hat, geht Reviewer nichts an, die meisten bekommen die Rolle von selbst.
       reporters:
         role === 'admin'
           ? reports.map((r) => ({
@@ -804,12 +804,25 @@ export async function setAdminFlag(deps: QuestionDeps, adminId: string, targetId
   });
 }
 
+/** Zum Reviewer ernennen oder die Ernennung zurücknehmen. Wer die Voraussetzungen selbst erfüllt, bleibt Reviewer. */
+export async function setReviewerFlag(deps: QuestionDeps, adminId: string, targetId: string, isReviewer: boolean): Promise<void> {
+  await requirePermission(deps, adminId, 'manage_users');
+  await deps.db.transaction(async (tx) => {
+    const target = await tx.query<{ is_guest: boolean }>('SELECT is_guest FROM accounts WHERE id = $1 AND deleted_at IS NULL FOR UPDATE', [targetId]);
+    if (!target.rows[0]) throw new QuestionError('not_found', 'Konto nicht gefunden');
+    if (isReviewer && target.rows[0].is_guest) throw new QuestionError('invalid_input', 'Gäste können keine Reviewer sein');
+    await tx.query('UPDATE accounts SET is_reviewer = $2 WHERE id = $1', [targetId, isReviewer]);
+  });
+}
+
 export interface AdminAccount {
   id: string;
   nickname: string;
   email: string | null;
   isGuest: boolean;
   isAdmin: boolean;
+  /** Zum Reviewer ernannt; `role` kann auch ohne das `reviewer` sein. */
+  isReviewer: boolean;
   role: Role;
   gamesPlayed: number;
   createdAt: Date;
@@ -849,7 +862,7 @@ export async function adminListAccounts(
   if (filter.minGames !== undefined) where.push(`games_played >= ${param(filter.minGames)}`);
   if (filter.maxGames !== undefined) where.push(`games_played <= ${param(filter.maxGames)}`);
 
-  const base = `FROM (SELECT id, nickname, email::text AS email, is_guest, is_admin, games_played, created_at, ${role} AS role
+  const base = `FROM (SELECT id, nickname, email::text AS email, is_guest, is_admin, is_reviewer, games_played, created_at, ${role} AS role
                         FROM accounts WHERE deleted_at IS NULL) a
                WHERE ${where.join(' AND ')}`;
   const limit = Math.min(Math.max(filter.limit ?? 50, 1), 200);
@@ -867,6 +880,7 @@ export async function adminListAccounts(
       email: r.email ?? null,
       isGuest: r.is_guest,
       isAdmin: r.is_admin,
+      isReviewer: r.is_reviewer,
       role: r.role,
       gamesPlayed: r.games_played,
       createdAt: new Date(r.created_at),
