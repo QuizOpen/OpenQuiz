@@ -1,6 +1,6 @@
 # Das Bilderrätsel zeigt Wappen und Markenlogos
 
-Aufgenommen sind die Wappen des Bundes, der 16 Länder und von 19 anderen Staaten sowie 103 Markenlogos. Beides ist auch bei gemeinfreier Bilddatei rechtlich nicht frei: Wappen sind Hoheitszeichen, Logos meist Marken. Ein Quiz benennt mit ihnen nur, wem sie gehören, und erweckt keinen amtlichen Anschein und keine Verbindung zum Markeninhaber. Ein Restrisiko bleibt und ist bewusst in Kauf genommen (Dezember 2026). Das ist eine eigene Recherche, keine Rechtsberatung; ein Gerichtsurteil zu Quizspielen wurde nicht gefunden.
+Aufgenommen sind die Wappen des Bundes, der 16 Länder und von 19 anderen Staaten sowie 138 Markenlogos. Beides ist auch bei gemeinfreier Bilddatei rechtlich nicht frei: Wappen sind Hoheitszeichen, Logos meist Marken. Ein Quiz benennt mit ihnen nur, wem sie gehören, und erweckt keinen amtlichen Anschein und keine Verbindung zum Markeninhaber. Ein Restrisiko bleibt und ist bewusst in Kauf genommen (Dezember 2026). Das ist eine eigene Recherche, keine Rechtsberatung; ein Gerichtsurteil zu Quizspielen wurde nicht gefunden.
 
 ## Rechtslage bei Wappen
 
@@ -19,6 +19,7 @@ Aufgenommen sind die Wappen des Bundes, der 16 Länder und von 19 anderen Staate
 
 - Wappen: nur Bund, deutsche Länder und Staaten; keine Schweiz, keine Gemeinden, Kantone oder Regionen anderer Staaten. Keine Wappen, die den Staatsnamen zeigen.
 - Logos: nur schlichte Zeichen ohne Markennamen (Anfangsbuchstaben und Kürzel wie das G von Google oder das Ps von Photoshop sind erlaubt, nicht aber Buchstaben, unter denen die Marke selbst bekannt ist, wie VW oder BMW) mit gemeinfreier Datei auf Commons. Keine Figuren und Illustrationen, keine Vereinswappen, nicht das Rote Kreuz und nicht die Olympischen Ringe (eigene Verbote).
+- Falsche Antworten zu Logos: aus derselben Branche wie die richtige (Gruppen in `scripts/questions/data/logos.txt`). Hat eine Branche zu wenige Logos, stehen dort weitere Marken, die nur als falsche Antwort vorkommen. Wo die automatische Wahl zu leicht oder strittig ist, sind die drei Antworten dort von Hand festgelegt.
 
 ## Folgen
 
