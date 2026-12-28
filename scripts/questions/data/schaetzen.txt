@@ -1,8 +1,8 @@
 # Schätzfragen (Kategorie „Schätzen“), verarbeitet von ../estimate_build.py.
 # Je Zeile: Spannweite | Schritt | richtiger Wert | Einheit de;en | Artikel der englischen Wikipedia | Frage de | Frage en
-# Die Spannweite ist die Breite des Reglers (schmaler, wo er sonst unter null oder in die Zukunft reichte); wo die Lösung
-# darin liegt, zieht das Skript je Frage. Ähnlich große Werte
-# derselben Art bekommen dieselbe Spannweite. Einheit „-“ heißt Jahreszahl. Zahlen, die sich noch ändern können,
+# Die Spannweite ist die Breite des Reglers bei Werten weit über null und bei lange zurückliegenden Jahren. Mengen nahe
+# null und Jahre nahe der Gegenwart bekommen ihre Breite vom Skript (siehe dort); es zieht auch, wo die Lösung liegt. Ähnlich große
+# Werte derselben Art bekommen dieselbe Spannweite. Einheit „-“ heißt Jahreszahl. Zahlen, die sich noch ändern können,
 # nennen in der Frage ihren Stand. Der Wert muss im genannten Artikel stehen (estimate_build.py verify).
 
 # --- Körper des Menschen ---

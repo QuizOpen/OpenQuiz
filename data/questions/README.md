@@ -84,7 +84,8 @@ Fragen einer Kategorie mit Fragetyp `estimate` haben statt `correct` und `wrong`
 reinen Zahlen. Der Regler braucht 10 bis 1000 ganze Schritte. Die Lösung soll nicht regelmäßig in der Mitte liegen.
 
 `de-schaetzen.json` und `en-schaetzen.json` sind die Kategorie „Schätzen“, mit denselben Werten in beiden Sprachen.
-Bestehende Instanzen bekommen sie mit der Migration `0051_estimate_questions.sql`.
+Bestehende Instanzen bekommen sie mit der Migration `0051_estimate_questions.sql`, die heutigen Reglergrenzen mit
+`0059_estimate_bounds.sql`.
 
 ## Erstbefüllung
 
