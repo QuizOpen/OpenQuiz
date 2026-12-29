@@ -19,7 +19,7 @@ verknüpfst du erst, wenn du deinen Fortschritt sichern oder auf einem zweiten G
 <table>
   <tr>
     <td align="center"><img src="docs/screenshots/01-start.png" width="210" alt="Startseite mit laufenden Partien"><br><sub>Startseite</sub></td>
-    <td align="center"><img src="docs/screenshots/05-frage.png" width="210" alt="Eine Frage mit vier Antworten und Countdown"><br><sub>Frage mit Countdown</sub></td>
+    <td align="center"><img src="docs/screenshots/34-zoom.png" width="210" alt="Zoomfrage: ein kleiner Ausschnitt eines Fotos und vier Antworten"><br><sub>Zoom-Duell</sub></td>
     <td align="center"><img src="docs/screenshots/07-sieg.png" width="210" alt="Sieg-Bildschirm mit Elo-Gewinn"><br><sub>Sieg</sub></td>
     <td align="center"><img src="docs/screenshots/14-rangliste-woche.png" width="210" alt="Wochenrangliste"><br><sub>Rangliste</sub></td>
   </tr>
@@ -93,6 +93,26 @@ wartet nicht, sondern macht mit der nächsten Partie weiter. Die Zeit läuft ers
   <tr>
     <td align="center"><img src="docs/screenshots/08-rueckblick.png" width="210" alt="Rückblick auf eine Runde mit Melden-Funktion"><br><sub>Rückblick auf eine Runde: Antworten beider Spieler, Fragen melden</sub></td>
     <td align="center"><img src="docs/screenshots/25-englisch.png" width="210" alt="Startseite auf Englisch"><br><sub>Die Oberfläche gibt es auch auf Englisch</sub></td>
+  </tr>
+</table>
+
+### Die besonderen Kategorien
+
+Neben Fragen mit vier Textantworten gibt es Kategorien, die anders gespielt werden. Zoom und Schätzen sind Duelle: Den Punkt entscheidet der Vergleich mit deinem Gegner.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/34-zoom.png" width="210" alt="Zoomfrage: kleiner Ausschnitt eines Fotos, darunter vier Antworten"><br><sub><b>Zoom:</b> Der Ausschnitt weitet sich …</sub></td>
+    <td align="center"><img src="docs/screenshots/35-zoom-aufloesung.png" width="210" alt="Ganzes Foto eines Chamäleons, beide Antwortzeiten an der richtigen Antwort"><br><sub>… und wer schneller richtig liegt, bekommt den Punkt.</sub></td>
+    <td align="center"><img src="docs/screenshots/40-bilderraetsel.png" width="210" alt="Gemälde Sternennacht mit vier Titeln zur Wahl"><br><sub><b>Bilderrätsel:</b> Flaggen, Wappen, Logos, Kunstwerke und mehr</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/36-reihenfolge.png" width="210" alt="Vier Filme, zwei davon sind schon nummeriert"><br><sub><b>Reihenfolge:</b> Einträge nacheinander antippen</sub></td>
+    <td align="center"><img src="docs/screenshots/37-reihenfolge-aufloesung.png" width="210" alt="Richtige Folge der Filme mit Erscheinungsjahren"><br><sub>Die Auflösung nennt die Werte.</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/38-schaetzen.png" width="210" alt="Schätzfrage mit Regler für den Preis"><br><sub><b>Schätzen:</b> Wert am Regler einstellen</sub></td>
+    <td align="center"><img src="docs/screenshots/39-schaetzen-aufloesung.png" width="210" alt="Richtiger Wert, eigener Tipp und Tipp des Gegners"><br><sub>Wer näher dran ist, bekommt den Punkt.</sub></td>
   </tr>
 </table>
 

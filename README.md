@@ -19,7 +19,7 @@ email address if you want to keep your progress or continue on a second device.
 <table>
   <tr>
     <td align="center"><img src="docs/screenshots/en/01-start.png" width="210" alt="Start page with running games"><br><sub>Start page</sub></td>
-    <td align="center"><img src="docs/screenshots/en/05-frage.png" width="210" alt="A question with four answers and a countdown"><br><sub>Question with countdown</sub></td>
+    <td align="center"><img src="docs/screenshots/en/34-zoom.png" width="210" alt="Zoom question: a small detail of a photo and four answers"><br><sub>Zoom duel</sub></td>
     <td align="center"><img src="docs/screenshots/en/07-sieg.png" width="210" alt="Victory screen with Elo gain"><br><sub>Victory</sub></td>
     <td align="center"><img src="docs/screenshots/en/14-rangliste-woche.png" width="210" alt="Weekly leaderboard"><br><sub>Leaderboard</sub></td>
   </tr>
@@ -93,6 +93,26 @@ you do not wait, you carry on with your next game. The clock only starts when yo
   <tr>
     <td align="center"><img src="docs/screenshots/en/08-rueckblick.png" width="210" alt="Review of a round with the report function"><br><sub>Round review: both players' answers, report questions</sub></td>
     <td align="center"><img src="docs/screenshots/01-start.png" width="210" alt="Start page in German"><br><sub>The interface is also available in German</sub></td>
+  </tr>
+</table>
+
+### The special categories
+
+Besides questions with four text answers there are categories that play differently. Zoom and Estimation are duels: the point is decided by comparing you with your opponent.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/en/34-zoom.png" width="210" alt="Zoom question: a small detail of a photo above four answers"><br><sub><b>Zoom:</b> the view widens …</sub></td>
+    <td align="center"><img src="docs/screenshots/en/35-zoom-aufloesung.png" width="210" alt="Full photo of a chameleon, both answer times on the correct answer"><br><sub>… and the faster correct answer wins the point.</sub></td>
+    <td align="center"><img src="docs/screenshots/en/40-bilderraetsel.png" width="210" alt="The Starry Night with four titles to choose from"><br><sub><b>Picture puzzles:</b> flags, coats of arms, logos, artworks and more</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/en/36-reihenfolge.png" width="210" alt="Four films, two of them already numbered"><br><sub><b>Ordering:</b> tap the entries one after another</sub></td>
+    <td align="center"><img src="docs/screenshots/en/37-reihenfolge-aufloesung.png" width="210" alt="Correct order of the films with their release years"><br><sub>The solution shows the values.</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/en/38-schaetzen.png" width="210" alt="Estimation question with a slider for the price"><br><sub><b>Estimation:</b> set a value with the slider</sub></td>
+    <td align="center"><img src="docs/screenshots/en/39-schaetzen-aufloesung.png" width="210" alt="Correct value, your guess and your opponent's guess"><br><sub>The closer guess wins the point.</sub></td>
   </tr>
 </table>
 
