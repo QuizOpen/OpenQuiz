@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { domainToASCII, domainToUnicode } from 'node:url';
 import { dayKey } from '@openquiz/core';
 import type { Queryable } from '../db/types';
+import type { Language } from '../messages';
 import { mergeGuestInto } from './merge';
 import { ACCOUNT_COLUMNS, mapAccount, type Account } from './account-model';
 import { insertAccountWithGeneratedNickname } from './accounts';
@@ -133,6 +134,8 @@ interface Redeemer {
    */
   currentAccountId?: string;
   userAgent?: string;
+  /** Sprache des Spitznamens, falls dabei ein neues Konto entsteht; Standard Deutsch. */
+  language?: Language;
 }
 
 /** Löst den Link aus der E-Mail ein (PWA / Browser). */
@@ -233,7 +236,7 @@ async function complete(
     account = mapAccount(rows[0]!);
     created = true;
   } else {
-    account = await insertAccountWithGeneratedNickname(tx, token.email, now, deps.rng);
+    account = await insertAccountWithGeneratedNickname(tx, token.email, now, deps.rng, redeemer.language);
     created = true;
   }
 

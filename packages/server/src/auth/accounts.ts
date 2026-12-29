@@ -1,6 +1,7 @@
 import { leaveAllClubs } from '../clubs/membership';
 import { parseAvatar, levelFromXp, requiredLevel } from '@openquiz/core';
 import type { Queryable } from '../db/types';
+import type { Language } from '../messages';
 import { ACCOUNT_COLUMNS, mapAccount, type Account } from './account-model';
 
 export { getAccount, type Account } from './account-model';
@@ -19,13 +20,14 @@ export async function insertAccountWithGeneratedNickname(
   email: string | null,
   now: Date,
   rng?: () => number,
+  language?: Language,
 ): Promise<Account> {
   for (let attempt = 0; attempt < 20; attempt++) {
     try {
       const { rows } = await db.query(
         `INSERT INTO accounts (nickname, email, created_at, last_seen_at, last_active_at)
          VALUES ($1, $2, $3, $3, $3) RETURNING ${ACCOUNT_COLUMNS}`,
-        [generateGuestNickname(rng), email, now],
+        [generateGuestNickname(rng, language), email, now],
       );
       return mapAccount(rows[0]!);
     } catch (err) {
@@ -40,12 +42,12 @@ export async function insertAccountWithGeneratedNickname(
 /** Gastkonto ohne E-Mail: ein Tipp, und es kann losgehen. Gibt das Konto und ein Sitzungs-Token zurück. */
 export async function createGuest(
   deps: AuthDeps,
-  input: { ip: string; userAgent?: string },
+  input: { ip: string; userAgent?: string; language?: Language },
 ): Promise<{ account: Account; sessionToken: string }> {
   const now = nowOf(deps);
   const { db, config } = deps;
   await consume(db, `guest:ip:${input.ip}`, config.guestsPerIpPerDay, DAY, now);
-  const account = await insertAccountWithGeneratedNickname(db, null, now, deps.rng);
+  const account = await insertAccountWithGeneratedNickname(db, null, now, deps.rng, input.language);
   const sessionToken = await createSession(db, account.id, now, config.guestSessionTtlDays, input.userAgent);
   return { account, sessionToken };
 }

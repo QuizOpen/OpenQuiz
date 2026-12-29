@@ -373,6 +373,7 @@ export function createApp(ctx: ApiContext) {
       const { account, sessionToken } = await createGuest(services.auth, {
         ip: clientIp(c),
         userAgent: c.req.header('user-agent'),
+        language: lang(c),
       });
       startSession(c, sessionToken, services.auth.config.guestSessionTtlDays);
       return c.json({ account: view(account), sessionToken }, 201);
@@ -399,6 +400,7 @@ export function createApp(ctx: ApiContext) {
           token,
           currentAccountId: c.get('account')?.id,
           userAgent: c.req.header('user-agent'),
+          language: lang(c),
         }),
       );
     })
@@ -412,6 +414,7 @@ export function createApp(ctx: ApiContext) {
           code,
           currentAccountId: c.get('account')?.id,
           userAgent: c.req.header('user-agent'),
+          language: lang(c),
         }),
       );
     })

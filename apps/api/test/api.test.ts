@@ -327,6 +327,15 @@ describe('Sprache', () => {
     expect(res.body.error.message).toMatch(/^As a guest you can play at most \d+ games at once\./);
   });
 
+  it('vergibt neue Spitznamen in der Sprache des Clients', async () => {
+    const headers = { 'accept-language': 'en' };
+    const animals = /^(Fox|Lynx|Badger|Hedgehog|Otter|Beaver|Falcon|Eagle|Owl|Raven|Wolf|Bear|Hare|Stag|Moose|Marten|Woodpecker|Crane|Stork|Penguin|Dolphin|Seal|Whale|Panda|Koala|Tiger|Puma|Gecko|Newt|Puffin)\d+$/;
+    expect((await call('POST', '/api/guest', { headers })).body.account.nickname).toMatch(animals);
+    await call('POST', '/api/auth/request', { headers, body: { email: 'neu@example.org' } });
+    const body = { email: 'neu@example.org', code: lastLogin(env.mailer).code };
+    expect((await call('POST', '/api/auth/verify-code', { headers, body })).body.account.nickname).toMatch(animals);
+  });
+
   it('schickt die Login-Mail in der gewünschten Sprache', async () => {
     await call('POST', '/api/auth/request', { headers: { 'accept-language': 'en' }, body: { email: 'en@example.org' } });
     await call('POST', '/api/auth/request', { body: { email: 'de@example.org' } });
