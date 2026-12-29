@@ -49,6 +49,20 @@ describe('Spitznamen', () => {
     expect(generateGuestNickname()).toMatch(/^\p{L}+\d{2,3}$/u);
   });
 
+  it('erzeugt Gastnamen in der Sprache des Clients', async () => {
+    expect(generateGuestNickname(() => 0, 'en')).toBe('Fox10');
+    env.deps.rng = () => 0;
+    const { account } = await createGuest(env.deps, { ip: '7.0.0.1', language: 'en' });
+    expect(account.nickname).toBe('Fox10');
+  });
+
+  it('erzeugt auch beim Registrieren ohne Gast einen Namen in der Sprache des Clients', async () => {
+    env.deps.rng = () => 0;
+    await requestLogin(env.deps, { email: 'en@example.com', ip: '7.0.0.2', language: 'en' });
+    const { account } = await redeemLink(env.deps, { token: lastLogin(env.mailer).token, language: 'en' });
+    expect(account.nickname).toBe('Fox10');
+  });
+
   it('akzeptiert gültige Namen und bereinigt Leerzeichen', () => {
     expect(validateNickname('  Quiz   Meister ')).toBe('Quiz Meister');
     expect(validateNickname('Müller-Lüdenscheid')).toBe('Müller-Lüdenscheid');

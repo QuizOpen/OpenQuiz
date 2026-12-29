@@ -1,14 +1,23 @@
+import type { Language } from '../messages';
 import { AuthError } from './errors';
 
-const ANIMALS = [
-  'Fuchs', 'Luchs', 'Dachs', 'Igel', 'Otter', 'Biber', 'Falke', 'Adler', 'Uhu', 'Rabe',
-  'Wolf', 'Bär', 'Hase', 'Hirsch', 'Elch', 'Marder', 'Specht', 'Kranich', 'Storch', 'Pinguin',
-  'Delfin', 'Seehund', 'Wal', 'Panda', 'Koala', 'Tiger', 'Puma', 'Gecko', 'Molch', 'Kauz',
-];
+const ANIMALS: Record<Language, readonly string[]> = {
+  de: [
+    'Fuchs', 'Luchs', 'Dachs', 'Igel', 'Otter', 'Biber', 'Falke', 'Adler', 'Uhu', 'Rabe',
+    'Wolf', 'Bär', 'Hase', 'Hirsch', 'Elch', 'Marder', 'Specht', 'Kranich', 'Storch', 'Pinguin',
+    'Delfin', 'Seehund', 'Wal', 'Panda', 'Koala', 'Tiger', 'Puma', 'Gecko', 'Molch', 'Kauz',
+  ],
+  en: [
+    'Fox', 'Lynx', 'Badger', 'Hedgehog', 'Otter', 'Beaver', 'Falcon', 'Eagle', 'Owl', 'Raven',
+    'Wolf', 'Bear', 'Hare', 'Stag', 'Moose', 'Marten', 'Woodpecker', 'Crane', 'Stork', 'Penguin',
+    'Dolphin', 'Seal', 'Whale', 'Panda', 'Koala', 'Tiger', 'Puma', 'Gecko', 'Newt', 'Puffin',
+  ],
+};
 
-/** Automatischer Gast-Spitzname wie „Fuchs42". */
-export function generateGuestNickname(rng: () => number = Math.random): string {
-  const animal = ANIMALS[Math.floor(rng() * ANIMALS.length)]!;
+/** Automatischer Gast-Spitzname wie „Fuchs42“, auf Englisch „Fox42“. */
+export function generateGuestNickname(rng: () => number = Math.random, language: Language = 'de'): string {
+  const animals = ANIMALS[language];
+  const animal = animals[Math.floor(rng() * animals.length)]!;
   const number = Math.floor(rng() * 900) + 10; // 10..909
   return `${animal}${number}`;
 }
