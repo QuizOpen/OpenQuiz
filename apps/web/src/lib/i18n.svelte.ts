@@ -40,6 +40,12 @@ const de = {
   'footer.imprint': 'Impressum',
   'footer.privacy': 'Datenschutz',
   'footer.rules': 'Spielregeln und Funktionen',
+  'footer.android': 'Android-App bei Google Play',
+  'play.title': 'OpenQuiz gibt es als Android-App',
+  'play.link': 'Bei Google Play holen',
+  'play.guest': 'Du spielst als Gast? Damit deine Partien mitkommen:',
+  'play.guestLink': 'Konto vorher sichern',
+  'play.close': 'Hinweis schließen',
   'legal.notConfigured': 'Der Betreiber dieser Instanz hat seine Angaben noch nicht hinterlegt.',
 
   // Benutzermenü
@@ -668,6 +674,12 @@ const en: Record<Key, Msg> = {
   'footer.imprint': 'Legal notice',
   'footer.privacy': 'Privacy',
   'footer.rules': 'Rules and features',
+  'footer.android': 'Android app on Google Play',
+  'play.title': 'OpenQuiz is available as an Android app',
+  'play.link': 'Get it on Google Play',
+  'play.guest': 'Playing as a guest? To take your games with you:',
+  'play.guestLink': 'secure your account first',
+  'play.close': 'Close this notice',
   'legal.notConfigured': 'The operator of this instance has not yet provided their details.',
 
   'menu.nickname': 'Nickname',

@@ -278,7 +278,8 @@ Bild, nach deiner Antwort auch Titel und Link zur Vorlage.
   hinzufügen. Dann benachrichtigt sie dich per Web-Push, sobald du dran bist, eine Einladung angenommen wurde oder
   eine Partie zu Ende ist. Im Benutzermenü schaltest du die Benachrichtigungen ein und aus. Ist auf demselben Gerät
   die Android-App installiert, überlässt Chrome ihr die Benachrichtigungen, damit sie nicht doppelt kommen.
-- **Android-App:** Dieselbe Oberfläche als App, in zwei Varianten: `fdroid` ohne jede Google-Bibliothek (die App
+- **Android-App:** Es gibt sie bei
+  [Google Play](https://play.google.com/store/apps/details?id=de.openquiz.app.play). Dieselbe Oberfläche als App, in zwei Varianten: `fdroid` ohne jede Google-Bibliothek (die App
   fragt im Hintergrund etwa alle 15 Minuten nach) und `play` mit Firebase-Benachrichtigungen. Beim Öffnen der App
   verschwinden ihre Benachrichtigungen. Die App verbindet sich
   ohne weitere Einstellung mit [www.openquiz.de](https://www.openquiz.de); in den Einstellungen trägst du eine andere Instanz ein.
