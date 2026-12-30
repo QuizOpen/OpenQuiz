@@ -6,6 +6,7 @@
   import { session } from '#lib/session.svelte.ts';
   import NotifyButton from '#lib/NotifyButton.svelte';
   import NotifyPrompt from '#lib/NotifyPrompt.svelte';
+  import PlayHint from '#lib/PlayHint.svelte';
   import { notifications, watchTurns } from '#lib/notifications.svelte.ts';
   import ClubsCard from '#lib/ClubsCard.svelte';
   import ClubInvitations from '#lib/ClubInvitations.svelte';
@@ -214,6 +215,8 @@
       </div>
     {/if}
     {#if error || loadError}<p class="error last">{error || loadError}</p>{/if}
+
+    <PlayHint guest={session.account.isGuest && (session.account.gamesPlayed > 0 || games.length > 0)} />
 
     {#if session.account.isGuest && (session.account.gamesPlayed >= 1 || atGuestLimit)}
       <div class="card stack">

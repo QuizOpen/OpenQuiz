@@ -7,8 +7,12 @@
   import LangSwitch from '#lib/LangSwitch.svelte';
   import { APP_VERSION, REPOSITORY_URL } from '#lib/version.ts';
   import { rulesPath, t } from '#lib/i18n.svelte.ts';
-  import { serverUrl } from '#lib/api.ts';
+  import { APP_MODE, DEFAULT_APP_SERVER, serverUrl } from '#lib/api.ts';
+  import { offersPlayApp, PLAY_URL } from '#lib/play-store.ts';
+  import PlayIcon from '#lib/PlayIcon.svelte';
   let { children } = $props();
+  // Nicht in der App selbst: Wer sie nutzt, hat sie schon, und die F-Droid-Fassung wirbt nicht für Google Play.
+  const playLink = !APP_MODE && (import.meta.env.DEV || offersPlayApp(location.hostname, DEFAULT_APP_SERVER));
 
   // Android öffnet Anmeldelinks, Einladungslinks und Benachrichtigungen in der App; hier geht es zur passenden Seite.
   onMount(() => {
@@ -27,6 +31,9 @@
   </header>
   {@render children()}
   <footer class="muted">
+    {#if playLink}
+      <p class="android"><a href={PLAY_URL} rel="noopener"><PlayIcon />{t('footer.android')}</a></p>
+    {/if}
     <nav class="row legal" aria-label={`${t('footer.imprint')} / ${t('footer.privacy')}`}>
       <a href="/impressum">{t('footer.imprint')}</a>
       <a href="/datenschutz">{t('footer.privacy')}</a>
@@ -46,7 +53,9 @@
   .word strong { font-size: 1.2rem; font-weight: 600; letter-spacing: 0.03em; }
   .word span { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--primary); white-space: nowrap; }
   .legal { justify-content: center; gap: 1rem; margin-bottom: 0.25rem; }
-  .legal a, .rules a, .version { color: inherit; }
+  .legal a, .rules a, .android a, .version { color: inherit; }
+  .android { margin: 0 0 0.5rem; }
+  .android a { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 32px; }
   .rules { margin: 0 0 0.25rem; }
   .tools { gap: 0.25rem; align-items: center; min-width: 0; }
   .brand img { display: block; }

@@ -37,6 +37,8 @@ Offene **Clubeinladungen** stehen als eigene Karte „Einladungen“ zwischen �
 
 Bedingte Hinweise (Konto sichern, Benachrichtigungen erlauben, laufende Gegnersuche) bleiben, wo sie heute sind, direkt unter „Spielen“ beziehungsweise „Du bist dran“.
 
+Zu den bedingten Hinweisen gehört auch der auf die Android-App bei Google Play: nur im Browser auf Android, nur auf der Instanz, mit der sich die App verbindet, nicht bei installierter App (soweit Chrome das sagen kann) und nach dem Wegklicken nie wieder. Eine automatische Weiterleitung zum Store gibt es nicht: Sie finge Einladungs- und Anmeldelinks ab, und ein Gastkonto aus dem Browser kommt nicht von selbst in die App mit. Im Footer steht der Verweis für alle Geräte.
+
 Die Erinnerung an Benachrichtigungen bleibt auf der Startseite, solange sie im Browser ausgeschaltet sind: Wartet man auf einen Gegner und wurde noch nie gefragt, als Hinweiskasten mit Begründung, sonst als einzelner Knopf „Benachrichtigungen aktivieren“. Sie ist wichtig, weil man sonst den eigenen Zug verpasst; das Benutzermenü allein reicht dafür nicht.
 
 **Es entfällt auf der Startseite:**

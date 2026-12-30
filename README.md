@@ -256,7 +256,8 @@ shown with the picture, and after your answer also the title and a link to the o
   then notifies you by Web Push when it is your turn, an invitation has been accepted or a game has ended. You switch
   notifications on and off in the user menu. If the Android app is installed on the same device, Chrome leaves the
   notifications to the app, so you do not get them twice.
-- **Android app:** the same interface as an app, in two flavours: `fdroid` without any Google library (the app checks in
+- **Android app:** available on
+  [Google Play](https://play.google.com/store/apps/details?id=de.openquiz.app.play). It is the same interface as an app, in two flavours: `fdroid` without any Google library (the app checks in
   the background about every 15 minutes) and `play` with Firebase notifications. Opening the app clears its
   notifications. The app connects to
   [www.openquiz.de](https://www.openquiz.de) without any setup; you can enter another instance in the settings. Building
