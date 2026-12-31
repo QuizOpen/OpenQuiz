@@ -431,8 +431,8 @@ s_fdroid_mr() {
   sed -e '/^#/d' -e "s/@VERSION_CODE@/$VERSION_CODE/g" -e "s/@VERSION@/$VERSION/g" -e "s/@COMMIT@/$commit_hash/g" fdroid/de.openquiz.app.yml >"$yml"
   grep -n -E 'AuthorName|versionName|versionCode|commit:|APP_VERSION|CurrentVersion' "$yml" | sed 's/^/    /'
   printf '\n'
-  warn "Rechne mit Rückfragen im Merge Request: Die Vorlage installiert Node per apt, die App braucht Node 24."
-  note "Die F-Droid-Buildmaschine hat vermutlich ein älteres Node; die Reviewer sagen dir, wie sie es lösen wollen."
+  warn "Rechne mit Rückfragen im Merge Request: Die Vorlage lädt Node als fertiges Archiv von nodejs.org (mit Prüfsumme)."
+  note "Debian auf der F-Droid-Buildmaschine hat nur Node 20, die App braucht Node 24."
   git -C "$FDROIDDATA_DIR" add metadata/de.openquiz.app.yml
   git -C "$FDROIDDATA_DIR" commit -q -m "New app: OpenQuiz" || note "Nichts Neues zu committen."
   if confirm "Branch jetzt zu GitLab pushen?"; then
@@ -441,7 +441,7 @@ s_fdroid_mr() {
   fi
   open_url "https://gitlab.com/$GITLAB_USER/fdroiddata/-/merge_requests/new?merge_request%5Bsource_branch%5D=de.openquiz.app"
   step "Titel: New app: OpenQuiz. Abstract schreiben (Funktionen, Screenshots, warum es die App gibt) und die Checkliste abhaken."
-  step "Ehrlich begründen, was die Checkliste nicht erfüllt: unter drei Monate öffentliche Entwicklung (Quality 6), keine reproduzierbaren"
+  step "Ehrlich begründen, was die Checkliste nicht erfüllt: unter sechs Monate öffentliche Entwicklung (Quality 6), keine reproduzierbaren"
   step "  Builds (keine signierten Release-APKs), kein Auto-Update (die Version kommt aus dem Git-Tag, nicht aus einer Datei)."
   step "Fork öffentlich, Branch nicht geschützt (GitLab: Einstellungen → Repository → Branch-Regeln)."
   step "Ziel-Branch: fdroid/fdroiddata master. Merge Request erstellen."
