@@ -222,7 +222,11 @@ F-Droid vergleicht seinen Nachbau mit unserer signierten APK und liefert bei Üb
 - F-Droid hat einen eigenen Signaturschlüssel, getrennt vom Upload-Schlüssel für Play. Er muss dauerhaft erhalten
   bleiben: Geht er verloren, gibt es für installierte Apps keine Updates mehr.
   ```bash
-  keytool -genkeypair -v -keystore ~/.openquiz-signing/openquiz-fdroid.jks -alias openquiz -keyalg RSA -keysize 4096 -validity 10000
+  # Ohne lokales JDK: keytool aus dem Container. Das Schlüsselpasswort ist gleich dem Passwort der Datei.
+  mkdir -p ~/.openquiz-signing
+  docker run --rm -it --user "$(id -u):$(id -g)" -e HOME=/tmp -v ~/.openquiz-signing:/k \
+    registry.gitlab.com/fdroid/fdroidserver:buildserver-trixie \
+    keytool -genkeypair -keystore /k/openquiz-fdroid.jks -alias openquiz -keyalg RSA -keysize 4096 -validity 10000
   ```
 - Sein SHA-256-Fingerabdruck steht im F-Droid-Eintrag (`AllowedAPKSigningKeys`) und muss auf dem Server in
   `ANDROID_CERT_SHA256` stehen, damit Einladungslinks die App öffnen.
