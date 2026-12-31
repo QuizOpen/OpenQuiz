@@ -1,11 +1,12 @@
-# Vorlage für den F-Droid-Metadateneintrag (Merge Request an fdroiddata). `scripts/store-setup.sh` (Stufe 4) setzt
-# die Platzhalter ein: @VERSION@ (z. B. 1.10.4), @VERSION_CODE@ (major * 10000 + minor * 100 + patch, siehe docs/release.md)
-# und @COMMIT@ (voller Hash des Release-Tags; F-Droid verlangt den Hash, kein Tag).
+# Vorlage für den F-Droid-Metadateneintrag (Merge Request an fdroiddata). `scripts/fdroid-recipe.sh` setzt die Platzhalter
+# ein: @VERSION@ (z. B. 1.10.4), @VERSION_CODE@ (major * 10000 + minor * 100 + patch, siehe docs/release.md), @COMMIT@
+# (voller Hash des Tags fdroid-v…; F-Droid verlangt den Hash, kein Tag) und @CERT_SHA256@ (unser Signaturzertifikat).
 # Node kommt als offizielles Archiv mit Prüfsumme, weil Debian auf der F-Droid-Buildmaschine nur Node 20 hat und das
 # Projekt Node 24 braucht. Eine neue Node-Version wird hier von Hand eingetragen (Summe: SHASUMS256.txt auf nodejs.org).
-# Die Version steht nicht in einer Datei, sondern kommt als APP_VERSION aus dem Git-Tag. F-Droid kann den versionCode nicht
-# aus dem Tag-Namen berechnen (der Job checkupdates scheitert dann): AutoUpdateMode und UpdateCheckMode bleiben None, und
-# diese Datei wird pro Release von Hand nachgezogen.
+# Reproduzierbarer Build: F-Droid baut selbst, vergleicht mit der APK unter `Binaries` und veröffentlicht diese mit
+# unserer Signatur. Weicht sie ab oder fehlt sie, erscheint die Version nicht (docs/android.md).
+# Updates: Die CI legt je Release den Tag fdroid-v… mit apps/android/version.properties an (scripts/fdroid-tag.sh).
+# Daraus liest F-Droid die neue Version und ergänzt den Eintrag selbst.
 Categories:
   - Educational Game
 License: AGPL-3.0-or-later
@@ -19,6 +20,7 @@ AutoName: OpenQuiz
 
 RepoType: git
 Repo: https://github.com/QuizOpen/OpenQuiz.git
+Binaries: https://github.com/QuizOpen/OpenQuiz/releases/download/v%v/openquiz-%v.apk
 
 Builds:
   - versionName: @VERSION@
@@ -36,13 +38,17 @@ Builds:
     gradle:
       - fdroid
     prebuild:
-      - echo APP_VERSION=@VERSION@ >> ../gradle.properties
+      - export APP_VERSION=$$VERSION$$
+      - echo APP_VERSION=$$VERSION$$ >> ../gradle.properties
       - cd ../../../..
       - npm run sync -w @openquiz/android
     scandelete:
       - node_modules
 
-AutoUpdateMode: None
-UpdateCheckMode: None
+AllowedAPKSigningKeys: @CERT_SHA256@
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags ^fdroid-v\d+\.\d+\.\d+$
+UpdateCheckData: apps/android/version.properties|versionCode=(\d+)|.|versionName=(\S+)
 CurrentVersion: @VERSION@
 CurrentVersionCode: @VERSION_CODE@
