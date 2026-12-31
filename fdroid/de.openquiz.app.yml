@@ -3,8 +3,9 @@
 # und @COMMIT@ (voller Hash des Release-Tags; F-Droid verlangt den Hash, kein Tag).
 # Node kommt als offizielles Archiv mit Prüfsumme, weil Debian auf der F-Droid-Buildmaschine nur Node 20 hat und das
 # Projekt Node 24 braucht. Eine neue Node-Version wird hier von Hand eingetragen (Summe: SHASUMS256.txt auf nodejs.org).
-# Die Version steht nicht in einer Datei, sondern kommt als APP_VERSION aus dem Git-Tag. Deshalb kann F-Droid sie nicht
-# selbst auslesen: AutoUpdateMode bleibt None, und diese Datei wird pro Release von Hand nachgezogen.
+# Die Version steht nicht in einer Datei, sondern kommt als APP_VERSION aus dem Git-Tag. F-Droid kann den versionCode nicht
+# aus dem Tag-Namen berechnen (der Job checkupdates scheitert dann): AutoUpdateMode und UpdateCheckMode bleiben None, und
+# diese Datei wird pro Release von Hand nachgezogen.
 Categories:
   - Educational Game
 License: AGPL-3.0-or-later
@@ -42,6 +43,6 @@ Builds:
       - node_modules
 
 AutoUpdateMode: None
-UpdateCheckMode: Tags
+UpdateCheckMode: None
 CurrentVersion: @VERSION@
 CurrentVersionCode: @VERSION_CODE@
