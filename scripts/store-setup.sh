@@ -394,7 +394,7 @@ s_play_account() {
 
 s_fdroid_fork() {
   stage "F-Droid: Fork des Metadaten-Repositorys"
-  say "F-Droid baut die App selbst aus dem Quellcode und signiert sie mit eigenem Schlüssel."
+  say "F-Droid baut die App selbst aus dem Quellcode und veröffentlicht unsere signierte APK, wenn beide übereinstimmen."
   say "Du reichst nur einen Metadaten-Eintrag ein: als Merge Request an gitlab.com/fdroid/fdroiddata."
   open_url "https://gitlab.com/users/sign_in"
   step "Bei GitLab anmelden oder ein Konto anlegen."
@@ -419,8 +419,16 @@ s_fdroid_mr() {
   stage "F-Droid: Eintrag schreiben und Merge Request stellen"
   local yml="$FDROIDDATA_DIR/metadata/de.openquiz.app.yml"
   local commit_hash
-  commit_hash="$(git rev-parse "$LATEST_TAG^{commit}")"
+  commit_hash="$(git rev-parse --verify --quiet "refs/tags/fdroid-$LATEST_TAG^{commit}" || true)"
+  if [[ -z "$commit_hash" ]]; then
+    warn "Den Tag fdroid-$LATEST_TAG gibt es nicht. Er entsteht beim Release (CI) oder mit: scripts/fdroid-tag.sh $VERSION"
+    exit 1
+  fi
   say "Vorlage: fdroid/de.openquiz.app.yml, eingesetzt wird $LATEST_TAG (versionCode $VERSION_CODE, Commit $commit_hash)."
+  say "F-Droid veröffentlicht unsere signierte APK, wenn sein Nachbau mit ihr übereinstimmt (docs/android.md). Sie muss"
+  say "vorher am GitHub-Release $LATEST_TAG hängen: scripts/fdroid-build.sh $VERSION, dann gh release upload."
+  ask_fp FDROID_CERT_SHA256 "SHA-256 deines F-Droid-Schlüssels (gibt scripts/fdroid-build.sh aus):"
+  save FDROID_CERT_SHA256 "$FDROID_CERT_SHA256"
   # F-Droid verlangt den vollen Hash im Feld commit, kein Tag. Die Fastlane-Dateien müssen in diesem Stand liegen.
   local meta=fastlane/metadata/android
   for f in "$meta/en-US/title.txt" "$meta/en-US/short_description.txt" "$meta/en-US/full_description.txt" "$meta/en-US/images/icon.png" "$meta/en-US/changelogs/$VERSION_CODE.txt"; do
@@ -428,11 +436,11 @@ s_fdroid_mr() {
   done
   git -C "$FDROIDDATA_DIR" checkout -q -B de.openquiz.app
   # Die Kommentare der Vorlage (deutsch, für uns) kommen nicht in den Merge Request.
-  sed -e '/^#/d' -e "s/@VERSION_CODE@/$VERSION_CODE/g" -e "s/@VERSION@/$VERSION/g" -e "s/@COMMIT@/$commit_hash/g" fdroid/de.openquiz.app.yml >"$yml"
-  grep -n -E 'AuthorName|versionName|versionCode|commit:|APP_VERSION|CurrentVersion' "$yml" | sed 's/^/    /'
+  scripts/fdroid-recipe.sh "$VERSION" "$FDROID_CERT_SHA256" >"$yml"
+  grep -n -E 'AuthorName|versionName|versionCode|commit:|APP_VERSION|AllowedAPKSigningKeys|CurrentVersion' "$yml" | sed 's/^/    /'
   printf '\n'
-  warn "Rechne mit Rückfragen im Merge Request: Die Vorlage installiert Node per apt, die App braucht Node 24."
-  note "Die F-Droid-Buildmaschine hat vermutlich ein älteres Node; die Reviewer sagen dir, wie sie es lösen wollen."
+  warn "Rechne mit Rückfragen im Merge Request: Die Vorlage lädt Node als fertiges Archiv von nodejs.org (mit Prüfsumme)."
+  note "Debian auf der F-Droid-Buildmaschine hat nur Node 20, die App braucht Node 24."
   git -C "$FDROIDDATA_DIR" add metadata/de.openquiz.app.yml
   git -C "$FDROIDDATA_DIR" commit -q -m "New app: OpenQuiz" || note "Nichts Neues zu committen."
   if confirm "Branch jetzt zu GitLab pushen?"; then
@@ -441,8 +449,7 @@ s_fdroid_mr() {
   fi
   open_url "https://gitlab.com/$GITLAB_USER/fdroiddata/-/merge_requests/new?merge_request%5Bsource_branch%5D=de.openquiz.app"
   step "Titel: New app: OpenQuiz. Abstract schreiben (Funktionen, Screenshots, warum es die App gibt) und die Checkliste abhaken."
-  step "Ehrlich begründen, was die Checkliste nicht erfüllt: unter drei Monate öffentliche Entwicklung (Quality 6), keine reproduzierbaren"
-  step "  Builds (keine signierten Release-APKs), kein Auto-Update (die Version kommt aus dem Git-Tag, nicht aus einer Datei)."
+  step "Ehrlich begründen, was die Checkliste nicht erfüllt: unter sechs Monate öffentliche Entwicklung (Quality 6)."
   step "Fork öffentlich, Branch nicht geschützt (GitLab: Einstellungen → Repository → Branch-Regeln)."
   step "Ziel-Branch: fdroid/fdroiddata master. Merge Request erstellen."
   step "Die Pipeline (Lint, Schema) muss grün werden; Reviewer melden sich dort. Das dauert Tage bis Wochen."
@@ -676,9 +683,9 @@ s_fingerprints() {
   ask_fps PLAY_CERT_SHA256 "SHA-256 aller App-Signaturschlüssel:"
   save PLAY_CERT_SHA256 "$PLAY_CERT_SHA256"
   printf '\n'
-  say "F-Droid signiert mit eigenem Schlüssel, den es erst nach der ersten Veröffentlichung gibt (Seite f-droid.org/packages/de.openquiz.app,"
-  say "Abschnitt „Signatur“). Ist die App dort schon online, trage ihn jetzt ein, sonst lass es leer und starte später mit START_AT=13."
-  ask_fp FDROID_CERT_SHA256 "SHA-256 der F-Droid-Signatur (Enter: überspringen):" 0
+  say "F-Droid liefert die APK mit unserem F-Droid-Schlüssel aus (scripts/fdroid-build.sh gibt den Fingerabdruck aus)."
+  note "Er steht in der Form AB:CD:… hier; gibt es ihn noch nicht, leer lassen und später mit START_AT=13 nachtragen."
+  ask_fp FDROID_CERT_SHA256 "SHA-256 des F-Droid-Schlüssels (Enter: überspringen):" 0
   local list="$PLAY_CERT_SHA256,$UPLOAD_CERT_SHA256"
   [[ -n "${FDROID_CERT_SHA256:-}" ]] && list+=",$FDROID_CERT_SHA256"
   [[ -n "${FDROID_CERT_SHA256:-}" ]] && save FDROID_CERT_SHA256 "$FDROID_CERT_SHA256"
@@ -731,8 +738,8 @@ s_publish() {
   fi
   step "Die Prüfung dauert meist einige Tage."
   printf '\n'
-  say "Bleibt noch: Merge Request bei F-Droid beobachten, und nach dessen Veröffentlichung den F-Droid-Fingerabdruck nachtragen:"
-  say "  START_AT=13 scripts/store-setup.sh"
+  say "Bleibt noch: Merge Request bei F-Droid beobachten. Ab dann hängt zu jedem Release die signierte APK am GitHub-Release"
+  say "(docs/release.md); den Rest erledigt F-Droid selbst."
 }
 
 init_context

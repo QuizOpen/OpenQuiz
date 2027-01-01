@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bump, fromDescribe, levelFromLabels } from '../version.ts';
+import { bump, fromDescribe, levelFromLabels, versionProperties } from '../version.ts';
 
 describe('bump', () => {
   it('beginnt ohne bisherige Version bei 1.1.0', () => {
@@ -13,6 +13,17 @@ describe('bump', () => {
   });
   it('weist Unsinn zurück', () => {
     expect(() => bump('1.2', 'patch')).toThrow();
+  });
+});
+
+describe('versionProperties', () => {
+  it('nennt Version und versionCode', () => {
+    expect(versionProperties('1.38.0')).toBe('versionName=1.38.0\nversionCode=13800\n');
+    expect(versionProperties('2.0.7')).toBe('versionName=2.0.7\nversionCode=20007\n');
+  });
+  it('weist Versionen zurück, die die Reihenfolge brechen', () => {
+    expect(() => versionProperties('1.100.0')).toThrow();
+    expect(() => versionProperties('1.2.3+4.gabc1234')).toThrow();
   });
 });
 

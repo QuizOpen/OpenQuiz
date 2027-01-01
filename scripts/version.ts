@@ -3,6 +3,7 @@
 //
 //   node scripts/version.ts        Version dieses Checkouts: genau auf einem Tag `0.3.1`, sonst `0.3.1+4.gabc1234`
 //   node scripts/version.ts next   Version des nächsten Releases (nur in der CI, braucht gh und alle Tags)
+//   node scripts/version.ts properties 1.2.3   Inhalt von apps/android/version.properties (scripts/fdroid-tag.sh)
 //
 // Die Datei läuft ohne Build unter Node 24 (Typen werden entfernt) und wird von apps/web/vite.config.ts importiert.
 import { execFileSync } from 'node:child_process';
@@ -36,6 +37,18 @@ export function bump(current: string | null, level: Level): string {
   if (level === 'major') return `${major + 1}.0.0`;
   if (level === 'minor') return `${major}.${minor + 1}.0`;
   return `${major}.${minor}.${patch + 1}`;
+}
+
+/**
+ * Inhalt von `apps/android/version.properties`, aus der F-Droid Version und versionCode liest. Der versionCode folgt
+ * derselben Regel wie in apps/android/android/app/build.gradle (docs/release.md).
+ */
+export function versionProperties(version: string): string {
+  const m = /^(\d+)\.(\d+)\.(\d+)$/.exec(version);
+  if (!m) throw new Error(`Keine Version: ${version}`);
+  const [major, minor, patch] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  if (minor > 99 || patch > 99) throw new Error(`Minor und Patch dürfen nicht über 99 liegen: ${version}`);
+  return `versionName=${version}\nversionCode=${major * 10000 + minor * 100 + patch}\n`;
 }
 
 /** Aus der Ausgabe von `git describe --long [--dirty]` die Anzeige-Version machen. */
@@ -99,5 +112,7 @@ export function nextVersion(): string {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  console.log(process.argv[2] === 'next' ? nextVersion() : currentVersion());
+  const [command, argument = ''] = process.argv.slice(2);
+  if (command === 'properties') process.stdout.write(versionProperties(argument));
+  else console.log(command === 'next' ? nextVersion() : currentVersion());
 }

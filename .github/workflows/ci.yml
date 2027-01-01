@@ -104,6 +104,15 @@ jobs:
         run: |
           gh release view "v$VERSION" >/dev/null 2>&1 ||
             gh release create "v$VERSION" --target "$GITHUB_SHA" --title "v$VERSION" --generate-notes
+      # F-Droid liest die Version aus einer Datei: zweiter Tag fdroid-v… mit apps/android/version.properties auf keinem
+      # Branch (docs/release.md). Bei einem erneuten Lauf entsteht derselbe Commit, der Push ändert dann nichts.
+      - name: Tag für F-Droid anlegen
+        env:
+          VERSION: ${{ steps.next.outputs.version }}
+        run: |
+          git fetch --tags origin
+          scripts/fdroid-tag.sh "$VERSION"
+          git push origin "refs/tags/fdroid-v$VERSION"
 
   # Baut das Image. Bei einem Release (grüne Tests, gesetzter Tag) wird es zusätzlich in der GitHub
   # Container Registry veröffentlicht (ghcr.io/<owner>/<repo>, Tags: latest, die Version und sha-<commit>).
