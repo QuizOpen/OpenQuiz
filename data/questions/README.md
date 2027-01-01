@@ -100,7 +100,8 @@ Frage diese Fassung (Liste: `scripts/questions/data/obmanns-tausch.txt`). Die ei
 `de-quiz.json` bleiben dabei bis auf zwei unverändert.
 Ebenso spielt `0026_food_questions.sql` die Fragen aus `de-food.json` und `en-food.json` ein, und
 `0034_sport_questions.sql` die aus `de-sport.json` und `en-sport.json`, `0042_compare_questions.sql` die aus
-`de-compare.json` und `en-compare.json` und `0047_order_questions.sql` die aus `de-order.json` und `en-order.json`.
+`de-compare.json` und `en-compare.json` und `0047_order_questions.sql` die aus `de-order.json` und `en-order.json`. `0061_popkultur_questions.sql` die aus
+`de-popkultur.json` und `en-popkultur.json`.
 
 ## Zusätzliche Fragen
 
@@ -111,6 +112,7 @@ Jede Frage trägt ihre Quelle im Feld `source`.
 | `de-extra.json` / `en-extra.json` | 140 / 166 | Eigene Fragen (Schwerpunkt Deutschland/DACH, Olympia, Fußball-WM), Fakten anhand Wikipedia geprüft | CC BY-SA 4.0 |
 | `de-quiz.json` / `en-quiz.json` | 436 / 394 | Eigene Fragen nach festen Mustern (Nachbarländer und Landgrenzen, fehlende Hauptstädte, Elementsymbole und -namen, Regie, „In welchem Film nicht?“, Interpreten, Erscheinungsjahre, Autoren, „Welches Buch nicht?“, Erfinder, Herkunft von Speisen und Instrumenten, Rekorde und Flüsse, Tierfakten, Amtssprachen, Serienhauptrollen), gegen vorhandene Fragen auf Dubletten geprüft; erzeugt mit `scripts/questions/quiz_build.py` | CC BY-SA 4.0 |
 | `de-food.json` / `en-food.json` | 128 / 112 | Eigene Fragen zu Essen und Trinken (Cocktails und Zutaten, Biermarken und Bierwissen, Käse, Wein, Kaffee, Küchenbegriffe, Saucen, regionale Namen in Deutschland, Österreich und der Schweiz – diese nur deutsch), erzeugt mit `scripts/questions/food_build.py` | CC BY-SA 4.0 |
+| `de-popkultur.json` / `en-popkultur.json` | 88 / 62 | Eigene Fragen zu Internet-Memes, viralen Trends, Games, Serien und Netzsprache, dazu nur deutsch Kultsprüche, Fernsehen, Werbung und Jugendwörter (Kategorien Kunst & Kultur, Politik & Gesellschaft, Film & TV); erzeugt mit `scripts/questions/popkultur_build.py` | CC BY-SA 4.0 |
 | `de-sport.json` / `en-sport.json` | 319 / 230 | Eigene Sportfragen (Mannschaftsgrößen, Zählweise, Spielzeiten, Maße und Gewichte, Begriffe, Ursprung, Trophäen, Stadien, Rennstrecken, Vereinsspitznamen – diese überwiegend nur deutsch –, Sportlerinnen und Sportler), ohne Austragungsorte Olympischer Spiele und ohne Sieger und Gastgeber der Fußball-WM der Männer; erzeugt mit `scripts/questions/sport_build.py` | CC BY-SA 4.0 |
 | `de-order.json` / `en-order.json` | 322 / 322 | Reihenfolge-Fragen aus [Wikidata](https://www.wikidata.org), Tiergewichte aus [EltonTraits 1.0](https://doi.org/10.6084/m9.figshare.c.3306933) (je zur Hälfte nach Jahreszahlen – Filme, Bücher, Spiele, Gemälde, Personen, Ereignisse, Bauwerke, Firmen, Kanzler, Präsidenten – und nach Größen – Höhen von Bergen und Bauwerken, Flächen von Ländern und Inseln, Einwohnerzahlen, Flusslängen, Filmlängen, Tiergewichte, Ordnungszahlen, Planeten, Lage von Städten), erzeugt mit `scripts/questions/order_build.py` | CC0 1.0 |
 | `de-compare.json` / `en-compare.json` | 384 / 383 | Fragen zum Vergleichen und Schätzen (Was erschien zuerst? Wie hoch ist …? Welches Land hat die meisten Einwohner?), Themen ausgewählt, Jahre und Zahlen aus [Wikidata](https://www.wikidata.org) (Stand 22.12.2026); erzeugt mit `scripts/questions/compare_build.py` | CC0 1.0 |

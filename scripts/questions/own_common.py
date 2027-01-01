@@ -30,7 +30,7 @@ def quoted(s):
 
 
 # In dieser Reihenfolge kamen die Dateien mit eigenen Fragen dazu: Spätere weichen den früheren, nicht umgekehrt
-OWN_FILES = ('food', 'sport', 'compare')
+OWN_FILES = ('food', 'sport', 'compare', 'popkultur')
 
 
 def load_existing(out, lang, skip, tokenize):
