@@ -45,6 +45,6 @@ YOUR DATA
 • Notifications ("It's your turn") are optional and can be switched off at any time
 • Delete your account whenever you like (menu → Delete account)
 
-The source code is licensed under AGPL-3.0-or-later, the questions under CC BY-SA 4.0. You can switch servers or run your own instance.
+The source code is licensed under AGPL-3.0-or-later. Question licences depend on the source (our own questions: CC BY-SA 4.0). You can switch servers or run your own instance.
 
 More info: www.openquiz.de

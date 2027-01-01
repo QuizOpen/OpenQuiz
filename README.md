@@ -263,7 +263,8 @@ rounds whose category is chosen afterwards. Approving it also resolves the open 
   </tr>
 </table>
 
-The questions are licensed under **CC BY-SA 4.0**, like the Open Trivia DB collection from which many of them come.
+Our own questions are licensed under **CC BY-SA 4.0**, like the Open Trivia DB collection from which many others come.
+Questions from third-party sources keep their own licence, and for several files the rights are unclear ([License](#license)).
 The images of the picture puzzles come from Wikimedia Commons (flags, coats of arms, logos, works of art; the latter
 picked through Wikidata) and from [Natural Earth](https://www.naturalearthdata.com/) (country outlines). They are in the
 public domain, except for a few coats of arms under CC BY-SA, which name author and licence below the image. The street

@@ -10,4 +10,4 @@ OpenQuiz ist ein freies, rundenbasiertes Quizspiel. Tritt gegen Freunde per Einl
 
 Benachrichtigungen werden bei dieser Version im Hintergrund abgefragt (etwa alle 15 Minuten).
 
-Quellcode: AGPL-3.0-or-later, Fragen: CC BY-SA 4.0.
+Quellcode: AGPL-3.0-or-later. Die Lizenz der Fragen hängt von der Quelle ab (eigene Fragen: CC BY-SA 4.0).

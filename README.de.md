@@ -266,7 +266,8 @@ zur Frage erledigt.
   </tr>
 </table>
 
-Die Fragen stehen unter **CC BY-SA 4.0**, genau wie der Open-Trivia-DB-Bestand, aus dem ein großer Teil stammt.
+Eigene Fragen stehen unter **CC BY-SA 4.0**, genau wie der Open-Trivia-DB-Bestand, aus dem viele weitere stammen.
+Fragen aus fremden Quellen behalten deren Lizenz, bei mehreren Dateien ist die Rechtelage unklar ([Lizenz](#lizenz)).
 Die Bilder der Bilderrätsel stammen von Wikimedia Commons (Flaggen, Wappen, Logos, Kunstwerke; die Kunstwerke
 ausgewählt über Wikidata) und von [Natural Earth](https://www.naturalearthdata.com/) (Länderumrisse). Sie sind
 gemeinfrei, bis auf einige Wappen unter CC BY-SA, die Urheber und Lizenz am Bild nennen. Die Stadtpläne sind aus Daten
