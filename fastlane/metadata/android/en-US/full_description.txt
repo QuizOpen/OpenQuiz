@@ -10,4 +10,4 @@ OpenQuiz is a free, turn-based quiz game. Challenge friends with an invite link 
 
 Notifications are checked in the background in this version (about every 15 minutes).
 
-Source code: AGPL-3.0-or-later, questions: CC BY-SA 4.0.
+Source code: AGPL-3.0-or-later. Question licences depend on the source (our own questions: CC BY-SA 4.0).

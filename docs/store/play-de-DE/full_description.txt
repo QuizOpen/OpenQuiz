@@ -45,6 +45,6 @@ DEINE DATEN
 • Benachrichtigungen („Du bist dran“) sind freiwillig und jederzeit abschaltbar
 • Konto jederzeit löschbar (Menü → Konto löschen)
 
-Der Quellcode steht unter AGPL-3.0-or-later, die Fragen unter CC BY-SA 4.0. Du kannst den Server wechseln oder eine eigene Instanz betreiben.
+Der Quellcode steht unter AGPL-3.0-or-later. Die Lizenz der Fragen hängt von der Quelle ab (eigene Fragen: CC BY-SA 4.0). Du kannst den Server wechseln oder eine eigene Instanz betreiben.
 
 Mehr Infos: www.openquiz.de
