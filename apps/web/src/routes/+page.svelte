@@ -14,7 +14,6 @@
   import StandCard from '#lib/StandCard.svelte';
   import LevelMedal from '#lib/LevelMedal.svelte';
   import { i18n, languageName, rulesPath, t } from '#lib/i18n.svelte.ts';
-  import { isBot } from '#lib/bot.ts';
 
   /** So viele Partien zeigen die gekürzten Listen zugeklappt. */
   const COLLAPSED = 3;
@@ -64,22 +63,6 @@
 
   const isNetworkError = (e: unknown) => e instanceof ApiError && e.code === 'network';
 
-  const FIRST_START_KEY = 'oq_first_start_done';
-
-  /**
-   * Ist das der erste Start der App auf diesem Gerät? Merkt sich den Start, damit es nur einmal stimmt;
-   * ohne Speicher gilt es nie, sonst würde bei jedem Besuch gesucht.
-   */
-  function consumeFirstStart(): boolean {
-    try {
-      if (localStorage.getItem(FIRST_START_KEY)) return false;
-      localStorage.setItem(FIRST_START_KEY, '1');
-      return true;
-    } catch {
-      return false;
-    }
-  }
-
   onMount(() => {
     (async () => {
       try {
@@ -91,9 +74,6 @@
         const m = await api('GET', '/matchmaking');
         if (m.matched) await goto(`/game/${m.gameId}`);
         else if (m.waiting) startSearchPolling();
-        // Erster Start ohne Partie: gleich einen Zufallsgegner suchen, damit man sofort losspielen kann.
-        // Nicht für Bots: Sie bekämen einen echten Spieler zugeteilt und würden nie ziehen.
-        else if (consumeFirstStart() && !games.length && !isBot(navigator.userAgent)) await findRandom();
       } catch (e) {
         fail(e);
       } finally {
@@ -156,6 +136,11 @@
     location.reload();
   }
 
+  /**
+   * Noch nie gespielt: Ein deutlicher Knopf führt ins erste Spiel. Die Suche startet nie von selbst, sonst stünde
+   * auch in der Warteschlange, wer nur kurz vorbeischaut, und ein echter Spieler bekäme ihn zugelost.
+   */
+  const firstGame = $derived(!searching && !games.length && session.account?.gamesPlayed === 0);
   const myTurn = $derived(games.filter((g) => g.status === 'active' && g.myTurn));
   const waitingForOpponent = $derived(games.filter((g) => g.status === 'active' && !g.myTurn));
   const invites = $derived(games.filter((g) => g.status === 'waiting'));
@@ -196,12 +181,17 @@
   </div>
 {:else}
   <div class="stack">
-    <div class="play">
-      <a class="button" href="/invite">{t('home.playFriend')}</a>
-      {#if searching}
-        <button class="secondary" onclick={cancelSearch}>{t('home.cancelSearch')}</button>
+    <div class="play" class:first={firstGame}>
+      {#if firstGame}
+        <button onclick={findRandom}>{t('home.firstGame')}<small>{t('home.firstGameHint')}</small></button>
+        <a class="button secondary" href="/invite">{t('home.playFriend')}</a>
       {:else}
-        <button class="secondary" onclick={findRandom}>{t('common.randomOpponent')}</button>
+        <a class="button" href="/invite">{t('home.playFriend')}</a>
+        {#if searching}
+          <button class="secondary" onclick={cancelSearch}>{t('home.cancelSearch')}</button>
+        {:else}
+          <button class="secondary" onclick={findRandom}>{t('common.randomOpponent')}</button>
+        {/if}
       {/if}
     </div>
     {#if searching}
@@ -315,6 +305,9 @@
   .intro p { margin: 0; }
   .play { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
   .play > * { display: flex; align-items: center; justify-content: center; min-height: 3.6rem; }
+  .play.first { grid-template-columns: minmax(0, 1fr); }
+  .first button { flex-direction: column; font-size: 1.15rem; line-height: 1.3; }
+  .first small { font-size: 0.75rem; font-weight: 500; }
   .last { margin: 0; }
   .games { padding: 0.75rem; }
   .games h2 { margin: 0 0 0.25rem; }
