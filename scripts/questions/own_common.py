@@ -1,4 +1,4 @@
-"""Gemeinsames für die Skripte mit eigenen Fragen (food_build.py, sport_build.py, compare_build.py): prüfen, Dubletten finden, schreiben."""
+"""Gemeinsames für die Skripte mit eigenen Fragen (food_build.py, sport_build.py, compare_build.py, politik_build.py): prüfen, Dubletten finden, schreiben."""
 import json
 import os
 import re
@@ -30,7 +30,7 @@ def quoted(s):
 
 
 # In dieser Reihenfolge kamen die Dateien mit eigenen Fragen dazu: Spätere weichen den früheren, nicht umgekehrt
-OWN_FILES = ('food', 'sport', 'compare')
+OWN_FILES = ('food', 'sport', 'compare', 'politik')
 
 
 def load_existing(out, lang, skip, tokenize):

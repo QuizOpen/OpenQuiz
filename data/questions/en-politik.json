@@ -1,0 +1,887 @@
+{
+ "language": "en",
+ "source": "OpenQuiz project (original politics and society questions)",
+ "license": "CC BY-SA 4.0",
+ "questions": [
+  {
+   "category": "politik",
+   "text": "What is the German procedure called that removes a chancellor only by electing a successor at the same time?",
+   "correct": "Constructive vote of no confidence",
+   "wrong": [
+    "Motion of confidence",
+    "Impeachment",
+    "Recall election"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In European parliaments, what is the bloc of members belonging to one party usually called?",
+   "correct": "Parliamentary group",
+   "wrong": [
+    "Cabinet",
+    "Electoral college",
+    "Praesidium"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What is the protection called that shields members of parliament from prosecution without parliament's consent?",
+   "correct": "Immunity",
+   "wrong": [
+    "Amnesty",
+    "Asylum",
+    "Pardon"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In which year could women in Germany first vote in a national election?",
+   "correct": "1919",
+   "wrong": [
+    "1871",
+    "1933",
+    "1949"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Which German chancellor introduced the first national social insurance system in the 1880s?",
+   "correct": "Otto von Bismarck",
+   "wrong": [
+    "Gustav Stresemann",
+    "Leo von Caprivi",
+    "Konrad Adenauer"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What is it called when employees jointly stop working to enforce their demands?",
+   "correct": "Strike",
+   "wrong": [
+    "Lockout",
+    "Boycott",
+    "Sabbatical"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In which city did the Monday demonstrations against the East German government begin in 1989?",
+   "correct": "Leipzig",
+   "wrong": [
+    "Dresden",
+    "East Berlin",
+    "Rostock"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Which EU institution usually has the sole right to propose new legislation?",
+   "correct": "European Commission",
+   "wrong": [
+    "European Parliament",
+    "European Council",
+    "Court of Justice"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "How often are elections to the European Parliament held?",
+   "correct": "Every 5 years",
+   "wrong": [
+    "Every 4 years",
+    "Every 6 years",
+    "Every 7 years"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In which year was the European Parliament first directly elected?",
+   "correct": "1979",
+   "wrong": [
+    "1957",
+    "1992",
+    "1999"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "How long does each member state hold the presidency of the Council of the EU?",
+   "correct": "Six months",
+   "wrong": [
+    "Three months",
+    "One year",
+    "Two and a half years"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Which melody serves as the anthem of Europe?",
+   "correct": "Ode to Joy",
+   "wrong": [
+    "The Blue Danube",
+    "Land of Hope and Glory",
+    "The Triumphal March from Aida"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "On which date is Europe Day of the European Union celebrated?",
+   "correct": "9 May",
+   "wrong": [
+    "1 May",
+    "5 May",
+    "8 May"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In which year did euro coins and banknotes enter circulation?",
+   "correct": "2002",
+   "wrong": [
+    "1999",
+    "2000",
+    "2004"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In which year did the British vote in a referendum to leave the EU?",
+   "correct": "2016",
+   "wrong": [
+    "2014",
+    "2018",
+    "2020"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "How many signatures does a European Citizens' Initiative need at least?",
+   "correct": "One million",
+   "wrong": [
+    "100,000",
+    "500,000",
+    "Ten million"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "The European Court of Human Rights belongs to which organisation?",
+   "correct": "Council of Europe",
+   "wrong": [
+    "European Union",
+    "OSCE",
+    "United Nations"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What is the law enforcement agency of the European Union called?",
+   "correct": "Europol",
+   "wrong": [
+    "Interpol",
+    "Frontex",
+    "Eurojust"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Which EU agency is responsible for protecting the external borders?",
+   "correct": "Frontex",
+   "wrong": [
+    "Europol",
+    "Eurostat",
+    "Eurojust"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What is the statistical office of the European Union called?",
+   "correct": "Eurostat",
+   "wrong": [
+    "Eurobarometer",
+    "Euratom",
+    "Eurojust"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Where is the International Atomic Energy Agency headquartered?",
+   "correct": "Vienna",
+   "wrong": [
+    "Geneva",
+    "Paris",
+    "The Hague"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In which city is the headquarters of UNESCO?",
+   "correct": "Paris",
+   "wrong": [
+    "Rome",
+    "Geneva",
+    "London"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In which city is the UN Food and Agriculture Organization (FAO) based?",
+   "correct": "Rome",
+   "wrong": [
+    "Nairobi",
+    "Geneva",
+    "Brussels"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In which African city is the UN Environment Programme headquartered?",
+   "correct": "Nairobi",
+   "wrong": [
+    "Addis Ababa",
+    "Cairo",
+    "Cape Town"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What does the abbreviation IMF stand for?",
+   "correct": "International Monetary Fund",
+   "wrong": [
+    "International Market Forum",
+    "International Money Federation",
+    "Institute for Monetary Finance"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Which UN agency focuses mainly on children?",
+   "correct": "UNICEF",
+   "wrong": [
+    "UNHCR",
+    "UNIDO",
+    "UNESCO"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Whom does the UN agency UNHCR primarily protect?",
+   "correct": "Refugees",
+   "wrong": [
+    "Children",
+    "Patients",
+    "Farmers"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "How many states sit on the UN Security Council in total?",
+   "correct": "15",
+   "wrong": [
+    "5",
+    "10",
+    "20"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In which year did the UN proclaim the Universal Declaration of Human Rights?",
+   "correct": "1948",
+   "wrong": [
+    "1945",
+    "1951",
+    "1966"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In which city was the Charter of the United Nations signed in 1945?",
+   "correct": "San Francisco",
+   "wrong": [
+    "New York",
+    "Geneva",
+    "Yalta"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Which article of the North Atlantic Treaty contains the collective defence clause?",
+   "correct": "Article 5",
+   "wrong": [
+    "Article 1",
+    "Article 10",
+    "Article 51"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What is the 1987 Montreal Protocol designed to protect?",
+   "correct": "The ozone layer",
+   "wrong": [
+    "Rainforests",
+    "Antarctica",
+    "The oceans"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In which year was the Paris Agreement on climate change adopted?",
+   "correct": "2015",
+   "wrong": [
+    "1997",
+    "2009",
+    "2019"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Which country does the \"B\" in BRICS stand for?",
+   "correct": "Brazil",
+   "wrong": [
+    "Belgium",
+    "Bangladesh",
+    "Bolivia"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Which of these countries is not a member of the G7?",
+   "correct": "China",
+   "wrong": [
+    "Canada",
+    "Italy",
+    "Japan"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Whose initiative led to the founding of the Red Cross?",
+   "correct": "Henry Dunant",
+   "wrong": [
+    "Florence Nightingale",
+    "Albert Schweitzer",
+    "Alfred Nobel"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Which organisation has campaigned for political prisoners and human rights since 1961?",
+   "correct": "Amnesty International",
+   "wrong": [
+    "Greenpeace",
+    "Transparency International",
+    "Oxfam"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What does the organisation Transparency International fight?",
+   "correct": "Corruption",
+   "wrong": [
+    "Hunger",
+    "Landmines",
+    "Child labour"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Which organisation publishes the annual World Press Freedom Index?",
+   "correct": "Reporters Without Borders",
+   "wrong": [
+    "Doctors Without Borders",
+    "Human Rights Watch",
+    "Transparency International"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Whose school strike started the Fridays for Future movement in 2018?",
+   "correct": "Greta Thunberg",
+   "wrong": [
+    "Luisa Neubauer",
+    "Malala Yousafzai",
+    "Vanessa Nakate"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What cause made Malala Yousafzai world famous?",
+   "correct": "Education for girls",
+   "wrong": [
+    "Climate protection",
+    "Disarmament",
+    "Animal welfare"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Who delivered the \"I have a dream\" speech in 1963?",
+   "correct": "Martin Luther King",
+   "wrong": [
+    "Malcolm X",
+    "John F. Kennedy",
+    "Nelson Mandela"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Who led the Salt March in India in 1930?",
+   "correct": "Mahatma Gandhi",
+   "wrong": [
+    "Jawaharlal Nehru",
+    "B. R. Ambedkar",
+    "Subhas Chandra Bose"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What was the official policy of racial segregation in South Africa called?",
+   "correct": "Apartheid",
+   "wrong": [
+    "Jim Crow",
+    "Partition",
+    "Ostracism"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Which country was the first to give women the national vote, in 1893?",
+   "correct": "New Zealand",
+   "wrong": [
+    "Finland",
+    "Sweden",
+    "United States"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In which year did Swiss women gain the right to vote in federal elections?",
+   "correct": "1971",
+   "wrong": [
+    "1919",
+    "1945",
+    "1990"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What is the directly elected chamber of the Austrian parliament called?",
+   "correct": "National Council",
+   "wrong": [
+    "Federal Council",
+    "Imperial Council",
+    "Diet"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "For how many years is the Austrian Federal President elected?",
+   "correct": "6",
+   "wrong": [
+    "4",
+    "5",
+    "7"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "How many members does the Swiss government, the Federal Council, have?",
+   "correct": "7",
+   "wrong": [
+    "5",
+    "9",
+    "26"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "How many signatures does a Swiss popular initiative to amend the federal constitution require?",
+   "correct": "100,000",
+   "wrong": [
+    "10,000",
+    "50,000",
+    "500,000"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What is the parliament of Israel called?",
+   "correct": "Knesset",
+   "wrong": [
+    "Majlis",
+    "Sanhedrin",
+    "Sejm"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What is the parliament of Norway called?",
+   "correct": "Storting",
+   "wrong": [
+    "Folketing",
+    "Riksdag",
+    "Althing"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In which country is the parliament called the \"Folketing\"?",
+   "correct": "Denmark",
+   "wrong": [
+    "Sweden",
+    "Finland",
+    "Iceland"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Which country's parliament, the \"Althing\", traces its roots back to the year 930?",
+   "correct": "Iceland",
+   "wrong": [
+    "Ireland",
+    "Norway",
+    "Estonia"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In which country is the parliament called the \"Cortes Generales\"?",
+   "correct": "Spain",
+   "wrong": [
+    "Portugal",
+    "Mexico",
+    "Argentina"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In which country is the lower house called \"Dáil Éireann\"?",
+   "correct": "Ireland",
+   "wrong": [
+    "Iceland",
+    "Scotland",
+    "Wales"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Which two chambers make up the United States Congress?",
+   "correct": "Senate and House of Representatives",
+   "wrong": [
+    "House of Lords and House of Commons",
+    "Senate and National Assembly",
+    "Senate and Supreme Court"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "How many senators does each US state send to the Senate?",
+   "correct": "2",
+   "wrong": [
+    "1",
+    "3",
+    "4"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "How many electoral votes are needed to win the US presidency?",
+   "correct": "270",
+   "wrong": [
+    "218",
+    "301",
+    "538"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "How many justices sit on the Supreme Court of the United States?",
+   "correct": "9",
+   "wrong": [
+    "7",
+    "11",
+    "12"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "How many times can a person be elected President of the United States at most?",
+   "correct": "Twice",
+   "wrong": [
+    "Once",
+    "Three times",
+    "There is no limit"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What is the legislature of the People's Republic of China called?",
+   "correct": "National People's Congress",
+   "wrong": [
+    "Supreme Soviet",
+    "Legislative Yuan",
+    "Central Committee"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What is the official residence of the French President called?",
+   "correct": "Élysée Palace",
+   "wrong": [
+    "Palace of Versailles",
+    "Palais Bourbon",
+    "Hôtel Matignon"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What is the palace in Rome where the Italian President resides called?",
+   "correct": "Quirinal Palace",
+   "wrong": [
+    "Lateran Palace",
+    "Palazzo Chigi",
+    "Palazzo Madama"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What is the presiding officer of the British House of Commons called?",
+   "correct": "Speaker",
+   "wrong": [
+    "Lord Chancellor",
+    "Chief Whip",
+    "Black Rod"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Which document did King John of England agree to in 1215?",
+   "correct": "Magna Carta",
+   "wrong": [
+    "Bill of Rights",
+    "Domesday Book",
+    "Petition of Right"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What are the first ten amendments to the US Constitution called?",
+   "correct": "Bill of Rights",
+   "wrong": [
+    "Articles of Confederation",
+    "Federalist Papers",
+    "Declaration of Independence"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Which amendment to the US Constitution protects freedom of speech?",
+   "correct": "First Amendment",
+   "wrong": [
+    "Second Amendment",
+    "Fifth Amendment",
+    "Fourteenth Amendment"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What is the law-making branch of government called?",
+   "correct": "Legislature",
+   "wrong": [
+    "Executive",
+    "Judiciary",
+    "Bureaucracy"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Which branch of government do the courts form?",
+   "correct": "Judiciary",
+   "wrong": [
+    "Legislature",
+    "Executive",
+    "Civil service"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Which French thinker is famous for the theory of the separation of powers into three branches?",
+   "correct": "Montesquieu",
+   "wrong": [
+    "Voltaire",
+    "Rousseau",
+    "Descartes"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Who wrote the political treatise \"The Prince\"?",
+   "correct": "Niccolò Machiavelli",
+   "wrong": [
+    "Dante Alighieri",
+    "Thomas More",
+    "Erasmus of Rotterdam"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Who co-wrote \"The Communist Manifesto\" with Karl Marx?",
+   "correct": "Friedrich Engels",
+   "wrong": [
+    "Ferdinand Lassalle",
+    "Mikhail Bakunin",
+    "Vladimir Lenin"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What is the attempt by interest groups to influence politicians called?",
+   "correct": "Lobbying",
+   "wrong": [
+    "Filibustering",
+    "Gerrymandering",
+    "Canvassing"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What is the tactic of delaying a vote with endless speeches called?",
+   "correct": "Filibuster",
+   "wrong": [
+    "Veto",
+    "Quorum",
+    "Caucus"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What is the redrawing of electoral districts to favour one party called?",
+   "correct": "Gerrymandering",
+   "wrong": [
+    "Filibustering",
+    "Apportionment",
+    "Caucusing"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What is the minimum number of members or votes required for a valid decision called?",
+   "correct": "Quorum",
+   "wrong": [
+    "Plurality",
+    "Plenum",
+    "Ballot"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What is an alliance of parties that govern together called?",
+   "correct": "Coalition",
+   "wrong": [
+    "Merger",
+    "Caucus",
+    "Opposition"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What is favouring relatives when handing out jobs or offices called?",
+   "correct": "Nepotism",
+   "wrong": [
+    "Chauvinism",
+    "Patronage",
+    "Paternalism"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What is a system of government in which religious leaders rule in the name of a god called?",
+   "correct": "Theocracy",
+   "wrong": [
+    "Technocracy",
+    "Timocracy",
+    "Aristocracy"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What is rule by a small group called?",
+   "correct": "Oligarchy",
+   "wrong": [
+    "Monarchy",
+    "Anarchy",
+    "Ochlocracy"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What does the Greek word \"democracy\" literally mean?",
+   "correct": "Rule by the people",
+   "wrong": [
+    "Rule by the best",
+    "Rule by the few",
+    "Rule of law"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Which principle says that matters should be handled at the lowest level able to deal with them?",
+   "correct": "Subsidiarity",
+   "wrong": [
+    "Solidarity",
+    "Precaution",
+    "Proportionality"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What is an official ban on trade with a particular country called?",
+   "correct": "Embargo",
+   "wrong": [
+    "Moratorium",
+    "Ultimatum",
+    "Tariff"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What is a general pardon granted by law to a whole group of offenders called?",
+   "correct": "Amnesty",
+   "wrong": [
+    "Probation",
+    "Appeal",
+    "Parole"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What does the abbreviation GDP stand for?",
+   "correct": "Gross domestic product",
+   "wrong": [
+    "General development plan",
+    "Government debt percentage",
+    "Global distribution of prices"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What is a sustained rise in the general price level called?",
+   "correct": "Inflation",
+   "wrong": [
+    "Deflation",
+    "Recession",
+    "Devaluation"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What is a direct vote by citizens on a specific issue called?",
+   "correct": "Referendum",
+   "wrong": [
+    "Primary",
+    "Co-optation",
+    "Acclamation"
+   ]
+  }
+ ]
+}

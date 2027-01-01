@@ -859,7 +859,8 @@ def duplicate_of(text, right, pool, df):
     return None
 
 
-# Die später ergänzten Dateien (unclear_build.py, food_build.py, sport_build.py, compare_build.py) haben Nachrang:
+# Die später ergänzten Dateien (unclear_build.py, food_build.py, sport_build.py, compare_build.py,
+# politik_build.py) haben Nachrang:
 # Sie weichen den Quiz-Fragen, nicht umgekehrt
 LATER = ('obmannskinder', 'quizzie', 'zepcon', 'sp4c38', 'gerritkainz', *OWN_FILES)
 
