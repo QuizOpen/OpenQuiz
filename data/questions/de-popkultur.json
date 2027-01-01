@@ -1,0 +1,887 @@
+{
+ "language": "de",
+ "source": "OpenQuiz-Projekt (eigene Fragen zu Memes und Popkultur)",
+ "license": "CC BY-SA 4.0",
+ "questions": [
+  {
+   "category": "kunst",
+   "text": "Welche Hunderasse ist auf dem „Doge“-Meme zu sehen?",
+   "correct": "Shiba Inu",
+   "wrong": [
+    "Akita",
+    "Corgi",
+    "Chow-Chow"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welches Gebäck bildet den Körper der „Nyan Cat“?",
+   "correct": "Pop-Tart",
+   "wrong": [
+    "Waffel",
+    "Donut",
+    "Toastbrot"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Wer singt „Never Gonna Give You Up“, das Lied beim „Rickroll“?",
+   "correct": "Rick Astley",
+   "wrong": [
+    "Rick Springfield",
+    "Phil Collins",
+    "George Michael"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Wie hieß die als „Grumpy Cat“ berühmte Katze wirklich?",
+   "correct": "Tardar Sauce",
+   "wrong": [
+    "Lil Bub",
+    "Maru",
+    "Smudge"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welches Tier sitzt im Meme „This is fine“ im brennenden Zimmer?",
+   "correct": "Ein Hund",
+   "wrong": [
+    "Eine Katze",
+    "Ein Bär",
+    "Ein Frosch"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Wovor sitzt die weiße Katze im Meme „Woman Yelling at a Cat“?",
+   "correct": "Vor einem Teller Salat",
+   "wrong": [
+    "Vor einem Teller Spaghetti",
+    "Vor einer Torte",
+    "Vor einem Goldfischglas"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Wie heißt das Meme, in dem sich ein Mann nach einer anderen Frau umdreht, während seine Freundin empört schaut?",
+   "correct": "Distracted Boyfriend",
+   "wrong": [
+    "Bad Luck Brian",
+    "Overly Attached Girlfriend",
+    "Side Eye Chloe"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welcher Rapper wehrt im bekannten zweiteiligen Meme erst ab und zeigt dann zustimmend?",
+   "correct": "Drake",
+   "wrong": [
+    "Kanye West",
+    "Snoop Dogg",
+    "50 Cent"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welches Pokémon schaut im bekannten Meme überrascht mit offenem Mund?",
+   "correct": "Pikachu",
+   "wrong": [
+    "Evoli",
+    "Relaxo",
+    "Enton"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welche Zeichentrickfigur steht hinter dem Spott-Meme mit aBwEcHsElNdEr Groß- und Kleinschreibung?",
+   "correct": "SpongeBob",
+   "wrong": [
+    "Patrick Star",
+    "Bart Simpson",
+    "Eric Cartman"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Aus welchem Land stammt András Arató, besser bekannt als „Hide the Pain Harold“?",
+   "correct": "Ungarn",
+   "wrong": [
+    "Polen",
+    "Tschechien",
+    "Österreich"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was hält das Kind im Meme „Success Kid“ in seiner geballten Faust?",
+   "correct": "Sand",
+   "wrong": [
+    "Ein Bonbon",
+    "Einen Schlüssel",
+    "Einen Keks"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was brennt im Hintergrund des Memes „Disaster Girl“?",
+   "correct": "Ein Haus",
+   "wrong": [
+    "Ein Auto",
+    "Ein Zelt",
+    "Ein Weihnachtsbaum"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was hält Keanu Reeves in der Hand, während er im Meme „Sad Keanu“ auf einer Bank sitzt?",
+   "correct": "Ein Sandwich",
+   "wrong": [
+    "Einen Kaffeebecher",
+    "Ein Handy",
+    "Eine Zeitung"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welche Zeichentrickfigur zeigt das Meme „Big Chungus“ in besonders rundlicher Form?",
+   "correct": "Bugs Bunny",
+   "wrong": [
+    "Roger Rabbit",
+    "Garfield",
+    "Winnie Puuh"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Über welchen Schauspieler kursieren als „Facts“ Witze über übermenschliche Fähigkeiten?",
+   "correct": "Chuck Norris",
+   "wrong": [
+    "Steven Seagal",
+    "Jean-Claude Van Damme",
+    "Bruce Willis"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welches Tier ist in dem Meme „It is Wednesday, my dudes“ („Es ist Mittwoch, meine Kerle“) zu sehen?",
+   "correct": "Ein Frosch",
+   "wrong": [
+    "Eine Ente",
+    "Ein Otter",
+    "Ein Faultier"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welches Tier ist die Meme-Figur „Chill Guy“?",
+   "correct": "Ein Hund",
+   "wrong": [
+    "Eine Katze",
+    "Ein Wasserschwein",
+    "Ein Waschbär"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was für ein Tier ist Moo Deng, das 2024 aus einem thailändischen Zoo zum Internetstar wurde?",
+   "correct": "Ein Zwergflusspferd",
+   "wrong": [
+    "Ein Babyelefant",
+    "Ein Großer Panda",
+    "Ein Tapir"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welches Tier mit Turnschuhen ist „Tralalero Tralala“ aus dem „Italian Brainrot“?",
+   "correct": "Ein Hai",
+   "wrong": [
+    "Ein Krokodil",
+    "Ein Affe",
+    "Ein Elefant"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was schaut in der YouTube-Reihe „Skibidi Toilet“ aus den Toiletten?",
+   "correct": "Menschliche Köpfe",
+   "wrong": [
+    "Katzen",
+    "Fische",
+    "Gummienten"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welches war das erste YouTube-Video mit einer Milliarde Aufrufen?",
+   "correct": "„Gangnam Style“",
+   "wrong": [
+    "„Despacito“",
+    "„Baby“",
+    "„Charlie Bit My Finger“"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Auf welche Krankheit machte die „Ice Bucket Challenge“ 2014 aufmerksam?",
+   "correct": "ALS",
+   "wrong": [
+    "Multiple Sklerose",
+    "Parkinson",
+    "Mukoviszidose"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Was tut man bei der „Mannequin Challenge“?",
+   "correct": "Reglos erstarren, während gefilmt wird",
+   "wrong": [
+    "Sich wie ein Model umziehen",
+    "Rückwärts über einen Laufsteg gehen",
+    "Eine Schaufensterpuppe einkleiden"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Was tut man beim „Planking“?",
+   "correct": "Sich steif wie ein Brett hinlegen",
+   "wrong": [
+    "Auf einem Bein balancieren",
+    "Im Handstand posieren",
+    "Sich in eine Kiste zwängen"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Bei dem viralen Kleid von 2015 stritt das Netz: Ist es blau-schwarz oder …?",
+   "correct": "weiß-gold",
+   "wrong": [
+    "rot-grün",
+    "pink-grau",
+    "lila-gelb"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welche zwei Namen hörten Menschen 2018 in derselben viralen Tonaufnahme?",
+   "correct": "Yanny und Laurel",
+   "wrong": [
+    "Jenny und Lauren",
+    "Manny und Carol",
+    "Danny und Loren"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Aus welchem Land stammen die tanzenden Sargträger des „Coffin Dance“-Memes?",
+   "correct": "Ghana",
+   "wrong": [
+    "Nigeria",
+    "Jamaika",
+    "Brasilien"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welches Lied unterlegt meist das „Coffin Dance“-Meme?",
+   "correct": "„Astronomia“",
+   "wrong": [
+    "„Sandstorm“",
+    "„Kernkraft 400“",
+    "„Levels“"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welcher Laufstil wurde 2019 durch den Aufruf zum „Sturm auf Area 51“ zum Meme?",
+   "correct": "Der Naruto-Lauf",
+   "wrong": [
+    "Der Moonwalk",
+    "Der Krabbengang",
+    "Der Entengang"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Was trug Bernie Sanders auf dem Foto von Joe Bidens Amtseinführung, das zum Meme wurde?",
+   "correct": "Große Strickfäustlinge",
+   "wrong": [
+    "Eine Pelzmütze",
+    "Ohrenschützer",
+    "Eine Sonnenbrille"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Unter welchem Spitznamen wurde der Hai-Tänzer aus Katy Perrys Super-Bowl-Show 2015 zum Meme?",
+   "correct": "„Left Shark“",
+   "wrong": [
+    "„Right Shark“",
+    "„Baby Shark“",
+    "„Dancing Shark“"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Das Internet-Phänomen „Barbenheimer“ von 2023 vereinte den Kinostart von „Barbie“ mit welchem Film?",
+   "correct": "„Oppenheimer“",
+   "wrong": [
+    "„Dunkirk“",
+    "„Tenet“",
+    "„Napoleon“"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Womit ist die als „Dubai-Schokolade“ bekannte Tafel klassisch gefüllt?",
+   "correct": "Pistaziencreme mit Kadayif",
+   "wrong": [
+    "Marzipan mit Datteln",
+    "Nougat mit Mandeln",
+    "Karamell mit Kamelmilch"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welche Firma verkauft die Sammelfiguren „Labubu“?",
+   "correct": "Pop Mart",
+   "wrong": [
+    "Funko",
+    "Sanrio",
+    "Bandai"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Durch welches Spiel wurde der Ausruf „Leeroy Jenkins!“ berühmt?",
+   "correct": "World of Warcraft",
+   "wrong": [
+    "EverQuest",
+    "Counter-Strike",
+    "League of Legends"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Aus welchem Spiel stammt der Meme-Satz „All your base are belong to us“?",
+   "correct": "Zero Wing",
+   "wrong": [
+    "R-Type",
+    "Galaga",
+    "Contra"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Aus welcher Spielereihe stammt „Press F to pay respects“?",
+   "correct": "Call of Duty",
+   "wrong": [
+    "Battlefield",
+    "Medal of Honor",
+    "Halo"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "In welchem Spiel erzählen Wachen, ihnen habe ein Pfeil ins Knie dem Abenteurerleben ein Ende gesetzt?",
+   "correct": "Skyrim",
+   "wrong": [
+    "The Witcher 3",
+    "Dark Souls",
+    "Dragon Age"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Durch welches Spiel wurde „sus“ (verdächtig) besonders verbreitet?",
+   "correct": "Among Us",
+   "wrong": [
+    "Fall Guys",
+    "Fortnite",
+    "Roblox"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welche Figur sagt in „Der Herr der Ringe“, dass man nicht einfach nach Mordor hineinspazieren könne?",
+   "correct": "Boromir",
+   "wrong": [
+    "Aragorn",
+    "Gandalf",
+    "Faramir"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Aus welcher Serie stammt der Ausruf „It’s over 9000!“?",
+   "correct": "Dragon Ball Z",
+   "wrong": [
+    "Naruto",
+    "One Piece",
+    "Pokémon"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welches Wort ruft Sheldon Cooper in „The Big Bang Theory“, wenn er jemanden hereingelegt hat?",
+   "correct": "Bazinga",
+   "wrong": [
+    "Booyah",
+    "Kawumm",
+    "Tadaa"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Zu welchem Song der Cramps tanzt Wednesday Addams in der Netflix-Serie „Wednesday“?",
+   "correct": "„Goo Goo Muck“",
+   "wrong": [
+    "„Human Fly“",
+    "„TV Set“",
+    "„Garbageman“"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welches Lied von Kate Bush stürmte 2022 durch „Stranger Things“ erneut die Charts?",
+   "correct": "„Running Up That Hill“",
+   "wrong": [
+    "„Wuthering Heights“",
+    "„Babooshka“",
+    "„Cloudbusting“"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wie heißt das erste Kinderspiel in der Serie „Squid Game“?",
+   "correct": "Rotes Licht, grünes Licht",
+   "wrong": [
+    "Tauziehen",
+    "Murmelspiel",
+    "Reise nach Jerusalem"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wie lautet der richtige Name der als „Baby Yoda“ bekannten Figur aus „The Mandalorian“?",
+   "correct": "Grogu",
+   "wrong": [
+    "Yaddle",
+    "Din Djarin",
+    "Porg"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welches Lied von Smash Mouth ist durch den Film „Shrek“ zum Meme geworden?",
+   "correct": "„All Star“",
+   "wrong": [
+    "„Walkin’ on the Sun“",
+    "„Accidentally in Love“",
+    "„Bad Reputation“"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welche Zeichentrickfigur ist im Meme „Shut up and take my money!“ zu sehen?",
+   "correct": "Fry aus „Futurama“",
+   "wrong": [
+    "Homer aus „Die Simpsons“",
+    "Peter aus „Family Guy“",
+    "Stan aus „South Park“"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wofür steht die Abkürzung „YOLO“?",
+   "correct": "You only live once",
+   "wrong": [
+    "You only love once",
+    "Young only lives online",
+    "Your own life online"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wofür steht „FOMO“?",
+   "correct": "Fear of missing out",
+   "wrong": [
+    "Fear of moving on",
+    "Friends of my own",
+    "Full of mixed opinions"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wofür steht „GOAT“, wenn Fans so ihr Idol nennen?",
+   "correct": "Greatest of all time",
+   "wrong": [
+    "Genius of all trades",
+    "God of all teams",
+    "Good old-fashioned talent"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Was bedeutet die Abkürzung „NPC“, mit der im Netz auch unselbstständig wirkende Menschen verspottet werden?",
+   "correct": "Non-Player Character",
+   "wrong": [
+    "No Personal Comment",
+    "New Profile Content",
+    "Non-Public Chat"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Was bezeichnet der Netzausdruck „Rizz“?",
+   "correct": "Charme beim Flirten",
+   "wrong": [
+    "Schlechte Laune",
+    "Chronische Geldnot",
+    "Ständige Müdigkeit"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was müssen Kranplätze laut einem bekannten Internet-Kultspruch sein?",
+   "correct": "Verdichtet",
+   "wrong": [
+    "Befestigt",
+    "Vermessen",
+    "Eingerichtet"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Was stellt die MCR Vertrieb her?",
+   "correct": "Geldschränke",
+   "wrong": [
+    "Kuchenbleche",
+    "Brechstangen",
+    "Bademäntel"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wofür steht „I bims“ in der Vong-Sprache?",
+   "correct": "Ich bin’s",
+   "wrong": [
+    "Ich komme",
+    "Ich bleibe",
+    "Ich bringe es"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher Trainer beendete 1998 seine Wutrede mit „Ich habe fertig!“?",
+   "correct": "Giovanni Trapattoni",
+   "wrong": [
+    "Louis van Gaal",
+    "Otto Rehhagel",
+    "Carlo Ancelotti"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welcher Teamchef warf Waldemar Hartmann 2003 live im Fernsehen vor, drei Weizenbier getrunken zu haben?",
+   "correct": "Rudi Völler",
+   "wrong": [
+    "Berti Vogts",
+    "Jürgen Klinsmann",
+    "Erich Ribbeck"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer warb mit dem Satz „Da werden Sie geholfen“?",
+   "correct": "Verona Feldbusch",
+   "wrong": [
+    "Heidi Klum",
+    "Sonya Kraus",
+    "Barbara Schöneberger"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welche Politikerin nannte 2013 das Internet „Neuland“?",
+   "correct": "Angela Merkel",
+   "wrong": [
+    "Ursula von der Leyen",
+    "Andrea Nahles",
+    "Ilse Aigner"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welche Stadt gibt es laut einer alten Internet-Verschwörungstheorie gar nicht?",
+   "correct": "Bielefeld",
+   "wrong": [
+    "Paderborn",
+    "Gütersloh",
+    "Herford"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Bei welcher Versicherung arbeitet Bernd Stromberg?",
+   "correct": "Capitol",
+   "wrong": [
+    "Atlas",
+    "Fortuna",
+    "Globus"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welche Kunstfigur von Hape Kerkeling ist der schnoddrige Lokaljournalist aus Grevenbroich?",
+   "correct": "Horst Schlämmer",
+   "wrong": [
+    "Siegfried Schwäbli",
+    "Uschi Blum",
+    "Hannilein"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wer beklagt in Loriots Sketch: „Früher war mehr Lametta!“?",
+   "correct": "Opa Hoppenstedt",
+   "wrong": [
+    "Herr Müller-Lüdenscheidt",
+    "Dr. Klöbner",
+    "Herr Lohse"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wie heißt der Apachenhäuptling, den Michael Herbig in „Der Schuh des Manitu“ spielt?",
+   "correct": "Abahachi",
+   "wrong": [
+    "Winnetouch",
+    "Santa Maria",
+    "Ranger"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wie heißt der Captain in „(T)Raumschiff Surprise“?",
+   "correct": "Kork",
+   "wrong": [
+    "Kirk",
+    "Spucky",
+    "Schrotty"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wie heißt der Aushilfslehrer, den Elyas M’Barek in „Fack ju Göhte“ spielt?",
+   "correct": "Zeki Müller",
+   "wrong": [
+    "Danger",
+    "Ploppi Schmidt",
+    "Cem Öztürk"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Was für ein Gebäck ist der schlecht gelaunte KiKA-Star Bernd?",
+   "correct": "Ein Kastenbrot",
+   "wrong": [
+    "Ein Baguette",
+    "Ein Brötchen",
+    "Eine Brezel"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welches Tier ist Schnappi, dessen Lied 2005 die Charts anführte?",
+   "correct": "Ein Krokodil",
+   "wrong": [
+    "Ein Frosch",
+    "Ein Biber",
+    "Ein Seehund"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welches Wort machte Stefan Raab 1999 mit einem Lied zum Kult?",
+   "correct": "Maschendrahtzaun",
+   "wrong": [
+    "Jägerzaun",
+    "Gartenzwerg",
+    "Heckenschere"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Mit welchem Lied trat Stefan Raab 2000 beim Eurovision Song Contest an?",
+   "correct": "„Wadde hadde dudde da?“",
+   "wrong": [
+    "„Guildo hat euch lieb“",
+    "„Maschendrahtzaun“",
+    "„Ho Mir Ma Ne Flasche Bier“"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Welcher Sänger wurde mit seinem Lied „Egal“ zum Meme?",
+   "correct": "Michael Wendler",
+   "wrong": [
+    "Wolfgang Petry",
+    "Matthias Reim",
+    "Jürgen Drews"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Für welche Supermarktkette sang Friedrich Liechtenstein im Werbevideo „Supergeil“?",
+   "correct": "Edeka",
+   "wrong": [
+    "Rewe",
+    "Penny",
+    "Lidl"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welche Händlerkette warb mit „Geiz ist geil“?",
+   "correct": "Saturn",
+   "wrong": [
+    "Media Markt",
+    "Medimax",
+    "ProMarkt"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welche Händlerkette warb mit „Ich bin doch nicht blöd“?",
+   "correct": "Media Markt",
+   "wrong": [
+    "Saturn",
+    "Expert",
+    "Conrad"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welches alkoholfreie Bier warb mit „Nicht immer, aber immer öfter“?",
+   "correct": "Clausthaler",
+   "wrong": [
+    "Jever Fun",
+    "Bitburger Drive",
+    "Kelts"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welche Schokoladenmarke wirbt mit „Quadratisch. Praktisch. Gut.“?",
+   "correct": "Ritter Sport",
+   "wrong": [
+    "Milka",
+    "Sarotti",
+    "Alpia"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Welches Möbelhaus fragte in der Werbung, ob man noch wohnt oder schon lebt?",
+   "correct": "IKEA",
+   "wrong": [
+    "Roller",
+    "Poco",
+    "XXXLutz"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Mit welchem Satz verabschiedet Heidi Klum Kandidatinnen in „Germany’s Next Topmodel“?",
+   "correct": "„Ich habe heute leider kein Foto für dich.“",
+   "wrong": [
+    "„Du bist der schwächste Link.“",
+    "„Das war’s für heute, Baby.“",
+    "„Deine Reise endet hier.“"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "In welchem Land wird „Ich bin ein Star – Holt mich hier raus!“ meist gedreht?",
+   "correct": "Australien",
+   "wrong": [
+    "Brasilien",
+    "Südafrika",
+    "Thailand"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Wohin schickte die „Super Nanny“ Kinder zur Auszeit?",
+   "correct": "Auf die stille Treppe",
+   "wrong": [
+    "In die ruhige Ecke",
+    "Auf den Denkstuhl",
+    "In die Kuschelhöhle"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Mit welchem Startgebot ist Händler Waldi aus „Bares für Rares“ berühmt geworden?",
+   "correct": "80 Euro",
+   "wrong": [
+    "50 Euro",
+    "100 Euro",
+    "150 Euro"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welches Wort wurde zum Jugendwort des Jahres 2017 gekürt?",
+   "correct": "I bims",
+   "wrong": [
+    "Fly sein",
+    "Smombie",
+    "Läuft bei dir"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welches Wort wurde zum Jugendwort des Jahres 2018 gekürt?",
+   "correct": "Ehrenmann/Ehrenfrau",
+   "wrong": [
+    "Verbuggt",
+    "Glucose-haltig",
+    "Lindnern"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welches Wort wurde zum Jugendwort des Jahres 2022 gekürt?",
+   "correct": "Smash",
+   "wrong": [
+    "Bodenlos",
+    "Macher",
+    "Sus"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welches Wort wurde zum Jugendwort des Jahres 2023 gekürt?",
+   "correct": "Goofy",
+   "wrong": [
+    "Side Eye",
+    "NPC",
+    "Rizz"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welches Wort wurde zum Jugendwort des Jahres 2024 gekürt?",
+   "correct": "Aura",
+   "wrong": [
+    "Talahon",
+    "Schere",
+    "Akh"
+   ]
+  }
+ ]
+}

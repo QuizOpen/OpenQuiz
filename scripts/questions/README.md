@@ -73,6 +73,9 @@ internationale Organisationen, politische Begriffe, Bürgerrechtsbewegungen). `p
 jeder Frage ihren Wikipedia-Artikel und zeigt die Fundstelle der Lösung; „FEHLT“ wird von Hand geprüft. Die Migration
 `0061_politics_questions.sql` enthält den ersten Stand.
 
+`popkultur_build.py <data/questions>` erzeugt `de-popkultur.json` und `en-popkultur.json` (Memes, Trends, Kultsprüche,
+Werbung, Jugendwörter) nach demselben Muster.
+
 `order_build.py <cache> <data/questions>` erzeugt `de-order.json` und `en-order.json` (**Reihenfolge-Fragen**) aus Wikidata und, für
 Tiergewichte, aus EltonTraits 1.0 (CC0, wird nach `<cache>` geladen); die Themen samt Namen, die abweichen, stehen in `order_data.py`. `<cache>` hält die Abfrageergebnisse, `--table` zeigt die
 Werte zum Gegenlesen. Aufruf mit `python3 -B`, damit kein `__pycache__` entsteht.

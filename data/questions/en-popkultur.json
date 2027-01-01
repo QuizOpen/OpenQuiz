@@ -1,0 +1,627 @@
+{
+ "language": "en",
+ "source": "OpenQuiz project (own meme and pop culture questions)",
+ "license": "CC BY-SA 4.0",
+ "questions": [
+  {
+   "category": "kunst",
+   "text": "Which dog breed appears in the “Doge” meme?",
+   "correct": "Shiba Inu",
+   "wrong": [
+    "Akita",
+    "Corgi",
+    "Chow Chow"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Which pastry forms the body of “Nyan Cat”?",
+   "correct": "A Pop-Tart",
+   "wrong": [
+    "A waffle",
+    "A donut",
+    "A slice of toast"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Who sings “Never Gonna Give You Up”, the song behind the Rickroll?",
+   "correct": "Rick Astley",
+   "wrong": [
+    "Rick Springfield",
+    "Phil Collins",
+    "George Michael"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Which animal sits in the burning room in the “This is fine” meme?",
+   "correct": "A dog",
+   "wrong": [
+    "A cat",
+    "A bear",
+    "A frog"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "What is in front of the white cat in the “Woman Yelling at a Cat” meme?",
+   "correct": "A plate of salad",
+   "wrong": [
+    "A plate of spaghetti",
+    "A birthday cake",
+    "A goldfish bowl"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "What is the meme called in which a man turns to look at another woman while his girlfriend looks outraged?",
+   "correct": "Distracted Boyfriend",
+   "wrong": [
+    "Bad Luck Brian",
+    "Overly Attached Girlfriend",
+    "Side Eye Chloe"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Which rapper first refuses and then points approvingly in the well-known two-panel meme?",
+   "correct": "Drake",
+   "wrong": [
+    "Kanye West",
+    "Snoop Dogg",
+    "50 Cent"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Which Pokémon looks surprised with its mouth open in the well-known meme?",
+   "correct": "Pikachu",
+   "wrong": [
+    "Eevee",
+    "Snorlax",
+    "Psyduck"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Which cartoon character is behind the mocking meme written in aLtErNaTiNg caps?",
+   "correct": "SpongeBob",
+   "wrong": [
+    "Patrick Star",
+    "Bart Simpson",
+    "Eric Cartman"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Which country is András Arató, better known as “Hide the Pain Harold”, from?",
+   "correct": "Hungary",
+   "wrong": [
+    "Poland",
+    "Czechia",
+    "Austria"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "What is the child holding in its clenched fist in the “Success Kid” meme?",
+   "correct": "Sand",
+   "wrong": [
+    "A piece of candy",
+    "A key",
+    "A cookie"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "What is on fire in the background of the “Disaster Girl” meme?",
+   "correct": "A house",
+   "wrong": [
+    "A car",
+    "A tent",
+    "A Christmas tree"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "What is Keanu Reeves holding while sitting on a bench in the “Sad Keanu” meme?",
+   "correct": "A sandwich",
+   "wrong": [
+    "A cup of coffee",
+    "A phone",
+    "A newspaper"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Which cartoon character appears as a very chubby version in the “Big Chungus” meme?",
+   "correct": "Bugs Bunny",
+   "wrong": [
+    "Roger Rabbit",
+    "Garfield",
+    "Winnie the Pooh"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Which actor is the subject of the “facts” jokes about superhuman abilities?",
+   "correct": "Chuck Norris",
+   "wrong": [
+    "Steven Seagal",
+    "Jean-Claude Van Damme",
+    "Bruce Willis"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Which animal appears in the “It is Wednesday, my dudes” meme?",
+   "correct": "A frog",
+   "wrong": [
+    "A duck",
+    "An otter",
+    "A sloth"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "What kind of animal is the meme character “Chill Guy”?",
+   "correct": "A dog",
+   "wrong": [
+    "A cat",
+    "A capybara",
+    "A raccoon"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "What kind of animal is Moo Deng, who became an internet star from a Thai zoo in 2024?",
+   "correct": "A pygmy hippopotamus",
+   "wrong": [
+    "A baby elephant",
+    "A giant panda",
+    "A tapir"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Which animal wearing sneakers is “Tralalero Tralala” from “Italian brainrot”?",
+   "correct": "A shark",
+   "wrong": [
+    "A crocodile",
+    "A monkey",
+    "An elephant"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "What sticks out of the toilets in the YouTube series “Skibidi Toilet”?",
+   "correct": "Human heads",
+   "wrong": [
+    "Cats",
+    "Fish",
+    "Rubber ducks"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Which was the first YouTube video to reach one billion views?",
+   "correct": "“Gangnam Style”",
+   "wrong": [
+    "“Despacito”",
+    "“Baby”",
+    "“Charlie Bit My Finger”"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Which disease did the 2014 Ice Bucket Challenge raise awareness of?",
+   "correct": "ALS",
+   "wrong": [
+    "Multiple sclerosis",
+    "Parkinson's disease",
+    "Cystic fibrosis"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What do you do in the “Mannequin Challenge”?",
+   "correct": "Freeze in place while being filmed",
+   "wrong": [
+    "Change outfits like a model",
+    "Walk a catwalk backwards",
+    "Dress up a shop dummy"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What do you do when “planking”?",
+   "correct": "Lie down stiff as a board",
+   "wrong": [
+    "Balance on one leg",
+    "Pose in a handstand",
+    "Squeeze into a box"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "With the viral dress of 2015, the internet argued: is it blue and black or …?",
+   "correct": "white and gold",
+   "wrong": [
+    "red and green",
+    "pink and grey",
+    "purple and yellow"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Which two names did people hear in the same viral audio clip in 2018?",
+   "correct": "Yanny and Laurel",
+   "wrong": [
+    "Jenny and Lauren",
+    "Manny and Carol",
+    "Danny and Loren"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Which country are the dancing pallbearers of the “Coffin Dance” meme from?",
+   "correct": "Ghana",
+   "wrong": [
+    "Nigeria",
+    "Jamaica",
+    "Brazil"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Which track usually accompanies the “Coffin Dance” meme?",
+   "correct": "“Astronomia”",
+   "wrong": [
+    "“Sandstorm”",
+    "“Kernkraft 400”",
+    "“Levels”"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Which running style became a meme through the 2019 call to “storm Area 51”?",
+   "correct": "The Naruto run",
+   "wrong": [
+    "The moonwalk",
+    "The crab walk",
+    "The duck walk"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What was Bernie Sanders wearing in the photo from Joe Biden's inauguration that became a meme?",
+   "correct": "Large knitted mittens",
+   "wrong": [
+    "A fur hat",
+    "Earmuffs",
+    "Sunglasses"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "What was the nickname of the out-of-step shark dancer at Katy Perry's 2015 Super Bowl show?",
+   "correct": "Left Shark",
+   "wrong": [
+    "Right Shark",
+    "Baby Shark",
+    "Clumsy Shark"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "The 2023 “Barbenheimer” phenomenon paired the release of “Barbie” with which film?",
+   "correct": "“Oppenheimer”",
+   "wrong": [
+    "“Dunkirk”",
+    "“Tenet”",
+    "“Napoleon”"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "What is the classic filling of the viral “Dubai chocolate” bar?",
+   "correct": "Pistachio cream with kadayif",
+   "wrong": [
+    "Marzipan with dates",
+    "Nougat with almonds",
+    "Camel-milk caramel"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Which company sells the “Labubu” collectible figures?",
+   "correct": "Pop Mart",
+   "wrong": [
+    "Funko",
+    "Sanrio",
+    "Bandai"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Which game is the line “The cake is a lie” from?",
+   "correct": "Portal",
+   "wrong": [
+    "Half-Life 2",
+    "BioShock",
+    "Minecraft"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Which game made the battle cry “Leeroy Jenkins!” famous?",
+   "correct": "World of Warcraft",
+   "wrong": [
+    "EverQuest",
+    "Counter-Strike",
+    "League of Legends"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Which game does the meme line “All your base are belong to us” come from?",
+   "correct": "Zero Wing",
+   "wrong": [
+    "R-Type",
+    "Galaga",
+    "Contra"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Which game series does “Press F to pay respects” come from?",
+   "correct": "Call of Duty",
+   "wrong": [
+    "Battlefield",
+    "Medal of Honor",
+    "Halo"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "In which game do guards say an arrow in the knee ended their adventuring days?",
+   "correct": "Skyrim",
+   "wrong": [
+    "The Witcher 3",
+    "Dark Souls",
+    "Dragon Age"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "Which game made the slang word “sus” especially widespread?",
+   "correct": "Among Us",
+   "wrong": [
+    "Fall Guys",
+    "Fortnite",
+    "Roblox"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Which character in “The Lord of the Rings” says that one does not simply walk into Mordor?",
+   "correct": "Boromir",
+   "wrong": [
+    "Aragorn",
+    "Gandalf",
+    "Faramir"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Which series does the line “It’s over 9000!” come from?",
+   "correct": "Dragon Ball Z",
+   "wrong": [
+    "Naruto",
+    "One Piece",
+    "Pokémon"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "What does Sheldon Cooper say in “The Big Bang Theory” after pranking someone?",
+   "correct": "Bazinga",
+   "wrong": [
+    "Booyah",
+    "Kapow",
+    "Ta-da"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "To which song by The Cramps does Wednesday Addams dance in the Netflix series “Wednesday”?",
+   "correct": "“Goo Goo Muck”",
+   "wrong": [
+    "“Human Fly”",
+    "“TV Set”",
+    "“Garbageman”"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Which Kate Bush song returned to the charts in 2022 thanks to “Stranger Things”?",
+   "correct": "“Running Up That Hill”",
+   "wrong": [
+    "“Wuthering Heights”",
+    "“Babooshka”",
+    "“Cloudbusting”"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "What is the first children’s game played in the series “Squid Game”?",
+   "correct": "Red Light, Green Light",
+   "wrong": [
+    "Tug of war",
+    "Marbles",
+    "Musical chairs"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "What is the real name of the character known as “Baby Yoda” in “The Mandalorian”?",
+   "correct": "Grogu",
+   "wrong": [
+    "Yaddle",
+    "Din Djarin",
+    "Porg"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Which Smash Mouth song became a meme thanks to the film “Shrek”?",
+   "correct": "“All Star”",
+   "wrong": [
+    "“Walkin’ on the Sun”",
+    "“Accidentally in Love”",
+    "“Bad Reputation”"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Which cartoon character is shown in the “Shut up and take my money!” meme?",
+   "correct": "Fry from “Futurama”",
+   "wrong": [
+    "Homer from “The Simpsons”",
+    "Peter from “Family Guy”",
+    "Stan from “South Park”"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "What is the butler called in the sketch “Dinner for One”?",
+   "correct": "James",
+   "wrong": [
+    "Alfred",
+    "John",
+    "Charles"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What does “YOLO” stand for?",
+   "correct": "You only live once",
+   "wrong": [
+    "You only love once",
+    "Young only lives online",
+    "Your own life online"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What does “FOMO” stand for?",
+   "correct": "Fear of missing out",
+   "wrong": [
+    "Fear of moving on",
+    "Friends of my own",
+    "Full of mixed opinions"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What does “GOAT” stand for when fans call their idol that?",
+   "correct": "Greatest of all time",
+   "wrong": [
+    "Genius of all trades",
+    "God of all teams",
+    "Good old-fashioned talent"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What does “NPC”, also used online to mock people who seem to act on autopilot, stand for?",
+   "correct": "Non-player character",
+   "wrong": [
+    "No personal comment",
+    "New profile content",
+    "Non-public chat"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "What does the slang word “rizz” describe?",
+   "correct": "Charm when flirting",
+   "wrong": [
+    "A bad mood",
+    "Being broke",
+    "Constant tiredness"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "In the viral video “Damn, Daniel”, what item of Daniel’s gets all the attention?",
+   "correct": "His white Vans",
+   "wrong": [
+    "His red cap",
+    "His backpack",
+    "His skateboard"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Which Muppet appears next to a hooded double of himself in a popular meme?",
+   "correct": "Kermit",
+   "wrong": [
+    "Fozzie Bear",
+    "Gonzo",
+    "Elmo"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "What amazed the man filming the viral video in Yosemite in 2010?",
+   "correct": "A double rainbow",
+   "wrong": [
+    "A meteor shower",
+    "A bear family",
+    "A frozen waterfall"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Which catchphrase made Sweet Brown famous after a 2012 TV interview?",
+   "correct": "“Ain’t nobody got time for that”",
+   "wrong": [
+    "“Hide your kids, hide your wife”",
+    "“How bow dah”",
+    "“That escalated quickly”"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Which film gave us the meme line “That escalated quickly”?",
+   "correct": "“Anchorman”",
+   "wrong": [
+    "“Zoolander”",
+    "“Step Brothers”",
+    "“Superbad”"
+   ]
+  },
+  {
+   "category": "film",
+   "text": "Which series does the meme of two identical superheroes pointing at each other come from?",
+   "correct": "Spider-Man",
+   "wrong": [
+    "Batman",
+    "The Flash",
+    "Iron Man"
+   ]
+  },
+  {
+   "category": "kunst",
+   "text": "What is the name of the gorilla from Cincinnati Zoo who became a meme in 2016?",
+   "correct": "Harambe",
+   "wrong": [
+    "Koko",
+    "Bokito",
+    "Shabani"
+   ]
+  }
+ ]
+}
