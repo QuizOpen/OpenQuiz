@@ -5,8 +5,8 @@ import type { Db } from '../src/db/types';
 import { importQuestions, type ImportFile } from '../src/questions';
 import { MIGRATIONS_DIR, createTestEnv, seedQuestions } from './helpers';
 
-// Migration 0061 spielt die Fragen zu Memes und Popkultur (data/questions/*-popkultur.json) auf bestehenden Instanzen ein.
-const sql = readFileSync(join(MIGRATIONS_DIR, '0061_popkultur_questions.sql'), 'utf8');
+// Migration 0062 spielt die Fragen zu Memes und Popkultur (data/questions/*-popkultur.json) auf bestehenden Instanzen ein.
+const sql = readFileSync(join(MIGRATIONS_DIR, '0062_popkultur_questions.sql'), 'utf8');
 const [de, en] = (['de', 'en'] as const).map(
   (l) => JSON.parse(readFileSync(new URL(`../../../data/questions/${l}-popkultur.json`, import.meta.url), 'utf8')) as ImportFile,
 ) as [ImportFile, ImportFile];
@@ -22,7 +22,7 @@ beforeEach(async () => {
 const count = async () => (await db.query<{ n: number }>('SELECT count(*)::int AS n FROM questions')).rows[0]!.n;
 const finishInitialImport = () => db.exec('INSERT INTO initial_question_import (started_at, finished_at) VALUES (now(), now())');
 
-describe('Migration 0061 (Memes & Popkultur)', () => {
+describe('Migration 0062 (Memes & Popkultur)', () => {
   it('lässt eine neue Datenbank in Ruhe, die kommt über die Erstbefüllung', async () => {
     await db.exec(sql);
     expect(await count()).toBe(0);

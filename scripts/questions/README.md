@@ -68,6 +68,11 @@ lässt weg, was es in einer anderen Datei schon gibt.
 Stadien, Sportlerinnen und Sportler). Prüfen, Dublettensuche und Schreiben teilt es sich mit `food_build.py` in
 `own_common.py`.
 
+`politik_build.py <data/questions>` erzeugt ebenso `de-politik.json` und `en-politik.json` (Grundgesetz, Staatsorgane, EU,
+internationale Organisationen, politische Begriffe, Bürgerrechtsbewegungen). `politik_build.py verify <ablage>` lädt zu
+jeder Frage ihren Wikipedia-Artikel und zeigt die Fundstelle der Lösung; „FEHLT“ wird von Hand geprüft. Die Migration
+`0061_politics_questions.sql` enthält den ersten Stand.
+
 `popkultur_build.py <data/questions>` erzeugt `de-popkultur.json` und `en-popkultur.json` (Memes, Trends, Kultsprüche,
 Werbung, Jugendwörter) nach demselben Muster.
 

@@ -69,6 +69,10 @@ export default defineConfig(({ mode }) => {
         adapter: adapter({ fallback: 'index.html', pages: out, assets: out }),
         // Die App wird aus einem Unterordner der APK geladen; relative Pfade vermeiden Probleme.
         paths: { relative: true },
+        // Ohne Angabe schreibt SvelteKit die Bauzeit nach `_app/version.json`. F-Droid vergleicht seine APK Byte für Byte
+        // mit unserer (docs/android.md), deshalb steht in der App die Version. Im Web bleibt die Zeit: Daran erkennt
+        // eine offene Seite, dass neu ausgerollt wurde.
+        ...(process.env.VITE_TARGET === 'app' ? { version: { name: currentVersion() } } : {}),
       }),
     ],
     server: {

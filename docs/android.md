@@ -211,6 +211,29 @@ keytool -genkeypair -v -keystore openquiz-release.jks -alias openquiz -keyalg RS
 
 Beim Bauen per Umgebungsvariablen übergeben: `OQ_KEYSTORE`, `OQ_KEYSTORE_PASSWORD`, `OQ_KEY_ALIAS`, `OQ_KEY_PASSWORD`.
 
+## Reproduzierbarer Build (F-Droid)
+
+F-Droid vergleicht seinen Nachbau mit unserer signierten APK und liefert bei Übereinstimmung unsere aus. Dafür:
+
+- Die Release-APK entsteht mit `scripts/fdroid-build.sh`, also mit demselben Rezept und Image wie bei F-Droid (JDK 21,
+  Node in fester Version), nicht mit `scripts/android-build.sh` (JDK 25).
+- Nichts im Build darf von Zeit oder Rechner abhängen. SvelteKit bekommt deshalb im App-Build die Version als
+  `version.name` statt der Bauzeit (`apps/web/vite.config.ts`).
+- F-Droid hat einen eigenen Signaturschlüssel, getrennt vom Upload-Schlüssel für Play. Er muss dauerhaft erhalten
+  bleiben: Geht er verloren, gibt es für installierte Apps keine Updates mehr.
+  ```bash
+  # Ohne lokales JDK: keytool aus dem Container. Das Schlüsselpasswort ist gleich dem Passwort der Datei.
+  mkdir -p ~/.openquiz-signing
+  docker run --rm -it --user "$(id -u):$(id -g)" -e HOME=/tmp -v ~/.openquiz-signing:/k \
+    registry.gitlab.com/fdroid/fdroidserver:buildserver-trixie \
+    keytool -genkeypair -keystore /k/openquiz-fdroid.jks -alias openquiz -keyalg RSA -keysize 4096 -validity 10000
+  ```
+- Sein SHA-256-Fingerabdruck steht im F-Droid-Eintrag (`AllowedAPKSigningKeys`) und muss auf dem Server in
+  `ANDROID_CERT_SHA256` stehen, damit Einladungslinks die App öffnen.
+
+Prüfen, ob zwei Builds übereinstimmen: einmal signiert und einmal ohne `OQ_KEYSTORE` bauen, dann
+`apksigcopier compare signiert.apk --unsigned unsigniert.apk`.
+
 ## In die Stores bringen
 
 `scripts/store-setup.sh` führt in 15 Stufen durch F-Droid (Merge Request an fdroiddata) und Google Play (Konto, Firebase, Upload-Schlüssel,

@@ -4,6 +4,10 @@ Die Version der App steht in keiner Datei. Sie ist der Git-Tag `v<major>.<minor>
 und die CI setzt ihn, wenn ein Release angestoßen wird. So gibt es keine Versionsänderung, die in Pull Requests kollidiert,
 und keinen Bot-Commit auf `main`.
 
+Eine Datei mit der Version gibt es nur für F-Droid: Zu jedem Release legt die CI zusätzlich den Tag `fdroid-v<Version>`
+an. Er zeigt auf einen Commit, der dem Release nur `apps/android/version.properties` hinzufügt und auf keinem Branch
+liegt (`scripts/fdroid-tag.sh`).
+
 ## Release anstoßen
 
 Ein Merge auf `main` wird nur getestet und veröffentlicht nichts. Ein Release entsteht, wenn jemand die CI von Hand
@@ -20,6 +24,21 @@ Claude-Sessions stoßen ein Release nur an, wenn der Nutzer darum bittet („mac
 3. Das App Bundle für Google Play bauen (siehe unten). Gehört zu jedem Release, auch wenn sich an der App nichts geändert hat.
 4. Dem Nutzer den Pfad zur `.aab` und Versionshinweise für die Play Console nennen (Deutsch und Englisch, je höchstens
    500 Zeichen, aus Sicht der Spieler).
+5. Sobald die App bei F-Droid liegt: die signierte F-Droid-APK bauen und ans Release hängen (siehe unten).
+
+## APK für F-Droid
+
+F-Droid baut selbst und veröffentlicht unsere signierte APK nur, wenn sein Nachbau damit übereinstimmt. Fehlt die APK
+am GitHub-Release oder weicht sie ab, erscheint diese Version bei F-Droid nicht.
+
+```bash
+git fetch --tags
+OQ_KEYSTORE=~/.openquiz-signing/openquiz-fdroid.jks OQ_KEYSTORE_PASSWORD=… OQ_KEY_ALIAS=… OQ_KEY_PASSWORD=… \
+  scripts/fdroid-build.sh 1.38.0
+gh release upload v1.38.0 apps/android/android/app/build/fdroid-release/openquiz-1.38.0.apk
+```
+
+Wie beim App Bundle läuft das lokal, weil der Schlüssel nur auf diesem Rechner liegt.
 
 ## App Bundle für Google Play
 
@@ -36,7 +55,8 @@ Hochgeladen wird von Hand in der Play Console.
 
 1. Alle Tests sind grün (Job `test`).
 2. Job `release` bestimmt die nächste Version (`scripts/version.ts next`), setzt den Tag und legt ein GitHub-Release
-   mit automatisch erzeugten Notizen an (Gliederung nach Labels: `.github/release.yml`).
+   mit automatisch erzeugten Notizen an (Gliederung nach Labels: `.github/release.yml`) sowie den Tag
+   `fdroid-v<Version>` (siehe oben).
 3. Job `docker` baut das Image mit dieser Version und veröffentlicht es als `ghcr.io/<owner>/<repo>:latest`, `:<version>`
    (ohne `v`) und `:sha-<commit>`. Das Image trägt die Version im Label `org.opencontainers.image.version`;
    `scripts/deploy.sh` nennt sie am Ende.
@@ -68,10 +88,11 @@ Ein Release enthält in der Regel mehrere Pull Requests; es gilt die höchste St
 - **Android:** `versionName` ist die Version, `versionCode = major * 10000 + minor * 100 + patch` (1.5.0 → 10500),
   damit Updates immer höher zählen. `scripts/android-build.sh` übergibt `APP_VERSION` selbst; mit eigener Toolchain
   `APP_VERSION=$(node scripts/version.ts) ./gradlew …`. Minor und Patch dürfen nicht über 99 steigen, sonst bricht die Reihenfolge.
-- **F-Droid:** `fdroid/de.openquiz.app.yml` ist die Vorlage mit Platzhaltern (`@VERSION@`, `@VERSION_CODE@`, `@COMMIT@`). Die
-  Stufe 4 von `scripts/store-setup.sh` setzt pro Release Version, `versionCode` und den vollen Commit-Hash ein (F-Droid verlangt
-  den Hash, keinen Tag). Das bleibt Handarbeit, weil die Version nicht in einer Datei im Repository steht. Die Fastlane-Texte und
-  der Changelog (`fastlane/metadata/android/<Sprache>/changelogs/<versionCode>.txt`) müssen im Release-Stand liegen, den F-Droid baut.
+- **F-Droid:** Die Vorlage `fdroid/de.openquiz.app.yml` füllt `scripts/fdroid-recipe.sh` (Version, `versionCode`, voller
+  Commit-Hash des Tags `fdroid-v…`, Fingerabdruck des Signaturschlüssels). Gebraucht wird das nur für den ersten Merge
+  Request (Stufe 4 von `scripts/store-setup.sh`): Danach liest F-Droid neue Versionen aus `version.properties` und
+  ergänzt den Eintrag selbst. Die Fastlane-Texte und der Changelog
+  (`fastlane/metadata/android/<Sprache>/changelogs/<versionCode>.txt`) müssen im Release-Stand liegen, den F-Droid baut.
 
 ## Lokal
 

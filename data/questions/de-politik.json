@@ -1,0 +1,1337 @@
+{
+ "language": "de",
+ "source": "OpenQuiz-Projekt (eigene Fragen zu Politik & Gesellschaft)",
+ "license": "CC BY-SA 4.0",
+ "questions": [
+  {
+   "category": "politik",
+   "text": "An welchem Tag wurde das Grundgesetz für die Bundesrepublik Deutschland verkündet?",
+   "correct": "23. Mai 1949",
+   "wrong": [
+    "8. Mai 1945",
+    "7. Oktober 1949",
+    "20. Juni 1948"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welcher Artikel des Grundgesetzes legt fest, dass Männer und Frauen gleichberechtigt sind?",
+   "correct": "Artikel 3",
+   "wrong": [
+    "Artikel 6",
+    "Artikel 12",
+    "Artikel 20"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welcher Artikel des Grundgesetzes schützt die Meinungs- und Pressefreiheit?",
+   "correct": "Artikel 5",
+   "wrong": [
+    "Artikel 4",
+    "Artikel 8",
+    "Artikel 10"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welche Freiheit schützt Artikel 4 des Grundgesetzes?",
+   "correct": "Glaubens- und Gewissensfreiheit",
+   "wrong": [
+    "Berufsfreiheit",
+    "Versammlungsfreiheit",
+    "Freizügigkeit"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welches Grundrecht garantiert Artikel 8 des Grundgesetzes?",
+   "correct": "Versammlungsfreiheit",
+   "wrong": [
+    "Pressefreiheit",
+    "Briefgeheimnis",
+    "Eigentumsgarantie"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie nennt man die Regel in Artikel 79 des Grundgesetzes, die bestimmte Grundsätze jeder Änderung entzieht?",
+   "correct": "Ewigkeitsklausel",
+   "wrong": [
+    "Notstandsklausel",
+    "Öffnungsklausel",
+    "Härtefallklausel"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Von wem geht laut Artikel 20 des Grundgesetzes alle Staatsgewalt aus?",
+   "correct": "Vom Volke",
+   "wrong": [
+    "Vom Bundestag",
+    "Vom Bundespräsidenten",
+    "Von den Ländern"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie heißt das Verfahren, mit dem der Bundestag den Kanzler nur stürzen kann, indem er einen Nachfolger wählt?",
+   "correct": "Konstruktives Misstrauensvotum",
+   "wrong": [
+    "Vertrauensfrage",
+    "Vermittlungsverfahren",
+    "Organstreitverfahren"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wer bestimmt laut Grundgesetz die Richtlinien der Politik der Bundesregierung?",
+   "correct": "Der Bundeskanzler",
+   "wrong": [
+    "Der Bundespräsident",
+    "Der Bundestagspräsident",
+    "Der Koalitionsausschuss"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wer vertritt den Bundespräsidenten, wenn dieser verhindert ist?",
+   "correct": "Der Präsident des Bundesrates",
+   "wrong": [
+    "Der Bundeskanzler",
+    "Der Bundestagspräsident",
+    "Der Präsident des Bundesverfassungsgerichts"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wen wählt man in Deutschland bei der Bundestagswahl mit der Erststimme?",
+   "correct": "Eine Person im eigenen Wahlkreis",
+   "wrong": [
+    "Die Landesliste einer Partei",
+    "Den Bundeskanzler",
+    "Die Mitglieder des Bundesrates"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie heißt das Abstimmungsverfahren im Bundestag, bei dem die Abgeordneten durch verschiedene Türen den Saal betreten?",
+   "correct": "Hammelsprung",
+   "wrong": [
+    "Bocksprung",
+    "Rösselsprung",
+    "Türöffnerverfahren"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie nennt man den Zusammenschluss der Abgeordneten einer Partei in einem Parlament?",
+   "correct": "Fraktion",
+   "wrong": [
+    "Sektion",
+    "Kabinett",
+    "Präsidium"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie nennt man umgangssprachlich die Bezüge der Bundestagsabgeordneten?",
+   "correct": "Diäten",
+   "wrong": [
+    "Tantiemen",
+    "Gagen",
+    "Apanagen"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie heißt der Schutz, durch den Abgeordnete nur mit Zustimmung des Parlaments strafrechtlich verfolgt werden dürfen?",
+   "correct": "Immunität",
+   "wrong": [
+    "Amnestie",
+    "Asyl",
+    "Begnadigung"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welches Gremium soll bei Gesetzen einen Kompromiss zwischen Bundestag und Bundesrat finden?",
+   "correct": "Vermittlungsausschuss",
+   "wrong": [
+    "Ältestenrat",
+    "Koalitionsausschuss",
+    "Gemeinsamer Ausschuss"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "An wen im Bundestag können sich Soldatinnen und Soldaten der Bundeswehr direkt wenden?",
+   "correct": "An die Wehrbeauftragte oder den Wehrbeauftragten",
+   "wrong": [
+    "An den Bundesratspräsidenten",
+    "An den Bundesrechnungshof",
+    "An die Bundesversammlung"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In welchem Jahr konnten Frauen in Deutschland erstmals an einer reichsweiten Wahl teilnehmen?",
+   "correct": "1919",
+   "wrong": [
+    "1871",
+    "1933",
+    "1949"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie viele Stimmen haben die bevölkerungsreichsten Bundesländer jeweils im Bundesrat?",
+   "correct": "6",
+   "wrong": [
+    "4",
+    "8",
+    "16"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie viele Stimmen hat jedes Bundesland im Bundesrat mindestens?",
+   "correct": "3",
+   "wrong": [
+    "1",
+    "2",
+    "4"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welchen Titel trägt die Person an der Spitze der Berliner Landesregierung?",
+   "correct": "Regierender Bürgermeister",
+   "wrong": [
+    "Oberbürgermeister",
+    "Ministerpräsident",
+    "Erster Bürgermeister"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie heißt das Landesparlament von Hamburg?",
+   "correct": "Bürgerschaft",
+   "wrong": [
+    "Abgeordnetenhaus",
+    "Senat",
+    "Landtag"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie heißt das Landesparlament von Berlin?",
+   "correct": "Abgeordnetenhaus",
+   "wrong": [
+    "Bürgerschaft",
+    "Senat",
+    "Stadtverordnetenversammlung"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welcher Politikbereich ist in Deutschland vor allem Sache der Bundesländer?",
+   "correct": "Schulwesen",
+   "wrong": [
+    "Verteidigung",
+    "Auswärtige Beziehungen",
+    "Währung"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie viele Richterinnen und Richter hat das Bundesverfassungsgericht?",
+   "correct": "16",
+   "wrong": [
+    "8",
+    "12",
+    "9"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie lange dauert die Amtszeit am Bundesverfassungsgericht?",
+   "correct": "12 Jahre",
+   "wrong": [
+    "5 Jahre",
+    "8 Jahre",
+    "Auf Lebenszeit"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wer wählt die Richterinnen und Richter des Bundesverfassungsgerichts?",
+   "correct": "Je zur Hälfte Bundestag und Bundesrat",
+   "wrong": [
+    "Allein der Bundestag",
+    "Die Bundesversammlung",
+    "Die Bundesregierung"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In welcher Stadt hat das Bundesarbeitsgericht seinen Sitz?",
+   "correct": "Erfurt",
+   "wrong": [
+    "Kassel",
+    "Leipzig",
+    "Karlsruhe"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In welcher Stadt hat das Bundesverwaltungsgericht seinen Sitz?",
+   "correct": "Leipzig",
+   "wrong": [
+    "Berlin",
+    "Kassel",
+    "München"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In welcher Stadt hat das Bundessozialgericht seinen Sitz?",
+   "correct": "Kassel",
+   "wrong": [
+    "Erfurt",
+    "Bonn",
+    "Koblenz"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In welcher Stadt hat der Bundesfinanzhof, das höchste deutsche Steuergericht, seinen Sitz?",
+   "correct": "München",
+   "wrong": [
+    "Frankfurt am Main",
+    "Bonn",
+    "Karlsruhe"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In welcher Stadt hat das Statistische Bundesamt seinen Hauptsitz?",
+   "correct": "Wiesbaden",
+   "wrong": [
+    "Bonn",
+    "Nürnberg",
+    "Mainz"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In welcher Stadt hat die Bundesagentur für Arbeit ihren Sitz?",
+   "correct": "Nürnberg",
+   "wrong": [
+    "Berlin",
+    "Bonn",
+    "Fürth"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In welcher Stadt hat das Umweltbundesamt seinen Hauptsitz?",
+   "correct": "Dessau-Roßlau",
+   "wrong": [
+    "Freiburg",
+    "Bonn",
+    "Potsdam"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In welcher Stadt führt das Kraftfahrt-Bundesamt das Punkteregister für Verkehrssünder?",
+   "correct": "Flensburg",
+   "wrong": [
+    "Wolfsburg",
+    "Bonn",
+    "Stuttgart"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie heißt der Auslandsnachrichtendienst der Bundesrepublik Deutschland?",
+   "correct": "Bundesnachrichtendienst",
+   "wrong": [
+    "Bundesamt für Verfassungsschutz",
+    "Militärischer Abschirmdienst",
+    "Bundeskriminalamt"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welche Behörde prüft, ob der Bund mit seinem Geld wirtschaftlich und ordnungsgemäß umgeht?",
+   "correct": "Bundesrechnungshof",
+   "wrong": [
+    "Bundeskartellamt",
+    "Bundesfinanzhof",
+    "Bundeszentralamt für Steuern"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welche Behörde kann in Deutschland Firmenfusionen untersagen, die den Wettbewerb gefährden?",
+   "correct": "Bundeskartellamt",
+   "wrong": [
+    "Bundesrechnungshof",
+    "Bundesnetzagentur",
+    "Gewerbeaufsichtsamt"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie heißt die Zentralbank der Bundesrepublik Deutschland?",
+   "correct": "Deutsche Bundesbank",
+   "wrong": [
+    "Deutsche Bank",
+    "KfW",
+    "Commerzbank"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Unter welchem Reichskanzler wurde in Deutschland die gesetzliche Sozialversicherung eingeführt?",
+   "correct": "Otto von Bismarck",
+   "wrong": [
+    "Gustav Stresemann",
+    "Leo von Caprivi",
+    "Friedrich Ebert"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welcher Zweig der gesetzlichen Sozialversicherung kam in Deutschland erst 1995 hinzu?",
+   "correct": "Pflegeversicherung",
+   "wrong": [
+    "Arbeitslosenversicherung",
+    "Unfallversicherung",
+    "Rentenversicherung"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie heißt das Prinzip, bei dem die Beiträge der heute Arbeitenden die heutigen Renten finanzieren?",
+   "correct": "Umlageverfahren",
+   "wrong": [
+    "Kapitaldeckungsverfahren",
+    "Lastschriftverfahren",
+    "Splittingverfahren"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie nennt man das Recht von Gewerkschaften und Arbeitgebern, Löhne ohne staatliche Eingriffe auszuhandeln?",
+   "correct": "Tarifautonomie",
+   "wrong": [
+    "Mitbestimmung",
+    "Vertragsfreiheit",
+    "Koalitionszwang"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie heißt die gewählte Vertretung der Arbeitnehmer in einem privaten Betrieb?",
+   "correct": "Betriebsrat",
+   "wrong": [
+    "Aufsichtsrat",
+    "Personalrat",
+    "Vorstand"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welche Gewerkschaft vertritt in Deutschland die Beschäftigten der Autoindustrie?",
+   "correct": "IG Metall",
+   "wrong": [
+    "ver.di",
+    "IG BCE",
+    "GEW"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welche deutsche Gewerkschaft organisiert vor allem Lehrkräfte und Erzieherinnen?",
+   "correct": "GEW",
+   "wrong": [
+    "NGG",
+    "EVG",
+    "IG BAU"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In welchem Jahr wurde in Deutschland der allgemeine gesetzliche Mindestlohn eingeführt?",
+   "correct": "2015",
+   "wrong": [
+    "2005",
+    "2010",
+    "2018"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In welchem Jahr wurde in Deutschland die allgemeine Wehrpflicht in Friedenszeiten ausgesetzt?",
+   "correct": "2011",
+   "wrong": [
+    "1999",
+    "2005",
+    "2015"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In welchem Jahr wurde in Deutschland die „Ehe für alle“ eingeführt?",
+   "correct": "2017",
+   "wrong": [
+    "2001",
+    "2009",
+    "2021"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In welchem Jahr gingen in Deutschland die letzten drei Atomkraftwerke vom Netz?",
+   "correct": "2023",
+   "wrong": [
+    "2011",
+    "2019",
+    "2025"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In welchem Gebäude tagte ab 1848 das erste gesamtdeutsche Parlament?",
+   "correct": "Frankfurter Paulskirche",
+   "wrong": [
+    "Reichstagsgebäude",
+    "Hambacher Schloss",
+    "Wartburg"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In welcher Stadt begannen 1989 die Montagsdemonstrationen der DDR?",
+   "correct": "Leipzig",
+   "wrong": [
+    "Dresden",
+    "Ost-Berlin",
+    "Rostock"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie hieß das Parlament der DDR?",
+   "correct": "Volkskammer",
+   "wrong": [
+    "Volkstag",
+    "Staatsrat",
+    "Nationalrat"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welche Partei regierte die DDR?",
+   "correct": "SED",
+   "wrong": [
+    "KPD",
+    "NDPD",
+    "LDPD"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welches EU-Organ hat in der Regel das alleinige Recht, neue Gesetze vorzuschlagen?",
+   "correct": "Europäische Kommission",
+   "wrong": [
+    "Europäisches Parlament",
+    "Europäischer Rat",
+    "Europäischer Gerichtshof"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Alle wie viele Jahre wird das Europäische Parlament gewählt?",
+   "correct": "Alle 5 Jahre",
+   "wrong": [
+    "Alle 4 Jahre",
+    "Alle 6 Jahre",
+    "Alle 7 Jahre"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In welchem Jahr wurde das Europäische Parlament erstmals direkt gewählt?",
+   "correct": "1979",
+   "wrong": [
+    "1957",
+    "1992",
+    "1999"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie lange hat ein Mitgliedstaat den Vorsitz im Rat der Europäischen Union?",
+   "correct": "Sechs Monate",
+   "wrong": [
+    "Drei Monate",
+    "Ein Jahr",
+    "Zweieinhalb Jahre"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welche Melodie dient als Europahymne?",
+   "correct": "Ode an die Freude",
+   "wrong": [
+    "Die Moldau",
+    "Der Walzer „An der schönen blauen Donau“",
+    "Der Triumphmarsch aus „Aida“"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "An welchem Tag wird der Europatag der Europäischen Union gefeiert?",
+   "correct": "9. Mai",
+   "wrong": [
+    "1. Mai",
+    "5. Mai",
+    "8. Mai"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In welchem Jahr stimmten die Briten in einem Referendum für den Austritt aus der EU?",
+   "correct": "2016",
+   "wrong": [
+    "2014",
+    "2018",
+    "2020"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie viele Unterschriften braucht eine Europäische Bürgerinitiative mindestens?",
+   "correct": "Eine Million",
+   "wrong": [
+    "100.000",
+    "500.000",
+    "Zehn Millionen"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Zu welcher Organisation gehört der Europäische Gerichtshof für Menschenrechte?",
+   "correct": "Europarat",
+   "wrong": [
+    "Europäische Union",
+    "OSZE",
+    "Vereinte Nationen"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie heißt die Polizeibehörde der Europäischen Union?",
+   "correct": "Europol",
+   "wrong": [
+    "Interpol",
+    "Frontex",
+    "Eurojust"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welche EU-Agentur ist für den Schutz der Außengrenzen zuständig?",
+   "correct": "Frontex",
+   "wrong": [
+    "Europol",
+    "Eurostat",
+    "Eurojust"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie heißt das Statistikamt der Europäischen Union?",
+   "correct": "Eurostat",
+   "wrong": [
+    "Eurobarometer",
+    "Euratom",
+    "Eurojust"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In welcher Stadt hat der Internationale Gerichtshof der Vereinten Nationen seinen Sitz?",
+   "correct": "Den Haag",
+   "wrong": [
+    "Genf",
+    "New York",
+    "Wien"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wo hat die Internationale Atomenergie-Organisation ihren Sitz?",
+   "correct": "Wien",
+   "wrong": [
+    "Genf",
+    "Paris",
+    "Den Haag"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In welcher Stadt sitzt die Welternährungsorganisation FAO?",
+   "correct": "Rom",
+   "wrong": [
+    "Nairobi",
+    "Genf",
+    "Brüssel"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In welcher afrikanischen Stadt hat das UN-Umweltprogramm seinen Hauptsitz?",
+   "correct": "Nairobi",
+   "wrong": [
+    "Addis Abeba",
+    "Kairo",
+    "Kapstadt"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wofür steht die Abkürzung IWF?",
+   "correct": "Internationaler Währungsfonds",
+   "wrong": [
+    "Internationales Wirtschaftsforum",
+    "Internationaler Wohlfahrtsfonds",
+    "Internationale Wettbewerbsförderung"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welches UN-Werk setzt sich vor allem für Kinder ein?",
+   "correct": "UNICEF",
+   "wrong": [
+    "UNHCR",
+    "UNIDO",
+    "UNESCO"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Um wen kümmert sich das UN-Hilfswerk UNHCR vor allem?",
+   "correct": "Flüchtlinge",
+   "wrong": [
+    "Kinder",
+    "Kranke",
+    "Landwirte"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie viele Staaten sitzen insgesamt im UN-Sicherheitsrat?",
+   "correct": "15",
+   "wrong": [
+    "5",
+    "10",
+    "20"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In welchem Jahr verkündeten die Vereinten Nationen die Allgemeine Erklärung der Menschenrechte?",
+   "correct": "1948",
+   "wrong": [
+    "1945",
+    "1951",
+    "1966"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In welcher Stadt wurde 1945 die Charta der Vereinten Nationen unterzeichnet?",
+   "correct": "San Francisco",
+   "wrong": [
+    "New York",
+    "Genf",
+    "Jalta"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welcher Artikel des NATO-Vertrags regelt den Bündnisfall?",
+   "correct": "Artikel 5",
+   "wrong": [
+    "Artikel 1",
+    "Artikel 10",
+    "Artikel 51"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Was soll das Montrealer Protokoll von 1987 schützen?",
+   "correct": "Die Ozonschicht",
+   "wrong": [
+    "Die Regenwälder",
+    "Die Antarktis",
+    "Die Meere"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In welchem Jahr wurde das Pariser Klimaabkommen beschlossen?",
+   "correct": "2015",
+   "wrong": [
+    "1997",
+    "2009",
+    "2019"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Für welches Land steht das „B“ in der Abkürzung BRICS?",
+   "correct": "Brasilien",
+   "wrong": [
+    "Belgien",
+    "Bangladesch",
+    "Bolivien"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welches dieser Länder gehört nicht zur G7?",
+   "correct": "China",
+   "wrong": [
+    "Kanada",
+    "Italien",
+    "Japan"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wer gab den Anstoß zur Gründung des Roten Kreuzes?",
+   "correct": "Henry Dunant",
+   "wrong": [
+    "Florence Nightingale",
+    "Albert Schweitzer",
+    "Alfred Nobel"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welche Organisation setzt sich seit 1961 weltweit für politische Gefangene und Menschenrechte ein?",
+   "correct": "Amnesty International",
+   "wrong": [
+    "Greenpeace",
+    "Transparency International",
+    "Oxfam"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Gegen welches Übel kämpft die Organisation Transparency International?",
+   "correct": "Korruption",
+   "wrong": [
+    "Hunger",
+    "Landminen",
+    "Kinderarbeit"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welche Organisation veröffentlicht jährlich eine Rangliste der Pressefreiheit?",
+   "correct": "Reporter ohne Grenzen",
+   "wrong": [
+    "Ärzte ohne Grenzen",
+    "Human Rights Watch",
+    "Transparency International"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welches Gremium wacht in Deutschland über den Pressekodex?",
+   "correct": "Deutscher Presserat",
+   "wrong": [
+    "Bundesnetzagentur",
+    "Rundfunkrat",
+    "Deutscher Ethikrat"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Mit wessen Schulstreik begann 2018 die Bewegung „Fridays for Future“?",
+   "correct": "Greta Thunberg",
+   "wrong": [
+    "Luisa Neubauer",
+    "Malala Yousafzai",
+    "Vanessa Nakate"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Für welches Anliegen wurde Malala Yousafzai weltbekannt?",
+   "correct": "Bildung für Mädchen",
+   "wrong": [
+    "Klimaschutz",
+    "Abrüstung",
+    "Tierschutz"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wer hielt 1963 die Rede mit den Worten „I have a dream“?",
+   "correct": "Martin Luther King",
+   "wrong": [
+    "Malcolm X",
+    "John F. Kennedy",
+    "Nelson Mandela"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wer führte 1930 in Indien den Salzmarsch an?",
+   "correct": "Mahatma Gandhi",
+   "wrong": [
+    "Jawaharlal Nehru",
+    "B. R. Ambedkar",
+    "Subhas Chandra Bose"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie hieß die staatliche Politik der Rassentrennung in Südafrika?",
+   "correct": "Apartheid",
+   "wrong": [
+    "Segregation",
+    "Ghetto",
+    "Kolonat"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welches Land führte 1893 als erstes das nationale Frauenwahlrecht ein?",
+   "correct": "Neuseeland",
+   "wrong": [
+    "Finnland",
+    "Schweden",
+    "USA"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In welchem Jahr erhielten Frauen in der Schweiz das Stimmrecht auf Bundesebene?",
+   "correct": "1971",
+   "wrong": [
+    "1919",
+    "1945",
+    "1990"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie heißt die direkt gewählte Kammer des österreichischen Parlaments?",
+   "correct": "Nationalrat",
+   "wrong": [
+    "Bundesrat",
+    "Reichsrat",
+    "Landtag"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Für wie viele Jahre wird der österreichische Bundespräsident gewählt?",
+   "correct": "6",
+   "wrong": [
+    "4",
+    "5",
+    "7"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie viele Mitglieder hat die Schweizer Regierung, der Bundesrat?",
+   "correct": "7",
+   "wrong": [
+    "5",
+    "9",
+    "26"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie viele Unterschriften braucht in der Schweiz eine Volksinitiative zur Änderung der Bundesverfassung?",
+   "correct": "100.000",
+   "wrong": [
+    "10.000",
+    "50.000",
+    "500.000"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie heißt die Versammlung, in der in Glarus und Appenzell Innerrhoden unter freiem Himmel abgestimmt wird?",
+   "correct": "Landsgemeinde",
+   "wrong": [
+    "Tagsatzung",
+    "Allmende",
+    "Ständerat"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In welchem Jahr unterzeichnete Österreich den Staatsvertrag, der das Land wieder souverän machte?",
+   "correct": "1955",
+   "wrong": [
+    "1945",
+    "1949",
+    "1961"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie heißt das Parlament Israels?",
+   "correct": "Knesset",
+   "wrong": [
+    "Madschlis",
+    "Sanhedrin",
+    "Sejm"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie heißt das Parlament Norwegens?",
+   "correct": "Storting",
+   "wrong": [
+    "Folketing",
+    "Riksdag",
+    "Althing"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In welchem Land heißt das Parlament „Folketing“?",
+   "correct": "Dänemark",
+   "wrong": [
+    "Schweden",
+    "Finnland",
+    "Island"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welches Land nennt sein Parlament „Althing“, dessen Wurzeln bis ins Jahr 930 reichen?",
+   "correct": "Island",
+   "wrong": [
+    "Irland",
+    "Norwegen",
+    "Estland"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In welchem Land heißt das Parlament „Cortes Generales“?",
+   "correct": "Spanien",
+   "wrong": [
+    "Portugal",
+    "Mexiko",
+    "Argentinien"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "In welchem Land heißt das Unterhaus „Dáil Éireann“?",
+   "correct": "Irland",
+   "wrong": [
+    "Island",
+    "Schottland",
+    "Wales"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Aus welchen zwei Kammern besteht der US-Kongress?",
+   "correct": "Senat und Repräsentantenhaus",
+   "wrong": [
+    "Oberhaus und Unterhaus",
+    "Senat und Nationalversammlung",
+    "Bundesrat und Repräsentantenhaus"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie viele Senatoren entsendet jeder US-Bundesstaat in den Senat?",
+   "correct": "2",
+   "wrong": [
+    "1",
+    "3",
+    "4"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie viele Stimmen im Wahlleutekollegium braucht man mindestens, um US-Präsident zu werden?",
+   "correct": "270",
+   "wrong": [
+    "218",
+    "301",
+    "538"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie viele Richterinnen und Richter hat der Oberste Gerichtshof der USA?",
+   "correct": "9",
+   "wrong": [
+    "7",
+    "11",
+    "12"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie oft darf eine Person höchstens zum US-Präsidenten gewählt werden?",
+   "correct": "Zweimal",
+   "wrong": [
+    "Einmal",
+    "Dreimal",
+    "Unbegrenzt oft"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie heißt das Parlament der Volksrepublik China?",
+   "correct": "Nationaler Volkskongress",
+   "wrong": [
+    "Oberster Sowjet",
+    "Volkskammer",
+    "Zentralkomitee"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie heißt der Amtssitz des französischen Staatspräsidenten?",
+   "correct": "Élysée-Palast",
+   "wrong": [
+    "Schloss Versailles",
+    "Palais Bourbon",
+    "Hôtel Matignon"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie heißt der Palast in Rom, in dem der italienische Staatspräsident residiert?",
+   "correct": "Quirinalspalast",
+   "wrong": [
+    "Lateranpalast",
+    "Palazzo Chigi",
+    "Palazzo Madama"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie nennt man die gesetzgebende Gewalt im Staat?",
+   "correct": "Legislative",
+   "wrong": [
+    "Exekutive",
+    "Judikative",
+    "Administrative"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welche Staatsgewalt bilden die Gerichte?",
+   "correct": "Judikative",
+   "wrong": [
+    "Legislative",
+    "Exekutive",
+    "Prärogative"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Welcher französische Denker prägte die Lehre von der Gewaltenteilung in drei Gewalten?",
+   "correct": "Montesquieu",
+   "wrong": [
+    "Voltaire",
+    "Rousseau",
+    "Descartes"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wer schrieb die politische Schrift „Der Fürst“?",
+   "correct": "Niccolò Machiavelli",
+   "wrong": [
+    "Dante Alighieri",
+    "Thomas Morus",
+    "Erasmus von Rotterdam"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wer verfasste gemeinsam mit Karl Marx das „Kommunistische Manifest“?",
+   "correct": "Friedrich Engels",
+   "wrong": [
+    "Ferdinand Lassalle",
+    "August Bebel",
+    "Wladimir Lenin"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie nennt man den Versuch von Interessenvertretern, Einfluss auf die Politik zu nehmen?",
+   "correct": "Lobbyismus",
+   "wrong": [
+    "Populismus",
+    "Nepotismus",
+    "Protektionismus"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie nennt man das Verschleppen einer Abstimmung durch endlose Reden?",
+   "correct": "Filibuster",
+   "wrong": [
+    "Veto",
+    "Quorum",
+    "Hammelsprung"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie nennt man das gezielte Zuschneiden von Wahlkreisen zum Vorteil einer Partei?",
+   "correct": "Gerrymandering",
+   "wrong": [
+    "Filibustern",
+    "Panaschieren",
+    "Kumulieren"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie nennt man die Mindestzahl an Stimmen oder Anwesenden, die für einen gültigen Beschluss nötig ist?",
+   "correct": "Quorum",
+   "wrong": [
+    "Proporz",
+    "Plenum",
+    "Kontingent"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie heißt ein Bündnis von Parteien, die gemeinsam regieren?",
+   "correct": "Koalition",
+   "wrong": [
+    "Fusion",
+    "Fraktion",
+    "Opposition"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie nennt man die Bevorzugung von Verwandten bei der Vergabe von Ämtern?",
+   "correct": "Nepotismus",
+   "wrong": [
+    "Chauvinismus",
+    "Klientelismus",
+    "Paternalismus"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie heißt eine Staatsform, in der die Herrschaft religiös begründet wird und Geistliche regieren?",
+   "correct": "Theokratie",
+   "wrong": [
+    "Technokratie",
+    "Timokratie",
+    "Aristokratie"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie nennt man die Herrschaft einer kleinen Gruppe?",
+   "correct": "Oligarchie",
+   "wrong": [
+    "Monarchie",
+    "Anarchie",
+    "Ochlokratie"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Was bedeutet das griechische Wort „Demokratie“ wörtlich?",
+   "correct": "Herrschaft des Volkes",
+   "wrong": [
+    "Herrschaft der Besten",
+    "Herrschaft der Wenigen",
+    "Herrschaft des Gesetzes"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Nach welchem Prinzip soll eine höhere Ebene nur regeln, was die untere nicht selbst leisten kann?",
+   "correct": "Subsidiaritätsprinzip",
+   "wrong": [
+    "Solidaritätsprinzip",
+    "Verursacherprinzip",
+    "Mehrheitsprinzip"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie nennt man ein staatliches Verbot, mit einem bestimmten Land Handel zu treiben?",
+   "correct": "Embargo",
+   "wrong": [
+    "Moratorium",
+    "Ultimatum",
+    "Protektorat"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie nennt man einen gesetzlichen Straferlass für eine ganze Gruppe von Tätern?",
+   "correct": "Amnestie",
+   "wrong": [
+    "Begnadigung",
+    "Revision",
+    "Bewährung"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wofür steht die Abkürzung BIP?",
+   "correct": "Bruttoinlandsprodukt",
+   "wrong": [
+    "Bundesinvestitionsprogramm",
+    "Bruttoindustrieproduktion",
+    "Binnenmarkt-Index der Preise"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie nennt man einen anhaltenden Anstieg des allgemeinen Preisniveaus?",
+   "correct": "Inflation",
+   "wrong": [
+    "Deflation",
+    "Rezession",
+    "Devisenbewirtschaftung"
+   ]
+  },
+  {
+   "category": "politik",
+   "text": "Wie nennt man eine Abstimmung, in der die Bürger direkt über eine Sachfrage entscheiden?",
+   "correct": "Referendum",
+   "wrong": [
+    "Primärwahl",
+    "Kooptation",
+    "Akklamation"
+   ]
+  }
+ ]
+}
