@@ -16,6 +16,11 @@ QuizDuel or its provider, MAG Interactive.
 This is the project's public instance. You do not need an account: open the page and start playing. You only link an
 email address if you want to keep your progress or continue on a second device.
 
+<a href="https://play.google.com/store/apps/details?id=de.openquiz.app.play">
+  <img src="apps/web/static/icon-192.png" width="48" align="middle" alt="">
+  <b>Android app on Google Play</b>
+</a>
+
 <table>
   <tr>
     <td align="center"><img src="docs/screenshots/en/01-start.png" width="210" alt="Start page with running games"><br><sub>Start page</sub></td>
@@ -126,10 +131,9 @@ expires and can be used any number of times; every new visitor starts a new game
 
 You can **save your opponent as a friend** during a game or after it. Your friends list shows running games and lets you
 challenge again with one tap; after any game you can also start a **rematch** directly,
-even against a random opponent. A rematch is always an unrated friend game. Whoever is invited to a
+even against a random opponent. A rematch is always a friend game. Whoever is invited to a
 rematch can **decline** it as long as they have not answered a question yet: the game is then cancelled and does not count
-in any statistics. The inviting player may already play in the meantime. Friend games do not change any rating, they are
-just for fun.
+in any statistics. The inviting player may already play in the meantime. Friend games count towards your Elo rating too.
 
 <table>
   <tr>

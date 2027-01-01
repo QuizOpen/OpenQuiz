@@ -16,6 +16,11 @@ keiner Verbindung zu Quizduell oder dessen Anbieter MAG Interactive.
 Das ist die offene Instanz des Projekts. Du brauchst kein Konto: Seite öffnen, losspielen. Eine E-Mail-Adresse
 verknüpfst du erst, wenn du deinen Fortschritt sichern oder auf einem zweiten Gerät weiterspielen willst.
 
+<a href="https://play.google.com/store/apps/details?id=de.openquiz.app.play">
+  <img src="apps/web/static/icon-192.png" width="48" align="middle" alt="">
+  <b>Android-App bei Google Play</b>
+</a>
+
 <table>
   <tr>
     <td align="center"><img src="docs/screenshots/01-start.png" width="210" alt="Startseite mit laufenden Partien"><br><sub>Startseite</sub></td>
@@ -126,10 +131,10 @@ ab und lässt sich beliebig oft benutzen, jeder neue Besucher startet eine neue 
 
 Den Gegner kannst du schon während der Partie oder danach als **Freund speichern**. Deine Freundesliste zeigt laufende
 Partien und lässt dich mit einem Tipp neu herausfordern; nach jeder Partie geht auch eine **Revanche** direkt,
-auch gegen einen Zufallsgegner. Die Revanche ist immer eine Freundespartie ohne Wertung.
+auch gegen einen Zufallsgegner. Die Revanche ist immer eine Freundespartie.
 Wer zur Revanche eingeladen wird, kann sie **ablehnen**, solange er selbst noch keine Frage beantwortet hat: Die Partie ist
 dann abgebrochen und geht in keine Statistik ein. Der Einladende darf trotzdem schon spielen.
-Freundespartien verändern keine Wertung, sie sind reiner Spaß.
+Auch Freundespartien zählen für deine Elo-Zahl.
 
 <table>
   <tr>
