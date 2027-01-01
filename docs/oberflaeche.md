@@ -25,7 +25,7 @@ Reihenfolge von oben:
 
 | # | Block | Inhalt | Wann |
 | --- | --- | --- | --- |
-| 1 | Spielen | „Gegen Freund“ und „Zufallsgegner“ nebeneinander, ohne Kartenrahmen | immer |
+| 1 | Spielen | „Gegen Freund“ und „Zufallsgegner“ nebeneinander, ohne Kartenrahmen; wer noch nie gespielt hat, sieht zuerst „Erstes Spiel starten“ über die volle Breite, darunter „Gegen Freund“ | immer |
 | 2 | Du bist dran | eine Karte mit Zeilen, neue Ergebnisse zuoberst | wenn etwas wartet |
 | 3 | Dein Stand | eine Box: Serie mit Schutztagen und Wochenleiste, Level mit Balken, Wochenrang und Gesamtrang mit Elo, oben rechts „Statistik ›“; die ganze Box führt zur Statistik, nur die beiden Ränge zu ihrer Rangliste (der einzige Weg dorthin) | immer |
 | 4 | Deine Clubs | eine Zeile je Club, höchstens drei, dann „Alle Clubs ›“ zu „Gegen Freund spielen“ | mit Club |
@@ -38,6 +38,8 @@ Offene **Clubeinladungen** stehen als eigene Karte „Einladungen“ zwischen �
 Bedingte Hinweise (Konto sichern, Benachrichtigungen erlauben, laufende Gegnersuche) bleiben, wo sie heute sind, direkt unter „Spielen“ beziehungsweise „Du bist dran“.
 
 Zu den bedingten Hinweisen gehört auch der auf die Android-App bei Google Play: nur im Browser auf Android, nur auf der Instanz, mit der sich die App verbindet, nicht bei installierter App (soweit Chrome das sagen kann) und nach dem Wegklicken nie wieder. Eine automatische Weiterleitung zum Store gibt es nicht: Sie finge Einladungs- und Anmeldelinks ab, und ein Gastkonto aus dem Browser kommt nicht von selbst in die App mit. Im Footer steht der Verweis für alle Geräte.
+
+Die Gegnersuche startet nie von selbst, auch nicht beim ersten Besuch: Wer nur kurz vorbeischaut, stünde sonst 24 Stunden in der Warteschlange, und ein echter Spieler wartete vergeblich auf seinen Zug.
 
 Die Erinnerung an Benachrichtigungen bleibt auf der Startseite, solange sie im Browser ausgeschaltet sind: Wartet man auf einen Gegner und wurde noch nie gefragt, als Hinweiskasten mit Begründung, sonst als einzelner Knopf „Benachrichtigungen aktivieren“. Sie ist wichtig, weil man sonst den eigenen Zug verpasst; das Benutzermenü allein reicht dafür nicht.
 

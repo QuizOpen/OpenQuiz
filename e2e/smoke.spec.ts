@@ -30,6 +30,17 @@ async function expectPageHealthy(page: Page, path: string) {
 }
 
 test.describe('als Gast', () => {
+  test('sucht beim ersten Besuch erst auf Knopfdruck einen Gegner', async ({ page }) => {
+    const searches: string[] = [];
+    page.on('request', (r) => {
+      if (r.method() === 'POST' && r.url().endsWith('/api/matchmaking')) searches.push(r.url());
+    });
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    await expect(page.getByRole('button', { name: /Erstes Spiel starten|Start your first game/ })).toBeVisible();
+    expect(searches).toEqual([]);
+  });
+
   for (const path of PAGES) {
     test(`lädt ${path}`, async ({ page }) => {
       await expectPageHealthy(page, path);
