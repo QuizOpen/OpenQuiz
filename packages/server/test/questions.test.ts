@@ -706,6 +706,22 @@ describe('Administration', () => {
     expect((await adminListQuestions(deps, admin, { search: '%' })).total).toBe(0);
   });
 
+  it('findet Fragen auch über ihre Antworten', async () => {
+    const admin = await makeUser(deps.db, 'admin');
+    const qid = await oneApprovedQuestion();
+    await adminEditQuestion(deps, admin, qid, { ...good(), answers: ['Reykjavík', 'Oslo', '50 % Anteil', 'Bern'] });
+    const found = async (search: string) => (await adminListQuestions(deps, admin, { search })).questions.map((q) => q.id);
+
+    // Richtige wie falsche Antworten, auch Teile davon und ohne Rücksicht auf Groß-/Kleinschreibung.
+    expect(await found('50 % ant')).toEqual([qid]);
+    expect(await found('reykja')).toEqual([qid]);
+    expect(await found('BERN')).toEqual([qid]);
+    // Auch in den Antworten sind Sonderzeichen keine Muster.
+    expect(await found('O_lo')).toEqual([]);
+    // Die Suche verträgt sich mit den anderen Filtern.
+    expect((await adminListQuestions(deps, admin, { search: 'oslo', status: 'removed' })).total).toBe(0);
+  });
+
   it('filtert nach Sprache und sortiert nach gespielten Runden', async () => {
     // Eine Partie braucht alle Kategorien.
     await seedQuestions(deps.db);

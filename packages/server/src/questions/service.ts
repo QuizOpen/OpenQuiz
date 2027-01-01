@@ -649,7 +649,12 @@ export async function adminListQuestions(
   if (filter.status) add('q.status = ?', filter.status);
   if (filter.categoryId) add('q.category_id = ?', filter.categoryId);
   if (filter.language) add('q.language = ?', filter.language);
-  if (filter.search) add("v.text ILIKE ? ESCAPE '\\'", `%${filter.search.replace(/[\\%_]/g, (m) => `\\${m}`)}%`);
+  if (filter.search) {
+    // Fragetext oder eine der Antworten.
+    params.push(`%${filter.search.replace(/[\\%_]/g, (m) => `\\${m}`)}%`);
+    const matches = `ILIKE $${params.length} ESCAPE '\\'`;
+    where.push(`(v.text ${matches} OR EXISTS (SELECT 1 FROM unnest(v.answers) AS answer WHERE answer ${matches}))`);
+  }
   if (filter.only === 'reported') where.push(REPORTED_QUESTION);
   if (filter.only === 'correction') {
     where.push("EXISTS (SELECT 1 FROM contributions c WHERE c.question_id = q.id AND c.status = 'pending' AND c.kind = 'correction')");
