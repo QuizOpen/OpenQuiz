@@ -5,9 +5,9 @@ import type { Language } from '@openquiz/server';
 
 export type { Language };
 
-/** Wählt die Sprache aus dem Accept-Language-Header (erste unterstützte Sprache gewinnt). */
+/** Wählt die Sprache aus dem Accept-Language-Header (erste unterstützte Sprache gewinnt; sonst Englisch). */
 export function pickLanguage(header: string | undefined | null): Language {
-  if (!header) return 'de';
+  if (!header) return 'en';
   const tags = header
     .split(',')
     .map((part) => {
@@ -21,5 +21,5 @@ export function pickLanguage(header: string | undefined | null): Language {
     if (tag.startsWith('de')) return 'de';
     if (tag.startsWith('en')) return 'en';
   }
-  return 'de';
+  return 'en';
 }

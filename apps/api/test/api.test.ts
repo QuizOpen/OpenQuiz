@@ -32,6 +32,8 @@ interface CallOptions {
 async function call(method: string, path: string, opts: CallOptions = {}) {
   const headers: Record<string, string> = {
     'x-forwarded-for': opts.ip ?? `10.0.${Math.floor(++ipCounter / 250)}.${ipCounter % 250}`,
+    // Testdaten und erwartete Meldungen sind deutsch; ohne den Kopf gälte Englisch.
+    'accept-language': 'de',
     ...opts.headers,
   };
   if (opts.body !== undefined) headers['content-type'] = 'application/json';
